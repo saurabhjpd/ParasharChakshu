@@ -25,8 +25,9 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 ## Lane 5: Forecast engine (M2)
 - NEXT: scanner with Moon-speed-safe bracketing, ingress/station/degree/return events, fingerprint (FR-501..517); needs Lane 2
 
-## Lane 6: Knowledge Bank (M2) - needs D-09
-- NEXT: schema + registry + CI linter, grounding and audit trail (FR-601..612)
+## Lane 6: Knowledge Bank (M2) - content needs D-09
+- DONE: schema, fact registry, declarative conditions, bilingual templates, provenance, policy lint, conflict resolution, grounding, audit trail (FR-601..609, FR-610..612 partial; AC-601, AC-604, AC-606, AC-607, AC-610; rules in tests are synthetic fixtures)
+- NEXT: curated rule content (blocked on D-09), YAML loading, Knowledge Bank release hashing, denylist finalization (R-03)
 
 ## Lane 7: API, UI, PDF (M2)
 - NEXT: FastAPI endpoints and OpenAPI contract (NFR-604), JSON export manifest (NFR-204), language toggle, PDF (FR-707, FR-708)

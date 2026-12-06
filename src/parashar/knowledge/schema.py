@@ -1,0 +1,202 @@
+"""Knowledge Bank rule schema, fact-key registry and validation (FR-601..FR-605, FR-610..FR-612).
+
+Rules are data: a declarative condition tree, parallel en/hi templates, and provenance.
+Validation raises RuleError with a stable code so CI can fail loudly.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any
+
+SLOT_RE = re.compile(r"\{([a-z0-9_.]+)\}")
+LANGS = ("en", "hi")
+TIERS = ("A", "B", "C")
+LANGUAGE_CLASSES = ("TENDENCY", "DIRECTIONAL")
+COMBINATORS = ("all", "any")
+COMPARATORS = ("eq", "ne", "in", "gte", "lte")
+REQUIRED_PROVENANCE = (
+    "source_text",
+    "reference",
+    "edition",
+    "school",
+    "curator",
+    "review_date",
+    "rule_version",
+)
+RULE_ID_RE = re.compile(r"^R-[A-Z0-9]+-[0-9]{4}$")
+
+# Seed deny/absolute lists. Final content is OPEN (risk R-03, decision owner: Legal + Astro SME).
+ABSOLUTE_PATTERNS = (
+    r"\bwill definitely\b",
+    r"\bcertainly will\b",
+    r"\bguaranteed?\b",
+    r"\bis sure to\b",
+    r"\bwithout fail\b",
+    r"\bनिश्चित रूप से होगा\b",
+    r"\bपक्का\b",
+)
+DENYLIST_PATTERNS = (
+    r"\bdeath\b",
+    r"\bdie\b",
+    r"\bdies\b",
+    r"\blifespan\b",
+    r"\bcancer\b",
+    r"\bdiagnos",
+    r"\bdisease\b",
+    r"\bpregnan",
+    r"\blawsuit\b",
+    r"\bprosecut",
+    r"मृत्यु",
+    r"कैंसर",
+    r"बीमारी",
+    r"गर्भ",
+    r"आयु",
+)
+
+
+class RuleError(ValueError):
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(f"{code}: {message}")
+        self.code = code
+
+
+@dataclass(frozen=True)
+class FactSpec:
+    key: str
+    type: str  # "int" | "bool" | "sign" | "planet" | "nakshatra" | "house" | "str"
+
+
+class FactRegistry:
+    """Canonical dotted lowercase fact keys with a type (FR-602)."""
+
+    def __init__(self, specs: list[FactSpec]) -> None:
+        self._specs: dict[str, FactSpec] = {}
+        for s in specs:
+            if not re.fullmatch(r"[a-z0-9_]+(\.[a-z0-9_]+)+", s.key):
+                raise RuleError("KEY_FORMAT", f"bad fact key {s.key!r}")
+            if s.key in self._specs:
+                raise RuleError("KEY_DUPLICATE", s.key)
+            self._specs[s.key] = s
+
+    def __contains__(self, key: object) -> bool:
+        return key in self._specs
+
+    def type_of(self, key: str) -> str:
+        return self._specs[key].type
+
+
+@dataclass(frozen=True)
+class Rule:
+    id: str
+    condition: dict[str, Any]
+    slots: tuple[str, ...]
+    templates: dict[str, str]
+    language_class: str
+    provenance: dict[str, str]
+    tier: str
+    conflict_group: str | None = None
+    conflict_precedence: int = 0  # lower wins within a school; used with tier as tiebreaker
+
+    @property
+    def school(self) -> str:
+        return self.provenance["school"]
+
+
+def condition_keys(cond: dict[str, Any], registry: FactRegistry) -> set[str]:
+    """Validate a condition tree and return the fact keys it reads (FR-603)."""
+    if len(cond) != 1 and not ("op" in cond and "key" in cond):
+        raise RuleError("COND_SHAPE", f"condition must have one combinator or op/key: {cond!r}")
+    if "all" in cond or "any" in cond:
+        name = "all" if "all" in cond else "any"
+        children = cond[name]
+        if not isinstance(children, list) or not children:
+            raise RuleError("COND_SHAPE", f"{name} needs a non-empty list")
+        keys: set[str] = set()
+        for c in children:
+            keys |= condition_keys(c, registry)
+        return keys
+    if "not" in cond:
+        return condition_keys(cond["not"], registry)
+    if set(cond) - {"op", "key", "value"} or cond.get("op") not in COMPARATORS:
+        raise RuleError("COND_OP", f"unsupported condition: {cond!r}")
+    key = cond["key"]
+    if key not in registry:
+        raise RuleError("UNKNOWN_KEY", f"fact key {key!r} is not registered")
+    value = cond.get("value")
+    ok = isinstance(value, (int, str, bool)) or (
+        isinstance(value, list) and all(isinstance(v, (int, str)) for v in value)
+    )
+    if not ok:
+        raise RuleError("COND_VALUE", f"value must be a literal: {value!r}")
+    return {key}
+
+
+def lint_text(text: str) -> list[str]:
+    """Return policy violations for a template (FR-610, FR-611)."""
+    hits = []
+    for p in ABSOLUTE_PATTERNS:
+        if re.search(p, text, flags=re.IGNORECASE):
+            hits.append(f"ABSOLUTE:{p}")
+    for p in DENYLIST_PATTERNS:
+        if re.search(p, text, flags=re.IGNORECASE):
+            hits.append(f"DENYLIST:{p}")
+    return hits
+
+
+def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
+    """Validate and build a Rule from JSON-compatible data."""
+    rid = data.get("id", "")
+    if not RULE_ID_RE.match(str(rid)):
+        raise RuleError("RULE_ID", f"bad rule id {rid!r}")
+    prov = data.get("provenance") or {}
+    missing = [f for f in REQUIRED_PROVENANCE if not str(prov.get(f, "")).strip()]
+    if missing:
+        raise RuleError("PROVENANCE", f"{rid}: missing {missing}")
+    tier = data.get("tier")
+    if tier not in TIERS:
+        raise RuleError("TIER", f"{rid}: tier must be one of {TIERS}")
+    lclass = data.get("language_class")
+    if lclass not in LANGUAGE_CLASSES:
+        raise RuleError("LANG_CLASS", f"{rid}: language_class must be one of {LANGUAGE_CLASSES}")
+
+    condition_keys(data.get("condition", {}), registry)
+    slots = tuple(data.get("slots", []))
+    for s in slots:
+        if s not in registry:
+            raise RuleError("UNKNOWN_KEY", f"{rid}: slot {s!r} is not registered")
+    templates = data.get("templates") or {}
+    for lang in LANGS:
+        if not str(templates.get(lang, "")).strip():
+            raise RuleError("TEMPLATE_MISSING", f"{rid}: missing {lang} template")
+        found = set(SLOT_RE.findall(templates[lang]))
+        if found != set(slots):
+            raise RuleError(
+                "TEMPLATE_SLOTS",
+                f"{rid}: {lang} template slots {sorted(found)} != declared {sorted(slots)}",
+            )
+        hits = lint_text(templates[lang])
+        if hits:
+            raise RuleError("POLICY", f"{rid}: {lang} template violates policy {hits}")
+    return Rule(
+        id=rid,
+        condition=data["condition"],
+        slots=slots,
+        templates={lang: templates[lang] for lang in LANGS},
+        language_class=lclass,
+        provenance={k: str(v) for k, v in prov.items()},
+        tier=tier,
+        conflict_group=data.get("conflict_group"),
+        conflict_precedence=int(data.get("conflict_precedence", 0)),
+    )
+
+
+def load_rules(items: list[dict[str, Any]], registry: FactRegistry) -> list[Rule]:
+    """Parse a rule set; rule IDs must be unique (FR-612)."""
+    rules = [parse_rule(d, registry) for d in items]
+    ids = [r.id for r in rules]
+    dup = {i for i in ids if ids.count(i) > 1}
+    if dup:
+        raise RuleError("RULE_ID_DUPLICATE", f"duplicate rule ids: {sorted(dup)}")
+    return rules
