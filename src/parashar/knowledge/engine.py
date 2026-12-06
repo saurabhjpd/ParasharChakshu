@@ -6,6 +6,7 @@ No matching rule, or a required fact that is not STABLE, yields INSUFFICIENT_DAT
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -87,15 +88,14 @@ def _format(value: Any, ftype: str, lang: str) -> str:
 
 
 def render(rule: Rule, facts: dict[str, Fact], registry: FactRegistry) -> dict[str, str]:
-    out = {}
-    for lang in LANGS:
-        out[lang] = SLOT_RE.sub(
-            lambda m, lang=lang: _format(
-                facts[m.group(1)].value, registry.type_of(m.group(1)), lang
-            ),
-            rule.templates[lang],
-        )
-    return out
+    def fill(template: str, lang: str) -> str:
+        def sub(m: re.Match[str]) -> str:
+            key = m.group(1)
+            return _format(facts[key].value, registry.type_of(key), lang)
+
+        return SLOT_RE.sub(sub, template)
+
+    return {lang: fill(rule.templates[lang], lang) for lang in LANGS}
 
 
 def evaluate(
