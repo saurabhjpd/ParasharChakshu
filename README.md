@@ -22,4 +22,5 @@ ruff check src tests && ruff format --check src tests && mypy && lint-imports &&
 `main` is protected by CI; work on `feat/<FR-id>-<slug>` branches and open PRs using the template.
 
 ## Licensing note
-No ephemeris library is a dependency yet. Adding Swiss Ephemeris (AGPL) requires decision D-16.
+Free route (ADR D-16): Skyfield and JPL kernels only. Do not add AGPL or commercial ephemeris dependencies.
+The dev kernel is DE421 (about 1900-2053); see ADR D-05 for range and accuracy limits.

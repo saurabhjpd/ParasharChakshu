@@ -6,7 +6,8 @@ requires-python = ">=3.12"
 dependencies = ["tzdata"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "mypy", "import-linter"]
+ephem = ["skyfield>=1.49", "jplephem", "skyfield-data"]
+dev = ["pytest", "ruff", "mypy", "import-linter", "skyfield>=1.49", "jplephem", "skyfield-data"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -27,6 +28,10 @@ target-version = "py312"
 strict = true
 mypy_path = "src"
 packages = ["parashar"]
+
+[[tool.mypy.overrides]]
+module = ["skyfield.*", "skyfield_data.*", "numpy.*", "jplephem.*"]
+ignore_missing_imports = true
 
 [tool.importlinter]
 root_package = "parashar"

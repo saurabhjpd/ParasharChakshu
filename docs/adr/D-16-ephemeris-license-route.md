@@ -1,7 +1,13 @@
-# ADR D-16: ephemeris-license-route
+# ADR D-16: ephemeris license route
 
-Status: OPEN
+Status: DECIDED (owner instruction: "Go with free"), date 2026-12-06
 
-Default proposed: Undecided; blocks adding any AGPL dependency
+Decision: free route. The product depends only on permissively licensed code: Skyfield (MIT),
+jplephem (MIT) and JPL planetary kernels. No AGPL or commercial ephemeris is a dependency,
+so hosting the service creates no source-offer obligation.
 
-See spec section 4 (docs/kundali-requirements-spec.md). Record the final decision, owner and date here.
+Consequences:
+- Swiss Ephemeris (AGPL) is not linked, vendored or called by the product. It may be used only
+  as an offline comparison oracle for golden fixtures (AC-302), outside the build.
+- Ayanamsa values and Vedic derivations are implemented in-house (see D-05 and the adapter).
+- JPL kernel data terms to be verified by Legal before distribution (spec section 3.5).

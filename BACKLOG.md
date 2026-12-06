@@ -11,10 +11,13 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - DONE: Gochara house formula, Sade Sati/Dhaiya classification (FR-502, FR-503, FR-509 partial; AC-501, AC-509)
 - DONE: SVG renderer per CR-3/CR-4 (FR-701, FR-702; AC-701)
 
-## Lane 2: Ephemeris (M1) - BLOCKED on D-05 / D-16
-- NEXT after decision: EphemerisPort adapter, ayanamsa and node config, deltaT, speed/retrograde, combustion (FR-301..312)
-- NEXT: golden fixtures from Horizons / Swiss Ephemeris (AC-302, AC-304, AC-F1)
-- NEXT: Bhava systems, Ascendant, D1 from real positions (FR-308, FR-354)
+## Lane 2: Ephemeris (M1) - UNBLOCKED, free route chosen (D-16)
+- DONE: EphemerisPort v0.2.0, Skyfield adapter: sidereal longitude and speed for Sun to Saturn, mean and osculating node, Ketu, Lahiri ayanamsa, deltaT, Ascendant, range guard, fail-fast on missing kernel (FR-301 partial, FR-302..304, FR-307, FR-311; sanity tests only)
+- NEXT: ayanamsas Raman, KP, Fagan-Bradley, True Chitrapaksha (FR-301)
+- NEXT: DE440/DE441 kernel for 1800-2100 range; centre-of-body outer planets (D-05 limits)
+- NEXT: golden fixtures from Horizons / Swiss Ephemeris (AC-302, AC-304, AC-F1) - needs outputs generated outside this sandbox
+- NEXT: combustion and dignity markers (FR-305, FR-306), Bhava systems (FR-308, FR-354), deltaT uncertainty (FR-114)
+- NEXT: a chart service that joins adapter output to charts (D1/Chandra/D9 from real positions)
 
 ## Lane 3: Time uncertainty (M1)
 - NEXT: root-finding on the window, STABLE/VARIABLE/SUPPRESSED (FR-201..210); needs Lane 2

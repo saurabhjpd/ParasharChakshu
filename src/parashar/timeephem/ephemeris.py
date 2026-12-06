@@ -1,0 +1,208 @@
+"""Skyfield + JPL kernel adapter implementing EphemerisPort (decisions D-05, D-16).
+
+Free route: Skyfield (MIT) and JPL planetary kernels. No AGPL dependency.
+The kernel path is injectable; the dev/CI default is DE421 (about 1900-2053). Production should
+point at DE440/DE441 to cover 1800-2100 (spec FR-101). Out-of-range requests raise.
+"""
+
+from __future__ import annotations
+
+import math
+import os
+from pathlib import Path
+from typing import Any
+
+from skyfield import nutationlib
+from skyfield.api import Loader, load_file
+from skyfield.jpllib import SpiceKernel
+
+from parashar.contracts.ports import BodyPosition, EphemerisConfig
+
+_SPEED_H = 0.01  # days, central difference half-step
+
+# Ayanamsa table: (epoch JD, mean ayanamsa in degrees at epoch). Lahiri follows the Swiss
+# Ephemeris definition (23.250182778 at 1956-09-22, minus nutation 0.004658035 to make it mean).
+_AYANAMSAS: dict[str, tuple[float, float]] = {
+    "LAHIRI": (2435553.5, 23.250182778 - 0.004658035),
+}
+
+
+class EphemerisMissing(RuntimeError):
+    """Kernel file absent: refuse to start, never fall back silently (FR-311)."""
+
+
+class EphemerisRangeError(ValueError):
+    code = "EPHEMERIS_RANGE"
+
+
+class UnsupportedAyanamsa(ValueError):
+    code = "AYANAMSA_UNSUPPORTED"
+
+
+def default_kernel_path() -> Path:
+    try:
+        import skyfield_data
+    except ImportError as exc:
+        raise EphemerisMissing("no kernel path given and skyfield-data is not installed") from exc
+    return Path(os.path.dirname(skyfield_data.__file__)) / "data" / "de421.bsp"
+
+
+def _precession_arcsec(t_centuries: float) -> float:
+    """General precession in longitude from J2000 (IAU 1976), arcseconds."""
+    t = t_centuries
+    return 5029.0966 * t + 1.11113 * t * t - 0.000006 * t**3
+
+
+def mean_node_longitude(jd_tt: float) -> float:
+    """Mean ascending node of the Moon, mean equinox of date, degrees (Meeus ch. 47)."""
+    t = (jd_tt - 2451545.0) / 36525.0
+    om = 125.0445479 - 1934.1362891 * t + 0.0020754 * t**2 + t**3 / 467441 - t**4 / 60616000
+    return om % 360.0
+
+
+class SkyfieldEphemeris:
+    BODIES = ("SU", "MO", "ME", "VE", "MA", "JU", "SA")
+
+    def __init__(self, kernel_path: str | os.PathLike[str] | None = None) -> None:
+        path = Path(kernel_path) if kernel_path else default_kernel_path()
+        if not path.is_file():
+            raise EphemerisMissing(f"ephemeris kernel not found: {path}")
+        self.kernel_path = path
+        self._kernel: SpiceKernel = load_file(str(path))
+        self._ts = Loader(str(path.parent), verbose=False).timescale()
+        segs = self._kernel.spk.segments
+        self.jd_min = max(s.start_jd for s in segs)
+        self.jd_max = min(s.end_jd for s in segs)
+        self._earth = self._kernel["earth"]
+        names = {n for _, ns in self._kernel.names().items() for n in ns}
+
+        def pick(planet: str) -> Any:
+            return self._kernel[planet if planet.upper() in names else f"{planet} barycenter"]
+
+        self._bodies = {
+            "SU": self._kernel["sun"],
+            "MO": self._kernel["moon"],
+            "ME": pick("mercury"),
+            "VE": pick("venus"),
+            "MA": pick("mars"),
+            "JU": pick("jupiter"),
+            "SA": pick("saturn"),
+        }
+
+    # -- helpers -----------------------------------------------------------------------
+    def _guard(self, jd_ut: float) -> None:
+        if not (self.jd_min + 1 <= jd_ut <= self.jd_max - 1):
+            raise EphemerisRangeError(
+                f"JD {jd_ut} outside kernel coverage [{self.jd_min}, {self.jd_max}]"
+            )
+
+    def _time(self, jd_ut: float) -> Any:
+        self._guard(jd_ut)
+        return self._ts.ut1_jd(jd_ut)
+
+    def delta_t(self, jd_ut: float) -> float:
+        return float(self._ts.ut1_jd(jd_ut).delta_t)
+
+    def ayanamsa_value(self, jd_ut: float, config: EphemerisConfig) -> float:
+        """Ayanamsa in degrees as subtracted from true-of-date tropical longitude."""
+        if config.ayanamsa not in _AYANAMSAS:
+            raise UnsupportedAyanamsa(config.ayanamsa)
+        t = self._time(jd_ut)
+        return self._ayanamsa_at(t, config)
+
+    def _ayanamsa_at(self, t: Any, config: EphemerisConfig) -> float:
+        if config.ayanamsa not in _AYANAMSAS:
+            raise UnsupportedAyanamsa(config.ayanamsa)
+        t0, a0 = _AYANAMSAS[config.ayanamsa]
+        cent = (float(t.tt) - 2451545.0) / 36525.0
+        cent0 = (t0 - 2451545.0) / 36525.0
+        mean = a0 + (_precession_arcsec(cent) - _precession_arcsec(cent0)) / 3600.0
+        if config.ayanamsa_includes_nutation:
+            dpsi = float(nutationlib.iau2000b_radians(t)[0])
+            mean += math.degrees(dpsi)
+        return mean
+
+    def _tropical_lon(self, body: Any, t: Any) -> Any:
+        app = self._earth.at(t).observe(body).apparent()
+        return app.ecliptic_latlon(epoch="date")
+
+    # -- port --------------------------------------------------------------------------
+    def positions(self, jd_ut: float, config: EphemerisConfig) -> list[BodyPosition]:
+        self._guard(jd_ut - _SPEED_H)
+        self._guard(jd_ut + _SPEED_H)
+        ts = self._ts
+        t3 = ts.ut1_jd([jd_ut - _SPEED_H, jd_ut, jd_ut + _SPEED_H])
+        ay = [
+            self._ayanamsa_at(ts.ut1_jd(j), config)
+            for j in (jd_ut - _SPEED_H, jd_ut, jd_ut + _SPEED_H)
+        ]
+        out: list[BodyPosition] = []
+        for pid in self.BODIES:
+            lon = self._tropical_lon(self._bodies[pid], t3)[1].degrees
+            sid = [(float(lon[i]) - ay[i]) % 360.0 for i in range(3)]
+            out.append(BodyPosition(pid, sid[1], _speed(sid)))
+        rahu = self._rahu(jd_ut, config, ay)
+        out.append(rahu)
+        ketu_lon = (rahu.longitude + 180.0) % 360.0
+        out.append(BodyPosition("KE", ketu_lon, rahu.speed))  # FR-307
+        return out
+
+    def _rahu(self, jd_ut: float, config: EphemerisConfig, ay: list[float]) -> BodyPosition:
+        if config.node == "MEAN":
+            vals = []
+            for j, a in zip((jd_ut - _SPEED_H, jd_ut, jd_ut + _SPEED_H), ay, strict=True):
+                vals.append((mean_node_longitude(float(self._ts.ut1_jd(j).tt)) - a) % 360.0)
+            return BodyPosition("RA", vals[1], _speed(vals))
+        if config.node == "TRUE":
+            vals = [
+                (self._osculating_node(j) - a) % 360.0
+                for j, a in zip((jd_ut - _SPEED_H, jd_ut, jd_ut + _SPEED_H), ay, strict=True)
+            ]
+            return BodyPosition("RA", vals[1], _speed(vals))
+        raise ValueError(f"node must be MEAN or TRUE, got {config.node!r}")
+
+    def _osculating_node(self, jd_ut: float) -> float:
+        """Osculating ascending node of the Moon's geocentric orbit (ecliptic of date)."""
+        d = 0.01
+        t_mid = self._ts.ut1_jd(jd_ut)
+        vecs = []
+        for j in (jd_ut - d, jd_ut + d):
+            t = self._ts.ut1_jd(j)
+            lat, lon, dist = (
+                self._earth.at(t).observe(self._bodies["MO"]).ecliptic_latlon(epoch=t_mid)
+            )
+            la, lo = lat.radians, lon.radians
+            vecs.append(
+                (
+                    dist.au * math.cos(la) * math.cos(lo),
+                    dist.au * math.cos(la) * math.sin(lo),
+                    dist.au * math.sin(la),
+                )
+            )
+        (x0, y0, z0), (x1, y1, z1) = vecs
+        pos = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)
+        vel = ((x1 - x0) / (2 * d), (y1 - y0) / (2 * d), (z1 - z0) / (2 * d))
+        hx = pos[1] * vel[2] - pos[2] * vel[1]
+        hy = pos[2] * vel[0] - pos[0] * vel[2]
+        return math.degrees(math.atan2(hx, -hy)) % 360.0
+
+    def ascendant(
+        self, jd_ut: float, lat: float, lon_east: float, config: EphemerisConfig
+    ) -> float:
+        t = self._time(jd_ut)
+        ramc = math.radians((float(t.gast) * 15.0 + lon_east) % 360.0)
+        dpsi_deps = nutationlib.iau2000b_radians(t)
+        eps = math.radians(float(nutationlib.mean_obliquity(t.tdb)) / 3600.0) + float(dpsi_deps[1])
+        phi = math.radians(lat)
+        lam = math.degrees(
+            math.atan2(
+                math.cos(ramc), -(math.sin(ramc) * math.cos(eps) + math.tan(phi) * math.sin(eps))
+            )
+        )
+        return (lam - self._ayanamsa_at(t, config)) % 360.0
+
+
+def _speed(sid: list[float]) -> float:
+    """Signed central-difference speed in deg/day with wrap handling."""
+    diff = (sid[2] - sid[0] + 180.0) % 360.0 - 180.0
+    return diff / (2 * _SPEED_H)

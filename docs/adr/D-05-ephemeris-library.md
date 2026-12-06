@@ -1,7 +1,13 @@
-# ADR D-05: ephemeris-library
+# ADR D-05: ephemeris library
 
-Status: OPEN
+Status: DECIDED, date 2026-12-06 (follows D-16)
 
-Default proposed: pyswisseph with data files, Skyfield as oracle
+Decision: Skyfield + JPL kernel behind `EphemerisPort` (`src/parashar/timeephem/ephemeris.py`).
 
-See spec section 4 (docs/kundali-requirements-spec.md). Record the final decision, owner and date here.
+Known limits, tracked in BACKLOG.md:
+- Dev/CI kernel is DE421 (about 1899-07 to 2053-10). The spec range 1800-2100 needs DE440/DE441;
+  the adapter takes any kernel path and raises `EphemerisRangeError` outside coverage.
+- Outer planets use system barycenters in DE421; the offset from the planet centre can reach
+  about 0.1 arcsec for Jupiter. NFR-101 may need a centre-of-body kernel or a documented tolerance.
+- Only the Lahiri ayanamsa is implemented; other ayanamsas raise `UnsupportedAyanamsa`.
+- DeltaT uncertainty (FR-114) is not yet reported.
