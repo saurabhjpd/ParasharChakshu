@@ -28,7 +28,9 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - NEXT: lookup tables (FR-355), Tithi/Yoga/Karana/Vara and end instants (FR-356..358); needs Lane 2
 
 ## Lane 5: Forecast engine (M2)
-- NEXT: scanner with Moon-speed-safe bracketing, ingress/station/degree/return events, fingerprint (FR-501..517); needs Lane 2
+- DONE: scanner for sign ingress (incl. retrograde re-entry) and stations, bisection to 0.01 s, houses from natal Lagna and Moon; verified against a 1-minute brute force on two 45-day windows (FR-504, FR-505, FR-511, FR-512 partial; AC-511 partial)
+- NEXT: performance: a 1-year all-body scan takes about 13 s locally against the NFR-303 target (p95 4 s); vectorise bisection or cache the timescale
+- NEXT: degree-hit / natal conjunction events, returns, aspects, Sade Sati intervals, double transit (FR-506..510), event record fields, uncertainty and fingerprint (FR-513..515), async windows (FR-516)
 
 ## Lane 6: Knowledge Bank (M2) - content needs D-09
 - DONE: schema, fact registry, declarative conditions, bilingual templates, provenance, policy lint, conflict resolution, grounding, audit trail (FR-601..609, FR-610..612 partial; AC-601, AC-604, AC-606, AC-607, AC-610; rules in tests are synthetic fixtures)

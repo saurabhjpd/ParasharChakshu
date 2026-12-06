@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import math
 import os
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from skyfield import nutationlib
 from skyfield.api import Loader, load_file
 from skyfield.jpllib import SpiceKernel
@@ -47,13 +49,13 @@ def default_kernel_path() -> Path:
     return Path(os.path.dirname(skyfield_data.__file__)) / "data" / "de421.bsp"
 
 
-def _precession_arcsec(t_centuries: float) -> float:
+def _precession_arcsec(t_centuries: Any) -> Any:
     """General precession in longitude from J2000 (IAU 1976), arcseconds."""
     t = t_centuries
     return 5029.0966 * t + 1.11113 * t * t - 0.000006 * t**3
 
 
-def mean_node_longitude(jd_tt: float) -> float:
+def mean_node_longitude(jd_tt: Any) -> Any:
     """Mean ascending node of the Moon, mean equinox of date, degrees (Meeus ch. 47)."""
     t = (jd_tt - 2451545.0) / 36525.0
     om = 125.0445479 - 1934.1362891 * t + 0.0020754 * t**2 + t**3 / 467441 - t**4 / 60616000
@@ -120,11 +122,53 @@ class SkyfieldEphemeris:
         if config.ayanamsa_includes_nutation:
             dpsi = float(nutationlib.iau2000b_radians(t)[0])
             mean += math.degrees(dpsi)
-        return mean
+        return float(mean)
 
     def _tropical_lon(self, body: Any, t: Any) -> Any:
         app = self._earth.at(t).observe(body).apparent()
         return app.ecliptic_latlon(epoch="date")
+
+    def _ayanamsa_vec(self, t: Any, config: EphemerisConfig) -> Any:
+        if config.ayanamsa not in _AYANAMSAS:
+            raise UnsupportedAyanamsa(config.ayanamsa)
+        t0, a0 = _AYANAMSAS[config.ayanamsa]
+        cent = (np.asarray(t.tt) - 2451545.0) / 36525.0
+        cent0 = (t0 - 2451545.0) / 36525.0
+        mean: Any = a0 + (_precession_arcsec(cent) - _precession_arcsec(cent0)) / 3600.0
+        if config.ayanamsa_includes_nutation:
+            mean = mean + np.degrees(np.asarray(nutationlib.iau2000b_radians(t)[0]))
+        return mean
+
+    def longitudes(
+        self, jd_ut: Sequence[float], config: EphemerisConfig, bodies: Sequence[str]
+    ) -> dict[str, list[float]]:
+        """Vectorised sidereal longitudes for scanning (FR-511). One timescale call per request."""
+        arr = np.asarray(jd_ut, dtype=float)
+        self._guard(float(arr.min()))
+        self._guard(float(arr.max()))
+        t = self._ts.ut1_jd(arr)
+        ay = self._ayanamsa_vec(t, config)
+        out: dict[str, list[float]] = {}
+        for b in bodies:
+            if b in self._bodies:
+                lon = np.asarray(self._tropical_lon(self._bodies[b], t)[1].degrees)
+                out[b] = ((lon - ay) % 360.0).tolist()
+            elif b in ("RA", "KE"):
+                if config.node == "MEAN":
+                    rahu = (np.asarray(mean_node_longitude(np.asarray(t.tt))) - ay) % 360.0
+                elif config.node == "TRUE":
+                    rahu = np.array(
+                        [
+                            (self._osculating_node(float(j)) - a) % 360.0
+                            for j, a in zip(arr, ay, strict=True)
+                        ]
+                    )
+                else:
+                    raise ValueError(f"node must be MEAN or TRUE, got {config.node!r}")
+                out[b] = (rahu if b == "RA" else (rahu + 180.0) % 360.0).tolist()
+            else:
+                raise ValueError(f"unknown body {b!r}")
+        return out
 
     # -- port --------------------------------------------------------------------------
     def positions(self, jd_ut: float, config: EphemerisConfig) -> list[BodyPosition]:
