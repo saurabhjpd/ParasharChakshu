@@ -76,6 +76,24 @@ def main(argv: list[str] | None = None) -> None:
             row.append(f"{cell.rashi:>2} {','.join(cell.planets) or '-'}".ljust(16))
         print(f"H{h + 1:<3}", " | ".join(row))
     moon = next(p for p in k.planets if p["id"] == "MO")
+    print("\nBhava Chalit (planets whose bhava differs from whole-sign house):")
+    shifted = [p for p in k.planets if p["house_whole"] != p["house_chalit"]]
+    for p in shifted:
+        print(f"  {p['id']}: whole-sign H{p['house_whole']} -> chalit H{p['house_chalit']}")
+    if not shifted:
+        print("  none")
+    pc = k.panchang
+    print("\nPanchang (UTC):")
+    vara = pc["vara"]
+    print(f"  Vara      {vara.get('name', {}).get('en', vara)}")
+    for key in ("tithi", "nakshatra", "yoga", "karana"):
+        e = pc[key]
+        extra = f" ({e['paksha']})" if key == "tithi" else ""
+        print(
+            f"  {key.title():<9} {e['number']:>2} {e['name']['en']}{extra}  {e['start_utc']} -> {e['end_utc']}"
+        )
+    av = k.avakhada
+    print("\nAvakhada: " + ", ".join(f"{key} {v['en']}" for key, v in av.items()))
     print(f"\nNaam-akshar for Moon pada: {k.naam_akshar['en']} / {k.naam_akshar['hi']}")
     if a.name:
         ok = name_matches(a.name, moon["nakshatra"], moon["pada"])

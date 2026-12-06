@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from skyfield import nutationlib
-from skyfield.api import Loader, load_file
+from skyfield import almanac, nutationlib
+from skyfield.api import Loader, load_file, wgs84
 from skyfield.jpllib import SpiceKernel
 
 from parashar.contracts.ports import BodyPosition, EphemerisConfig
@@ -244,6 +244,29 @@ class SkyfieldEphemeris:
             )
         )
         return (lam - self._ayanamsa_at(t, config)) % 360.0
+
+    def midheaven(self, jd_ut: float, lon_east: float, config: EphemerisConfig) -> float:
+        """Sidereal Medium Coeli (MC) longitude in degrees."""
+        t = self._time(jd_ut)
+        ramc = math.radians((float(t.gast) * 15.0 + lon_east) % 360.0)
+        dpsi_deps = nutationlib.iau2000b_radians(t)
+        eps = math.radians(float(nutationlib.mean_obliquity(t.tdb)) / 3600.0) + float(dpsi_deps[1])
+        lam = math.degrees(math.atan2(math.sin(ramc), math.cos(ramc) * math.cos(eps)))
+        return (lam - self._ayanamsa_at(t, config)) % 360.0
+
+    def sun_rise_set(
+        self, jd_start: float, jd_end: float, lat: float, lon_east: float
+    ) -> list[tuple[float, str]]:
+        """Sunrise and sunset instants (JD UT) in a window; standard refraction, upper limb."""
+        self._guard(jd_start)
+        self._guard(jd_end)
+        topos = wgs84.latlon(lat, lon_east)
+        f = almanac.sunrise_sunset(self._kernel, topos)
+        times, events = almanac.find_discrete(self._ts.ut1_jd(jd_start), self._ts.ut1_jd(jd_end), f)
+        return [
+            (float(t.ut1), "rise" if int(e) == 1 else "set")
+            for t, e in zip(times, events, strict=True)
+        ]
 
 
 def _speed(sid: list[float]) -> float:

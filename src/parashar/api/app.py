@@ -124,6 +124,8 @@ def create_app(eph: EphemerisPort | None = None) -> FastAPI:
             }
         return {
             "naam_akshar": k.naam_akshar,
+            "panchang": k.panchang,
+            "avakhada": k.avakhada,
             "name_check": name_check,
             "manifest": k.manifest,
             "lagna": k.lagna,
@@ -139,7 +141,7 @@ def create_app(eph: EphemerisPort | None = None) -> FastAPI:
     @app.post("/v1/kundali/chart.svg")
     def chart_svg(
         req: BirthRequest,
-        chart: Literal["D1", "CHANDRA", "D9"] = "D1",
+        chart: Literal["D1", "CHANDRA", "D9", "CHALIT"] = "D1",
         lang: Literal["en", "hi"] = "en",
         devanagari_digits: bool = Query(default=False),
     ) -> Response:

@@ -24,8 +24,12 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - NEXT: root-finding on the window, STABLE/VARIABLE/SUPPRESSED (FR-201..210); needs Lane 2
 
 ## Lane 4: Panchang and Avakhada (M1)
-- DONE: Naam-akshar table (assumed, needs Astro SME review) and name validation (FR-355 part); CLI validation report `python -m parashar.api.cli`
-- NEXT: lookup tables (FR-355), Tithi/Yoga/Karana/Vara and end instants (FR-356..358); needs Lane 2
+- DONE: Vara (sunrise-based), Tithi, Nakshatra, Yoga, Karana with start/end instants to 1 s, sunrise/sunset, polar NOT_DEFINED (FR-356..358, FR-115 partial; AC-356 consistency tests only, no Panchang oracle yet)
+- DONE: Bhava Chalit (Sripati) from Ascendant and MC, Chalit chart and per-planet house shifts (FR-308 partial, FR-354)
+- DONE: Avakhada (rashi, lord, varna, vashya, yoni, gana, nadi, tatva) from versioned tables, ASSUMED pending Astro SME review (FR-355 partial; Paya, Yunja, Naam-akshar present only as syllable)
+- DONE: Naam-akshar table and name validation; CLI validation report `python -m parashar.api.cli`
+- NEXT: Equal and Placidus Bhava options; Paya and Yunja; Panchang golden fixtures from Rashtriya Panchang (AC-356)
+- NEXT: test-suite runtime (about 2 min) because every chart computes Panchang; add lazy Panchang or shared fixtures
 
 ## Lane 5: Forecast engine (M2)
 - DONE: scanner for sign ingress (incl. retrograde re-entry) and stations, bisection to 0.01 s, houses from natal Lagna and Moon; verified against a 1-minute brute force on two 45-day windows (FR-504, FR-505, FR-511, FR-512 partial; AC-511 partial)

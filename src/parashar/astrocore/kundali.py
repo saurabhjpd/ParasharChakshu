@@ -12,6 +12,8 @@ from datetime import datetime
 from fractions import Fraction
 from typing import Any
 
+from parashar.astrocore.avakhada import avakhada
+from parashar.astrocore.bhava import build_chalit, chalit_house, sripati_madhyas
 from parashar.astrocore.charts import Chart, build_chandra, build_d1, build_d9
 from parashar.astrocore.dasha import (
     YEAR_DAYS_360,
@@ -24,6 +26,7 @@ from parashar.astrocore.dasha import (
 )
 from parashar.astrocore.markers import markers_for
 from parashar.astrocore.naamakshar import syllable_for
+from parashar.astrocore.panchang import compute_panchang
 from parashar.astrocore.positions import classify, format_dms
 from parashar.contracts.ports import PORTS_VERSION, EphemerisConfig, EphemerisPort
 from parashar.contracts.zodiac import NAKSHATRAS, SIGNS
@@ -67,6 +70,9 @@ class Kundali:
     dasha: DashaResult
     birth_utc: datetime
     naam_akshar: dict[str, str]
+    panchang: dict[str, Any]
+    avakhada: dict[str, Any]
+    chalit_madhyas: list[float]
 
 
 def _resolve(inp: BirthInput) -> ResolvedTime:
@@ -107,6 +113,8 @@ def compute_kundali(
 
     positions = {p.body: p for p in eph.positions(jd_ut, cfg)}
     asc_lon = eph.ascendant(jd_ut, inp.latitude, inp.longitude, cfg)
+    mc_lon = eph.midheaven(jd_ut, inp.longitude, cfg)
+    madhyas = sripati_madhyas(asc_lon, mc_lon)
     sun_lon = positions["SU"].longitude
 
     planets: list[dict[str, Any]] = []
@@ -129,6 +137,8 @@ def compute_kundali(
                 "combust": m.combust,
                 "dignity": m.dignity,
                 "vargottama": m.vargottama,
+                "house_whole": (place.sign - classify(asc_lon).sign) % 12 + 1,
+                "house_chalit": chalit_house(p.longitude, madhyas),
             }
         )
     asc_place = classify(asc_lon)
@@ -146,6 +156,7 @@ def compute_kundali(
         "D1": build_d1(asc_lon, lons),
         "CHANDRA": build_chandra(lons),
         "D9": build_d9(asc_lon, lons),
+        "CHALIT": build_chalit(madhyas, {**lons, "AS": asc_lon}),
     }
     dasha = build_dasha(lons["MO"], YEAR_LENGTHS[inp.year_length])
 
@@ -184,7 +195,21 @@ def compute_kundali(
     manifest = {**manifest_core, "fingerprint": fingerprint(manifest_core)}
     moon = classify(lons["MO"])
     en, hi = syllable_for(moon.nakshatra, moon.pada)
-    return Kundali(manifest, planets, lagna, charts, dasha, resolved.utc, {"en": en, "hi": hi})
+    panchang = compute_panchang(
+        eph, cfg, jd_ut, inp.latitude, inp.longitude, int(resolved.offset_seconds)
+    )
+    return Kundali(
+        manifest,
+        planets,
+        lagna,
+        charts,
+        dasha,
+        resolved.utc,
+        {"en": en, "hi": hi},
+        panchang,
+        avakhada(lons["MO"]),
+        madhyas,
+    )
 
 
 def dasha_rows(k: Kundali) -> list[dict[str, Any]]:

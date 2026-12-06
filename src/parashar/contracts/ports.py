@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
-PORTS_VERSION = "0.3.0"
+PORTS_VERSION = "0.4.0"
 
 
 @dataclass(frozen=True)
@@ -39,6 +39,12 @@ class EphemerisPort(Protocol):
     def longitudes(
         self, jd_ut: Sequence[float], config: EphemerisConfig, bodies: Sequence[str]
     ) -> dict[str, list[float]]: ...
+
+    def midheaven(self, jd_ut: float, lon_east: float, config: EphemerisConfig) -> float: ...
+
+    def sun_rise_set(
+        self, jd_start: float, jd_end: float, lat: float, lon_east: float
+    ) -> list[tuple[float, str]]: ...
 
     def ayanamsa_value(self, jd_ut: float, config: EphemerisConfig) -> float: ...
 
