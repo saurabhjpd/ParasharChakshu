@@ -17,7 +17,7 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - NEXT: DE440/DE441 kernel for 1800-2100 range; centre-of-body outer planets (D-05 limits)
 - NEXT: golden fixtures from Horizons / Swiss Ephemeris (AC-302, AC-304, AC-F1) - needs outputs generated outside this sandbox
 - NEXT: combustion and dignity markers (FR-305, FR-306), Bhava systems (FR-308, FR-354), deltaT uncertainty (FR-114)
-- NEXT: a chart service that joins adapter output to charts (D1/Chandra/D9 from real positions)
+- DONE: birth-chart service joining adapter, markers, charts and Dasha; manifest + SHA-256 fingerprint (FR-304..306, NFR-201, NFR-204; AC-301, AC-305, AC-306)
 
 ## Lane 3: Time uncertainty (M1)
 - NEXT: root-finding on the window, STABLE/VARIABLE/SUPPRESSED (FR-201..210); needs Lane 2
@@ -33,4 +33,6 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - NEXT: curated rule content (blocked on D-09), YAML loading, Knowledge Bank release hashing, denylist finalization (R-03)
 
 ## Lane 7: API, UI, PDF (M2)
-- NEXT: FastAPI endpoints and OpenAPI contract (NFR-604), JSON export manifest (NFR-204), language toggle, PDF (FR-707, FR-708)
+- DONE: FastAPI app: POST /v1/kundali (JSON with manifest) and POST /v1/kundali/chart.svg; typed 422 errors for gap/overlap/range/ayanamsa (NFR-604 partial, FR-108, FR-109)
+- NEXT: OpenAPI contract tests and schema-diff gate, rate limiting (NFR-413), request logging without PII (NFR-406)
+- NEXT: geocoding and place search (D-10, FR-103), Hindi UI, language toggle without recompute (FR-710), PDF export (FR-707, FR-708)

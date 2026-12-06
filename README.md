@@ -18,6 +18,14 @@ pip install -e ".[dev]"
 ruff check src tests && ruff format --check src tests && mypy && lint-imports && pytest -q
 ```
 
+## Run the API
+```
+pip install -e ".[api]"
+uvicorn --factory parashar.api.app:create_app
+```
+POST `/v1/kundali` with local civil time, latitude, longitude and a zone (or manual offset / LMT).
+Limits: time mode EXACT only, Lahiri only, dates 1900-2053 with the bundled DE421 kernel.
+
 ## Branching
 `main` is protected by CI; work on `feat/<FR-id>-<slug>` branches and open PRs using the template.
 
