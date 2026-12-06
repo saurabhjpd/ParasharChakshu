@@ -23,6 +23,7 @@ from parashar.astrocore.dasha import (
     to_datetime,
 )
 from parashar.astrocore.markers import markers_for
+from parashar.astrocore.naamakshar import syllable_for
 from parashar.astrocore.positions import classify, format_dms
 from parashar.contracts.ports import PORTS_VERSION, EphemerisConfig, EphemerisPort
 from parashar.contracts.zodiac import NAKSHATRAS, SIGNS
@@ -65,6 +66,7 @@ class Kundali:
     charts: dict[str, Chart]
     dasha: DashaResult
     birth_utc: datetime
+    naam_akshar: dict[str, str]
 
 
 def _resolve(inp: BirthInput) -> ResolvedTime:
@@ -180,7 +182,9 @@ def compute_kundali(
         },
     }
     manifest = {**manifest_core, "fingerprint": fingerprint(manifest_core)}
-    return Kundali(manifest, planets, lagna, charts, dasha, resolved.utc)
+    moon = classify(lons["MO"])
+    en, hi = syllable_for(moon.nakshatra, moon.pada)
+    return Kundali(manifest, planets, lagna, charts, dasha, resolved.utc, {"en": en, "hi": hi})
 
 
 def dasha_rows(k: Kundali) -> list[dict[str, Any]]:

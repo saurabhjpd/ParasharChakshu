@@ -16,6 +16,7 @@ from parashar.astrocore.kundali import (
     compute_kundali,
     dasha_rows,
 )
+from parashar.astrocore.naamakshar import name_matches
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.timeephem.ephemeris import (
     EphemerisRangeError,
@@ -40,6 +41,9 @@ class BirthRequest(BaseModel):
     year_length: Literal["365.25", "365.2425", "360"] = "365.25"
     ayanamsa: str = "LAHIRI"
     node: Literal["MEAN", "TRUE"] = "MEAN"
+    name: str | None = Field(
+        default=None, max_length=100, description="Validation only; never stored"
+    )
 
     @field_validator("local")
     @classmethod
@@ -111,7 +115,16 @@ def create_app(eph: EphemerisPort | None = None) -> FastAPI:
     @app.post("/v1/kundali")
     def kundali(req: BirthRequest) -> dict[str, Any]:
         k = run(req)
+        moon = next(p for p in k.planets if p["id"] == "MO")
+        name_check = None
+        if req.name:
+            name_check = {
+                "expected_syllable": k.naam_akshar,
+                "matches": name_matches(req.name, moon["nakshatra"], moon["pada"]),
+            }
         return {
+            "naam_akshar": k.naam_akshar,
+            "name_check": name_check,
             "manifest": k.manifest,
             "lagna": k.lagna,
             "planets": k.planets,

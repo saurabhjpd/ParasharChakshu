@@ -20,9 +20,11 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - DONE: birth-chart service joining adapter, markers, charts and Dasha; manifest + SHA-256 fingerprint (FR-304..306, NFR-201, NFR-204; AC-301, AC-305, AC-306)
 
 ## Lane 3: Time uncertainty (M1)
+- DONE (interim): 1-minute sampled sensitivity scan for Lagna, D9 Lagna, Moon sign/nakshatra/pada, Naam-akshar and birth Dasha lord (astrocore/sensitivity.py); exact boundary instants still need root-finding (FR-205)
 - NEXT: root-finding on the window, STABLE/VARIABLE/SUPPRESSED (FR-201..210); needs Lane 2
 
 ## Lane 4: Panchang and Avakhada (M1)
+- DONE: Naam-akshar table (assumed, needs Astro SME review) and name validation (FR-355 part); CLI validation report `python -m parashar.api.cli`
 - NEXT: lookup tables (FR-355), Tithi/Yoga/Karana/Vara and end instants (FR-356..358); needs Lane 2
 
 ## Lane 5: Forecast engine (M2)

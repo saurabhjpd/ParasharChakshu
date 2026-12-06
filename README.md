@@ -26,6 +26,14 @@ uvicorn --factory parashar.api.app:create_app
 POST `/v1/kundali` with local civil time, latitude, longitude and a zone (or manual offset / LMT).
 Limits: time mode EXACT only, Lahiri only, dates 1900-2053 with the bundled DE421 kernel.
 
+## Validation report (CLI)
+```
+python -m parashar.api.cli --local 1990-05-15T10:30 --lat 28.6139 --lon 77.2090 \
+    --zone Asia/Kolkata --asof 2026-12-06 --name "Some Name" --rashi Dhanu
+```
+Prints positions, charts, Dasha, Gochara, name-syllable and rashi checks and a birth-time sensitivity scan.
+Nothing is stored. Do not commit real people's birth data to this repository.
+
 ## Branching
 `main` is protected by CI; work on `feat/<FR-id>-<slug>` branches and open PRs using the template.
 
