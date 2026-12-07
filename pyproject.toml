@@ -7,6 +7,7 @@ dependencies = ["tzdata"]
 
 [project.optional-dependencies]
 ephem = ["skyfield>=1.49", "jplephem", "skyfield-data"]
+oracle = ["pyswisseph"]
 api = ["fastapi", "uvicorn", "skyfield>=1.49", "jplephem", "skyfield-data"]
 dev = ["pytest", "ruff", "mypy", "import-linter", "skyfield>=1.49", "jplephem", "skyfield-data", "fastapi", "httpx"]
 
@@ -20,6 +21,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+markers = ["oracle: needs pyswisseph (AGPL, dev-only oracle)"]
 
 [tool.ruff]
 line-length = 100

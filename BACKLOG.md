@@ -13,6 +13,7 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 
 ## Lane 2: Ephemeris (M1) - UNBLOCKED, free route chosen (D-16)
 - DONE: EphemerisPort v0.2.0, Skyfield adapter: sidereal longitude and speed for Sun to Saturn, mean and osculating node, Ketu, Lahiri ayanamsa, deltaT, Ascendant, range guard, fail-fast on missing kernel (FR-301 partial, FR-302..304, FR-307, FR-311; sanity tests only)
+- DONE: independent validation against Swiss Ephemeris and PyJHora; fixed mean-node frame error and Lahiri precession/calibration; permanent oracle tests in tests/oracle (docs/VALIDATION.md; AC-302 partial, NFR-101..103 met against Moshier-level oracle)
 - NEXT: ayanamsas Raman, KP, Fagan-Bradley, True Chitrapaksha (FR-301)
 - NEXT: DE440/DE441 kernel for 1800-2100 range; centre-of-body outer planets (D-05 limits)
 - NEXT: golden fixtures from Horizons / Swiss Ephemeris (AC-302, AC-304, AC-F1) - needs outputs generated outside this sandbox

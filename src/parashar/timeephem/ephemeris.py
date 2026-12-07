@@ -25,7 +25,10 @@ _SPEED_H = 0.01  # days, central difference half-step
 # Ayanamsa table: (epoch JD, mean ayanamsa in degrees at epoch). Lahiri follows the Swiss
 # Ephemeris definition (23.250182778 at 1956-09-22, minus nutation 0.004658035 to make it mean).
 _AYANAMSAS: dict[str, tuple[float, float]] = {
-    "LAHIRI": (2435553.5, 23.250182778 - 0.004658035),
+    # Calibrated constant: +0.1304 arcsec reproduces Swiss Ephemeris 2.10.03 SIDM_LAHIRI to
+    # within 0.0003 arcsec over 1900-2050 (tests/oracle). Replace with the ICRC definition once
+    # the Astro SME confirms it (ADR D-01).
+    "LAHIRI": (2435553.5, 23.250182778 - 0.004658035 + 0.1304 / 3600.0),
 }
 
 
@@ -50,9 +53,15 @@ def default_kernel_path() -> Path:
 
 
 def _precession_arcsec(t_centuries: Any) -> Any:
-    """General precession in longitude from J2000 (IAU 1976), arcseconds."""
+    """General precession in longitude from J2000 (IAU 2006, Capitaine et al. 2003), arcseconds."""
     t = t_centuries
-    return 5029.0966 * t + 1.11113 * t * t - 0.000006 * t**3
+    return (
+        5028.796195 * t
+        + 1.1054348 * t**2
+        + 0.00007964 * t**3
+        - 0.000023857 * t**4
+        - 0.0000000383 * t**5
+    )
 
 
 def mean_node_longitude(jd_tt: Any) -> Any:
@@ -112,14 +121,15 @@ class SkyfieldEphemeris:
         t = self._time(jd_ut)
         return self._ayanamsa_at(t, config)
 
-    def _ayanamsa_at(self, t: Any, config: EphemerisConfig) -> float:
+    def _ayanamsa_at(self, t: Any, config: EphemerisConfig, nutation: bool | None = None) -> float:
         if config.ayanamsa not in _AYANAMSAS:
             raise UnsupportedAyanamsa(config.ayanamsa)
         t0, a0 = _AYANAMSAS[config.ayanamsa]
         cent = (float(t.tt) - 2451545.0) / 36525.0
         cent0 = (t0 - 2451545.0) / 36525.0
         mean = a0 + (_precession_arcsec(cent) - _precession_arcsec(cent0)) / 3600.0
-        if config.ayanamsa_includes_nutation:
+        use_nut = config.ayanamsa_includes_nutation if nutation is None else nutation
+        if use_nut:
             dpsi = float(nutationlib.iau2000b_radians(t)[0])
             mean += math.degrees(dpsi)
         return float(mean)
@@ -128,14 +138,15 @@ class SkyfieldEphemeris:
         app = self._earth.at(t).observe(body).apparent()
         return app.ecliptic_latlon(epoch="date")
 
-    def _ayanamsa_vec(self, t: Any, config: EphemerisConfig) -> Any:
+    def _ayanamsa_vec(self, t: Any, config: EphemerisConfig, nutation: bool | None = None) -> Any:
         if config.ayanamsa not in _AYANAMSAS:
             raise UnsupportedAyanamsa(config.ayanamsa)
         t0, a0 = _AYANAMSAS[config.ayanamsa]
         cent = (np.asarray(t.tt) - 2451545.0) / 36525.0
         cent0 = (t0 - 2451545.0) / 36525.0
         mean: Any = a0 + (_precession_arcsec(cent) - _precession_arcsec(cent0)) / 3600.0
-        if config.ayanamsa_includes_nutation:
+        use_nut = config.ayanamsa_includes_nutation if nutation is None else nutation
+        if use_nut:
             mean = mean + np.degrees(np.asarray(nutationlib.iau2000b_radians(t)[0]))
         return mean
 
@@ -155,7 +166,10 @@ class SkyfieldEphemeris:
                 out[b] = ((lon - ay) % 360.0).tolist()
             elif b in ("RA", "KE"):
                 if config.node == "MEAN":
-                    rahu = (np.asarray(mean_node_longitude(np.asarray(t.tt))) - ay) % 360.0
+                    ay_mean = self._ayanamsa_vec(
+                        t, config, nutation=False
+                    )  # mean node is in the mean frame
+                    rahu = (np.asarray(mean_node_longitude(np.asarray(t.tt))) - ay_mean) % 360.0
                 elif config.node == "TRUE":
                     rahu = np.array(
                         [
@@ -194,8 +208,10 @@ class SkyfieldEphemeris:
     def _rahu(self, jd_ut: float, config: EphemerisConfig, ay: list[float]) -> BodyPosition:
         if config.node == "MEAN":
             vals = []
-            for j, a in zip((jd_ut - _SPEED_H, jd_ut, jd_ut + _SPEED_H), ay, strict=True):
-                vals.append((mean_node_longitude(float(self._ts.ut1_jd(j).tt)) - a) % 360.0)
+            for j in (jd_ut - _SPEED_H, jd_ut, jd_ut + _SPEED_H):
+                tj = self._ts.ut1_jd(j)
+                a = self._ayanamsa_at(tj, config, nutation=False)  # mean node: mean frame
+                vals.append((mean_node_longitude(float(tj.tt)) - a) % 360.0)
             return BodyPosition("RA", vals[1], _speed(vals))
         if config.node == "TRUE":
             vals = [
