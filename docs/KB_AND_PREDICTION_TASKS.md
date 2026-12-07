@@ -222,3 +222,17 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 | KB-29 | Divisional Chart Rules (`D9`, `D10`, `D24`, `D7`, `D30` placements, Vargottama, and `D30` vulnerability qualifiers) | CUR, ENG | SHOULD | Bilingual varga rules with birth-time confidence gates |
 | KB-30 | Jaimini Rules (`AK`/Karakamsha, `AmK`/`A10`, `DK`, `UL` + 2nd from `UL`, `AL`, Argala) | CUR, ENG | SHOULD | Bilingual Jaimini rules integrated into `evaluate` |
 | KB-31 | Top-N Specificity Ranker (anti-flooding) & Golden-Chart Calibration (`20–50` diverse charts, Jaccard `< 0.50`) | ENG, CUR | MUST | Ranker emits top 8–12 non-redundant insights; CI gate passes |
+| KB-32 | **Laghu Parashari (*Jataka Chandrika*)** layer: functional benefic/malefic, Yogakaraka, and Dasha lordship rules | CUR, ENG | MUST | Dedicated rule set linked to `functional_nature()` |
+| KB-33 | **Core Parashari Multi-Text Expansion**: `Phaladeepika`, `Saravali` (incl. *Stri-Jataka*), `Brihat Jataka`, `Jataka Parijata`, `Sarvartha Chintamani`, `Uttara Kalamrita` | CUR, SME | MUST | Edition-pinned rules in `sources.json` + school precedence |
+| KB-34 | **Parallel Jaimini Engine** (`Jaimini Upadesha Sutras`): separate `Rashi Drishti` + `Chara Dasha` + `Arudha/UL` evaluator decoupled from Parashari `Graha Drishti` | ENG, SME | MUST | Independent Jaimini rule bank & non-conflated facts |
+| KB-35 | **Specialized Branches — Tajika & Muhurta**: `Tajika Neelakanthi` rules mapped to `varshaphal.py`; `Muhurta Chintamani` rules mapped to `muhurta.py` | CUR, ENG | SHOULD | Grounded Varshaphal & Muhurta statements |
+| KB-36 | **Prasna Marga** (Horary branch): deferred until Horary/Prasna product flow is introduced | PM, CUR | COULD | Separate horary endpoint + rule bank |
+
+### I1. Multi-Text Knowledge Architecture (4 Layers)
+
+| Layer | Classical Texts | Primary Scope |
+|---|---|---|
+| **1. Master Registry** | `sources.json` (all editions) | Verified Sanskrit verses, edition, chapter, verse, translation lineage |
+| **2. Core Parashari Natal** | `BPHS`, `Laghu Parashari`, `Phaladeepika`, `Saravali`, `Brihat Jataka`, `Jataka Parijata`, `Sarvartha Chintamani`, `Uttara Kalamrita` | Houses, planets, Vargas, Dashas, Yogas, Ashtakavarga, functional nature, Neecha Bhanga, Stri-Jataka |
+| **3. Parallel Jaimini** | `Jaimini Upadesha Sutras` | Chara Karakas (`AK`/`AmK`/`DK`), `AL`, `UL`, `Karakamsha`, `Rashi Drishti`, `Chara Dasha` |
+| **4. Specialized Engines** | `Tajika Neelakanthi`, `Muhurta Chintamani`, `Prasna Marga` | Varshaphal (annual), Muhurta (electional), Prasna (horary, deferred) |
