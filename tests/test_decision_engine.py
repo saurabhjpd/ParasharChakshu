@@ -99,3 +99,8 @@ def test_ui_exposes_ask_and_timeline_tabs() -> None:
     assert 'id="tab-ask"' in html
     assert 'id="tab-timeline"' in html
     assert "/v1/kundali/ask" in html
+    assert "renderAskResult" in html
+    assert "d.current_period?.md" in html
+    assert "w.ju_house" in html
+    assert "w.sav_total" not in html
+    assert "x.title" not in html

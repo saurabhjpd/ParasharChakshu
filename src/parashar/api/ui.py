@@ -617,8 +617,10 @@ function renderAll() {
   }
 
   const askEl = document.getElementById("tab-ask");
-  if (askEl && !askEl.dataset.init) {
-    askEl.dataset.init = "1";
+  if (askEl && askEl.dataset.lang !== LANG) {
+    const prevQ = document.getElementById("ask-input")?.value || "";
+    const prevIv = document.getElementById("ask-interval")?.value || "15";
+    askEl.dataset.lang = LANG;
     const presets = LANG === "hi" ? [
       "करियर परिवर्तन के लिए कौन सा समय अनुकूल है?",
       "विवाह और साझेदारी के योग कब प्रबल हैं?",
@@ -637,19 +639,75 @@ function renderAll() {
       <p class="muted">${LANG === "hi" ? "अपने जन्म-चक्र, वर्तमान दशा और गोचर के आधार पर प्रश्न पूछें।" : "Ask a life decision question grounded in your natal chart, active Dasha, and transits."}</p>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">${chips}</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-        <input id="ask-input" type="text" style="flex:1; min-width:240px;" placeholder="${LANG === "hi" ? "अपना प्रश्न लिखें..." : "Type your question..."}" />
+        <input id="ask-input" type="text" style="flex:1; min-width:240px;" value="${esc(prevQ)}" placeholder="${LANG === "hi" ? "अपना प्रश्न लिखें..." : "Type your question..."}" />
         <label style="font-size:12px;">${LANG === "hi" ? "समय अनिश्चितता:" : "Birth time ±:"}
           <select id="ask-interval" style="margin-left:4px;">
-            <option value="0">±0 min</option>
-            <option value="5">±5 min</option>
-            <option value="15" selected>±15 min</option>
-            <option value="30">±30 min</option>
+            <option value="0" ${prevIv === "0" ? "selected" : ""}>±0 min</option>
+            <option value="5" ${prevIv === "5" ? "selected" : ""}>±5 min</option>
+            <option value="15" ${prevIv === "15" ? "selected" : ""}>±15 min</option>
+            <option value="30" ${prevIv === "30" ? "selected" : ""}>±30 min</option>
           </select>
         </label>
         <button type="button" onclick="askQuestion()">${LANG === "hi" ? "विश्लेषण करें" : "Analyze Question"}</button>
       </div>
       <div id="ask-result"></div>`;
   }
+  if (window.ASK_DATA) {
+    renderAskResult(window.ASK_DATA);
+  }
+}
+
+function renderAskResult(d) {
+  const out = document.getElementById("ask-result");
+  if (!out || !d) return;
+  const domLabels = {
+    career: LANG === "hi" ? "करियर / कार्यक्षेत्र" : "Career",
+    relationships: LANG === "hi" ? "विवाह एवं रिश्ते" : "Relationships",
+    education: LANG === "hi" ? "शिक्षा एवं शोध" : "Education",
+    wealth: LANG === "hi" ? "धन एवं संपत्ति" : "Wealth",
+    health: LANG === "hi" ? "स्वास्थ्य" : "Health",
+  };
+  const btLabels = {
+    HIGH: LANG === "hi" ? "उच्च (HIGH)" : "HIGH",
+    MODERATE: LANG === "hi" ? "मध्यम (MODERATE)" : "MODERATE",
+    LOW: LANG === "hi" ? "कम (LOW)" : "LOW",
+  };
+  const fmtInd = x => {
+    const txt = typeof x.text === "object" ? (x.text?.[LANG] || x.text?.en || "") : (x.text || "");
+    const src = x.provenance?.source_text || x.provenance?.source_id || "";
+    const ref = x.provenance?.reference || (x.provenance?.chapter ? `Ch.${x.provenance.chapter}` : "");
+    const cite = [x.rule_id, src, ref].filter(Boolean).join(" · ");
+    return `<li>${esc(txt)} ${cite ? `<span class="muted">(${esc(cite)})</span>` : ""}</li>`;
+  };
+  const sup = (d.natal_indications?.supporting || []).map(fmtInd).join("") || "<li>-</li>";
+  const qual = (d.natal_indications?.qualifying || []).map(fmtInd).join("") || "<li>-</li>";
+  const wins = (d.timing_windows || []).map(w =>
+    `<tr><td><b>${fmtDigits(w.year)}</b></td><td>${esc(w.md || "-")} / ${esc(w.ad || "-")} / ${esc(w.pd || "-")}</td><td>H${fmtDigits(w.ju_house)} (BAV ${fmtDigits(w.ju_bav)})</td><td>H${fmtDigits(w.sa_house)} (BAV ${fmtDigits(w.sa_bav)})</td><td>${w.activated ? (LANG === "hi" ? "सक्रिय" : "Active") : (LANG === "hi" ? "गुरु सहायक" : "Jupiter +")}</td></tr>`
+  ).join("");
+  const cons = (d.practical_considerations?.[LANG] || d.practical_considerations?.en || []).map(c => `<li>${esc(c)}</li>`).join("");
+  const conf = d.confidence || {};
+  const pct = v => typeof v === "number" ? fmtDigits(Math.round(v * 100)) + "%" : "-";
+  out.innerHTML = `
+    <div class="card" style="margin-top:8px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+        <b>${LANG === "hi" ? "विषय:" : "Domain:"} ${esc(domLabels[d.domain] || d.domain)}</b>
+        <span>${LANG === "hi" ? "वर्तमान दशा:" : "Current Period:"} <b>${esc(d.current_period?.md || "-")} / ${esc(d.current_period?.ad || "-")} / ${esc(d.current_period?.pd || "-")}</b></span>
+        <span class="muted">${LANG === "hi" ? "जन्म-समय स्थिरता:" : "Birth-time reliability:"} ${esc(btLabels[d.birth_time_reliability] || d.birth_time_reliability || "-")}</span>
+      </div>
+      <p>${esc(d.summary?.[LANG] || d.summary?.en || "")}</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">
+        <div><h4>${LANG === "hi" ? "सहायक ज्योतिषीय संकेत" : "Supporting Natal Indications"}</h4><ul>${sup}</ul></div>
+        <div><h4>${LANG === "hi" ? "सावधानी / संतुलन कारक" : "Qualifying / Balancing Factors"}</h4><ul>${qual}</ul></div>
+      </div>
+      ${wins ? `<h4 style="margin-top:10px;">${LANG === "hi" ? "अनुकूल समय-खिड़कियाँ" : "Timing Windows"}</h4><table><thead><tr><th>${LANG === "hi" ? "वर्ष" : "Year"}</th><th>MD / AD / PD</th><th>${LANG === "hi" ? "गुरु" : "Jupiter"}</th><th>${LANG === "hi" ? "शनि" : "Saturn"}</th><th>${LANG === "hi" ? "स्थिति" : "Status"}</th></tr></thead><tbody>${wins}</tbody></table>` : ""}
+      <h4 style="margin-top:10px;">${LANG === "hi" ? "व्यावहारिक विचार बिंदु" : "Practical Considerations"}</h4><ul>${cons}</ul>
+      <p class="muted" style="margin-top:8px;">
+        ${LANG === "hi" ? "विश्वसनीयता:" : "Confidence:"}
+        ${LANG === "hi" ? "गणना" : "Calc"}=${pct(conf.calculation)} |
+        ${LANG === "hi" ? "जन्म-समय" : "Birth-time"}=${pct(conf.birth_time)} |
+        ${LANG === "hi" ? "साक्ष्य" : "Evidence"}=${pct(conf.interpretation_evidence)}
+      </p>
+    </div>`;
 }
 
 async function askQuestion(preset) {
@@ -676,33 +734,8 @@ async function askQuestion(preset) {
       out.innerHTML = `<div class="err">${esc(await res.text())}</div>`;
       return;
     }
-    const d = await res.json();
-    const sup = (d.natal_indications?.supporting || []).map(x => `<li><b>${esc(x.title)}</b> — ${esc(x.text)} <span class="muted">(${esc(x.citation || "")})</span></li>`).join("") || "<li>-</li>";
-    const qual = (d.natal_indications?.qualifying || []).map(x => `<li><b>${esc(x.title)}</b> — ${esc(x.text)}</li>`).join("") || "<li>-</li>";
-    const wins = (d.timing_windows || []).map(w => `<tr><td><b>${fmtDigits(w.year)}</b></td><td>${esc(w.dasha)}</td><td>${esc(w.jupiter)}</td><td>${esc(w.saturn)}</td><td>${fmtDigits(w.sav_total)}</td></tr>`).join("");
-    const cons = (d.practical_considerations?.[LANG] || d.practical_considerations?.en || []).map(c => `<li>${esc(c)}</li>`).join("");
-    const conf = d.confidence || {};
-    out.innerHTML = `
-      <div class="card" style="margin-top:8px;">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <b>${LANG === "hi" ? "विषय:" : "Domain:"} ${esc(d.domain)}</b>
-          <span>${LANG === "hi" ? "वर्तमान दशा:" : "Current Period:"} <b>${esc(d.current_period?.mahadasha || "-")} / ${esc(d.current_period?.antardasha || "-")} / ${esc(d.current_period?.pratyantardasha || "-")}</b></span>
-          <span class="muted">${LANG === "hi" ? "जन्म-समय स्थिरता:" : "Birth-time reliability:"} ${esc(d.birth_time_reliability?.rating || "-")}</span>
-        </div>
-        <p>${esc(d.summary?.[LANG] || d.summary?.en || "")}</p>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px;">
-          <div><h4>${LANG === "hi" ? "सहायक ज्योतिषीय संकेत" : "Supporting Natal Indications"}</h4><ul>${sup}</ul></div>
-          <div><h4>${LANG === "hi" ? "सावधानी / संतुलन कारक" : "Qualifying / Balancing Factors"}</h4><ul>${qual}</ul></div>
-        </div>
-        ${wins ? `<h4 style="margin-top:10px;">${LANG === "hi" ? "अनुकूल समय-खिड़कियाँ" : "Timing Windows"}</h4><table><thead><tr><th>${LANG === "hi" ? "वर्ष" : "Year"}</th><th>Dasha</th><th>${LANG === "hi" ? "गुरु" : "Jupiter"}</th><th>${LANG === "hi" ? "शनि" : "Saturn"}</th><th>SAV</th></tr></thead><tbody>${wins}</tbody></table>` : ""}
-        <h4 style="margin-top:10px;">${LANG === "hi" ? "व्यावहारिक विचार बिंदु" : "Practical Considerations"}</h4><ul>${cons}</ul>
-        <p class="muted" style="margin-top:8px;">
-          ${LANG === "hi" ? "विश्वसनीयता:" : "Confidence:"}
-          Calc=${esc(conf.calculation || "-")} |
-          Birth-time=${esc(conf.birth_time || "-")} |
-          Evidence=${esc(conf.interpretation_evidence || "-")}
-        </p>
-      </div>`;
+    window.ASK_DATA = await res.json();
+    renderAskResult(window.ASK_DATA);
   } catch (err) {
     if (out) out.innerHTML = `<div class="err">${esc(String(err))}</div>`;
   }
@@ -737,6 +770,7 @@ async function computeAll() {
   st.textContent = I18N[LANG].computing;
   FORECAST = null;
   UNCERTAINTY = null;
+  window.ASK_DATA = null;
   const body = JSON.stringify(payload());
   const hdr = { "Content-Type": "application/json" };
   try {
