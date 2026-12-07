@@ -1,0 +1,1703 @@
+[
+  {
+    "id": "R-PAT-0001",
+    "condition": {
+      "key": "patrika.lagna_group",
+      "op": "eq",
+      "value": "A"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Medium-to-tall stature, agile frame, and an upright, confident gait.",
+      "hi": "मध्यम से लंबा कद, फुर्तीला शरीर और चलते समय आत्मविश्वास भरी चाल की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_stature",
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 12.1–4",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "शारीरिक बनावट और कद",
+      "label_en": "Build & Stature"
+    }
+  },
+  {
+    "id": "R-PAT-0002",
+    "condition": {
+      "key": "patrika.lagna_group",
+      "op": "eq",
+      "value": "B"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Well-proportioned, slightly fuller frame with a calm, gentle gait.",
+      "hi": "सुडौल और भरा हुआ शरीर, सौम्य चाल तथा उम्र बढ़ने पर हल्का भारीपन आने की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_stature",
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 12.1–4",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "शारीरिक बनावट और कद",
+      "label_en": "Build & Stature"
+    }
+  },
+  {
+    "id": "R-PAT-0003",
+    "condition": {
+      "key": "patrika.lagna_group",
+      "op": "eq",
+      "value": "C"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Balanced, lean-to-medium build with quick, nimble movements.",
+      "hi": "संतुलित और छरहरा कद-काठी, तेज हलचल और चुस्त शरीर की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_stature",
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 12.1–4",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "शारीरिक बनावट और कद",
+      "label_en": "Build & Stature"
+    }
+  },
+  {
+    "id": "R-PAT-0004",
+    "condition": {
+      "key": "patrika.lagna_has_sa_ra",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Saturn or Rahu in Lagna leans toward a leaner, taller, or composed look.",
+      "hi": "लग्न में शनि या राहु होने से शरीर दुबला-पतला या लंबा और चेहरा शांत-गंभीर दिखने की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Saravali Ch. 10",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "शारीरिक प्रभाव",
+      "label_en": "Lagna Influence"
+    }
+  },
+  {
+    "id": "R-PAT-0005",
+    "condition": {
+      "key": "patrika.lagna_has_ju_ve",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Jupiter or Venus in Lagna adds fullness and natural grace.",
+      "hi": "लग्न में गुरु या शुक्र होने से शरीर स्वस्थ, सुडौल और आकर्षक रहने की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Saravali Ch. 10",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "शारीरिक प्रभाव",
+      "label_en": "Lagna Influence"
+    }
+  },
+  {
+    "id": "R-PAT-0006",
+    "condition": {
+      "key": "patrika.lagna_bright_aura",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Bright facial aura, fair-to-wheatish complexion, and expressive eyes.",
+      "hi": "चेहरे पर प्राकृतिक चमक, साफ़ या गेहुँआ-गौर रंग और प्रभावशाली आँखों की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 1,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3.12–20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0007",
+    "condition": {
+      "key": "patrika.lagna_serious_aura",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Wheatish to dusky attractive complexion, deep eyes, and a composed expression.",
+      "hi": "गेहुँआ या हल्का साँवला आकर्षक रंग, गहरी आँखें और चेहरे पर शांत-गंभीर भाव की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 2,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3.12–20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0008",
+    "condition": {
+      "all": [
+        {
+          "key": "patrika.lagna_bright_aura",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "key": "patrika.lagna_serious_aura",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Clear wheatish complexion, pleasant smile, and an approachable face.",
+      "hi": "साफ़ गेहुँआ रंग, सौम्य मुस्कान और मिलनसार चेहरे की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 3,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3.12–20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0009",
+    "condition": {
+      "key": "patrika.voice_challenged",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Speech may show occasional hesitation or rushing under pressure; speaking calmly in short sentences steadily improves clarity.",
+      "hi": "बोलते समय कभी-कभी शब्द अटकना, झिझक या मन की बात तुरंत न कह पाने की प्रवृत्ति हो सकती है; शांत होकर छोटे वाक्यों में बोलने से वाणी साफ होती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 1,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 13.1–6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
+  },
+  {
+    "id": "R-PAT-0010",
+    "condition": {
+      "key": "patrika.voice_eloquent",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Voice tends to be clear, pleasant, and persuasive, with a natural gift for explaining ideas.",
+      "hi": "आवाज़ मधुर, साफ और समझाने वाली रहने की प्रवृत्ति है; बातचीत से लोगों का दिल जीतने की अच्छी क्षमता दिखती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 2,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 13.1–6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
+  },
+  {
+    "id": "R-PAT-0011",
+    "condition": {
+      "all": [
+        {
+          "key": "patrika.voice_challenged",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "key": "patrika.voice_eloquent",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Voice is steady and measured; expressive when comfortable.",
+      "hi": "आवाज़ सामान्य और स्पष्ट रहने की प्रवृत्ति है; सहज माहौल में बढ़िया बातचीत होती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 3,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 13.1–6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
+  },
+  {
+    "id": "R-PAT-0012",
+    "condition": {
+      "key": "patrika.d3_lagna",
+      "op": "gte",
+      "value": 1
+    },
+    "slots": [
+      "patrika.d3_lagna"
+    ],
+    "templates": {
+      "en": "With D3 Drekkana Lagna in {patrika.d3_lagna}, natural marks near the face, neck, or shoulder are common; regular care of throat and eyes helps.",
+      "hi": "द्रेष्काण (D3) लग्न {patrika.d3_lagna} होने से चेहरे, गले या कंधे के पास कोई तिल या निशान होने की संभावना रहती है; गले, आँख और पाचन का ध्यान रखना लाभदायक रहता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 6.7–10",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "विशेष चिह्न व संवेदनशील अंग",
+      "label_en": "Body Marks & Care"
+    }
+  },
+  {
+    "id": "R-PAT-0013",
+    "condition": {
+      "key": "patrika.mother_support",
+      "op": "eq",
+      "value": "STRONG"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Mother tends to be affectionate, caring, and supportive, with strong emotional bonding.",
+      "hi": "माता का स्वभाव स्नेही, देखभाल करने वाला और सहयोगी रहने की प्रवृत्ति है; माता से अच्छा भावनात्मक सहारा मिलता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15.1–8",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "माता का स्वभाव और सुख",
+      "label_en": "Mother's Nature & Bond"
+    }
+  },
+  {
+    "id": "R-PAT-0014",
+    "condition": {
+      "key": "patrika.mother_support",
+      "op": "eq",
+      "value": "CARE"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Mother tends to be hardworking yet prone to worry; calm affection and regular wellness care bring her peace.",
+      "hi": "माता बहुत मेहनती और चिंता करने वाली हो सकती हैं; उनके स्वास्थ्य का बीच-बीच में ध्यान रखना और शांत व्यवहार उन्हें बड़ा सुकून देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15.1–8",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "माता का स्वभाव और सुख",
+      "label_en": "Mother's Nature & Bond"
+    }
+  },
+  {
+    "id": "R-PAT-0015",
+    "condition": {
+      "key": "patrika.mother_support",
+      "op": "eq",
+      "value": "BALANCED"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Mother tends to be practical and grounded; warm bond with occasional differences in viewpoint.",
+      "hi": "माता व्यावहारिक और परिवार को संभालने वाली रहती हैं; रिश्ते में प्रेम और कभी-कभी विचारों का अंतर दिख सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15.1–8",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "माता का स्वभाव और सुख",
+      "label_en": "Mother's Nature & Bond"
+    }
+  },
+  {
+    "id": "R-PAT-0016",
+    "condition": {
+      "key": "patrika.father_support",
+      "op": "eq",
+      "value": "STRONG"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Father tends to be disciplined, respected, and principled; his guidance supports long-term stability.",
+      "hi": "पिता अनुशासित, मेहनती और सम्मान पाने वाले रहने की प्रवृत्ति है; पिता का मार्गदर्शन जीवन की दिशा तय करने में काम आता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 20.1–6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "पिता का स्वभाव और सहयोग",
+      "label_en": "Father's Nature & Support"
+    }
+  },
+  {
+    "id": "R-PAT-0017",
+    "condition": {
+      "key": "patrika.father_support",
+      "op": "eq",
+      "value": "CARE"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Father may be busy, strict, or reserved, creating occasional early distance; respectful dialogue helps.",
+      "hi": "पिता अपने काम में व्यस्त, गंभीर या सख्त अनुशासन वाले हो सकते हैं; शुरुआती उम्र में बातचीत कम महसूस हो सकती है, सम्मानपूर्ण संवाद से रिश्ता मजबूत होता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 20.1–6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "पिता का स्वभाव और सहयोग",
+      "label_en": "Father's Nature & Support"
+    }
+  },
+  {
+    "id": "R-PAT-0018",
+    "condition": {
+      "key": "patrika.father_support",
+      "op": "eq",
+      "value": "BALANCED"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Father tends to be self-made and responsible; mutual understanding deepens steadily with age.",
+      "hi": "पिता अपने दम पर आगे बढ़ने वाले और जिम्मेदार रहते हैं; उम्र बढ़ने के साथ पिता से आपसी समझ बढ़ती जाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 20.1–6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "पिता का स्वभाव और सहयोग",
+      "label_en": "Father's Nature & Support"
+    }
+  },
+  {
+    "id": "R-PAT-0019",
+    "condition": {
+      "key": "patrika.parents_overall",
+      "op": "eq",
+      "value": "SUPPORTIVE"
+    },
+    "slots": [],
+    "templates": {
+      "en": "The native tends to bring responsibility and strong support to parents.",
+      "hi": "जातक के जन्म से घर में जिम्मेदारी बढ़ती है और जातक माता-पिता के लिए सहायक रहने की प्रवृत्ति रखता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15 & 20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "माता-पिता के लिए प्रभाव",
+      "label_en": "Overall Impact for Parents"
+    }
+  },
+  {
+    "id": "R-PAT-0020",
+    "condition": {
+      "key": "patrika.parents_overall",
+      "op": "eq",
+      "value": "ATTENTIVE"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Attentive care toward parents' wellness and open communication strengthens family harmony.",
+      "hi": "माता-पिता के स्वास्थ्य और आपसी संवाद पर नियमित ध्यान देने से परिवार में सुख-शांति बनी रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15 & 20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "parents",
+      "section_hi": "माता-पिता का सुख और संबंध",
+      "section_en": "Mother, Father & Parental Bond",
+      "label_hi": "माता-पिता के लिए प्रभाव",
+      "label_en": "Overall Impact for Parents"
+    }
+  },
+  {
+    "id": "R-PAT-0021",
+    "condition": {
+      "key": "patrika.younger_sib",
+      "op": "eq",
+      "value": "HARMONIOUS"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Warmth and mutual support with younger siblings; the native acts as a helpful guide.",
+      "hi": "छोटे भाई-बहन से स्नेह और अच्छा तालमेल रहने की प्रवृत्ति है; जातक उनके लिए मददगार साबित होता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 14.1–7",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "siblings",
+      "section_hi": "भाई-बहन, मित्र और परिवार",
+      "section_en": "Siblings, Friends & Family",
+      "label_hi": "छोटे भाई-बहन (शुभ/तनाव)",
+      "label_en": "Younger Siblings"
+    }
+  },
+  {
+    "id": "R-PAT-0022",
+    "condition": {
+      "key": "patrika.younger_sib",
+      "op": "eq",
+      "value": "COMPETITIVE"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Occasional rivalry, stubbornness, or distance with younger siblings is possible; patient communication keeps the bond healthy.",
+      "hi": "छोटे भाई-बहन के साथ कभी-कभी ज़िद, नोकझोंक या दूरी की प्रवृत्ति हो सकती है; आपसी बातचीत नरम रखने से रिश्ता मजबूत रहता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 14.1–7",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "siblings",
+      "section_hi": "भाई-बहन, मित्र और परिवार",
+      "section_en": "Siblings, Friends & Family",
+      "label_hi": "छोटे भाई-बहन (शुभ/तनाव)",
+      "label_en": "Younger Siblings"
+    }
+  },
+  {
+    "id": "R-PAT-0023",
+    "condition": {
+      "key": "patrika.younger_sib",
+      "op": "eq",
+      "value": "BALANCED"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Balanced relationship with younger siblings with reliable mutual support when needed.",
+      "hi": "छोटे भाई-बहन के साथ सामान्य और सहयोगी रिश्ता रहने की प्रवृत्ति है; ज़रूरत पड़ने पर एक-दूसरे के काम आते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 14.1–7",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "siblings",
+      "section_hi": "भाई-बहन, मित्र और परिवार",
+      "section_en": "Siblings, Friends & Family",
+      "label_hi": "छोटे भाई-बहन (शुभ/तनाव)",
+      "label_en": "Younger Siblings"
+    }
+  },
+  {
+    "id": "R-PAT-0024",
+    "condition": {
+      "key": "patrika.elder_sib",
+      "op": "eq",
+      "value": "SUPPORTIVE"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Elder siblings and close friends tend to provide reliable guidance and practical support.",
+      "hi": "बड़े भाई-बहन और अच्छे मित्र जीवन में बड़ा सहारा बनने की प्रवृत्ति रखते हैं; उनसे सही सलाह मिलती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 22.1–5",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "siblings",
+      "section_hi": "भाई-बहन, मित्र और परिवार",
+      "section_en": "Siblings, Friends & Family",
+      "label_hi": "बड़े भाई-बहन और मित्र",
+      "label_en": "Elder Siblings & Friends"
+    }
+  },
+  {
+    "id": "R-PAT-0025",
+    "condition": {
+      "key": "patrika.elder_sib",
+      "op": "eq",
+      "value": "SELF_RELIANT"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Self-reliance tends to bring steadier progress than depending heavily on elder siblings or peers.",
+      "hi": "बड़े भाई-बहन या मित्रों से अपेक्षा कम रखकर अपने दम पर आगे बढ़ना अधिक फलदायी रहने की प्रवृत्ति है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 22.1–5",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "siblings",
+      "section_hi": "भाई-बहन, मित्र और परिवार",
+      "section_en": "Siblings, Friends & Family",
+      "label_hi": "बड़े भाई-बहन और मित्र",
+      "label_en": "Elder Siblings & Friends"
+    }
+  },
+  {
+    "id": "R-PAT-0026",
+    "condition": {
+      "key": "patrika.h2_lord",
+      "op": "ne",
+      "value": ""
+    },
+    "slots": [
+      "patrika.h2_lord",
+      "patrika.h8_lord"
+    ],
+    "templates": {
+      "en": "Guided by 2nd lord {patrika.h2_lord} and 8th lord {patrika.h8_lord}, family life values tradition and steady boundaries with in-laws.",
+      "hi": "द्वितीयेष ({patrika.h2_lord}) और अष्टमेश ({patrika.h8_lord}) के अनुसार घर में पारंपरिक संस्कार तथा ससुराल पक्ष से मर्यादित संबंध रहने की प्रवृत्ति है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 13 & 19",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "siblings",
+      "section_hi": "भाई-बहन, मित्र और परिवार",
+      "section_en": "Siblings, Friends & Family",
+      "label_hi": "पारिवारिक माहौल व ससुराल",
+      "label_en": "Family & In-Laws"
+    }
+  },
+  {
+    "id": "R-PAT-0027",
+    "condition": {
+      "key": "patrika.childhood_restless",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Childhood mind runs fast, alternating between curiosity and daydreaming; fixed sleep and limited screens steady habits.",
+      "hi": "बचपन में मन बहुत तेज़ दौड़ता है — कभी बहुत उत्सुक, तो कभी अपने खयालों में खो जाना। तय समय पर सोने-जागने से आदतें सँवरती हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Phaladeepika Ch. 13",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "बचपन का स्वभाव और आदतें",
+      "label_en": "Childhood & Habits"
+    }
+  },
+  {
+    "id": "R-PAT-0028",
+    "condition": {
+      "key": "patrika.childhood_restless",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Naturally curious, sensitive, and clear about preferences; learns good habits quickly through encouragement.",
+      "hi": "बचपन से जिज्ञासु, संवेदनशील और अपनी पसंद-नापसंद को स्पष्ट रखने की प्रवृत्ति है; प्रोत्साहन से अच्छी आदतें जल्दी सीखते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Phaladeepika Ch. 13",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "बचपन का स्वभाव और आदतें",
+      "label_en": "Childhood & Habits"
+    }
+  },
+  {
+    "id": "R-PAT-0029",
+    "condition": {
+      "key": "patrika.strongest_planet",
+      "op": "in",
+      "value": [
+        "JU",
+        "VE",
+        "MO"
+      ]
+    },
+    "slots": [
+      "patrika.strongest_planet"
+    ],
+    "templates": {
+      "en": "Strongest planetary tone ({patrika.strongest_planet}) inclines toward sweet, wholesome, dairy-rich, and comforting meals.",
+      "hi": "प्रबल ग्रह ({patrika.strongest_planet}) के प्रभाव से मीठा, दूध-दही युक्त, सात्विक और स्वादिष्ट भोजन पसंद आने की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3 (Graha Rasa)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "खान-पान और स्वाद की पसंद",
+      "label_en": "Food & Taste Preference"
+    }
+  },
+  {
+    "id": "R-PAT-0030",
+    "condition": {
+      "key": "patrika.strongest_planet",
+      "op": "in",
+      "value": [
+        "SU",
+        "MA",
+        "ME",
+        "SA"
+      ]
+    },
+    "slots": [
+      "patrika.strongest_planet"
+    ],
+    "templates": {
+      "en": "Strongest planetary tone ({patrika.strongest_planet}) inclines toward warm, tangy, lightly spiced, or simple traditional meals.",
+      "hi": "प्रबल ग्रह ({patrika.strongest_planet}) के प्रभाव से गर्म, चटपटा, हल्का तीखा या सादा पारंपरिक भोजन पसंद आने की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3 (Graha Rasa)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "खान-पान और स्वाद की पसंद",
+      "label_en": "Food & Taste Preference"
+    }
+  },
+  {
+    "id": "R-PAT-0031",
+    "condition": {
+      "key": "patrika.study_distracted",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Rote memorization and long sitting can cause distraction; 20–25 minute study blocks, reading aloud, and writing notes work far better.",
+      "hi": "रटकर याद करने में परेशानी और पढ़ाई के बीच ध्यान भटकने की प्रवृत्ति हो सकती है; 20–25 मिनट के छोटे हिस्से बनाकर बोलकर व लिखकर पढ़ने से समझ तेज़ बढ़ती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 16 & 24",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "पढ़ाई की शैली और स्मरण शक्ति",
+      "label_en": "Learning & Memory"
+    }
+  },
+  {
+    "id": "R-PAT-0032",
+    "condition": {
+      "key": "patrika.study_distracted",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Grasping power and analytical thinking tend to be sound; regular practice masters tough subjects.",
+      "hi": "समझने की शक्ति और तर्क बुद्धि अच्छी रहने की प्रवृत्ति है; नियमित अभ्यास से कठिन विषय भी पकड़ में आ जाते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 16 & 24",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "पढ़ाई की शैली और स्मरण शक्ति",
+      "label_en": "Learning & Memory"
+    }
+  },
+  {
+    "id": "R-PAT-0033",
+    "condition": {
+      "key": "patrika.stream_tech",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Technology, practical skills, commerce, design, or operations/management fit well.",
+      "hi": "कंप्यूटर/तकनीक, व्यावहारिक कौशल, वाणिज्य (Commerce), डिज़ाइन या प्रबंधन से जुड़े विषय अधिक उपयुक्त रहते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 16 (D24)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "उपयुक्त विषय और क्षेत्र",
+      "label_en": "Suitable Study Streams"
+    }
+  },
+  {
+    "id": "R-PAT-0034",
+    "condition": {
+      "key": "patrika.stream_tech",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Teaching, law, service, arts, communication, or administration fit well.",
+      "hi": "शिक्षा, कानून, सेवा, कला, संचार या प्रशासन से जुड़े विषय अच्छा फल देने की प्रवृत्ति रखते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 16 (D24)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "childhood_study",
+      "section_hi": "बचपन, आदतें, खान-पान और पढ़ाई",
+      "section_en": "Childhood, Habits, Taste & Study",
+      "label_hi": "उपयुक्त विषय और क्षेत्र",
+      "label_en": "Suitable Study Streams"
+    }
+  },
+  {
+    "id": "R-PAT-0035",
+    "condition": {
+      "key": "patrika.tatva",
+      "op": "eq",
+      "value": "fire"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Fire-dominant constitution brings lively energy and quick digestion; cooling foods and hydration support balance.",
+      "hi": "अग्नि-प्रधान प्रकृति होने से शरीर में ऊर्जा और फुर्ती अधिक रहने की प्रवृत्ति है; सादा ठंडा भोजन और पर्याप्त पानी संतुलन रखता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3 & Ayurveda Tatva",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "health",
+      "section_hi": "प्रकृति और शारीरिक संतुलन",
+      "section_en": "Body Constitution & Balance",
+      "label_hi": "शरीर की प्रकृति",
+      "label_en": "Body Constitution"
+    }
+  },
+  {
+    "id": "R-PAT-0036",
+    "condition": {
+      "key": "patrika.tatva",
+      "op": "eq",
+      "value": "air"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Air-dominant constitution brings an active mind; warm fresh meals and regular sleep hours steady energy.",
+      "hi": "वायु-प्रधान प्रकृति होने से दिमाग तेज़ चलता है; समय पर ताज़ा भोजन और पूरी नींद शरीर का संतुलन बनाए रखती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3 & Ayurveda Tatva",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "health",
+      "section_hi": "प्रकृति और शारीरिक संतुलन",
+      "section_en": "Body Constitution & Balance",
+      "label_hi": "शरीर की प्रकृति",
+      "label_en": "Body Constitution"
+    }
+  },
+  {
+    "id": "R-PAT-0037",
+    "condition": {
+      "key": "patrika.tatva",
+      "op": "in",
+      "value": [
+        "water",
+        "earth"
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Water/Earth constitution brings steady endurance; seasonal care and daily movement keep vitality high.",
+      "hi": "जल/पृथ्वी-प्रधान प्रकृति होने से सहनशक्ति अच्छी रहने की प्रवृत्ति है; मौसम बदलने पर सावधानी और रोज़ हल्का व्यायाम स्फूर्ति बनाए रखता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 3 & Ayurveda Tatva",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "health",
+      "section_hi": "प्रकृति और शारीरिक संतुलन",
+      "section_en": "Body Constitution & Balance",
+      "label_hi": "शरीर की प्रकृति",
+      "label_en": "Body Constitution"
+    }
+  },
+  {
+    "id": "R-PAT-0038",
+    "condition": {
+      "key": "patrika.moon_sensitive",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Emotionally sensitive and reflective; small remarks can linger, so calm routines bring peace.",
+      "hi": "मन थोड़ा भावुक और गहराई से सोचने वाला रहने की प्रवृत्ति है; शांत दिनचर्या और समय पर विश्राम मन को हल्का रखता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15 (Chandra)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "health",
+      "section_hi": "प्रकृति और शारीरिक संतुलन",
+      "section_en": "Body Constitution & Balance",
+      "label_hi": "मन और भावनात्मक शांति",
+      "label_en": "Mental & Emotional Peace"
+    }
+  },
+  {
+    "id": "R-PAT-0039",
+    "condition": {
+      "key": "patrika.moon_sensitive",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Emotionally balanced and resilient, able to steady oneself under pressure.",
+      "hi": "मन संतुलित और आशावादी रहने की प्रवृत्ति है; मुश्किल समय में भी संभलने की अच्छी क्षमता रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15 (Chandra)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "health",
+      "section_hi": "प्रकृति और शारीरिक संतुलन",
+      "section_en": "Body Constitution & Balance",
+      "label_hi": "मन और भावनात्मक शांति",
+      "label_en": "Mental & Emotional Peace"
+    }
+  },
+  {
+    "id": "R-PAT-0040",
+    "condition": {
+      "key": "patrika.job_over_biz",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Structured career, specialist role, or institutional work offers steadier rise; independent work suits later.",
+      "hi": "नौकरी, विशेषज्ञ पद या संस्थागत काम में अधिक स्थिरता और सम्मान मिलने की प्रवृत्ति है; अनुभव के बाद स्वतंत्र काम भी कर सकते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 21.1–8",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "career_wealth",
+      "section_hi": "करियर, धन, घर-वाहन और यात्रा",
+      "section_en": "Career, Wealth, Property & Travel",
+      "label_hi": "नौकरी बनाम व्यापार",
+      "label_en": "Job vs Business"
+    }
+  },
+  {
+    "id": "R-PAT-0041",
+    "condition": {
+      "key": "patrika.job_over_biz",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Business, consulting, partnerships, or independent enterprise offers strong scope.",
+      "hi": "व्यापार, साझेदारी, सलाहकार या स्वतंत्र काम में अधिक रुचि और लाभ की प्रवृत्ति बनती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 18 & 21",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "career_wealth",
+      "section_hi": "करियर, धन, घर-वाहन और यात्रा",
+      "section_en": "Career, Wealth, Property & Travel",
+      "label_hi": "नौकरी बनाम व्यापार",
+      "label_en": "Job vs Business"
+    }
+  },
+  {
+    "id": "R-PAT-0042",
+    "condition": {
+      "key": "patrika.h4_strong",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Good prospects for home and vehicle comfort, especially as career stabilizes.",
+      "hi": "अपने घर और वाहन का अच्छा सुख मिलने की प्रवृत्ति है; समय के साथ अचल संपत्ति बनने के योग बनते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15.9–14",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "career_wealth",
+      "section_hi": "करियर, धन, घर-वाहन और यात्रा",
+      "section_en": "Career, Wealth, Property & Travel",
+      "label_hi": "घर, ज़मीन और वाहन सुख",
+      "label_en": "Property & Vehicles"
+    }
+  },
+  {
+    "id": "R-PAT-0043",
+    "condition": {
+      "key": "patrika.h4_strong",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Property and vehicles tend to come through steady savings; verify documents carefully.",
+      "hi": "घर व वाहन सुख मेहनत और धीरे-धीरे बचत से प्राप्त होने की प्रवृत्ति है; प्रॉपर्टी के कागज़ात हमेशा जाँचकर लें।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 15.9–14",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "career_wealth",
+      "section_hi": "करियर, धन, घर-वाहन और यात्रा",
+      "section_en": "Career, Wealth, Property & Travel",
+      "label_hi": "घर, ज़मीन और वाहन सुख",
+      "label_en": "Property & Vehicles"
+    }
+  },
+  {
+    "id": "R-PAT-0044",
+    "condition": {
+      "key": "patrika.distant_growth",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong potential for growth away from birthplace, in another city or abroad.",
+      "hi": "जन्मस्थान से दूर, दूसरे शहर या विदेश से जुड़े काम में अच्छी उन्नति की प्रवृत्ति है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 20 & 23",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "career_wealth",
+      "section_hi": "करियर, धन, घर-वाहन और यात्रा",
+      "section_en": "Career, Wealth, Property & Travel",
+      "label_hi": "विदेश या बाहर सफलता",
+      "label_en": "Travel & Distant Growth"
+    }
+  },
+  {
+    "id": "R-PAT-0045",
+    "condition": {
+      "key": "patrika.distant_growth",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Working close to one's home region tends to bring steady comfort and success.",
+      "hi": "अपने ही क्षेत्र या देश में रहकर काम करना अधिक सुखद और लाभकारी रहने की प्रवृत्ति है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 20 & 23",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "career_wealth",
+      "section_hi": "करियर, धन, घर-वाहन और यात्रा",
+      "section_en": "Career, Wealth, Property & Travel",
+      "label_hi": "विदेश या बाहर सफलता",
+      "label_en": "Travel & Distant Growth"
+    }
+  },
+  {
+    "id": "R-PAT-0046",
+    "condition": {
+      "key": "patrika.d9_l7_house",
+      "op": "gte",
+      "value": 1
+    },
+    "slots": [
+      "patrika.d9_l7_house"
+    ],
+    "templates": {
+      "en": "Spouse tends to be practical, thoughtful, and family-oriented (Navamsha 7th lord in house {patrika.d9_l7_house}).",
+      "hi": "जीवनसाथी समझदार, व्यावहारिक और परिवार का ध्यान रखने वाला होने की प्रवृत्ति है (नवांश सप्तमेश भाव {patrika.d9_l7_house})।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 18 (Navamsha)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "marriage_children",
+      "section_hi": "विवाह, जीवनसाथी और संतान",
+      "section_en": "Marriage, Spouse & Children",
+      "label_hi": "जीवनसाथी और वैवाहिक तालमेल",
+      "label_en": "Spouse & Marriage"
+    }
+  },
+  {
+    "id": "R-PAT-0047",
+    "condition": {
+      "key": "patrika.manglik",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Manglik placement is present, so thoughtful chart compatibility matching before marriage is advised.",
+      "hi": "कुंडली में मांगलिक योग है, इसलिए विवाह से पहले गुण व भाव मिलान कराना अच्छा रहता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS / Phaladeepika Manglik",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "marriage_children",
+      "section_hi": "विवाह, जीवनसाथी और संतान",
+      "section_en": "Marriage, Spouse & Children",
+      "label_hi": "मांगलिक विचार",
+      "label_en": "Manglik Note"
+    }
+  },
+  {
+    "id": "R-PAT-0048",
+    "condition": {
+      "key": "patrika.children_strong",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Children tend to be intelligent and independent, bringing warmth and respect.",
+      "hi": "संतान बुद्धिमान और अपने पैरों पर खड़े होने वाली होने की प्रवृत्ति है; संतान से स्नेह व सम्मान मिलता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 16.1–8",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "marriage_children",
+      "section_hi": "विवाह, जीवनसाथी और संतान",
+      "section_en": "Marriage, Spouse & Children",
+      "label_hi": "संतान योग और संबंध",
+      "label_en": "Children & Parenting"
+    }
+  },
+  {
+    "id": "R-PAT-0049",
+    "condition": {
+      "key": "patrika.children_strong",
+      "op": "eq",
+      "value": false
+    },
+    "slots": [],
+    "templates": {
+      "en": "Patient, friendly parenting nurtures a deeply supportive bond with children.",
+      "hi": "संतान के साथ धैर्य और मित्रवत व्यवहार रखने से रिश्ता बहुत सुंदर व सुखद बने रहने की प्रवृत्ति है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 16.1–8",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "marriage_children",
+      "section_hi": "विवाह, जीवनसाथी और संतान",
+      "section_en": "Marriage, Spouse & Children",
+      "label_hi": "संतान योग और संबंध",
+      "label_en": "Children & Parenting"
+    }
+  },
+  {
+    "id": "R-PAT-0050",
+    "condition": {
+      "key": "patrika.gana",
+      "op": "eq",
+      "value": "Deva"
+    },
+    "slots": [
+      "patrika.paya"
+    ],
+    "templates": {
+      "en": "Deva Gana gives a gentle, kind, truthful temperament; Paya ({patrika.paya}) shapes early life rhythm.",
+      "hi": "देव गण होने से स्वभाव में कोमलता, दयालुता और सच्चाई की प्रवृत्ति रहती है; पाया ({patrika.paya}) शुरुआती जीवन की गति दिखाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Avakhada Tradition",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "nakshatra_remedies",
+      "section_hi": "नक्षत्र स्वभाव, शुभ बातें और सरल उपाय",
+      "section_en": "Nakshatra, Lucky Factors & Simple Remedies",
+      "label_hi": "नक्षत्र, गण और पाया का फल",
+      "label_en": "Nakshatra, Gana & Paya"
+    }
+  },
+  {
+    "id": "R-PAT-0051",
+    "condition": {
+      "key": "patrika.gana",
+      "op": "eq",
+      "value": "Manushya"
+    },
+    "slots": [
+      "patrika.paya"
+    ],
+    "templates": {
+      "en": "Manushya Gana brings practicality and steady effort-driven growth; Paya ({patrika.paya}) shapes early life rhythm.",
+      "hi": "मनुष्य गण होने से व्यावहारिक सोच और मेहनत से आगे बढ़ने की प्रवृत्ति रहती है; पाया ({patrika.paya}) शुरुआती जीवन की गति दिखाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Avakhada Tradition",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "nakshatra_remedies",
+      "section_hi": "नक्षत्र स्वभाव, शुभ बातें और सरल उपाय",
+      "section_en": "Nakshatra, Lucky Factors & Simple Remedies",
+      "label_hi": "नक्षत्र, गण और पाया का फल",
+      "label_en": "Nakshatra, Gana & Paya"
+    }
+  },
+  {
+    "id": "R-PAT-0052",
+    "condition": {
+      "key": "patrika.gana",
+      "op": "eq",
+      "value": "Rakshasa"
+    },
+    "slots": [
+      "patrika.paya"
+    ],
+    "templates": {
+      "en": "Rakshasa Gana confers strong willpower, independence, and sharp intuition; Paya ({patrika.paya}) shapes early life rhythm.",
+      "hi": "राक्षस गण होने से इरादा मजबूत, निडरता और आत्मनिर्भरता की प्रवृत्ति रहती है; पाया ({patrika.paya}) शुरुआती जीवन की गति दिखाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Avakhada Tradition",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "nakshatra_remedies",
+      "section_hi": "नक्षत्र स्वभाव, शुभ बातें और सरल उपाय",
+      "section_en": "Nakshatra, Lucky Factors & Simple Remedies",
+      "label_hi": "नक्षत्र, गण और पाया का फल",
+      "label_en": "Nakshatra, Gana & Paya"
+    }
+  },
+  {
+    "id": "R-PAT-0053",
+    "condition": {
+      "key": "patrika.lagnesh",
+      "op": "in",
+      "value": [
+        "SU",
+        "MO",
+        "MA",
+        "ME",
+        "JU",
+        "VE",
+        "SA"
+      ]
+    },
+    "slots": [
+      "patrika.lagnesh",
+      "patrika.ishta_planet"
+    ],
+    "templates": {
+      "en": "Lagna lord {patrika.lagnesh} and Ishta planet {patrika.ishta_planet} guide favorable days, colors, and mindful daily routine.",
+      "hi": "लग्नेश ({patrika.lagnesh}) और इष्ट देव कारक ({patrika.ishta_planet}) के अनुसार बड़ों का सम्मान, शांत दिनचर्या और नियमित अभ्यास शुभ फल बढ़ाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS & Jaimini Upaya",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "nakshatra_remedies",
+      "section_hi": "नक्षत्र स्वभाव, शुभ बातें और सरल उपाय",
+      "section_en": "Nakshatra, Lucky Factors & Simple Remedies",
+      "label_hi": "शुभ कारक और सरल दैनिक उपाय",
+      "label_en": "Lucky Factors & Simple Remedies"
+    }
+  }
+]

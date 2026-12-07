@@ -129,6 +129,124 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
                         "planets": [p1, p2],
                     }
                 )
+
+    # 9. Lunar Yogas (Sunapha, Anapha, Durudhara, Kemadruma)
+    non_lum = ("MA", "ME", "JU", "VE", "SA")
+    mo_s = int(pmap["MO"]["sign"])
+    h2_mo = [p for p in non_lum if whole_sign_house(int(pmap[p]["sign"]), mo_s) == 2]
+    h12_mo = [p for p in non_lum if whole_sign_house(int(pmap[p]["sign"]), mo_s) == 12]
+    if h2_mo and h12_mo:
+        yogas.append(
+            {
+                "id": "DURUDHARA",
+                "name": {"en": "Durudhara Yoga", "hi": "दुरुधरा योग"},
+                "planets": h2_mo + h12_mo,
+            }
+        )
+    elif h2_mo:
+        yogas.append(
+            {"id": "SUNAPHA", "name": {"en": "Sunapha Yoga", "hi": "सुनफा योग"}, "planets": h2_mo}
+        )
+    elif h12_mo:
+        yogas.append(
+            {"id": "ANAPHA", "name": {"en": "Anapha Yoga", "hi": "अनफा योग"}, "planets": h12_mo}
+        )
+    elif not any(int(pmap[p]["sign"]) == mo_s for p in non_lum):
+        yogas.append(
+            {
+                "id": "KEMADRUMA",
+                "name": {"en": "Kemadruma Yoga", "hi": "केमद्रुम योग"},
+                "planets": ["MO"],
+            }
+        )
+
+    # 10. Solar Yogas (Vesi, Vasi, Ubhayachari)
+    su_s = int(pmap["SU"]["sign"])
+    h2_su = [p for p in non_lum if whole_sign_house(int(pmap[p]["sign"]), su_s) == 2]
+    h12_su = [p for p in non_lum if whole_sign_house(int(pmap[p]["sign"]), su_s) == 12]
+    if h2_su and h12_su:
+        yogas.append(
+            {
+                "id": "UBHAYACHARI",
+                "name": {"en": "Ubhayachari Yoga", "hi": "उभयचारी योग"},
+                "planets": h2_su + h12_su,
+            }
+        )
+    elif h2_su:
+        yogas.append({"id": "VESI", "name": {"en": "Vesi Yoga", "hi": "वेशि योग"}, "planets": h2_su})
+    elif h12_su:
+        yogas.append(
+            {"id": "VASI", "name": {"en": "Vasi Yoga", "hi": "वाशि योग"}, "planets": h12_su}
+        )
+
+    # 11. Amala, Vasumati, Saraswati, Lakshmi, Adhi, Chatussagara, Chandra-Mangala, Guru-Mangala
+    benefics = ("JU", "VE", "ME")
+    if any(int(pmap[p]["house_whole"]) == 10 for p in benefics):
+        yogas.append(
+            {
+                "id": "AMALA",
+                "name": {"en": "Amala Yoga", "hi": "अमला योग"},
+                "planets": [p for p in benefics if int(pmap[p]["house_whole"]) == 10],
+            }
+        )
+    if all(int(pmap[p]["house_whole"]) in (3, 6, 10, 11) for p in benefics):
+        yogas.append(
+            {
+                "id": "VASUMATI",
+                "name": {"en": "Vasumati Yoga", "hi": "वसुमती योग"},
+                "planets": list(benefics),
+            }
+        )
+    if all(int(pmap[p]["house_whole"]) in (1, 2, 4, 5, 7, 9, 10) for p in benefics) and pmap["JU"][
+        "dignity"
+    ] in ("EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"):
+        yogas.append(
+            {
+                "id": "SARASWATI",
+                "name": {"en": "Saraswati Yoga", "hi": "सरस्वती योग"},
+                "planets": list(benefics),
+            }
+        )
+    if pmap[lords[9]]["dignity"] in ("EXALTED", "OWN", "MOOLATRIKONA") and pmap[lords[9]][
+        "house_whole"
+    ] in (1, 4, 5, 7, 9, 10):
+        yogas.append(
+            {
+                "id": "LAKSHMI",
+                "name": {"en": "Lakshmi Yoga", "hi": "लक्ष्मी योग"},
+                "planets": [lords[9]],
+            }
+        )
+    if any(whole_sign_house(int(pmap[p]["sign"]), mo_s) in (6, 7, 8) for p in benefics):
+        adhi_p = [p for p in benefics if whole_sign_house(int(pmap[p]["sign"]), mo_s) in (6, 7, 8)]
+        if len(adhi_p) >= 2:
+            yogas.append(
+                {"id": "ADHI", "name": {"en": "Adhi Yoga", "hi": "अधि योग"}, "planets": adhi_p}
+            )
+    if all(any(int(pmap[p]["house_whole"]) == h for p in g7) for h in (1, 4, 7, 10)):
+        yogas.append(
+            {
+                "id": "CHATUSSAGARA",
+                "name": {"en": "Chatussagara Yoga", "hi": "चतुःसागर योग"},
+                "planets": list(g7),
+            }
+        )
+    if pmap["MO"]["sign"] == pmap["MA"]["sign"]:
+        yogas.append(
+            {
+                "id": "CHANDRA_MANGALA",
+                "name": {"en": "Chandra-Mangala Yoga", "hi": "चंद्र-मंगल योग"},
+                "planets": ["MO", "MA"],
+            }
+        )
+    if pmap["JU"]["sign"] == pmap["MA"]["sign"]:
+        yogas.append(
+            {
+                "id": "GURU_MANGALA",
+                "name": {"en": "Guru-Mangala Yoga", "hi": "गुरु-मंगल योग"},
+                "planets": ["JU", "MA"],
+            }
+        )
     return yogas
 
 

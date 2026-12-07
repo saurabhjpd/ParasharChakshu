@@ -49,6 +49,37 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("yoga.gajakesari", "bool"),
         FactSpec("yoga.budhaditya", "bool"),
         FactSpec("sav.lagna_bindus", "int"),
+        FactSpec("patrika.tatva", "str"),
+        FactSpec("patrika.lagnesh", "planet"),
+        FactSpec("patrika.lagna_group", "str"),
+        FactSpec("patrika.lagna_has_sa_ra", "bool"),
+        FactSpec("patrika.lagna_has_ju_ve", "bool"),
+        FactSpec("patrika.lagna_bright_aura", "bool"),
+        FactSpec("patrika.lagna_serious_aura", "bool"),
+        FactSpec("patrika.voice_challenged", "bool"),
+        FactSpec("patrika.voice_eloquent", "bool"),
+        FactSpec("patrika.d3_lagna", "sign"),
+        FactSpec("patrika.mother_support", "str"),
+        FactSpec("patrika.father_support", "str"),
+        FactSpec("patrika.parents_overall", "str"),
+        FactSpec("patrika.younger_sib", "str"),
+        FactSpec("patrika.elder_sib", "str"),
+        FactSpec("patrika.h2_lord", "planet"),
+        FactSpec("patrika.h8_lord", "planet"),
+        FactSpec("patrika.childhood_restless", "bool"),
+        FactSpec("patrika.strongest_planet", "planet"),
+        FactSpec("patrika.study_distracted", "bool"),
+        FactSpec("patrika.stream_tech", "bool"),
+        FactSpec("patrika.moon_sensitive", "bool"),
+        FactSpec("patrika.job_over_biz", "bool"),
+        FactSpec("patrika.h4_strong", "bool"),
+        FactSpec("patrika.distant_growth", "bool"),
+        FactSpec("patrika.d9_l7_house", "house"),
+        FactSpec("patrika.manglik", "bool"),
+        FactSpec("patrika.children_strong", "bool"),
+        FactSpec("patrika.gana", "str"),
+        FactSpec("patrika.paya", "str"),
+        FactSpec("patrika.ishta_planet", "planet"),
     ]
 )
 
@@ -76,6 +107,57 @@ def load_corpus(
     data = json.loads(raw_bytes.decode("utf-8"))
     rules = load_rules(data, registry)
     return rules, release_hash
+
+
+def load_patrika_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint the declarative Patrika profile rules."""
+    return load_corpus(Path(__file__).parent / "rules_patrika.json", registry)
+
+
+def evaluate_patrika_profile(
+    patrika_facts: dict[str, int | str | bool],
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> list[dict[str, Any]]:
+    """Evaluate Patrika profile rules and group grounded statements by section."""
+    from parashar.knowledge.engine import evaluate
+
+    rules, _ = load_patrika_corpus(registry)
+    rule_map = {r.id: r for r in rules}
+    facts = {k: Fact(v, STABLE) for k, v in patrika_facts.items()}
+    ev = evaluate(rules, facts, registry, school_precedence=SCHOOL_PRECEDENCE)
+    sections: dict[str, dict[str, Any]] = {}
+    for st in ev.statements:
+        prov = rule_map[st.rule_id].provenance
+        sec_key = prov.get("section_key", "general")
+        if sec_key not in sections:
+            sections[sec_key] = {
+                "key": sec_key,
+                "title": {
+                    "hi": prov.get("section_hi", sec_key),
+                    "en": prov.get("section_en", sec_key),
+                },
+                "items": [],
+            }
+        sections[sec_key]["items"].append(
+            {
+                "rule_id": st.rule_id,
+                "tier": st.tier,
+                "provenance": {
+                    "source_text": prov.get("source_text", ""),
+                    "reference": prov.get("reference", ""),
+                    "school": prov.get("school", ""),
+                },
+                "facts_used": st.facts,
+                "label": {
+                    "hi": prov.get("label_hi", st.rule_id),
+                    "en": prov.get("label_en", st.rule_id),
+                },
+                "text": st.text,
+            }
+        )
+    return list(sections.values())
 
 
 def facts_from_chart_data(

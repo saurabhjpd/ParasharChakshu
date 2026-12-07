@@ -74,6 +74,7 @@ from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
+    evaluate_patrika_profile,
     facts_from_chart_data,
     load_corpus,
 )
@@ -373,6 +374,7 @@ def create_app(
         devanagari_digits: bool | None = Query(default=None),
         display_zone: str = Query(default="Asia/Kolkata"),
         extended: bool = Query(default=True),
+        hide_provenance: bool = Query(default=False),
     ) -> Response:
         try:
             ZoneInfo(display_zone)
@@ -396,7 +398,17 @@ def create_app(
             func_nature=fn,
         )
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
-        stmts = [{"rule_id": s.rule_id, "tier": s.tier, "text": s.text} for s in ev.statements]
+        kb_rule_map = {r.id: r for r in kb_rules}
+        stmts = [
+            {
+                "rule_id": s.rule_id,
+                "tier": s.tier,
+                "text": s.text,
+                "provenance": kb_rule_map[s.rule_id].provenance,
+                "facts_used": s.facts,
+            }
+            for s in ev.statements
+        ]
         ext: dict[str, Any] | None = None
         if extended:
             plons = {p["id"]: float(p["longitude"]) for p in k.planets}
@@ -433,7 +445,8 @@ def create_app(
                 "karma": f"{ks['karma_class']} ({ks['confidence_score']}%)",
                 "samvat_masa": sm,
                 "domains": pred["domains"],
-                "patrika_profile": pred["patrika_profile"],
+                "patrika_profile": evaluate_patrika_profile(pred.pop("patrika_facts")),
+                "hide_provenance": hide_provenance,
                 "eff_scores": pred["effective_planet_scores"],
                 "func_nature": fn,
                 "dasha_conv": pred["dasha_convergence"],
@@ -617,9 +630,11 @@ def create_app(
         k = run(req)
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
         try:
-            return predict_comprehensive(
+            pred = predict_comprehensive(
                 k, engine(), cfg, req.latitude, req.longitude, as_of_utc=as_of_utc
             )
+            pred["patrika_profile"] = evaluate_patrika_profile(pred.pop("patrika_facts"))
+            return pred
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
 

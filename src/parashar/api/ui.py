@@ -110,14 +110,14 @@ UI_HTML = """<!doctype html>
   <aside class="card sidebar" aria-label="Birth Details">
     <div class="places">
       <label id="lbl-place" for="place-q">Place Search (Offline Gazetteer)</label>
-      <input id="place-q" value="Ranchi, IN" placeholder="Delhi, Mumbai, London..." oninput="searchPlaces(this.value)" autocomplete="off" />
+      <input id="place-q" value="New Delhi, IN" placeholder="Delhi, Mumbai, London..." oninput="searchPlaces(this.value)" autocomplete="off" />
       <div id="place-list" class="place-list" style="display:none;" role="listbox"></div>
     </div>
     <label id="lbl-local" for="local">Birth Date &amp; Time (Local)</label>
-    <input id="local" type="datetime-local" value="2012-08-02T13:25" />
+    <input id="local" type="datetime-local" value="1990-01-01T12:00" />
     <div class="row">
-      <div><label id="lbl-lat" for="lat">Latitude</label><input id="lat" type="number" step="0.0001" value="23.3432" /></div>
-      <div><label id="lbl-lon" for="lon">Longitude</label><input id="lon" type="number" step="0.0001" value="85.3094" /></div>
+      <div><label id="lbl-lat" for="lat">Latitude</label><input id="lat" type="number" step="0.0001" value="28.6139" /></div>
+      <div><label id="lbl-lon" for="lon">Longitude</label><input id="lon" type="number" step="0.0001" value="77.2090" /></div>
     </div>
     <label id="lbl-zone" for="zone">Timezone (IANA)</label>
     <input id="zone" value="Asia/Kolkata" />
@@ -173,7 +173,7 @@ UI_HTML = """<!doctype html>
       </div>
     </div>
     <label id="lbl-name" for="name">Name (Validation only, never stored)</label>
-    <input id="name" value="Akshat Pandey" placeholder="Optional" />
+    <input id="name" value="Sample Reference" placeholder="Optional" />
     <button id="btn-gen" type="button" onclick="computeAll()">Compute Kundali</button>
     <div class="btn-row">
       <button id="btn-pdf" class="secondary" type="button" onclick="downloadPdf()">Download PDF</button>
@@ -491,17 +491,26 @@ function renderAll() {
       `<table><thead><tr><th>Field</th><th>Status</th><th>Values</th></tr></thead><tbody>${items}</tbody></table>`;
   }
 
+  const fmtProv = (item) => {
+    const p = item.provenance || {};
+    const facts = item.facts_used ? Object.entries(item.facts_used).map(([k, v]) => `${k}=${v}`).join(", ") : "";
+    const lbl = LANG === "hi" ? "स्रोत व नियम विवरण" : "Source & Rule Provenance";
+    return `<details class="muted" style="margin-top:4px;"><summary style="cursor:pointer;">${lbl}</summary>` +
+      `<div style="margin-top:4px;"><b>${esc(item.rule_id || "")}</b> · Tier ${esc(item.tier || "")} · ${esc(p.school || "")} · ${esc(p.source_text || "")} (${esc(p.reference || "")})` +
+      (facts ? `<br/>Facts: ${esc(facts)}` : "") + `</div></details>`;
+  };
+
   if (KB) {
     document.getElementById("tab-kb").innerHTML =
       `<p class="muted">${LANG === "hi" ? "पराशरी सिद्धांत आधारित फलादेश" : "BPHS-Primary Readings"}</p>` +
-      KB.statements.map(s => `<div class="rule-card">${esc(s.text[LANG])}</div>`).join("");
+      KB.statements.map(s => `<div class="rule-card">${esc(s.text[LANG])}${fmtProv(s)}</div>`).join("");
   }
 
   if (PRED && PRED.patrika_profile) {
     const profHtml = PRED.patrika_profile.map(sec =>
       `<h3 style="margin-top:16px;">${esc(sec.title[LANG])}</h3>` +
       sec.items.map(it =>
-        `<div class="rule-card"><strong>${esc(it.label[LANG])}:</strong> ${esc(it.text[LANG])}</div>`
+        `<div class="rule-card"><strong>${esc(it.label[LANG])}:</strong> ${esc(it.text[LANG])}${fmtProv(it)}</div>`
       ).join("")
     ).join("");
     const domHtml = (PRED.domains || []).length

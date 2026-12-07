@@ -289,12 +289,41 @@ def _build_html(
                     f'<div class="kb-card"><b>{escape(it["label"][lang])}:</b> {escape(it["text"][lang])}</div>'
                     for it in sec.get("items", [])
                 )
-                sec_blocks.append(f'<h3 style="margin-top:8px;">{escape(sec["title"][lang])}</h3>{items_html}')
+                sec_blocks.append(
+                    f'<h3 style="margin-top:8px;">{escape(sec["title"][lang])}</h3>{items_html}'
+                )
             patrika_profile_html = (
                 '<div class="page-break"></div>'
-                f'<h2>{"व्यक्तित्व, रंग-रूप, माता-पिता, भाई-बहन एवं जीवन विवरण" if hi else "Appearance, Family, Education, Career & Life Profile"}</h2>'
+                f"<h2>{'व्यक्तित्व, रंग-रूप, माता-पिता, भाई-बहन एवं जीवन विवरण' if hi else 'Appearance, Family, Education, Career & Life Profile'}</h2>"
                 + "".join(sec_blocks)
             )
+            if not extended_data.get("hide_provenance"):
+                prov_rows: list[str] = []
+                for s in statements or []:
+                    pr = s.get("provenance", {})
+                    prov_rows.append(
+                        f"<tr><td>{escape(str(s.get('rule_id', '')))}</td>"
+                        f"<td>{escape(str(s.get('tier', '')))}</td>"
+                        f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
+                    )
+                for sec in prof_sections:
+                    for it in sec.get("items", []):
+                        pr = it.get("provenance", {})
+                        prov_rows.append(
+                            f"<tr><td>{escape(str(it.get('rule_id', '')))}</td>"
+                            f"<td>{escape(str(it.get('tier', '')))}</td>"
+                            f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
+                        )
+                if prov_rows:
+                    patrika_profile_html += (
+                        '<div class="page-break"></div>'
+                        f"<h2>{'परिशिष्ट: नियम एवं शास्त्र संदर्भ (Provenance)' if hi else 'Appendix: Rule & Classical Provenance'}</h2>"
+                        "<table><thead><tr>"
+                        f"<th>{'नियम' if hi else 'Rule ID'}</th>"
+                        f"<th>{'स्तर' if hi else 'Tier'}</th>"
+                        f"<th>{'ग्रंथ एवं अध्याय' if hi else 'Source & Reference'}</th>"
+                        f"</tr></thead><tbody>{''.join(prov_rows)}</tbody></table>"
+                    )
 
     return f"""<!doctype html>
 <html lang="{lang}">
