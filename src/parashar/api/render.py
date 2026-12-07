@@ -13,7 +13,7 @@ from parashar.contracts.geometry import CENTER, HOUSE_POLYGONS, VIEWBOX, Point
 from parashar.contracts.zodiac import LAGNA_ABBR, PLANETS
 
 Lang = Literal["en", "hi"]
-NUMBER_OFFSET = 0.08  # CR-4: 8 percent toward the cell centroid
+NUMBER_OFFSET = 0.22  # 22 percent toward the cell centroid so numbers clear vertices/lines
 
 
 def centroid(poly: tuple[Point, ...]) -> tuple[float, float]:
@@ -74,15 +74,16 @@ def render_svg(chart: Chart, lang: Lang = "en", devanagari_digits: bool = False)
         cell = cells[house]
         nx, ny = number_anchor(poly)
         parts.append(
-            f'<text data-rashi="{house}" x="{nx:.2f}" y="{ny:.2f}" font-size="14" '
-            f'text-anchor="middle">{_digits(cell.rashi, devanagari_digits)}</text>'
+            f'<text data-rashi="{house}" x="{nx:.2f}" y="{ny:.2f}" font-size="11" '
+            f'font-weight="600" text-anchor="middle" dominant-baseline="central">'
+            f"{_digits(cell.rashi, devanagari_digits)}</text>"
         )
         cx, cy = centroid(poly)
         for i, pid in enumerate(cell.planets):
-            y = cy + (i - (len(cell.planets) - 1) / 2) * 16
+            y = cy + (i - (len(cell.planets) - 1) / 2) * 15
             parts.append(
-                f'<text data-planet="{pid}" x="{cx:.2f}" y="{y:.2f}" font-size="14" '
-                f'text-anchor="middle">{escape(_label(pid, lang))}</text>'
+                f'<text data-planet="{pid}" x="{cx:.2f}" y="{y:.2f}" font-size="13" '
+                f'text-anchor="middle" dominant-baseline="central">{escape(_label(pid, lang))}</text>'
             )
     parts.append("</svg>")
     return "\n".join(parts)

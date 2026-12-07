@@ -14,7 +14,7 @@ def test_ac701_polygons_and_labels():
         assert f'data-house="{house}" points="{pts}"' in svg
     assert "<title" in svg and 'role="img"' in svg and "गु" in svg and "२" in svg
     x, y = number_anchor(HOUSE_POLYGONS[1])
-    assert abs(x - 200) < 1e-9 and abs(y - 192.0) < 1e-9  # (200,200) toward centroid (200,100)
+    assert abs(x - 200) < 1e-9 and abs(y - 178.0) < 1e-9  # (200,200) toward centroid (200,100)
     assert re.search(r'data-rashi="1" x="200.00"', svg)
 
 
