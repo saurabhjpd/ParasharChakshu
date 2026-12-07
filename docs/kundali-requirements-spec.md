@@ -579,3 +579,23 @@ All ACs are Priority MUST, Verification test, Status ASSUMED unless stated. Expe
 | FR-911 | Compute Jaimini Chara Karakas (AK, AmK, BK, MK, PK, GK, DK), Karakamsa, Arudha Lagna (AL), and Upapada Lagna (UL). | SHOULD | test | CONFIRMED |
 | FR-912 | Compute Vikram Samvat, Shaka Samvat, Lunar Masa (Amanta/Purnimanta), and daily Muhurta windows (Rahukaal, Abhijit Muhurta). | MUST | test | CONFIRMED |
 | FR-913 | Expand BPHS-primary Knowledge Bank with Bhava-lordship, functional benefic/malefic, Yoga, and Ashtakavarga-weighted rules. | MUST | test | CONFIRMED |
+
+## 8. Milestone M4: Master Jyotish-Darshana & Advanced Predictive Engine (`FR-1001..FR-1018`)
+
+| ID | Requirement | Priority | Verification | Status |
+|---|---|---|---|---|
+| FR-1001 | Compute Jaimini Chara Dasha (sign-based Rashi Dasha with 12-sign cycle and Kendra/Trikona/Sthir/Chara progression). | MUST | test | CONFIRMED |
+| FR-1002 | Compute Ashtottari Dasha (108-year cycle across 27 nakshatras) and Kalachakra Dasha (Dehi/Jeeva & Gati jumps). | SHOULD | test | CONFIRMED |
+| FR-1003 | Compute Jaimini Rashi Drishti (sign aspects), Argala, and Virodhargala (intervention & obstruction). | MUST | test | CONFIRMED |
+| FR-1004 | Compute Jaimini Special Lagnas: Hora Lagna (HL), Ghatika Lagna (GL), and Varnada Lagna (VL). | SHOULD | test | CONFIRMED |
+| FR-1005 | Compute Ashtakavarga Trikona Shodhana, Ekadhipatya Shodhana, and Sodhya Pinda (Rashi Pinda + Graha Pinda). | MUST | test | CONFIRMED |
+| FR-1006 | Compute Kakshya transit timing (8 × 3°45' subdivisions per sign ruled by SA..AS) for exact day-level transit activation. | MUST | test | CONFIRMED |
+| FR-1007 | Compute Tajika Varshaphal (Annual Solar Return): exact Varsha Pravesh instant, Muntha, Varshesh, Mudda Dasha, and Tajika Yogas (Ithasala, Easrafa). | MUST | test | CONFIRMED |
+| FR-1008 | Compute Upagrahas / Aprakasha Grahas: Gulika, Mandi, Yamaghantaka, Kala, Mrityu, and Ardhaprahara. | MUST | test | CONFIRMED |
+| FR-1009 | Detect Sukshma Ganita sensitive degrees: Gandanta, Pushkara Navamsa, Pushkara Bhaga, Mrityu Bhaga, 64th Navamsa, 22nd Drekkana (Khara), and Bhrigu Bindu. | MUST | test | CONFIRMED |
+| FR-1010 | Compute Yogi, Avayogi, and Sahayogi planets/points from Sun + Moon longitude sum. | SHOULD | test | CONFIRMED |
+| FR-1011 | Compute full daily Muhurta table: Choghadiya (day/night), Planetary Hora, Panchaka, Bhadra Nivas, and Disha Shoola. | MUST | test | CONFIRMED |
+| FR-1012 | Compute Ashta-Koota Matchmaking (36 Gunas: Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi) with classical Nadi/Bhakoot Parihara (cancellations) and Manglik comparison. | MUST | test | CONFIRMED |
+| FR-1013 | Compute Prashna (Horary) indicators: Trisphuta, Chatusphuta, Panchasphuta, and Prashna Arudha. | SHOULD | test | CONFIRMED |
+| FR-1014 | Compute Ishta Devata (12th from Karakamsa) and Palana Devata (6th from Amatyakaraka) spiritual alignment indicators. | SHOULD | test | CONFIRMED |
+| FR-1015 | Provide a Karma-Weighting Synthesis (Dridha / Dridha-Adridha / Adridha) combining Shadbala, Ashtakavarga, Dasha, and Gochara into ranked confidence statements. | MUST | test | CONFIRMED |

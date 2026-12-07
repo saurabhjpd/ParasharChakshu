@@ -52,3 +52,12 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - DONE: Classical Yogas, Manglik/Kaal Sarpa/Graha Yuddha Doshas, Jaimini Chara Karakas/AL/UL (FR-907, FR-908, FR-911)
 - DONE: Sookshma & Yogini Dasha, Gochara Vedha/Tara/Chandrabala, Vikram/Shaka Samvat, Masa, Rahukaal/Abhijit Muhurta (FR-909, FR-910, FR-912)
 - DONE: Expanded BPHS Knowledge Bank (Yogas, SAV) + API `POST /v1/kundali/analysis` (FR-913)
+
+## Lane 9: Master Jyotish-Darshana (M4)
+- NEXT: Jaimini Chara Dasha, Ashtottari & Kalachakra Dasha (FR-1001, FR-1002)
+- NEXT: Jaimini Rashi Drishti, Argala/Virodhargala, Special Lagnas HL/GL/VL (FR-1003, FR-1004)
+- NEXT: Ashtakavarga Trikona/Ekadhipatya Shodhana, Sodhya Pinda, Kakshya transit timing (FR-1005, FR-1006)
+- NEXT: Tajika Varshaphal (Varsha Pravesh, Muntha, Varshesh, Mudda Dasha, Tajika Yogas) (FR-1007)
+- NEXT: Upagrahas (Gulika/Mandi/etc.), Gandanta, Pushkara, Mrityu Bhaga, Bhrigu Bindu, Yogi/Avayogi (FR-1008..1010)
+- NEXT: Full Muhurta (Choghadiya, Hora, Panchaka, Bhadra Nivas, Disha Shoola) & Ashta-Koota Matchmaking (FR-1011, FR-1012)
+- NEXT: Prashna (Trisphuta/Chatusphuta/Panchasphuta), Ishta/Palana Devata, Karma-Weighting Synthesis (FR-1013..1015)
