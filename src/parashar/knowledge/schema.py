@@ -14,6 +14,13 @@ SLOT_RE = re.compile(r"\{([a-z0-9_.]+)\}")
 LANGS = ("en", "hi")
 TIERS = ("A", "B", "C")
 LANGUAGE_CLASSES = ("TENDENCY", "DIRECTIONAL")
+INTERPRETATION_CLASSES = (
+    "DIRECT_CLASSICAL",
+    "COMMENTARIAL",
+    "CROSS_TEXT_SYNTHESIS",
+    "TRADITIONAL_PRACTICE",
+    "MODERN_COMPUTATIONAL",
+)
 COMBINATORS = ("all", "any")
 COMPARATORS = ("eq", "ne", "in", "gte", "lte", "contains")
 REQUIRED_PROVENANCE = (
@@ -104,7 +111,9 @@ class Rule:
     provenance: dict[str, str]
     tier: str
     conflict_group: str | None = None
-    conflict_precedence: int = 0  # lower wins within a school; used with tier as tiebreaker
+    conflict_precedence: int = 0
+    interpretation_class: str = "DIRECT_CLASSICAL"
+    evidence_family: str = "general"  # lower wins within a school; used with tier as tiebreaker
     conflict_resolution: str = "RESOLVE"  # RESOLVE | COEXIST
     evidence_families: tuple[str, ...] = ()
 
@@ -169,6 +178,9 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
     lclass = data.get("language_class")
     if lclass not in LANGUAGE_CLASSES:
         raise RuleError("LANG_CLASS", f"{rid}: language_class must be one of {LANGUAGE_CLASSES}")
+    icls = str(data.get("interpretation_class", "DIRECT_CLASSICAL"))
+    if icls not in INTERPRETATION_CLASSES:
+        raise RuleError("INTERP_CLASS", f"{rid}: bad interpretation_class {icls!r}")
 
     condition_keys(data.get("condition", {}), registry)
     slots = tuple(data.get("slots", []))
@@ -198,6 +210,8 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
         tier=tier,
         conflict_group=data.get("conflict_group"),
         conflict_precedence=int(data.get("conflict_precedence", 0)),
+        interpretation_class=icls,
+        evidence_family=str(data.get("evidence_family", "general")),
         conflict_resolution=str(data.get("conflict_resolution", "RESOLVE")),
         evidence_families=tuple(str(x) for x in data.get("evidence_families", ())),
     )

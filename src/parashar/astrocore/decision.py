@@ -188,6 +188,8 @@ def build_decision_brief(
     yearly_outlook: list[dict[str, Any]],
     ranked_insights: list[dict[str, Any]],
     domain_override: str | None = None,
+    judgement_framework: dict[str, Any] | None = None,
+    contradiction_resolution: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Assemble a grounded, human-style reasoning brief following the P0 Decision contract."""
     domain = domain_override if domain_override in _DOMAIN_CONFIG else classify_question(question)
@@ -304,6 +306,13 @@ def build_decision_brief(
             "calculation": 0.99,
             "birth_time": round(min_bt, 4),
             "interpretation_evidence": round(min(0.95, 0.55 + 0.08 * len(supporting)), 2),
+        },
+        "judgement_framework": judgement_framework or {},
+        "contradiction_resolution": contradiction_resolution
+        or {
+            "supporting_count": len(supporting),
+            "qualifying_count": len(qualifying),
+            "balance": "BALANCED" if supporting and qualifying else "SUPPORTIVE",
         },
         "summary": {"en": summary_en, "hi": summary_hi},
     }

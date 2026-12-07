@@ -1,0 +1,40 @@
+"""Decoupled Specialist (Prasna, Muhurta, Tajika, Samhita) & Experimental (KP, Nadi) loaders."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any, Literal
+
+_SPECIALIST_FILES: dict[str, str] = {
+    "PRASNA": "rules_prasna.json",
+    "MUHURTA": "rules_muhurta.json",
+    "TAJIKA": "rules_tajika.json",
+    "SAMHITA": "rules_samhita.json",
+}
+
+
+def load_specialist_bank(
+    system: Literal["PRASNA", "MUHURTA", "TAJIKA", "SAMHITA"],
+) -> list[dict[str, Any]]:
+    """Load a decoupled specialist knowledge bank without mixing into Parashari natal rules."""
+    fname = _SPECIALIST_FILES.get(system.upper())
+    if not fname:
+        raise ValueError(f"Unknown specialist system: {system}")
+    path = Path(__file__).parent / "specialist" / fname
+    data: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
+    return data
+
+
+def load_experimental_bank(
+    tradition: Literal["KP", "NADI"],
+    *,
+    opt_in: bool = False,
+) -> list[dict[str, Any]]:
+    """Load experimental KP/Nadi rules ONLY when explicitly opted-in."""
+    if not opt_in:
+        return []
+    path = Path(__file__).parent / "experimental" / "rules_kp_nadi.json"
+    data: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
+    target_sys = f"EXPERIMENTAL_{tradition.upper()}"
+    return [r for r in data if r.get("system") == target_sys]

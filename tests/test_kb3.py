@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
+from parashar.api.app import create_app
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     evaluate_knowledge_bank,
@@ -25,6 +28,7 @@ from parashar.knowledge.corpus import (
     load_yogas_corpus,
 )
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
+from parashar.knowledge.specialist_engine import load_experimental_bank, load_specialist_bank
 
 
 def test_kb3_500_rules_load_and_link_to_sources() -> None:
@@ -60,7 +64,7 @@ def test_kb3_500_rules_load_and_link_to_sources() -> None:
             if "Brihat Parashara" in stxt or "BPHS" in stxt:
                 for other in ("Saravali", "Phaladeepika", "Brihat Jataka", "Jataka Parijata"):
                     assert other.lower() not in ref.lower(), f"Conflation in {r.id}: {stxt} ({ref})"
-    assert total == 500
+    assert total == 504
 
 
 def test_kb3_judgement_specialist_and_experimental_decoupled() -> None:
@@ -105,6 +109,10 @@ def test_kb3_evaluate_knowledge_bank_with_new_facts() -> None:
         "bhava.10.bala_tier": "STRONG",
         "lord_in_house.10.dignity": "EXALTED",
         "dasha.ashtottari.applicable": True,
+        "lagna.indu_house": 2,
+        "upagraha.dhooma.house": 1,
+        "upagraha.upaketu.house": 9,
+        "graha.mo.nakshatra_pada": 1,
     }
     matched = evaluate_knowledge_bank(facts, include_synthesis=True)
     ids = {m["rule_id"] for m in matched}
@@ -112,3 +120,34 @@ def test_kb3_evaluate_knowledge_bank_with_new_facts() -> None:
     assert "R-HS-0001" in ids
     assert "R-SC-0001" in ids
     assert "R-SUBJ-0005" in ids
+    assert "R-SUBJ-0007" in ids
+    assert "R-SUBJ-0008" in ids
+    assert "R-SUBJ-0009" in ids
+    assert "R-SUBJ-0010" in ids
+
+
+def test_kb3_specialist_endpoint_and_ask_judgement_runtime() -> None:
+    assert load_experimental_bank("KP", opt_in=False) == []
+    assert len(load_experimental_bank("KP", opt_in=True)) == 1
+    assert len(load_specialist_bank("PRASNA")) >= 2
+
+    client = TestClient(create_app())
+    r_spec = client.get("/v1/knowledge/specialist/PRASNA")
+    assert r_spec.status_code == 200
+    assert r_spec.json()["system"] == "PRASNA"
+    assert client.get("/v1/knowledge/specialist/UNKNOWN").status_code == 404
+
+    r_ask = client.post(
+        "/v1/kundali/ask",
+        json={
+            "local": "1990-05-15T10:30:00",
+            "latitude": 28.6139,
+            "longitude": 77.2090,
+            "zone": "Asia/Kolkata",
+            "question": "Should I switch my job for career growth?",
+        },
+    )
+    assert r_ask.status_code == 200
+    data = r_ask.json()
+    assert data["judgement_framework"]["bhavas"] == [10, 6, 11, 2]
+    assert "balance" in data["contradiction_resolution"]

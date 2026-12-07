@@ -83,6 +83,8 @@ from parashar.knowledge.corpus import (
     load_corpus,
 )
 from parashar.knowledge.engine import evaluate
+from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
+from parashar.knowledge.specialist_engine import load_specialist_bank
 from parashar.timeephem.ephemeris import (
     EphemerisRangeError,
     SkyfieldEphemeris,
@@ -789,6 +791,8 @@ def create_app(
                 yearly_outlook=yearly,
                 ranked_insights=ranked,
                 domain_override=req.domain,
+                judgement_framework=JUDGEMENT_FRAMEWORKS.get(target_dom, {}),
+                contradiction_resolution=resolve_contradictions(ranked),
             )
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
@@ -835,6 +839,14 @@ def create_app(
         if job_id not in jobs:
             raise HTTPException(404, {"code": "JOB_NOT_FOUND", "message": job_id})
         return {"job_id": job_id, **jobs[job_id]}
+
+    @app.get("/v1/knowledge/specialist/{system}")
+    def specialist_knowledge(system: str) -> dict[str, Any]:
+        sys_u = system.strip().upper()
+        if sys_u not in ("PRASNA", "MUHURTA", "TAJIKA", "SAMHITA"):
+            raise HTTPException(404, {"code": "UNKNOWN_SYSTEM", "message": system})
+        rules = load_specialist_bank(sys_u)  # type: ignore[arg-type]
+        return {"system": sys_u, "count": len(rules), "rules": rules}
 
     @app.get("/v1/places")
     def places(

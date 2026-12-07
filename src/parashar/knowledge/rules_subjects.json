@@ -217,5 +217,144 @@
       "review_date": "2026-12-07",
       "rule_version": "3.0.0"
     }
+  },
+  {
+    "id": "R-SUBJ-0007",
+    "condition": {
+      "key": "lagna.indu_house",
+      "op": "in",
+      "value": [
+        1,
+        2,
+        5,
+        9,
+        10,
+        11
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Indu Lagna placed in Kendra, Trikona, or 2nd/11th houses reinforces steady wealth accumulation capacity.",
+      "hi": "केंद्र, त्रिकोण या २/११वें भाव में इंदु लग्न का स्थित होना स्थायी धन संचय की क्षमता को पुष्ट करता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "subj_indu_lagna",
+    "conflict_precedence": 2,
+    "evidence_family": "special_lagna",
+    "interpretation_class": "TRADITIONAL_PRACTICE",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 7, Indu Lagna",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0008",
+    "condition": {
+      "key": "upagraha.dhooma.house",
+      "op": "in",
+      "value": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhooma (Aprakasha Upagraha) in a Kendra suggests pacing mental stress and avoiding reactive decisions.",
+      "hi": "केंद्र भाव में धूम उपग्रह की स्थिति मानसिक तनाव को संतुलित रखने और आवेशपूर्ण निर्णयों से बचने का संकेत देती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "subj_upagraha_dhooma",
+    "conflict_precedence": 2,
+    "evidence_family": "upagraha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH25",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 25, v. 1-15 (Upagrahas)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "domain": "health",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0009",
+    "condition": {
+      "key": "upagraha.upaketu.house",
+      "op": "in",
+      "value": [
+        5,
+        9,
+        12
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Upaketu in 5th, 9th, or 12th favors contemplative study and philosophical detachment.",
+      "hi": "५, ९ या १२वें भाव में उपकेतु चिंतनशील अध्ययन और दार्शनिक विवेक को बढ़ावा देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "subj_upagraha_upaketu",
+    "conflict_precedence": 2,
+    "evidence_family": "upagraha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH25",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 25, v. 16-24 (Upagrahas)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "domain": "education",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0010",
+    "condition": {
+      "key": "graha.mo.nakshatra_pada",
+      "op": "in",
+      "value": [
+        1,
+        4
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Moon in 1st or 4th Nakshatra Pada (Pushkara/Vargottama-aligned) strengthens emotional resilience and adaptability.",
+      "hi": "चंद्र का प्रथम या चतुर्थ नक्षत्र चरण में होना मानसिक लचीलापन और परिस्थितियों के अनुसार ढलने की क्षमता बढ़ाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "subj_mo_pada",
+    "conflict_precedence": 2,
+    "evidence_family": "nakshatra_pada",
+    "interpretation_class": "CROSS_TEXT_SYNTHESIS",
+    "provenance": {
+      "source_id": "HORA-SARA",
+      "source_text": "Hora Sara",
+      "reference": "Ch. 26, Nakshatra & Pada",
+      "edition": "Ranjan / R. Santhanam",
+      "school": "VARAHAMIHIRA",
+      "domain": "general",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
   }
 ]

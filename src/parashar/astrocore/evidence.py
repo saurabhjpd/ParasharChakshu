@@ -693,6 +693,28 @@ def extract_normalized_facts(
     ll_sign = int(pmap[lords_by_house[1]]["sign"])
     ra_from_ll = ((int(pmap["RA"]["sign"]) - ll_sign) % 12) + 1
     facts["dasha.ashtottari.applicable"] = ra_from_ll in (1, 4, 5, 7, 9, 10)
+
+    # Indu Lagna (classical Kalas: SU=30, MO=16, MA=6, ME=8, JU=10, VE=12, SA=1)
+    _kalas = {"SU": 30, "MO": 16, "MA": 6, "ME": 8, "JU": 10, "VE": 12, "SA": 1}
+    l9_asc = SIGN_LORD[(asc_sign + 8 - 1) % 12]
+    mo_sign = int(pmap["MO"]["sign"])
+    l9_mo = SIGN_LORD[(mo_sign + 8 - 1) % 12]
+    rem = (_kalas[l9_asc] + _kalas[l9_mo]) % 12 or 12
+    indu_sign = ((mo_sign + rem - 2) % 12) + 1
+    facts["lagna.indu_house"] = whole_sign_house(indu_sign, asc_sign)
+
+    # Aprakasha Upagrahas (Dhooma & Upaketu) from Sun longitude
+    su_lon = float(pmap["SU"]["longitude"])
+    dhooma_sign = int(((su_lon + 133.3333) % 360.0) // 30.0) + 1
+    upaketu_sign = (
+        int((((360.0 - ((su_lon + 133.3333) % 360.0) + 180.0) % 360.0) + 16.6667) // 30.0) + 1
+    )
+    facts["upagraha.dhooma.house"] = whole_sign_house(dhooma_sign, asc_sign)
+    facts["upagraha.upaketu.house"] = whole_sign_house(upaketu_sign, asc_sign)
+    facts["graha.mo.nakshatra_pada"] = (
+        int((float(pmap["MO"]["longitude"]) % (360.0 / 27.0)) // (360.0 / 108.0)) + 1
+    )
+
     facts["karaka.7th.natural.primary"] = (
         "VE" if gender == "M" else ("JU" if gender == "F" else "VE/JU")
     )
