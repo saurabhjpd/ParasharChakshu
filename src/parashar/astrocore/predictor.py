@@ -25,6 +25,7 @@ from parashar.astrocore.evidence import (
 )
 from parashar.astrocore.gochara import chandrabala, saturn_phase, tara_bala, vedha_check
 from parashar.astrocore.jaimini import chara_dasha, devata_and_chhayagraha
+from parashar.astrocore.jaimini_facts import extract_jaimini_facts
 from parashar.astrocore.kundali import Kundali
 from parashar.astrocore.patrika_profile import extract_patrika_facts
 from parashar.astrocore.positions import classify
@@ -318,6 +319,13 @@ def predict_comprehensive(
     domain_house_map = {key: houses for key, _, _, houses, _ in _DOMAINS}
     period_inter = md_ad_interaction(md_pid, ad_pid, k.planets, role_vectors, domain_house_map)
     normalized_facts.update(extract_period_facts(period_inter))
+    j_facts, j_summary = extract_jaimini_facts(
+        planets=k.planets,
+        asc_sign=asc_sign,
+        eff_scores=eff_scores,
+        active_chara_sign=int(active_chara["sign"]),
+    )
+    normalized_facts.update(j_facts)
 
     return {
         "as_of_utc": target_utc.isoformat(),
@@ -351,4 +359,5 @@ def predict_comprehensive(
         "gajakesari": gk_status,
         "nodes": nodes,
         "period_interaction": period_inter,
+        "jaimini_profile": j_summary,
     }

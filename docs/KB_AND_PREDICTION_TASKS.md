@@ -220,12 +220,12 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 | KB-27 | Batch 3 — Core Yogas & Cancellations (`rules_yogas.json`: Pancha Mahapurusha, Dhana, Vipareeta Raja, Kemadruma + Bhanga, Neecha Bhanga) | CUR, ENG | MUST | **DONE** (`e786626`: 60+ `R-03`-linted bilingual rules) |
 | KB-28 | Timing & Dasha Narrative Rules (`rules_timing.json`: Laghu Parashari MD/AD lordships, sambandha, and domain activations) | CUR, ENG | SHOULD | **DONE** (Release 2.1: 25 rules, `timing_lp.py`) |
 | KB-29 | Divisional Chart Rules (`D9`, `D10`, `D24`, `D7`, `D30` placements, Vargottama, and `D30` vulnerability qualifiers) | CUR, ENG | SHOULD | Bilingual varga rules with birth-time confidence gates |
-| KB-30 | Jaimini Rules (`AK`/Karakamsha, `AmK`/`A10`, `DK`, `UL` + 2nd from `UL`, `AL`, Argala) | CUR, ENG | SHOULD | Bilingual Jaimini rules integrated into `evaluate` |
+| KB-30 | Jaimini Rules (`AK`/Karakamsha, `AmK`/`A10`, `DK`, `UL` + 2nd from `UL`, `AL`, Argala) | CUR, ENG | SHOULD | **DONE** (Release 2.2: `rules_jaimini.json`, 16 rules) |
 | KB-31 | Top-N Specificity Ranker (`RULE_RANKER_V1` + MMR diversity, `8` UI / `12` PDF, max `3`/domain) & Birth-Time Confidence Gating (`calculate_stability`) | ENG, CUR | MUST | **DONE** (`ranker.py`, `sensitivity.py`, `app.py`) |
 | KB-37 | **30-Chart Golden Benchmark & Weight Calibration**: 18 baseline + 6 stress + 6 boundary-sensitivity charts, 3 independent reviewers, constrained 5-fold CV, Spearman `>= 0.60`, NDCG@10 `>= 0.80` | SME, ENG | MUST | Benchmark dataset + calibration report |
 | KB-32 | **Laghu Parashari (*Jataka Chandrika*)** layer: functional benefic/malefic, Yogakaraka, Kendradhipati, and Dasha lordship rules | CUR, ENG | MUST | **DONE** (`timing_lp.py`, `rules_timing.json`, `sources.json`) |
 | KB-33 | **Core Parashari Multi-Text Expansion**: `Phaladeepika`, `Saravali` (incl. *Stri-Jataka*), `Brihat Jataka`, `Jataka Parijata`, `Sarvartha Chintamani`, `Uttara Kalamrita` | CUR, SME | MUST | Edition-pinned rules in `sources.json` + school precedence |
-| KB-34 | **Parallel Jaimini Engine** (`Jaimini Upadesha Sutras`): separate `Rashi Drishti` + `Chara Dasha` + `Arudha/UL` evaluator decoupled from Parashari `Graha Drishti` | ENG, SME | MUST | Independent Jaimini rule bank & non-conflated facts |
+| KB-34 | **Parallel Jaimini Engine** (`Jaimini Upadesha Sutras`): separate `Rashi Drishti` + `Chara Dasha` + `Arudha/UL` evaluator decoupled from Parashari `Graha Drishti` | ENG, SME | MUST | **DONE** (`jaimini_facts.py`, 7/8 Karaka profile, `rules_jaimini.json`) |
 | KB-35 | **Specialized Branches — Tajika & Muhurta**: `Tajika Neelakanthi` rules mapped to `varshaphal.py`; `Muhurta Chintamani` rules mapped to `muhurta.py` | CUR, ENG | SHOULD | Grounded Varshaphal & Muhurta statements |
 | KB-36 | **Prasna Marga** (Horary branch): deferred until Horary/Prasna product flow is introduced | PM, CUR | COULD | Separate horary endpoint + rule bank |
 

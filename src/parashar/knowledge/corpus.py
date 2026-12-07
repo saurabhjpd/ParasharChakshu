@@ -15,7 +15,13 @@ from parashar.knowledge.schema import (
     load_rules,
 )
 
-SCHOOL_PRECEDENCE: tuple[str, ...] = ("BPHS", "LAGHU_PARASHARI", "PHALADEEPIKA", "SARAVALI")
+SCHOOL_PRECEDENCE: tuple[str, ...] = (
+    "BPHS",
+    "LAGHU_PARASHARI",
+    "PHALADEEPIKA",
+    "SARAVALI",
+    "JAIMINI",
+)
 
 DEFAULT_REGISTRY = FactRegistry(
     [
@@ -108,6 +114,33 @@ DEFAULT_REGISTRY = FactRegistry(
             FactSpec(f"period.domain_connection.{dk}", "float")
             for dk in ("career", "wealth", "relationships", "education", "health")
         ),
+        FactSpec("jaimini.karaka_scheme", "str"),
+        FactSpec("karaka.ak.graha", "planet"),
+        FactSpec("karaka.ak.strong", "bool"),
+        FactSpec("karaka.ak.dignity", "str"),
+        FactSpec("jaimini.karakamsha.sign", "sign"),
+        FactSpec("jaimini.karakamsha.lord_strong", "bool"),
+        FactSpec("jaimini.karakamsha.has_occupants", "bool"),
+        FactSpec("jaimini.karakamsha.benefic_aspect", "bool"),
+        FactSpec("relationship.ak.amk.rashi_connected", "bool"),
+        FactSpec("karaka.amk.graha", "planet"),
+        FactSpec("karaka.amk.strong", "bool"),
+        FactSpec("karaka.amk.house10_connection", "bool"),
+        FactSpec("karaka.amk.al10_connection", "bool"),
+        FactSpec("karaka.dk.graha", "planet"),
+        FactSpec("karaka.dk.strong", "bool"),
+        FactSpec("jaimini.dk_ul.connected", "bool"),
+        FactSpec("jaimini.ul.sign", "sign"),
+        FactSpec("jaimini.ul.lord_strong", "bool"),
+        FactSpec("jaimini.ul_second.benefic_support", "bool"),
+        FactSpec("jaimini.ul_second.lord_strong", "bool"),
+        FactSpec("jaimini.al.sign", "sign"),
+        FactSpec("jaimini.al.benefic_occupant", "bool"),
+        FactSpec("jaimini.al_11.strong", "bool"),
+        FactSpec("jaimini.al_12.elevated", "bool"),
+        FactSpec("argala.lagna.net_positive", "bool"),
+        FactSpec("dasha.chara.domain_aligned", "bool"),
+        FactSpec("jaimini.dk_d9_house", "house"),
         FactSpec("yoga.gajakesari.formed", "bool"),
         FactSpec("yoga.gajakesari.qualified", "bool"),
         FactSpec("yoga.gajakesari.strength", "float"),
@@ -232,6 +265,13 @@ def load_timing_corpus(
     return load_corpus(Path(__file__).parent / "rules_timing.json", registry)
 
 
+def load_jaimini_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint the Parallel Jaimini rules (Release 2.2)."""
+    return load_corpus(Path(__file__).parent / "rules_jaimini.json", registry)
+
+
 def load_sources_registry() -> list[dict[str, Any]]:
     """Load the structured classical Provenance Registry (sources.json)."""
     raw = (Path(__file__).parent / "sources.json").read_text(encoding="utf-8")
@@ -299,6 +339,7 @@ def evaluate_knowledge_bank(
         load_graha_bhava_corpus,
         load_yogas_corpus,
         load_timing_corpus,
+        load_jaimini_corpus,
     ):
         loaded, _ = loader(registry)
         rules.extend(loaded)

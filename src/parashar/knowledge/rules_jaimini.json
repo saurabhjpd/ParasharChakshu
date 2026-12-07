@@ -1,0 +1,451 @@
+[
+  {
+    "id": "R-JAI-0001",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "karaka.ak.strong", "value": true}
+      ]
+    },
+    "slots": ["karaka.ak.graha"],
+    "templates": {
+      "en": "In Jaimini analysis, Atmakaraka {karaka.ak.graha} carries steady strength, pointing to clear inner purpose, resilience and self-directed growth.",
+      "hi": "जैमिनी प्रणाली में आत्मकारक {karaka.ak.graha} मजबूत स्थिति में हैं, जो भीतर से स्पष्ट उद्देश्य, धैर्य और अपने दम पर आगे बढ़ने की क्षमता दिखाते हैं।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.ak.strength",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_CHARA_AK"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.1.11 (Atmakaraka)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "general"
+    }
+  },
+  {
+    "id": "R-JAI-0002",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.karakamsha.lord_strong", "value": true}
+      ]
+    },
+    "slots": ["jaimini.karakamsha.sign"],
+    "templates": {
+      "en": "Karakamsha in {jaimini.karakamsha.sign} with a supportive sign lord indicates alignment between personal values and long-term life direction.",
+      "hi": "{jaimini.karakamsha.sign} राशि में कारकांश और उसके स्वामी की मजबूत स्थिति जीवन के लक्ष्यों और मूल्यों के बीच अच्छा तालमेल दिखाती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.karakamsha.lord",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_KARAKAMSHA"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.2.1 (Karakamsha)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "general"
+    }
+  },
+  {
+    "id": "R-JAI-0003",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.karakamsha.has_occupants", "value": true}
+      ]
+    },
+    "slots": ["jaimini.karakamsha.sign"],
+    "templates": {
+      "en": "Planetary occupancy in Karakamsha ({jaimini.karakamsha.sign}) highlights distinct vocational inclinations and practical skills that mature over time.",
+      "hi": "कारकांश ({jaimini.karakamsha.sign}) में ग्रहों की उपस्थिति विशेष कार्य-रुचि और कौशल को दिखाती है, जो समय के साथ निखरती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "jaimini.karakamsha.occupants",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_KARAKAMSHA_OCC"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.2.2-12",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "career"
+    }
+  },
+  {
+    "id": "R-JAI-0004",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.karakamsha.benefic_aspect", "value": true}
+      ]
+    },
+    "slots": ["jaimini.karakamsha.sign"],
+    "templates": {
+      "en": "Benefic Rashi Drishti on Karakamsha ({jaimini.karakamsha.sign}) supports ethical judgement, learning and constructive mentorship.",
+      "hi": "कारकांश ({jaimini.karakamsha.sign}) पर शुभ राशि दृष्टि सही निर्णय, सीखने की ललक और अच्छे मार्गदर्शन का संकेत देती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "jaimini.karakamsha.aspect",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_RASHI_DRISHTI_KM"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.1.15 & 1.2",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "education"
+    }
+  },
+  {
+    "id": "R-JAI-0005",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "relationship.ak.amk.rashi_connected", "value": true}
+      ]
+    },
+    "slots": ["karaka.ak.graha", "karaka.amk.graha"],
+    "templates": {
+      "en": "Atmakaraka ({karaka.ak.graha}) and Amatyakaraka ({karaka.amk.graha}) connect by sign or Rashi Drishti, aligning core personal purpose with professional execution.",
+      "hi": "आत्मकारक ({karaka.ak.graha}) और अमात्यकारक ({karaka.amk.graha}) के बीच राशि संबंध बनता है, जो जीवन के उद्देश्य और कामकाज की दिशा में अच्छा तालमेल दिखाता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.ak_amk",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_AK_AMK"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.1.12 (Amatyakaraka)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "career"
+    }
+  },
+  {
+    "id": "R-JAI-0006",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "karaka.amk.strong", "value": true}
+      ]
+    },
+    "slots": ["karaka.amk.graha"],
+    "templates": {
+      "en": "Amatyakaraka {karaka.amk.graha} shows solid strength, supporting practical competence, advisory skill and steady career growth.",
+      "hi": "अमात्यकारक {karaka.amk.graha} की अच्छी स्थिति कार्यकुशलता, समझदारी से निर्णय लेने और करियर में लगातार आगे बढ़ने में सहायक है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.amk.strength",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_CHARA_AMK"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.1.12",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "career"
+    }
+  },
+  {
+    "id": "R-JAI-0007",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "karaka.amk.house10_connection", "value": true}
+      ]
+    },
+    "slots": ["karaka.amk.graha"],
+    "templates": {
+      "en": "Amatyakaraka {karaka.amk.graha} connects with the 10th house by Rashi Drishti or placement, reinforcing visible professional engagement.",
+      "hi": "अमात्यकारक {karaka.amk.graha} का दशम भाव से संबंध कामकाज में सक्रिय भागीदारी और स्पष्ट पहचान की क्षमता को मजबूत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "jaimini.amk.h10",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_AMK_H10"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.1.12 & 1.2",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "career"
+    }
+  },
+  {
+    "id": "R-JAI-0008",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "karaka.amk.al10_connection", "value": true}
+      ]
+    },
+    "slots": ["karaka.amk.graha", "jaimini.al.sign"],
+    "templates": {
+      "en": "Amatyakaraka {karaka.amk.graha} connects with the 10th from Arudha Lagna ({jaimini.al.sign}), supporting public recognition for professional work.",
+      "hi": "अमात्यकारक {karaka.amk.graha} का आरूढ़ लग्न ({jaimini.al.sign}) से दशम स्थान के साथ संबंध आपके काम को समाज में पहचान दिलाने में सहायक होता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "jaimini.amk.al10",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_AMK_AL10"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.3 (Arudha Pada)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "career"
+    }
+  },
+  {
+    "id": "R-JAI-0009",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "karaka.dk.strong", "value": true}
+      ]
+    },
+    "slots": ["karaka.dk.graha"],
+    "templates": {
+      "en": "Darakaraka {karaka.dk.graha} is well-supported, indicating capacity for cooperative partnership and balanced mutual respect.",
+      "hi": "दारकारक {karaka.dk.graha} की अच्छी स्थिति साझेदारी और रिश्तों में सहयोग व आपसी सम्मान की भावना को मजबूत बनाती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.dk.strength",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_CHARA_DK"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.1.17 (Darakaraka)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "relationships"
+    }
+  },
+  {
+    "id": "R-JAI-0010",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.dk_ul.connected", "value": true}
+      ]
+    },
+    "slots": ["karaka.dk.graha", "jaimini.ul.sign"],
+    "templates": {
+      "en": "Darakaraka {karaka.dk.graha} connects with Upapada Lagna ({jaimini.ul.sign}), showing natural alignment between partner expectations and family life.",
+      "hi": "दारकारक {karaka.dk.graha} और उपपद लग्न ({jaimini.ul.sign}) का आपसी संबंध जीवनसाथी की अपेक्षाओं और पारिवारिक जीवन में अच्छा तालमेल दिखाता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.dk_ul",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_DK_UL"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.4.1-4 (Upapada)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "relationships"
+    }
+  },
+  {
+    "id": "R-JAI-0011",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.ul.lord_strong", "value": true}
+      ]
+    },
+    "slots": ["jaimini.ul.sign"],
+    "templates": {
+      "en": "Upapada Lagna ({jaimini.ul.sign}) has a strong sign lord, supporting stability in shared commitments and household responsibilities.",
+      "hi": "उपपद लग्न ({jaimini.ul.sign}) के स्वामी की मजबूत स्थिति पारिवारिक जिम्मेदारियों और रिश्तों में स्थिरता का अच्छा संकेत देती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.ul.lord",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_UL_LORD"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.4.2-3",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "relationships"
+    }
+  },
+  {
+    "id": "R-JAI-0012",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.ul_second.benefic_support", "value": true},
+        {"op": "eq", "key": "jaimini.ul_second.lord_strong", "value": true}
+      ]
+    },
+    "slots": ["jaimini.ul.sign"],
+    "templates": {
+      "en": "The second house from Upapada ({jaimini.ul.sign}) receives benefic support and strong lordship, indicating favourable conditions for long-term relationship continuity.",
+      "hi": "उपपद ({jaimini.ul.sign}) से दूसरे भाव को शुभ ग्रहों का सहयोग और मजबूत स्वामी प्राप्त है, जो लंबे समय तक रिश्ते और पारिवारिक सामंजस्य को बनाए रखने में सहायक होता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "jaimini.ul_second",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_UL_SECOND"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.4.4-8; BPHS Ch. 30",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "relationships"
+    }
+  },
+  {
+    "id": "R-JAI-0013",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.al.benefic_occupant", "value": true}
+      ]
+    },
+    "slots": ["jaimini.al.sign"],
+    "templates": {
+      "en": "Benefic presence in Arudha Lagna ({jaimini.al.sign}) supports a calm, trustworthy and approachable public image.",
+      "hi": "आरूढ़ लग्न ({jaimini.al.sign}) में शुभ ग्रह की उपस्थिति समाज में आपकी शांत, विश्वसनीय और सकारात्मक छवि बनाने में मदद करती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "jaimini.al.image",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_AL"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.3.1-15",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "general"
+    }
+  },
+  {
+    "id": "R-JAI-0014",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "jaimini.al_11.strong", "value": true}
+      ]
+    },
+    "slots": ["jaimini.al.sign"],
+    "templates": {
+      "en": "Strong support in the 11th from Arudha Lagna ({jaimini.al.sign}) indicates steady avenues for material gains and helpful social networks.",
+      "hi": "आरूढ़ लग्न ({jaimini.al.sign}) से एकादश स्थान का मजबूत होना आय के स्रोतों और सहयोगी मित्र-मंडली के लिए अच्छा संकेत देता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "jaimini.al_11",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_AL_11"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.3 (11th from AL)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "wealth"
+    }
+  },
+  {
+    "id": "R-JAI-0015",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "argala.lagna.net_positive", "value": true}
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Net positive Argala on the Lagna indicates supportive external catalysts, mentors and timely opportunities helping initiate key plans.",
+      "hi": "लग्न पर सकारात्मक अर्गला यह दिखाती है कि महत्वपूर्ण योजनाओं को शुरू करने में बाहर से सहयोग, सही सलाह और अवसर समय पर मिल सकते हैं।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "jaimini.argala.lagna",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_ARGALA"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 1.1.5-9 (Argala)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "general"
+    }
+  },
+  {
+    "id": "R-JAI-0016",
+    "condition": {
+      "all": [
+        {"op": "eq", "key": "dasha.chara.domain_aligned", "value": true}
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "The active Jaimini Chara Dasha sign aspects or occupies key chart anchors (Lagna, 7th, 10th, AL or UL), corroborating current period momentum.",
+      "hi": "वर्तमान जैमिनी चर दशा की राशि कुंडली के प्रमुख केंद्रों (लग्न, सप्तम, दशम, आरूढ़ या उपपद) को सक्रिय कर रही है, जो इस समय की मुख्य दिशा को पुष्ट करती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "timing.jaimini.chara",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": ["JAIMINI_CHARA_DASHA"],
+    "provenance": {
+      "source_text": "Jaimini Upadesha Sutras",
+      "reference": "Jaimini Sutras 2.1 (Chara Dasha)",
+      "edition": "Sanjay Rath / Sagar 1997",
+      "school": "JAIMINI",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "domain": "timing"
+    }
+  }
+]
