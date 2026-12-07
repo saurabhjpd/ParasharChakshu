@@ -260,5 +260,5 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 |---|---|---|---|
 | Wave 1 (P0) | **Question-Based Jyotish Decision Intelligence Engine ("Ask & Decide")** | `src/parashar/astrocore/decision.py`, `POST /v1/kundali/ask`, `tab-ask` UI (EN/HI classifier, supporting/qualifying natal evidence, current period, timing windows, practical considerations, 3-part confidence) | **DONE** |
 | Wave 1 (P0) | **10-Year Personal Jyotish Timeline** | `yearly_outlook` in `POST /v1/kundali/predict`, `tab-timeline` UI (10-year MD/AD/PD, Jupiter/Saturn transits, SAV total, activated domains) | **DONE** |
-| Wave 2 (P1) | **Birth-Time Rectification & Astrologer Workbench** | Event-driven BTR (`±5/15/30 min` life-event matching), side-by-side chart comparison, consultation note export | **PLANNED** |
-| Wave 3 (P2) | **Relationship / Synastry & Muhurta Decision Support** | Ashtakoota + D9/UL/DK synastry brief, personalized Muhurta scoring | **PLANNED** |
+| Wave 2 (P1) | **Birth-Time Rectification & Astrologer Workbench** | `POST /v1/kundali/btr`, `tab-btr` UI (event-driven BTR `±15/30/60 min` + `.md` consultation notes export) | **DONE** |
+| Wave 3 (P2) | **Relationship / Synastry & Muhurta Decision Support** | `src/parashar/astrocore/synastry.py`, `POST /v1/kundali/synastry-brief`, `POST /v1/kundali/muhurta-decision`, `tab-synastry` UI (Ashta-Koota + D9/UL/DK + Tara/Chandra Bala Muhurta) | **DONE** |

@@ -98,9 +98,55 @@ def test_ui_exposes_ask_and_timeline_tabs() -> None:
     html = res.text
     assert 'id="tab-ask"' in html
     assert 'id="tab-timeline"' in html
+    assert 'id="tab-btr"' in html
+    assert 'id="tab-synastry"' in html
     assert "/v1/kundali/ask" in html
+    assert "/v1/kundali/btr" in html
+    assert "/v1/kundali/synastry-brief" in html
+    assert "/v1/kundali/muhurta-decision" in html
     assert "renderAskResult" in html
     assert "d.current_period?.md" in html
     assert "w.ju_house" in html
     assert "w.sav_total" not in html
     assert "x.title" not in html
+
+
+def test_wave2_btr_and_wave3_synastry_muhurta() -> None:
+    client = TestClient(create_app())
+
+    res_btr = client.post(
+        "/v1/kundali/btr",
+        json={
+            **_SAMPLE_BIRTH,
+            "window_minutes": 30,
+            "events": [{"date": "2015-06-15T12:00:00", "domain": "career"}],
+        },
+    )
+    assert res_btr.status_code == 200
+    cands = res_btr.json()
+    assert isinstance(cands, list) and len(cands) > 0
+    assert {"offset_minutes", "lagna_sign", "d9_lagna", "score"} <= set(cands[0].keys())
+
+    partner = {
+        "local": "1992-08-20T14:15:00",
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "zone": "Asia/Kolkata",
+    }
+    res_syn = client.post(
+        "/v1/kundali/synastry-brief",
+        json={"chart_a": _SAMPLE_BIRTH, "chart_b": partner},
+    )
+    assert res_syn.status_code == 200
+    syn = res_syn.json()
+    assert "ashta_koota" in syn and "d9_harmony" in syn and "jaimini_cross_check" in syn
+    assert syn["summary"]["hi"]
+
+    res_muh = client.post(
+        "/v1/kundali/muhurta-decision",
+        json={**_SAMPLE_BIRTH, "target_date": "2026-12-15", "activity": "career"},
+    )
+    assert res_muh.status_code == 200
+    muh = res_muh.json()
+    assert "personal_bala" in muh and "muhurta" in muh and "top_windows" in muh
+    assert muh["summary"]["hi"]

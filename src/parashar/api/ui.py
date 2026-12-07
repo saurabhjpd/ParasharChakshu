@@ -226,6 +226,8 @@ UI_HTML = """<!doctype html>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('forecast', this)" id="t-forecast">Forecast (1 yr)</button>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('ask', this)" id="t-ask">Ask &amp; Decide</button>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('timeline', this)" id="t-timeline">10-Yr Timeline</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('btr', this)" id="t-btr">Workbench &amp; BTR</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('synastry', this)" id="t-synastry">Synastry &amp; Muhurta</button>
     </div>
 
     <section id="tab-charts">
@@ -257,6 +259,8 @@ UI_HTML = """<!doctype html>
     <section id="tab-forecast" style="display:none;"></section>
     <section id="tab-ask" style="display:none;"></section>
     <section id="tab-timeline" style="display:none;"></section>
+    <section id="tab-btr" style="display:none;"></section>
+    <section id="tab-synastry" style="display:none;"></section>
   </main>
 </div>
 
@@ -272,7 +276,7 @@ const I18N = {
     gen: "Compute Kundali", pdf: "Download PDF", print: "Print Chart",
     charts: "Charts", planets: "Planets & Dasha", panchang: "Panchang & Avakhada",
     uncertainty: "Time Uncertainty", kb: "Knowledge Bank", profile: "Life Profile", forecast: "Forecast (1 yr)",
-    ask: "Ask & Decide", timeline: "10-Yr Timeline",
+    ask: "Ask & Decide", timeline: "10-Yr Timeline", btr: "Workbench & BTR", synastry: "Synastry & Muhurta",
     chartTable: "House Data Table", computing: "Computing...", ready: "Ready.",
     legend: "<strong>As / ल</strong> Lagna &nbsp; <strong>(R)</strong> Retrograde &nbsp; <strong>(C)</strong> Combust &nbsp; <strong>H</strong> Whole-sign &nbsp; <strong>C</strong> Chalit &nbsp; <strong>1–12</strong> Rashi",
     digitsOn: "Digits: ०-९", digitsOff: "Digits: 0-9"
@@ -287,7 +291,7 @@ const I18N = {
     gen: "कुंडली बनाएँ", pdf: "PDF डाउनलोड", print: "चार्ट प्रिंट",
     charts: "कुंडली चक्र", planets: "ग्रह एवं दशा", panchang: "पंचांग एवं अवकहड़ा",
     uncertainty: "समय अनिश्चितता", kb: "ज्ञान कोश (BPHS)", profile: "जीवन विवरण", forecast: "गोचर पूर्वानुमान (1 वर्ष)",
-    ask: "प्रश्न व निर्णय", timeline: "१०-वर्षीय समय",
+    ask: "प्रश्न व निर्णय", timeline: "१०-वर्षीय समय", btr: "कार्यक्षेत्र व BTR", synastry: "मिलान व मुहूर्त",
     chartTable: "भाव डेटा तालिका", computing: "गणना हो रही है...", ready: "तैयार।",
     legend: "<strong>ल / As</strong> लग्न &nbsp; <strong>(R)</strong> वक्री &nbsp; <strong>(C)</strong> अस्त &nbsp; <strong>H</strong> राशि भाव &nbsp; <strong>C</strong> चलित भाव &nbsp; <strong>१–१२</strong> राशि",
     digitsOn: "अंक: ०-९", digitsOff: "अंक: 0-9"
@@ -387,6 +391,8 @@ function applyLabels() {
   document.getElementById("t-forecast").textContent = t.forecast;
   document.getElementById("t-ask").textContent = t.ask;
   document.getElementById("t-timeline").textContent = t.timeline;
+  document.getElementById("t-btr").textContent = t.btr;
+  document.getElementById("t-synastry").textContent = t.synastry;
   document.getElementById("lbl-chart-table").textContent = t.chartTable;
   document.getElementById("chart-legend").innerHTML = t.legend;
   const dBtn = document.getElementById("digit-btn");
@@ -411,7 +417,7 @@ async function toggleDigits() {
 }
 
 function showTab(name, btn) {
-  for (const id of ["charts", "planets", "panchang", "uncertainty", "kb", "profile", "forecast", "ask", "timeline"]) {
+  for (const id of ["charts", "planets", "panchang", "uncertainty", "kb", "profile", "forecast", "ask", "timeline", "btr", "synastry"]) {
     document.getElementById("tab-" + id).style.display = id === name ? "block" : "none";
   }
   btn.parentElement.querySelectorAll(".tab").forEach(b => {
@@ -655,6 +661,131 @@ function renderAll() {
   if (window.ASK_DATA) {
     renderAskResult(window.ASK_DATA);
   }
+
+  const btrEl = document.getElementById("tab-btr");
+  if (btrEl && btrEl.dataset.lang !== LANG) {
+    btrEl.dataset.lang = LANG;
+    btrEl.innerHTML = `
+      <p class="muted">${LANG === "hi" ? "जीवन की प्रमुख घटनाओं के आधार पर जन्म-समय संशोधन (BTR) और परामर्श नोट्स निर्यात।" : "Event-driven Birth-Time Rectification (BTR) & Astrologer Consultation Notes export."}</p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <label style="font-size:12px;">${LANG === "hi" ? "अंतराल (±मिनट):" : "Window (±min):"}
+          <select id="btr-window"><option value="15">±15</option><option value="30" selected>±30</option><option value="60">±60</option></select>
+        </label>
+        <input id="btr-ev-date" type="date" value="2015-06-15" />
+        <select id="btr-ev-dom">
+          <option value="career">${LANG === "hi" ? "करियर" : "Career"}</option>
+          <option value="marriage">${LANG === "hi" ? "विवाह" : "Marriage"}</option>
+          <option value="education">${LANG === "hi" ? "शिक्षा" : "Education"}</option>
+          <option value="progeny">${LANG === "hi" ? "संतान" : "Progeny"}</option>
+        </select>
+        <button type="button" onclick="runBtr()">${LANG === "hi" ? "BTR जाँचें" : "Run Rectification"}</button>
+        <button type="button" class="btn-sec" onclick="exportNotes()">${LANG === "hi" ? "परामर्श नोट्स (.md)" : "Export Notes (.md)"}</button>
+      </div>
+      <div id="btr-result"></div>`;
+  }
+
+  const synEl = document.getElementById("tab-synastry");
+  if (synEl && synEl.dataset.lang !== LANG) {
+    synEl.dataset.lang = LANG;
+    synEl.innerHTML = `
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="card">
+          <h4>${LANG === "hi" ? "कुंडली मिलान (अष्टकूट + D9 + जैमिनी)" : "Synastry (Ashta-Koota + D9 + Jaimini)"}</h4>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+            <label>${LANG === "hi" ? "साथी जन्म समय" : "Partner Local"} <input id="syn-local" type="datetime-local" value="1992-08-20T14:15" /></label>
+            <label>${LANG === "hi" ? "समय क्षेत्र" : "Zone"} <input id="syn-zone" type="text" value="Asia/Kolkata" /></label>
+            <label>${LANG === "hi" ? "अक्षांश" : "Lat"} <input id="syn-lat" type="number" step="0.0001" value="28.6139" /></label>
+            <label>${LANG === "hi" ? "देशांतर" : "Lon"} <input id="syn-lon" type="number" step="0.0001" value="77.2090" /></label>
+          </div>
+          <button type="button" onclick="runSynastry()">${LANG === "hi" ? "मिलान विश्लेषण करें" : "Analyze Synastry"}</button>
+          <div id="syn-result" style="margin-top:10px;"></div>
+        </div>
+        <div class="card">
+          <h4>${LANG === "hi" ? "व्यक्तिगत मुहूर्त निर्णय" : "Personalized Muhurta Decision"}</h4>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+            <input id="muh-date" type="date" value="2026-12-15" />
+            <select id="muh-act">
+              <option value="general">${LANG === "hi" ? "सामान्य" : "General"}</option>
+              <option value="career">${LANG === "hi" ? "करियर / कार्य" : "Career"}</option>
+              <option value="marriage">${LANG === "hi" ? "विवाह" : "Marriage"}</option>
+              <option value="property">${LANG === "hi" ? "संपत्ति / गृह" : "Property"}</option>
+              <option value="travel">${LANG === "hi" ? "यात्रा" : "Travel"}</option>
+            </select>
+            <button type="button" onclick="runMuhurtaDecision()">${LANG === "hi" ? "मुहूर्त जाँचें" : "Evaluate Muhurta"}</button>
+          </div>
+          <div id="muh-result" style="margin-top:10px;"></div>
+        </div>
+      </div>`;
+  }
+}
+
+async function runBtr() {
+  const out = document.getElementById("btr-result");
+  if (out) out.innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
+  const p = payload();
+  p.window_minutes = parseInt(document.getElementById("btr-window")?.value || "30", 10);
+  const d = document.getElementById("btr-ev-date")?.value;
+  const dom = document.getElementById("btr-ev-dom")?.value || "career";
+  p.events = d ? [{ date: d + "T12:00:00", domain: dom }] : [];
+  const res = await fetch("/v1/kundali/btr", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+  if (!res.ok) { out.innerHTML = `<div class="err">${esc(await res.text())}</div>`; return; }
+  const rows = await res.json();
+  const trs = rows.map(r => `<tr><td><b>${fmtDigits(r.offset_minutes >= 0 ? "+" + r.offset_minutes : r.offset_minutes)} min</b></td><td>${esc(r.local)}</td><td>${fmtDigits(r.lagna_sign)}</td><td>${fmtDigits(r.d9_lagna)}</td><td><b>${fmtDigits(r.score)}</b></td></tr>`).join("");
+  out.innerHTML = `<table><thead><tr><th>Offset</th><th>Local</th><th>Lagna Rashi</th><th>D9 Lagna</th><th>Score</th></tr></thead><tbody>${trs}</tbody></table>`;
+}
+
+function exportNotes() {
+  const lines = ["# ParasharChakshu Consultation Brief", ""];
+  if (DATA) {
+    lines.push(`- Lagna Rashi: ${DATA.lagna?.sign} | Moon Rashi: ${(DATA.planets || []).find(p => p.id === "MO")?.sign || "-"}`);
+  }
+  if (PRED && PRED.domains) {
+    lines.push("", "## Domain Summary");
+    for (const d of PRED.domains) {
+      lines.push(`- ${d.domain}: Promise=${Math.round((d.natal_promise_score || 0) * 100)}%, Capacity=${Math.round((d.delivery_capacity_score || 0) * 100)}%, Activation=${Math.round((d.activation_score || 0) * 100)}%`);
+    }
+  }
+  if (window.ASK_DATA) {
+    lines.push("", "## Ask & Decide Summary", `- Q: ${window.ASK_DATA.question}`, `- ${window.ASK_DATA.summary?.[LANG] || window.ASK_DATA.summary?.en || ""}`);
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "parashar-consultation-notes.md";
+  a.click();
+}
+
+async function runSynastry() {
+  const out = document.getElementById("syn-result");
+  if (out) out.innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
+  const lv = document.getElementById("syn-local")?.value || "1992-08-20T14:15";
+  const partner = {
+    local: lv.length === 16 ? lv + ":00" : lv,
+    latitude: parseFloat(document.getElementById("syn-lat")?.value || "28.6139"),
+    longitude: parseFloat(document.getElementById("syn-lon")?.value || "77.2090"),
+    zone: document.getElementById("syn-zone")?.value || "Asia/Kolkata",
+  };
+  const res = await fetch("/v1/kundali/synastry-brief", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chart_a: payload(), chart_b: partner }),
+  });
+  if (!res.ok) { out.innerHTML = `<div class="err">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML = `<p><b>${esc(d.tier)} (${fmtDigits(d.ashta_koota?.total_gunas)}/36)</b></p><p>${esc(d.summary?.[LANG] || d.summary?.en || "")}</p>`;
+}
+
+async function runMuhurtaDecision() {
+  const out = document.getElementById("muh-result");
+  if (out) out.innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
+  const p = payload();
+  p.target_date = document.getElementById("muh-date")?.value || "2026-12-15";
+  p.activity = document.getElementById("muh-act")?.value || "general";
+  const res = await fetch("/v1/kundali/muhurta-decision", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+  if (!res.ok) { out.innerHTML = `<div class="err">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  const wins = (d.top_windows || []).map(w => `<li>${esc(w.name)} (${esc(w.nature)}): ${fmtDigits(w.start_utc.slice(11, 16))}–${fmtDigits(w.end_utc.slice(11, 16))} UTC</li>`).join("");
+  out.innerHTML = `<p><b>${esc(d.verdict)} (${fmtDigits(d.score)}/100)</b></p><p>${esc(d.summary?.[LANG] || d.summary?.en || "")}</p>${wins ? `<ul>${wins}</ul>` : ""}`;
 }
 
 function renderAskResult(d) {

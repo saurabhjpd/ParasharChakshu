@@ -63,6 +63,7 @@ from parashar.astrocore.sukshma import (
     sensitive_points,
     upagrahas,
 )
+from parashar.astrocore.synastry import build_muhurta_decision, build_synastry_brief
 from parashar.astrocore.synthesis import (
     karma_synthesis,
     rectify_birth_time,
@@ -152,6 +153,11 @@ class BtrRequest(BirthRequest):
 class SynastryRequest(BaseModel):
     chart_a: BirthRequest
     chart_b: BirthRequest
+
+
+class MuhurtaDecisionRequest(BirthRequest):
+    target_date: str = Field(min_length=8, max_length=32)
+    activity: str = Field(default="general", max_length=32)
 
 
 def _chart_json(k: Kundali) -> dict[str, Any]:
@@ -675,6 +681,27 @@ def create_app(
     @app.post("/v1/kundali/synastry")
     def synastry(req: SynastryRequest) -> dict[str, Any]:
         return synastry_overlay(run(req.chart_a), run(req.chart_b))
+
+    @app.post("/v1/kundali/synastry-brief")
+    def synastry_brief(req: SynastryRequest) -> dict[str, Any]:
+        return build_synastry_brief(run(req.chart_a), run(req.chart_b))
+
+    @app.post("/v1/kundali/muhurta-decision")
+    def muhurta_decision(req: MuhurtaDecisionRequest) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        try:
+            return build_muhurta_decision(
+                k,
+                engine(),
+                cfg,
+                latitude=req.latitude,
+                longitude=req.longitude,
+                target_date=req.target_date,
+                activity=req.activity,
+            )
+        except EphemerisRangeError as e:
+            raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
 
     @app.post("/v1/kundali/predict")
     def predict(
