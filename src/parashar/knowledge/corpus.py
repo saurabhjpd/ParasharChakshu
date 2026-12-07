@@ -1,0 +1,93 @@
+"""Curated Knowledge Bank loader, BPHS-primary registry, and release hashing (D-09, NFR-203)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from parashar.knowledge.engine import STABLE, Fact
+from parashar.knowledge.schema import (
+    FactRegistry,
+    FactSpec,
+    Rule,
+    load_rules,
+)
+
+SCHOOL_PRECEDENCE: tuple[str, ...] = ("BPHS", "PHALADEEPIKA", "SARAVALI")
+
+DEFAULT_REGISTRY = FactRegistry(
+    [
+        FactSpec("lagna.sign", "sign"),
+        FactSpec("lagna.nakshatra", "nakshatra"),
+        FactSpec("sun.sign", "sign"),
+        FactSpec("sun.house", "house"),
+        FactSpec("sun.dignity", "str"),
+        FactSpec("moon.sign", "sign"),
+        FactSpec("moon.nakshatra", "nakshatra"),
+        FactSpec("moon.house", "house"),
+        FactSpec("moon.dignity", "str"),
+        FactSpec("mars.house", "house"),
+        FactSpec("mars.dignity", "str"),
+        FactSpec("mercury.house", "house"),
+        FactSpec("mercury.dignity", "str"),
+        FactSpec("jupiter.house", "house"),
+        FactSpec("jupiter.dignity", "str"),
+        FactSpec("venus.house", "house"),
+        FactSpec("venus.dignity", "str"),
+        FactSpec("saturn.house", "house"),
+        FactSpec("saturn.dignity", "str"),
+        FactSpec("rahu.house", "house"),
+        FactSpec("ketu.house", "house"),
+        FactSpec("dasha.maha_lord", "planet"),
+    ]
+)
+
+_BODY_KEY = {
+    "SU": "sun",
+    "MO": "moon",
+    "MA": "mars",
+    "ME": "mercury",
+    "JU": "jupiter",
+    "VE": "venus",
+    "SA": "saturn",
+    "RA": "rahu",
+    "KE": "ketu",
+}
+
+
+def load_corpus(
+    path: Path | None = None,
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint the Knowledge Bank; return (rules, release_sha256)."""
+    target = path or (Path(__file__).parent / "rules_bphs.json")
+    raw_bytes = target.read_bytes()
+    release_hash = hashlib.sha256(raw_bytes).hexdigest()
+    data = json.loads(raw_bytes.decode("utf-8"))
+    rules = load_rules(data, registry)
+    return rules, release_hash
+
+
+def facts_from_chart_data(
+    lagna: dict[str, Any],
+    planets: list[dict[str, Any]],
+    birth_dasha_lord: str,
+) -> dict[str, Fact]:
+    """Build grounded Fact map from serialized Kundali dicts (keeps L2/L3 decoupled)."""
+    facts: dict[str, Fact] = {
+        "lagna.sign": Fact(lagna["sign"], STABLE),
+        "lagna.nakshatra": Fact(lagna["nakshatra"], STABLE),
+        "dasha.maha_lord": Fact(birth_dasha_lord, STABLE),
+    }
+    for p in planets:
+        prefix = _BODY_KEY.get(p["id"])
+        if not prefix:
+            continue
+        facts[f"{prefix}.house"] = Fact(p["house_whole"], STABLE)
+        if f"{prefix}.sign" in DEFAULT_REGISTRY:
+            facts[f"{prefix}.sign"] = Fact(p["sign"], STABLE)
+        if f"{prefix}.dignity" in DEFAULT_REGISTRY:
+            facts[f"{prefix}.dignity"] = Fact(p["dignity"], STABLE)
+    return facts

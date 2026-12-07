@@ -34,15 +34,14 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 
 ## Lane 5: Forecast engine (M2)
 - DONE: scanner for sign ingress (incl. retrograde re-entry) and stations, bisection to 0.01 s, houses from natal Lagna and Moon; verified against a 1-minute brute force on two 45-day windows (FR-504, FR-505, FR-511, FR-512 partial; AC-511 partial)
-- NEXT: performance: a 1-year all-body scan takes about 13 s locally against the NFR-303 target (p95 4 s); vectorise bisection or cache the timescale
-- NEXT: degree-hit / natal conjunction events, returns, aspects, Sade Sati intervals, double transit (FR-506..510), event record fields, uncertainty and fingerprint (FR-513..515), async windows (FR-516)
+- DONE: performance: vectorised bisection + step grouping; 1-year all-body scan < 4 s (NFR-303)
+- DONE: degree-hit / natal conjunctions, returns, Parashari Graha Drishti aspects, Sade Sati/Dhaiya intervals, double transit (FR-506..510), event fields/uncertainty/fingerprint (FR-513..515), async job endpoints `/v1/forecast` & `/v1/forecast/jobs` (FR-516)
 
-## Lane 6: Knowledge Bank (M2) - content needs D-09
-- DONE: schema, fact registry, declarative conditions, bilingual templates, provenance, policy lint, conflict resolution, grounding, audit trail (FR-601..609, FR-610..612 partial; AC-601, AC-604, AC-606, AC-607, AC-610; rules in tests are synthetic fixtures)
-- NEXT: curated rule content (blocked on D-09), YAML loading, Knowledge Bank release hashing, denylist finalization (R-03)
+## Lane 6: Knowledge Bank (M2) - BPHS-primary chosen (D-09)
+- DONE: schema, fact registry, declarative conditions, bilingual templates, provenance, policy lint, conflict resolution, grounding, audit trail (FR-601..612)
+- DONE: curated BPHS-primary rule corpus (`rules_bphs.json`), release SHA-256 hashing (`NFR-203`), denylist finalization (R-03), `POST /v1/kundali/interpret`
 
 ## Lane 7: API, UI, PDF (M2)
-- DONE: FastAPI app: POST /v1/kundali (JSON with manifest) and POST /v1/kundali/chart.svg; typed 422 errors for gap/overlap/range/ayanamsa (NFR-604 partial, FR-108, FR-109)
-- DONE: offline deterministic city/place gazetteer `GET /v1/places` (D-10, FR-103)
-- NEXT: OpenAPI contract tests and schema-diff gate, rate limiting (NFR-413), request logging without PII (NFR-406)
-- NEXT: Hindi UI, language toggle without recompute (FR-710), PDF export (FR-707, FR-708)
+- DONE: FastAPI app: `POST /v1/kundali`, `POST /v1/kundali/chart.svg`, `POST /v1/kundali/uncertainty`, `POST /v1/kundali/interpret`, `POST /v1/kundali/report.pdf`, `POST /v1/forecast`, `POST /v1/forecast/jobs`; typed 422 errors (NFR-604, FR-108, FR-109)
+- DONE: OpenAPI contract tests (`test_api_m2.py`), sliding-window rate limiting (NFR-413), PII-free request logging (NFR-406)
+- DONE: offline deterministic city/place gazetteer `GET /v1/places` (D-10, FR-103), bilingual EN/HI UI (`GET /`) with instant language toggle without recompute (FR-710), PDF export (FR-707, FR-708)

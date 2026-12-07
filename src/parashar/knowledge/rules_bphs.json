@@ -1,0 +1,295 @@
+[
+  {
+    "id": "R-BPHS-0001",
+    "condition": {"key": "lagna.sign", "op": "in", "value": [1, 5, 9]},
+    "slots": ["lagna.sign"],
+    "templates": {
+      "en": "With {lagna.sign} rising, the native tends toward initiative, independent drive, and direct expression.",
+      "hi": "{lagna.sign} लग्न होने से जातक में पहल करने की प्रवृत्ति, स्वतंत्र उत्साह और स्पष्ट अभिव्यक्ति देखी जाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "lagna_element",
+    "conflict_precedence": 1,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 4, Rashi Gunas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0002",
+    "condition": {"key": "lagna.sign", "op": "in", "value": [2, 6, 10]},
+    "slots": ["lagna.sign"],
+    "templates": {
+      "en": "With {lagna.sign} rising, the native tends toward methodical planning, steady execution, and practical judgment.",
+      "hi": "{lagna.sign} लग्न होने से जातक में व्यवस्थित योजना, स्थिर कार्यशैली और व्यावहारिक निर्णय की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "lagna_element",
+    "conflict_precedence": 1,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 4, Rashi Gunas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0003",
+    "condition": {"key": "lagna.sign", "op": "in", "value": [3, 7, 11]},
+    "slots": ["lagna.sign"],
+    "templates": {
+      "en": "With {lagna.sign} rising, the native tends toward intellectual curiosity, communication, and social adaptability.",
+      "hi": "{lagna.sign} लग्न होने से जातक में बौद्धिक जिज्ञासा, संवाद कौशल और सामाजिक अनुकूलनशीलता की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "lagna_element",
+    "conflict_precedence": 1,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 4, Rashi Gunas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0004",
+    "condition": {"key": "lagna.sign", "op": "in", "value": [4, 8, 12]},
+    "slots": ["lagna.sign"],
+    "templates": {
+      "en": "With {lagna.sign} rising, the native tends toward emotional depth, intuitive perception, and reflective resilience.",
+      "hi": "{lagna.sign} लग्न होने से जातक में भावनात्मक गहराई, अंतर्ज्ञान और चिंतनशील सहनशीलता की प्रवृत्ति देखी जाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "lagna_element",
+    "conflict_precedence": 1,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 4, Rashi Gunas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0005",
+    "condition": {"key": "jupiter.house", "op": "in", "value": [1, 4, 7, 10]},
+    "slots": ["jupiter.house"],
+    "templates": {
+      "en": "Jupiter in Kendra (house {jupiter.house}) favors counsel, ethical grounding, and constructive growth.",
+      "hi": "केंद्र (भाव {jupiter.house}) में बृहस्पति की स्थिति विवेक, नैतिक आधार और सकारात्मक विस्तार की प्रवृत्ति देती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Bhava Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0006",
+    "condition": {"key": "jupiter.house", "op": "in", "value": [5, 9]},
+    "slots": ["jupiter.house"],
+    "templates": {
+      "en": "Jupiter in Trikona (house {jupiter.house}) supports higher learning, mentorship, and dharmic pursuits.",
+      "hi": "त्रिकोण (भाव {jupiter.house}) में बृहस्पति उच्च अध्ययन, मार्गदर्शन और धर्म-चिंतन में सहायक प्रवृत्ति दर्शाता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Bhava Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0007",
+    "condition": {"key": "sun.dignity", "op": "eq", "value": "EXALTED"},
+    "slots": ["sun.house"],
+    "templates": {
+      "en": "An exalted Sun in house {sun.house} tends to strengthen leadership, clarity of purpose, and self-assurance.",
+      "hi": "भाव {sun.house} में उच्च का सूर्य नेतृत्व क्षमता, स्पष्ट उद्देश्य और आत्मविश्वास को बल देने की प्रवृत्ति रखता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 3, Graha Svarupa",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0008",
+    "condition": {"key": "moon.house", "op": "in", "value": [1, 4, 7, 10]},
+    "slots": ["moon.sign", "moon.house"],
+    "templates": {
+      "en": "Moon in {moon.sign} in Kendra (house {moon.house}) highlights emotional responsiveness and public engagement.",
+      "hi": "केंद्र (भाव {moon.house}) में {moon.sign} राशि का चंद्रमा संवेदनशीलता और जन-संपर्क में सक्रियता की प्रवृत्ति दर्शाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Chandra Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0009",
+    "condition": {
+      "all": [
+        {"key": "sun.house", "op": "eq", "value": 10},
+        {"key": "mars.house", "op": "eq", "value": 10}
+      ]
+    },
+    "slots": ["sun.house"],
+    "templates": {
+      "en": "Sun and Mars together in house {sun.house} indicate strong directional drive in career and public action.",
+      "hi": "भाव {sun.house} में सूर्य और मंगल की युति कार्यक्षेत्र में प्रबल कर्मठता और सक्रिय नेतृत्व की दिशा दर्शाती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Dashama Bhava",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0010",
+    "condition": {"key": "saturn.house", "op": "in", "value": [3, 6, 11]},
+    "slots": ["saturn.house"],
+    "templates": {
+      "en": "Saturn in Upachaya (house {saturn.house}) tends to reward sustained effort and discipline over time.",
+      "hi": "उपचय भाव ({saturn.house}) में शनि समय के साथ निरंतर परिश्रम और अनुशासन से प्रगति की प्रवृत्ति देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Shani Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0011",
+    "condition": {"key": "mercury.house", "op": "in", "value": [1, 2, 5, 9, 10]},
+    "slots": ["mercury.house"],
+    "templates": {
+      "en": "Mercury in house {mercury.house} supports analytical skill, articulate speech, and structured learning.",
+      "hi": "भाव {mercury.house} में बुध की स्थिति विश्लेषण क्षमता, स्पष्ट वाणी और सुव्यवस्थित अध्ययन में सहायक प्रवृत्ति देती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Budha Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0012",
+    "condition": {"key": "venus.house", "op": "in", "value": [1, 4, 7, 12]},
+    "slots": ["venus.house"],
+    "templates": {
+      "en": "Venus in house {venus.house} favors aesthetic appreciation, harmonious relationships, and refined taste.",
+      "hi": "भाव {venus.house} में शुक्र की स्थिति कला-सौंदर्य बोध, मधुर संबंध और परिष्कृत रुचि की ओर झुकाव दर्शाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Shukra Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0013",
+    "condition": {"key": "dasha.maha_lord", "op": "in", "value": ["JU", "VE", "ME", "MO"]},
+    "slots": ["dasha.maha_lord"],
+    "templates": {
+      "en": "Birth under the Mahadasha of {dasha.maha_lord} tends to emphasize benefic adaptability and relational learning in early life.",
+      "hi": "जन्म के समय {dasha.maha_lord} की महादशा प्रारंभिक जीवन में सौम्य अनुकूलन और व्यावहारिक सीख पर बल देती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 46, Dasha Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0014",
+    "condition": {"key": "dasha.maha_lord", "op": "in", "value": ["SU", "MA", "SA", "RA", "KE"]},
+    "slots": ["dasha.maha_lord"],
+    "templates": {
+      "en": "Birth under the Mahadasha of {dasha.maha_lord} tends to foster resilience, self-reliance, and disciplined focus in early life.",
+      "hi": "जन्म के समय {dasha.maha_lord} की महादशा प्रारंभिक जीवन में आत्मनिर्भरता, धैर्य और अनुशासित एकाग्रता की प्रवृत्ति बढ़ाती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 46, Dasha Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  }
+]

@@ -4,7 +4,12 @@ from datetime import UTC, datetime
 
 import pytest
 
-from parashar.astrocore.forecast import scan_events
+from parashar.astrocore.forecast import (
+    double_transit_windows,
+    forecast_report,
+    sade_sati_intervals,
+    scan_events,
+)
 from parashar.contracts.ports import EphemerisConfig
 from parashar.timeephem.ephemeris import SkyfieldEphemeris
 from parashar.timeephem.timeconv import julian_day_ut
@@ -67,3 +72,27 @@ def test_events_sorted_and_houses(eph):
     assert all(e.house_from_moon is not None for e in ev)
     with pytest.raises(ValueError):
         scan_events(eph, CFG, j0, j0)
+
+
+def test_forecast_conjunctions_aspects_intervals_and_speed(eph):
+    import time
+
+    j0 = jd(2026, 1, 1)
+    t0 = time.monotonic()
+    rep = forecast_report(
+        eph,
+        CFG,
+        j0,
+        j0 + 365,
+        natal_lagna_sign=5,
+        natal_moon_sign=10,
+        natal_lons={"SU": 30.0, "MO": 120.0},
+        include_aspects=True,
+    )
+    elapsed = time.monotonic() - t0
+    assert elapsed < 4.0, f"1-year scan took {elapsed:.2f}s (NFR-303 target <= 4s)"
+    types = {e["type"] for e in rep["events"]}
+    assert {"INGRESS", "CONJUNCTION", "RETURN", "ASPECT"} <= types
+    assert len(rep["fingerprint"]) == 64
+    assert isinstance(sade_sati_intervals(eph, CFG, j0, j0 + 365, 10), list)
+    assert isinstance(double_transit_windows(eph, CFG, j0, j0 + 365, 5), list)
