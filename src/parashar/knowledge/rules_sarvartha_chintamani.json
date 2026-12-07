@@ -1,0 +1,328 @@
+[
+  {
+    "id": "R-SC-0001",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.10.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        },
+        {
+          "key": "lord_in_house.10.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN_SIGN",
+            "FRIEND"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 10th Bhava Bala paired with a dignified 10th lord indicates sustained career execution and recognition.",
+      "hi": "दशम भाव का प्रबल भावबल और शुभ स्थिति में दशमेश निरंतर कार्योन्नति और प्रतिष्ठा का संकेत देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "sc_bhava_10",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 8, v. 1-10 (Karma Bhava)",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SC-0002",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.4.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        },
+        {
+          "key": "kartari.house.4.shubha.formed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 4th Bhava Bala with Shubhakartari favors domestic peace, property stability, and foundational education.",
+      "hi": "चतुर्थ भाव का प्रबल भावबल और शुभकर्तरी पारिवारिक सुख, संपत्ति स्थिरता और बुनियादी शिक्षा के लिए अनुकूल है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "sc_bhava_4",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 4, v. 12-20 (Sukha Bhava)",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SC-0003",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.5.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        },
+        {
+          "key": "varga_strength.d24.graha.me",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 5th Bhava Bala with supportive D24 Mercury indicates sharp intellect, structured study, and good judgment.",
+      "hi": "पंचम भाव का प्रबल बल और D24 में अनुकूल बुध तीव्र बुद्धि, व्यवस्थित अध्ययन और सही निर्णय क्षमता दर्शाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "sc_bhava_5",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 5, v. 4-12",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "education",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SC-0004",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.7.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        },
+        {
+          "key": "varga_strength.d9.graha.ve",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 7th Bhava Bala confirmed by D9 Venus supports mutual respect and durability in long-term partnerships.",
+      "hi": "सप्तम भाव का प्रबल बल और D9 में अनुकूल शुक्र दीर्घकालिक साझेदारी में परस्पर सम्मान और स्थिरता देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "sc_bhava_7",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 6, v. 1-9 (Kalatra Bhava)",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "relationships",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SC-0005",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.9.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        },
+        {
+          "key": "lord_in_house.9.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN_SIGN",
+            "FRIEND"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 9th Bhava Bala and dignified 9th lord favor mentorship, higher learning, and ethical fortune.",
+      "hi": "नवम भाव का प्रबल बल और शुभ नवमेश मार्गदर्शन, उच्च शिक्षा और धर्म-सम्मत भाग्योदय को बल देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "sc_bhava_9",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 7, v. 1-8 (Bhagya Bhava)",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "education",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SC-0006",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.2.bala_tier",
+          "op": "eq",
+          "value": "WEAK"
+        },
+        {
+          "key": "kartari.house.2.papa.formed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Weak 2nd Bhava Bala with Papakartari advises disciplined budgeting and measured speech in financial matters.",
+      "hi": "द्वितीय भाव का कमजोर बल और पापकर्तरी आर्थिक मामलों में अनुशासित बजट और संयमित वाणी की आवश्यकता दर्शाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "sc_bhava_2",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 3, v. 15-20",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SC-0007",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.6.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        },
+        {
+          "key": "graha.ma.house_whole",
+          "op": "eq",
+          "value": 6
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 6th house with Mars placed there gives competitive grit, problem-solving stamina, and service discipline.",
+      "hi": "छठे भाव का प्रबल बल और वहाँ मंगल प्रतिस्पर्धात्मक क्षमता, समस्या-समाधान और कार्य-अनुशासन देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "sc_bhava_6",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 5, v. 30-35",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SC-0008",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.11.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        },
+        {
+          "key": "lord_in_house.11.rashi",
+          "op": "in",
+          "value": [
+            1,
+            2,
+            9,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 11th Bhava Bala with its lord in Kendra/Trikona/Labha supports fulfillment of long-term goals and networks.",
+      "hi": "एकादश भाव का प्रबल बल और केंद्र/त्रिकोण/लाभ में लाभेश दीर्घकालिक लक्ष्यों की पूर्ति और सहयोगी नेटवर्क देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "sc_bhava_11",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_synthesis",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "SARVARTHA-CHINTAMANI",
+      "source_text": "Sarvartha Chintamani",
+      "reference": "Ch. 8, v. 32-38",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  }
+]

@@ -1,0 +1,249 @@
+[
+  {
+    "id": "R-HS-0001",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ju.functional_nature",
+          "op": "in",
+          "value": [
+            "YOGAKARAKA",
+            "BENEFIC"
+          ]
+        },
+        {
+          "key": "graha.ju.baladi",
+          "op": "in",
+          "value": [
+            "YUVA",
+            "KUMARA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Functional benefic Jupiter in Yuva or Kumara Avastha delivers strong Dasha support for growth and wisdom.",
+      "hi": "शुभ फलदायक गुरु युवा या कुमार अवस्था में होने पर अपनी दशा में ज्ञान, विस्तार और उन्नति के श्रेष्ठ फल देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "hs_dasha_ju",
+    "conflict_precedence": 2,
+    "evidence_family": "dasha_avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "HORA-SARA",
+      "source_text": "Hora Sara",
+      "reference": "Ch. 24, v. 10-16 (Dasha Phala)",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-HS-0002",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ve.functional_nature",
+          "op": "in",
+          "value": [
+            "YOGAKARAKA",
+            "BENEFIC"
+          ]
+        },
+        {
+          "key": "graha.ve.baladi",
+          "op": "in",
+          "value": [
+            "YUVA",
+            "KUMARA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Functional benefic Venus in Yuva or Kumara Avastha supports comfort, creative output, and relationship harmony during its periods.",
+      "hi": "शुभ शुक्र युवा या कुमार अवस्था में होने पर अपनी दशा में सुख-सुविधा, रचनात्मकता और संबंधों में मधुरता देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "hs_dasha_ve",
+    "conflict_precedence": 2,
+    "evidence_family": "dasha_avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "HORA-SARA",
+      "source_text": "Hora Sara",
+      "reference": "Ch. 24, v. 18-22",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "relationships",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-HS-0003",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.sa.functional_nature",
+          "op": "eq",
+          "value": "YOGAKARAKA"
+        },
+        {
+          "key": "graha.sa.shadbala.ratio",
+          "op": "gte",
+          "value": 1.0
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Yogakaraka Saturn with full Shadbala rewards disciplined long-term effort with durable institutional authority.",
+      "hi": "योगकारक शनि पूर्ण षड्बल के साथ दीर्घकालिक अनुशासित प्रयासों के माध्यम से स्थायी पद और अधिकार प्रदान करता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "hs_dasha_sa",
+    "conflict_precedence": 2,
+    "evidence_family": "dasha_avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "HORA-SARA",
+      "source_text": "Hora Sara",
+      "reference": "Ch. 24, v. 26-30",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-HS-0004",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.me.baladi",
+          "op": "in",
+          "value": [
+            "YUVA",
+            "KUMARA"
+          ]
+        },
+        {
+          "key": "graha.me.combust.state",
+          "op": "eq",
+          "value": "CLEAR"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Uncombust Mercury in Yuva/Kumara Avastha sharpens communication, commerce, and scholarly retention.",
+      "hi": "अस्त-मुक्त और युवा/कुमार अवस्था का बुध संवाद कौशल, व्यापारिक समझ और अध्ययन क्षमता को प्रखर बनाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "hs_avastha_me",
+    "conflict_precedence": 2,
+    "evidence_family": "avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "HORA-SARA",
+      "source_text": "Hora Sara",
+      "reference": "Ch. 20, v. 12-15",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "education",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-HS-0005",
+    "condition": {
+      "all": [
+        {
+          "key": "house.10.sav",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "key": "varga_strength.d10.graha.su",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "10th house SAV >= 30 with supportive Sun in D10 indicates steady professional momentum and organizational trust.",
+      "hi": "दशम भाव में SAV >= ३० और D10 में सूर्य की अनुकूल स्थिति कार्यक्षेत्र में निरंतर प्रगति और विश्वसनीयता दर्शाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "hs_sav_10",
+    "conflict_precedence": 2,
+    "evidence_family": "ashtakavarga",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "HORA-SARA",
+      "source_text": "Hora Sara",
+      "reference": "Ch. 17, v. 8-12 (Ashtakavarga)",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-HS-0006",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.mo.baladi",
+          "op": "in",
+          "value": [
+            "BALA",
+            "MRITA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Moon in Bala or Mrita Avastha suggests cultivating steady routines and emotional grounding during stressful transits.",
+      "hi": "बाल या मृत अवस्था में चंद्र कठिन गोचर के दौरान नियमित दिनचर्या और मानसिक संतुलन बनाए रखने की प्रेरणा देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "hs_avastha_mo",
+    "conflict_precedence": 2,
+    "evidence_family": "avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "HORA-SARA",
+      "source_text": "Hora Sara",
+      "reference": "Ch. 24, v. 4-6",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "health",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  }
+]

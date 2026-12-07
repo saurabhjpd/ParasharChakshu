@@ -1,0 +1,311 @@
+[
+  {
+    "id": "R-JP-0001",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ra.bhava_rashi",
+          "op": "in",
+          "value": [
+            3,
+            6,
+            11
+          ]
+        },
+        {
+          "key": "graha.ra.dispositor_strength",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Rahu in Upachaya (3/6/11) with a strong dispositor supports unconventional ambition and strategic breakthroughs.",
+      "hi": "उपचय भाव (३/६/११) में राहु और बली भावेश होने से अनूठी महत्वाकांक्षा और रणनीतिक सफलता के अवसर बनते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "jp_rahu_upachaya",
+    "conflict_precedence": 2,
+    "evidence_family": "node_dispositor",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 8, v. 42-48",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-JP-0002",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ke.bhava_rashi",
+          "op": "in",
+          "value": [
+            9,
+            12
+          ]
+        },
+        {
+          "key": "graha.ke.dispositor_strength",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Ketu in 9th or 12th with a strong dispositor favors deep research, spiritual inquiry, and detached insight.",
+      "hi": "९वें या १२वें भाव में केतु और बली भावेश गहन शोध, आध्यात्मिक चिंतन और सूक्ष्म अंतर्दृष्टि को बल देते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "jp_ketu_moksha",
+    "conflict_precedence": 2,
+    "evidence_family": "node_dispositor",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 8, v. 55-60",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "education",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-JP-0003",
+    "condition": {
+      "all": [
+        {
+          "key": "neecha_bhanga.ju.formed",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.ju.shadbala.ratio",
+          "op": "gte",
+          "value": 0.85
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Jupiter's Neecha Bhanga with reasonable Shadbala indicates recovery after early setbacks and earned wisdom.",
+      "hi": "गुरु का नीचभंग और पर्याप्त षड्बल प्रारंभिक कठिनाइयों के बाद उन्नति और अनुभवजन्य विवेक का संकेत देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "jp_nb_ju",
+    "conflict_precedence": 2,
+    "evidence_family": "neecha_bhanga",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 7, v. 14-18",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-JP-0004",
+    "condition": {
+      "all": [
+        {
+          "key": "neecha_bhanga.ve.formed",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "varga_strength.d9.graha.ve",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Venus Neecha Bhanga confirmed in Navamsha (D9) softens relationship friction and supports mature harmony.",
+      "hi": "नवांश (D9) में पुष्ट शुक्र का नीचभंग संबंधों की प्रारंभिक उलझनों को शांत कर परिपक्व सामंजस्य देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "jp_nb_ve",
+    "conflict_precedence": 2,
+    "evidence_family": "neecha_bhanga",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 7, v. 19-22",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "relationships",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-JP-0005",
+    "condition": {
+      "all": [
+        {
+          "key": "house.2.sav",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "key": "house.11.sav",
+          "op": "gte",
+          "value": 30
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "High Ashtakavarga (SAV >= 30) in both 2nd and 11th houses supports durable savings and recurring income streams.",
+      "hi": "द्वितीय और एकादश दोनों भावों में उच्च अष्टकवर्ग (SAV >= ३०) स्थायी संचय और नियमित आय स्रोतों को बल देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "jp_sav_wealth",
+    "conflict_precedence": 2,
+    "evidence_family": "ashtakavarga",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 10, v. 12-16 (Ashtakavarga)",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-JP-0006",
+    "condition": {
+      "all": [
+        {
+          "key": "kartari.house.7.shubha.formed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Shubhakartari around the 7th house protects partnership stability and encourages supportive counsel.",
+      "hi": "सप्तम भाव के दोनों ओर शुभकर्तरी योग साझेदारी की स्थिरता और सहयोगी जीवनसाथी/सहयोगी का संकेत देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "jp_kartari_7",
+    "conflict_precedence": 2,
+    "evidence_family": "kartari",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 14, v. 8-12",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "relationships",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-JP-0007",
+    "condition": {
+      "all": [
+        {
+          "key": "kartari.house.10.papa.formed",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Papakartari flanking the 10th house calls for patience with workplace friction and careful documentation.",
+      "hi": "दशम भाव पर पापकर्तरी योग कार्यक्षेत्र में अनावश्यक विवादों से बचने और धैर्यपूर्वक निर्णय लेने की सलाह देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "jp_kartari_10",
+    "conflict_precedence": 2,
+    "evidence_family": "kartari",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 15, v. 24-28",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-JP-0008",
+    "condition": {
+      "all": [
+        {
+          "key": "house.1.sav",
+          "op": "gte",
+          "value": 30
+        },
+        {
+          "key": "bhava.1.bala_tier",
+          "op": "eq",
+          "value": "STRONG"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong 1st house Bhava Bala and SAV >= 30 indicate resilient vitality and capacity to recover from strain.",
+      "hi": "प्रथम भाव का प्रबल भावबल और SAV >= ३० शारीरिक सहनशक्ति और तनाव से उबरने की क्षमता को दर्शाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "jp_arishta_bhanga",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_bala",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "JATAKA-PARIJATA",
+      "source_text": "Jataka Parijata",
+      "reference": "Ch. 4, v. 60-65 (Arishta-Bhanga)",
+      "edition": "Canonical Edition",
+      "school": "PARASHARI",
+      "domain": "health",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  }
+]

@@ -3,11 +3,22 @@
     "id": "R-TIM-0001",
     "condition": {
       "all": [
-        {"op": "contains", "key": "period.md.functional_roles", "value": "TRIKONA_LORD"},
-        {"op": "contains", "key": "period.ad.functional_roles", "value": "TRIKONA_LORD"}
+        {
+          "op": "contains",
+          "key": "period.md.functional_roles",
+          "value": "TRIKONA_LORD"
+        },
+        {
+          "op": "contains",
+          "key": "period.ad.functional_roles",
+          "value": "TRIKONA_LORD"
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Both {period.md.planet} Mahadasha and {period.ad.planet} Antardasha carry Trikona lordship, indicating supportive momentum for growth, learning and constructive progress.",
       "hi": "{period.md.planet} महादशा और {period.ad.planet} अंतर्दशा दोनों त्रिकोण स्वामित्व रखते हैं, जो प्रगति, सीखने और सकारात्मक आगे बढ़ने के लिए सहयोगी समय दिखाते हैं।"
@@ -16,7 +27,10 @@
     "tier": "A",
     "conflict_group": "timing.lp.trikona_pair",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_TRIKONA", "LP_AD_TRIKONA"],
+    "evidence_families": [
+      "LP_MD_TRIKONA",
+      "LP_AD_TRIKONA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4 (Dasha Phala)",
@@ -25,19 +39,36 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0002",
     "condition": {
       "all": [
-        {"op": "contains", "key": "period.md.functional_roles", "value": "KENDRA_LORD"},
-        {"op": "contains", "key": "period.ad.functional_roles", "value": "TRIKONA_LORD"},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": true}
+        {
+          "op": "contains",
+          "key": "period.md.functional_roles",
+          "value": "KENDRA_LORD"
+        },
+        {
+          "op": "contains",
+          "key": "period.ad.functional_roles",
+          "value": "TRIKONA_LORD"
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "A Kendra lord ({period.md.planet}) and a connected Trikona lord ({period.ad.planet}) are active together, bringing Raja-Yoga-like support for steady responsibility and achievement.",
       "hi": "केंद्र स्वामी ({period.md.planet}) और उनसे जुड़े त्रिकोण स्वामी ({period.ad.planet}) की संयुक्त अवधि जिम्मेदारी, मेहनत और सार्थक उपलब्धियों के लिए अच्छा सहयोग दिखाती है।"
@@ -46,7 +77,11 @@
     "tier": "A",
     "conflict_group": "timing.lp.kendra_trikona",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_KENDRA", "LP_AD_TRIKONA", "LP_SAMBANDHA"],
+    "evidence_families": [
+      "LP_MD_KENDRA",
+      "LP_AD_TRIKONA",
+      "LP_SAMBANDHA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 2 & 4",
@@ -55,19 +90,36 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0003",
     "condition": {
       "all": [
-        {"op": "contains", "key": "period.md.functional_roles", "value": "TRIKONA_LORD"},
-        {"op": "contains", "key": "period.ad.functional_roles", "value": "KENDRA_LORD"},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": true}
+        {
+          "op": "contains",
+          "key": "period.md.functional_roles",
+          "value": "TRIKONA_LORD"
+        },
+        {
+          "op": "contains",
+          "key": "period.ad.functional_roles",
+          "value": "KENDRA_LORD"
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Trikona lord {period.md.planet} and connected Kendra lord {period.ad.planet} interact in this period, supporting practical action and constructive opportunities.",
       "hi": "त्रिकोण स्वामी {period.md.planet} और जुड़े हुए केंद्र स्वामी {period.ad.planet} का यह समय व्यावहारिक काम और नए अवसरों को आगे बढ़ाने में सहायक हो सकता है।"
@@ -76,7 +128,11 @@
     "tier": "A",
     "conflict_group": "timing.lp.trikona_kendra",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_TRIKONA", "LP_AD_KENDRA", "LP_SAMBANDHA"],
+    "evidence_families": [
+      "LP_MD_TRIKONA",
+      "LP_AD_KENDRA",
+      "LP_SAMBANDHA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 2 & 4",
@@ -85,19 +141,36 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0004",
     "condition": {
       "all": [
-        {"op": "contains", "key": "period.md.functional_roles", "value": "TRIKONA_LORD"},
-        {"op": "contains", "key": "period.ad.functional_roles", "value": "KENDRA_LORD"},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": false}
+        {
+          "op": "contains",
+          "key": "period.md.functional_roles",
+          "value": "TRIKONA_LORD"
+        },
+        {
+          "op": "contains",
+          "key": "period.ad.functional_roles",
+          "value": "KENDRA_LORD"
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": false
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "While {period.md.planet} and {period.ad.planet} hold supportive house lordships, they do not form a direct planetary link, so progress may rely on steady planning.",
       "hi": "{period.md.planet} और {period.ad.planet} अच्छे भावों के स्वामी हैं, लेकिन आपस में सीधा संबंध न होने से परिणाम पाने के लिए नियमित योजना और धैर्य उपयोगी रहेगा।"
@@ -106,7 +179,10 @@
     "tier": "B",
     "conflict_group": "timing.lp.unrelated_kendra_trikona",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_TRIKONA", "LP_AD_KENDRA"],
+    "evidence_families": [
+      "LP_MD_TRIKONA",
+      "LP_AD_KENDRA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4",
@@ -115,17 +191,25 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0005",
     "condition": {
       "all": [
-        {"op": "eq", "key": "period.md.kendradhipati_dosha", "value": true}
+        {
+          "op": "eq",
+          "key": "period.md.kendradhipati_dosha",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.md.planet"],
+    "slots": [
+      "period.md.planet"
+    ],
     "templates": {
       "en": "Natural benefic {period.md.planet} owns Kendra houses without a Trikona link, so its Mahadasha results depend strongly on placement, dignity and balanced effort.",
       "hi": "स्वाभाविक शुभ ग्रह {period.md.planet} केवल केंद्र भावों के स्वामी हैं, इसलिए इनकी महादशा में परिणाम स्थिति, बल और संतुलित प्रयास पर निर्भर करते हैं।"
@@ -134,7 +218,9 @@
     "tier": "B",
     "conflict_group": "timing.lp.kendradhipati_md",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_KENDRADHIPATI_MD"],
+    "evidence_families": [
+      "LP_KENDRADHIPATI_MD"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 1 (Kendradhipati)",
@@ -143,17 +229,25 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0006",
     "condition": {
       "all": [
-        {"op": "eq", "key": "period.ad.kendradhipati_dosha", "value": true}
+        {
+          "op": "eq",
+          "key": "period.ad.kendradhipati_dosha",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.ad.planet"],
+    "slots": [
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Antardasha lord {period.ad.planet} carries Kendra ownership as a natural benefic, suggesting measured expectations and attention to practical follow-through.",
       "hi": "अंतर्दशा स्वामी {period.ad.planet} केंद्र स्वामित्व के साथ चलते हैं, इसलिए इस उप-अवधि में व्यावहारिक तालमेल और धैर्य से काम लेना उपयोगी रहेगा।"
@@ -162,7 +256,9 @@
     "tier": "B",
     "conflict_group": "timing.lp.kendradhipati_ad",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_KENDRADHIPATI_AD"],
+    "evidence_families": [
+      "LP_KENDRADHIPATI_AD"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 1 (Kendradhipati)",
@@ -171,18 +267,31 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0007",
     "condition": {
       "all": [
-        {"op": "contains", "key": "period.md.functional_roles", "value": "TRISHADAYA_LORD"},
-        {"op": "contains", "key": "period.ad.functional_roles", "value": "TRISHADAYA_LORD"}
+        {
+          "op": "contains",
+          "key": "period.md.functional_roles",
+          "value": "TRISHADAYA_LORD"
+        },
+        {
+          "op": "contains",
+          "key": "period.ad.functional_roles",
+          "value": "TRISHADAYA_LORD"
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Both {period.md.planet} and {period.ad.planet} connect with effort-oriented Trishadaya houses (3, 6, 11), indicating a phase of active competition, initiative and persistence.",
       "hi": "{period.md.planet} और {period.ad.planet} दोनों पुरुषार्थ भावों (3, 6, 11) से जुड़े हैं, जो सक्रिय मेहनत, प्रतिस्पर्धा और लगातार प्रयास से आगे बढ़ने का समय दिखाते हैं।"
@@ -191,7 +300,10 @@
     "tier": "B",
     "conflict_group": "timing.lp.trishadaya_pair",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_TRISHADAYA", "LP_AD_TRISHADAYA"],
+    "evidence_families": [
+      "LP_MD_TRISHADAYA",
+      "LP_AD_TRISHADAYA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 1 & 4 (Trishadaya)",
@@ -200,18 +312,31 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0008",
     "condition": {
       "all": [
-        {"op": "contains", "key": "period.md.functional_roles", "value": "DUSTHANA_LORD"},
-        {"op": "contains", "key": "period.ad.functional_roles", "value": "DUSTHANA_LORD"}
+        {
+          "op": "contains",
+          "key": "period.md.functional_roles",
+          "value": "DUSTHANA_LORD"
+        },
+        {
+          "op": "contains",
+          "key": "period.ad.functional_roles",
+          "value": "DUSTHANA_LORD"
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Both {period.md.planet} and {period.ad.planet} involve Dusthana lordships (6, 8, 12), pointing to a phase of adjustment, problem-solving and careful resource management.",
       "hi": "{period.md.planet} और {period.ad.planet} दोनों परिवर्तन और चुनौती वाले भावों (6, 8, 12) से जुड़े हैं, इसलिए इस समय धैर्य, समझदारी और व्यवस्थित दिनचर्या बहुत उपयोगी रहेगी।"
@@ -220,7 +345,10 @@
     "tier": "B",
     "conflict_group": "timing.lp.dusthana_pair",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_DUSTHANA", "LP_AD_DUSTHANA"],
+    "evidence_families": [
+      "LP_MD_DUSTHANA",
+      "LP_AD_DUSTHANA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4 (Dusthana Dasha)",
@@ -229,18 +357,31 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0009",
     "condition": {
       "all": [
-        {"op": "eq", "key": "period.md.yogakaraka", "value": true},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": true}
+        {
+          "op": "eq",
+          "key": "period.md.yogakaraka",
+          "value": true
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Yogakaraka {period.md.planet} Mahadasha with connected {period.ad.planet} Antardasha highlights a supportive window for responsibility, growth and constructive outcomes.",
       "hi": "योगकारक {period.md.planet} की महादशा में जुड़े हुए {period.ad.planet} की अंतर्दशा जिम्मेदारी, प्रगति और सार्थक परिणामों के लिए सहयोगी समय दर्शाती है।"
@@ -249,7 +390,10 @@
     "tier": "A",
     "conflict_group": "timing.lp.yogakaraka_md",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_YOGAKARAKA_MD", "LP_SAMBANDHA"],
+    "evidence_families": [
+      "LP_YOGAKARAKA_MD",
+      "LP_SAMBANDHA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 2 & 4 (Yogakaraka)",
@@ -258,18 +402,31 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0010",
     "condition": {
       "all": [
-        {"op": "eq", "key": "period.ad.yogakaraka", "value": true},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": true}
+        {
+          "op": "eq",
+          "key": "period.ad.yogakaraka",
+          "value": true
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "During {period.md.planet} Mahadasha, Yogakaraka {period.ad.planet} Antardasha brings supportive energy through its planetary connection.",
       "hi": "{period.md.planet} महादशा में योगकारक {period.ad.planet} की अंतर्दशा आपसी संबंध के कारण काम और प्रगति को संभालने में मददगार हो सकती है।"
@@ -278,7 +435,10 @@
     "tier": "A",
     "conflict_group": "timing.lp.yogakaraka_ad",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_YOGAKARAKA_AD", "LP_SAMBANDHA"],
+    "evidence_families": [
+      "LP_YOGAKARAKA_AD",
+      "LP_SAMBANDHA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4 (Yogakaraka Bhukti)",
@@ -287,19 +447,36 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0011",
     "condition": {
       "all": [
-        {"op": "eq", "key": "period.md.functional_nature", "value": "MALEFIC"},
-        {"op": "eq", "key": "period.ad.functional_nature", "value": "BENEFIC"},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": false}
+        {
+          "op": "eq",
+          "key": "period.md.functional_nature",
+          "value": "MALEFIC"
+        },
+        {
+          "op": "eq",
+          "key": "period.ad.functional_nature",
+          "value": "BENEFIC"
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": false
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "A functionally benefic {period.ad.planet} sub-period inside {period.md.planet} Mahadasha without a direct link indicates mixed results where steady discipline helps unlock the supportive side.",
       "hi": "{period.md.planet} महादशा में सहयोगी {period.ad.planet} की अंतर्दशा बिना सीधे संबंध के मिश्रित परिणाम दिखाती है, जहाँ नियमित अनुशासन से अच्छा लाभ मिल सकता है।"
@@ -308,7 +485,10 @@
     "tier": "B",
     "conflict_group": "timing.lp.malefic_md_benefic_ad_unrelated",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_MALEFIC", "LP_AD_BENEFIC"],
+    "evidence_families": [
+      "LP_MD_MALEFIC",
+      "LP_AD_BENEFIC"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4 (Unrelated Bhukti)",
@@ -317,19 +497,36 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0012",
     "condition": {
       "all": [
-        {"op": "eq", "key": "period.md.functional_nature", "value": "MALEFIC"},
-        {"op": "eq", "key": "period.ad.functional_nature", "value": "BENEFIC"},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": true}
+        {
+          "op": "eq",
+          "key": "period.md.functional_nature",
+          "value": "MALEFIC"
+        },
+        {
+          "op": "eq",
+          "key": "period.ad.functional_nature",
+          "value": "BENEFIC"
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Because {period.ad.planet} is directly linked with {period.md.planet}, this sub-period blends effort with constructive support through their mutual relationship.",
       "hi": "{period.ad.planet} और {period.md.planet} के आपसी संबंध के कारण इस अवधि में मेहनत के साथ-साथ आगे बढ़ने का सहयोग भी मिलता है।"
@@ -338,7 +535,11 @@
     "tier": "B",
     "conflict_group": "timing.lp.malefic_md_benefic_ad_connected",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_MALEFIC", "LP_AD_BENEFIC", "LP_SAMBANDHA"],
+    "evidence_families": [
+      "LP_MD_MALEFIC",
+      "LP_AD_BENEFIC",
+      "LP_SAMBANDHA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4 (Connected Bhukti)",
@@ -347,18 +548,31 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0013",
     "condition": {
       "all": [
-        {"op": "contains", "key": "period.md.functional_roles", "value": "MARAKA_LORD"},
-        {"op": "contains", "key": "period.ad.functional_roles", "value": "MARAKA_LORD"}
+        {
+          "op": "contains",
+          "key": "period.md.functional_roles",
+          "value": "MARAKA_LORD"
+        },
+        {
+          "op": "contains",
+          "key": "period.ad.functional_roles",
+          "value": "MARAKA_LORD"
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Both {period.md.planet} and {period.ad.planet} relate to houses 2 and 7, highlighting a phase where family responsibilities, commitments and balanced self-care deserve steady attention.",
       "hi": "{period.md.planet} और {period.ad.planet} दूसरे और सातवें भाव से जुड़े हैं, जो पारिवारिक जिम्मेदारियों, खर्च-तालमेल और संयमित दिनचर्या पर ध्यान देने का समय दर्शाते हैं।"
@@ -367,7 +581,10 @@
     "tier": "B",
     "conflict_group": "timing.lp.maraka_pair",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_MD_MARAKA", "LP_AD_MARAKA"],
+    "evidence_families": [
+      "LP_MD_MARAKA",
+      "LP_AD_MARAKA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 3 (House 2 & 7)",
@@ -376,18 +593,31 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0014",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.md_ad.compatibility", "value": 0.72},
-        {"op": "eq", "key": "period.md_ad.sambandha.present", "value": true}
+        {
+          "op": "gte",
+          "key": "period.md_ad.compatibility",
+          "value": 0.72
+        },
+        {
+          "op": "eq",
+          "key": "period.md_ad.sambandha.present",
+          "value": true
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} planetary alignment shows strong functional harmony, supporting clearer direction and coordinated progress.",
       "hi": "{period.md.planet} और {period.ad.planet} की इस अवधि में अच्छा तालमेल दिखाई देता है, जो स्पष्ट दिशा और व्यवस्थित प्रगति में सहायक हो सकता है।"
@@ -396,7 +626,10 @@
     "tier": "B",
     "conflict_group": "timing.lp.high_compat",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_COMPATIBILITY", "LP_SAMBANDHA"],
+    "evidence_families": [
+      "LP_COMPATIBILITY",
+      "LP_SAMBANDHA"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4 (Sambandha)",
@@ -405,17 +638,26 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0015",
     "condition": {
       "all": [
-        {"op": "lte", "key": "period.md_ad.compatibility", "value": 0.40}
+        {
+          "op": "lte",
+          "key": "period.md_ad.compatibility",
+          "value": 0.4
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} combination carries lower functional compatibility, suggesting patience, realistic pacing and avoiding rushed commitments.",
       "hi": "{period.md.planet} और {period.ad.planet} की इस अवधि में तालमेल मध्यम है, इसलिए जल्दबाज़ी से बचकर धैर्य और व्यावहारिक योजना से आगे बढ़ना बेहतर रहेगा।"
@@ -424,7 +666,9 @@
     "tier": "C",
     "conflict_group": "timing.lp.low_compat",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["LP_COMPATIBILITY"],
+    "evidence_families": [
+      "LP_COMPATIBILITY"
+    ],
     "provenance": {
       "source_text": "Laghu Parashari",
       "reference": "Laghu Parashari Ch. 4",
@@ -433,17 +677,26 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "timing"
-    }
+      "domain": "timing",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0016",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.career", "value": 0.70}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.career",
+          "value": 0.7
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "Active {period.md.planet}–{period.ad.planet} period strongly connects with career houses (10, 6, 11), making this an important window for professional responsibility and skill growth.",
       "hi": "{period.md.planet}–{period.ad.planet} की यह अवधि कार्यक्षेत्र के भावों (10, 6, 11) को सक्रिय कर रही है, जो कामकाज में जिम्मेदारी और आगे बढ़ने के लिए महत्वपूर्ण समय है।"
@@ -452,27 +705,42 @@
     "tier": "A",
     "conflict_group": "timing.domain.career",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_CAREER"],
+    "evidence_families": [
+      "LP_DOMAIN_CAREER"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "career"
-    }
+      "domain": "career",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0017",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.career", "value": 0.50},
-        {"op": "lte", "key": "period.domain_connection.career", "value": 0.699}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.career",
+          "value": 0.5
+        },
+        {
+          "op": "lte",
+          "key": "period.domain_connection.career",
+          "value": 0.699
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} period offers moderate career activation, favoring steady routine and gradual consolidation over sudden shifts.",
       "hi": "{period.md.planet}–{period.ad.planet} की अवधि करियर में मध्यम सक्रियता दिखाती है, जहाँ अचानक बदलाव के बजाय नियमित मेहनत से स्थिरता मिलती है।"
@@ -481,26 +749,37 @@
     "tier": "B",
     "conflict_group": "timing.domain.career",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_CAREER"],
+    "evidence_families": [
+      "LP_DOMAIN_CAREER"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "career"
-    }
+      "domain": "career",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0018",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.wealth", "value": 0.70}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.wealth",
+          "value": 0.7
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} period strongly engages wealth and resource houses (2, 11, 5, 9), supporting thoughtful savings and financial planning.",
       "hi": "{period.md.planet}–{period.ad.planet} की अवधि धन और बचत के भावों (2, 11, 5, 9) को सक्रिय करती है, जो सोच-समझकर आर्थिक योजना बनाने के लिए उपयोगी समय है।"
@@ -509,27 +788,42 @@
     "tier": "A",
     "conflict_group": "timing.domain.wealth",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_WEALTH"],
+    "evidence_families": [
+      "LP_DOMAIN_WEALTH"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "wealth"
-    }
+      "domain": "wealth",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0019",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.wealth", "value": 0.50},
-        {"op": "lte", "key": "period.domain_connection.wealth", "value": 0.699}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.wealth",
+          "value": 0.5
+        },
+        {
+          "op": "lte",
+          "key": "period.domain_connection.wealth",
+          "value": 0.699
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "During {period.md.planet}–{period.ad.planet}, financial themes remain balanced, rewarding disciplined budgeting and steady income habits.",
       "hi": "{period.md.planet}–{period.ad.planet} के समय आर्थिक स्थिति संतुलित रहती है और नियमित बचत तथा बजट से अच्छा सहारा मिलता है।"
@@ -538,26 +832,37 @@
     "tier": "B",
     "conflict_group": "timing.domain.wealth",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_WEALTH"],
+    "evidence_families": [
+      "LP_DOMAIN_WEALTH"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "wealth"
-    }
+      "domain": "wealth",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0020",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.relationships", "value": 0.70}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.relationships",
+          "value": 0.7
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} period activates partnership houses (7, 5, 11), bringing focus to family harmony, shared commitments and mutual understanding.",
       "hi": "{period.md.planet}–{period.ad.planet} की अवधि रिश्तों और साझेदारी के भावों (7, 5, 11) को सक्रिय करती है, जिससे पारिवारिक तालमेल और आपसी समझ पर मुख्य ध्यान रहता है।"
@@ -566,27 +871,42 @@
     "tier": "A",
     "conflict_group": "timing.domain.relationships",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_RELATIONSHIPS"],
+    "evidence_families": [
+      "LP_DOMAIN_RELATIONSHIPS"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "relationships"
-    }
+      "domain": "relationships",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0021",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.relationships", "value": 0.50},
-        {"op": "lte", "key": "period.domain_connection.relationships", "value": 0.699}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.relationships",
+          "value": 0.5
+        },
+        {
+          "op": "lte",
+          "key": "period.domain_connection.relationships",
+          "value": 0.699
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "In the {period.md.planet}–{period.ad.planet} sub-period, relationship matters benefit from calm communication and giving shared plans time to mature.",
       "hi": "{period.md.planet}–{period.ad.planet} की उप-अवधि में रिश्तों के लिए शांत बातचीत और आपसी समय देना सबसे अधिक उपयोगी रहता है।"
@@ -595,26 +915,37 @@
     "tier": "B",
     "conflict_group": "timing.domain.relationships",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_RELATIONSHIPS"],
+    "evidence_families": [
+      "LP_DOMAIN_RELATIONSHIPS"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "relationships"
-    }
+      "domain": "relationships",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0022",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.education", "value": 0.70}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.education",
+          "value": 0.7
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} period strongly engages learning houses (4, 5, 9), offering supportive momentum for study, certifications and deeper understanding.",
       "hi": "{period.md.planet}–{period.ad.planet} की अवधि पढ़ाई और ज्ञान के भावों (4, 5, 9) को सक्रिय करती है, जो अध्ययन और नई कौशल सीखने के लिए बहुत सहयोगी समय है।"
@@ -623,27 +954,42 @@
     "tier": "A",
     "conflict_group": "timing.domain.education",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_EDUCATION"],
+    "evidence_families": [
+      "LP_DOMAIN_EDUCATION"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "education"
-    }
+      "domain": "education",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0023",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.education", "value": 0.50},
-        {"op": "lte", "key": "period.domain_connection.education", "value": 0.699}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.education",
+          "value": 0.5
+        },
+        {
+          "op": "lte",
+          "key": "period.domain_connection.education",
+          "value": 0.699
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} phase gives steady educational support when paired with structured revision and clear study goals.",
       "hi": "{period.md.planet}–{period.ad.planet} की अवधि में नियमित अभ्यास और स्पष्ट लक्ष्य रखने से पढ़ाई में अच्छी प्रगति बनी रहती है।"
@@ -652,26 +998,37 @@
     "tier": "B",
     "conflict_group": "timing.domain.education",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_EDUCATION"],
+    "evidence_families": [
+      "LP_DOMAIN_EDUCATION"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "education"
-    }
+      "domain": "education",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0024",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.health", "value": 0.70}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.health",
+          "value": 0.7
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "The {period.md.planet}–{period.ad.planet} period activates vitality houses (1, 6, 8), making regular sleep, balanced habits and stress management especially rewarding.",
       "hi": "{period.md.planet}–{period.ad.planet} की अवधि जीवन-शक्ति से जुड़े भावों (1, 6, 8) को सक्रिय करती है, इसलिए नियमित नींद, संतुलित दिनचर्या और आराम पर ध्यान देना बहुत लाभकारी रहेगा।"
@@ -680,27 +1037,42 @@
     "tier": "A",
     "conflict_group": "timing.domain.health",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_HEALTH"],
+    "evidence_families": [
+      "LP_DOMAIN_HEALTH"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "health"
-    }
+      "domain": "health",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-TIM-0025",
     "condition": {
       "all": [
-        {"op": "gte", "key": "period.domain_connection.health", "value": 0.50},
-        {"op": "lte", "key": "period.domain_connection.health", "value": 0.699}
+        {
+          "op": "gte",
+          "key": "period.domain_connection.health",
+          "value": 0.5
+        },
+        {
+          "op": "lte",
+          "key": "period.domain_connection.health",
+          "value": 0.699
+        }
       ]
     },
-    "slots": ["period.md.planet", "period.ad.planet"],
+    "slots": [
+      "period.md.planet",
+      "period.ad.planet"
+    ],
     "templates": {
       "en": "During {period.md.planet}–{period.ad.planet}, maintaining steady daily routines and moderate pacing supports overall resilience.",
       "hi": "{period.md.planet}–{period.ad.planet} के दौरान संतुलित दिनचर्या और संयमित गति बनाए रखने से ऊर्जा व मन का संतुलन अच्छा बना रहता है।"
@@ -709,16 +1081,20 @@
     "tier": "B",
     "conflict_group": "timing.domain.health",
     "conflict_resolution": "RESOLVE",
-    "evidence_families": ["LP_DOMAIN_HEALTH"],
+    "evidence_families": [
+      "LP_DOMAIN_HEALTH"
+    ],
     "provenance": {
-      "source_text": "Laghu Parashari & BPHS",
-      "reference": "Laghu Parashari Ch. 4; BPHS Ch. 52",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Dasha Phala",
       "edition": "Sitaram Jha / Ranjan",
       "school": "LAGHU_PARASHARI",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "health"
-    }
+      "domain": "health",
+      "source_id": "LAGHU-PARASHARI-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   }
 ]

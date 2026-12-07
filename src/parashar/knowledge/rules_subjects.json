@@ -1,0 +1,221 @@
+[
+  {
+    "id": "R-SUBJ-0001",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.su.deeptadi",
+          "op": "in",
+          "value": [
+            "DEEPTA",
+            "SWASTHA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Sun in Deepta or Swastha Avastha expresses clear vitality, self-respect, and leadership clarity.",
+      "hi": "दीप्त या स्वस्थ अवस्था में सूर्य स्पष्ट आत्मबल, स्वाभिमान और नेतृत्व क्षमता को प्रकट करता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "subj_deeptadi_su",
+    "conflict_precedence": 2,
+    "evidence_family": "avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH45",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 45, v. 1-12 (Deeptadi Avastha)",
+      "edition": "Canonical Edition",
+      "school": "BPHS",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0002",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ju.deeptadi",
+          "op": "in",
+          "value": [
+            "DEEPTA",
+            "SWASTHA",
+            "MUDITA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Jupiter in Deepta, Swastha, or Mudita Avastha readily delivers benefic guidance, learning, and financial prudence.",
+      "hi": "दीप्त, स्वस्थ या मुदित अवस्था में गुरु शुभ मार्गदर्शन, विद्या और विवेकपूर्ण आर्थिक निर्णयों में सहायक होता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "subj_deeptadi_ju",
+    "conflict_precedence": 2,
+    "evidence_family": "avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH45",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 45, v. 1-12",
+      "edition": "Canonical Edition",
+      "school": "BPHS",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0003",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ma.deeptadi",
+          "op": "in",
+          "value": [
+            "KHALA",
+            "DUKHI",
+            "VIKALA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Mars in Khala, Dukhi, or Vikala Avastha advises channeling energy constructively and avoiding impulsive conflict.",
+      "hi": "खल, दुःखी या विकल अवस्था में मंगल ऊर्जा को रचनात्मक दिशा में लगाने और आवेशपूर्ण विवाद से बचने की सलाह देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "subj_deeptadi_ma",
+    "conflict_precedence": 2,
+    "evidence_family": "avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH45",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 45, v. 10-16",
+      "edition": "Canonical Edition",
+      "school": "BPHS",
+      "domain": "health",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0004",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.sa.deeptadi",
+          "op": "in",
+          "value": [
+            "DEEPTA",
+            "SWASTHA",
+            "MUDITA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Saturn in Deepta, Swastha, or Mudita Avastha grants steady perseverance, realism, and long-term structural success.",
+      "hi": "दीप्त, स्वस्थ या मुदित अवस्था में शनि स्थिर परिश्रम, यथार्थवादी दृष्टिकोण और दीर्घकालिक सफलता देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "subj_deeptadi_sa",
+    "conflict_precedence": 2,
+    "evidence_family": "avastha",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH45",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 45, v. 1-12",
+      "edition": "Canonical Edition",
+      "school": "BPHS",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0005",
+    "condition": {
+      "all": [
+        {
+          "key": "dasha.ashtottari.applicable",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Ashtottari Dasha applicability condition is met (Rahu in Kendra/Trikona from Lagna lord); Ashtottari may be consulted alongside Vimshottari.",
+      "hi": "लग्नेश से केंद्र/त्रिकोण में राहु होने से अष्टोत्तरी दशा की शास्त्रीय पात्रता पूर्ण होती है; इसे विंशोत्तरी के साथ देखा जा सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "subj_dasha_app",
+    "conflict_precedence": 2,
+    "evidence_family": "dasha_applicability",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH46",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 46, v. 17-19 (Ashtottari Applicability)",
+      "edition": "Canonical Edition",
+      "school": "BPHS",
+      "domain": "general",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-SUBJ-0006",
+    "condition": {
+      "all": [
+        {
+          "key": "bhava.10.bala_tier",
+          "op": "eq",
+          "value": "WEAK"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Lower 10th Bhava Bala suggests relying on skill specialization, steady mentors, and favorable Dasha timing rather than sudden leaps.",
+      "hi": "दशम भाव का कम बल अचानक बड़े जोखिम के बजाय कौशल निखार, मार्गदर्शन और अनुकूल दशा की प्रतीक्षा का संकेत देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "subj_bhava_10_weak",
+    "conflict_precedence": 2,
+    "evidence_family": "bhava_bala",
+    "interpretation_class": "CROSS_TEXT_SYNTHESIS",
+    "provenance": {
+      "source_id": "BPHS-CH24",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24 & Bhava Bala",
+      "edition": "Canonical Edition",
+      "school": "BPHS",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  }
+]

@@ -6,7 +6,7 @@ import math
 from typing import Any
 
 from parashar.astrocore.jaimini import rashi_drishti
-from parashar.astrocore.strength import GRAHAS_7, avasthas
+from parashar.astrocore.strength import GRAHAS_7, avasthas, compute_avasthas, compute_bhava_bala
 from parashar.astrocore.vargas import varga_sign, whole_sign_house
 from parashar.contracts.panchang import SIGN_LORD
 
@@ -634,11 +634,16 @@ def extract_normalized_facts(
         "yoga.kemadruma.cancelled": kemadruma_cancelled,
     }
 
+    avastha_map = compute_avasthas(k_planets)
+    bhava_bala_map = compute_bhava_bala(asc_sign, lords_by_house, sb, ak["sav"])
+
     for h in range(1, 13):
         lord = lords_by_house[h]
         lp = pmap[lord]
         facts[f"house.{h}.lord"] = lord
         facts[f"house.{h}.sav"] = int(ak["sav"][(asc_sign + h - 2) % 12])
+        facts[f"bhava.{h}.bala_score"] = bhava_bala_map[h]["score"]
+        facts[f"bhava.{h}.bala_tier"] = bhava_bala_map[h]["tier"]
         facts[f"house.{h}.rashi_occupants"] = [
             p["id"] for p in k_planets if int(p["house_whole"]) == h
         ]
@@ -657,6 +662,11 @@ def extract_normalized_facts(
         pk = pid.lower()
         ratio = round(float(sb[pid]["rupas"]) / float(sb[pid]["required_rupas"]), 3)
         facts[f"graha.{pk}.dignity"] = p["dignity"] or "NEUTRAL"
+        facts[f"graha.{pk}.house_whole"] = int(p["house_whole"])
+        facts[f"graha.{pk}.nakshatra"] = int(p["nakshatra"])
+        facts[f"graha.{pk}.baladi"] = avastha_map[pid]["baladi"]
+        facts[f"graha.{pk}.jagradadi"] = avastha_map[pid]["jagradadi"]
+        facts[f"graha.{pk}.deeptadi"] = avastha_map[pid]["deeptadi"]
         facts[f"graha.{pk}.motion.state"] = "RETROGRADE" if p["retrograde"] else "DIRECT"
         facts[f"graha.{pk}.chesta_bala"] = float(sb[pid]["cheshta"])
         facts[f"graha.{pk}.shadbala.ratio"] = ratio
@@ -680,6 +690,9 @@ def extract_normalized_facts(
         facts[f"graha.{nk}.bhava_rashi"] = nodes[nid]["bhava_rashi"]
         facts[f"graha.{nk}.bhava_chalit"] = nodes[nid]["bhava_chalit"]
 
+    ll_sign = int(pmap[lords_by_house[1]]["sign"])
+    ra_from_ll = ((int(pmap["RA"]["sign"]) - ll_sign) % 12) + 1
+    facts["dasha.ashtottari.applicable"] = ra_from_ll in (1, 4, 5, 7, 9, 10)
     facts["karaka.7th.natural.primary"] = (
         "VE" if gender == "M" else ("JU" if gender == "F" else "VE/JU")
     )

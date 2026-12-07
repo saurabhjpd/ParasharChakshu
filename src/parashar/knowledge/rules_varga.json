@@ -1,7 +1,15 @@
 [
   {
     "id": "R-VAR-0001",
-    "condition": {"all": [{"op": "eq", "key": "varga.d9.h7_lord_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d9.h7_lord_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Navamsha (D9) confirms the 7th-house partnership promise, showing supportive capacity for mutual understanding and long-term harmony.",
@@ -11,7 +19,9 @@
     "tier": "A",
     "conflict_group": "varga.d9.h7",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D9_H7"],
+    "evidence_families": [
+      "VARGA_D9_H7"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 & Ch. 18 (Navamsha)",
@@ -20,12 +30,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "relationships"
-    }
+      "domain": "relationships",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0002",
-    "condition": {"all": [{"op": "eq", "key": "varga.d9.yoga_planet_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d9.yoga_planet_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Key yoga-forming planets retain supportive placement in Navamsha (D9), strengthening the chart's ability to deliver steady results.",
@@ -35,7 +55,9 @@
     "tier": "A",
     "conflict_group": "varga.d9.yoga",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D9_YOGA"],
+    "evidence_families": [
+      "VARGA_D9_YOGA"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Navamsha Dignity)",
@@ -44,12 +66,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "general"
-    }
+      "domain": "general",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0003",
-    "condition": {"all": [{"op": "eq", "key": "varga.d9.vargottama_benefic", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d9.vargottama_benefic",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "A benefic planet is Vargottama (same sign in D1 and D9), reinforcing consistency and reliability in its significations.",
@@ -59,21 +91,33 @@
     "tier": "B",
     "conflict_group": "varga.d9.vargottama",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D9_VARGOTTAMA"],
+    "evidence_families": [
+      "VARGA_D9_VARGOTTAMA"
+    ],
     "provenance": {
-      "source_text": "Phaladeepika & BPHS",
-      "reference": "BPHS Ch. 6; Phaladeepika Ch. 3",
+      "source_text": "Phaladeepika",
+      "reference": "Ch. 3 (Vargottama Dignity)",
       "edition": "Ranjan / Santhanam",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "general"
-    }
+      "domain": "general",
+      "source_id": "PHALADEEPIKA-CH03"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0004",
-    "condition": {"all": [{"op": "eq", "key": "varga.d9.karaka_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d9.karaka_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "The primary relationship karaka is well-placed in Navamsha (D9), adding warmth and stability to shared commitments.",
@@ -83,7 +127,9 @@
     "tier": "A",
     "conflict_group": "varga.d9.karaka",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D9_KARAKA"],
+    "evidence_families": [
+      "VARGA_D9_KARAKA"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 & Ch. 18",
@@ -92,12 +138,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "relationships"
-    }
+      "domain": "relationships",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0005",
-    "condition": {"all": [{"op": "eq", "key": "varga.d10.h10_lord_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d10.h10_lord_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Dashamsha (D10) confirms the 10th-lord career placement, indicating solid capacity for sustained professional growth.",
@@ -107,7 +163,9 @@
     "tier": "A",
     "conflict_group": "varga.d10.h10",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D10_H10"],
+    "evidence_families": [
+      "VARGA_D10_H10"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 & Ch. 21 (Dashamsha)",
@@ -116,12 +174,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "career"
-    }
+      "domain": "career",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0006",
-    "condition": {"all": [{"op": "eq", "key": "varga.d10.lagna_lord_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d10.lagna_lord_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "A supportive Dashamsha (D10) Lagna lord strengthens professional orientation, discipline and follow-through at work.",
@@ -131,7 +199,9 @@
     "tier": "B",
     "conflict_group": "varga.d10.lagna",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D10_LAGNA"],
+    "evidence_families": [
+      "VARGA_D10_LAGNA"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Dashamsha Lagna)",
@@ -140,12 +210,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "career"
-    }
+      "domain": "career",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0007",
-    "condition": {"all": [{"op": "eq", "key": "varga.d10.amk_connected", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d10.amk_connected",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Amatyakaraka occupies an influential house in Dashamsha (D10), supporting practical skill and recognition in your field.",
@@ -155,21 +235,33 @@
     "tier": "A",
     "conflict_group": "varga.d10.amk",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D10_AMK"],
+    "evidence_families": [
+      "VARGA_D10_AMK"
+    ],
     "provenance": {
-      "source_text": "BPHS & Jaimini Sutras",
-      "reference": "BPHS Ch. 6; Jaimini Ch. 1",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 6 (Karakamsha & Swamsha)",
       "edition": "Ranjan / Santhanam",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "career"
-    }
+      "domain": "career",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "CROSS_TEXT_SYNTHESIS"
   },
   {
     "id": "R-VAR-0008",
-    "condition": {"all": [{"op": "eq", "key": "varga.d10.d1_d10_concordance", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d10.d1_d10_concordance",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Both the birth chart (D1) and Dashamsha (D10) reinforce each other on career indicators, showing strong alignment for long-term work.",
@@ -179,7 +271,9 @@
     "tier": "A",
     "conflict_group": "varga.d10.concordance",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D1_D10"],
+    "evidence_families": [
+      "VARGA_D1_D10"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 & Ch. 21",
@@ -188,12 +282,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "career"
-    }
+      "domain": "career",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0009",
-    "condition": {"all": [{"op": "eq", "key": "varga.d24.lagna_lord_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d24.lagna_lord_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Chaturvimshamsha (D24) Lagna lord is well-supported, indicating steady curiosity and capacity for structured higher learning.",
@@ -203,7 +307,9 @@
     "tier": "A",
     "conflict_group": "varga.d24.lagna",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D24_LAGNA"],
+    "evidence_families": [
+      "VARGA_D24_LAGNA"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Chaturvimshamsha)",
@@ -212,12 +318,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "education"
-    }
+      "domain": "education",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0010",
-    "condition": {"all": [{"op": "eq", "key": "varga.d24.me_ju_connected", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d24.me_ju_connected",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Mercury and Jupiter connect favourably in Chaturvimshamsha (D24), blending analytical detail with broader wisdom.",
@@ -227,7 +343,9 @@
     "tier": "A",
     "conflict_group": "varga.d24.me_ju",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D24_ME_JU"],
+    "evidence_families": [
+      "VARGA_D24_ME_JU"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (D24)",
@@ -236,12 +354,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "education"
-    }
+      "domain": "education",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0011",
-    "condition": {"all": [{"op": "eq", "key": "varga.d24.study_houses_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d24.study_houses_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Key learning houses (1, 4, 5, 9) in Chaturvimshamsha (D24) are reinforced by Jupiter or Mercury, supporting subject mastery.",
@@ -251,7 +379,9 @@
     "tier": "B",
     "conflict_group": "varga.d24.houses",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D24_HOUSES"],
+    "evidence_families": [
+      "VARGA_D24_HOUSES"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (D24)",
@@ -260,12 +390,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "education"
-    }
+      "domain": "education",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0012",
-    "condition": {"all": [{"op": "eq", "key": "varga.d7.h5_lord_strong", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d7.h5_lord_strong",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Saptamsha (D7) shows supportive placement for the 5th lord, pointing to warmth in family bonds and mentoring younger generations.",
@@ -275,7 +415,9 @@
     "tier": "B",
     "conflict_group": "varga.d7.h5",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D7_H5"],
+    "evidence_families": [
+      "VARGA_D7_H5"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Saptamsha)",
@@ -284,12 +426,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "relationships"
-    }
+      "domain": "relationships",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0013",
-    "condition": {"all": [{"op": "eq", "key": "varga.d7.support_balanced", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d7.support_balanced",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Balanced strength between Lagna and 5th lords in Saptamsha (D7) supports nurturing, creativity and family harmony.",
@@ -299,7 +451,9 @@
     "tier": "B",
     "conflict_group": "varga.d7.balance",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D7_BALANCE"],
+    "evidence_families": [
+      "VARGA_D7_BALANCE"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Saptamsha)",
@@ -308,12 +462,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "relationships"
-    }
+      "domain": "relationships",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0014",
-    "condition": {"all": [{"op": "eq", "key": "varga.d30.difficulty_confirmed", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d30.difficulty_confirmed",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "Trishamsa (D30) highlights areas where extra patience, steady routines and mindful stress management help keep challenges manageable.",
@@ -323,7 +487,9 @@
     "tier": "B",
     "conflict_group": "varga.d30.challenge",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D30_CHALLENGE"],
+    "evidence_families": [
+      "VARGA_D30_CHALLENGE"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Trishamsa)",
@@ -332,12 +498,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "health"
-    }
+      "domain": "health",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0015",
-    "condition": {"all": [{"op": "eq", "key": "varga.d30.lagna_lord_support", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d30.lagna_lord_support",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "A supportive Trishamsa (D30) Lagna lord indicates inner resilience and capacity to recover steadily from demanding phases.",
@@ -347,7 +523,9 @@
     "tier": "B",
     "conflict_group": "varga.d30.lagna",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D30_LAGNA"],
+    "evidence_families": [
+      "VARGA_D30_LAGNA"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Trishamsa)",
@@ -356,12 +534,22 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "health"
-    }
+      "domain": "health",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-VAR-0016",
-    "condition": {"all": [{"op": "eq", "key": "varga.d30.strength_vs_affliction", "value": true}]},
+    "condition": {
+      "all": [
+        {
+          "op": "eq",
+          "key": "varga.d30.strength_vs_affliction",
+          "value": true
+        }
+      ]
+    },
     "slots": [],
     "templates": {
       "en": "While D1 shows strong foundational vitality, Trishamsa (D30) advises pacing workloads carefully so effort stays sustainable.",
@@ -371,7 +559,9 @@
     "tier": "B",
     "conflict_group": "varga.d30.vs_d1",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["VARGA_D30_VS_D1"],
+    "evidence_families": [
+      "VARGA_D30_VS_D1"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ch. 6 (Trishamsa & D1)",
@@ -380,7 +570,9 @@
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
       "rule_version": "1.0.0",
-      "domain": "health"
-    }
+      "domain": "health",
+      "source_id": "BPHS-CH06"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   }
 ]

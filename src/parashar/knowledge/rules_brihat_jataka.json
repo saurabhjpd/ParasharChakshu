@@ -1,0 +1,423 @@
+[
+  {
+    "id": "R-BJ-0001",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.sunapha",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.mo.shadbala.ratio",
+          "op": "gte",
+          "value": 1.0
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "With Sunapha Yoga supported by strong Moon Shadbala, self-earned wealth and steady public standing are favored.",
+      "hi": "सुनफा योग के साथ चंद्र का बली षड्बल होने से स्व-अर्जित धन और सामाजिक प्रतिष्ठा में सहायता मिलती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_chandra_yoga",
+    "conflict_precedence": 2,
+    "evidence_family": "chandra_yoga",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 13, v. 3-5 (Chandra Yogas)",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0002",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.anapha",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.mo.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN_SIGN",
+            "FRIEND"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Anapha Yoga with a dignified Moon supports poised conduct, personal refinement, and respected speech.",
+      "hi": "शुभ स्थिति में चंद्र के साथ अनफा योग होने से संतुलित आचरण, शालीनता और सम्मानजनक वाणी का योग बनता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_chandra_yoga",
+    "conflict_precedence": 2,
+    "evidence_family": "chandra_yoga",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 13, v. 4-6",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "general",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0003",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.durudhara",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.ju.shadbala.ratio",
+          "op": "gte",
+          "value": 1.0
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Durudhara Yoga paired with strong Jupiter indicates balanced resources, generosity, and supportive alliances.",
+      "hi": "दुरुधरा योग और बली गुरु के संयोग से संतुलित संसाधन, उदारता और सहायक सहयोगियों का संकेत मिलता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_chandra_yoga",
+    "conflict_precedence": 2,
+    "evidence_family": "chandra_yoga",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 13, v. 5",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "wealth",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0004",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.su.house_whole",
+          "op": "eq",
+          "value": 10
+        },
+        {
+          "key": "graha.su.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN_SIGN"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dignified Sun in the 10th house favors leadership, administrative authority, and recognition in structured roles.",
+      "hi": "दशम भाव में स्वराशि या उच्च का सूर्य नेतृत्व, प्रशासनिक अधिकार और कार्यक्षेत्र में मान-सम्मान की ओर संकेत करता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_karma_bhava",
+    "conflict_precedence": 2,
+    "evidence_family": "karmajiva",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 10, v. 1-4 (Karmajiva)",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0005",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.me.house_whole",
+          "op": "in",
+          "value": [
+            1,
+            4,
+            10
+          ]
+        },
+        {
+          "key": "varga_strength.d10.graha.me",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Mercury in Kendra with supportive Dashamsha (D10) points toward analytical, commercial, or advisory livelihood.",
+      "hi": "केंद्र में बुध और दशमांश (D10) में अनुकूल स्थिति विश्लेषणात्मक, वाणिज्यिक या परामर्श-आधारित आजीविका का संकेत देती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_karma_me",
+    "conflict_precedence": 2,
+    "evidence_family": "karmajiva",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 10, v. 2-3",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0006",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ve.house_whole",
+          "op": "in",
+          "value": [
+            1,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "key": "graha.ve.combust.state",
+          "op": "eq",
+          "value": "CLEAR"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Uncombust Venus in a Kendra supports artistic sensibility, diplomacy, and harmonious partnership expression.",
+      "hi": "केंद्र भाव में अस्त-मुक्त शुक्र कलात्मक रुचि, कूटनीति और सामंजस्यपूर्ण साझेदारी को बल देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_kendra_ve",
+    "conflict_precedence": 2,
+    "evidence_family": "dignity_kendra",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 20, v. 5-7",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "relationships",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0007",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ma.house_whole",
+          "op": "in",
+          "value": [
+            1,
+            10
+          ]
+        },
+        {
+          "key": "graha.ma.shadbala.ratio",
+          "op": "gte",
+          "value": 1.0
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong Mars in the 1st or 10th house indicates technical drive, enterprise, and decisive execution under pressure.",
+      "hi": "प्रथम या दशम भाव में बली मंगल तकनीकी क्षमता, उद्यमशीलता और दबाव में निर्णायक कार्यक्षमता को दर्शाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_karma_ma",
+    "conflict_precedence": 2,
+    "evidence_family": "karmajiva",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 10, v. 2 & Ch. 20, v. 4",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0008",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.sa.house_whole",
+          "op": "in",
+          "value": [
+            3,
+            6,
+            11
+          ]
+        },
+        {
+          "key": "graha.sa.shadbala.ratio",
+          "op": "gte",
+          "value": 0.95
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Saturn well-placed in Upachaya (3/6/11) with adequate Shadbala favors endurance, steady gains, and overcoming obstacles.",
+      "hi": "उपचय भाव (३/६/११) में बली शनि धैर्य, क्रमिक लाभ और बाधाओं पर विजय पाने की क्षमता देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_upachaya_sa",
+    "conflict_precedence": 2,
+    "evidence_family": "upachaya",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 20, v. 8-9",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "career",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0009",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.ju.house_whole",
+          "op": "in",
+          "value": [
+            1,
+            5,
+            9
+          ]
+        },
+        {
+          "key": "graha.ju.combust.state",
+          "op": "eq",
+          "value": "CLEAR"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Uncombust Jupiter in Lagna or Trikona (5/9) strengthens ethical judgment, learning, and advisory wisdom.",
+      "hi": "लग्न या त्रिकोण (५/९) में अस्त-मुक्त गुरु नैतिक विवेक, ज्ञानार्जन और परामर्श क्षमता को सुदृढ़ करता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_trikona_ju",
+    "conflict_precedence": 2,
+    "evidence_family": "trikona_benefic",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 20, v. 6",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "education",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  },
+  {
+    "id": "R-BJ-0010",
+    "condition": {
+      "all": [
+        {
+          "key": "graha.mo.house_whole",
+          "op": "in",
+          "value": [
+            4,
+            9,
+            10
+          ]
+        },
+        {
+          "key": "varga_strength.d9.graha.mo",
+          "op": "gte",
+          "value": 0.75
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Moon in 4th, 9th, or 10th with supportive Navamsha (D9) favors emotional steadiness and public adaptability.",
+      "hi": "४, ९ या १०वें भाव में चंद्र तथा अनुकूल नवांश (D9) मानसिक स्थिरता और जन-संपर्क में सहजता देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "bj_mo_d9",
+    "conflict_precedence": 2,
+    "evidence_family": "d9_support",
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BRIHAT-JATAKA",
+      "source_text": "Brihat Jataka",
+      "reference": "Ch. 20, v. 2-3",
+      "edition": "Canonical Edition",
+      "school": "VARAHAMIHIRA",
+      "domain": "general",
+      "curator": "ParasharChakshu KB3",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0"
+    }
+  }
+]

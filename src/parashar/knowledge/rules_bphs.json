@@ -1,8 +1,18 @@
 [
   {
     "id": "R-BPHS-0001",
-    "condition": {"key": "lagna.sign", "op": "in", "value": [1, 5, 9]},
-    "slots": ["lagna.sign"],
+    "condition": {
+      "key": "lagna.sign",
+      "op": "in",
+      "value": [
+        1,
+        5,
+        9
+      ]
+    },
+    "slots": [
+      "lagna.sign"
+    ],
     "templates": {
       "en": "With {lagna.sign} rising, the native tends toward initiative, independent drive, and direct expression.",
       "hi": "{lagna.sign} लग्न होने के कारण स्वभाव में आगे बढ़कर काम करने की आदत और आत्मविश्वास रहता है। व्यक्ति अपनी बात सीधे और साफ तरीके से कहना पसंद करता है। किसी भी नए काम की शुरुआत करने में उत्साह बना रहता है।"
@@ -18,13 +28,25 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0002",
-    "condition": {"key": "lagna.sign", "op": "in", "value": [2, 6, 10]},
-    "slots": ["lagna.sign"],
+    "condition": {
+      "key": "lagna.sign",
+      "op": "in",
+      "value": [
+        2,
+        6,
+        10
+      ]
+    },
+    "slots": [
+      "lagna.sign"
+    ],
     "templates": {
       "en": "With {lagna.sign} rising, the native tends toward methodical planning, steady execution, and practical judgment.",
       "hi": "{lagna.sign} लग्न होने से स्वभाव शांत, समझदार और व्यावहारिक रहता है। व्यक्ति किसी भी काम को सोच-समझकर और आराम से पूरा करना पसंद करता है। जल्दबाज़ी के बजाय सही योजना बनाकर चलने से अच्छे परिणाम मिलते हैं।"
@@ -40,13 +62,25 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0003",
-    "condition": {"key": "lagna.sign", "op": "in", "value": [3, 7, 11]},
-    "slots": ["lagna.sign"],
+    "condition": {
+      "key": "lagna.sign",
+      "op": "in",
+      "value": [
+        3,
+        7,
+        11
+      ]
+    },
+    "slots": [
+      "lagna.sign"
+    ],
     "templates": {
       "en": "With {lagna.sign} rising, the native tends toward intellectual curiosity, communication, and social adaptability.",
       "hi": "{lagna.sign} लग्न होने से नई-नई बातें जानने, लोगों से मिलने-जुलने और बातचीत करने में रुचि रहती है। बदलते हालात में खुद को ढालना आसान होता है। सही दिशा मिलने पर सीखने और समझने की क्षमता बहुत अच्छी रहती है।"
@@ -62,13 +96,25 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0004",
-    "condition": {"key": "lagna.sign", "op": "in", "value": [4, 8, 12]},
-    "slots": ["lagna.sign"],
+    "condition": {
+      "key": "lagna.sign",
+      "op": "in",
+      "value": [
+        4,
+        8,
+        12
+      ]
+    },
+    "slots": [
+      "lagna.sign"
+    ],
     "templates": {
       "en": "With {lagna.sign} rising, the native tends toward emotional depth, intuitive perception, and reflective resilience.",
       "hi": "{lagna.sign} लग्न होने से मन काफी संवेदनशील और गहरा होता है। व्यक्ति बातों को दिल से महसूस करता है और दूसरों की भावनाओं को जल्दी समझ लेता है। मन की शांति और धैर्य बनाए रखने से जीवन में संतुलन बना रहता है।"
@@ -84,13 +130,26 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0005",
-    "condition": {"key": "jupiter.house", "op": "in", "value": [1, 4, 7, 10]},
-    "slots": ["jupiter.house"],
+    "condition": {
+      "key": "jupiter.house",
+      "op": "in",
+      "value": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    "slots": [
+      "jupiter.house"
+    ],
     "templates": {
       "en": "Jupiter in Kendra (house {jupiter.house}) favors counsel, ethical grounding, and constructive growth.",
       "hi": "भाव {jupiter.house} में गुरु का होना बहुत अच्छा माना जाता है। इससे सही-गलत की समझ बढ़ती है और बड़े-बुजुर्गों या शिक्षकों का मार्गदर्शन मिलता रहता है। कठिन समय में भी सही रास्ता चुनने में मदद मिलती है।"
@@ -104,13 +163,24 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0006",
-    "condition": {"key": "jupiter.house", "op": "in", "value": [5, 9]},
-    "slots": ["jupiter.house"],
+    "condition": {
+      "key": "jupiter.house",
+      "op": "in",
+      "value": [
+        5,
+        9
+      ]
+    },
+    "slots": [
+      "jupiter.house"
+    ],
     "templates": {
       "en": "Jupiter in Trikona (house {jupiter.house}) supports higher learning, mentorship, and dharmic pursuits.",
       "hi": "भाव {jupiter.house} में गुरु का होना पढ़ाई, ज्ञान और अच्छे संस्कारों के लिए शुभ होता है। अच्छे गुरु या सलाहकार का साथ मिलता है और मन अच्छे कार्यों में लगता है।"
@@ -124,13 +194,21 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0007",
-    "condition": {"key": "sun.dignity", "op": "eq", "value": "EXALTED"},
-    "slots": ["sun.house"],
+    "condition": {
+      "key": "sun.dignity",
+      "op": "eq",
+      "value": "EXALTED"
+    },
+    "slots": [
+      "sun.house"
+    ],
     "templates": {
       "en": "An exalted Sun in house {sun.house} tends to strengthen leadership, clarity of purpose, and self-assurance.",
       "hi": "भाव {sun.house} में उच्च का सूर्य आत्मविश्वास, सम्मान और नेतृत्व की क्षमता को मजबूत करता है। व्यक्ति अपने लक्ष्य को लेकर स्पष्ट रहता है और जिम्मेदारी निभाने में आगे रहता है।"
@@ -144,13 +222,27 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0008",
-    "condition": {"key": "moon.house", "op": "in", "value": [1, 4, 7, 10]},
-    "slots": ["moon.sign", "moon.house"],
+    "condition": {
+      "key": "moon.house",
+      "op": "in",
+      "value": [
+        1,
+        4,
+        7,
+        10
+      ]
+    },
+    "slots": [
+      "moon.sign",
+      "moon.house"
+    ],
     "templates": {
       "en": "Moon in {moon.sign} in Kendra (house {moon.house}) highlights emotional responsiveness and public engagement.",
       "hi": "भाव {moon.house} में {moon.sign} राशि का चंद्रमा मन को भावुक और लोगों से जुड़ाव रखने वाला बनाता है। परिवार और समाज के साथ मिल-जुलकर काम करने की प्रवृत्ति रहती है।"
@@ -164,18 +256,30 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0009",
     "condition": {
       "all": [
-        {"key": "sun.house", "op": "eq", "value": 10},
-        {"key": "mars.house", "op": "eq", "value": 10}
+        {
+          "key": "sun.house",
+          "op": "eq",
+          "value": 10
+        },
+        {
+          "key": "mars.house",
+          "op": "eq",
+          "value": 10
+        }
       ]
     },
-    "slots": ["sun.house"],
+    "slots": [
+      "sun.house"
+    ],
     "templates": {
       "en": "Sun and Mars together in house {sun.house} indicate strong directional drive in career and public action.",
       "hi": "भाव {sun.house} में सूर्य और मंगल का साथ होना कामकाज में बहुत ऊर्जा और मेहनत करने की ताकत देता है। सही दिशा में प्रयास करने से कार्यक्षेत्र में अच्छी पहचान बनती है।"
@@ -189,13 +293,25 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0010",
-    "condition": {"key": "saturn.house", "op": "in", "value": [3, 6, 11]},
-    "slots": ["saturn.house"],
+    "condition": {
+      "key": "saturn.house",
+      "op": "in",
+      "value": [
+        3,
+        6,
+        11
+      ]
+    },
+    "slots": [
+      "saturn.house"
+    ],
     "templates": {
       "en": "Saturn in Upachaya (house {saturn.house}) tends to reward sustained effort and discipline over time.",
       "hi": "भाव {saturn.house} में शनि होने से शुरुआत में मेहनत थोड़ी ज़्यादा करनी पड़ती है, लेकिन समय के साथ धीरे-धीरे पक्की तरक्की मिलती है। रोज़ के अनुशासन और धैर्य से काम पूरा होता है।"
@@ -209,19 +325,41 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0011",
     "condition": {
       "all": [
-        {"key": "mercury.house", "op": "in", "value": [1, 2, 5, 9, 10]},
-        {"key": "mercury.combust", "op": "eq", "value": false},
-        {"key": "mercury.role", "op": "ne", "value": "MALEFIC"}
+        {
+          "key": "mercury.house",
+          "op": "in",
+          "value": [
+            1,
+            2,
+            5,
+            9,
+            10
+          ]
+        },
+        {
+          "key": "mercury.combust",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "key": "mercury.role",
+          "op": "ne",
+          "value": "MALEFIC"
+        }
       ]
     },
-    "slots": ["mercury.house"],
+    "slots": [
+      "mercury.house"
+    ],
     "templates": {
       "en": "Unafflicted Mercury in house {mercury.house} supports analytical skill, articulate speech, and structured learning.",
       "hi": "भाव {mercury.house} में मजबूत और शुभ बुध होने से बोलने का तरीका साफ रहता है, बुद्धि तेज़ चलती है और पढ़ाई-लिखाई में मन लगता है।"
@@ -235,13 +373,26 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0012",
-    "condition": {"key": "venus.house", "op": "in", "value": [1, 4, 7, 12]},
-    "slots": ["venus.house"],
+    "condition": {
+      "key": "venus.house",
+      "op": "in",
+      "value": [
+        1,
+        4,
+        7,
+        12
+      ]
+    },
+    "slots": [
+      "venus.house"
+    ],
     "templates": {
       "en": "Venus in house {venus.house} favors aesthetic appreciation, harmonious relationships, and refined taste.",
       "hi": "भाव {venus.house} में शुक्र होने से कला, संगीत और सुंदर चीजों के प्रति लगाव रहता है तथा रिश्तों में मधुरता बनी रहती है।"
@@ -255,13 +406,26 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0013",
-    "condition": {"key": "dasha.maha_lord", "op": "in", "value": ["JU", "VE", "ME", "MO"]},
-    "slots": ["dasha.maha_lord"],
+    "condition": {
+      "key": "dasha.maha_lord",
+      "op": "in",
+      "value": [
+        "JU",
+        "VE",
+        "ME",
+        "MO"
+      ]
+    },
+    "slots": [
+      "dasha.maha_lord"
+    ],
     "templates": {
       "en": "Birth under the Mahadasha of {dasha.maha_lord} tends to emphasize benefic adaptability and relational learning in early life.",
       "hi": "जन्म के समय {dasha.maha_lord} की महादशा होने से बचपन में परिवार का सहयोग और आसपास के लोगों से सीखने का माहौल मिलता है। मन को शांत रखकर सीखने की आदत बनाना फायदेमंद रहता है।"
@@ -275,13 +439,27 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0014",
-    "condition": {"key": "dasha.maha_lord", "op": "in", "value": ["SU", "MA", "SA", "RA", "KE"]},
-    "slots": ["dasha.maha_lord"],
+    "condition": {
+      "key": "dasha.maha_lord",
+      "op": "in",
+      "value": [
+        "SU",
+        "MA",
+        "SA",
+        "RA",
+        "KE"
+      ]
+    },
+    "slots": [
+      "dasha.maha_lord"
+    ],
     "templates": {
       "en": "Birth under the Mahadasha of {dasha.maha_lord} tends to foster resilience, self-reliance, and disciplined focus in early life.",
       "hi": "जन्म के समय {dasha.maha_lord} की महादशा होने से बचपन से ही अपने दम पर आगे बढ़ने और धैर्य रखने की सीख मिलती है। नियमित दिनचर्या से मन मजबूत होता है।"
@@ -295,13 +473,21 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH04"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0015",
-    "condition": {"key": "yoga.gajakesari", "op": "eq", "value": true},
-    "slots": ["jupiter.house"],
+    "condition": {
+      "key": "yoga.gajakesari",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [
+      "jupiter.house"
+    ],
     "templates": {
       "en": "Gajakesari Yoga with Jupiter in house {jupiter.house} supports reputation, wisdom, and steady generosity.",
       "hi": "भाव {jupiter.house} में गुरु के साथ गजकेसरी योग होने से समाज में अच्छा मान-सम्मान, समझदारी और दूसरों की मदद करने का स्वभाव बनता है।"
@@ -315,19 +501,35 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0016",
     "condition": {
       "all": [
-        {"key": "yoga.budhaditya", "op": "eq", "value": true},
-        {"key": "mercury.combust", "op": "eq", "value": false},
-        {"key": "mercury.role", "op": "ne", "value": "MALEFIC"}
+        {
+          "key": "yoga.budhaditya",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "mercury.combust",
+          "op": "eq",
+          "value": false
+        },
+        {
+          "key": "mercury.role",
+          "op": "ne",
+          "value": "MALEFIC"
+        }
       ]
     },
-    "slots": ["sun.house"],
+    "slots": [
+      "sun.house"
+    ],
     "templates": {
       "en": "Unafflicted Budhaditya Yoga in house {sun.house} tends to sharpen analytical intelligence and expressive clarity.",
       "hi": "भाव {sun.house} में शुभ बुधादित्य योग होने से सोचने-समझने की शक्ति तेज़ होती है और व्यक्ति अपनी बात आत्मविश्वास से रख पाता है।"
@@ -341,13 +543,21 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0017",
-    "condition": {"key": "sav.lagna_bindus", "op": "gte", "value": 28},
-    "slots": ["sav.lagna_bindus"],
+    "condition": {
+      "key": "sav.lagna_bindus",
+      "op": "gte",
+      "value": 28
+    },
+    "slots": [
+      "sav.lagna_bindus"
+    ],
     "templates": {
       "en": "Sarvashtakavarga strength of {sav.lagna_bindus} bindus in the Lagna sign supports vitality and resilience.",
       "hi": "लग्न राशि में अष्टकवर्ग के {sav.lagna_bindus} शुभ बिंदु मिले हैं, जो अच्छी जीवन-शक्ति और मुश्किल हालात से उबरने की ताकत देते हैं। भीतर से आत्मबल बना रहता है।"
@@ -361,18 +571,30 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0018",
     "condition": {
       "any": [
-        {"key": "mercury.combust", "op": "eq", "value": true},
-        {"key": "mercury.retrograde", "op": "eq", "value": true}
+        {
+          "key": "mercury.combust",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "mercury.retrograde",
+          "op": "eq",
+          "value": true
+        }
       ]
     },
-    "slots": ["mercury.house"],
+    "slots": [
+      "mercury.house"
+    ],
     "templates": {
       "en": "Combust or retrograde Mercury in house {mercury.house} tends to cause scattered concentration, speech hesitation, and uneven academic recall unless supported by patient, structured practice.",
       "hi": "भाव {mercury.house} में बुध सूर्य के बहुत पास (अस्त) या उल्टी चाल (वक्री) में है। बुध पढ़ाई, याददाश्त और बोलने का मुख्य ग्रह होता है — इसके कमजोर होने से ध्यान एक जगह टिकने में दिक्कत, बोलते समय हिचकिचाहट या शब्दों का अटकना, और पढ़ी हुई बातें जल्दी भूलने जैसी समस्या हो सकती है। बिना दबाव डाले, छोटे-छोटे हिस्सों में बोलकर और लिखकर अभ्यास करने से इसमें धीरे-धीरे अच्छा सुधार आता है।"
@@ -386,13 +608,21 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0019",
-    "condition": {"key": "rahu.house", "op": "eq", "value": 1},
-    "slots": ["rahu.house"],
+    "condition": {
+      "key": "rahu.house",
+      "op": "eq",
+      "value": 1
+    },
+    "slots": [
+      "rahu.house"
+    ],
     "templates": {
       "en": "Rahu in the Ascendant (house {rahu.house}) brings restless curiosity and unconventional thought, often dispersing focus if not grounded in daily discipline.",
       "hi": "लग्न (भाव {rahu.house}) में राहु होने से मन में एक साथ कई विचार चलते रहते हैं, जिससे किसी एक काम या पढ़ाई पर देर तक ध्यान लगाना कठिन हो सकता है। बच्चा या व्यक्ति अलग तरह से सोचता है, लेकिन मन जल्दी ऊब या भटक सकता है। रोज़ सोने-जागने और पढ़ने का तय समय रखने से मन शांत और एकाग्र होता है।"
@@ -406,13 +636,21 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0020",
-    "condition": {"key": "jupiter.with_ketu", "op": "eq", "value": true},
-    "slots": ["jupiter.house"],
+    "condition": {
+      "key": "jupiter.with_ketu",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [
+      "jupiter.house"
+    ],
     "templates": {
       "en": "Jupiter conjunct Ketu in house {jupiter.house} favors intuitive insight over rote memorization, which can make conventional schooling feel disconnected.",
       "hi": "भाव {jupiter.house} में गुरु और केतु साथ बैठे हैं। इस योग में रटकर याद करने वाली पढ़ाई में मन कम लगता है और कभी-कभी विषय समझ से बाहर लगते हैं। लेकिन जब किसी बात को कहानी, चित्र या उदाहरण से समझाया जाए, तो समझ बहुत जल्दी बनती है।"
@@ -426,13 +664,21 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0021",
-    "condition": {"key": "saturn.chalit_house", "op": "eq", "value": 12},
-    "slots": ["saturn.chalit_house"],
+    "condition": {
+      "key": "saturn.chalit_house",
+      "op": "eq",
+      "value": 12
+    },
+    "slots": [
+      "saturn.chalit_house"
+    ],
     "templates": {
       "en": "Saturn shifting into Chalit house {saturn.chalit_house} indicates inward withdrawal and a slower, effort-intensive rhythm in formal studies.",
       "hi": "चलित कुंडली में शनि भाव {saturn.chalit_house} में जा रहा है, जो मन को थोड़ा चुपचाप और अपने भीतर सिमटा हुआ बनाता है। पढ़ाई में गति थोड़ी धीमी रह सकती है और मेहनत का फल मिलने में समय लगता है, इसलिए धैर्य और लगातार सहयोग बहुत ज़रूरी है।"
@@ -446,7 +692,9 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.2.0"
-    }
+      "rule_version": "1.2.0",
+      "source_id": "BPHS-CH12"
+    },
+    "interpretation_class": "DIRECT_CLASSICAL"
   }
 ]

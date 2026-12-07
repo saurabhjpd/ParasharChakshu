@@ -322,3 +322,77 @@ def kakshya_for(longitude: float) -> dict[str, Any]:
     deg_in_sign = longitude % 30.0
     idx = min(7, int(deg_in_sign // 3.75))
     return {"kakshya": idx + 1, "lord": _KAKSHYA_LORDS[idx], "deg_in_sign": round(deg_in_sign, 4)}
+
+
+def compute_avasthas(planets: list[dict[str, Any]]) -> dict[str, dict[str, str]]:
+    """Compute Baladi, Jagradadi, and Deeptadi Avasthas (BPHS Ch. 45)."""
+    baladi_odd = ("BALA", "KUMARA", "YUVA", "VRIDDHA", "MRITA")
+    baladi_even = ("MRITA", "VRIDDHA", "YUVA", "KUMARA", "BALA")
+    out: dict[str, dict[str, str]] = {}
+    for p in planets:
+        pid = str(p["id"])
+        if pid not in GRAHAS_7:
+            continue
+        sign = int(p["sign"])
+        deg = float(p["longitude"]) % 30.0
+        seg = min(4, int(deg // 6.0))
+        baladi = (baladi_odd if sign % 2 == 1 else baladi_even)[seg]
+
+        dig = str(p.get("dignity") or "NEUTRAL")
+        if dig in ("EXALTED", "OWN_SIGN"):
+            jag = "JAGRATA"
+        elif dig in ("FRIEND", "NEUTRAL"):
+            jag = "SWAPNA"
+        else:
+            jag = "SUSHUPTA"
+
+        if dig == "EXALTED":
+            deept = "DEEPTA"
+        elif dig == "OWN_SIGN":
+            deept = "SWASTHA"
+        elif dig == "FRIEND":
+            deept = "MUDITA"
+        elif dig == "NEUTRAL":
+            deept = "SHANTA"
+        elif bool(p.get("combust")):
+            deept = "VIKALA"
+        elif dig == "DEBILITATED":
+            deept = "KHALA"
+        else:
+            deept = "DUKHI"
+
+        out[pid] = {"baladi": baladi, "jagradadi": jag, "deeptadi": deept}
+    return out
+
+
+def compute_bhava_bala(
+    asc_sign: int,
+    lords_by_house: dict[int, str],
+    shadbala: dict[str, dict[str, Any]],
+    sav: list[int],
+) -> dict[int, dict[str, Any]]:
+    """Compute Bhava Bala composite (Bhavadhipati + Bhava-Digbala + SAV support)."""
+    dig_peak = {
+        1: 1,
+        2: 1,
+        3: 3,
+        4: 4,
+        5: 5,
+        6: 6,
+        7: 7,
+        8: 8,
+        9: 9,
+        10: 10,
+        11: 11,
+        12: 12,
+    }
+    out: dict[int, dict[str, Any]] = {}
+    for h in range(1, 13):
+        lord = lords_by_house[h]
+        lord_ratio = float(shadbala[lord]["rupas"]) / float(shadbala[lord]["required_rupas"])
+        sav_pts = int(sav[(asc_sign + h - 2) % 12])
+        dig_bonus = 0.15 if dig_peak[h] in (1, 4, 7, 10) else 0.05
+        score = round(min(1.5, 0.55 * lord_ratio + 0.35 * (sav_pts / 28.0) + dig_bonus), 3)
+        tier = "STRONG" if score >= 0.95 else ("MODERATE" if score >= 0.72 else "WEAK")
+        out[h] = {"lord": lord, "sav": sav_pts, "score": score, "tier": tier}
+    return out

@@ -167,8 +167,11 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("yoga.kemadruma.cancelled", "bool"),
         FactSpec("karaka.7th.natural.primary", "str"),
         FactSpec("jaimini.ishta_devata", "planet"),
+        FactSpec("dasha.ashtottari.applicable", "bool"),
         *(FactSpec(f"house.{h}.lord", "planet") for h in range(1, 13)),
         *(FactSpec(f"house.{h}.sav", "int") for h in range(1, 13)),
+        *(FactSpec(f"bhava.{h}.bala_score", "float") for h in range(1, 13)),
+        *(FactSpec(f"bhava.{h}.bala_tier", "str") for h in range(1, 13)),
         *(FactSpec(f"house.{h}.rashi_occupants", "list") for h in range(1, 13)),
         *(FactSpec(f"house.{h}.chalit_occupants", "list") for h in range(1, 13)),
         *(FactSpec(f"lord_in_house.{h}.rashi", "house") for h in range(1, 13)),
@@ -182,6 +185,11 @@ DEFAULT_REGISTRY = FactRegistry(
             for pk in ("su", "mo", "ma", "me", "ju", "ve", "sa")
             for suffix, ftype in (
                 ("dignity", "str"),
+                ("house_whole", "house"),
+                ("nakshatra", "int"),
+                ("baladi", "str"),
+                ("jagradadi", "str"),
+                ("deeptadi", "str"),
                 ("motion.state", "str"),
                 ("chesta_bala", "float"),
                 ("shadbala.ratio", "float"),
@@ -295,6 +303,41 @@ def load_varga_corpus(
     return load_corpus(Path(__file__).parent / "rules_varga.json", registry)
 
 
+def load_brihat_jataka_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Brihat Jataka (Varahamihira) rules."""
+    return load_corpus(Path(__file__).parent / "rules_brihat_jataka.json", registry)
+
+
+def load_jataka_parijata_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Jataka Parijata (Vaidyanatha) rules."""
+    return load_corpus(Path(__file__).parent / "rules_jataka_parijata.json", registry)
+
+
+def load_sarvartha_chintamani_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Sarvartha Chintamani (Venkatesa) rules."""
+    return load_corpus(Path(__file__).parent / "rules_sarvartha_chintamani.json", registry)
+
+
+def load_hora_sara_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Hora Sara (Prithuyasas) rules."""
+    return load_corpus(Path(__file__).parent / "rules_hora_sara.json", registry)
+
+
+def load_subjects_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Avasthas, Bhava Bala & Dasha Applicability rules."""
+    return load_corpus(Path(__file__).parent / "rules_subjects.json", registry)
+
+
 def load_sources_registry() -> list[dict[str, Any]]:
     """Load the structured classical Provenance Registry (sources.json)."""
     raw = (Path(__file__).parent / "sources.json").read_text(encoding="utf-8")
@@ -364,6 +407,11 @@ def evaluate_knowledge_bank(
         load_timing_corpus,
         load_jaimini_corpus,
         load_varga_corpus,
+        load_brihat_jataka_corpus,
+        load_jataka_parijata_corpus,
+        load_sarvartha_chintamani_corpus,
+        load_hora_sara_corpus,
+        load_subjects_corpus,
     ):
         loaded, _ = loader(registry)
         rules.extend(loaded)
