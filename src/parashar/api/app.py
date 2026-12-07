@@ -366,7 +366,7 @@ def create_app(
         lang: Literal["en", "hi"] = "hi",
         devanagari_digits: bool | None = Query(default=None),
         display_zone: str = Query(default="Asia/Kolkata"),
-        extended: bool = Query(default=False),
+        extended: bool = Query(default=True),
     ) -> Response:
         try:
             ZoneInfo(display_zone)
@@ -392,13 +392,31 @@ def create_app(
             doshas = detect_doshas(k.planets, asc_sign)
             dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
             ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
+            cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+            pred = predict_comprehensive(k, engine(), cfg, req.latitude, req.longitude)
+            sm = samvat_and_masa(
+                plons["SU"], int(k.panchang["tithi"]["number"]), req.local.year, req.local.month
+            )
+            m_lbl = (
+                ("मांगलिक" if lang == "hi" else "Manglik")
+                if doshas["manglik"]["present"]
+                else ("अमांगलिक" if lang == "hi" else "Non-Manglik")
+            )
+            ks_lbl = (
+                ("कालसर्प" if lang == "hi" else "Kaal Sarpa")
+                if doshas["kaal_sarpa"]
+                else ("कालसर्प रहित" if lang == "hi" else "No Kaal Sarpa")
+            )
             ext = {
                 "d10": build_varga(10, float(k.lagna["longitude"]), plons),
                 "sav": av_ak["sav"],
                 "sav_total": av_ak["total_sav"],
                 "yogas": [y["name"][lang] for y in yogas],
+                "doshas_summary": f"{m_lbl} · {ks_lbl}",
                 "ishta": dev_ch["ishta_devata"]["deity"][lang],
                 "karma": f"{ks['karma_class']} ({ks['confidence_score']}%)",
+                "samvat_masa": sm,
+                "domains": pred["domains"],
             }
         pdf_bytes = render_kundali_pdf(
             data,

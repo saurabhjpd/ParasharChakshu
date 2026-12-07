@@ -567,7 +567,7 @@ async function downloadPdf() {
   const sel = document.getElementById("display-zone").value;
   const dz = sel === "LOCAL" ? (document.getElementById("zone").value || "Asia/Kolkata") : sel;
   const res = await fetch(
-    `/v1/kundali/report.pdf?lang=${LANG}&devanagari_digits=${DEV_DIGITS}&display_zone=${encodeURIComponent(dz)}`,
+    `/v1/kundali/report.pdf?lang=${LANG}&devanagari_digits=${DEV_DIGITS}&display_zone=${encodeURIComponent(dz)}&extended=true`,
     {
     method: "POST",
     headers: { "Content-Type": "application/json" },

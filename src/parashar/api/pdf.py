@@ -212,6 +212,23 @@ def _build_html(
     fp_short = m["fingerprint"][:20]
     zone_lbl = str(inp.get("zone") or inp.get("offset_source", ""))
     date_part, time_part = inp["local"].split("T")
+    samvat_line = ""
+    if extended_data and extended_data.get("samvat_masa"):
+        sm = extended_data["samvat_masa"]
+        samvat_lbl = "संवत् / मास" if hi else "Samvat / Masa"
+        samvat_line = (
+            f'<div class="kv-line"><span class="kv-k">{samvat_lbl}:</span> '
+            f"<b>{_d(sm['vikram_samvat'], dev)} · {escape(sm['masa'][lang])}</b></div>"
+        )
+    domain_rows_html = ""
+    if extended_data and extended_data.get("domains"):
+        domain_rows_html = "".join(
+            f"<tr><td><b>{escape(d['title'][lang])}</b></td>"
+            f"<td>{_d(d['score'], dev)}/{_d(100, dev)}</td>"
+            f"<td>{escape(d['outlook'][lang])}</td>"
+            f"<td>{escape(d['summary'][lang])}</td></tr>"
+            for d in extended_data["domains"]
+        )
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -508,6 +525,7 @@ def _build_html(
   <div class="two-col">
     <div class="col-box">
       <h3>{"जन्मकालीन पंचांग" if hi else "Birth Panchang"}</h3>
+      {samvat_line}
       <div class="kv-line"><span class="kv-k">{"वार" if hi else "Vara"}:</span> <b>{
         escape(pan["vara"]["name"][lang])
     }</b></div>
@@ -576,21 +594,34 @@ def _build_html(
         if not extended_data
         else f'''
   <div class="page-break"></div>
-  <h2>{"दशमांश (D10), सर्वाष्टकवर्ग (SAV) एवं कर्म-संश्लेषण" if hi else "Dasamsa (D10), Ashtakavarga SAV & Master Synthesis"}</h2>
+  <h2>{"दशमांश (D10), सर्वाष्टकवर्ग (SAV) एवं योग-जैमिनी" if hi else "Dasamsa (D10), Ashtakavarga SAV, Yogas & Jaimini"}</h2>
   <div class="two-col">
-    <div class="col-box">
+    <div class="col-box" style="text-align:center;">
       <h3>{"दशमांश कुंडली (D10 — कर्म)" if hi else "Dasamsa Chart (D10)"}</h3>
       {_render_html_chart(extended_data["d10"], lang, dev)}
     </div>
     <div class="col-box">
       <h3>{"सर्वाष्टकवर्ग (SAV — कुल " + _d(extended_data["sav_total"], dev) + " बिंदु)" if hi else "Sarvashtakavarga (SAV)"}</h3>
       <div class="kv-line">{", ".join(_d(b, dev) for b in extended_data["sav"])}</div>
-      <h3 style="margin-top:6px;">{"योग एवं जैमिनी" if hi else "Yogas & Jaimini"}</h3>
+      <h3 style="margin-top:6px;">{"योग, दोष एवं जैमिनी" if hi else "Yogas, Doshas & Jaimini"}</h3>
       <div class="kv-line"><b>{"योग" if hi else "Yogas"}:</b> {escape(", ".join(extended_data["yogas"]) or "—")}</div>
+      <div class="kv-line"><b>{"मांगलिक / कालसर्प" if hi else "Manglik / Kaal Sarpa"}:</b> {escape(extended_data.get("doshas_summary", "—"))}</div>
       <div class="kv-line"><b>{"इष्ट देव" if hi else "Ishta Devata"}:</b> {escape(extended_data["ishta"])}</div>
-      <div class="kv-line"><b>{"कर्म वर्ग" if hi else "Karma Synthesis"}:</b> {escape(extended_data["karma"])}</div>
+      <div class="kv-line"><b>{"कर्म संश्लेषण" if hi else "Karma Synthesis"}:</b> {escape(extended_data["karma"])}</div>
     </div>
   </div>
+  <h2 style="margin-top:8px;">{"बहु-आयामी फलादेश (षड्बल + अष्टकवर्ग + त्रि-दशा + गोचर)" if hi else "Multi-Pillar Domain Predictions"}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>{"क्षेत्र" if hi else "Domain"}</th>
+        <th>{"अंक" if hi else "Score"}</th>
+        <th>{"दृष्टिकोण" if hi else "Outlook"}</th>
+        <th>{"विश्लेषण" if hi else "Summary"}</th>
+      </tr>
+    </thead>
+    <tbody>{domain_rows_html}</tbody>
+  </table>
   '''
     }
 </body>
