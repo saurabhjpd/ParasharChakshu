@@ -84,6 +84,10 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("patrika.spouse_karaka", "str"),
         FactSpec("patrika.d30_lagna", "sign"),
         FactSpec("confidence.birth_time", "float"),
+        FactSpec("confidence.lagna", "float"),
+        FactSpec("confidence.bhava_chalit", "float"),
+        FactSpec("confidence.d9", "float"),
+        FactSpec("confidence.d10", "float"),
         FactSpec("confidence.d60", "float"),
         FactSpec("yoga.gajakesari.formed", "bool"),
         FactSpec("yoga.gajakesari.qualified", "bool"),
@@ -271,6 +275,38 @@ def evaluate_knowledge_bank(
         syn, _ = load_synthesis_corpus(registry)
         rules.extend(syn)
     return _evaluate_rule_list(rules, normalized_facts, registry)
+
+
+def evaluate_ranked_knowledge_bank(
+    normalized_facts: dict[str, Any],
+    *,
+    confidence_map: dict[str, float] | None = None,
+    limit: int = 8,
+    max_per_domain: int = 3,
+    primary_domain: str | None = None,
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> list[dict[str, Any]]:
+    """Evaluate Bhavesh/Graha-Bhava/Yogas/Synthesis and rank via RULE_RANKER_V1."""
+    from parashar.knowledge.ranker import rank_statements
+
+    raw = evaluate_knowledge_bank(normalized_facts, registry=registry, include_synthesis=True)
+    conf = dict(confidence_map or {})
+    for ck in (
+        "confidence.lagna",
+        "confidence.bhava_chalit",
+        "confidence.d9",
+        "confidence.d10",
+        "confidence.d60",
+    ):
+        if ck not in conf and ck in normalized_facts:
+            conf[ck] = float(normalized_facts[ck])
+    return rank_statements(
+        raw,
+        confidence_map=conf,
+        limit=limit,
+        max_per_domain=max_per_domain,
+        primary_domain=primary_domain,
+    )
 
 
 def evaluate_patrika_profile(
