@@ -206,3 +206,19 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 4. Approve the evidence programme (EV-01..EV-05), including publishing results that may be unfavourable.
 5. Decide on private repository, history scrub and the handling of real people's birth data (PRIV-01).
 6. Commission the legal opinion (TS-02, TS-03) before any public launch.
+
+---
+
+## I. Knowledge Bank Expansion & Predictive Architecture Roadmap
+
+| ID | Task | Owner | Pri | Status / Done when |
+|---|---|---|---|---|
+| PR-34 | Separated `P / C / A / T` domain vectors, continuous combustion, graded Graha Drishti, Kartari, 3-flag Neecha Bhanga, Tri-Dasha + Double Transit, and Synthesis Evidence Trace | ENG | MUST | **DONE** (`2b26f00`: `evidence.py`, `predictor.py`, `rules_synthesis.json`, `ui.py`) |
+| KB-24 | Structured Provenance Registry (`src/parashar/knowledge/sources.json`: `source_id`, text, edition, chapter, verses, school, authority tier) | CUR, ENG | MUST | Schema + loader linked to rule provenance |
+| KB-25 | Batch 1 — *Bhavesh Phala* (`rules_bhavesh.json`, 144 rules: 12 house lords × 12 houses, BPHS Ch. 24) | CUR, ENG | MUST | 144 `R-03`-linted bilingual rules passing CI |
+| KB-26 | Batch 2 — *Graha in Bhava* (`rules_graha_bhava.json`, 108 rules: Sun–Ketu × 12 houses, BPHS Ch. 12–23) | CUR, ENG | MUST | 108 `R-03`-linted bilingual rules passing CI |
+| KB-27 | Batch 3 — Core Yogas & Cancellations (`rules_yogas.json`: Pancha Mahapurusha, Dhana, Vipareeta Raja, Kemadruma + Bhanga, Neecha Bhanga) | CUR, ENG | MUST | 60+ `R-03`-linted bilingual rules passing CI |
+| KB-28 | Timing & Dasha Narrative Rules (`rules_timing.json`: Vimshottari MD/AD lordships, Sade Sati, Double Transit activations) | CUR, ENG | SHOULD | Grounded timing statements in `/predict` & PDF |
+| KB-29 | Divisional Chart Rules (`D9`, `D10`, `D24`, `D7`, `D30` placements, Vargottama, and `D30` vulnerability qualifiers) | CUR, ENG | SHOULD | Bilingual varga rules with birth-time confidence gates |
+| KB-30 | Jaimini Rules (`AK`/Karakamsha, `AmK`/`A10`, `DK`, `UL` + 2nd from `UL`, `AL`, Argala) | CUR, ENG | SHOULD | Bilingual Jaimini rules integrated into `evaluate` |
+| KB-31 | Top-N Specificity Ranker (anti-flooding) & Golden-Chart Calibration (`20–50` diverse charts, Jaccard `< 0.50`) | ENG, CUR | MUST | Ranker emits top 8–12 non-redundant insights; CI gate passes |
