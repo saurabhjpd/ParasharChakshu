@@ -114,3 +114,95 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 - M3 (depth): FX-06, FX-07, FX-10..12, KB-13 (5,000 rules), PR-04, PR-08, PR-09, PR-11, PR-22, PR-30, PR-31.
 - M4 (scale): KB-14, PR-12, PR-13, PR-32, PR-33, remedies only if PR-10 is approved.
 - The critical path is content and expert capacity, not code: KB-03 (people) and KB-12/KB-13 (volume). Rough planning figure: a reviewed rule takes 20 to 40 minutes of expert time; 1,500 rules is about 500 to 1,000 reviewer-hours.
+
+## H. World-class programme (CEO scope)
+
+### H0. What "exact prediction" can mean
+- Exact computation: positions, Panchang, Dasha and transit trigger times to the second with a stated uncertainty. Achievable and already mostly built; the rest is validation.
+- Exact interpretation: every statement traced to a verse, a school and computed facts, with conflicts shown. Achievable with content and review (sections C and D).
+- Exact life-event prediction: not achievable on the evidence. No study has shown astrology predicts events reliably, so the product must never promise it. The world-class position is a falsifiable one: publish what the engine predicts, measure it, and only claim what the numbers support (EV tasks).
+
+### H1. Claim ladder (marketing may climb only as evidence arrives)
+| Level | Allowed claim | Needs |
+|---|---|---|
+| 1 | "Astronomically exact charts and timings, verified against independent tools" | VAL tasks complete |
+| 2 | "Every statement cites its classical source and the chart facts behind it" | KB-20, KB-21 |
+| 3 | "Reviewed by named Jyotishis" | PR-21, PR-22 |
+| 4 | "Our timing windows coincide with reported events more often than chance (effect size X, n = N)" | EV-01..EV-05 with real results |
+| Never | "Accurate", "guaranteed", "exact prediction of your future" | not claimable |
+
+### H2. Evidence and calibration (the difference between a product and a pitch)
+| ID | Task | Owner | Pri | Done when |
+|---|---|---|---|---|
+| EV-01 | Prediction contract: every forecast statement is structured as event class, life area, time window, rule IDs and a confidence tier, stored before the outcome is known (timestamped, hashed) | ENG, PM | MUST | Schema and immutable log in place |
+| EV-02 | Opt-in outcome reporting: users or reviewers record what actually happened, with dates; privacy-reviewed, no free-text personal data | PM, ENG, LEG | MUST | Consent flow, DPDP review passed |
+| EV-03 | Calibration engine: hit rate, lift over random-window and shuffled-chart baselines, Brier score and reliability curves per rule family; numeric probabilities shown to users only after enough data | ENG, SME | MUST | Dashboard and monthly report |
+| EV-04 | Pre-registered backtest on public-figure charts (Rodden A or better) with dated events; fixed method published before running; negative results kept | ENG, SME | MUST | Report with confidence intervals (extends PR-30) |
+| EV-05 | Independent audit: invite an academic statistician or an external reviewer to check the method and results; publish their findings | PM | SHOULD | Signed review |
+| EV-06 | Rule-level feedback: rules with poor calibration are flagged, down-weighted or rewritten by the curators; never silently deleted | CUR, ENG | SHOULD | Change log shows decisions |
+
+### H3. Expert-grade computation (benchmark leader status)
+| ID | Task | Owner | Pri | Done when |
+|---|---|---|---|---|
+| VAL-01 | Benchmark suite of 1,000 charts spanning latitudes, years and edge cases, compared with Swiss Ephemeris and one expert tool; publish tolerances and results with each release | ENG | MUST | CI job and public page |
+| VAL-02 | Production kernel and range policy: DE440s (or DE440) mandatory in production; startup check refuses an unverified kernel | ENG | MUST | Startup test |
+| VAL-03 | Calibrate or document every convention: ayanamsa definition, year length, node type, house system, sunrise definition; every default has an ADR and a user-visible setting | SME, ENG | MUST | ADRs closed (D-01..D-24) |
+| VAL-04 | Historical civil-time accuracy: curated list of Indian time regimes before 1955 and princely states, with sources; warn on uncertain cases | SME, ENG | MUST | FR-107 list shipped |
+| VAL-05 | Birth-time rectification assistant with explicit uncertainty, using life events and Dasha/transit fit | SME, ENG | SHOULD | PR-12 with test cases |
+| VAL-06 | Continuous regression against independent engines on every release; any drift above tolerance blocks the release | ENG | MUST | CI gate |
+
+### H4. Product experience
+| ID | Task | Owner | Pri | Done when |
+|---|---|---|---|---|
+| PD-01 | Reading experience: a short summary, then drill-down to reasoning; dated timeline of dasha and transit windows; no walls of text | PM, UX | MUST | Usability test with 10 users |
+| PD-02 | Plain-language Hindi and English at a reading level that a non-expert follows; terms explained inline; expert mode shows raw facts and houses | CUR, UX | MUST | Readability score target and reviewer sign-off |
+| PD-03 | Consistency: the same chart always gives the same reading; save, share and compare versions (needs accounts, D-20) | ENG | SHOULD | Accounts and versioning |
+| PD-04 | Practitioner tools: multi-chart workspace, notes, custom ayanamsa and house settings, export of data and reports under the practitioner's name | PM | SHOULD | Pilot with 5 practitioners |
+| PD-05 | Mobile-first web app and offline-capable chart view; accessibility to WCAG 2.2 AA | ENG | MUST | Audit report |
+| PD-06 | More Indian languages after Hindi quality is proven (Bengali, Marathi, Tamil, Telugu, Gujarati), each with native reviewers | CUR | SHOULD | Per-language parity gate |
+| PD-07 | Guidance on uncertainty in plain words: show how a wrong birth minute changes the reading and what stays stable | UX, ENG | MUST | Built on FR-205 and PR-06 |
+
+### H5. Trust, safety and compliance
+| ID | Task | Owner | Pri | Done when |
+|---|---|---|---|---|
+| TS-01 | Responsible-content policy enforced in code: no medical, legal, financial, death or pregnancy statements, no fear-based or coercive wording, no pressure to buy remedies | LEG, SME | MUST | KB-04 plus linter and review |
+| TS-02 | Indian advertising and consumer-protection review of all claims and pricing (ASCI guidelines, Consumer Protection Act 2019, and state laws on superstition); get formal legal advice | LEG | MUST | Written opinion before launch |
+| TS-03 | DPDP compliance for all birth data: notice, consent, children's data and parental consent, retention, deletion, grievance officer, breach process; keep MVP stateless | LEG, ENG | MUST | Compliance review |
+| TS-04 | Vulnerable-user safeguards: detect distress or high-stakes questions (health, self-harm, finance) and route to supportive, non-predictive responses with help resources | PM, SME | MUST | Tested prompts and flows |
+| TS-05 | Security programme: threat model, dependency scanning, penetration test, secrets management, SBOM per release, ISO 27001 style controls | ENG | MUST | Pen-test report |
+| TS-06 | Transparency page: methodology, sources, limits, validation results, known issues | PM | MUST | Published with launch |
+
+### H6. Platform and operations
+| ID | Task | Owner | Pri | Done when |
+|---|---|---|---|---|
+| OP-01 | Scalable architecture: stateless compute workers, job queue for long forecasts, result cache keyed by the reproducibility fingerprint | ENG | MUST | Load test at the target in the spec |
+| OP-02 | Observability and SLOs: traces, latency and error budgets, deploy markers, on-call | ENG | MUST | Dashboards and alerts live |
+| OP-03 | Reproducibility: every report carries a manifest; any report can be regenerated byte-for-byte from stored inputs and versions | ENG | MUST | Replay test |
+| OP-04 | API product for partners: stable versioned API, keys, rate limits, usage metering, sandbox, SLAs | ENG, PM | SHOULD | Developer docs and portal |
+| OP-05 | Release engineering: pinned images, signed releases, rollback, blue-green deploys, kernel and Knowledge Bank versions released independently | ENG | MUST | Pipeline in place |
+
+### H7. Moat, team and market
+| ID | Task | Owner | Pri | Done when |
+|---|---|---|---|---|
+| GM-01 | Advisory board of respected scholars and practitioners; public credits and review roles | CEO | MUST | Named board |
+| GM-02 | Source library: licensed or original editions of the classical texts, with a rights register | LEG, CUR | MUST | Register complete |
+| GM-03 | Competitive benchmark: compare accuracy, depth, language quality and UX against leading desktop and mobile tools; publish a feature and accuracy matrix | PM | SHOULD | Quarterly report |
+| GM-04 | Pricing and packaging tied to honest claims (free chart and Panchang, paid depth reports, practitioner and API tiers) | CEO, PM | SHOULD | Pricing approved after TS-02 |
+| GM-05 | Pilot programme with 20 practitioners and 200 users to gather feedback before launch | PM | MUST | Pilot report |
+| GM-06 | Team plan: engineering lead, two backend, one frontend, content lead, three reviewers, one data scientist, one legal and compliance lead | CEO | MUST | Hiring plan funded |
+
+### H8. Success measures (review quarterly)
+- Astronomical agreement: 100 percent of benchmark charts within the published tolerances.
+- Grounding: 100 percent of user-visible statements carry a rule ID and verse; 0 ungrounded sentences.
+- Content: rules reviewed per quarter, reviewer error rate below 2 percent, Hindi readability target met.
+- Evidence: calibration report published every quarter, including negative results.
+- Trust: complaint rate, refund rate, support tickets about wrong claims.
+- Reliability: SLO met, p95 latencies within the spec.
+
+### H9. Decisions needed from the CEO
+1. Accept the claim ladder (H1) and ban unmeasured accuracy claims.
+2. Fund the expert panel and curator team (KB-03, GM-06); this is the longest and costliest item.
+3. Choose the base school and the precedence order (KB-01).
+4. Approve the evidence programme (EV-01..EV-05), including publishing results that may be unfavourable.
+5. Decide on private repository, history scrub and the handling of real people's birth data (PRIV-01).
+6. Commission the legal opinion (TS-02, TS-03) before any public launch.
