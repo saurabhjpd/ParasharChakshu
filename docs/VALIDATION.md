@@ -41,6 +41,7 @@ Not independently verifiable here
 - Naam-akshar syllables (regional variants exist, for example for Shravana), Vashya halves for Dhanu and Makara, Tatva and Paya/Yunja. These stay ASSUMED pending Astro SME review.
 
 ## 5. Known limits
-- Development kernel DE421 covers 1900 to 2053 only.
+- Supported range is 1900-2100 (decision: accuracy first). Production kernel: JPL DE440s via PARASHAR_EPHEMERIS_KERNEL; the bundled DE421 (1900-2053) is for development only.
+- deltaT model gap versus Swiss Ephemeris, by period: below 0.05 s in 1980-2025, up to 0.66 s in 1955-1970, up to 3.2 s at 2050. Uncertainty is reported in every manifest.
 - Jupiter and Saturn use system barycentres in DE421 (up to about 0.1 arcsec).
 - No comparison with printed charts or Horizons output yet: those oracles are not reachable from the sandbox.

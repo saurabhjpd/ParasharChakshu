@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 Fold = Literal["first", "second"]
 
-MIN_DATE = datetime(1800, 1, 1)
+MIN_DATE = datetime(1900, 1, 1)  # accuracy-first range, ADR D-06 / spec FR-101
 MAX_DATE = datetime(2100, 12, 31, 23, 59, 59, 999999)
 _UNIX_EPOCH_JD = Fraction(4881175, 2)  # 2440587.5
 
@@ -60,7 +60,7 @@ class ResolvedTime:
 
 def _check_range(local: datetime) -> None:
     if not (MIN_DATE <= local <= MAX_DATE):
-        raise OutOfRange("date outside 1800-01-01..2100-12-31")
+        raise OutOfRange("date outside 1900-01-01..2100-12-31")
 
 
 def resolve_tzdb(local: datetime, zone: str, fold: Fold | None = None) -> ResolvedTime:

@@ -15,7 +15,8 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - DONE: EphemerisPort v0.2.0, Skyfield adapter: sidereal longitude and speed for Sun to Saturn, mean and osculating node, Ketu, Lahiri ayanamsa, deltaT, Ascendant, range guard, fail-fast on missing kernel (FR-301 partial, FR-302..304, FR-307, FR-311; sanity tests only)
 - DONE: independent validation against Swiss Ephemeris and PyJHora; fixed mean-node frame error and Lahiri precession/calibration; permanent oracle tests in tests/oracle (docs/VALIDATION.md; AC-302 partial, NFR-101..103 met against Moshier-level oracle)
 - NEXT: ayanamsas Raman, KP, Fagan-Bradley, True Chitrapaksha (FR-301)
-- NEXT: DE440/DE441 kernel for 1800-2100 range; centre-of-body outer planets (D-05 limits)
+- DONE: range reduced to 1900-2100 (accuracy first); deltaT uncertainty in every manifest (FR-114)
+- NEXT: run the suite with DE440s (needs a download outside this sandbox); centre-of-body outer planets are optional (about 0.1 arcsec)
 - NEXT: golden fixtures from Horizons / Swiss Ephemeris (AC-302, AC-304, AC-F1) - needs outputs generated outside this sandbox
 - NEXT: combustion and dignity markers (FR-305, FR-306), Bhava systems (FR-308, FR-354), deltaT uncertainty (FR-114)
 - DONE: birth-chart service joining adapter, markers, charts and Dasha; manifest + SHA-256 fingerprint (FR-304..306, NFR-201, NFR-204; AC-301, AC-305, AC-306)

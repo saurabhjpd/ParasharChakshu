@@ -105,3 +105,9 @@ def test_determinism(eph):
     a = eph.positions(jd(2026, 12, 3), CFG)
     b = eph.positions(jd(2026, 12, 3), CFG)
     assert a == b  # NFR-201 for identical input/config in one process
+
+
+def test_delta_t_uncertainty_is_monotone_after_2026(eph):
+    now = eph.delta_t_uncertainty(2461000.0)  # about 2026
+    later = eph.delta_t_uncertainty(2469000.0)  # about 2048
+    assert now == 0.1 and later > 2.5 and eph.delta_t_uncertainty(2435000.0) == 0.7

@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Protocol
 
-PORTS_VERSION = "0.4.0"
+PORTS_VERSION = "0.5.0"
 
 
 @dataclass(frozen=True)
@@ -49,3 +49,5 @@ class EphemerisPort(Protocol):
     def ayanamsa_value(self, jd_ut: float, config: EphemerisConfig) -> float: ...
 
     def delta_t(self, jd_ut: float) -> float: ...
+
+    def delta_t_uncertainty(self, jd_ut: float) -> float: ...

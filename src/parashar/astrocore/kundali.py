@@ -177,6 +177,7 @@ def compute_kundali(
             "offset_source": resolved.source,
             "jd_ut": format_jd(jd_exact),
             "delta_t_seconds": _fmt(eph.delta_t(jd_ut), 3),
+            "delta_t_uncertainty_seconds": _fmt(eph.delta_t_uncertainty(jd_ut), 3),
         },
         "config": {
             "ayanamsa": cfg.ayanamsa,
