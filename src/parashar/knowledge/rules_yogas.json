@@ -1,0 +1,2548 @@
+[
+  {
+    "id": "R-YOGA-0001",
+    "condition": {
+      "all": [
+        {
+          "any": [
+            {
+              "key": "house.1.rashi_occupants",
+              "op": "contains",
+              "value": "MA"
+            },
+            {
+              "key": "house.4.rashi_occupants",
+              "op": "contains",
+              "value": "MA"
+            },
+            {
+              "key": "house.7.rashi_occupants",
+              "op": "contains",
+              "value": "MA"
+            },
+            {
+              "key": "house.10.rashi_occupants",
+              "op": "contains",
+              "value": "MA"
+            }
+          ]
+        },
+        {
+          "key": "graha.ma.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Ruchaka Mahapurusha Yoga is indicated by MA strong in a Kendra, favoring courageous leadership, decisive action, and protective strength.",
+      "hi": "केंद्र में मजबूत स्थिति होने से रुचक महापुरुष योग बन रहा है, जो साहसी नेतृत्व, तेज़ निर्णय क्षमता और रक्षात्मक मजबूती की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.mahapurusha.ma",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_MA"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 35, Ruchaka Mahapurusha Yoga",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0002",
+    "condition": {
+      "all": [
+        {
+          "all": [
+            {
+              "any": [
+                {
+                  "key": "house.1.rashi_occupants",
+                  "op": "contains",
+                  "value": "MA"
+                },
+                {
+                  "key": "house.4.rashi_occupants",
+                  "op": "contains",
+                  "value": "MA"
+                },
+                {
+                  "key": "house.7.rashi_occupants",
+                  "op": "contains",
+                  "value": "MA"
+                },
+                {
+                  "key": "house.10.rashi_occupants",
+                  "op": "contains",
+                  "value": "MA"
+                }
+              ]
+            },
+            {
+              "key": "graha.ma.dignity",
+              "op": "in",
+              "value": [
+                "EXALTED",
+                "OWN",
+                "MOOLATRIKONA"
+              ]
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "key": "graha.ma.combust.state",
+              "op": "eq",
+              "value": "YES"
+            },
+            {
+              "key": "graha.ma.shadbala.ratio",
+              "op": "lte",
+              "value": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "While Ruchaka Yoga forms structurally, combustion or lower Shadbala may moderate its full outward expression.",
+      "hi": "यद्यपि रुचक योग बन रहा है, फिर भी अस्त होने या कम बल के कारण इसका पूरा प्रभाव धीरे-धीरे सामने आ सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.mahapurusha.ma.attenuation",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_MA",
+      "MA_STRENGTH"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Ruchaka Yoga Attenuation",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0003",
+    "condition": {
+      "all": [
+        {
+          "any": [
+            {
+              "key": "house.1.rashi_occupants",
+              "op": "contains",
+              "value": "ME"
+            },
+            {
+              "key": "house.4.rashi_occupants",
+              "op": "contains",
+              "value": "ME"
+            },
+            {
+              "key": "house.7.rashi_occupants",
+              "op": "contains",
+              "value": "ME"
+            },
+            {
+              "key": "house.10.rashi_occupants",
+              "op": "contains",
+              "value": "ME"
+            }
+          ]
+        },
+        {
+          "key": "graha.me.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Bhadra Mahapurusha Yoga is indicated by ME strong in a Kendra, favoring sharp intellect, articulate diplomacy, and analytical mastery.",
+      "hi": "केंद्र में मजबूत स्थिति होने से भद्र महापुरुष योग बन रहा है, जो प्रखर बुद्धि, प्रभावशाली संवाद और गहन विश्लेषण क्षमता की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.mahapurusha.me",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_ME"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 35, Bhadra Mahapurusha Yoga",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0004",
+    "condition": {
+      "all": [
+        {
+          "all": [
+            {
+              "any": [
+                {
+                  "key": "house.1.rashi_occupants",
+                  "op": "contains",
+                  "value": "ME"
+                },
+                {
+                  "key": "house.4.rashi_occupants",
+                  "op": "contains",
+                  "value": "ME"
+                },
+                {
+                  "key": "house.7.rashi_occupants",
+                  "op": "contains",
+                  "value": "ME"
+                },
+                {
+                  "key": "house.10.rashi_occupants",
+                  "op": "contains",
+                  "value": "ME"
+                }
+              ]
+            },
+            {
+              "key": "graha.me.dignity",
+              "op": "in",
+              "value": [
+                "EXALTED",
+                "OWN",
+                "MOOLATRIKONA"
+              ]
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "key": "graha.me.combust.state",
+              "op": "eq",
+              "value": "YES"
+            },
+            {
+              "key": "graha.me.shadbala.ratio",
+              "op": "lte",
+              "value": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "While Bhadra Yoga forms structurally, combustion or lower Shadbala may moderate its full outward expression.",
+      "hi": "यद्यपि भद्र योग बन रहा है, फिर भी अस्त होने या कम बल के कारण इसका पूरा प्रभाव धीरे-धीरे सामने आ सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.mahapurusha.me.attenuation",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_ME",
+      "ME_STRENGTH"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Bhadra Yoga Attenuation",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0005",
+    "condition": {
+      "all": [
+        {
+          "any": [
+            {
+              "key": "house.1.rashi_occupants",
+              "op": "contains",
+              "value": "JU"
+            },
+            {
+              "key": "house.4.rashi_occupants",
+              "op": "contains",
+              "value": "JU"
+            },
+            {
+              "key": "house.7.rashi_occupants",
+              "op": "contains",
+              "value": "JU"
+            },
+            {
+              "key": "house.10.rashi_occupants",
+              "op": "contains",
+              "value": "JU"
+            }
+          ]
+        },
+        {
+          "key": "graha.ju.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Hamsa Mahapurusha Yoga is indicated by JU strong in a Kendra, favoring ethical wisdom, respected counsel, and spiritual breadth.",
+      "hi": "केंद्र में मजबूत स्थिति होने से हंस महापुरुष योग बन रहा है, जो सही समझ, सम्मानजनक मार्गदर्शन और उदार दृष्टिकोण की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.mahapurusha.ju",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_JU"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 35, Hamsa Mahapurusha Yoga",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0006",
+    "condition": {
+      "all": [
+        {
+          "all": [
+            {
+              "any": [
+                {
+                  "key": "house.1.rashi_occupants",
+                  "op": "contains",
+                  "value": "JU"
+                },
+                {
+                  "key": "house.4.rashi_occupants",
+                  "op": "contains",
+                  "value": "JU"
+                },
+                {
+                  "key": "house.7.rashi_occupants",
+                  "op": "contains",
+                  "value": "JU"
+                },
+                {
+                  "key": "house.10.rashi_occupants",
+                  "op": "contains",
+                  "value": "JU"
+                }
+              ]
+            },
+            {
+              "key": "graha.ju.dignity",
+              "op": "in",
+              "value": [
+                "EXALTED",
+                "OWN",
+                "MOOLATRIKONA"
+              ]
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "key": "graha.ju.combust.state",
+              "op": "eq",
+              "value": "YES"
+            },
+            {
+              "key": "graha.ju.shadbala.ratio",
+              "op": "lte",
+              "value": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "While Hamsa Yoga forms structurally, combustion or lower Shadbala may moderate its full outward expression.",
+      "hi": "यद्यपि हंस योग बन रहा है, फिर भी अस्त होने या कम बल के कारण इसका पूरा प्रभाव धीरे-धीरे सामने आ सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.mahapurusha.ju.attenuation",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_JU",
+      "JU_STRENGTH"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Hamsa Yoga Attenuation",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0007",
+    "condition": {
+      "all": [
+        {
+          "any": [
+            {
+              "key": "house.1.rashi_occupants",
+              "op": "contains",
+              "value": "VE"
+            },
+            {
+              "key": "house.4.rashi_occupants",
+              "op": "contains",
+              "value": "VE"
+            },
+            {
+              "key": "house.7.rashi_occupants",
+              "op": "contains",
+              "value": "VE"
+            },
+            {
+              "key": "house.10.rashi_occupants",
+              "op": "contains",
+              "value": "VE"
+            }
+          ]
+        },
+        {
+          "key": "graha.ve.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Malavya Mahapurusha Yoga is indicated by VE strong in a Kendra, favoring artistic refinement, gracious presence, and harmonious comfort.",
+      "hi": "केंद्र में मजबूत स्थिति होने से मालव्य महापुरुष योग बन रहा है, जो कलात्मक रुचि, सौम्य व्यक्तित्व और जीवन में सुख-संतुलन की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.mahapurusha.ve",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_VE"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 35, Malavya Mahapurusha Yoga",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0008",
+    "condition": {
+      "all": [
+        {
+          "all": [
+            {
+              "any": [
+                {
+                  "key": "house.1.rashi_occupants",
+                  "op": "contains",
+                  "value": "VE"
+                },
+                {
+                  "key": "house.4.rashi_occupants",
+                  "op": "contains",
+                  "value": "VE"
+                },
+                {
+                  "key": "house.7.rashi_occupants",
+                  "op": "contains",
+                  "value": "VE"
+                },
+                {
+                  "key": "house.10.rashi_occupants",
+                  "op": "contains",
+                  "value": "VE"
+                }
+              ]
+            },
+            {
+              "key": "graha.ve.dignity",
+              "op": "in",
+              "value": [
+                "EXALTED",
+                "OWN",
+                "MOOLATRIKONA"
+              ]
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "key": "graha.ve.combust.state",
+              "op": "eq",
+              "value": "YES"
+            },
+            {
+              "key": "graha.ve.shadbala.ratio",
+              "op": "lte",
+              "value": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "While Malavya Yoga forms structurally, combustion or lower Shadbala may moderate its full outward expression.",
+      "hi": "यद्यपि मालव्य योग बन रहा है, फिर भी अस्त होने या कम बल के कारण इसका पूरा प्रभाव धीरे-धीरे सामने आ सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.mahapurusha.ve.attenuation",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_VE",
+      "VE_STRENGTH"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Malavya Yoga Attenuation",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0009",
+    "condition": {
+      "all": [
+        {
+          "any": [
+            {
+              "key": "house.1.rashi_occupants",
+              "op": "contains",
+              "value": "SA"
+            },
+            {
+              "key": "house.4.rashi_occupants",
+              "op": "contains",
+              "value": "SA"
+            },
+            {
+              "key": "house.7.rashi_occupants",
+              "op": "contains",
+              "value": "SA"
+            },
+            {
+              "key": "house.10.rashi_occupants",
+              "op": "contains",
+              "value": "SA"
+            }
+          ]
+        },
+        {
+          "key": "graha.sa.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Shasha Mahapurusha Yoga is indicated by SA strong in a Kendra, favoring disciplined authority, patient endurance, and organizational leadership.",
+      "hi": "केंद्र में मजबूत स्थिति होने से शश महापुरुष योग बन रहा है, जो अनुशासित अधिकार, धैर्यपूर्ण मेहनत और संगठन का नेतृत्व की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.mahapurusha.sa",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_SA"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 35, Shasha Mahapurusha Yoga",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0010",
+    "condition": {
+      "all": [
+        {
+          "all": [
+            {
+              "any": [
+                {
+                  "key": "house.1.rashi_occupants",
+                  "op": "contains",
+                  "value": "SA"
+                },
+                {
+                  "key": "house.4.rashi_occupants",
+                  "op": "contains",
+                  "value": "SA"
+                },
+                {
+                  "key": "house.7.rashi_occupants",
+                  "op": "contains",
+                  "value": "SA"
+                },
+                {
+                  "key": "house.10.rashi_occupants",
+                  "op": "contains",
+                  "value": "SA"
+                }
+              ]
+            },
+            {
+              "key": "graha.sa.dignity",
+              "op": "in",
+              "value": [
+                "EXALTED",
+                "OWN",
+                "MOOLATRIKONA"
+              ]
+            }
+          ]
+        },
+        {
+          "any": [
+            {
+              "key": "graha.sa.combust.state",
+              "op": "eq",
+              "value": "YES"
+            },
+            {
+              "key": "graha.sa.shadbala.ratio",
+              "op": "lte",
+              "value": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "While Shasha Yoga forms structurally, combustion or lower Shadbala may moderate its full outward expression.",
+      "hi": "यद्यपि शश योग बन रहा है, फिर भी अस्त होने या कम बल के कारण इसका पूरा प्रभाव धीरे-धीरे सामने आ सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.mahapurusha.sa.attenuation",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "MAHAPURUSHA_SA",
+      "SA_STRENGTH"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Shasha Yoga Attenuation",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0011",
+    "condition": {
+      "key": "lord_in_house.2.rashi",
+      "op": "eq",
+      "value": 1
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 2th lord placed in house 1 tends to support self-earned prosperity and steady resource accumulation.",
+      "hi": "धन योग: 2वें भाव के स्वामी का 1वें भाव में होना स्वयं के प्रयास से समृद्धि और नियमित धन संचय की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h2",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H2_IN_H1"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H2 lord in H1)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0012",
+    "condition": {
+      "key": "lord_in_house.2.rashi",
+      "op": "eq",
+      "value": 2
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 2th lord placed in house 2 tends to support strong family reserves and prudent financial stewardship.",
+      "hi": "धन योग: 2वें भाव के स्वामी का 2वें भाव में होना पारिवारिक बचत में मजबूती और समझदारी भरा धन प्रबंधन की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h2",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H2_IN_H2"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H2 lord in H2)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0013",
+    "condition": {
+      "key": "lord_in_house.2.rashi",
+      "op": "eq",
+      "value": 5
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 2th lord placed in house 5 tends to support wealth supported by intellect, education, and advisory skill.",
+      "hi": "धन योग: 2वें भाव के स्वामी का 5वें भाव में होना बुद्धि, शिक्षा और सलाहकारी कौशल से धन लाभ की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h2",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H2_IN_H5"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H2 lord in H5)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0014",
+    "condition": {
+      "key": "lord_in_house.2.rashi",
+      "op": "eq",
+      "value": 9
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 2th lord placed in house 9 tends to support prosperity aligned with ethics, mentors, and long-term fortune.",
+      "hi": "धन योग: 2वें भाव के स्वामी का 9वें भाव में होना अच्छे मूल्यों, बड़ों के सहयोग और भाग्य से समृद्धि की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h2",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H2_IN_H9"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H2 lord in H9)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0015",
+    "condition": {
+      "key": "lord_in_house.2.rashi",
+      "op": "eq",
+      "value": 11
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 2th lord placed in house 11 tends to support multiple income streams and commercial resourcefulness.",
+      "hi": "धन योग: 2वें भाव के स्वामी का 11वें भाव में होना आय के कई स्रोत और व्यापारिक समझ से लाभ की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h2",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H2_IN_H11"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H2 lord in H11)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0016",
+    "condition": {
+      "key": "lord_in_house.5.rashi",
+      "op": "eq",
+      "value": 2
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 5th lord placed in house 2 tends to support financial growth through creative intelligence and family support.",
+      "hi": "धन योग: 5वें भाव के स्वामी का 2वें भाव में होना रचनात्मक बुद्धि और परिवार के सहयोग से आर्थिक उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h5",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H5_IN_H2"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H5 lord in H2)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0017",
+    "condition": {
+      "key": "lord_in_house.5.rashi",
+      "op": "eq",
+      "value": 9
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 5th lord placed in house 9 tends to support fortunate gains through learning, teaching, and principled ventures.",
+      "hi": "धन योग: 5वें भाव के स्वामी का 9वें भाव में होना शिक्षा, मार्गदर्शन और सही कामों से सुखद लाभ की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h5",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H5_IN_H9"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H5 lord in H9)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0018",
+    "condition": {
+      "key": "lord_in_house.5.rashi",
+      "op": "eq",
+      "value": 11
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 5th lord placed in house 11 tends to support intellectual investments and supportive networks yielding steady gains.",
+      "hi": "धन योग: 5वें भाव के स्वामी का 11वें भाव में होना समझदारी भरे निवेश और अच्छे संपर्कों से नियमित लाभ की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h5",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H5_IN_H11"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H5 lord in H11)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0019",
+    "condition": {
+      "key": "lord_in_house.9.rashi",
+      "op": "eq",
+      "value": 2
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 9th lord placed in house 2 tends to support prosperous family foundation and ethical financial growth.",
+      "hi": "धन योग: 9वें भाव के स्वामी का 2वें भाव में होना सही रास्ते से पारिवारिक समृद्धि और आर्थिक मजबूती की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h9",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H9_IN_H2"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H9 lord in H2)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0020",
+    "condition": {
+      "key": "lord_in_house.9.rashi",
+      "op": "eq",
+      "value": 5
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 9th lord placed in house 5 tends to support blessed creative output, wisdom, and steady abundance.",
+      "hi": "धन योग: 9वें भाव के स्वामी का 5वें भाव में होना सही समझ, रचनात्मकता और निरंतर उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h9",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H9_IN_H5"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H9 lord in H5)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0021",
+    "condition": {
+      "key": "lord_in_house.9.rashi",
+      "op": "eq",
+      "value": 11
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 9th lord placed in house 11 tends to support abundant gains through elders, higher knowledge, and noble alliances.",
+      "hi": "धन योग: 9वें भाव के स्वामी का 11वें भाव में होना बड़ों, उच्च ज्ञान और अच्छे सहयोगियों के माध्यम से लाभ की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h9",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H9_IN_H11"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H9 lord in H11)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0022",
+    "condition": {
+      "key": "lord_in_house.11.rashi",
+      "op": "eq",
+      "value": 2
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 11th lord placed in house 2 tends to support networked income converting into lasting family wealth.",
+      "hi": "धन योग: 11वें भाव के स्वामी का 2वें भाव में होना अच्छे संपर्कों से होने वाली आय का स्थायी बचत में बदलना की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h11",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H11_IN_H2"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H11 lord in H2)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0023",
+    "condition": {
+      "key": "lord_in_house.11.rashi",
+      "op": "eq",
+      "value": 5
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 11th lord placed in house 5 tends to support gains from analytical skill, planning, and creative enterprise.",
+      "hi": "धन योग: 11वें भाव के स्वामी का 5वें भाव में होना विश्लेषण क्षमता, सही योजना और नए प्रयासों से लाभ की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h11",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H11_IN_H5"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H11 lord in H5)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0024",
+    "condition": {
+      "key": "lord_in_house.11.rashi",
+      "op": "eq",
+      "value": 9
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dhana Yoga: the 11th lord placed in house 9 tends to support prosperity through long-distance connections and ethical partnerships.",
+      "hi": "धन योग: 11वें भाव के स्वामी का 9वें भाव में होना दूर के संपर्कों और अच्छे सहयोग से समृद्धि की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.h11",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H11_IN_H9"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Dhana Yoga (H11 lord in H9)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0025",
+    "condition": {
+      "key": "lord_in_house.2.dignity",
+      "op": "in",
+      "value": [
+        "EXALTED",
+        "OWN",
+        "MOOLATRIKONA"
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dignified 2th lord strengthens Dhana Yoga capacity for durable financial stability.",
+      "hi": "2वें भाव के स्वामी की मजबूत स्थिति स्थायी आर्थिक स्थिरता देने में सहायक होती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.dignity.h2",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H2_DIGNITY"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Strong H2 Lord",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0026",
+    "condition": {
+      "key": "lord_in_house.11.dignity",
+      "op": "in",
+      "value": [
+        "EXALTED",
+        "OWN",
+        "MOOLATRIKONA"
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Dignified 11th lord strengthens Dhana Yoga capacity for durable financial stability.",
+      "hi": "11वें भाव के स्वामी की मजबूत स्थिति स्थायी आर्थिक स्थिरता देने में सहायक होती है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.dhana.dignity.h11",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DHANA_H11_DIGNITY"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 41, Strong H11 Lord",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0027",
+    "condition": {
+      "key": "lord_in_house.6.rashi",
+      "op": "eq",
+      "value": 6
+    },
+    "slots": [],
+    "templates": {
+      "en": "Harsha Vipareeta Raja Yoga (6th lord in house 6) tends to bring resilience over setbacks, steady health routines, and overcoming rivals.",
+      "hi": "हर्ष विपरीत राजयोग (6वें स्वामी का 6वें भाव में होना) कठिनाइयों पर विजय, नियमित दिनचर्या और विरोधियों से आगे निकलने की क्षमता की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h6",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_HARSHA_H6_IN_H6"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Harsha Yoga (H6 in H6)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0028",
+    "condition": {
+      "key": "lord_in_house.6.rashi",
+      "op": "eq",
+      "value": 8
+    },
+    "slots": [],
+    "templates": {
+      "en": "Harsha Vipareeta Raja Yoga (6th lord in house 8) tends to bring resilience over setbacks, steady health routines, and overcoming rivals.",
+      "hi": "हर्ष विपरीत राजयोग (6वें स्वामी का 8वें भाव में होना) कठिनाइयों पर विजय, नियमित दिनचर्या और विरोधियों से आगे निकलने की क्षमता की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h6",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_HARSHA_H6_IN_H8"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Harsha Yoga (H6 in H8)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0029",
+    "condition": {
+      "key": "lord_in_house.6.rashi",
+      "op": "eq",
+      "value": 12
+    },
+    "slots": [],
+    "templates": {
+      "en": "Harsha Vipareeta Raja Yoga (6th lord in house 12) tends to bring resilience over setbacks, steady health routines, and overcoming rivals.",
+      "hi": "हर्ष विपरीत राजयोग (6वें स्वामी का 12वें भाव में होना) कठिनाइयों पर विजय, नियमित दिनचर्या और विरोधियों से आगे निकलने की क्षमता की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h6",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_HARSHA_H6_IN_H12"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Harsha Yoga (H6 in H12)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0030",
+    "condition": {
+      "all": [
+        {
+          "key": "lord_in_house.6.rashi",
+          "op": "in",
+          "value": [
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          "key": "lord_in_house.6.dignity",
+          "op": "eq",
+          "value": "DEBILITATED"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "When the 6th lord forming Harsha Yoga is debilitated, results tend to mature slowly after initial effort.",
+      "hi": "जब हर्ष योग बनाने वाला 6वाँ स्वामी नीच राशि में हो, तो इसके अच्छे परिणाम शुरुआती मेहनत के बाद धीरे-धीरे मिलते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h6.mod",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_HARSHA_MOD"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Harsha Yoga Moderation",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0031",
+    "condition": {
+      "key": "lord_in_house.8.rashi",
+      "op": "eq",
+      "value": 6
+    },
+    "slots": [],
+    "templates": {
+      "en": "Sarala Vipareeta Raja Yoga (8th lord in house 6) tends to bring calmness in transitions, deep research ability, and turning hurdles into strength.",
+      "hi": "सरल विपरीत राजयोग (8वें स्वामी का 6वें भाव में होना) बदलावों में शांत रहना, गहरी समझ और बाधाओं को अवसर में बदलने की शक्ति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h8",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_SARALA_H8_IN_H6"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Sarala Yoga (H8 in H6)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0032",
+    "condition": {
+      "key": "lord_in_house.8.rashi",
+      "op": "eq",
+      "value": 8
+    },
+    "slots": [],
+    "templates": {
+      "en": "Sarala Vipareeta Raja Yoga (8th lord in house 8) tends to bring calmness in transitions, deep research ability, and turning hurdles into strength.",
+      "hi": "सरल विपरीत राजयोग (8वें स्वामी का 8वें भाव में होना) बदलावों में शांत रहना, गहरी समझ और बाधाओं को अवसर में बदलने की शक्ति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h8",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_SARALA_H8_IN_H8"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Sarala Yoga (H8 in H8)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0033",
+    "condition": {
+      "key": "lord_in_house.8.rashi",
+      "op": "eq",
+      "value": 12
+    },
+    "slots": [],
+    "templates": {
+      "en": "Sarala Vipareeta Raja Yoga (8th lord in house 12) tends to bring calmness in transitions, deep research ability, and turning hurdles into strength.",
+      "hi": "सरल विपरीत राजयोग (8वें स्वामी का 12वें भाव में होना) बदलावों में शांत रहना, गहरी समझ और बाधाओं को अवसर में बदलने की शक्ति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h8",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_SARALA_H8_IN_H12"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Sarala Yoga (H8 in H12)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0034",
+    "condition": {
+      "all": [
+        {
+          "key": "lord_in_house.8.rashi",
+          "op": "in",
+          "value": [
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          "key": "lord_in_house.8.dignity",
+          "op": "eq",
+          "value": "DEBILITATED"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "When the 8th lord forming Sarala Yoga is debilitated, results tend to mature slowly after initial effort.",
+      "hi": "जब सरल योग बनाने वाला 8वाँ स्वामी नीच राशि में हो, तो इसके अच्छे परिणाम शुरुआती मेहनत के बाद धीरे-धीरे मिलते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h8.mod",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_SARALA_MOD"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Sarala Yoga Moderation",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0035",
+    "condition": {
+      "key": "lord_in_house.12.rashi",
+      "op": "eq",
+      "value": 6
+    },
+    "slots": [],
+    "templates": {
+      "en": "Vimala Vipareeta Raja Yoga (12th lord in house 6) tends to bring frugal independence, quiet integrity, and growth through distant or reflective paths.",
+      "hi": "विमल विपरीत राजयोग (12वें स्वामी का 6वें भाव में होना) संतुलित खर्च, स्वतंत्र सोच और शांत या दूर स्थान से उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h12",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_VIMALA_H12_IN_H6"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Vimala Yoga (H12 in H6)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0036",
+    "condition": {
+      "key": "lord_in_house.12.rashi",
+      "op": "eq",
+      "value": 8
+    },
+    "slots": [],
+    "templates": {
+      "en": "Vimala Vipareeta Raja Yoga (12th lord in house 8) tends to bring frugal independence, quiet integrity, and growth through distant or reflective paths.",
+      "hi": "विमल विपरीत राजयोग (12वें स्वामी का 8वें भाव में होना) संतुलित खर्च, स्वतंत्र सोच और शांत या दूर स्थान से उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h12",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_VIMALA_H12_IN_H8"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Vimala Yoga (H12 in H8)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0037",
+    "condition": {
+      "key": "lord_in_house.12.rashi",
+      "op": "eq",
+      "value": 12
+    },
+    "slots": [],
+    "templates": {
+      "en": "Vimala Vipareeta Raja Yoga (12th lord in house 12) tends to bring frugal independence, quiet integrity, and growth through distant or reflective paths.",
+      "hi": "विमल विपरीत राजयोग (12वें स्वामी का 12वें भाव में होना) संतुलित खर्च, स्वतंत्र सोच और शांत या दूर स्थान से उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h12",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_VIMALA_H12_IN_H12"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Vimala Yoga (H12 in H12)",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0038",
+    "condition": {
+      "all": [
+        {
+          "key": "lord_in_house.12.rashi",
+          "op": "in",
+          "value": [
+            6,
+            8,
+            12
+          ]
+        },
+        {
+          "key": "lord_in_house.12.dignity",
+          "op": "eq",
+          "value": "DEBILITATED"
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "When the 12th lord forming Vimala Yoga is debilitated, results tend to mature slowly after initial effort.",
+      "hi": "जब विमल योग बनाने वाला 12वाँ स्वामी नीच राशि में हो, तो इसके अच्छे परिणाम शुरुआती मेहनत के बाद धीरे-धीरे मिलते हैं।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.vipareeta.h12.mod",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "VIPAREETA_VIMALA_MOD"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 39, Vimala Yoga Moderation",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0039",
+    "condition": {
+      "key": "yoga.sunapha",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Sunapha Yoga (planet in 2nd from Moon) favors self-earned resources, thoughtful speech, and steady mental poise.",
+      "hi": "सुनफा योग (चन्द्र से दूसरे भाव में ग्रह) अपनी मेहनत से धन, संतुलित वाणी और मानसिक स्थिरता की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.chandra.sunapha",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "SUNAPHA_YOGA"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Chandra Yogas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0040",
+    "condition": {
+      "key": "yoga.anapha",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Anapha Yoga (planet in 12th from Moon) tends to support personal dignity, composure, and cultural refinement.",
+      "hi": "अनफा योग (चन्द्र से बारहवें भाव में ग्रह) आत्म-सम्मान, शांत स्वभाव और सौम्य जीवनशैली को बढ़ावा देता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.chandra.anapha",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "ANAPHA_YOGA"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Chandra Yogas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0041",
+    "condition": {
+      "key": "yoga.durudhara",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Durudhara Yoga (planets flanking the Moon) indicates balanced emotional support, resourcefulness, and steady adaptability.",
+      "hi": "दुरुधरा योग (चन्द्र के दोनों ओर ग्रह) मन को संतुलन, संसाधनों का सहयोग और परिस्थितियों में ढलने की क्षमता देता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.chandra.durudhara",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DURUDHARA_YOGA"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Chandra Yogas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0042",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.kemadruma",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "yoga.kemadruma.cancelled",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Kemadruma Yoga without cancellation suggests periods of self-reliance where conscious community and routine help anchor the mind.",
+      "hi": "बिना भंग के केमद्रुम योग में व्यक्ति को कई बार अपने दम पर आगे बढ़ना पड़ता है; ऐसे में अच्छे मित्रों और नियमित दिनचर्या से मन को संबल मिलता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.chandra.kemadruma",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "KEMADRUMA_YOGA"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Chandra Yogas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0043",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.kemadruma",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "yoga.kemadruma.cancelled",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Kemadruma Bhanga: Kendra support from Lagna or Jupiter cancels Moon's isolation, restoring emotional steadiness and resilience.",
+      "hi": "केमद्रुम भंग: लग्न या गुरु से केंद्र का सहयोग मिलने से चन्द्र का अकेलापन दूर होता है और मन को मजबूती मिलती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.chandra.kemadruma",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "KEMADRUMA_BHANGA"
+    ],
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Chandra Yogas",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0044",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.sunapha",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.mo.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "With the Moon well-dignified, Sunapha Yoga gains extra clarity, emotional warmth, and constructive stability.",
+      "hi": "चन्द्र की मजबूत स्थिति होने से सुनफा योग का शुभ प्रभाव और अधिक स्पष्ट तथा स्थिर रूप से मिलता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.chandra.sunapha.enhanced",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "SUNAPHA_MOON_DIGNITY"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Dignified Sunapha Yoga",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0045",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.anapha",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.mo.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "With the Moon well-dignified, Anapha Yoga gains extra clarity, emotional warmth, and constructive stability.",
+      "hi": "चन्द्र की मजबूत स्थिति होने से अनफा योग का शुभ प्रभाव और अधिक स्पष्ट तथा स्थिर रूप से मिलता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.chandra.anapha.enhanced",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "ANAPHA_MOON_DIGNITY"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Dignified Anapha Yoga",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0046",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.durudhara",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.mo.dignity",
+          "op": "in",
+          "value": [
+            "EXALTED",
+            "OWN",
+            "MOOLATRIKONA"
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "With the Moon well-dignified, Durudhara Yoga gains extra clarity, emotional warmth, and constructive stability.",
+      "hi": "चन्द्र की मजबूत स्थिति होने से दुरुधरा योग का शुभ प्रभाव और अधिक स्पष्ट तथा स्थिर रूप से मिलता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.chandra.durudhara.enhanced",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "DURUDHARA_MOON_DIGNITY"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Dignified Durudhara Yoga",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0047",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.kemadruma",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "key": "house.1.rashi_occupants",
+              "op": "contains",
+              "value": "MO"
+            },
+            {
+              "key": "house.4.rashi_occupants",
+              "op": "contains",
+              "value": "MO"
+            },
+            {
+              "key": "house.7.rashi_occupants",
+              "op": "contains",
+              "value": "MO"
+            },
+            {
+              "key": "house.10.rashi_occupants",
+              "op": "contains",
+              "value": "MO"
+            }
+          ]
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Moon placed in a Kendra from Lagna provides a classical cancellation (Kemadruma Bhanga) supporting steady recovery.",
+      "hi": "लग्न से केंद्र में चन्द्र के होने से केमद्रुम योग भंग होता है और व्यक्ति कठिन समय से आसानी से उबर जाता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.chandra.kemadruma.kendra",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "KEMADRUMA_BHANGA_KENDRA"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Kemadruma Bhanga (Moon in Kendra)",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0048",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.kemadruma",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "graha.mo.shadbala.ratio",
+          "op": "gte",
+          "value": 1.0
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Strong Moon Shadbala softens Kemadruma tendencies, giving inner composure and self-directed progress.",
+      "hi": "चन्द्र का षड्बल मजबूत होने से केमद्रुम का प्रभाव हल्का पड़ता है और मन में धैर्य व आत्मविश्वास बना रहता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.chandra.kemadruma.shadbala",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "KEMADRUMA_MOON_SHADBALA"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Kemadruma Moon Strength",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0049",
+    "condition": {
+      "key": "neecha_bhanga.su.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga for Sun (Surya) indicates that initial debilitation tends to recover into constructive strength in confidence and leadership.",
+      "hi": "सूर्य का नीचभंग होने से शुरुआती कमज़ोरी समय के साथ आत्मविश्वास और नेतृत्व की मजबूती में बदलने लगती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga.su",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_SU"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga (Sun (Surya))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0050",
+    "condition": {
+      "key": "neecha_bhanga.su.raja_yoga",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga Raja Yoga for Sun (Surya) suggests notable rise after early hurdles, elevating confidence and leadership.",
+      "hi": "सूर्य का नीचभंग राजयोग शुरुआती चुनौतियों के बाद आत्मविश्वास और नेतृत्व में उल्लेखनीय उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga_ry.su",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_RY_SU"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga Raja Yoga (Sun (Surya))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0051",
+    "condition": {
+      "key": "neecha_bhanga.mo.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga for Moon (Chandra) indicates that initial debilitation tends to recover into constructive strength in emotional resilience and adaptability.",
+      "hi": "चन्द्र का नीचभंग होने से शुरुआती कमज़ोरी समय के साथ मानसिक संतुलन और संवेदनशीलता की मजबूती में बदलने लगती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga.mo",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_MO"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga (Moon (Chandra))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0052",
+    "condition": {
+      "key": "neecha_bhanga.mo.raja_yoga",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga Raja Yoga for Moon (Chandra) suggests notable rise after early hurdles, elevating emotional resilience and adaptability.",
+      "hi": "चन्द्र का नीचभंग राजयोग शुरुआती चुनौतियों के बाद मानसिक संतुलन और संवेदनशीलता में उल्लेखनीय उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga_ry.mo",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_RY_MO"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga Raja Yoga (Moon (Chandra))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0053",
+    "condition": {
+      "key": "neecha_bhanga.ma.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga for Mars (Mangal) indicates that initial debilitation tends to recover into constructive strength in courage and decisive energy.",
+      "hi": "मंगल का नीचभंग होने से शुरुआती कमज़ोरी समय के साथ साहस और कार्य ऊर्जा की मजबूती में बदलने लगती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga.ma",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_MA"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga (Mars (Mangal))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0054",
+    "condition": {
+      "key": "neecha_bhanga.ma.raja_yoga",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga Raja Yoga for Mars (Mangal) suggests notable rise after early hurdles, elevating courage and decisive energy.",
+      "hi": "मंगल का नीचभंग राजयोग शुरुआती चुनौतियों के बाद साहस और कार्य ऊर्जा में उल्लेखनीय उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga_ry.ma",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_RY_MA"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga Raja Yoga (Mars (Mangal))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0055",
+    "condition": {
+      "key": "neecha_bhanga.me.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga for Mercury (Budha) indicates that initial debilitation tends to recover into constructive strength in analytical clarity and communication.",
+      "hi": "बुध का नीचभंग होने से शुरुआती कमज़ोरी समय के साथ बुद्धि और संवाद कौशल की मजबूती में बदलने लगती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga.me",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_ME"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga (Mercury (Budha))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0056",
+    "condition": {
+      "key": "neecha_bhanga.me.raja_yoga",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga Raja Yoga for Mercury (Budha) suggests notable rise after early hurdles, elevating analytical clarity and communication.",
+      "hi": "बुध का नीचभंग राजयोग शुरुआती चुनौतियों के बाद बुद्धि और संवाद कौशल में उल्लेखनीय उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga_ry.me",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_RY_ME"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga Raja Yoga (Mercury (Budha))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0057",
+    "condition": {
+      "key": "neecha_bhanga.ju.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga for Jupiter (Guru) indicates that initial debilitation tends to recover into constructive strength in counsel, wisdom, and ethical judgment.",
+      "hi": "गुरु का नीचभंग होने से शुरुआती कमज़ोरी समय के साथ सही समझ और मार्गदर्शन की मजबूती में बदलने लगती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga.ju",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_JU"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga (Jupiter (Guru))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0058",
+    "condition": {
+      "key": "neecha_bhanga.ju.raja_yoga",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga Raja Yoga for Jupiter (Guru) suggests notable rise after early hurdles, elevating counsel, wisdom, and ethical judgment.",
+      "hi": "गुरु का नीचभंग राजयोग शुरुआती चुनौतियों के बाद सही समझ और मार्गदर्शन में उल्लेखनीय उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga_ry.ju",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_RY_JU"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga Raja Yoga (Jupiter (Guru))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0059",
+    "condition": {
+      "key": "neecha_bhanga.ve.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga for Venus (Shukra) indicates that initial debilitation tends to recover into constructive strength in harmony, creativity, and relationships.",
+      "hi": "शुक्र का नीचभंग होने से शुरुआती कमज़ोरी समय के साथ सौम्यता, कला और रिश्तों में तालमेल की मजबूती में बदलने लगती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga.ve",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_VE"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga (Venus (Shukra))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0060",
+    "condition": {
+      "key": "neecha_bhanga.ve.raja_yoga",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga Raja Yoga for Venus (Shukra) suggests notable rise after early hurdles, elevating harmony, creativity, and relationships.",
+      "hi": "शुक्र का नीचभंग राजयोग शुरुआती चुनौतियों के बाद सौम्यता, कला और रिश्तों में तालमेल में उल्लेखनीय उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga_ry.ve",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_RY_VE"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga Raja Yoga (Venus (Shukra))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0061",
+    "condition": {
+      "key": "neecha_bhanga.sa.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga for Saturn (Shani) indicates that initial debilitation tends to recover into constructive strength in discipline, patience, and steady endurance.",
+      "hi": "शनि का नीचभंग होने से शुरुआती कमज़ोरी समय के साथ अनुशासन, धैर्य और निरंतर मेहनत की मजबूती में बदलने लगती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga.sa",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_SA"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga (Saturn (Shani))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0062",
+    "condition": {
+      "key": "neecha_bhanga.sa.raja_yoga",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Neecha Bhanga Raja Yoga for Saturn (Shani) suggests notable rise after early hurdles, elevating discipline, patience, and steady endurance.",
+      "hi": "शनि का नीचभंग राजयोग शुरुआती चुनौतियों के बाद अनुशासन, धैर्य और निरंतर मेहनत में उल्लेखनीय उन्नति की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.neecha_bhanga_ry.sa",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "NEECHA_BHANGA_RY_SA"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 7, Neecha Bhanga Raja Yoga (Saturn (Shani))",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0063",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.gajakesari.formed",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "yoga.gajakesari.qualified",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Qualified Gajakesari Yoga favors respected wisdom, broad perspective, and enduring goodwill.",
+      "hi": "सबल गजकेसरी योग सम्मानजनक समझदारी, व्यापक दृष्टिकोण और लोगों में अच्छे प्रभाव की ओर संकेत करता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "conflict_group": "yoga.gajakesari.status",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "GAJAKESARI_QUALIFIED"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Gajakesari Yoga (Qualified)",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0064",
+    "condition": {
+      "all": [
+        {
+          "key": "yoga.gajakesari.formed",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "key": "yoga.gajakesari.qualified",
+          "op": "eq",
+          "value": false
+        }
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Gajakesari Yoga is present but attenuated by planetary strength or affliction, so its benefits tend to grow gradually.",
+      "hi": "गजकेसरी योग मौजूद है, लेकिन ग्रहों के कम बल या दबाव के कारण इसका लाभ धीरे-धीरे और प्रयास से मिलता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.gajakesari.status",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "GAJAKESARI_ATTENUATED"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Gajakesari Yoga (Attenuated)",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0065",
+    "condition": {
+      "key": "kartari.house.1.shubha.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Shubha-Kartari around the 1st house (Lagna) offers protective benefic support to matters of that house.",
+      "hi": "पहले भाव (लग्न) के दोनों ओर शुभ ग्रह होने से शुभ-कर्तरी योग बनता है, जो इस भाव के कामों को सहारा देता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.kartari.h1",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "SHUBHA_KARTARI_H1"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Shubha-Kartari on H1",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0066",
+    "condition": {
+      "key": "kartari.house.7.shubha.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Shubha-Kartari around the 7th house (Partnerships) offers protective benefic support to matters of that house.",
+      "hi": "सातवें भाव (साझेदारी) के दोनों ओर शुभ ग्रह होने से शुभ-कर्तरी योग बनता है, जो इस भाव के कामों को सहारा देता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.kartari.h7",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "SHUBHA_KARTARI_H7"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Shubha-Kartari on H7",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0067",
+    "condition": {
+      "key": "kartari.house.10.shubha.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Shubha-Kartari around the 10th house (Career) offers protective benefic support to matters of that house.",
+      "hi": "दसवें भाव (करियर) के दोनों ओर शुभ ग्रह होने से शुभ-कर्तरी योग बनता है, जो इस भाव के कामों को सहारा देता है।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "B",
+    "conflict_group": "yoga.kartari.h10",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "SHUBHA_KARTARI_H10"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Shubha-Kartari on H10",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-YOGA-0068",
+    "condition": {
+      "key": "kartari.house.1.papa.formed",
+      "op": "eq",
+      "value": true
+    },
+    "slots": [],
+    "templates": {
+      "en": "Papa-Kartari around the 1st house suggests extra patience and self-care when navigating external pressures.",
+      "hi": "पहले भाव के दोनों ओर क्रूर ग्रह होने से दबाव महसूस हो सकता है; धैर्य और संतुलित दिनचर्या से स्थिति संभलती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": "yoga.kartari.h1.papa",
+    "conflict_resolution": "COEXIST",
+    "evidence_families": [
+      "PAPA_KARTARI_H1"
+    ],
+    "provenance": {
+      "source_text": "Phaladeepika (Mantreswara)",
+      "reference": "Ch. 6, Papa-Kartari on H1",
+      "edition": "Subrahmanya Sastri / Ranjan",
+      "school": "PHALADEEPIKA",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  }
+]
