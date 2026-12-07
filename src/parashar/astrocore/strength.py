@@ -264,3 +264,61 @@ def shadbala_summary(
             "kashta_phala": kashta,
         }
     return out
+
+
+_RASHI_MULTIPLIERS = (7, 10, 8, 4, 10, 5, 7, 8, 9, 5, 11, 12)
+_GRAHA_MULTIPLIERS = {"SU": 5, "MO": 5, "MA": 8, "ME": 5, "JU": 10, "VE": 7, "SA": 5}
+_KAKSHYA_LORDS = ("SA", "JU", "MA", "SU", "VE", "ME", "MO", "AS")
+
+
+def shodhana_and_pinda(
+    bav: dict[str, list[int]], planet_signs: dict[str, int]
+) -> dict[str, dict[str, Any]]:
+    """Trikona Shodhana, Ekadhipatya Shodhana, and Sodhya Pinda per planet (FR-1005)."""
+    occupied = set(planet_signs.values())
+    dual_sign_pairs = ((1, 8), (2, 7), (3, 6), (9, 12), (10, 11))
+    out: dict[str, dict[str, Any]] = {}
+
+    for pid in GRAHAS_7:
+        arr = list(bav[pid])
+        # 1. Trikona Shodhana: subtract min of each trine group (0,4,8), (1,5,9), (2,6,10), (3,7,11)
+        for base in range(4):
+            idxs = (base, base + 4, base + 8)
+            mn = min(arr[i] for i in idxs)
+            for i in idxs:
+                arr[i] -= mn
+
+        # 2. Ekadhipatya Shodhana: dual-owned signs
+        for s1, s2 in dual_sign_pairs:
+            i1, i2 = s1 - 1, s2 - 1
+            o1, o2 = s1 in occupied, s2 in occupied
+            if not o1 and not o2:
+                mn = min(arr[i1], arr[i2])
+                arr[i1], arr[i2] = mn, mn
+            elif o1 and not o2:
+                if arr[i2] < arr[i1]:
+                    arr[i2] = 0
+                else:
+                    arr[i2] = arr[i1]
+            elif o2 and not o1:
+                if arr[i1] < arr[i2]:
+                    arr[i1] = 0
+                else:
+                    arr[i1] = arr[i2]
+
+        rashi_pinda = sum(arr[i] * _RASHI_MULTIPLIERS[i] for i in range(12))
+        graha_pinda = sum(arr[planet_signs[p] - 1] * _GRAHA_MULTIPLIERS[p] for p in GRAHAS_7)
+        out[pid] = {
+            "reduced": arr,
+            "rashi_pinda": rashi_pinda,
+            "graha_pinda": graha_pinda,
+            "sodhya_pinda": rashi_pinda + graha_pinda,
+        }
+    return out
+
+
+def kakshya_for(longitude: float) -> dict[str, Any]:
+    """Kakshya (1..8, 3°45' each) and its ruler SA..AS for a sidereal longitude (FR-1006)."""
+    deg_in_sign = longitude % 30.0
+    idx = min(7, int(deg_in_sign // 3.75))
+    return {"kakshya": idx + 1, "lord": _KAKSHYA_LORDS[idx], "deg_in_sign": round(deg_in_sign, 4)}

@@ -168,3 +168,134 @@ def build_yogini_dasha(
         )
         cursor += length
     return out
+
+
+ASHTOTTARI_ORDER: tuple[tuple[str, int], ...] = (
+    ("SU", 6),
+    ("MO", 15),
+    ("MA", 8),
+    ("ME", 17),
+    ("SA", 10),
+    ("JU", 19),
+    ("RA", 12),
+    ("VE", 21),
+)
+# Mapping 27 nakshatras (0-indexed) to Ashtottari lord index (0..7)
+_ASHTOTTARI_NAK_MAP = (
+    0,
+    0,
+    0,
+    0,  # Ashwini..Rohini -> SU(6) wait: Ardra(5)..Ashlesha(8)=SU, Magha..Hasta=MO, etc.
+)
+_ASHTOTTARI_LORDS_27 = (
+    "RA",
+    "VE",
+    "VE",
+    "VE",  # 1-4: Ashwini..Rohini
+    "SU",
+    "SU",
+    "SU",
+    "SU",  # 5-8: Mrigashira..Ashlesha (starts Ardra=SU)
+    "MO",
+    "MO",
+    "MO",  # 9-11: Magha..P.Phalguni
+    "MA",
+    "MA",
+    "MA",
+    "MA",  # 12-15: U.Phalguni..Swati
+    "ME",
+    "ME",
+    "ME",  # 16-18: Vishakha..Jyeshtha
+    "SA",
+    "SA",
+    "SA",
+    "SA",  # 19-22: Mula..Shravana (incl Abhijit)
+    "JU",
+    "JU",
+    "JU",  # 23-25: Dhanishta..P.Bhadrapada
+    "RA",
+    "RA",  # 26-27: U.Bhadrapada..Revati
+)
+
+
+def build_ashtottari_dasha(
+    moon_longitude: float,
+    birth_utc: datetime,
+    year_days: Fraction = YEAR_DAYS_365_25,
+) -> list[dict[str, object]]:
+    """Compute one 108-year Ashtottari Dasha cycle (FR-1002)."""
+    lon = normalize(moon_longitude)
+    nak_idx = int(lon // NAKSHATRA_SPAN)
+    lord0 = _ASHTOTTARI_LORDS_27[nak_idx]
+    start_pos = next(i for i, (ld, _) in enumerate(ASHTOTTARI_ORDER) if ld == lord0)
+    elapsed_frac = (lon - nak_idx * NAKSHATRA_SPAN) / NAKSHATRA_SPAN
+    first_yrs = Fraction(ASHTOTTARI_ORDER[start_pos][1])
+    cursor = -_years_to_seconds(first_yrs * elapsed_frac, year_days)
+    out: list[dict[str, object]] = []
+    for k in range(8):
+        lord, yrs = ASHTOTTARI_ORDER[(start_pos + k) % 8]
+        length = _years_to_seconds(Fraction(yrs), year_days)
+        out.append(
+            {
+                "lord": lord,
+                "years": yrs,
+                "start": to_datetime(birth_utc, cursor).isoformat(),
+                "end": to_datetime(birth_utc, cursor + length).isoformat(),
+            }
+        )
+        cursor += length
+    return out
+
+
+_KCD_SIGN_YEARS = {
+    1: 7,
+    2: 16,
+    3: 9,
+    4: 21,
+    5: 5,
+    6: 9,
+    7: 16,
+    8: 7,
+    9: 10,
+    10: 4,
+    11: 4,
+    12: 10,
+}
+_KCD_SAVYA = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+_KCD_APASAVYA = (9, 8, 7, 6, 5, 4, 3, 2, 1)
+
+
+def build_kalachakra_dasha(
+    moon_longitude: float,
+    birth_utc: datetime,
+    year_days: Fraction = YEAR_DAYS_365_25,
+) -> dict[str, object]:
+    """Compute Kalachakra Dasha (Savya/Apasavya, Deha, Jeeva, 9-sign cycle) (FR-1002)."""
+    lon = normalize(moon_longitude)
+    nak_idx = int(lon // NAKSHATRA_SPAN)
+    pada = int((lon - nak_idx * NAKSHATRA_SPAN) // (NAKSHATRA_SPAN / 4))
+    # Savya nakshatras: groups of 3 alternating (1-3, 7-9, 13-15, 19-21, 25-27)
+    savya = (nak_idx // 3) % 2 == 0
+    seq = _KCD_SAVYA if savya else _KCD_APASAVYA
+    offset = (nak_idx % 3) * 4 + pada
+    rotated = [((seq[(offset + k) % 9] + (0 if savya else 3) - 1) % 12) + 1 for k in range(9)]
+    deha = rotated[0]
+    jeeva = rotated[-1]
+    pada_span = NAKSHATRA_SPAN / 4
+    elapsed_in_pada = ((lon - nak_idx * NAKSHATRA_SPAN) - pada * pada_span) / pada_span
+    first_yrs = Fraction(_KCD_SIGN_YEARS[rotated[0]])
+    cursor = -_years_to_seconds(first_yrs * elapsed_in_pada, year_days)
+    periods: list[dict[str, object]] = []
+    for s in rotated:
+        yrs = _KCD_SIGN_YEARS[s]
+        length = _years_to_seconds(Fraction(yrs), year_days)
+        periods.append(
+            {
+                "sign": s,
+                "years": yrs,
+                "start": to_datetime(birth_utc, cursor).isoformat(),
+                "end": to_datetime(birth_utc, cursor + length).isoformat(),
+            }
+        )
+        cursor += length
+    return {"savya": savya, "deha_sign": deha, "jeeva_sign": jeeva, "periods": periods}

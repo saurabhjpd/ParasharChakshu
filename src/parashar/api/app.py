@@ -19,14 +19,28 @@ from parashar.api.pdf import render_kundali_pdf
 from parashar.api.render import render_svg
 from parashar.api.ui import UI_HTML
 from parashar.astrocore.charts import build_varga
-from parashar.astrocore.dasha import YEAR_DAYS_365_25, build_yogini_dasha
+from parashar.astrocore.dasha import (
+    YEAR_DAYS_365_25,
+    build_ashtottari_dasha,
+    build_kalachakra_dasha,
+    build_yogini_dasha,
+)
 from parashar.astrocore.forecast import forecast_report
+from parashar.astrocore.jaimini import (
+    argala_analysis,
+    chara_dasha,
+    devata_and_chhayagraha,
+    rashi_drishti,
+    special_lagnas,
+)
 from parashar.astrocore.kundali import (
     BirthInput,
     Kundali,
     compute_kundali,
     dasha_rows,
 )
+from parashar.astrocore.matching import ashta_koota, dasha_koota
+from parashar.astrocore.muhurta import full_muhurta, samskara_muhurta_scan, vrat_calendar
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
 from parashar.astrocore.sensitivity import analyze_uncertainty
@@ -35,9 +49,25 @@ from parashar.astrocore.strength import (
     ashtakavarga,
     avasthas,
     functional_nature,
+    kakshya_for,
     panchadha_maitri,
     shadbala_summary,
+    shodhana_and_pinda,
 )
+from parashar.astrocore.sukshma import (
+    balarishta_check,
+    nakshatra_metadata,
+    sarvatobhadra_vedha,
+    sensitive_points,
+    upagrahas,
+)
+from parashar.astrocore.synthesis import (
+    karma_synthesis,
+    rectify_birth_time,
+    spiritual_upaya,
+    synastry_overlay,
+)
+from parashar.astrocore.varshaphal import compute_varshaphal, prashna_sphutas
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.knowledge.corpus import (
@@ -91,6 +121,21 @@ class ForecastRequest(BirthRequest):
     start_utc: datetime | None = None
     days: int = Field(default=365, ge=1, le=3660)
     include_aspects: bool = True
+
+
+class MatchRequest(BaseModel):
+    bride: BirthRequest
+    groom: BirthRequest
+
+
+class BtrRequest(BirthRequest):
+    window_minutes: int = Field(default=30, ge=5, le=180)
+    events: list[dict[str, str]] = Field(default_factory=list)
+
+
+class SynastryRequest(BaseModel):
+    chart_a: BirthRequest
+    chart_b: BirthRequest
 
 
 def _chart_json(k: Kundali) -> dict[str, Any]:
@@ -320,6 +365,7 @@ def create_app(
         lang: Literal["en", "hi"] = "hi",
         devanagari_digits: bool | None = Query(default=None),
         display_zone: str = Query(default="Asia/Kolkata"),
+        extended: bool = Query(default=False),
     ) -> Response:
         try:
             ZoneInfo(display_zone)
@@ -338,6 +384,21 @@ def create_app(
         )
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
         stmts = [{"rule_id": s.rule_id, "tier": s.tier, "text": s.text} for s in ev.statements]
+        ext: dict[str, Any] | None = None
+        if extended:
+            plons = {p["id"]: float(p["longitude"]) for p in k.planets}
+            sb = shadbala_summary(k.planets, asc_sign)
+            doshas = detect_doshas(k.planets, asc_sign)
+            dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
+            ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
+            ext = {
+                "d10": build_varga(10, float(k.lagna["longitude"]), plons),
+                "sav": av_ak["sav"],
+                "sav_total": av_ak["total_sav"],
+                "yogas": [y["name"][lang] for y in yogas],
+                "ishta": dev_ch["ishta_devata"]["deity"][lang],
+                "karma": f"{ks['karma_class']} ({ks['confidence_score']}%)",
+            }
         pdf_bytes = render_kundali_pdf(
             data,
             k.charts,
@@ -345,6 +406,7 @@ def create_app(
             lang=lang,
             display_zone=display_zone,
             devanagari_digits=devanagari_digits,
+            extended_data=ext,
         )
         return Response(
             pdf_bytes,
@@ -391,6 +453,120 @@ def create_app(
                 req.local.weekday(),
             ),
         }
+
+    @app.post("/v1/kundali/master")
+    def master_reading(req: BirthRequest) -> dict[str, Any]:
+        k = run(req)
+        asc_lon = float(k.lagna["longitude"])
+        asc_sign = int(k.lagna["sign"])
+        plons = {p["id"]: float(p["longitude"]) for p in k.planets}
+        psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
+        psigns7 = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+        moon = next(p for p in k.planets if p["id"] == "MO")
+        sr = k.panchang["vara"].get("sunrise_utc")
+        ss = k.panchang.get("sunset_utc")
+
+        ak = ashtakavarga(asc_sign, psigns7)
+        sb = shadbala_summary(k.planets, asc_sign)
+        fn = functional_nature(asc_sign)
+        yogas = detect_yogas(k.planets, asc_sign)
+        doshas = detect_doshas(k.planets, asc_sign)
+        dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
+        up = upagrahas(sr, ss, req.local.weekday(), asc_lon, plons["SU"])
+        ks = karma_synthesis(sb, ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
+        return {
+            "jaimini": {
+                "chara_dasha": chara_dasha(psigns_all, asc_sign, k.birth_utc),
+                "rashi_drishti_lagna": rashi_drishti(asc_sign),
+                "argala_lagna": argala_analysis(psigns_all, asc_sign),
+                "special_lagnas": special_lagnas(asc_lon, plons["SU"], k.birth_utc, sr),
+                **dev_ch,
+            },
+            "ashtottari_dasha": build_ashtottari_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
+            "kalachakra_dasha": build_kalachakra_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
+            "shodhana_pinda": shodhana_and_pinda(ak["bav"], psigns7),
+            "kakshya": {pid: kakshya_for(plons[pid]) for pid in GRAHAS_7},
+            "upagrahas": up,
+            "sensitive_points": sensitive_points(k.planets, asc_lon),
+            "balarishta": balarishta_check(k.planets, asc_sign),
+            "sarvatobhadra": sarvatobhadra_vedha(
+                int(moon["nakshatra"]), {p["id"]: int(p["nakshatra"]) for p in k.planets}
+            ),
+            "moon_nakshatra_meta": nakshatra_metadata(int(moon["nakshatra"])),
+            "prashna": prashna_sphutas(
+                asc_lon, plons["MO"], plons["SU"], plons["RA"], up["gulika"]["longitude"]
+            ),
+            "full_muhurta": full_muhurta(
+                sr,
+                ss,
+                req.local.weekday(),
+                int(moon["nakshatra"]),
+                int(moon["sign"]),
+                int(k.panchang["tithi"]["number"]),
+            ),
+            "karma_synthesis": ks,
+            "spiritual_upaya": spiritual_upaya(dev_ch["ishta_devata"], fn, sb),
+        }
+
+    @app.post("/v1/kundali/varshaphal")
+    def varshaphal(
+        req: BirthRequest, target_year: int = Query(default=2026, ge=1900, le=2100)
+    ) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        su_lon = float(next(p for p in k.planets if p["id"] == "SU")["longitude"])
+        jd0 = float(julian_day_ut(k.birth_utc))
+        return compute_varshaphal(
+            engine(),
+            cfg,
+            su_lon,
+            int(k.lagna["sign"]),
+            jd0,
+            req.latitude,
+            req.longitude,
+            target_year,
+            req.local.year,
+        )
+
+    @app.post("/v1/matchmaking")
+    def matchmaking(req: MatchRequest) -> dict[str, Any]:
+        kb = run(req.bride)
+        kg = run(req.groom)
+        mo_b = float(next(p for p in kb.planets if p["id"] == "MO")["longitude"])
+        mo_g = float(next(p for p in kg.planets if p["id"] == "MO")["longitude"])
+        db = detect_doshas(kb.planets, int(kb.lagna["sign"]))
+        dg = detect_doshas(kg.planets, int(kg.lagna["sign"]))
+        return {
+            "ashta_koota": ashta_koota(
+                mo_b, mo_g, db["manglik"]["present"], dg["manglik"]["present"]
+            ),
+            "dasha_koota": dasha_koota(mo_b, mo_g),
+        }
+
+    @app.post("/v1/muhurta")
+    def muhurta_scan(
+        req: BirthRequest, days: int = Query(default=30, ge=1, le=365)
+    ) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        jd0 = float(julian_day_ut(k.birth_utc))
+        moon = next(p for p in k.planets if p["id"] == "MO")
+        return {
+            "vrats": vrat_calendar(engine(), cfg, jd0, jd0 + days),
+            "samskara_dates": samskara_muhurta_scan(
+                engine(), cfg, jd0, days, int(moon["nakshatra"]), int(moon["sign"])
+            ),
+        }
+
+    @app.post("/v1/kundali/btr")
+    def birth_time_rectification(req: BtrRequest) -> list[dict[str, Any]]:
+        inp = _to_birth_input(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        return rectify_birth_time(inp, engine(), cfg, req.window_minutes, req.events)
+
+    @app.post("/v1/kundali/synastry")
+    def synastry(req: SynastryRequest) -> dict[str, Any]:
+        return synastry_overlay(run(req.chart_a), run(req.chart_b))
 
     def _run_forecast(req: ForecastRequest) -> dict[str, Any]:
         k = run(req)

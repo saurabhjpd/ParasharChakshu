@@ -116,6 +116,7 @@ def _build_html(
     lang: Literal["en", "hi"],
     display_zone: str = "Asia/Kolkata",
     devanagari_digits: bool | None = None,
+    extended_data: dict[str, Any] | None = None,
 ) -> str:
     hi = lang == "hi"
     dev = hi if devanagari_digits is None else devanagari_digits
@@ -433,26 +434,60 @@ def _build_html(
   <div class="masthead">
     <div class="invocation">{"॥ श्री गणेशाय नमः ॥" if hi else "PARASHAR CHAKSHU"}</div>
     <h1>{"वैदिक जन्म पत्रिका (पराशरी)" if hi else "Vedic Birth Chart (Parashari)"}</h1>
-    <div class="sub">{"निरयण ग्रह गणित · पंचांग · अवकहड़ा · विंशोत्तरी दशा · पराशरी विश्लेषण" if hi else "Sidereal Ephemeris · Panchang · Avakhada · Vimshottari Dasha · BPHS Readings"}</div>
+    <div class="sub">{
+        "निरयण ग्रह गणित · पंचांग · अवकहड़ा · विंशोत्तरी दशा · पराशरी विश्लेषण"
+        if hi
+        else "Sidereal Ephemeris · Panchang · Avakhada · Vimshottari Dasha · BPHS Readings"
+    }</div>
   </div>
 
   <div class="meta-grid">
     <div class="meta-row">
-      <div class="meta-cell"><span class="meta-lbl">{"जन्म तिथि व समय" if hi else "Birth Date & Time"}</span><span class="meta-val">{_d(date_part, dev)} · {_d(time_part[:5], dev)} ({escape(zone_lbl)})</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"स्थान निर्देशांक" if hi else "Coordinates"}</span><span class="meta-val">{_d(inp["latitude"], dev)}° N, {_d(inp["longitude"], dev)}° E</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"लग्न / नामाक्षर" if hi else "Lagna / Naam Akshar"}</span><span class="meta-val">{escape(lagna_lbl)} {_d(lagna["degree"], dev)} · {escape(naam_lbl)}</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{
+        "जन्म तिथि व समय" if hi else "Birth Date & Time"
+    }</span><span class="meta-val">{_d(date_part, dev)} · {_d(time_part[:5], dev)} ({
+        escape(zone_lbl)
+    })</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{
+        "स्थान निर्देशांक" if hi else "Coordinates"
+    }</span><span class="meta-val">{_d(inp["latitude"], dev)}° N, {
+        _d(inp["longitude"], dev)
+    }° E</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{
+        "लग्न / नामाक्षर" if hi else "Lagna / Naam Akshar"
+    }</span><span class="meta-val">{escape(lagna_lbl)} {_d(lagna["degree"], dev)} · {
+        escape(naam_lbl)
+    }</span></div>
     </div>
     <div class="meta-row">
-      <div class="meta-cell"><span class="meta-lbl">{"राशि / नक्षत्र-चरण" if hi else "Rashi / Nakshatra-Pada"}</span><span class="meta-val">{escape(av["rashi"][lang])} · {escape(pan["nakshatra"]["name"][lang])}</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"अयनांश / भाव प्रणाली" if hi else "Ayanamsa / Bhava"}</span><span class="meta-val">{escape(ay_lbl)} ({_d(cfg["ayanamsa_value"], dev)}°) · {escape(bhava_lbl)}</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"जन्म दशा शेष" if hi else "Birth Dasha Balance"}</span><span class="meta-val">{escape(birth_lord)} ({_d(data["dasha"]["balance_years"], dev)} {"वर्ष" if hi else "yr"})</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{
+        "राशि / नक्षत्र-चरण" if hi else "Rashi / Nakshatra-Pada"
+    }</span><span class="meta-val">{escape(av["rashi"][lang])} · {
+        escape(pan["nakshatra"]["name"][lang])
+    }</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{
+        "अयनांश / भाव प्रणाली" if hi else "Ayanamsa / Bhava"
+    }</span><span class="meta-val">{escape(ay_lbl)} ({_d(cfg["ayanamsa_value"], dev)}°) · {
+        escape(bhava_lbl)
+    }</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{
+        "जन्म दशा शेष" if hi else "Birth Dasha Balance"
+    }</span><span class="meta-val">{escape(birth_lord)} ({_d(data["dasha"]["balance_years"], dev)} {
+        "वर्ष" if hi else "yr"
+    })</span></div>
     </div>
   </div>
 
   <div class="charts-row">
-    <div class="chart-card"><div class="chart-title">{"लग्न कुंडली (D1)" if hi else "Lagna Chart (D1)"}</div>{d1_html}</div>
-    <div class="chart-card"><div class="chart-title">{"नवमांश कुंडली (D9)" if hi else "Navamsa Chart (D9)"}</div>{d9_html}</div>
-    <div class="chart-card"><div class="chart-title">{"चन्द्र कुंडली" if hi else "Chandra Chart"}</div>{chandra_html}</div>
+    <div class="chart-card"><div class="chart-title">{
+        "लग्न कुंडली (D1)" if hi else "Lagna Chart (D1)"
+    }</div>{d1_html}</div>
+    <div class="chart-card"><div class="chart-title">{
+        "नवमांश कुंडली (D9)" if hi else "Navamsa Chart (D9)"
+    }</div>{d9_html}</div>
+    <div class="chart-card"><div class="chart-title">{"चन्द्र कुंडली" if hi else "Chandra Chart"}</div>{
+        chandra_html
+    }</div>
   </div>
 
   <h2>{"ग्रह स्पष्ट (निरयण)" if hi else "Planetary Positions (Sidereal)"}</h2>
@@ -473,17 +508,37 @@ def _build_html(
   <div class="two-col">
     <div class="col-box">
       <h3>{"जन्मकालीन पंचांग" if hi else "Birth Panchang"}</h3>
-      <div class="kv-line"><span class="kv-k">{"वार" if hi else "Vara"}:</span> <b>{escape(pan["vara"]["name"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{"पक्ष / तिथि" if hi else "Paksha / Tithi"}:</span> <b>{escape(paksha_lbl)} · {escape(pan["tithi"]["name"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{"नक्षत्र" if hi else "Nakshatra"}:</span> <b>{escape(pan["nakshatra"]["name"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{"योग / करण" if hi else "Yoga / Karana"}:</span> <b>{escape(pan["yoga"]["name"][lang])} · {escape(pan["karana"]["name"][lang])}</b></div>
+      <div class="kv-line"><span class="kv-k">{"वार" if hi else "Vara"}:</span> <b>{
+        escape(pan["vara"]["name"][lang])
+    }</b></div>
+      <div class="kv-line"><span class="kv-k">{
+        "पक्ष / तिथि" if hi else "Paksha / Tithi"
+    }:</span> <b>{escape(paksha_lbl)} · {escape(pan["tithi"]["name"][lang])}</b></div>
+      <div class="kv-line"><span class="kv-k">{"नक्षत्र" if hi else "Nakshatra"}:</span> <b>{
+        escape(pan["nakshatra"]["name"][lang])
+    }</b></div>
+      <div class="kv-line"><span class="kv-k">{"योग / करण" if hi else "Yoga / Karana"}:</span> <b>{
+        escape(pan["yoga"]["name"][lang])
+    } · {escape(pan["karana"]["name"][lang])}</b></div>
     </div>
     <div class="col-box">
       <h3>{"अवकहड़ा चक्र" if hi else "Avakhada Chakra"}</h3>
-      <div class="kv-line"><span class="kv-k">{"राशि / स्वामी" if hi else "Rashi / Lord"}:</span> <b>{escape(av["rashi"][lang])} / {escape(av["rashi_lord"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{"वर्ण / वश्य / योनि" if hi else "Varna / Vashya / Yoni"}:</span> <b>{escape(av["varna"][lang])} · {escape(av["vashya"][lang])} · {escape(av["yoni"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{"गण / नाड़ी / तत्त्व" if hi else "Gana / Nadi / Tatva"}:</span> <b>{escape(av["gana"][lang])} · {escape(av["nadi"][lang])} · {escape(av["tatva"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{"पाया / युञ्जा" if hi else "Paya / Yunja"}:</span> <b>{escape(av["paya"][lang])} · {escape(av["yunja"][lang])}</b></div>
+      <div class="kv-line"><span class="kv-k">{
+        "राशि / स्वामी" if hi else "Rashi / Lord"
+    }:</span> <b>{escape(av["rashi"][lang])} / {escape(av["rashi_lord"][lang])}</b></div>
+      <div class="kv-line"><span class="kv-k">{
+        "वर्ण / वश्य / योनि" if hi else "Varna / Vashya / Yoni"
+    }:</span> <b>{escape(av["varna"][lang])} · {escape(av["vashya"][lang])} · {
+        escape(av["yoni"][lang])
+    }</b></div>
+      <div class="kv-line"><span class="kv-k">{
+        "गण / नाड़ी / तत्त्व" if hi else "Gana / Nadi / Tatva"
+    }:</span> <b>{escape(av["gana"][lang])} · {escape(av["nadi"][lang])} · {
+        escape(av["tatva"][lang])
+    }</b></div>
+      <div class="kv-line"><span class="kv-k">{"पाया / युञ्जा" if hi else "Paya / Yunja"}:</span> <b>{
+        escape(av["paya"][lang])
+    } · {escape(av["yunja"][lang])}</b></div>
     </div>
   </div>
 
@@ -496,7 +551,9 @@ def _build_html(
     <div class="dasha-row">{"".join(maha_cards[6:9])}</div>
   </div>
 
-  <h2>{"प्रथम महादशा — अन्तर्दशा विवरण" if hi else "Birth Mahadasha — Antardasha Breakdown"} ({escape(tz_lbl)})</h2>
+  <h2>{"प्रथम महादशा — अन्तर्दशा विवरण" if hi else "Birth Mahadasha — Antardasha Breakdown"} ({
+        escape(tz_lbl)
+    })</h2>
   <table>
     <thead>
       <tr>
@@ -508,8 +565,34 @@ def _build_html(
     <tbody>{antar_html}</tbody>
   </table>
 
-  <h2>{"पराशरी ज्ञान कोश फलादेश (बृहत् पराशर होरा शास्त्र आधारित)" if hi else "BPHS-Primary Interpretive Readings"}</h2>
+  <h2>{
+        "पराशरी ज्ञान कोश फलादेश (बृहत् पराशर होरा शास्त्र आधारित)"
+        if hi
+        else "BPHS-Primary Interpretive Readings"
+    }</h2>
   {kb_cards if kb_cards else f"<p>{'कोई नियम सक्रिय नहीं' if hi else 'No matching rules.'}</p>"}
+  {
+        ""
+        if not extended_data
+        else f'''
+  <div class="page-break"></div>
+  <h2>{"दशमांश (D10), सर्वाष्टकवर्ग (SAV) एवं कर्म-संश्लेषण" if hi else "Dasamsa (D10), Ashtakavarga SAV & Master Synthesis"}</h2>
+  <div class="two-col">
+    <div class="col-box">
+      <h3>{"दशमांश कुंडली (D10 — कर्म)" if hi else "Dasamsa Chart (D10)"}</h3>
+      {_render_html_chart(extended_data["d10"], lang, dev)}
+    </div>
+    <div class="col-box">
+      <h3>{"सर्वाष्टकवर्ग (SAV — कुल " + _d(extended_data["sav_total"], dev) + " बिंदु)" if hi else "Sarvashtakavarga (SAV)"}</h3>
+      <div class="kv-line">{", ".join(_d(b, dev) for b in extended_data["sav"])}</div>
+      <h3 style="margin-top:6px;">{"योग एवं जैमिनी" if hi else "Yogas & Jaimini"}</h3>
+      <div class="kv-line"><b>{"योग" if hi else "Yogas"}:</b> {escape(", ".join(extended_data["yogas"]) or "—")}</div>
+      <div class="kv-line"><b>{"इष्ट देव" if hi else "Ishta Devata"}:</b> {escape(extended_data["ishta"])}</div>
+      <div class="kv-line"><b>{"कर्म वर्ग" if hi else "Karma Synthesis"}:</b> {escape(extended_data["karma"])}</div>
+    </div>
+  </div>
+  '''
+    }
 </body>
 </html>"""
 
@@ -521,6 +604,7 @@ def render_kundali_pdf(
     lang: Literal["en", "hi"] = "hi",
     display_zone: str = "Asia/Kolkata",
     devanagari_digits: bool | None = None,
+    extended_data: dict[str, Any] | None = None,
 ) -> bytes:
     """Render a full Hindi/English Kundali PDF with Noto Sans Devanagari via WeasyPrint."""
     import weasyprint  # type: ignore[import-not-found]
@@ -532,6 +616,7 @@ def render_kundali_pdf(
         lang=lang,
         display_zone=display_zone,
         devanagari_digits=devanagari_digits,
+        extended_data=extended_data,
     )
     pdf_bytes: bytes = weasyprint.HTML(string=html).write_pdf()
     return pdf_bytes
