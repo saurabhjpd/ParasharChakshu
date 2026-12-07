@@ -458,6 +458,8 @@ def create_app(
                 "ranked_insights": evaluate_ranked_knowledge_bank(
                     pred["normalized_facts"], limit=12
                 ),
+                "jaimini_profile": pred.get("jaimini_profile"),
+                "confidence": calculate_stability(_to_birth_input(req), engine(), cfg, 0),
                 "gender": req.gender,
                 "hide_provenance": hide_provenance,
                 "eff_scores": pred["effective_planet_scores"],

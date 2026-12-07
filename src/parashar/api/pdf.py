@@ -1,20 +1,28 @@
-"""Publication-grade Vedic Janam Patrika PDF generator via WeasyPrint + HarfBuzz (FR-707, FR-708)."""
+"""Publication-grade Vedic Jyotish PDF report generator via WeasyPrint + HarfBuzz."""
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import UTC, datetime
 from html import escape
 from typing import Any, Literal
 from zoneinfo import ZoneInfo
 
-from parashar.api.render import centroid
+from parashar.api.pdf_components import (
+    fmt_digits,
+    planet_abbr,
+    planet_full,
+    render_confidence_strip,
+    render_dasha_timeline,
+    render_domain_dashboard,
+    render_kundali_svg,
+    render_planet_strength_bars,
+    render_sav_chart,
+    section_header,
+    sign_name,
+)
+from parashar.api.pdf_theme import PALETTE, build_css
 from parashar.astrocore.charts import Chart
-from parashar.contracts.geometry import HOUSE_POLYGONS, VIEWBOX
-from parashar.contracts.zodiac import LAGNA_ABBR, NAKSHATRAS, PLANETS, SIGNS
-
-_ROLE_HI = {"YOGAKARAKA": "योगकारक", "BENEFIC": "शुभ", "NEUTRAL": "सम", "MALEFIC": "अशुभ"}
-
-_DEV_TRANS = str.maketrans("0123456789", "०१२३४५६७८९")
+from parashar.contracts.zodiac import NAKSHATRAS
 
 _DIGNITY_HI = {
     "EXALTED": "उच्च",
@@ -37,78 +45,25 @@ _AYANAMSA_HI = {
 }
 
 
-def _d(val: Any, dev: bool) -> str:
-    s = str(val)
-    return s.translate(_DEV_TRANS) if dev else s
-
-
-def _sign_name(sign_num: int, lang: Literal["en", "hi"]) -> str:
-    return SIGNS[sign_num - 1][1 if lang == "hi" else 0]
-
-
-def _planet_full(pid: str, lang: Literal["en", "hi"]) -> str:
-    return PLANETS[pid][1 if lang == "hi" else 0]
-
-
-def _planet_abbr(pid: str, lang: Literal["en", "hi"]) -> str:
-    if pid == "AS":
-        return LAGNA_ABBR[lang]
-    return PLANETS[pid][3 if lang == "hi" else 2]
-
-
-def _render_html_chart(chart: Chart, lang: Literal["en", "hi"], dev: bool) -> str:
-    """Render a North Indian chart using SVG geometry + HTML/Pango text overlays.
-
-    Keeping text in HTML (rather than SVG <text>) ensures WeasyPrint shapes every
-    Devanagari conjunct and vowel matra through Pango + HarfBuzz without clipping.
-    """
-    lines: list[str] = [
-        f'<svg viewBox="0 0 {VIEWBOX} {VIEWBOX}" xmlns="http://www.w3.org/2000/svg">'
-    ]
-    overlays: list[str] = []
-    cells = {c.house: c for c in chart.cells}
-
-    for house, poly in HOUSE_POLYGONS.items():
-        pts = " ".join(f"{x},{y}" for x, y in poly)
-        lines.append(f'<polygon points="{pts}" fill="none" stroke="#7c2d12" stroke-width="2"/>')
-        cell = cells[house]
-        vx, vy = min(poly, key=lambda p: (p[0] - 200) ** 2 + (p[1] - 200) ** 2)
-        cx, cy = centroid(poly)
-        nx, ny = vx + (cx - vx) * 0.28, vy + (cy - vy) * 0.28
-        overlays.append(
-            f'<span class="ch-rashi" style="left:{nx / VIEWBOX * 100:.2f}%;top:{ny / VIEWBOX * 100:.2f}%;">'
-            f"{escape(_d(cell.rashi, dev))}</span>"
-        )
-        if cell.planets:
-            labels = [_planet_abbr(pid, lang) for pid in cell.planets]
-            is_triangle = len(poly) == 3
-            if len(labels) <= 2 and not (is_triangle and len(labels) == 2):
-                txt = "<br/>".join(escape(lb) for lb in labels)
-            elif len(labels) <= 3:
-                txt = ", ".join(escape(lb) for lb in labels)
-            else:
-                pairs = [", ".join(labels[i : i + 2]) for i in range(0, len(labels), 2)]
-                txt = "<br/>".join(escape(p) for p in pairs)
-            # Nudge planet block slightly away from the inner vertex in triangles
-            py = cy + (cy - vy) * 0.08 if is_triangle else cy
-            overlays.append(
-                f'<span class="ch-planets" style="left:{cx / VIEWBOX * 100:.2f}%;top:{py / VIEWBOX * 100:.2f}%;">'
-                f"{txt}</span>"
-            )
-
-    lines.append("</svg>")
-    return f'<div class="chart-stage">{"".join(lines)}{"".join(overlays)}</div>'
-
-
 def _fmt_date(iso_utc: str, tz: ZoneInfo, dev: bool) -> str:
     dt = datetime.fromisoformat(iso_utc).astimezone(tz)
-    return _d(dt.strftime("%Y-%m-%d"), dev)
+    return fmt_digits(dt.strftime("%Y-%m-%d"), dev)
 
 
 def _tz_label(tz_name: str) -> str:
-    if tz_name == "Asia/Kolkata":
-        return "IST"
-    return tz_name.rsplit("/", 1)[-1].replace("_", " ")
+    return "IST" if tz_name == "Asia/Kolkata" else tz_name.rsplit("/", 1)[-1].replace("_", " ")
+
+
+def _conditions(p: dict[str, Any], lang: Literal["en", "hi"]) -> str:
+    hi = lang == "hi"
+    parts: list[str] = []
+    if p["retrograde"]:
+        parts.append("वक्री" if hi else "Retro")
+    if p["combust"]:
+        parts.append("अस्त" if hi else "Combust")
+    if p["vargottama"]:
+        parts.append("वर्गोत्तम" if hi else "Vargottama")
+    return ", ".join(parts) or "—"
 
 
 def _build_html(
@@ -124,655 +79,492 @@ def _build_html(
     dev = hi if devanagari_digits is None else devanagari_digits
     tz = ZoneInfo(display_zone)
     tz_lbl = _tz_label(display_zone)
+    ext = extended_data or {}
+
     m = data["manifest"]
     inp = m["input"]
     cfg = m["config"]
+    local_str = str(inp["local"])
+    date_part, _, time_part = local_str.partition("T")
+    fp_short = str(m.get("fingerprint", ""))[:12]
     lagna = data["lagna"]
-    av = data["avakhada"]
-    pan = data["panchang"]
+    moon = next(p for p in data["planets"] if p["id"] == "MO")
+    asc_sign = int(lagna["sign"])
 
-    d1_html = _render_html_chart(charts["D1"], lang, dev)
-    d9_html = _render_html_chart(charts["D9"], lang, dev)
-    chandra_html = _render_html_chart(charts["CHANDRA"], lang, dev)
+    gender_code = str(ext.get("gender") or inp.get("gender") or "O")
+    gender_lbl = (
+        {"M": "पुरुष (शुक्र कारक)", "F": "स्त्री (गुरु कारक)", "O": "सामान्य"}.get(gender_code, "सामान्य")
+        if hi
+        else {"M": "Male (Venus karaka)", "F": "Female (Jupiter karaka)", "O": "Neutral"}.get(
+            gender_code, "Neutral"
+        )
+    )
+    ay_key = str(cfg.get("ayanamsa", "LAHIRI"))
+    bh_key = str(cfg.get("bhava_system", "SRIPATI"))
+    ay_lbl = _AYANAMSA_HI.get(ay_key, ay_key) if hi else ay_key
+    bh_lbl = _BHAVA_HI.get(bh_key, bh_key) if hi else bh_key
+    subject_name = str(inp.get("name") or "").strip()
 
-    lagna_lbl = _sign_name(int(lagna["sign"]), lang)
-    lagna_nak = NAKSHATRAS[int(lagna["nakshatra"]) - 1][1 if hi else 0]
-    naam_lbl = data["naam_akshar"][lang]
-    birth_lord = _planet_full(data["dasha"]["birth_lord"], lang)
-    ay_lbl = _AYANAMSA_HI.get(cfg["ayanamsa"], cfg["ayanamsa"]) if hi else cfg["ayanamsa"]
-    bhava_key = cfg.get("bhava_system", "SRIPATI")
-    bhava_lbl = _BHAVA_HI.get(bhava_key, bhava_key) if hi else bhava_key
-    paksha_raw = str(pan["tithi"]["paksha"]).upper()
-    paksha_lbl = (
-        _PAKSHA_HI.get(paksha_raw, pan["tithi"]["paksha"]) if hi else pan["tithi"]["paksha"]
+    css = build_css(
+        header_left="पराशर चक्षु · वैदिक ज्योतिष प्रतिवेदन"
+        if hi
+        else "PARASHARCHAKSHU · Vedic Astrological Report",
+        header_right=f"{fmt_digits(date_part, dev)} · {fmt_digits(time_part[:5], dev)} ({tz_lbl})",
+        footer_left=f"SHA-256: {fp_short} · {'पराशरी मानक' if hi else 'Parashari Standard'}",
+        page_word="पृष्ठ " if hi else "Page ",
     )
 
-    # Planet table rows (Lagna + 9 Grahas)
-    p_rows: list[str] = [
-        f"<tr class='lagna-row'><td><b>{'लग्न' if hi else 'Lagna'}</b></td>"
-        f"<td>{escape(lagna_lbl)}</td>"
-        f"<td>{_d(lagna['degree'], dev)}</td>"
-        f"<td>{escape(lagna_nak)} ({_d(lagna['pada'], dev)})</td>"
-        f"<td>{_d('1', dev)} / {_d('1', dev)}</td>"
-        f"<td>—</td></tr>"
+    # ── PAGE 1: COVER & BIRTH SNAPSHOT ──
+    eff_scores = ext.get("eff_scores") or {}
+    strongest_pid = (
+        max(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), key=lambda x: eff_scores.get(x, 0.0))
+        if eff_scores
+        else data["dasha"]["birth_lord"]
+    )
+    dasha_conv = ext.get("dasha_conv") or {}
+    vim_lords = dasha_conv.get("vimshottari") or [data["dasha"]["birth_lord"]]
+    vim_str = " → ".join(planet_full(p, lang) for p in vim_lords[:3])
+
+    p1_html = f"""
+    <div class="cover-banner">
+      <div class="cover-kicker">{"॥ श्री गणेशाय नमः ॥ · वैदिक ज्योतिष एवं पराशरी विश्लेषण" if hi else "PARASHARCHAKSHU · VEDIC BIRTH CHART & ASTROLOGICAL INSIGHTS"}</div>
+      <h1 class="cover-title">{"पराशर चक्षु — जन्म पत्रिका" if hi else "PARASHARCHAKSHU"}</h1>
+      <div class="cover-sub">{"शास्त्रीय पराशरी, जैमिनी एवं विभागीय कुंडली प्रतिवेदन" if hi else "Classical Parashari, Jaimini & Divisional Horoscope Publication"}</div>
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-meta">
+        {f'<div class="meta-row"><span class="meta-label">{"जातक / नाम" if hi else "Subject"}</span><span class="meta-val">{escape(subject_name)}</span></div>' if subject_name else ""}
+        <div class="meta-row"><span class="meta-label">{"जन्म तिथि एवं समय" if hi else "Date & Time of Birth"}</span><span class="meta-val">{escape(fmt_digits(date_part, dev))} · {escape(fmt_digits(time_part[:5], dev))} ({escape(tz_lbl)})</span></div>
+        <div class="meta-row"><span class="meta-label">{"स्थान निर्देशांक" if hi else "Birth Coordinates"}</span><span class="meta-val">{escape(fmt_digits(f"{float(inp['latitude']):.4f}° N, {float(inp['longitude']):.4f}° E", dev))}</span></div>
+        <div class="meta-row"><span class="meta-label">{"लग्न एवं राशि" if hi else "Ascendant (Lagna)"}</span><span class="meta-val">{escape(sign_name(asc_sign, lang))} · {escape(fmt_digits(lagna["degree"], dev))}</span></div>
+        <div class="meta-row"><span class="meta-label">{"चन्द्र राशि एवं नक्षत्र" if hi else "Moon Sign & Nakshatra"}</span><span class="meta-val">{escape(sign_name(int(moon["sign"]), lang))} · {escape(NAKSHATRAS[int(moon["nakshatra"]) - 1][1 if hi else 0])} ({escape(fmt_digits(moon["pada"], dev))})</span></div>
+        <div class="meta-row"><span class="meta-label">{"लिंग (कारक आधार)" if hi else "Profile Basis"}</span><span class="meta-val">{escape(gender_lbl)}</span></div>
+      </div>
+      <div class="cover-chart-box">
+        <div class="atlas-title">{"जन्म लग्न कुंडली (D1)" if hi else "Natal Chart (D1 Rashi)"}</div>
+        {render_kundali_svg(charts["D1"], lang, dev, large=True)}
+      </div>
+    </div>
+
+    <div class="highlight-strip">
+      <div class="hl-card">
+        <div class="hl-title">{"वर्तमान दशा क्रम" if hi else "Active Vimshottari"}</div>
+        <div class="hl-val">{escape(vim_str)}</div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-title">{"प्रबलतम ग्रह" if hi else "Strongest Planet"}</div>
+        <div class="hl-val">{escape(planet_full(strongest_pid, lang))}</div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-title">{"इष्ट देव संकेत" if hi else "Ishta Devata"}</div>
+        <div class="hl-val">{escape(str(ext.get("ishta") or "—"))}</div>
+      </div>
+      <div class="hl-card">
+        <div class="hl-title">{"जन्म दशा शेष" if hi else "Birth Dasha Balance"}</div>
+        <div class="hl-val">{escape(planet_full(data["dasha"]["birth_lord"], lang))} ({escape(fmt_digits(round(float(data["dasha"]["balance_years"]), 2), dev))} {"वर्ष" if hi else "yrs"})</div>
+      </div>
+    </div>
+
+    <div class="method-strip">
+      <strong>{"गणना पद्धति:" if hi else "Calculation Methodology:"}</strong>
+      {escape(ay_lbl)} ({escape(fmt_digits(f"{float(lagna.get('ayanamsa_deg', cfg.get('ayanamsa_deg', 23.72))):.4f}°", dev))}) ·
+      {escape(bh_lbl)} · {"निरयण (Skyfield DE440s)" if hi else "Sidereal (Skyfield DE440s)"} ·
+      {"ज्ञान कोष v2.0 (४६२ नियम)" if hi else "Knowledge Bank v2.0 (462 Rules)"}
+    </div>
+    """
+
+    # ── PAGE 2: THE BIRTH CHART ATLAS ──
+    legend_parts = [
+        f"{planet_abbr(pid, lang)} = {planet_full(pid, lang)}"
+        for pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA", "RA", "KE")
+    ]
+    p_rows = [
+        f"<tr>"
+        f"<td><strong>{'लग्न' if hi else 'Ascendant'}</strong></td>"
+        f"<td>{escape(sign_name(asc_sign, lang))}</td>"
+        f"<td>{escape(fmt_digits(lagna['degree'], dev))}</td>"
+        f"<td>{escape(NAKSHATRAS[int(lagna['nakshatra']) - 1][1 if hi else 0])} ({escape(fmt_digits(lagna['pada'], dev))})</td>"
+        f"<td>{fmt_digits('1 / 1', dev)}</td>"
+        f"<td>—</td>"
+        f"</tr>"
     ]
     for p in data["planets"]:
-        pname = _planet_full(p["id"], lang)
-        sname = _sign_name(int(p["sign"]), lang)
-        nname = NAKSHATRAS[int(p["nakshatra"]) - 1][1 if hi else 0]
-        flags: list[str] = []
-        if p["retrograde"]:
-            flags.append("वक्री" if hi else "R")
-        if p["combust"]:
-            flags.append("अस्त" if hi else "C")
-        if p["vargottama"]:
-            flags.append("वर्गोत्तम" if hi else "V")
-        dig_raw = p["dignity"]
-        dig = (_DIGNITY_HI.get(dig_raw, dig_raw) if hi else dig_raw) if dig_raw else "—"
-        if flags:
-            flag_str = ", ".join(flags)
-            dig = flag_str if dig == "—" else f"{dig} ({flag_str})"
+        nak = NAKSHATRAS[int(p["nakshatra"]) - 1][1 if hi else 0]
+        dig_raw = str(p["dignity"] or "NEUTRAL")
+        dig = _DIGNITY_HI.get(dig_raw, dig_raw) if hi else dig_raw.title()
+        cond = _conditions(p, lang)
+        cond_full = f"{dig} · {cond}" if cond != "—" else dig
         p_rows.append(
-            f"<tr><td><b>{escape(pname)}</b></td>"
-            f"<td>{escape(sname)}</td>"
-            f"<td>{escape(_d(p['degree'], dev))}</td>"
-            f"<td>{escape(nname)} ({_d(p['pada'], dev)})</td>"
-            f"<td>{_d(p['house_whole'], dev)} / {_d(p['house_chalit'], dev)}</td>"
-            f"<td>{escape(dig)}</td></tr>"
+            f"<tr>"
+            f"<td><strong>{escape(planet_full(p['id'], lang))}</strong></td>"
+            f"<td>{escape(sign_name(int(p['sign']), lang))}</td>"
+            f"<td>{escape(fmt_digits(p['degree'], dev))}</td>"
+            f"<td>{escape(nak)} ({escape(fmt_digits(p['pada'], dev))})</td>"
+            f"<td>{escape(fmt_digits(f'{p["house_whole"]} / {p["house_chalit"]}', dev))}</td>"
+            f"<td>{escape(cond_full)}</td>"
+            f"</tr>"
         )
 
-    # 9 Mahadasha cards (3x3 compact grid)
-    maha_cards: list[str] = []
-    for row in [r for r in data["dasha"]["periods"] if r["level"] == 1]:
-        lord = _planet_full(row["lords"][0], lang)
-        maha_cards.append(
-            f'<div class="dasha-cell">'
-            f'<div class="d-lord">{escape(lord)}</div>'
-            f'<div class="d-dates">{_fmt_date(row["start"], tz, dev)} → {_fmt_date(row["end"], tz, dev)}</div>'
-            f"</div>"
-        )
+    p2_html = f"""
+    <div class="page-break"></div>
+    {section_header("CHAPTER I · CHART ATLAS", "जन्म कुंडली एटलस एवं ग्रह स्पष्ट" if hi else "The Birth Chart Atlas & Planetary Positions")}
+    <div class="atlas-row">
+      <div class="atlas-card"><div class="atlas-title">{"लग्न कुंडली (D1)" if hi else "D1 Rashi Kundali"}</div>{render_kundali_svg(charts["D1"], lang, dev)}</div>
+      <div class="atlas-card"><div class="atlas-title">{"नवांश कुंडली (D9)" if hi else "D9 Navamsha"}</div>{render_kundali_svg(charts["D9"], lang, dev)}</div>
+      <div class="atlas-card"><div class="atlas-title">{"चन्द्र कुंडली" if hi else "Chandra Kundali"}</div>{render_kundali_svg(charts["CHANDRA"], lang, dev)}</div>
+    </div>
+    <div class="legend-strip"><strong>{"संकेत:" if hi else "Legend:"}</strong> {escape(" · ".join(legend_parts))}</div>
+    <table>
+      <thead><tr>
+        <th>{"ग्रह" if hi else "Body"}</th>
+        <th>{"राशि" if hi else "Sign"}</th>
+        <th>{"अंश-कला-विकला" if hi else "Longitude (DMS)"}</th>
+        <th>{"नक्षत्र (चरण)" if hi else "Nakshatra (Pada)"}</th>
+        <th>{"राशि / चलित भाव" if hi else "Rashi / Chalit"}</th>
+        <th>{"स्थिति एवं अवस्था" if hi else "Dignity & State"}</th>
+      </tr></thead>
+      <tbody>{"".join(p_rows)}</tbody>
+    </table>
+    """
 
-    # First 9 Antardashas under birth Mahadasha
-    maha_lord_0 = data["dasha"]["birth_lord"]
-    antar_rows = [
-        r for r in data["dasha"]["periods"] if r["level"] == 2 and r["lords"][0] == maha_lord_0
-    ]
-    antar_html = "".join(
-        f"<tr><td><b>{escape(_planet_full(r['lords'][0], lang))} – {escape(_planet_full(r['lords'][1], lang))}</b></td>"
-        f"<td>{_fmt_date(r['start'], tz, dev)}</td><td>{_fmt_date(r['end'], tz, dev)}</td></tr>"
-        for r in antar_rows
+    # ── PAGE 3: PANCHANGA, AVAKHADA & PLANETARY FOUNDATIONS ──
+    pan = data["panchang"]
+    ava = data["avakhada"]
+    sm = ext.get("samvat_masa") or {}
+    pak = (
+        _PAKSHA_HI.get(pan["tithi"]["paksha"], pan["tithi"]["paksha"])
+        if hi
+        else pan["tithi"]["paksha"].title()
     )
+    yogas_list = ext.get("yogas") or []
 
-    kb_cards = "".join(
-        f'<div class="kb-card">{escape(s["text"][lang])}</div>' for s in (statements or [])[:12]
-    )
+    p3_html = f"""
+    <div class="page-break"></div>
+    {section_header("CHAPTER II · FOUNDATIONS", "पंचांग, अवकहड़ा एवं ग्रह बल" if hi else "Panchanga, Avakhada & Planetary Foundations")}
+    <div class="two-col">
+      <div class="col card">
+        <h3 class="sub-head">{"जन्मकालीन पंचांग" if hi else "Birth Panchanga"}</h3>
+        <p style="margin:3px 0;"><strong>{"संवत् / मास:" if hi else "Samvat / Masa:"}</strong> {escape(fmt_digits(sm.get("vikram_samvat", "—"), dev))} · {escape(sm.get("masa", {}).get(lang, "—"))}</p>
+        <p style="margin:3px 0;"><strong>{"वार / पक्ष:" if hi else "Vara / Paksha:"}</strong> {escape(pan["vara"]["name"][lang])} · {escape(pak)}</p>
+        <p style="margin:3px 0;"><strong>{"तिथि:" if hi else "Tithi:"}</strong> {escape(pan["tithi"]["name"][lang])}</p>
+        <p style="margin:3px 0;"><strong>{"नक्षत्र:" if hi else "Nakshatra:"}</strong> {escape(pan["nakshatra"]["name"][lang])}</p>
+        <p style="margin:3px 0;"><strong>{"योग / करण:" if hi else "Yoga / Karana:"}</strong> {escape(pan["yoga"]["name"][lang])} · {escape(pan["karana"]["name"][lang])}</p>
+      </div>
+      <div class="col card">
+        <h3 class="sub-head">{"अवकहड़ा चक्र" if hi else "Avakhada Chakra"}</h3>
+        <p style="margin:3px 0;"><strong>{"राशि / स्वामी:" if hi else "Sign / Lord:"}</strong> {escape(ava["rashi"][lang])} · {escape(ava["rashi_lord"][lang])}</p>
+        <p style="margin:3px 0;"><strong>{"वर्ण / वश्य / योनि:" if hi else "Varna / Vashya / Yoni:"}</strong> {escape(ava["varna"][lang])} · {escape(ava["vashya"][lang])} · {escape(ava["yoni"][lang])}</p>
+        <p style="margin:3px 0;"><strong>{"गण / नाड़ी / तत्त्व:" if hi else "Gana / Nadi / Tatva:"}</strong> {escape(ava["gana"][lang])} · {escape(ava["nadi"][lang])} · {escape(ava["tatva"][lang])}</p>
+        <p style="margin:3px 0;"><strong>{"पाया / नामाक्षर:" if hi else "Paya / Naam Akshar:"}</strong> {escape(ava["paya"][lang])} · {escape(data["naam_akshar"][lang])}</p>
+        <p style="margin:3px 0;"><strong>{"दोष सार:" if hi else "Dosha Summary:"}</strong> {escape(str(ext.get("doshas_summary") or "—"))}</p>
+      </div>
+    </div>
+    """
+    if eff_scores:
+        p3_html += f'<h3 class="sub-head">{"ग्रह प्रभावी बल तुलना" if hi else "Planetary Strength Comparison"}</h3>'
+        p3_html += render_planet_strength_bars(eff_scores, ext.get("func_nature") or {}, lang, dev)
+    if yogas_list:
+        yoga_badges = " ".join(
+            f'<span class="badge" style="margin:2px;">{escape(y)}</span>' for y in yogas_list
+        )
+        p3_html += f'<div class="card" style="margin-top:8px;"><h3 class="sub-head">{"प्रमुख योग" if hi else "Classical Yogas Detected"}</h3><div>{yoga_badges}</div></div>'
 
-    fp_short = m["fingerprint"][:20]
-    zone_lbl = str(inp.get("zone") or inp.get("offset_source", ""))
-    date_part, time_part = inp["local"].split("T")
-    samvat_line = ""
-    if extended_data and extended_data.get("samvat_masa"):
-        sm = extended_data["samvat_masa"]
-        samvat_lbl = "संवत् / मास" if hi else "Samvat / Masa"
-        samvat_line = (
-            f'<div class="kv-line"><span class="kv-k">{samvat_lbl}:</span> '
-            f"<b>{_d(sm['vikram_samvat'], dev)} · {escape(sm['masa'][lang])}</b></div>"
-        )
-    domain_rows_html = ""
-    planet_strength_html = ""
-    active_dasha_html = ""
-    upaya_html = ""
-    patrika_profile_html = ""
-    if extended_data and extended_data.get("domains"):
-        domain_rows_html = "".join(
-            f"<tr><td><b>{escape(d['title'][lang])}</b></td>"
-            f"<td>{_d(d['score'], dev)}/{_d(100, dev)}</td>"
-            f"<td>{escape(d['outlook'][lang])}</td>"
-            f"<td>{escape(d['summary'][lang])}</td></tr>"
-            for d in extended_data["domains"]
-        )
-    if extended_data and extended_data.get("eff_scores"):
-        eff = extended_data["eff_scores"]
-        fn = extended_data.get("func_nature", {})
-        avayogi = extended_data.get("avayogi")
-        ps_rows: list[str] = []
-        for pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA"):
-            sc = eff[pid]
-            role_raw = fn.get(pid, {}).get("role", "NEUTRAL")
-            role_lbl = _ROLE_HI.get(role_raw, role_raw) if hi else role_raw
-            note = (
-                "अत्यंत निर्बल"
-                if (hi and sc < 30)
-                else (
-                    "Weak"
-                    if sc < 30
-                    else (
-                        "प्रबल"
-                        if (hi and sc >= 65)
-                        else ("Strong" if sc >= 65 else "मध्यम" if hi else "Moderate")
-                    )
+    # ── PAGE 4: P / C / A / T DOMAIN DASHBOARD ──
+    domains = ext.get("domains") or []
+    p4_html = ""
+    if domains:
+        p4_html = f"""
+        <div class="page-break"></div>
+        {
+            section_header(
+                "CHAPTER III · DOMAIN DASHBOARD",
+                "जीवन-क्षेत्र शक्ति एवं P / C / A / T विश्लेषण"
+                if hi
+                else "Planetary Strength & Domain Dashboard",
+            )
+        }
+        <div class="disclaimer">
+          <strong>{"संकेतों का अर्थ:" if hi else "How to read these indicators:"}</strong>
+          {
+            "मूल योग (P) जन्म कुंडली की आधारभूत क्षमता दर्शाता है; क्षमता (C) ग्रहों के वितरण बल को; पीड़ा भार (A) चुनौतियों को; तथा सक्रियता (T) वर्तमान दशा व गोचर को। ये गणितीय सूचकांक हैं, किसी घटना की निश्चित भविष्यवाणी या प्रतिशत संभावना नहीं।"
+            if hi
+            else "P (Natal Promise) measures structural birth-chart potential; C (Capacity) measures planetary delivery strength; A (Affliction) tracks pressure factors; T (Activation) tracks current period timing. These are analytical indices, not event probabilities."
+        }
+        </div>
+        <div style="margin-top:10px;">
+          {render_domain_dashboard(domains, lang, dev)}
+        </div>
+        """
+
+    # ── PAGE 5: KEY ASTROLOGICAL INSIGHTS (3 BUCKETS, NO INLINE RULE IDS) ──
+    ranked = ext.get("ranked_insights") or []
+    p5_html = ""
+    if ranked:
+        buckets = [
+            ("MAIN_INDICATION", "मुख्य संकेत", "Main Indications", ""),
+            ("QUALIFICATION", "ध्यान देने योग्य बातें", "Important Considerations", "qual"),
+            ("TIMING_INFLUENCE", "वर्तमान समय का प्रभाव", "Current Period Influences", "timing"),
+        ]
+        b_blocks = []
+        for b_key, b_hi, b_en, cls in buckets:
+            b_items = [x for x in ranked if x.get("presentation_category") == b_key]
+            if not b_items:
+                continue
+            cards = []
+            dom_lbl_map = {
+                "career": ("Career", "कर्म व कार्यक्षेत्र"),
+                "wealth": ("Wealth", "धन व संपत्ति"),
+                "relationships": ("Relationships", "दांपत्य व संबंध"),
+                "education": ("Education", "शिक्षा व विवेक"),
+                "health": ("Vitality", "स्वास्थ्य व ऊर्जा"),
+                "timing": ("Period Timing", "दशा व समय"),
+                "general": ("General", "सामान्य"),
+            }
+            for it in b_items:
+                pr = it.get("provenance") or {}
+                dom_k = str(it.get("domain", "general"))
+                dom_lbl = dom_lbl_map.get(dom_k, (dom_k.title(), dom_k.title()))[1 if hi else 0]
+                src_txt = str(pr.get("source_text", "BPHS"))
+                ref_txt = str(pr.get("reference", ""))
+                cards.append(
+                    f'<div class="insight-card {cls}">'
+                    f'<div class="insight-title">{escape(dom_lbl)}</div>'
+                    f'<p class="insight-body">{escape(it["text"][lang])}</p>'
+                    f'<p class="insight-why"><strong>{"आधार:" if hi else "Why this appears:"}</strong> '
+                    f"{escape(src_txt)}"
+                    f"{f' · {escape(ref_txt)}' if ref_txt else ''}</p>"
+                    f"</div>"
                 )
+            b_blocks.append(f'<h3 class="sub-head">{b_hi if hi else b_en}</h3>{"".join(cards)}')
+        if b_blocks:
+            p5_html = f"""
+            <div class="page-break"></div>
+            {section_header("CHAPTER IV · SYNTHESIS", "प्रमुख ज्योतिषीय निष्कर्ष" if hi else "Key Astrological Insights")}
+            {"".join(b_blocks)}
+            """
+
+    # ── PAGE 6: DASHA & TIMING INTELLIGENCE + D10 + SAV ──
+    now_utc = datetime.now(UTC)
+    mahas = [r for r in data["dasha"]["periods"] if r["level"] == 1]
+    maha_rows = []
+    for m_row in mahas:
+        s_dt = datetime.fromisoformat(m_row["start"])
+        e_dt = datetime.fromisoformat(m_row["end"])
+        is_cur = s_dt <= now_utc < e_dt
+        tag = f' <span class="badge gold">{"वर्तमान" if hi else "Current"}</span>' if is_cur else ""
+        maha_rows.append(
+            f"<tr>"
+            f"<td><strong>{escape(planet_full(m_row['lords'][0], lang))}</strong>{tag}</td>"
+            f"<td>{_fmt_date(m_row['start'], tz, dev)}</td>"
+            f"<td>{_fmt_date(m_row['end'], tz, dev)}</td>"
+            f"</tr>"
+        )
+
+    # Build minimal objects for timeline SVG
+    class _M:
+        def __init__(self, d: dict[str, Any]) -> None:
+            self.lords = tuple(d["lords"])
+            self.start_utc = d["start"]
+            self.end_utc = d["end"]
+            self.start = datetime.fromisoformat(d["start"]).timestamp()
+            self.end = datetime.fromisoformat(d["end"]).timestamp()
+
+    timeline_svg = render_dasha_timeline([_M(m_row) for m_row in mahas], now_utc, tz, lang, dev)
+    yog_info = dasha_conv.get("yogini") or {}
+    ch_info = dasha_conv.get("chara") or {}
+
+    p6_html = f"""
+    <div class="page-break"></div>
+    {section_header("CHAPTER V · TIMING INTELLIGENCE", "दशा चक्र, गोचर एवं अष्टकवर्ग" if hi else "Dasha Timeline & Timing Intelligence")}
+    <div class="card">
+      <div style="font-size:8.5pt;color:{PALETTE["muted"]};margin-bottom:4px;">
+        {"१२०-वर्षीय विंशोत्तरी महादशा क्रम (स्वर्ण पट्टी = वर्तमान महादशा)" if hi else "120-Year Vimshottari Mahadasha Timeline (Gold = Current Period)"} · {escape(tz_lbl)}
+      </div>
+      {timeline_svg}
+    </div>
+    <div class="two-col">
+      <div class="col">
+        <table>
+          <thead><tr><th>{"महादशा" if hi else "Mahadasha"}</th><th>{"आरम्भ" if hi else "Start"} ({escape(tz_lbl)})</th><th>{"समाप्ति" if hi else "End"}</th></tr></thead>
+          <tbody>{"".join(maha_rows)}</tbody>
+        </table>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h3 class="sub-head">{"दशा समन्वय" if hi else "Multi-Dasha Confirmation"}</h3>
+          <p style="margin:4px 0;"><strong>{"विंशोत्तरी:" if hi else "Vimshottari:"}</strong> {escape(vim_str)}</p>
+          <p style="margin:4px 0;"><strong>{"योगिनी:" if hi else "Yogini:"}</strong> {escape(str(yog_info.get("name", "—")))}</p>
+          <p style="margin:4px 0;"><strong>{"चर दशा:" if hi else "Chara Dasha:"}</strong> {escape(sign_name(int(ch_info["sign"]), lang) if ch_info.get("sign") else "—")}</p>
+        </div>
+        {f'<div class="card"><h3 class="sub-head">{"दशमांश कुंडली (D10 — कर्म)" if hi else "Dashamsha Chart (D10)"}</h3>{render_kundali_svg(ext["d10"], lang, dev)}</div>' if ext.get("d10") else ""}
+      </div>
+    </div>
+    {f'<div class="card"><h3 class="sub-head">{"सर्वाष्टकवर्ग (SAV — कुल " + fmt_digits(ext["sav_total"], dev) + " बिंदु)" if hi else "Sarvashtakavarga (SAV) — 12 Houses"}</h3>{render_sav_chart(ext["sav"], asc_sign, lang, dev)}</div>' if ext.get("sav") else ""}
+    """
+
+    # ── PAGE 7: LIFE PROFILE & PERSONALITY ──
+    prof_sections = ext.get("patrika_profile") or []
+    p7_html = ""
+    if prof_sections:
+        sec_blocks: list[str] = []
+        for sec in prof_sections:
+            prof_cards = "".join(
+                f'<div class="profile-card">'
+                f'<div class="profile-label">{escape(it["label"][lang])}</div>'
+                f'<p class="profile-text">{escape(it["text"][lang])}</p>'
+                f"</div>"
+                for it in sec.get("items", [])
             )
-            ps_rows.append(
-                f"<tr><td><b>{escape(_planet_full(pid, lang))}</b></td>"
-                f"<td>{_d(sc, dev)} / {_d(100, dev)}</td>"
-                f"<td>{escape(role_lbl)}</td>"
-                f"<td>{escape(note)}</td></tr>"
+            sec_blocks.append(
+                f'<h3 class="sub-head">{escape(sec["title"][lang])}</h3><div class="profile-grid">{prof_cards}</div>'
             )
-        planet_strength_html = "".join(ps_rows)
-        dc = extended_data.get("dasha_conv", {})
-        vim_str = " → ".join(_planet_full(x, lang) for x in dc.get("vimshottari", []))
-        yog_obj = dc.get("yogini", {})
-        yog_str = (
-            f"{yog_obj.get('yogini', '')} ({_planet_full(yog_obj['lord'], lang)})"
-            if yog_obj.get("lord")
-            else "—"
+        p7_html = f"""
+        <div class="page-break"></div>
+        {section_header("CHAPTER VI · LIFE PROFILE", "जीवन विवरण एवं व्यक्तित्व" if hi else "Life Profile & Personality")}
+        {"".join(sec_blocks)}
+        """
+
+    # ── PAGE 8: RELATIONSHIPS, FAMILY & JAIMINI INSIGHTS ──
+    j_prof = ext.get("jaimini_profile") or {}
+    p8_html = ""
+    if j_prof:
+        ck_rows = "".join(
+            f"<tr><td><strong>{escape(c['karaka'])}</strong></td>"
+            f"<td>{escape(planet_full(c['planet'], lang))}</td>"
+            f"<td>{escape(fmt_digits(round(float(c['deg_in_sign']), 2), dev))}°</td></tr>"
+            for c in j_prof.get("chara_karakas", [])
         )
-        av_lbl = _planet_full(avayogi, lang) if avayogi else "—"
-        active_dasha_html = (
-            f'<div class="kb-card"><b>{"वर्तमान सक्रिय दशा (आज की स्थिति)" if hi else "Currently Active Dasha"}:</b> '
-            f"{'विंशोत्तरी' if hi else 'Vimshottari'}: <b>{escape(vim_str)}</b> · "
-            f"{'योगिनी' if hi else 'Yogini'}: <b>{escape(yog_str)}</b> · "
-            f"{'अवयोगी ग्रह' if hi else 'Avayogi'}: <b>{escape(av_lbl)}</b></div>"
+        rel_dom: dict[str, Any] = next(
+            (d for d in domains if d.get("domain") == "relationships"), {}
         )
-        up = extended_data.get("upaya", {})
-        ip = up.get("ishta_practice", {})
-        upaya_html = (
-            f'<div class="kb-card"><b>{"आध्यात्मिक एवं वैदिक उपाय (सात्विक)" if hi else "Spiritual Discipline (Upaya)"}:</b> '
-            f"{escape(ip.get('mantra', ''))} · {escape(ip.get('daan', ''))} · {escape(ip.get('seva', ''))}</div>"
-        )
-        prof_sections = extended_data.get("patrika_profile", [])
-        if prof_sections:
-            sec_blocks: list[str] = []
-            for sec in prof_sections:
-                items_html = "".join(
-                    f'<div class="kb-card"><b>{escape(it["label"][lang])}:</b> {escape(it["text"][lang])}</div>'
-                    for it in sec.get("items", [])
+        rel_sum = rel_dom.get("summary", {}).get(lang, "")
+        p8_html = f"""
+        <div class="page-break"></div>
+        {
+            section_header(
+                "CHAPTER VII · JAIMINI & RELATIONSHIPS",
+                "रिश्ते, परिवार एवं जैमिनी विश्लेषण"
+                if hi
+                else "Relationships, Family & Jaimini Insights",
+            )
+        }
+        <div class="two-col">
+          <div class="col">
+            <table>
+              <thead><tr><th>{"चर कारक" if hi else "Karaka"}</th><th>{
+            "ग्रह" if hi else "Planet"
+        }</th><th>{"अंश" if hi else "Deg"}</th></tr></thead>
+              <tbody>{ck_rows}</tbody>
+            </table>
+          </div>
+          <div class="col card">
+            <h3 class="sub-head">{
+            "आरूढ़, उपपद एवं कारकांश" if hi else "Arudha, Upapada & Karakamsha"
+        }</h3>
+            <p style="margin:4px 0;"><strong>{"कारकांश:" if hi else "Karakamsha:"}</strong> {
+            escape(sign_name(int(j_prof.get("karakamsha_sign", 1)), lang))
+        }</p>
+            <p style="margin:4px 0;"><strong>{
+            "आरूढ़ लग्न (AL):" if hi else "Arudha Lagna (AL):"
+        }</strong> {escape(sign_name(int(j_prof.get("arudha_lagna_sign", 1)), lang))}</p>
+            <p style="margin:4px 0;"><strong>{
+            "उपपद लग्न (UL):" if hi else "Upapada Lagna (UL):"
+        }</strong> {escape(sign_name(int(j_prof.get("upapada_lagna_sign", 1)), lang))}</p>
+            <p style="margin:4px 0;"><strong>{
+            "AK–AmK संबंध:" if hi else "AK–AmK Alignment:"
+        }</strong> {
+            escape(
+                ("हाँ (सक्रिय)" if j_prof.get("ak_amk_connected") else "स्वतंत्र")
+                if hi
+                else ("Connected" if j_prof.get("ak_amk_connected") else "Independent")
+            )
+        }</p>
+            <p style="margin:4px 0;"><strong>{"DK–UL संबंध:" if hi else "DK–UL Alignment:"}</strong> {
+            escape(
+                ("हाँ (सहयोगी)" if j_prof.get("dk_ul_connected") else "स्वतंत्र")
+                if hi
+                else ("Connected" if j_prof.get("dk_ul_connected") else "Independent")
+            )
+        }</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="sub-head">{
+            "सप्तम भाव, कारक एवं नवांश समन्वय"
+            if hi
+            else "7th House, Spouse Significator & Navamsha Synthesis"
+        }</h3>
+          <p style="margin:4px 0;"><strong>{
+            "कारक आधार:" if hi else "Significator Basis:"
+        }</strong> {escape(gender_lbl)}</p>
+          {f'<p style="margin:4px 0;">{escape(rel_sum)}</p>' if rel_sum else ""}
+          <p style="margin:4px 0;">{
+            (
+                "जैमिनी प्रणाली राशि दृष्टि और चर कारकों पर आधारित है। उपपद लग्न और दारकारक आपसी समझ, सहयोग और पारिवारिक सामंजस्य की प्रवृत्ति दर्शाते हैं।"
+                if hi
+                else "Jaimini analysis uses sign-based Rashi Drishti and Chara Karakas independently of Parashari aspects. Relationship indications reflect tendencies for harmony and mutual understanding, never deterministic outcomes."
+            )
+        }</p>
+        </div>
+        """
+
+    # ── FINAL PAGE(S): METHODOLOGY, CONFIDENCE & PROVENANCE APPENDIX ──
+    prov_rows: list[str] = []
+    if not ext.get("hide_provenance"):
+        for s in statements or []:
+            pr = s.get("provenance", {})
+            prov_rows.append(
+                f"<tr><td>{escape(str(s.get('rule_id', '')))}</td>"
+                f"<td>{escape(str(s.get('tier', '')))}</td>"
+                f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
+            )
+        for it in ranked:
+            pr = it.get("provenance", {})
+            prov_rows.append(
+                f"<tr><td>{escape(str(it.get('rule_id', '')))}</td>"
+                f"<td>{escape(str(it.get('tier', '')))}</td>"
+                f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
+            )
+        for sec in prof_sections:
+            for it in sec.get("items", []):
+                pr = it.get("provenance", {})
+                prov_rows.append(
+                    f"<tr><td>{escape(str(it.get('rule_id', '')))}</td>"
+                    f"<td>{escape(str(it.get('tier', '')))}</td>"
+                    f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
                 )
-                sec_blocks.append(
-                    f'<h3 style="margin-top:8px;">{escape(sec["title"][lang])}</h3>{items_html}'
-                )
-            patrika_profile_html = (
-                '<div class="page-break"></div>'
-                f"<h2>{'व्यक्तित्व, रंग-रूप, माता-पिता, भाई-बहन एवं जीवन विवरण' if hi else 'Appearance, Family, Education, Career & Life Profile'}</h2>"
-                + "".join(sec_blocks)
-            )
-            if not extended_data.get("hide_provenance"):
-                prov_rows: list[str] = []
-                for s in statements or []:
-                    pr = s.get("provenance", {})
-                    prov_rows.append(
-                        f"<tr><td>{escape(str(s.get('rule_id', '')))}</td>"
-                        f"<td>{escape(str(s.get('tier', '')))}</td>"
-                        f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
-                    )
-                for sec in prof_sections:
-                    for it in sec.get("items", []):
-                        pr = it.get("provenance", {})
-                        prov_rows.append(
-                            f"<tr><td>{escape(str(it.get('rule_id', '')))}</td>"
-                            f"<td>{escape(str(it.get('tier', '')))}</td>"
-                            f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
-                        )
-                if prov_rows:
-                    patrika_profile_html += (
-                        '<div class="page-break"></div>'
-                        f"<h2>{'परिशिष्ट: नियम एवं शास्त्र संदर्भ (Provenance)' if hi else 'Appendix: Rule & Classical Provenance'}</h2>"
-                        "<table><thead><tr>"
-                        f"<th>{'नियम' if hi else 'Rule ID'}</th>"
-                        f"<th>{'स्तर' if hi else 'Tier'}</th>"
-                        f"<th>{'ग्रंथ एवं अध्याय' if hi else 'Source & Reference'}</th>"
-                        f"</tr></thead><tbody>{''.join(prov_rows)}</tbody></table>"
-                    )
-            ranked = extended_data.get("ranked_insights") or []
-            if ranked:
-                buckets: list[tuple[str, str, str]] = [
-                    ("MAIN_INDICATION", "मुख्य संकेत", "Main indications"),
-                    ("QUALIFICATION", "ध्यान देने योग्य बातें", "Important considerations"),
-                    ("TIMING_INFLUENCE", "वर्तमान समय का प्रभाव", "Current period influences"),
-                ]
-                b_html = []
-                for b_key, b_hi, b_en in buckets:
-                    b_items = [x for x in ranked if x.get("presentation_category") == b_key]
-                    if not b_items:
-                        continue
-                    rows = "".join(
-                        f'<p style="margin:3px 0;">• {escape(it["text"][lang])} '
-                        f'<span style="color:#666;font-size:8.5pt;">[{escape(it["rule_id"])} · {escape(it["tier"])}]</span></p>'
-                        for it in b_items
-                    )
-                    b_html.append(f'<h3 style="margin-top:8px;">{b_hi if hi else b_en}</h3>{rows}')
-                if b_html:
-                    patrika_profile_html = (
-                        '<div class="page-break"></div>'
-                        f"<h2>{'प्रमुख निष्कर्ष एवं समय संकेत' if hi else 'Key Insights & Period Influences'}</h2>"
-                        + "".join(b_html)
-                        + patrika_profile_html
-                    )
-            patrika_profile_html += (
-                '<p style="margin-top:12px;color:#666;font-size:8pt;">'
-                "Engine: Skyfield DE440s · Ayanamsa: Lahiri · Bhava: Sripati · Knowledge Bank: v2.0 (462 rules)"
-                "</p>"
-            )
+
+    p9_html = f"""
+    <div class="page-break"></div>
+    {section_header("APPENDIX · METHODOLOGY & PROVENANCE", "गणना पद्धति, स्थिरता एवं शास्त्र संदर्भ" if hi else "Methodology, Confidence & Scholarly Provenance")}
+    <h3 class="sub-head">{"जन्म-समय स्थिरता सूचकांक" if hi else "Birth-Time Stability & Confidence"}</h3>
+    {render_confidence_strip(ext.get("confidence"), lang, dev)}
+    <div class="card">
+      <p style="margin:3px 0;"><strong>{"पंचांग व खगोल इंजन:" if hi else "Ephemeris & Ayanamsa:"}</strong> Skyfield DE440s · {escape(ay_lbl)} · {escape(bh_lbl)}</p>
+      <p style="margin:3px 0;"><strong>{"प्रामाणिक संस्करण:" if hi else "Canonical Editions:"}</strong> BPHS (Ranjan V1/V2), Laghu Parashari, Phaladeepika (Sastri 1937), Saravali (Santhanam 1983), Jaimini Upadesha Sutras (Rath 1997)</p>
+      <p style="margin:3px 0;"><strong>{"सीमाएँ:" if hi else "Interpretive Limits:"}</strong> {"यह प्रतिवेदन पारंपरिक ज्योतिषीय सिद्धांतों पर आधारित है; इसे चिकित्सीय, कानूनी या निश्चित भविष्यवाणी के रूप में न लें।" if hi else "This publication presents traditional Jyotish principles; analytical indices are not statistical event probabilities or medical/legal advice."}</p>
+    </div>
+    {f'<h3 class="sub-head">{"नियम एवं शास्त्र संदर्भ (Provenance)" if hi else "Rule & Classical Provenance"}</h3><table><thead><tr><th>{"नियम" if hi else "Rule ID"}</th><th>{"स्तर" if hi else "Tier"}</th><th>{"ग्रंथ एवं संदर्भ" if hi else "Source & Reference"}</th></tr></thead><tbody>{"".join(prov_rows)}</tbody></table>' if prov_rows else ""}
+    """
 
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8" />
-<style>
-  @font-face {{
-    font-family: "NotoDev";
-    src: url("file:///usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf");
-    font-weight: 400;
-  }}
-  @font-face {{
-    font-family: "NotoDev";
-    src: url("file:///usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf");
-    font-weight: 700;
-  }}
-  @page {{
-    size: A4;
-    margin: 13mm 11mm 13mm 11mm;
-    @top-left {{
-      content: "{"पराशर चक्षु · वैदिक जन्म पत्रिका" if hi else "Parashar Chakshu · Vedic Birth Chart"}";
-      font-family: "NotoDev", "DejaVu Sans", sans-serif;
-      font-size: 7.5pt;
-      color: #78716c;
-      border-bottom: 0.5pt solid #e7e5e4;
-      padding-bottom: 2mm;
-      margin-bottom: 2mm;
-    }}
-    @top-right {{
-      content: "{escape(_d(date_part, dev))} · {escape(_d(time_part[:5], dev))} ({escape(tz_lbl)})";
-      font-family: "NotoDev", "DejaVu Sans", sans-serif;
-      font-size: 7.5pt;
-      color: #78716c;
-      border-bottom: 0.5pt solid #e7e5e4;
-      padding-bottom: 2mm;
-      margin-bottom: 2mm;
-    }}
-    @bottom-left {{
-      content: "SHA-256: {fp_short}… · {"पराशरी मानक" if hi else "Parashari Standard"}";
-      font-family: "NotoDev", "DejaVu Sans", sans-serif;
-      font-size: 7pt;
-      color: #78716c;
-      border-top: 0.5pt solid #e7e5e4;
-      padding-top: 2mm;
-    }}
-    @bottom-right {{
-      content: "{"पृष्ठ " if hi else "Page "}" counter(page) " / " counter(pages);
-      font-family: "NotoDev", "DejaVu Sans", sans-serif;
-      font-size: 7pt;
-      color: #78716c;
-      border-top: 0.5pt solid #e7e5e4;
-      padding-top: 2mm;
-    }}
-  }}
-  @page :first {{
-    margin-top: 9mm;
-    @top-left {{ content: none; border: none; }}
-    @top-right {{ content: none; border: none; }}
-  }}
-  * {{ box-sizing: border-box; }}
-  body {{
-    font-family: "NotoDev", "DejaVu Sans", sans-serif;
-    font-size: 8.3pt;
-    color: #1c1917;
-    margin: 0;
-    line-height: 1.38;
-  }}
-  .masthead {{
-    text-align: center;
-    background: #fffbeb;
-    border: 1pt solid #d97706;
-    border-top: 3pt solid #7c2d12;
-    border-radius: 4px;
-    padding: 6px 12px 7px;
-    margin-bottom: 8px;
-  }}
-  .invocation {{ font-size: 7.5pt; color: #9a3412; font-weight: 700; letter-spacing: 0.3px; }}
-  .masthead h1 {{ margin: 1px 0; font-size: 13.5pt; color: #7c2d12; font-weight: 700; }}
-  .masthead .sub {{ font-size: 7.8pt; color: #57534e; }}
-
-  .meta-grid {{
-    display: table;
-    width: 100%;
-    border-collapse: collapse;
-    background: #fafaf9;
-    border: 0.6pt solid #d6d3d1;
-    margin-bottom: 8px;
-    font-size: 7.9pt;
-  }}
-  .meta-row {{ display: table-row; }}
-  .meta-cell {{
-    display: table-cell;
-    width: 33.33%;
-    padding: 4px 7px;
-    border-bottom: 0.4pt solid #e7e5e4;
-    border-right: 0.4pt solid #e7e5e4;
-  }}
-  .meta-cell:last-child {{ border-right: none; }}
-  .meta-lbl {{ color: #78716c; font-size: 7.2pt; display: block; }}
-  .meta-val {{ color: #1c1917; font-weight: 700; }}
-
-  .charts-row {{
-    display: table;
-    width: 100%;
-    table-layout: fixed;
-    border-spacing: 6px 0;
-    margin: 0 -6px 8px -6px;
-  }}
-  .chart-card {{
-    display: table-cell;
-    width: 33.33%;
-    border: 0.6pt solid #d6d3d1;
-    background: #ffffff;
-    border-radius: 4px;
-    padding: 5px 6px 6px;
-    text-align: center;
-    vertical-align: top;
-  }}
-  .chart-title {{ font-size: 8.5pt; font-weight: 700; color: #7c2d12; margin: 0 0 4px; }}
-  .chart-stage {{
-    position: relative;
-    width: 162px;
-    height: 162px;
-    margin: 0 auto;
-    background: #fffdf9;
-  }}
-  .chart-stage svg {{ width: 162px; height: 162px; display: block; }}
-  .ch-rashi {{
-    position: absolute;
-    transform: translate(-50%, -50%);
-    font-size: 6.8pt;
-    font-weight: 700;
-    color: #9a3412;
-    line-height: 1;
-  }}
-  .ch-planets {{
-    position: absolute;
-    transform: translate(-50%, -50%);
-    font-size: 7.2pt;
-    font-weight: 700;
-    color: #1c1917;
-    line-height: 1.12;
-    text-align: center;
-    white-space: nowrap;
-  }}
-
-  h2 {{
-    font-size: 9.2pt;
-    color: #7c2d12;
-    margin: 6px 0 4px;
-    padding-left: 6px;
-    border-left: 2.5pt solid #d97706;
-    font-weight: 700;
-  }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 7.8pt; margin-bottom: 7px; }}
-  th {{
-    background: #7c2d12;
-    color: #fffbeb;
-    text-align: left;
-    padding: 3.5px 6px;
-    font-weight: 700;
-  }}
-  td {{ padding: 3px 6px; border-bottom: 0.4pt solid #e7e5e4; }}
-  tr:nth-child(even) td {{ background: #fafaf9; }}
-  tr.lagna-row td {{ background: #fef3c7; }}
-
-  .two-col {{ display: table; width: 100%; table-layout: fixed; border-spacing: 8px 0; margin: 0 -8px; }}
-  .col-box {{
-    display: table-cell;
-    width: 50%;
-    background: #fafaf9;
-    border: 0.6pt solid #d6d3d1;
-    border-radius: 4px;
-    padding: 6px 8px;
-    vertical-align: top;
-    font-size: 7.9pt;
-  }}
-  .col-box h3 {{ margin: 0 0 4px; font-size: 8.8pt; color: #7c2d12; border-bottom: 0.5pt solid #e7e5e4; padding-bottom: 2px; }}
-  .kv-line {{ margin: 1.5px 0; }}
-  .kv-k {{ color: #57534e; }}
-
-  .page-break {{ page-break-before: always; }}
-  .dasha-grid {{ display: table; width: 100%; border-spacing: 5px; margin: 0 -5px 6px -5px; }}
-  .dasha-row {{ display: table-row; }}
-  .dasha-cell {{
-    display: table-cell;
-    width: 33.33%;
-    background: #fafaf9;
-    border: 0.5pt solid #d6d3d1;
-    border-left: 2.5pt solid #7c2d12;
-    border-radius: 3px;
-    padding: 4px 7px;
-  }}
-  .d-lord {{ font-weight: 700; font-size: 8.4pt; color: #7c2d12; }}
-  .d-dates {{ font-size: 7.4pt; color: #44403c; }}
-
-  .kb-card {{
-    background: #fafaf9;
-    border: 0.5pt solid #e7e5e4;
-    border-left: 2.5pt solid #d97706;
-    border-radius: 3px;
-    padding: 5px 8px;
-    margin-bottom: 5px;
-    font-size: 8.1pt;
-  }}
-  .badge {{
-    display: inline-block;
-    background: #fef3c7;
-    color: #92400e;
-    border: 0.5pt solid #d97706;
-    border-radius: 2px;
-    padding: 0 4px;
-    font-size: 7pt;
-    font-weight: 700;
-    margin-right: 4px;
-  }}
-</style>
+<title>{"पराशर चक्षु — वैदिक जन्म पत्रिका" if hi else "ParasharChakshu — Vedic Birth Chart"}</title>
+<style>{css}</style>
 </head>
 <body>
-  <div class="masthead">
-    <div class="invocation">{"॥ श्री गणेशाय नमः ॥" if hi else "PARASHAR CHAKSHU"}</div>
-    <h1>{"वैदिक जन्म पत्रिका (पराशरी)" if hi else "Vedic Birth Chart (Parashari)"}</h1>
-    <div class="sub">{
-        "निरयण ग्रह गणित · पंचांग · अवकहड़ा · विंशोत्तरी दशा · पराशरी विश्लेषण"
-        if hi
-        else "Sidereal Ephemeris · Panchang · Avakhada · Vimshottari Dasha · BPHS Readings"
-    }</div>
-  </div>
-
-  <div class="meta-grid">
-    <div class="meta-row">
-      <div class="meta-cell"><span class="meta-lbl">{
-        "जन्म तिथि व समय" if hi else "Birth Date & Time"
-    }</span><span class="meta-val">{_d(date_part, dev)} · {_d(time_part[:5], dev)} ({
-        escape(zone_lbl)
-    })</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{
-        "स्थान निर्देशांक" if hi else "Coordinates"
-    }</span><span class="meta-val">{_d(inp["latitude"], dev)}° N, {
-        _d(inp["longitude"], dev)
-    }° E</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{
-        "लग्न / नामाक्षर" if hi else "Lagna / Naam Akshar"
-    }</span><span class="meta-val">{escape(lagna_lbl)} {_d(lagna["degree"], dev)} · {
-        escape(naam_lbl)
-    }</span></div>
-    </div>
-    <div class="meta-row">
-      <div class="meta-cell"><span class="meta-lbl">{
-        "राशि / नक्षत्र-चरण" if hi else "Rashi / Nakshatra-Pada"
-    }</span><span class="meta-val">{escape(av["rashi"][lang])} · {
-        escape(pan["nakshatra"]["name"][lang])
-    }</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{
-        "अयनांश / भाव प्रणाली" if hi else "Ayanamsa / Bhava"
-    }</span><span class="meta-val">{escape(ay_lbl)} ({_d(cfg["ayanamsa_value"], dev)}°) · {
-        escape(bhava_lbl)
-    }</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{
-        "जन्म दशा शेष" if hi else "Birth Dasha Balance"
-    }</span><span class="meta-val">{escape(birth_lord)} ({_d(data["dasha"]["balance_years"], dev)} {
-        "वर्ष" if hi else "yr"
-    })</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{
-        "लिंग (कारक आधार)" if hi else "Gender (Karaka Basis)"
-    }</span><span class="meta-val">{
-        escape(
-            {"M": "पुरुष" if hi else "Male", "F": "महिला" if hi else "Female"}.get(
-                (extended_data or {}).get("gender", "O"), "तटस्थ" if hi else "Unspecified"
-            )
-        )
-    }</span></div>
-    </div>
-  </div>
-
-  <div class="charts-row">
-    <div class="chart-card"><div class="chart-title">{
-        "लग्न कुंडली (D1)" if hi else "Lagna Chart (D1)"
-    }</div>{d1_html}</div>
-    <div class="chart-card"><div class="chart-title">{
-        "नवमांश कुंडली (D9)" if hi else "Navamsa Chart (D9)"
-    }</div>{d9_html}</div>
-    <div class="chart-card"><div class="chart-title">{"चन्द्र कुंडली" if hi else "Chandra Chart"}</div>{
-        chandra_html
-    }</div>
-  </div>
-
-  <h2>{"ग्रह स्पष्ट (निरयण)" if hi else "Planetary Positions (Sidereal)"}</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>{"ग्रह" if hi else "Body"}</th>
-        <th>{"राशि" if hi else "Sign"}</th>
-        <th>{"अंश-कला-विकला" if hi else "Degree"}</th>
-        <th>{"नक्षत्र (चरण)" if hi else "Nakshatra (Pada)"}</th>
-        <th>{"भाव / चलित" if hi else "House / Chalit"}</th>
-        <th>{"अवस्था" if hi else "Dignity / Flags"}</th>
-      </tr>
-    </thead>
-    <tbody>{"".join(p_rows)}</tbody>
-  </table>
-
-  <div class="two-col">
-    <div class="col-box">
-      <h3>{"जन्मकालीन पंचांग" if hi else "Birth Panchang"}</h3>
-      {samvat_line}
-      <div class="kv-line"><span class="kv-k">{"वार" if hi else "Vara"}:</span> <b>{
-        escape(pan["vara"]["name"][lang])
-    }</b></div>
-      <div class="kv-line"><span class="kv-k">{
-        "पक्ष / तिथि" if hi else "Paksha / Tithi"
-    }:</span> <b>{escape(paksha_lbl)} · {escape(pan["tithi"]["name"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{"नक्षत्र" if hi else "Nakshatra"}:</span> <b>{
-        escape(pan["nakshatra"]["name"][lang])
-    }</b></div>
-      <div class="kv-line"><span class="kv-k">{"योग / करण" if hi else "Yoga / Karana"}:</span> <b>{
-        escape(pan["yoga"]["name"][lang])
-    } · {escape(pan["karana"]["name"][lang])}</b></div>
-    </div>
-    <div class="col-box">
-      <h3>{"अवकहड़ा चक्र" if hi else "Avakhada Chakra"}</h3>
-      <div class="kv-line"><span class="kv-k">{
-        "राशि / स्वामी" if hi else "Rashi / Lord"
-    }:</span> <b>{escape(av["rashi"][lang])} / {escape(av["rashi_lord"][lang])}</b></div>
-      <div class="kv-line"><span class="kv-k">{
-        "वर्ण / वश्य / योनि" if hi else "Varna / Vashya / Yoni"
-    }:</span> <b>{escape(av["varna"][lang])} · {escape(av["vashya"][lang])} · {
-        escape(av["yoni"][lang])
-    }</b></div>
-      <div class="kv-line"><span class="kv-k">{
-        "गण / नाड़ी / तत्त्व" if hi else "Gana / Nadi / Tatva"
-    }:</span> <b>{escape(av["gana"][lang])} · {escape(av["nadi"][lang])} · {
-        escape(av["tatva"][lang])
-    }</b></div>
-      <div class="kv-line"><span class="kv-k">{"पाया / युञ्जा" if hi else "Paya / Yunja"}:</span> <b>{
-        escape(av["paya"][lang])
-    } · {escape(av["yunja"][lang])}</b></div>
-    </div>
-  </div>
-
-  <div class="page-break"></div>
-
-  <h2>{"विंशोत्तरी महादशा चक्र (१२० वर्ष)" if hi else "Vimshottari Mahadasha Cycle (120 Years)"}</h2>
-  <div class="dasha-grid">
-    <div class="dasha-row">{"".join(maha_cards[0:3])}</div>
-    <div class="dasha-row">{"".join(maha_cards[3:6])}</div>
-    <div class="dasha-row">{"".join(maha_cards[6:9])}</div>
-  </div>
-
-  <h2>{"प्रथम महादशा — अन्तर्दशा विवरण" if hi else "Birth Mahadasha — Antardasha Breakdown"} ({
-        escape(tz_lbl)
-    })</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>{"महादशा – अन्तर्दशा" if hi else "Mahadasha – Antardasha"}</th>
-        <th>{"प्रारंभ" if hi else "Start"} ({escape(tz_lbl)})</th>
-        <th>{"समाप्ति" if hi else "End"} ({escape(tz_lbl)})</th>
-      </tr>
-    </thead>
-    <tbody>{antar_html}</tbody>
-  </table>
-
-  <h2>{
-        "पराशरी ज्ञान कोश फलादेश (बृहत् पराशर होरा शास्त्र आधारित)"
-        if hi
-        else "BPHS-Primary Interpretive Readings"
-    }</h2>
-  {kb_cards if kb_cards else f"<p>{'कोई नियम सक्रिय नहीं' if hi else 'No matching rules.'}</p>"}
-  {
-        ""
-        if not extended_data
-        else f'''
-  <div class="page-break"></div>
-  <h2>{"दशमांश (D10), सर्वाष्टकवर्ग (SAV) एवं योग-जैमिनी" if hi else "Dasamsa (D10), Ashtakavarga SAV, Yogas & Jaimini"}</h2>
-  {active_dasha_html}
-  <div class="two-col">
-    <div class="col-box" style="text-align:center;">
-      <h3>{"दशमांश कुंडली (D10 — कर्म)" if hi else "Dasamsa Chart (D10)"}</h3>
-      {_render_html_chart(extended_data["d10"], lang, dev)}
-    </div>
-    <div class="col-box">
-      <h3>{"सर्वाष्टकवर्ग (SAV — कुल " + _d(extended_data["sav_total"], dev) + " बिंदु)" if hi else "Sarvashtakavarga (SAV)"}</h3>
-      <div class="kv-line">{", ".join(_d(b, dev) for b in extended_data["sav"])}</div>
-      <h3 style="margin-top:6px;">{"योग, दोष एवं जैमिनी" if hi else "Yogas, Doshas & Jaimini"}</h3>
-      <div class="kv-line"><b>{"योग" if hi else "Yogas"}:</b> {escape(", ".join(extended_data["yogas"]) or "—")}</div>
-      <div class="kv-line"><b>{"मांगलिक / कालसर्प" if hi else "Manglik / Kaal Sarpa"}:</b> {escape(extended_data.get("doshas_summary", "—"))}</div>
-      <div class="kv-line"><b>{"इष्ट देव" if hi else "Ishta Devata"}:</b> {escape(extended_data["ishta"])}</div>
-      <div class="kv-line"><b>{"कर्म संश्लेषण" if hi else "Karma Synthesis"}:</b> {escape(extended_data["karma"])}</div>
-    </div>
-  </div>
-  <h2 style="margin-top:6px;">{"ग्रह प्रभावी बल एवं फलित क्षमता (षड्बल + अवस्था + कारकत्व)" if hi else "Effective Planet Strength & Functional Role"}</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>{"ग्रह" if hi else "Planet"}</th>
-        <th>{"प्रभावी बल" if hi else "Effective Score"}</th>
-        <th>{"कारकत्व" if hi else "Functional Role"}</th>
-        <th>{"क्षमता स्तर" if hi else "Capacity"}</th>
-      </tr>
-    </thead>
-    <tbody>{planet_strength_html}</tbody>
-  </table>
-  <h2 style="margin-top:6px;">{"बहु-आयामी फलादेश (षड्बल + अष्टकवर्ग + त्रि-दशा + गोचर)" if hi else "Multi-Pillar Domain Predictions"}</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>{"क्षेत्र" if hi else "Domain"}</th>
-        <th>{"अंक" if hi else "Score"}</th>
-        <th>{"दृष्टिकोण" if hi else "Outlook"}</th>
-        <th>{"विश्लेषण" if hi else "Summary"}</th>
-      </tr>
-    </thead>
-    <tbody>{domain_rows_html}</tbody>
-  </table>
-  {upaya_html}
-  {patrika_profile_html}
-  '''
-    }
+  {p1_html}
+  {p2_html}
+  {p3_html}
+  {p4_html}
+  {p5_html}
+  {p6_html}
+  {p7_html}
+  {p8_html}
+  {p9_html}
 </body>
 </html>"""
 
@@ -781,13 +573,13 @@ def render_kundali_pdf(
     data: dict[str, Any],
     charts: dict[str, Chart],
     statements: list[dict[str, Any]] | None = None,
-    lang: Literal["en", "hi"] = "hi",
+    lang: Literal["en", "hi"] = "en",
     display_zone: str = "Asia/Kolkata",
     devanagari_digits: bool | None = None,
     extended_data: dict[str, Any] | None = None,
 ) -> bytes:
-    """Render a full Hindi/English Kundali PDF with Noto Sans Devanagari via WeasyPrint."""
-    import weasyprint  # type: ignore[import-not-found]
+    """Render an editorial WeasyPrint PDF for the computed Kundali."""
+    from weasyprint import HTML  # type: ignore[import-not-found]
 
     html = _build_html(
         data,
@@ -798,5 +590,4 @@ def render_kundali_pdf(
         devanagari_digits=devanagari_digits,
         extended_data=extended_data,
     )
-    pdf_bytes: bytes = weasyprint.HTML(string=html).write_pdf()
-    return pdf_bytes
+    return bytes(HTML(string=html).write_pdf())
