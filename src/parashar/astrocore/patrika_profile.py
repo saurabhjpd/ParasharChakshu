@@ -78,9 +78,9 @@ def extract_patrika_facts(
     l4_score = eff_scores.get(h_lord(4), 50.0)
     mo_score = eff_scores.get("MO", 50.0)
     h4_malefics = any(p in by_house[4] for p in ("SA", "MA", "RA", "KE"))
-    if (l4_score >= 55.0 or mo_score >= 60.0) and not h4_malefics:
+    if (l4_score >= 68.0 and mo_score >= 62.0) and not h4_malefics:
         mother_support = "STRONG"
-    elif h4_malefics or mo_score < 40.0:
+    elif h4_malefics or mo_score < 52.0 or l4_score < 52.0:
         mother_support = "CARE"
     else:
         mother_support = "BALANCED"
@@ -89,9 +89,9 @@ def extract_patrika_facts(
     su_score = eff_scores.get("SU", 50.0)
     h9_malefics = any(p in by_house[9] for p in ("SA", "RA", "KE"))
     d12_su_house = whole_sign_house(varga_sign(plons["SU"], 12), d12_lagna)
-    if (l9_score >= 55.0 or su_score >= 60.0) and not h9_malefics:
+    if (l9_score >= 68.0 and su_score >= 62.0) and not h9_malefics:
         father_support = "STRONG"
-    elif h9_malefics or d12_su_house in (6, 8, 12):
+    elif h9_malefics or d12_su_house in (6, 8, 12) or l9_score < 52.0:
         father_support = "CARE"
     else:
         father_support = "BALANCED"
@@ -100,9 +100,9 @@ def extract_patrika_facts(
     ma_score = eff_scores.get("MA", 50.0)
     h3_benefics = any(p in by_house[3] for p in ("JU", "VE", "ME", "MO"))
     h3_malefics = any(p in by_house[3] for p in ("SA", "RA", "KE"))
-    if (l3_score >= 55.0 or h3_benefics) and not h3_malefics:
+    if (l3_score >= 66.0 or h3_benefics) and not h3_malefics:
         younger_sib = "HARMONIOUS"
-    elif h3_malefics or ma_score < 40.0:
+    elif h3_malefics or ma_score < 52.0 or l3_score < 52.0:
         younger_sib = "COMPETITIVE"
     else:
         younger_sib = "BALANCED"
@@ -110,7 +110,7 @@ def extract_patrika_facts(
     l11_score = eff_scores.get(h_lord(11), 50.0)
     elder_sib = (
         "SUPPORTIVE"
-        if (l11_score >= 55.0 or "JU" in by_house[11] or "VE" in by_house[11])
+        if (l11_score >= 64.0 or "JU" in by_house[11] or "VE" in by_house[11])
         else "SELF_RELIANT"
     )
 
@@ -139,7 +139,7 @@ def extract_patrika_facts(
         "patrika.d3_lagna": d3_lagna,
         "patrika.mother_support": mother_support,
         "patrika.father_support": father_support,
-        "patrika.parents_overall": "SUPPORTIVE" if (l4_score + l9_score) >= 105.0 else "ATTENTIVE",
+        "patrika.parents_overall": "SUPPORTIVE" if (l4_score + l9_score) >= 126.0 else "ATTENTIVE",
         "patrika.younger_sib": younger_sib,
         "patrika.elder_sib": elder_sib,
         "patrika.h2_lord": h_lord(2),
@@ -150,13 +150,13 @@ def extract_patrika_facts(
         "patrika.strongest_planet": strongest_planet,
         "patrika.study_distracted": (me_weak or ju_with_ke or "RA" in h1_planets),
         "patrika.stream_tech": (l5 in ("ME", "SA", "RA") or d24_l5 in (1, 5, 10, 11)),
-        "patrika.moon_sensitive": mo_score < 55.0,
+        "patrika.moon_sensitive": mo_score < 62.0,
         "patrika.job_over_biz": eff_scores.get(h_lord(10), 50.0) >= eff_scores.get(h_lord(7), 50.0),
-        "patrika.h4_strong": (l4_score >= 50.0 or eff_scores.get("VE", 50.0) >= 55.0),
-        "patrika.distant_growth": (len(by_house[12]) > 0 or len(by_house[9]) > 0),
+        "patrika.h4_strong": (l4_score >= 66.0 and eff_scores.get("VE", 50.0) >= 60.0),
+        "patrika.distant_growth": (len(by_house[12]) > 0 or len(by_house[9]) >= 2),
         "patrika.d9_l7_house": whole_sign_house(varga_sign(plons[h_lord(7)], 9), d9_lagna),
         "patrika.manglik": bool(doshas.get("manglik", {}).get("present")),
-        "patrika.children_strong": (eff_scores.get(l5, 50.0) + eff_scores.get("JU", 50.0)) >= 100.0,
+        "patrika.children_strong": (eff_scores.get(l5, 50.0) + eff_scores.get("JU", 50.0)) >= 126.0,
         "patrika.gana": str(k.avakhada["gana"]["en"]),
         "patrika.paya": str(k.avakhada["paya"]["en"]),
         "patrika.ishta_planet": str(dev_ch["ishta_devata"]["lord"]),
