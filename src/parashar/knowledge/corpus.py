@@ -32,11 +32,16 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("mars.dignity", "str"),
         FactSpec("mercury.house", "house"),
         FactSpec("mercury.dignity", "str"),
+        FactSpec("mercury.combust", "bool"),
+        FactSpec("mercury.retrograde", "bool"),
+        FactSpec("mercury.role", "str"),
         FactSpec("jupiter.house", "house"),
         FactSpec("jupiter.dignity", "str"),
+        FactSpec("jupiter.with_ketu", "bool"),
         FactSpec("venus.house", "house"),
         FactSpec("venus.dignity", "str"),
         FactSpec("saturn.house", "house"),
+        FactSpec("saturn.chalit_house", "house"),
         FactSpec("saturn.dignity", "str"),
         FactSpec("rahu.house", "house"),
         FactSpec("ketu.house", "house"),
@@ -79,6 +84,7 @@ def facts_from_chart_data(
     birth_dasha_lord: str,
     yogas: list[dict[str, Any]] | None = None,
     sav: list[int] | None = None,
+    func_nature: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Fact]:
     """Build grounded Fact map from serialized Kundali dicts (keeps L2/L3 decoupled)."""
     facts: dict[str, Fact] = {
@@ -86,6 +92,9 @@ def facts_from_chart_data(
         "lagna.nakshatra": Fact(lagna["nakshatra"], STABLE),
         "dasha.maha_lord": Fact(birth_dasha_lord, STABLE),
     }
+    pmap = {p["id"]: p for p in planets}
+    if "JU" in pmap and "KE" in pmap:
+        facts["jupiter.with_ketu"] = Fact(pmap["JU"]["sign"] == pmap["KE"]["sign"], STABLE)
     if yogas is not None:
         yoga_ids = {y["id"] for y in yogas}
         facts["yoga.gajakesari"] = Fact("GAJAKESARI" in yoga_ids, STABLE)
@@ -97,6 +106,14 @@ def facts_from_chart_data(
         if not prefix:
             continue
         facts[f"{prefix}.house"] = Fact(p["house_whole"], STABLE)
+        if f"{prefix}.chalit_house" in DEFAULT_REGISTRY:
+            facts[f"{prefix}.chalit_house"] = Fact(p["house_chalit"], STABLE)
+        if f"{prefix}.combust" in DEFAULT_REGISTRY:
+            facts[f"{prefix}.combust"] = Fact(bool(p["combust"]), STABLE)
+        if f"{prefix}.retrograde" in DEFAULT_REGISTRY:
+            facts[f"{prefix}.retrograde"] = Fact(bool(p["retrograde"]), STABLE)
+        if func_nature and p["id"] in func_nature and f"{prefix}.role" in DEFAULT_REGISTRY:
+            facts[f"{prefix}.role"] = Fact(func_nature[p["id"]]["role"], STABLE)
         if f"{prefix}.sign" in DEFAULT_REGISTRY:
             facts[f"{prefix}.sign"] = Fact(p["sign"], STABLE)
         if f"{prefix}.dignity" in DEFAULT_REGISTRY:

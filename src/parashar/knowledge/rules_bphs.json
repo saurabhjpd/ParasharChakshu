@@ -214,11 +214,17 @@
   },
   {
     "id": "R-BPHS-0011",
-    "condition": {"key": "mercury.house", "op": "in", "value": [1, 2, 5, 9, 10]},
+    "condition": {
+      "all": [
+        {"key": "mercury.house", "op": "in", "value": [1, 2, 5, 9, 10]},
+        {"key": "mercury.combust", "op": "eq", "value": false},
+        {"key": "mercury.role", "op": "ne", "value": "MALEFIC"}
+      ]
+    },
     "slots": ["mercury.house"],
     "templates": {
-      "en": "Mercury in house {mercury.house} supports analytical skill, articulate speech, and structured learning.",
-      "hi": "भाव {mercury.house} में बुध की स्थिति विश्लेषण क्षमता, स्पष्ट वाणी और सुव्यवस्थित अध्ययन में सहायक प्रवृत्ति देती है।"
+      "en": "Unafflicted Mercury in house {mercury.house} supports analytical skill, articulate speech, and structured learning.",
+      "hi": "भाव {mercury.house} में अ-अस्त और शुभ बुध की स्थिति विश्लेषण क्षमता, स्पष्ट वाणी और सुव्यवस्थित अध्ययन में सहायक प्रवृत्ति देती है।"
     },
     "language_class": "TENDENCY",
     "tier": "B",
@@ -229,7 +235,7 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     }
   },
   {
@@ -314,11 +320,17 @@
   },
   {
     "id": "R-BPHS-0016",
-    "condition": {"key": "yoga.budhaditya", "op": "eq", "value": true},
+    "condition": {
+      "all": [
+        {"key": "yoga.budhaditya", "op": "eq", "value": true},
+        {"key": "mercury.combust", "op": "eq", "value": false},
+        {"key": "mercury.role", "op": "ne", "value": "MALEFIC"}
+      ]
+    },
     "slots": ["sun.house"],
     "templates": {
-      "en": "Budhaditya Yoga in house {sun.house} tends to sharpen analytical intelligence and expressive clarity.",
-      "hi": "भाव {sun.house} में बुधादित्य योग तीक्ष्ण बुद्धि, विश्लेषण क्षमता और स्पष्ट वाक्-शक्ति की प्रवृत्ति दर्शाता है।"
+      "en": "Unafflicted Budhaditya Yoga in house {sun.house} tends to sharpen analytical intelligence and expressive clarity.",
+      "hi": "भाव {sun.house} में अ-अस्त बुधादित्य योग तीक्ष्ण बुद्धि, विश्लेषण क्षमता और स्पष्ट वाक्-शक्ति की प्रवृत्ति दर्शाता है।"
     },
     "language_class": "TENDENCY",
     "tier": "B",
@@ -329,7 +341,7 @@
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0"
+      "rule_version": "1.1.0"
     }
   },
   {
@@ -345,6 +357,91 @@
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "Ch. 66, Ashtakavarga",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0018",
+    "condition": {
+      "any": [
+        {"key": "mercury.combust", "op": "eq", "value": true},
+        {"key": "mercury.retrograde", "op": "eq", "value": true}
+      ]
+    },
+    "slots": ["mercury.house"],
+    "templates": {
+      "en": "Combust or retrograde Mercury in house {mercury.house} tends to cause scattered concentration, speech hesitation, and uneven academic recall unless supported by patient, structured practice.",
+      "hi": "भाव {mercury.house} में अस्त या वक्री बुध एकाग्रता में भटकाव, वाणी में संकोच/अवरोध तथा अध्ययन में अस्थिरता की प्रवृत्ति देता है; धैर्यपूर्ण एवं नियमित अभ्यास से सुधार होता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24 & Combustion Principles",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0019",
+    "condition": {"key": "rahu.house", "op": "eq", "value": 1},
+    "slots": ["rahu.house"],
+    "templates": {
+      "en": "Rahu in the Ascendant (house {rahu.house}) brings restless curiosity and unconventional thought, often dispersing focus if not grounded in daily discipline.",
+      "hi": "लग्न (भाव {rahu.house}) में राहु की स्थिति तीव्र किंतु अस्थिर जिज्ञासा और ध्यान भटकने की प्रवृत्ति देती है; नियमित दिनचर्या से एकाग्रता सधती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Rahu Phala",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0020",
+    "condition": {"key": "jupiter.with_ketu", "op": "eq", "value": true},
+    "slots": ["jupiter.house"],
+    "templates": {
+      "en": "Jupiter conjunct Ketu in house {jupiter.house} favors intuitive insight over rote memorization, which can make conventional schooling feel disconnected.",
+      "hi": "भाव {jupiter.house} में गुरु-केतु युति रटंत विद्या के बजाय अंतर्ज्ञानात्मक समझ की ओर झुकाव देती है, जिससे पारंपरिक पढ़ाई में अरुचि या भटकाव हो सकता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Graha Yuti",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0021",
+    "condition": {"key": "saturn.chalit_house", "op": "eq", "value": 12},
+    "slots": ["saturn.chalit_house"],
+    "templates": {
+      "en": "Saturn shifting into Chalit house {saturn.chalit_house} indicates inward withdrawal and a slower, effort-intensive rhythm in formal studies.",
+      "hi": "चलित भाव {saturn.chalit_house} में शनि का जाना अंतर्मुखी स्वभाव तथा औपचारिक अध्ययन में धीमी, परिश्रम-साध्य गति की प्रवृत्ति दर्शाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 24, Bhava Chalit Phala",
       "edition": "Ranjan / Santhanam",
       "school": "BPHS",
       "curator": "ParasharChakshu",

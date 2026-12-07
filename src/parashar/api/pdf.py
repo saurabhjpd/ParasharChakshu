@@ -12,6 +12,8 @@ from parashar.astrocore.charts import Chart
 from parashar.contracts.geometry import HOUSE_POLYGONS, VIEWBOX
 from parashar.contracts.zodiac import LAGNA_ABBR, NAKSHATRAS, PLANETS, SIGNS
 
+_ROLE_HI = {"YOGAKARAKA": "योगकारक", "BENEFIC": "शुभ", "NEUTRAL": "सम", "MALEFIC": "अशुभ"}
+
 _DEV_TRANS = str.maketrans("0123456789", "०१२३४५६७८९")
 
 _DIGNITY_HI = {
@@ -221,6 +223,9 @@ def _build_html(
             f"<b>{_d(sm['vikram_samvat'], dev)} · {escape(sm['masa'][lang])}</b></div>"
         )
     domain_rows_html = ""
+    planet_strength_html = ""
+    active_dasha_html = ""
+    upaya_html = ""
     if extended_data and extended_data.get("domains"):
         domain_rows_html = "".join(
             f"<tr><td><b>{escape(d['title'][lang])}</b></td>"
@@ -228,6 +233,56 @@ def _build_html(
             f"<td>{escape(d['outlook'][lang])}</td>"
             f"<td>{escape(d['summary'][lang])}</td></tr>"
             for d in extended_data["domains"]
+        )
+    if extended_data and extended_data.get("eff_scores"):
+        eff = extended_data["eff_scores"]
+        fn = extended_data.get("func_nature", {})
+        avayogi = extended_data.get("avayogi")
+        ps_rows: list[str] = []
+        for pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA"):
+            sc = eff[pid]
+            role_raw = fn.get(pid, {}).get("role", "NEUTRAL")
+            role_lbl = _ROLE_HI.get(role_raw, role_raw) if hi else role_raw
+            note = (
+                "अत्यंत निर्बल"
+                if (hi and sc < 30)
+                else (
+                    "Weak"
+                    if sc < 30
+                    else (
+                        "प्रबल"
+                        if (hi and sc >= 65)
+                        else ("Strong" if sc >= 65 else "मध्यम" if hi else "Moderate")
+                    )
+                )
+            )
+            ps_rows.append(
+                f"<tr><td><b>{escape(_planet_full(pid, lang))}</b></td>"
+                f"<td>{_d(sc, dev)} / {_d(100, dev)}</td>"
+                f"<td>{escape(role_lbl)}</td>"
+                f"<td>{escape(note)}</td></tr>"
+            )
+        planet_strength_html = "".join(ps_rows)
+        dc = extended_data.get("dasha_conv", {})
+        vim_str = " → ".join(_planet_full(x, lang) for x in dc.get("vimshottari", []))
+        yog_obj = dc.get("yogini", {})
+        yog_str = (
+            f"{yog_obj.get('yogini', '')} ({_planet_full(yog_obj['lord'], lang)})"
+            if yog_obj.get("lord")
+            else "—"
+        )
+        av_lbl = _planet_full(avayogi, lang) if avayogi else "—"
+        active_dasha_html = (
+            f'<div class="kb-card"><b>{"वर्तमान सक्रिय दशा (आज की स्थिति)" if hi else "Currently Active Dasha"}:</b> '
+            f"{'विंशोत्तरी' if hi else 'Vimshottari'}: <b>{escape(vim_str)}</b> · "
+            f"{'योगिनी' if hi else 'Yogini'}: <b>{escape(yog_str)}</b> · "
+            f"{'अवयोगी ग्रह' if hi else 'Avayogi'}: <b>{escape(av_lbl)}</b></div>"
+        )
+        up = extended_data.get("upaya", {})
+        ip = up.get("ishta_practice", {})
+        upaya_html = (
+            f'<div class="kb-card"><b>{"आध्यात्मिक एवं वैदिक उपाय (सात्विक)" if hi else "Spiritual Discipline (Upaya)"}:</b> '
+            f"{escape(ip.get('mantra', ''))} · {escape(ip.get('daan', ''))} · {escape(ip.get('seva', ''))}</div>"
         )
 
     return f"""<!doctype html>
@@ -595,6 +650,7 @@ def _build_html(
         else f'''
   <div class="page-break"></div>
   <h2>{"दशमांश (D10), सर्वाष्टकवर्ग (SAV) एवं योग-जैमिनी" if hi else "Dasamsa (D10), Ashtakavarga SAV, Yogas & Jaimini"}</h2>
+  {active_dasha_html}
   <div class="two-col">
     <div class="col-box" style="text-align:center;">
       <h3>{"दशमांश कुंडली (D10 — कर्म)" if hi else "Dasamsa Chart (D10)"}</h3>
@@ -610,7 +666,19 @@ def _build_html(
       <div class="kv-line"><b>{"कर्म संश्लेषण" if hi else "Karma Synthesis"}:</b> {escape(extended_data["karma"])}</div>
     </div>
   </div>
-  <h2 style="margin-top:8px;">{"बहु-आयामी फलादेश (षड्बल + अष्टकवर्ग + त्रि-दशा + गोचर)" if hi else "Multi-Pillar Domain Predictions"}</h2>
+  <h2 style="margin-top:6px;">{"ग्रह प्रभावी बल एवं फलित क्षमता (षड्बल + अवस्था + कारकत्व)" if hi else "Effective Planet Strength & Functional Role"}</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>{"ग्रह" if hi else "Planet"}</th>
+        <th>{"प्रभावी बल" if hi else "Effective Score"}</th>
+        <th>{"कारकत्व" if hi else "Functional Role"}</th>
+        <th>{"क्षमता स्तर" if hi else "Capacity"}</th>
+      </tr>
+    </thead>
+    <tbody>{planet_strength_html}</tbody>
+  </table>
+  <h2 style="margin-top:6px;">{"बहु-आयामी फलादेश (षड्बल + अष्टकवर्ग + त्रि-दशा + गोचर)" if hi else "Multi-Pillar Domain Predictions"}</h2>
   <table>
     <thead>
       <tr>
@@ -622,6 +690,7 @@ def _build_html(
     </thead>
     <tbody>{domain_rows_html}</tbody>
   </table>
+  {upaya_html}
   '''
     }
 </body>

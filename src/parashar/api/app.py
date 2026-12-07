@@ -7,7 +7,7 @@ import time
 import uuid
 from collections import defaultdict, deque
 from collections.abc import Awaitable, Callable
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -338,8 +338,14 @@ def create_app(
         psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
         yogas = detect_yogas(k.planets, asc_sign)
         av_ak = ashtakavarga(asc_sign, psigns)
+        fn = functional_nature(asc_sign)
         facts = facts_from_chart_data(
-            k.lagna, k.planets, k.dasha.birth_lord, yogas=yogas, sav=av_ak["sav"]
+            k.lagna,
+            k.planets,
+            k.dasha.birth_lord,
+            yogas=yogas,
+            sav=av_ak["sav"],
+            func_nature=fn,
         )
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
         return {
@@ -380,8 +386,14 @@ def create_app(
         psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
         yogas = detect_yogas(k.planets, asc_sign)
         av_ak = ashtakavarga(asc_sign, psigns)
+        fn = functional_nature(asc_sign)
         facts = facts_from_chart_data(
-            k.lagna, k.planets, k.dasha.birth_lord, yogas=yogas, sav=av_ak["sav"]
+            k.lagna,
+            k.planets,
+            k.dasha.birth_lord,
+            yogas=yogas,
+            sav=av_ak["sav"],
+            func_nature=fn,
         )
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
         stmts = [{"rule_id": s.rule_id, "tier": s.tier, "text": s.text} for s in ev.statements]
@@ -393,10 +405,14 @@ def create_app(
             dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
             ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
             cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
-            pred = predict_comprehensive(k, engine(), cfg, req.latitude, req.longitude)
+            pred = predict_comprehensive(
+                k, engine(), cfg, req.latitude, req.longitude, as_of_utc=datetime.now(UTC)
+            )
             sm = samvat_and_masa(
                 plons["SU"], int(k.panchang["tithi"]["number"]), req.local.year, req.local.month
             )
+            sens = sensitive_points(k.planets, float(k.lagna["longitude"]))
+            upaya = spiritual_upaya(dev_ch["ishta_devata"], fn, sb)
             m_lbl = (
                 ("मांगलिक" if lang == "hi" else "Manglik")
                 if doshas["manglik"]["present"]
@@ -417,6 +433,11 @@ def create_app(
                 "karma": f"{ks['karma_class']} ({ks['confidence_score']}%)",
                 "samvat_masa": sm,
                 "domains": pred["domains"],
+                "eff_scores": pred["effective_planet_scores"],
+                "func_nature": fn,
+                "dasha_conv": pred["dasha_convergence"],
+                "avayogi": sens["yogi"]["avayogi_lord"],
+                "upaya": upaya,
             }
         pdf_bytes = render_kundali_pdf(
             data,
