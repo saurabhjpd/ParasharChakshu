@@ -242,8 +242,8 @@ def create_app(
     def chart_svg(
         req: BirthRequest,
         chart: Literal["D1", "CHANDRA", "D9", "CHALIT"] = "D1",
-        lang: Literal["en", "hi"] = "en",
-        devanagari_digits: bool = Query(default=False),
+        lang: Literal["en", "hi"] = "hi",
+        devanagari_digits: bool = Query(default=True),
     ) -> Response:
         k = run(req)
         return Response(

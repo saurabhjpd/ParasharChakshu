@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 UI_HTML = """<!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Parashar Chakshu — पराशर चक्षु</title>
+  <title>पराशर चक्षु — Parashar Chakshu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f172a; --card: #1e293b; --ink: #f8fafc; --muted: #94a3b8;
@@ -15,7 +18,7 @@ UI_HTML = """<!doctype html>
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      margin: 0; font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", system-ui, -apple-system, sans-serif;
       background: var(--bg); color: var(--ink); line-height: 1.5;
     }
     header {
@@ -251,7 +254,7 @@ const RASHI_NAMES = {
   hi: ["", "मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"]
 };
 
-let LANG = "en", DEV_DIGITS = false, CHART = "D1";
+let LANG = "hi", DEV_DIGITS = true, CHART = "D1";
 let DATA = null, KB = null, FORECAST = null, UNCERTAINTY = null;
 let SVGS = {}, PLACES_CACHE = [];
 let SELECTED_MD = 0, SELECTED_AD = 0;

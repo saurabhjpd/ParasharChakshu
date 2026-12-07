@@ -50,12 +50,13 @@ def _digits(n: int, devanagari: bool) -> str:
     return s.translate(str.maketrans("0123456789", "०१२३४५६७८९")) if devanagari else s
 
 
-def render_svg(chart: Chart, lang: Lang = "en", devanagari_digits: bool = False) -> str:
+def render_svg(chart: Chart, lang: Lang = "hi", devanagari_digits: bool = True) -> str:
     """Return an SVG string. Colour is never the only carrier of meaning (FR-703)."""
     title = f"{chart.kind} chart"
     parts = [
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VIEWBOX} {VIEWBOX}" '
+            f'font-family="Noto Sans Devanagari, Nirmala UI, Mangal, sans-serif" '
             f'role="img" lang="{lang}" aria-labelledby="t d">'
         ),
         f'<title id="t">{escape(title)}</title>',
