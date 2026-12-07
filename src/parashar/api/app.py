@@ -8,6 +8,7 @@ import uuid
 from collections import defaultdict, deque
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -15,6 +16,7 @@ from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
+from parashar.api.library import LibraryStore
 from parashar.api.pdf import render_kundali_pdf
 from parashar.api.render import render_svg
 from parashar.api.ui import UI_HTML
@@ -162,6 +164,60 @@ class MuhurtaDecisionRequest(BirthRequest):
     activity: str = Field(default="general", max_length=32)
 
 
+class SaveKundaliRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    birth: BirthRequest
+    calc_config: dict[str, Any] = Field(default_factory=dict)
+    mobile: str = Field(default="", max_length=32)
+    tags: list[str] = Field(default_factory=lambda: ["Personal"])
+    favourite: bool = False
+    notes: str = Field(default="", max_length=2000)
+
+
+class UpdateKundaliRequest(BaseModel):
+    name: str | None = None
+    mobile: str | None = None
+    birth: BirthRequest | None = None
+    calc_config: dict[str, Any] | None = None
+    tags: list[str] | None = None
+    favourite: bool | None = None
+    archived: bool | None = None
+    notes: str | None = None
+
+
+class CompareKundaliRequest(BaseModel):
+    kundali_id_a: str
+    kundali_id_b: str
+
+
+class CreateReportRequest(BaseModel):
+    kundali_id: str
+    title: str = Field(default="Comprehensive Vedic Birth Horoscope", max_length=160)
+    report_type: str = Field(default="Complete Birth Horoscope", max_length=80)
+    language: Literal["en", "hi"] = "hi"
+    created_by: dict[str, Any] = Field(
+        default_factory=lambda: {"name": "Astrologer", "designation": "Jyotish Consultant"}
+    )
+    reviewed_by: dict[str, Any] = Field(default_factory=dict)
+    organization: dict[str, Any] = Field(
+        default_factory=lambda: {"name": "ParasharChakshu Practice"}
+    )
+    config: dict[str, Any] = Field(default_factory=dict)
+    editorial: dict[str, Any] = Field(default_factory=dict)
+    status: str = Field(default="Finalized", max_length=32)
+
+
+class EditEditorialRequest(BaseModel):
+    title: str | None = None
+    status: str = "Edited"
+    editorial: dict[str, Any] = Field(default_factory=dict)
+
+
+class SavePresetRequest(BaseModel):
+    name: str = Field(min_length=2, max_length=80)
+    config: dict[str, Any] = Field(default_factory=dict)
+
+
 def _chart_json(k: Kundali) -> dict[str, Any]:
     return {
         name: [{"house": c.house, "rashi": c.rashi, "planets": list(c.planets)} for c in ch.cells]
@@ -206,8 +262,10 @@ def _serialize_kundali(k: Kundali, req_name: str | None = None) -> dict[str, Any
 def create_app(
     eph: EphemerisPort | None = None,
     rate_limit_rpm: int = 240,
+    db_path: str | Path | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Parashar Chakshu", version="0.2.0")
+    store = LibraryStore(db_path=db_path)
     holder: dict[str, EphemerisPort] = {}
     kb_rules, kb_hash = load_corpus()
     jobs: dict[str, dict[str, Any]] = {}
@@ -389,21 +447,16 @@ def create_app(
             ],
         }
 
-    @app.post("/v1/kundali/report.pdf")
-    def report_pdf(
+    def _build_pdf_bytes(
         req: BirthRequest,
+        *,
         lang: Literal["en", "hi"] = "hi",
-        devanagari_digits: bool | None = Query(default=None),
-        display_zone: str = Query(default="Asia/Kolkata"),
-        extended: bool = Query(default=True),
-        hide_provenance: bool = Query(default=True),
-    ) -> Response:
-        try:
-            ZoneInfo(display_zone)
-        except ZoneInfoNotFoundError as exc:
-            raise HTTPException(
-                422, {"code": "TIME_ZONE_INVALID", "message": f"unknown zone: {display_zone}"}
-            ) from exc
+        devanagari_digits: bool | None = None,
+        display_zone: str = "Asia/Kolkata",
+        extended: bool = True,
+        hide_provenance: bool = True,
+        report_meta: dict[str, Any] | None = None,
+    ) -> bytes:
         k = run(req)
         data = _serialize_kundali(k, req.name)
         asc_sign = int(k.lagna["sign"])
@@ -514,8 +567,9 @@ def create_app(
                 "dasha_conv": pred["dasha_convergence"],
                 "avayogi": sens["yogi"]["avayogi_lord"],
                 "upaya": upaya,
+                "report_meta": report_meta,
             }
-        pdf_bytes = render_kundali_pdf(
+        return render_kundali_pdf(
             data,
             k.charts,
             stmts,
@@ -523,6 +577,30 @@ def create_app(
             display_zone=display_zone,
             devanagari_digits=devanagari_digits,
             extended_data=ext,
+        )
+
+    @app.post("/v1/kundali/report.pdf")
+    def report_pdf(
+        req: BirthRequest,
+        lang: Literal["en", "hi"] = "hi",
+        devanagari_digits: bool | None = Query(default=None),
+        display_zone: str = Query(default="Asia/Kolkata"),
+        extended: bool = Query(default=True),
+        hide_provenance: bool = Query(default=True),
+    ) -> Response:
+        try:
+            ZoneInfo(display_zone)
+        except ZoneInfoNotFoundError as exc:
+            raise HTTPException(
+                422, {"code": "TIME_ZONE_INVALID", "message": f"unknown zone: {display_zone}"}
+            ) from exc
+        pdf_bytes = _build_pdf_bytes(
+            req,
+            lang=lang,
+            devanagari_digits=devanagari_digits,
+            display_zone=display_zone,
+            extended=extended,
+            hide_provenance=hide_provenance,
         )
         return Response(
             pdf_bytes,
@@ -864,5 +942,225 @@ def create_app(
             }
             for p in search_places(q, limit=limit)
         ]
+
+    # --- Kundali & Report Management System (Library, Versioning & Presets) ---
+    @app.get("/v1/library/kundalis")
+    def lib_list_kundalis(
+        q: str = Query(default=""),
+        tag: str = Query(default=""),
+        include_archived: bool = Query(default=False),
+    ) -> list[dict[str, Any]]:
+        return store.list_kundalis(q=q, tag=tag, include_archived=include_archived)
+
+    @app.post("/v1/library/kundalis")
+    def lib_save_kundali(req: SaveKundaliRequest) -> dict[str, Any]:
+        return store.save_kundali(
+            name=req.name,
+            birth=req.birth.model_dump(mode="json"),
+            calc_config=req.calc_config,
+            mobile=req.mobile,
+            tags=req.tags,
+            favourite=req.favourite,
+            notes=req.notes,
+        )
+
+    @app.get("/v1/library/kundalis/{kid}")
+    def lib_get_kundali(kid: str) -> dict[str, Any]:
+        item = store.get_kundali(kid)
+        if not item:
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
+        return item
+
+    @app.patch("/v1/library/kundalis/{kid}")
+    def lib_update_kundali(kid: str, req: UpdateKundaliRequest) -> dict[str, Any]:
+        patch = req.model_dump(exclude_none=True, mode="json")
+        item = store.update_kundali(kid, patch)
+        if not item:
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
+        return item
+
+    @app.post("/v1/library/kundalis/{kid}/duplicate")
+    def lib_duplicate_kundali(kid: str) -> dict[str, Any]:
+        item = store.duplicate_kundali(kid)
+        if not item:
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
+        return item
+
+    @app.delete("/v1/library/kundalis/{kid}")
+    def lib_delete_kundali(kid: str) -> dict[str, Any]:
+        if not store.delete_kundali(kid):
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
+        return {"deleted": True, "id": kid}
+
+    @app.post("/v1/library/kundalis/compare")
+    def lib_compare_kundalis(req: CompareKundaliRequest) -> dict[str, Any]:
+        ka = store.get_kundali(req.kundali_id_a)
+        kb = store.get_kundali(req.kundali_id_b)
+        if not ka or not kb:
+            raise HTTPException(
+                404, {"code": "KUNDALI_NOT_FOUND", "message": "One or both IDs missing"}
+            )
+        ba = BirthRequest.model_validate(ka["birth"])
+        bb = BirthRequest.model_validate(kb["birth"])
+        return {
+            "profile_a": {"id": ka["id"], "name": ka["name"]},
+            "profile_b": {"id": kb["id"], "name": kb["name"]},
+            "synastry": build_synastry_brief(run(ba), run(bb)),
+        }
+
+    @app.get("/v1/library/reports")
+    def lib_list_reports(
+        kundali_id: str = Query(default=""),
+        status: str = Query(default=""),
+    ) -> list[dict[str, Any]]:
+        return store.list_reports(kundali_id=kundali_id, status=status)
+
+    @app.post("/v1/library/reports")
+    def lib_create_report(req: CreateReportRequest) -> dict[str, Any]:
+        k_prof = store.get_kundali(req.kundali_id)
+        if not k_prof:
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": req.kundali_id})
+        breq = BirthRequest.model_validate(k_prof["birth"])
+        k = run(breq)
+        snap = {
+            "lagna": k.lagna,
+            "birth_utc": k.birth_utc.isoformat(),
+            "ayanamsa": breq.ayanamsa,
+            "bhava_system": breq.bhava_system,
+        }
+        return store.create_report(
+            kundali_id=req.kundali_id,
+            title=req.title,
+            report_type=req.report_type,
+            language=req.language,
+            created_by=req.created_by,
+            reviewed_by=req.reviewed_by,
+            organization=req.organization,
+            calc_snapshot=snap,
+            config=req.config,
+            editorial=req.editorial,
+            status=req.status,
+        )
+
+    @app.get("/v1/library/reports/{rid}")
+    def lib_get_report(rid: str) -> dict[str, Any]:
+        rep = store.get_report(rid)
+        if not rep:
+            raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
+        return rep
+
+    @app.post("/v1/library/reports/{rid}/edit-editorial")
+    def lib_edit_editorial(rid: str, req: EditEditorialRequest) -> dict[str, Any]:
+        rep = store.add_report_version(
+            rid,
+            mode="EDITORIAL",
+            title=req.title,
+            status=req.status,
+            editorial=req.editorial,
+        )
+        if not rep:
+            raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
+        return rep
+
+    @app.post("/v1/library/reports/{rid}/regenerate")
+    def lib_regenerate_report(rid: str) -> dict[str, Any]:
+        rep = store.get_report(rid)
+        if not rep:
+            raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
+        k_prof = store.get_kundali(rep["kundali_id"])
+        if not k_prof:
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": rep["kundali_id"]})
+        breq = BirthRequest.model_validate(k_prof["birth"])
+        k = run(breq)
+        snap = {
+            "lagna": k.lagna,
+            "birth_utc": k.birth_utc.isoformat(),
+            "ayanamsa": breq.ayanamsa,
+            "bhava_system": breq.bhava_system,
+        }
+        updated = store.add_report_version(
+            rid,
+            mode="RECALCULATED",
+            status="Finalized",
+            calc_snapshot=snap,
+        )
+        assert updated is not None
+        return updated
+
+    @app.post("/v1/library/reports/{rid}/duplicate")
+    def lib_duplicate_report(rid: str) -> dict[str, Any]:
+        rep = store.duplicate_report(rid)
+        if not rep:
+            raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
+        return rep
+
+    @app.get("/v1/library/reports/{rid}/pdf")
+    def lib_report_pdf(rid: str) -> Response:
+        rep = store.get_report(rid)
+        if not rep or not rep.get("versions"):
+            raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
+        k_prof = store.get_kundali(rep["kundali_id"])
+        if not k_prof:
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": rep["kundali_id"]})
+        latest = rep["versions"][-1]
+        cfg_map = latest["config"]
+        breq = BirthRequest.model_validate(k_prof["birth"])
+        lang_val: Literal["en", "hi"] = "en" if rep["language"] == "en" else "hi"
+        rmeta = {
+            "report_id": rep["id"],
+            "version": rep["current_version"],
+            "title": rep["title"],
+            "created_by": rep["created_by"],
+            "reviewed_by": rep["reviewed_by"],
+            "organization": rep["organization"],
+            "sections": cfg_map.get("sections", []),
+            "editorial": latest["editorial"],
+            "print_friendly": bool(cfg_map.get("print_friendly", False)),
+            "watermark": cfg_map.get("watermark", ""),
+        }
+        pdf_bytes = _build_pdf_bytes(
+            breq,
+            lang=lang_val,
+            display_zone=breq.zone or "Asia/Kolkata",
+            extended=True,
+            hide_provenance="provenance" not in (cfg_map.get("sections") or []),
+            report_meta=rmeta,
+        )
+        return Response(
+            pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'attachment; filename="{rep["id"]}-v{rep["current_version"]}.pdf"'
+            },
+        )
+
+    @app.get("/v1/reports/verify/{rid}")
+    def verify_report(rid: str) -> dict[str, Any]:
+        rep = store.get_report(rid)
+        if not rep or not rep.get("versions"):
+            raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
+        latest = rep["versions"][-1]
+        return {
+            "verified": True,
+            "report_id": rep["id"],
+            "title": rep["title"],
+            "version": rep["current_version"],
+            "status": rep["status"],
+            "data_hash": latest["data_hash"],
+            "engine_version": latest["engine_version"],
+            "rule_corpus_version": latest["rule_corpus_version"],
+            "generated_at": latest["created_at"],
+            "created_by": rep["created_by"],
+            "reviewed_by": rep["reviewed_by"],
+            "organization": rep["organization"],
+        }
+
+    @app.get("/v1/library/presets")
+    def lib_list_presets() -> list[dict[str, Any]]:
+        return store.list_presets()
+
+    @app.post("/v1/library/presets")
+    def lib_save_preset(req: SavePresetRequest) -> dict[str, Any]:
+        return store.save_preset(req.name, req.config)
 
     return app

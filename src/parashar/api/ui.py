@@ -228,6 +228,7 @@ UI_HTML = """<!doctype html>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('timeline', this)" id="t-timeline">10-Yr Timeline</button>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('btr', this)" id="t-btr">Workbench &amp; BTR</button>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('synastry', this)" id="t-synastry">Synastry &amp; Muhurta</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('library', this); loadLibrary();" id="t-library">Kundali &amp; Reports</button>
     </div>
 
     <section id="tab-charts">
@@ -261,6 +262,7 @@ UI_HTML = """<!doctype html>
     <section id="tab-timeline" style="display:none;"></section>
     <section id="tab-btr" style="display:none;"></section>
     <section id="tab-synastry" style="display:none;"></section>
+    <section id="tab-library" style="display:none;"></section>
   </main>
 </div>
 
@@ -276,7 +278,7 @@ const I18N = {
     gen: "Compute Kundali", pdf: "Download PDF", print: "Print Chart",
     charts: "Charts", planets: "Planets & Dasha", panchang: "Panchang & Avakhada",
     uncertainty: "Time Uncertainty", kb: "Knowledge Bank", profile: "Life Profile", forecast: "Forecast (1 yr)",
-    ask: "Ask & Decide", timeline: "10-Yr Timeline", btr: "Workbench & BTR", synastry: "Synastry & Muhurta",
+    ask: "Ask & Decide", timeline: "10-Yr Timeline", btr: "Workbench & BTR", synastry: "Synastry & Muhurta", library: "Kundali & Reports",
     chartTable: "House Data Table", computing: "Computing...", ready: "Ready.",
     legend: "<strong>As / ल</strong> Lagna &nbsp; <strong>(R)</strong> Retrograde &nbsp; <strong>(C)</strong> Combust &nbsp; <strong>H</strong> Whole-sign &nbsp; <strong>C</strong> Chalit &nbsp; <strong>1–12</strong> Rashi",
     digitsOn: "Digits: ०-९", digitsOff: "Digits: 0-9"
@@ -291,7 +293,7 @@ const I18N = {
     gen: "कुंडली बनाएँ", pdf: "PDF डाउनलोड", print: "चार्ट प्रिंट",
     charts: "कुंडली चक्र", planets: "ग्रह एवं दशा", panchang: "पंचांग एवं अवकहड़ा",
     uncertainty: "समय अनिश्चितता", kb: "ज्ञान कोश (BPHS)", profile: "जीवन विवरण", forecast: "गोचर पूर्वानुमान (1 वर्ष)",
-    ask: "प्रश्न व निर्णय", timeline: "१०-वर्षीय समय", btr: "कार्यक्षेत्र व BTR", synastry: "मिलान व मुहूर्त",
+    ask: "प्रश्न व निर्णय", timeline: "१०-वर्षीय समय", btr: "कार्यक्षेत्र व BTR", synastry: "मिलान व मुहूर्त", library: "कुंडली एवं रिपोर्ट",
     chartTable: "भाव डेटा तालिका", computing: "गणना हो रही है...", ready: "तैयार।",
     legend: "<strong>ल / As</strong> लग्न &nbsp; <strong>(R)</strong> वक्री &nbsp; <strong>(C)</strong> अस्त &nbsp; <strong>H</strong> राशि भाव &nbsp; <strong>C</strong> चलित भाव &nbsp; <strong>१–१२</strong> राशि",
     digitsOn: "अंक: ०-९", digitsOff: "अंक: 0-9"
@@ -393,6 +395,7 @@ function applyLabels() {
   document.getElementById("t-timeline").textContent = t.timeline;
   document.getElementById("t-btr").textContent = t.btr;
   document.getElementById("t-synastry").textContent = t.synastry;
+  document.getElementById("t-library").textContent = t.library;
   document.getElementById("lbl-chart-table").textContent = t.chartTable;
   document.getElementById("chart-legend").innerHTML = t.legend;
   const dBtn = document.getElementById("digit-btn");
@@ -417,7 +420,7 @@ async function toggleDigits() {
 }
 
 function showTab(name, btn) {
-  for (const id of ["charts", "planets", "panchang", "uncertainty", "kb", "profile", "forecast", "ask", "timeline", "btr", "synastry"]) {
+  for (const id of ["charts", "planets", "panchang", "uncertainty", "kb", "profile", "forecast", "ask", "timeline", "btr", "synastry", "library"]) {
     document.getElementById("tab-" + id).style.display = id === name ? "block" : "none";
   }
   btn.parentElement.querySelectorAll(".tab").forEach(b => {
@@ -950,6 +953,301 @@ async function downloadPdf() {
   a.href = URL.createObjectURL(blob);
   a.download = "kundali-report.pdf";
   a.click();
+}
+
+const LIB_SECTIONS = [
+  ["birth_panchang", "Birth Details & Panchanga", "जन्म विवरण एवं पंचांग"],
+  ["core_charts", "D1, D9 & Chandra Kundali", "लग्न, नवांश एवं चंद्र कुंडली"],
+  ["varga_charts", "All Divisional Charts", "समस्त विभागीय कुंडलियाँ"],
+  ["planets_shadbala", "Planetary Positions & Shadbala", "ग्रह स्थिति एवं षड्बल"],
+  ["bhava_analysis", "All 12 Bhava Analysis", "द्वादश भाव विश्लेषण"],
+  ["yogas_doshas", "Yogas & Doshas", "प्रमुख योग एवं दोष"],
+  ["ashtakavarga", "Ashtakavarga", "अष्टकवर्ग तालिका"],
+  ["dasha_md_ad", "Vimshottari MD / AD", "विंशोत्तरी महादशा व अंतर्दशा"],
+  ["dasha_pd_sookshma", "Pratyantar & Sookshma", "प्रत्यंतर एवं सूक्ष्म दशा"],
+  ["dasha_yogini_chara", "Yogini & Chara Dasha", "योगिनी एवं चर दशा"],
+  ["yearly_outlook", "Year-wise Predictions", "वार्षिक फलादेश (१० वर्ष)"],
+  ["life_profile", "Marriage, Career & Life Profile", "जीवन विवरण (विवाह, करियर)"],
+  ["jaimini", "Jaimini Analysis", "जैमिनी विश्लेषण"],
+  ["remedies", "Remedies & Traditional Upaya", "शास्त्रीय उपाय"],
+  ["provenance", "Detailed Source Provenance", "शास्त्र संदर्भ"]
+];
+let LIB_SUB = "kundalis";
+let LIB_PRESETS = [];
+let LIB_KUNDALIS = [];
+let LIB_REPORTS = [];
+
+function showLibSub(sub) {
+  LIB_SUB = sub;
+  for (const s of ["kundalis", "reports", "settings"]) {
+    const el = document.getElementById("lib-sub-" + s);
+    if (el) el.style.display = s === sub ? "block" : "none";
+  }
+}
+
+function initLibraryShell() {
+  const host = document.getElementById("tab-library");
+  if (!host || host.dataset.lang === LANG) return;
+  host.dataset.lang = LANG;
+  const secBoxes = LIB_SECTIONS.map(([k, en, hi]) =>
+    `<label style="display:flex; gap:6px; align-items:center; font-size:12px;"><input type="checkbox" class="lib-sec-cb" value="${k}" checked /> ${esc(LANG === "hi" ? hi : en)}</label>`
+  ).join("");
+  host.innerHTML = `
+    <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+      <button type="button" class="tab active" onclick="showLibSub('kundalis')">${LANG === "hi" ? "सहेजी गई कुंडलियाँ (Saved Kundalis)" : "Saved Kundalis"}</button>
+      <button type="button" class="tab" onclick="showLibSub('reports')">${LANG === "hi" ? "बनाई गई रिपोर्ट (Generated Reports)" : "Generated Reports"}</button>
+      <button type="button" class="tab" onclick="showLibSub('settings')">${LANG === "hi" ? "टेम्पलेट व PDF सेटिंग्स (Templates & Settings)" : "Templates & Settings"}</button>
+    </div>
+    <div id="lib-sub-kundalis">
+      <div class="card" style="margin-bottom:10px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input id="lib-save-name" type="text" placeholder="${LANG === "hi" ? "प्रोफ़ाइल नाम (जैसे: Client ABC)" : "Profile Name (e.g. Personal / Client)"}" style="min-width:180px;" />
+          <input id="lib-save-mobile" type="text" placeholder="${LANG === "hi" ? "मोबाइल (वैकल्पिक)" : "Mobile (optional)"}" style="width:130px;" />
+          <select id="lib-save-tag"><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option><option value="Research">Research</option></select>
+          <button type="button" onclick="saveCurrentKundali()">${LANG === "hi" ? "वर्तमान कुंडली सहेजें" : "Save Current Kundali"}</button>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <input id="lib-search-q" type="text" placeholder="${LANG === "hi" ? "नाम, मोबाइल, DOB या ID खोजें..." : "Search name, mobile, DOB, ID..."}" oninput="loadLibrary()" style="flex:1; min-width:200px;" />
+        <select id="lib-filter-tag" onchange="loadLibrary()"><option value="">All Tags</option><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option><option value="Research">Research</option></select>
+        <label style="font-size:12px;"><input id="lib-show-arch" type="checkbox" onchange="loadLibrary()" /> ${LANG === "hi" ? "संग्रहीत दिखाएँ" : "Show Archived"}</label>
+      </div>
+      <div id="lib-kundali-list"></div>
+      <div class="card" style="margin-top:10px;">
+        <b>${LANG === "hi" ? "दो सहेजी गई कुंडलियों की तुलना" : "Compare Two Saved Kundalis"}</b>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <select id="cmp-a"></select><select id="cmp-b"></select>
+          <button type="button" class="btn-sec" onclick="compareKundalis()">${LANG === "hi" ? "तुलना करें" : "Compare"}</button>
+        </div>
+        <div id="cmp-result" style="margin-top:8px;"></div>
+      </div>
+    </div>
+    <div id="lib-sub-reports" style="display:none;">
+      <div id="lib-report-list"></div>
+      <div id="lib-report-detail" style="margin-top:10px;"></div>
+    </div>
+    <div id="lib-sub-settings" style="display:none;">
+      <div class="card" style="margin-bottom:10px;">
+        <b>${LANG === "hi" ? "PDF प्रीसेट चुनें" : "PDF Presets"}</b>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <select id="lib-preset-sel" onchange="applyPreset(this.value)"></select>
+          <input id="lib-preset-name" type="text" placeholder="${LANG === "hi" ? "नया प्रीसेट नाम" : "New preset name"}" />
+          <button type="button" class="btn-sec" onclick="saveCustomPreset()">${LANG === "hi" ? "प्रीसेट सहेजें" : "Save Preset"}</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:10px;">
+        <b>${LANG === "hi" ? "रिपोर्ट पहचान व श्रेय (Attribution)" : "Report Identity & Attribution"}</b>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px;">
+          <input id="cfg-title" type="text" value="Comprehensive Vedic Birth Horoscope" placeholder="Report Title" />
+          <select id="cfg-type"><option>Complete Birth Horoscope</option><option>Quick Kundali</option><option>Professional Astrologer Report</option><option>Marriage and Compatibility</option><option>Career and Wealth</option><option>Education</option><option>Annual Outlook</option><option>Detailed Dasha Report</option></select>
+          <input id="cfg-prep" type="text" value="Astrologer" placeholder="Prepared By" />
+          <input id="cfg-rev" type="text" value="" placeholder="Reviewed By (Optional)" />
+          <input id="cfg-org" type="text" value="ParasharChakshu Practice" placeholder="Organization / Practice" />
+          <input id="cfg-wm" type="text" value="" placeholder="Watermark (e.g. DRAFT / CONFIDENTIAL)" />
+        </div>
+        <label style="font-size:12px; display:inline-flex; gap:6px; margin-top:8px;"><input id="cfg-print" type="checkbox" /> ${LANG === "hi" ? "प्रिंट-अनुकूल (कम स्याही)" : "Print-friendly (Reduced ink)"}</label>
+      </div>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <b>${LANG === "hi" ? "रिपोर्ट अनुभाग चुनें (Dynamic Sections)" : "Select Report Contents"}</b>
+          <div>
+            <button type="button" class="btn-sec" style="font-size:11px; padding:3px 8px;" onclick="document.querySelectorAll('.lib-sec-cb').forEach(c=>c.checked=true)">Select All</button>
+            <button type="button" class="btn-sec" style="font-size:11px; padding:3px 8px;" onclick="document.querySelectorAll('.lib-sec-cb').forEach(c=>c.checked=false)">Clear All</button>
+          </div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:6px;">${secBoxes}</div>
+      </div>
+    </div>`;
+}
+
+function getSelectedConfig() {
+  const secs = Array.from(document.querySelectorAll(".lib-sec-cb:checked")).map(c => c.value);
+  return {
+    report_type: document.getElementById("cfg-type")?.value || "Complete Birth Horoscope",
+    language: LANG,
+    sections: secs,
+    print_friendly: !!document.getElementById("cfg-print")?.checked,
+    watermark: document.getElementById("cfg-wm")?.value || "",
+  };
+}
+
+async function loadLibrary() {
+  initLibraryShell();
+  showLibSub(LIB_SUB);
+  const q = encodeURIComponent(document.getElementById("lib-search-q")?.value || "");
+  const tag = encodeURIComponent(document.getElementById("lib-filter-tag")?.value || "");
+  const arch = !!document.getElementById("lib-show-arch")?.checked;
+  const [kRes, rRes, pRes] = await Promise.all([
+    fetch(`/v1/library/kundalis?q=${q}&tag=${tag}&include_archived=${arch}`),
+    fetch("/v1/library/reports"),
+    fetch("/v1/library/presets"),
+  ]);
+  LIB_KUNDALIS = kRes.ok ? await kRes.json() : [];
+  LIB_REPORTS = rRes.ok ? await rRes.json() : [];
+  LIB_PRESETS = pRes.ok ? await pRes.json() : [];
+
+  const pSel = document.getElementById("lib-preset-sel");
+  if (pSel) {
+    pSel.innerHTML = LIB_PRESETS.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("");
+  }
+  const opts = LIB_KUNDALIS.map(k => `<option value="${esc(k.id)}">${esc(k.name)} (${esc(k.dob)})</option>`).join("");
+  const cmpA = document.getElementById("cmp-a");
+  const cmpB = document.getElementById("cmp-b");
+  if (cmpA) cmpA.innerHTML = opts;
+  if (cmpB) cmpB.innerHTML = opts;
+
+  const kBox = document.getElementById("lib-kundali-list");
+  if (kBox) {
+    kBox.innerHTML = LIB_KUNDALIS.length ? LIB_KUNDALIS.map(k => `
+      <div class="card" style="margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+        <div>
+          <b>${k.favourite ? "★ " : ""}${esc(k.name)}</b> <span class="muted">${esc(k.id)} · ${esc(k.dob)}</span>
+          <div><span class="badge">${(k.tags || []).map(t => esc(t)).join(", ")}</span> ${k.archived ? '<span class="badge">Archived</span>' : ""}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-sec" onclick="loadKundaliIntoForm('${esc(k.id)}')">Open</button>
+          <button type="button" onclick="generateReportFor('${esc(k.id)}')">${LANG === "hi" ? "रिपोर्ट बनाएँ" : "Generate Report"}</button>
+          <button type="button" class="btn-sec" onclick="toggleFavKundali('${esc(k.id)}', ${!k.favourite})">★</button>
+          <button type="button" class="btn-sec" onclick="dupKundali('${esc(k.id)}')">Duplicate</button>
+          <button type="button" class="btn-sec" onclick="archiveKundali('${esc(k.id)}', ${!k.archived})">${k.archived ? "Unarchive" : "Archive"}</button>
+          <button type="button" class="btn-sec" onclick="delKundali('${esc(k.id)}')">Delete</button>
+        </div>
+      </div>`).join("") : `<p class="muted">${LANG === "hi" ? "कोई सहेजी गई कुंडली नहीं। ऊपर 'वर्तमान कुंडली सहेजें' पर क्लिक करें।" : "No saved Kundalis yet. Click 'Save Current Kundali' above."}</p>`;
+  }
+
+  const rBox = document.getElementById("lib-report-list");
+  if (rBox) {
+    rBox.innerHTML = LIB_REPORTS.length ? LIB_REPORTS.map(r => `
+      <div class="card" style="margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+        <div>
+          <b>${esc(r.title)}</b> <span class="badge">v${esc(r.current_version)} · ${esc(r.status)}</span>
+          <div class="muted">${esc(r.id)} · Profile: ${esc(r.kundali_id)} · ${esc(r.report_type)}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <a class="btn-sec" style="padding:5px 9px; text-decoration:none;" href="/v1/library/reports/${esc(r.id)}/pdf" target="_blank">Download PDF</a>
+          <button type="button" class="btn-sec" onclick="viewReportHistory('${esc(r.id)}')">History</button>
+          <button type="button" class="btn-sec" onclick="editEditorial('${esc(r.id)}')">Edit Notes</button>
+          <button type="button" class="btn-sec" onclick="regenerateReport('${esc(r.id)}')">Regenerate</button>
+          <button type="button" class="btn-sec" onclick="duplicateReport('${esc(r.id)}')">Duplicate</button>
+          <button type="button" class="btn-sec" onclick="verifyReport('${esc(r.id)}')">Verify</button>
+        </div>
+      </div>`).join("") : `<p class="muted">${LANG === "hi" ? "अभी कोई रिपोर्ट नहीं बनी है।" : "No generated reports yet."}</p>`;
+  }
+}
+
+async function saveCurrentKundali() {
+  const b = payload();
+  const name = document.getElementById("lib-save-name")?.value?.trim() || b.name || "Personal Kundali";
+  const mobile = document.getElementById("lib-save-mobile")?.value?.trim() || "";
+  const tag = document.getElementById("lib-save-tag")?.value || "Personal";
+  await fetch("/v1/library/kundalis", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, mobile, birth: b, calc_config: { ayanamsa: b.ayanamsa, bhava_system: b.bhava_system }, tags: [tag] }),
+  });
+  await loadLibrary();
+}
+
+async function loadKundaliIntoForm(kid) {
+  const k = LIB_KUNDALIS.find(x => x.id === kid);
+  if (!k) return;
+  const b = k.birth;
+  document.getElementById("local").value = String(b.local || "").slice(0, 16);
+  document.getElementById("lat").value = b.latitude;
+  document.getElementById("lon").value = b.longitude;
+  document.getElementById("zone").value = b.zone || "Asia/Kolkata";
+  if (b.name) document.getElementById("name").value = b.name;
+  await computeAll();
+}
+
+async function toggleFavKundali(kid, fav) {
+  await fetch(`/v1/library/kundalis/${kid}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ favourite: fav }) });
+  await loadLibrary();
+}
+async function dupKundali(kid) {
+  await fetch(`/v1/library/kundalis/${kid}/duplicate`, { method: "POST" });
+  await loadLibrary();
+}
+async function archiveKundali(kid, arch) {
+  await fetch(`/v1/library/kundalis/${kid}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ archived: arch }) });
+  await loadLibrary();
+}
+async function delKundali(kid) {
+  if (!confirm("Delete this Kundali profile?")) return;
+  await fetch(`/v1/library/kundalis/${kid}`, { method: "DELETE" });
+  await loadLibrary();
+}
+async function compareKundalis() {
+  const a = document.getElementById("cmp-a")?.value;
+  const b = document.getElementById("cmp-b")?.value;
+  if (!a || !b) return;
+  const res = await fetch("/v1/library/kundalis/compare", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kundali_id_a: a, kundali_id_b: b }) });
+  const d = await res.json();
+  document.getElementById("cmp-result").innerHTML = `<p><b>${esc(d.profile_a?.name)} vs ${esc(d.profile_b?.name)}</b>: ${esc(d.synastry?.summary?.[LANG] || d.synastry?.summary?.en || "")}</p>`;
+}
+
+async function generateReportFor(kid) {
+  const cfg = getSelectedConfig();
+  await fetch("/v1/library/reports", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      kundali_id: kid,
+      title: document.getElementById("cfg-title")?.value || "Comprehensive Vedic Birth Horoscope",
+      report_type: cfg.report_type,
+      language: LANG,
+      created_by: { name: document.getElementById("cfg-prep")?.value || "Astrologer" },
+      reviewed_by: { name: document.getElementById("cfg-rev")?.value || null },
+      organization: { name: document.getElementById("cfg-org")?.value || "ParasharChakshu Practice" },
+      config: cfg,
+    }),
+  });
+  showLibSub("reports");
+  await loadLibrary();
+}
+
+async function viewReportHistory(rid) {
+  const res = await fetch(`/v1/library/reports/${rid}`);
+  const r = await res.json();
+  const rows = (r.versions || []).map(v => `<li><b>v${esc(v.version)}</b> [${esc(v.mode)}] — ${esc(v.created_at.slice(0, 19))} · <code>${esc(v.data_hash.slice(0, 16))}</code></li>`).join("");
+  document.getElementById("lib-report-detail").innerHTML = `<div class="card"><b>${esc(r.title)} (${esc(r.id)}) — Version History</b><ul>${rows}</ul></div>`;
+}
+async function editEditorial(rid) {
+  const summary = prompt("Executive Summary / Editorial Note:");
+  if (summary === null) return;
+  await fetch(`/v1/library/reports/${rid}/edit-editorial`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ editorial: { executive_summary: summary } }),
+  });
+  await loadLibrary();
+}
+async function regenerateReport(rid) {
+  await fetch(`/v1/library/reports/${rid}/regenerate`, { method: "POST" });
+  await loadLibrary();
+}
+async function duplicateReport(rid) {
+  await fetch(`/v1/library/reports/${rid}/duplicate`, { method: "POST" });
+  await loadLibrary();
+}
+async function verifyReport(rid) {
+  const res = await fetch(`/v1/reports/verify/${rid}`);
+  const d = await res.json();
+  document.getElementById("lib-report-detail").innerHTML = `<div class="card"><b>Authenticity Verified:</b> ${esc(d.report_id)} v${esc(d.version)} · Hash: <code>${esc(d.data_hash)}</code></div>`;
+}
+function applyPreset(pid) {
+  const p = LIB_PRESETS.find(x => x.id === pid);
+  if (!p) return;
+  const secs = new Set(p.config?.sections || []);
+  document.querySelectorAll(".lib-sec-cb").forEach(cb => { cb.checked = secs.has(cb.value); });
+  if (p.config?.report_type && document.getElementById("cfg-type")) document.getElementById("cfg-type").value = p.config.report_type;
+  if (document.getElementById("cfg-print")) document.getElementById("cfg-print").checked = !!p.config?.print_friendly;
+}
+async function saveCustomPreset() {
+  const name = document.getElementById("lib-preset-name")?.value?.trim();
+  if (!name) return;
+  await fetch("/v1/library/presets", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, config: getSelectedConfig() }) });
+  await loadLibrary();
 }
 
 applyLabels();

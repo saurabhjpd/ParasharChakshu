@@ -741,26 +741,85 @@ def _build_html(
                 + f"<table><thead><tr><th>Rule ID</th><th>Tier</th><th>Source</th></tr></thead><tbody>{''.join(prov_rows)}</tbody></table>"
             )
 
+    rmeta = ext.get("report_meta") or {}
+    sel_sec = set(rmeta.get("sections") or [])
+    use_filter = bool(sel_sec)
+
+    attr_html = ""
+    if rmeta:
+        cb = rmeta.get("created_by") or {}
+        rb = rmeta.get("reviewed_by") or {}
+        org = rmeta.get("organization") or {}
+        rep_id = escape(str(rmeta.get("report_id", "")))
+        rep_ver = escape(str(rmeta.get("version", "1.0")))
+        rep_title = escape(str(rmeta.get("title", "")))
+        prep_by = escape(str(cb.get("name") or "ParasharChakshu Engine"))
+        rev_by = escape(str(rb.get("name") or "—"))
+        org_name = escape(str(org.get("name") or "ParasharChakshu"))
+        attr_html = (
+            f'<div class="box" style="margin-bottom:8px; font-size:8.5pt; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">'
+            f"<div><strong>{rep_title}</strong> · <code>{rep_id}</code> (v{rep_ver})</div>"
+            f"<div><strong>{'तैयारकर्ता:' if hi else 'Prepared by:'}</strong> {prep_by} | "
+            f"<strong>{'समीक्षक:' if hi else 'Reviewed by:'}</strong> {rev_by} | "
+            f"<strong>{'संस्थान:' if hi else 'Org:'}</strong> {org_name}</div></div>"
+        )
+
+    ed = rmeta.get("editorial") or {}
+    ed_parts = []
+    for k_ed, lbl_hi, lbl_en in (
+        ("executive_summary", "कार्यकारी सारांश", "Executive Summary"),
+        ("introduction", "परिचय", "Introduction"),
+        ("observations", "ज्योतिषी अवलोकन", "Astrologer Observations"),
+        ("consultation_notes", "परामर्श नोट्स", "Consultation Notes"),
+    ):
+        val = str(ed.get(k_ed, "")).strip()
+        if val:
+            ed_parts.append(
+                f"<p style='margin:3px 0;'><strong>{lbl_hi if hi else lbl_en}:</strong> {escape(val)}</p>"
+            )
+    ed_html = (
+        f'<div class="box" style="margin-top:8px;">{"".join(ed_parts)}</div>' if ed_parts else ""
+    )
+
+    sec_blocks = [
+        (not use_filter or "birth_panchang" in sel_sec, s1_html),
+        (not use_filter or "core_charts" in sel_sec, s2_html),
+        (not use_filter or "varga_charts" in sel_sec, s3_html),
+        (not use_filter or "planets_shadbala" in sel_sec, s4_html),
+        (not use_filter or "bhava_analysis" in sel_sec, s5_html),
+        (not use_filter or "yogas_doshas" in sel_sec, s6_html),
+        (not use_filter or "ashtakavarga" in sel_sec, s7_html),
+        (not use_filter or "dasha_md_ad" in sel_sec, s8_html),
+        (not use_filter or "dasha_yogini_chara" in sel_sec or "jaimini" in sel_sec, s9_10_html),
+        (not use_filter or "yearly_outlook" in sel_sec, s11_html),
+        (not use_filter or "life_profile" in sel_sec, s12_html),
+        (not use_filter or "provenance" in sel_sec, s13_html),
+    ]
+    body_html = "".join(blk for keep, blk in sec_blocks if keep)
+    extra_css = (
+        "body { background: #fff !important; color: #000 !important; }"
+        if rmeta.get("print_friendly")
+        else ""
+    )
+    wm = str(rmeta.get("watermark", "")).strip()
+    wm_html = (
+        f'<div style="position:fixed; top:45%; left:20%; font-size:42pt; color:rgba(150,150,150,0.12); transform:rotate(-30deg); pointer-events:none;">{escape(wm)}</div>'
+        if wm
+        else ""
+    )
+
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
 <meta charset="utf-8" />
 <title>{"पराशर चक्षु — वैदिक कुंडली प्रतिवेदन" if hi else "ParasharChakshu — Vedic Horoscope Dossier"}</title>
-<style>{css}</style>
+<style>{css}{extra_css}</style>
 </head>
 <body>
-  {s1_html}
-  {s2_html}
-  {s3_html}
-  {s4_html}
-  {s5_html}
-  {s6_html}
-  {s7_html}
-  {s8_html}
-  {s9_10_html}
-  {s11_html}
-  {s12_html}
-  {s13_html}
+  {wm_html}
+  {attr_html}
+  {ed_html}
+  {body_html}
 </body>
 </html>"""
 
