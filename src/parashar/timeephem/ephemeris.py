@@ -44,7 +44,14 @@ class UnsupportedAyanamsa(ValueError):
     code = "AYANAMSA_UNSUPPORTED"
 
 
+KERNEL_ENV = "PARASHAR_EPHEMERIS_KERNEL"
+
+
 def default_kernel_path() -> Path:
+    """Kernel path from PARASHAR_EPHEMERIS_KERNEL, else the DE421 file bundled by skyfield-data."""
+    configured = os.environ.get(KERNEL_ENV)
+    if configured:
+        return Path(configured)
     try:
         import skyfield_data
     except ImportError as exc:

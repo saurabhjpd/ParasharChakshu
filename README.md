@@ -26,6 +26,11 @@ uvicorn --factory parashar.api.app:create_app
 POST `/v1/kundali` with local civil time, latitude, longitude and a zone (or manual offset / LMT).
 Limits: time mode EXACT only, Lahiri only, dates 1900-2053 with the bundled DE421 kernel.
 
+## Ephemeris kernel
+Set `PARASHAR_EPHEMERIS_KERNEL=/path/to/de440s.bsp` (JPL, public domain) for production. DE440s covers about 1849-2150;
+the full DE440 covers 1550-2650. The bundled DE421 (1900-2053) is for development only.
+Requests outside the kernel's coverage raise `EphemerisRangeError`.
+
 ## Validation report (CLI)
 ```
 python -m parashar.api.cli --local 1990-05-15T10:30 --lat 28.6139 --lon 77.2090 \

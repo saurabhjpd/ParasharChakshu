@@ -11,3 +11,5 @@ Known limits, tracked in BACKLOG.md:
   about 0.1 arcsec for Jupiter. NFR-101 may need a centre-of-body kernel or a documented tolerance.
 - Only the Lahiri ayanamsa is implemented; other ayanamsas raise `UnsupportedAyanamsa`.
 - DeltaT uncertainty (FR-114) is not yet reported.
+
+Update 2026-12-06: production kernel recommendation is JPL DE440s (about 1849-2150, public domain) via PARASHAR_EPHEMERIS_KERNEL; full DE440 if the spec range 1800-2100 is kept (decision needed on FR-101 lower bound). Runtime closure is license-gated by tests/test_licenses.py (no AGPL/GPL; LGPL/MPL by review).
