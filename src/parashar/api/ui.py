@@ -617,12 +617,32 @@ function renderAll() {
   }
 
   if (PRED && PRED.yearly_outlook) {
-    const yoRows = PRED.yearly_outlook.map(y =>
-      `<tr><td><b>${fmtDigits(y.year)}</b></td><td>${esc(y.md)} / ${esc(y.ad)} / ${esc(y.pd || "-")}</td><td>H${fmtDigits(y.ju_house)} (SAV ${fmtDigits(y.ju_sav)})</td><td>H${fmtDigits(y.sa_house)} (SAV ${fmtDigits(y.sa_sav)})</td><td>${(y.activated_domains || []).map(d => esc(d)).join(", ")}</td></tr>`
-    ).join("");
+    const pNames = LANG === "hi"
+      ? { SU: "सूर्य", MO: "चंद्र", MA: "मंगल", ME: "बुध", JU: "गुरु", VE: "शुक्र", SA: "शनि", RA: "राहु", KE: "केतु" }
+      : { SU: "Sun", MO: "Moon", MA: "Mars", ME: "Mercury", JU: "Jupiter", VE: "Venus", SA: "Saturn", RA: "Rahu", KE: "Ketu" };
+    const domNames = LANG === "hi"
+      ? { career: "करियर व कार्य", wealth: "धन व संपत्ति", relationships: "विवाह व रिश्ते", education: "शिक्षा व ज्ञान", health: "स्वास्थ्य", siblings: "साहस व भाई-बहन", general: "सामान्य व आध्यात्मिक" }
+      : { career: "Career", wealth: "Wealth", relationships: "Relationships", education: "Education", health: "Health", siblings: "Initiative & Siblings", general: "General" };
+    const pName = id => pNames[id] || id || "-";
+    const savLbl = v => {
+      const n = Number(v || 0);
+      if (LANG === "hi") return n >= 30 ? "प्रबल" : (n >= 25 ? "मध्यम" : "सामान्य");
+      return n >= 30 ? "Strong" : (n >= 25 ? "Moderate" : "Mild");
+    };
+    const yoRows = PRED.yearly_outlook.map(y => {
+      const dashaTxt = `${pName(y.md)} / ${pName(y.ad)} / ${pName(y.pd)}`;
+      const juTxt = LANG === "hi" ? `${fmtDigits(y.ju_house)}वाँ भाव (बल ${fmtDigits(y.ju_sav)} · ${savLbl(y.ju_sav)})` : `House ${y.ju_house} (SAV ${y.ju_sav} · ${savLbl(y.ju_sav)})`;
+      const saTxt = LANG === "hi" ? `${fmtDigits(y.sa_house)}वाँ भाव (बल ${fmtDigits(y.sa_sav)} · ${savLbl(y.sa_sav)})` : `House ${y.sa_house} (SAV ${y.sa_sav} · ${savLbl(y.sa_sav)})`;
+      const doms = (y.activated_domains || []).map(d => domNames[d] || d);
+      const domTxt = doms.join(", ");
+      const outlook = LANG === "hi"
+        ? `${pName(y.md)} महादशा व ${pName(y.ad)} अंतर्दशा में ${domTxt} प्रमुख रहेंगे; गुरु का ${fmtDigits(y.ju_house)}वें भाव में गोचर ${savLbl(y.ju_sav)} फल देता है।`
+        : `Focus on ${domTxt} under ${pName(y.md)}–${pName(y.ad)} Dasha; Jupiter in House ${y.ju_house} offers ${savLbl(y.ju_sav).toLowerCase()} support.`;
+      return `<tr><td><b>${fmtDigits(y.year)}</b></td><td>${esc(dashaTxt)}</td><td>${esc(juTxt)}</td><td>${esc(saTxt)}</td><td>${esc(domTxt)}</td><td>${esc(outlook)}</td></tr>`;
+    }).join("");
     document.getElementById("tab-timeline").innerHTML =
-      `<p class="muted">${LANG === "hi" ? "१०-वर्षीय व्यक्तिगत ज्योतिषीय समय-रेखा (दशा, गुरु/शनि गोचर एवं सक्रिय जीवन क्षेत्र)" : "10-Year Personal Jyotish Timeline (Dasha, Jupiter/Saturn transits & activated domains)"}</p>` +
-      `<table><thead><tr><th>${LANG === "hi" ? "वर्ष" : "Year"}</th><th>MD / AD / PD</th><th>${LANG === "hi" ? "गुरु गोचर" : "Jupiter Transit"}</th><th>${LANG === "hi" ? "शनि गोचर" : "Saturn Transit"}</th><th>${LANG === "hi" ? "सक्रिय क्षेत्र" : "Activated Domains"}</th></tr></thead><tbody>${yoRows}</tbody></table>`;
+      `<p class="muted">${LANG === "hi" ? "१०-वर्षीय व्यक्तिगत ज्योतिषीय समय-रेखा — प्रत्येक वर्ष की दशा, गुरु/शनि गोचर बल और मुख्य जीवन संकेत" : "10-Year Personal Jyotish Timeline — Dasha, Jupiter/Saturn transit strength & plain-language yearly outlook"}</p>` +
+      `<table><thead><tr><th>${LANG === "hi" ? "वर्ष" : "Year"}</th><th>${LANG === "hi" ? "दशा (महा / अंतर / प्रत्यंतर)" : "Dasha (MD / AD / PD)"}</th><th>${LANG === "hi" ? "गुरु गोचर" : "Jupiter Transit"}</th><th>${LANG === "hi" ? "शनि गोचर" : "Saturn Transit"}</th><th>${LANG === "hi" ? "मुख्य क्षेत्र" : "Focus Areas"}</th><th>${LANG === "hi" ? "वर्ष का मुख्य संकेत" : "Yearly Outlook"}</th></tr></thead><tbody>${yoRows}</tbody></table>`;
   }
 
   const askEl = document.getElementById("tab-ask");
