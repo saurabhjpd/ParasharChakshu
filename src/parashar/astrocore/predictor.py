@@ -37,6 +37,11 @@ from parashar.astrocore.strength import (
     shadbala_summary,
 )
 from parashar.astrocore.sukshma import sensitive_points
+from parashar.astrocore.timing_lp import (
+    extract_period_facts,
+    functional_role_vectors,
+    md_ad_interaction,
+)
 from parashar.astrocore.vargas import varga_sign, whole_sign_house
 from parashar.astrocore.varshaphal import compute_varshaphal
 from parashar.astrocore.yogas import detect_doshas, detect_yogas
@@ -307,6 +312,12 @@ def predict_comprehensive(
         dev_ch=dev_ch,
         gender=gender,
     )
+    role_vectors = functional_role_vectors(asc_sign, k.planets)
+    md_pid = vim_lords[0] if len(vim_lords) > 0 else k.dasha.birth_lord
+    ad_pid = vim_lords[1] if len(vim_lords) > 1 else md_pid
+    domain_house_map = {key: houses for key, _, _, houses, _ in _DOMAINS}
+    period_inter = md_ad_interaction(md_pid, ad_pid, k.planets, role_vectors, domain_house_map)
+    normalized_facts.update(extract_period_facts(period_inter))
 
     return {
         "as_of_utc": target_utc.isoformat(),
@@ -339,4 +350,5 @@ def predict_comprehensive(
         "neecha_bhanga": nb_map,
         "gajakesari": gk_status,
         "nodes": nodes,
+        "period_interaction": period_inter,
     }

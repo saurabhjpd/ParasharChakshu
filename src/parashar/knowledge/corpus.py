@@ -15,7 +15,7 @@ from parashar.knowledge.schema import (
     load_rules,
 )
 
-SCHOOL_PRECEDENCE: tuple[str, ...] = ("BPHS", "PHALADEEPIKA", "SARAVALI")
+SCHOOL_PRECEDENCE: tuple[str, ...] = ("BPHS", "LAGHU_PARASHARI", "PHALADEEPIKA", "SARAVALI")
 
 DEFAULT_REGISTRY = FactRegistry(
     [
@@ -89,6 +89,25 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("confidence.d9", "float"),
         FactSpec("confidence.d10", "float"),
         FactSpec("confidence.d60", "float"),
+        FactSpec("period.md.planet", "planet"),
+        FactSpec("period.ad.planet", "planet"),
+        FactSpec("period.md.functional_roles", "list"),
+        FactSpec("period.ad.functional_roles", "list"),
+        FactSpec("period.md.natural_nature", "str"),
+        FactSpec("period.ad.natural_nature", "str"),
+        FactSpec("period.md.functional_nature", "str"),
+        FactSpec("period.ad.functional_nature", "str"),
+        FactSpec("period.md.yogakaraka", "bool"),
+        FactSpec("period.ad.yogakaraka", "bool"),
+        FactSpec("period.md.kendradhipati_dosha", "bool"),
+        FactSpec("period.ad.kendradhipati_dosha", "bool"),
+        FactSpec("period.md_ad.sambandha.present", "bool"),
+        FactSpec("period.md_ad.sambandha.strength", "float"),
+        FactSpec("period.md_ad.compatibility", "float"),
+        *(
+            FactSpec(f"period.domain_connection.{dk}", "float")
+            for dk in ("career", "wealth", "relationships", "education", "health")
+        ),
         FactSpec("yoga.gajakesari.formed", "bool"),
         FactSpec("yoga.gajakesari.qualified", "bool"),
         FactSpec("yoga.gajakesari.strength", "float"),
@@ -206,6 +225,13 @@ def load_yogas_corpus(
     return load_corpus(Path(__file__).parent / "rules_yogas.json", registry)
 
 
+def load_timing_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint the Laghu Parashari MD-AD timing rules (Release 2.1)."""
+    return load_corpus(Path(__file__).parent / "rules_timing.json", registry)
+
+
 def load_sources_registry() -> list[dict[str, Any]]:
     """Load the structured classical Provenance Registry (sources.json)."""
     raw = (Path(__file__).parent / "sources.json").read_text(encoding="utf-8")
@@ -268,7 +294,12 @@ def evaluate_knowledge_bank(
 ) -> list[dict[str, Any]]:
     """Evaluate Bhavesh, Graha-in-Bhava, Yogas, and optional synthesis rules."""
     rules: list[Rule] = []
-    for loader in (load_bhavesh_corpus, load_graha_bhava_corpus, load_yogas_corpus):
+    for loader in (
+        load_bhavesh_corpus,
+        load_graha_bhava_corpus,
+        load_yogas_corpus,
+        load_timing_corpus,
+    ):
         loaded, _ = loader(registry)
         rules.extend(loaded)
     if include_synthesis:
