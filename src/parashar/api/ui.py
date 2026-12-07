@@ -559,7 +559,7 @@ async function computeAll() {
 }
 
 async function downloadPdf() {
-  const res = await fetch("/v1/kundali/report.pdf", {
+  const res = await fetch(`/v1/kundali/report.pdf?lang=${LANG}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload())

@@ -6,10 +6,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+RUN apt-get update -qq && \
+    apt-get install -y -qq --no-install-recommends \
+      libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 \
+      shared-mime-info fonts-noto-core && \
+    rm -rf /var/lib/apt/lists/*
+
 COPY pyproject.toml ./
 COPY src ./src
 
-RUN pip install --no-cache-dir -e ".[api]" watchfiles
+RUN pip install --no-cache-dir -e ".[api]" watchfiles weasyprint
 
 EXPOSE 8000
 

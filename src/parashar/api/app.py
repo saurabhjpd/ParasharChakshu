@@ -296,13 +296,13 @@ def create_app(
         }
 
     @app.post("/v1/kundali/report.pdf")
-    def report_pdf(req: BirthRequest) -> Response:
+    def report_pdf(req: BirthRequest, lang: Literal["en", "hi"] = "hi") -> Response:
         k = run(req)
         data = _serialize_kundali(k, req.name)
         facts = facts_from_chart_data(k.lagna, k.planets, k.dasha.birth_lord)
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
         stmts = [{"rule_id": s.rule_id, "tier": s.tier, "text": s.text} for s in ev.statements]
-        pdf_bytes = render_kundali_pdf(data, stmts)
+        pdf_bytes = render_kundali_pdf(data, k.charts, stmts, lang=lang)
         return Response(
             pdf_bytes,
             media_type="application/pdf",

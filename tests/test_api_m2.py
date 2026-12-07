@@ -74,7 +74,7 @@ def test_ui_interpret_pdf_and_forecast_endpoints(eph):
 
     pdf = c.post("/v1/kundali/report.pdf", json=BODY)
     assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf"
-    assert pdf.content.startswith(b"%PDF-1.4") and pdf.content.rstrip().endswith(b"%%EOF")
+    assert pdf.content.startswith(b"%PDF-1.") and pdf.content.rstrip().endswith(b"%%EOF")
 
     fc = c.post("/v1/forecast", json=dict(BODY, days=30))
     assert fc.status_code == 200 and "events" in fc.json()
