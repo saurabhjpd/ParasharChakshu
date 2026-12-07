@@ -363,6 +363,8 @@ function showTab(name, btn) {
   });
   btn.classList.add("active");
   btn.setAttribute("aria-selected", "true");
+  if (name === "forecast" && !FORECAST && DATA) loadForecast();
+  if (name === "uncertainty" && !UNCERTAINTY && DATA) loadUncertainty();
 }
 
 async function selectChart(kind, btn) {
@@ -494,19 +496,41 @@ function renderAll() {
   }
 }
 
+async function loadForecast() {
+  document.getElementById("tab-forecast").innerHTML = '<p class="muted">Computing 1-year forecast...</p>';
+  const fRes = await fetch("/v1/forecast", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload())
+  });
+  FORECAST = fRes.ok ? await fRes.json() : null;
+  renderAll();
+}
+
+async function loadUncertainty() {
+  document.getElementById("tab-uncertainty").innerHTML = '<p class="muted">Computing birth-time sensitivity...</p>';
+  const uRes = await fetch("/v1/kundali/uncertainty?mode=APPROX&window_minutes=30", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload())
+  });
+  UNCERTAINTY = uRes.ok ? await uRes.json() : null;
+  renderAll();
+}
+
 async function computeAll() {
   const st = document.getElementById("status");
   const errBox = document.getElementById("error-box");
   errBox.style.display = "none";
   st.textContent = I18N[LANG].computing;
+  FORECAST = null;
+  UNCERTAINTY = null;
   const body = JSON.stringify(payload());
   const hdr = { "Content-Type": "application/json" };
   try {
-    const [kRes, kbRes, fRes, uRes] = await Promise.all([
+    const [kRes, kbRes] = await Promise.all([
       fetch("/v1/kundali", { method: "POST", headers: hdr, body }),
       fetch("/v1/kundali/interpret", { method: "POST", headers: hdr, body }),
-      fetch("/v1/forecast", { method: "POST", headers: hdr, body }),
-      fetch("/v1/kundali/uncertainty?mode=APPROX&window_minutes=30", { method: "POST", headers: hdr, body }),
     ]);
     if (!kRes.ok) {
       const errText = await kRes.text();
@@ -517,8 +541,6 @@ async function computeAll() {
     }
     DATA = await kRes.json();
     KB = kbRes.ok ? await kbRes.json() : null;
-    FORECAST = fRes.ok ? await fRes.json() : null;
-    UNCERTAINTY = uRes.ok ? await uRes.json() : null;
     SVGS = {};
     SELECTED_MD = 0;
     SELECTED_AD = 0;

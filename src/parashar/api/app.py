@@ -130,6 +130,7 @@ def create_app(
     kb_rules, kb_hash = load_corpus()
     jobs: dict[str, dict[str, Any]] = {}
     hits: dict[str, deque[float]] = defaultdict(deque)
+    kundali_cache: dict[tuple[Any, ...], Kundali] = {}
 
     @app.middleware("http")
     async def _rate_limit_and_log(
@@ -179,8 +180,29 @@ def create_app(
     def run(req: BirthRequest) -> Kundali:
         inp = _to_birth_input(req)
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        cache_key = (
+            inp.local.isoformat(),
+            inp.latitude,
+            inp.longitude,
+            inp.zone,
+            inp.fold,
+            inp.manual_offset_seconds,
+            inp.use_lmt,
+            inp.year_length,
+            inp.bhava_system,
+            cfg.ayanamsa,
+            cfg.node,
+            cfg.ayanamsa_includes_nutation,
+        )
+        cached = kundali_cache.get(cache_key)
+        if cached is not None:
+            return cached
         try:
-            return compute_kundali(inp, engine(), cfg)
+            res = compute_kundali(inp, engine(), cfg)
+            if len(kundali_cache) >= 64:
+                kundali_cache.pop(next(iter(kundali_cache)))
+            kundali_cache[cache_key] = res
+            return res
         except AmbiguousLocalTime as e:
             raise HTTPException(
                 422,
