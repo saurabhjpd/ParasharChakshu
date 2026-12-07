@@ -1,18 +1,18 @@
-"""Editorial design tokens and WeasyPrint CSS for ParasharChakshu PDF reports."""
+"""High-density research-dossier design tokens and CSS for ParasharChakshu PDF."""
 
 from __future__ import annotations
 
 PALETTE: dict[str, str] = {
-    "navy": "#14233B",
-    "indigo": "#283B59",
-    "gold": "#B08B4F",
-    "ivory": "#F8F5ED",
-    "sand": "#EDE6D8",
-    "teal": "#497C7A",
-    "terracotta": "#A65F46",
-    "charcoal": "#30343B",
-    "muted": "#5E6470",
-    "border": "#DDD4C3",
+    "navy": "#1B365D",
+    "indigo": "#2C4A70",
+    "gold": "#8C6D3F",
+    "ivory": "#F9F8F5",
+    "sand": "#ECEAE4",
+    "teal": "#2F6B66",
+    "terracotta": "#9B4D3A",
+    "charcoal": "#1A1D23",
+    "muted": "#525866",
+    "border": "#D1D5DB",
     "white": "#FFFFFF",
 }
 
@@ -24,7 +24,7 @@ def build_css(
     footer_left: str,
     page_word: str,
 ) -> str:
-    """Return print-grade A4 editorial CSS with embedded Noto Latin + Devanagari fonts."""
+    """Return high-density A4 research-dossier CSS with embedded Noto Latin + Devanagari fonts."""
     c = PALETTE
     return f"""
   @font-face {{
@@ -38,12 +38,6 @@ def build_css(
     src: url("file:///usr/share/fonts/truetype/noto/NotoSans-Bold.ttf");
     font-weight: 700;
     font-style: normal;
-  }}
-  @font-face {{
-    font-family: "NotoLatin";
-    src: url("file:///usr/share/fonts/truetype/noto/NotoSans-Italic.ttf");
-    font-weight: 400;
-    font-style: italic;
   }}
   @font-face {{
     font-family: "NotoSerif";
@@ -78,45 +72,45 @@ def build_css(
 
   @page {{
     size: A4 portrait;
-    margin: 16mm 13mm 15mm 13mm;
+    margin: 12mm 9mm 11mm 9mm;
     @top-left {{
       content: "{header_left}";
       font-family: "NotoLatin", "NotoDev", sans-serif;
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       color: {c["muted"]};
-      border-bottom: 0.6pt solid {c["border"]};
-      padding-bottom: 2.2mm;
-      margin-bottom: 2.5mm;
+      border-bottom: 0.5pt solid {c["border"]};
+      padding-bottom: 1.5mm;
+      margin-bottom: 1.5mm;
     }}
     @top-right {{
       content: "{header_right}";
       font-family: "NotoLatin", "NotoDev", sans-serif;
-      font-size: 7.5pt;
+      font-size: 7.2pt;
       color: {c["muted"]};
-      border-bottom: 0.6pt solid {c["border"]};
-      padding-bottom: 2.2mm;
-      margin-bottom: 2.5mm;
+      border-bottom: 0.5pt solid {c["border"]};
+      padding-bottom: 1.5mm;
+      margin-bottom: 1.5mm;
     }}
     @bottom-left {{
       content: "{footer_left}";
       font-family: "NotoLatin", "NotoDev", sans-serif;
-      font-size: 7.2pt;
+      font-size: 7pt;
       color: {c["muted"]};
-      border-top: 0.6pt solid {c["border"]};
-      padding-top: 2.2mm;
+      border-top: 0.5pt solid {c["border"]};
+      padding-top: 1.5mm;
     }}
     @bottom-right {{
       content: "{page_word}" counter(page) " / " counter(pages);
       font-family: "NotoLatin", "NotoDev", sans-serif;
-      font-size: 7.2pt;
+      font-size: 7pt;
       color: {c["navy"]};
       font-weight: 700;
-      border-top: 0.6pt solid {c["border"]};
-      padding-top: 2.2mm;
+      border-top: 0.5pt solid {c["border"]};
+      padding-top: 1.5mm;
     }}
   }}
   @page :first {{
-    margin: 11mm 13mm 14mm 13mm;
+    margin: 9mm 9mm 11mm 9mm;
     @top-left {{ content: none; border: none; }}
     @top-right {{ content: none; border: none; }}
   }}
@@ -124,188 +118,165 @@ def build_css(
   * {{ box-sizing: border-box; }}
   body {{
     font-family: "NotoLatin", "NotoDev", sans-serif;
-    font-size: 9.6pt;
-    line-height: 1.48;
+    font-size: 8.8pt;
+    line-height: 1.38;
     color: {c["charcoal"]};
     margin: 0;
   }}
-  h1, h2, h3, .serif {{
+  h1, h2, h3 {{
     font-family: "NotoSerif", "NotoDevSerif", serif;
     color: {c["navy"]};
+    margin: 0;
   }}
-  .page-break {{ page-break-before: always; }}
   .avoid-break {{ break-inside: avoid; }}
 
-  /* Cover page */
-  .cover-banner {{
-    background: {c["navy"]};
-    color: {c["ivory"]};
-    padding: 16px 20px 14px 20px;
-    border-bottom: 3pt solid {c["gold"]};
-    border-radius: 4px;
-    margin-bottom: 14px;
-  }}
-  .cover-kicker {{
-    font-size: 7.8pt;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: {c["gold"]};
-    font-weight: 700;
-    margin-bottom: 4px;
-  }}
-  .cover-title {{
-    font-family: "NotoSerif", "NotoDevSerif", serif;
-    font-size: 21pt;
-    font-weight: 700;
-    color: {c["ivory"]};
-    margin: 0;
-    line-height: 1.2;
-  }}
-  .cover-sub {{
-    font-size: 9.8pt;
-    color: {c["sand"]};
-    margin-top: 4px;
-  }}
-  .cover-grid {{
-    display: flex;
-    gap: 14px;
-    align-items: stretch;
-    margin-bottom: 14px;
-  }}
-  .cover-meta {{
-    flex: 1.15;
-    background: {c["ivory"]};
-    border: 0.75pt solid {c["border"]};
-    border-left: 3pt solid {c["gold"]};
-    border-radius: 4px;
-    padding: 12px 14px;
-  }}
-  .cover-chart-box {{
-    flex: 0.85;
-    background: {c["white"]};
-    border: 0.75pt solid {c["border"]};
-    border-radius: 4px;
-    padding: 10px;
-    text-align: center;
-  }}
-  .meta-row {{
-    margin-bottom: 7px;
+  /* Dossier title bar */
+  .dossier-head {{
+    border-bottom: 1.8pt solid {c["navy"]};
     padding-bottom: 5px;
-    border-bottom: 0.5pt solid {c["sand"]};
-  }}
-  .meta-row:last-child {{ border-bottom: none; margin-bottom: 0; padding-bottom: 0; }}
-  .meta-label {{
-    font-size: 7.6pt;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: {c["muted"]};
-    display: block;
-  }}
-  .meta-val {{
-    font-size: 10pt;
-    font-weight: 700;
-    color: {c["navy"]};
-  }}
-  .highlight-strip {{
+    margin-bottom: 8px;
     display: flex;
-    gap: 10px;
-    margin: 10px 0 14px 0;
+    justify-content: space-between;
+    align-items: flex-end;
   }}
-  .hl-card {{
-    flex: 1;
-    background: {c["ivory"]};
-    border-top: 2pt solid {c["gold"]};
-    border-radius: 3px;
-    padding: 8px 10px;
-  }}
-  .hl-title {{
-    font-size: 7.5pt;
-    color: {c["muted"]};
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }}
-  .hl-val {{
-    font-size: 9.8pt;
+  .dossier-title {{
+    font-size: 15.5pt;
     font-weight: 700;
     color: {c["navy"]};
-    margin-top: 2px;
   }}
-  .method-strip {{
-    background: {c["sand"]};
-    color: {c["indigo"]};
-    font-size: 8.2pt;
-    padding: 7px 11px;
-    border-radius: 3px;
-    margin-top: 8px;
+  .dossier-sub {{
+    font-size: 8pt;
+    color: {c["muted"]};
   }}
 
   /* Section headings */
   .sec-head {{
-    border-bottom: 1.4pt solid {c["navy"]};
-    padding-bottom: 4px;
-    margin: 14px 0 9px 0;
+    border-bottom: 1.2pt solid {c["navy"]};
+    padding-bottom: 2px;
+    margin: 10px 0 5px 0;
     page-break-after: avoid;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }}
+  .sec-title {{
+    font-size: 11.2pt;
+    font-weight: 700;
+    color: {c["navy"]};
   }}
   .sec-kicker {{
-    font-size: 7.4pt;
-    letter-spacing: 1px;
+    font-size: 7pt;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     color: {c["gold"]};
     font-weight: 700;
-    display: block;
-  }}
-  .sec-title {{
-    font-family: "NotoSerif", "NotoDevSerif", serif;
-    font-size: 14.5pt;
-    font-weight: 700;
-    color: {c["navy"]};
-    margin: 1px 0 0 0;
   }}
   h3.sub-head {{
-    font-size: 11pt;
+    font-size: 9.2pt;
     color: {c["indigo"]};
-    margin: 10px 0 5px 0;
-    border-left: 2.5pt solid {c["gold"]};
-    padding-left: 7px;
+    margin: 6px 0 3px 0;
+    border-left: 2pt solid {c["gold"]};
+    padding-left: 5px;
     page-break-after: avoid;
   }}
 
-  /* Charts & Atlas */
-  .atlas-row {{
-    display: flex;
-    gap: 12px;
-    margin-bottom: 10px;
+  /* Compact tables */
+  table {{
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 6px;
+    font-size: 8pt;
+  }}
+  thead {{ display: table-header-group; }}
+  tr {{ break-inside: avoid; }}
+  th {{
+    background: {c["navy"]};
+    color: {c["white"]};
+    text-align: left;
+    padding: 3.5px 5px;
+    font-weight: 700;
+    font-size: 7.6pt;
+    border: 0.4pt solid {c["navy"]};
+  }}
+  td {{
+    padding: 3px 5px;
+    border: 0.4pt solid {c["border"]};
+    vertical-align: top;
+  }}
+  tr:nth-child(even) td {{ background: {c["ivory"]}; }}
+
+  /* Two & three column grids */
+  .two-col {{ display: flex; gap: 8px; margin-bottom: 6px; }}
+  .three-col {{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }}
+  .col {{ flex: 1; min-width: 0; }}
+  .col-3 {{ width: calc(33.33% - 4px); min-width: 0; }}
+  .box {{
+    border: 0.5pt solid {c["border"]};
+    padding: 5px 7px;
+    margin-bottom: 6px;
+    background: {c["white"]};
     break-inside: avoid;
   }}
-  .atlas-card {{
-    flex: 1;
+  .kv-grid {{
+    display: flex;
+    flex-wrap: wrap;
+    border: 0.6pt solid {c["border"]};
     background: {c["ivory"]};
-    border: 0.75pt solid {c["border"]};
-    border-radius: 4px;
-    padding: 8px;
-    text-align: center;
+    margin-bottom: 7px;
   }}
-  .atlas-title {{
+  .kv-cell {{
+    width: 25%;
+    padding: 4px 6px;
+    border-right: 0.4pt solid {c["border"]};
+    border-bottom: 0.4pt solid {c["border"]};
+  }}
+  .kv-lbl {{
+    font-size: 6.8pt;
+    color: {c["muted"]};
+    text-transform: uppercase;
+    display: block;
+  }}
+  .kv-val {{
+    font-size: 8.3pt;
+    font-weight: 700;
+    color: {c["charcoal"]};
+  }}
+
+  /* Large 2-up Kundali Charts (11-12pt planet labels) */
+  .charts-2up {{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 7px;
+    break-inside: avoid;
+  }}
+  .chart-panel {{
+    flex: 1;
+    border: 0.6pt solid {c["border"]};
+    padding: 6px;
+    background: {c["white"]};
+  }}
+  .chart-title {{
     font-family: "NotoSerif", "NotoDevSerif", serif;
-    font-size: 9.6pt;
+    font-size: 9.2pt;
     font-weight: 700;
     color: {c["navy"]};
-    margin-bottom: 5px;
+    text-align: center;
+    margin-bottom: 4px;
   }}
   .chart-stage {{
     position: relative;
     width: 100%;
-    max-width: 190px;
+    max-width: 185px;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
     background: {c["white"]};
   }}
-  .chart-stage.large {{ max-width: 225px; }}
+  .chart-stage.large {{ max-width: 255px; }}
   .chart-stage svg {{ width: 100%; height: 100%; display: block; }}
   .ch-rashi {{
     position: absolute;
     transform: translate(-50%, -50%);
-    font-size: 6.6pt;
+    font-size: 7.5pt;
     font-weight: 700;
     color: {c["terracotta"]};
     line-height: 1;
@@ -314,130 +285,38 @@ def build_css(
   .ch-planets {{
     position: absolute;
     transform: translate(-50%, -50%);
-    font-size: 7.4pt;
+    font-size: 8.5pt;
     font-weight: 700;
     color: {c["navy"]};
     line-height: 1.15;
     text-align: center;
   }}
+  .chart-stage.large .ch-rashi {{ font-size: 8.5pt; }}
+  .chart-stage.large .ch-planets {{ font-size: 11pt; }}
+
   .legend-strip {{
-    font-size: 8pt;
+    font-size: 7.6pt;
     color: {c["muted"]};
     background: {c["ivory"]};
-    border: 0.5pt solid {c["border"]};
-    padding: 5px 9px;
-    border-radius: 3px;
-    margin-bottom: 10px;
-  }}
-
-  /* Tables */
-  table {{
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 9px;
-    font-size: 8.5pt;
-  }}
-  th {{
-    background: {c["navy"]};
-    color: {c["ivory"]};
-    text-align: left;
-    padding: 5px 7px;
-    font-weight: 700;
-    font-size: 8pt;
-  }}
-  td {{
-    padding: 4.5px 7px;
-    border-bottom: 0.5pt solid {c["border"]};
-    vertical-align: top;
-  }}
-  tr:nth-child(even) td {{ background: {c["ivory"]}; }}
-
-  /* Editorial cards & grids */
-  .two-col {{
-    display: flex;
-    gap: 12px;
-    margin-bottom: 9px;
-  }}
-  .col {{ flex: 1; }}
-  .card {{
-    background: {c["ivory"]};
-    border: 0.6pt solid {c["border"]};
-    border-radius: 4px;
-    padding: 9px 11px;
-    margin-bottom: 8px;
-    break-inside: avoid;
-  }}
-  .insight-card {{
-    background: {c["white"]};
-    border: 0.6pt solid {c["border"]};
-    border-left: 3pt solid {c["indigo"]};
-    border-radius: 3px;
-    padding: 5.5px 9px;
-    margin-bottom: 5px;
-    break-inside: avoid;
-  }}
-  .insight-card.qual {{ border-left-color: {c["terracotta"]}; }}
-  .insight-card.timing {{ border-left-color: {c["teal"]}; }}
-  .insight-title {{
-    font-weight: 700;
-    color: {c["navy"]};
-    font-size: 8.8pt;
-    margin-bottom: 1.5px;
-  }}
-  .insight-body {{
-    font-size: 8.5pt;
-    line-height: 1.38;
-    color: {c["charcoal"]};
-    margin: 0 0 2px 0;
-  }}
-  .insight-why {{
-    font-size: 7.5pt;
-    color: {c["muted"]};
-    margin: 0;
-  }}
-  .profile-grid {{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }}
-  .profile-card {{
-    width: calc(50% - 4px);
-    background: {c["ivory"]};
-    border: 0.6pt solid {c["border"]};
-    border-top: 1.8pt solid {c["indigo"]};
-    border-radius: 3px;
-    padding: 7px 9px;
-    break-inside: avoid;
-  }}
-  .profile-label {{
-    font-weight: 700;
-    font-size: 8.8pt;
-    color: {c["navy"]};
-    margin-bottom: 2px;
-  }}
-  .profile-text {{
-    font-size: 8.8pt;
-    color: {c["charcoal"]};
-    margin: 0;
+    border: 0.4pt solid {c["border"]};
+    padding: 3.5px 6px;
+    margin-bottom: 6px;
   }}
   .badge {{
     display: inline-block;
-    padding: 1px 6px;
-    border-radius: 3px;
-    font-size: 7.4pt;
+    padding: 0.5px 4px;
+    border-radius: 2px;
+    font-size: 7pt;
     font-weight: 700;
     background: {c["sand"]};
     color: {c["navy"]};
   }}
   .badge.gold {{ background: {c["gold"]}; color: {c["white"]}; }}
-  .badge.teal {{ background: {c["teal"]}; color: {c["white"]}; }}
-  .badge.terra {{ background: {c["terracotta"]}; color: {c["white"]}; }}
-  .disclaimer {{
-    font-size: 7.8pt;
+  .note {{
+    font-size: 7.4pt;
     color: {c["muted"]};
-    background: {c["ivory"]};
-    border-left: 2.5pt solid {c["gold"]};
-    padding: 6px 9px;
-    margin-top: 8px;
+    border-left: 2pt solid {c["gold"]};
+    padding-left: 6px;
+    margin: 4px 0 6px 0;
   }}
 """

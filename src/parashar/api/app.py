@@ -43,7 +43,7 @@ from parashar.astrocore.matching import ashta_koota, dasha_koota
 from parashar.astrocore.muhurta import full_muhurta, samskara_muhurta_scan, vrat_calendar
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
-from parashar.astrocore.predictor import predict_comprehensive
+from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
 from parashar.astrocore.sensitivity import analyze_uncertainty, calculate_stability
 from parashar.astrocore.strength import (
     GRAHAS_7,
@@ -448,11 +448,22 @@ def create_app(
                 if doshas["kaal_sarpa"]
                 else ("कालसर्प रहित" if lang == "hi" else "No Kaal Sarpa")
             )
+            asc_lon = float(k.lagna["longitude"])
+            psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
             ext = {
-                "d10": build_varga(10, float(k.lagna["longitude"]), plons),
+                "d10": build_varga(10, asc_lon, plons),
+                "vargas": {
+                    f"D{div}": build_varga(div, asc_lon, plons)
+                    for div in (2, 3, 4, 7, 12, 24, 30, 60)
+                },
                 "sav": av_ak["sav"],
+                "bav": av_ak["bav"],
+                "shodhana": shodhana_and_pinda(av_ak["bav"], psigns),
                 "sav_total": av_ak["total_sav"],
+                "shadbala": sb,
                 "yogas": [y["name"][lang] for y in yogas],
+                "yogas_full": yogas,
+                "doshas_full": doshas,
                 "doshas_summary": f"{m_lbl} · {ks_lbl}",
                 "ishta": dev_ch["ishta_devata"]["deity"][lang],
                 "karma": f"{ks['karma_class']} ({ks['confidence_score']}%)",
@@ -462,7 +473,17 @@ def create_app(
                 "ranked_insights": evaluate_ranked_knowledge_bank(
                     pred["normalized_facts"], limit=12
                 ),
+                "normalized_facts": pred["normalized_facts"],
+                "kartari": pred["kartari"],
+                "neecha_bhanga": pred["neecha_bhanga"],
+                "gajakesari": pred["gajakesari"],
+                "period_interaction": pred["period_interaction"],
                 "jaimini_profile": pred.get("jaimini_profile"),
+                "yogini_all": build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
+                "chara_all": chara_dasha(psigns_all, asc_sign, k.birth_utc),
+                "yearly_outlook": compute_10yr_outlook(
+                    k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year, years=10
+                ),
                 "confidence": calculate_stability(_to_birth_input(req), engine(), cfg, 0),
                 "subject_meta": {
                     "name": req.name,

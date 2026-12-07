@@ -373,3 +373,76 @@ def predict_comprehensive(
         "period_interaction": period_inter,
         "jaimini_profile": j_summary,
     }
+
+
+def compute_10yr_outlook(
+    k: Kundali,
+    eph: EphemerisPort,
+    cfg: EphemerisConfig,
+    ak: dict[str, Any],
+    asc_sign: int,
+    start_year: int,
+    years: int = 10,
+) -> list[dict[str, Any]]:
+    """Compute real Dasha + Jupiter/Saturn Gochara + AV outlook for the next N calendar years."""
+    psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
+    chara = chara_dasha(psigns_all, asc_sign, k.birth_utc)
+    domain_map = {
+        1: "health",
+        2: "wealth",
+        3: "siblings",
+        4: "education",
+        5: "education",
+        6: "career",
+        7: "relationships",
+        8: "health",
+        9: "wealth",
+        10: "career",
+        11: "wealth",
+        12: "general",
+    }
+    rows: list[dict[str, Any]] = []
+    for yr in range(start_year, start_year + years):
+        dt = datetime(yr, 7, 1, 12, 0, tzinfo=UTC)
+        sec = Fraction(max(0, int((dt - k.birth_utc).total_seconds())))
+        vpath = running_at(k.dasha, sec)
+        lords = [p.lords[0 if i == 0 else i] for i, p in enumerate(vpath)]
+        md = lords[0] if len(lords) > 0 else k.dasha.birth_lord
+        ad = lords[1] if len(lords) > 1 else md
+        pd = lords[2] if len(lords) > 2 else ad
+
+        jd = float(julian_day_ut(dt))
+        t_pos = {p.body: p for p in eph.positions(jd, cfg)}
+        ju_s = int(t_pos["JU"].longitude // 30.0) + 1
+        sa_s = int(t_pos["SA"].longitude // 30.0) + 1
+        ju_h = whole_sign_house(ju_s, asc_sign)
+        sa_h = whole_sign_house(sa_s, asc_sign)
+        ju_bav = int(ak["bav"]["JU"][ju_s - 1])
+        sa_bav = int(ak["bav"]["SA"][sa_s - 1])
+        ju_sav = int(ak["sav"][ju_s - 1])
+        sa_sav = int(ak["sav"][sa_s - 1])
+
+        ch_cur = next(
+            (c for c in chara if str(c["start"]) <= dt.isoformat() < str(c["end"])),
+            chara[0],
+        )
+        act_doms = sorted({domain_map.get(ju_h, "general"), domain_map.get(sa_h, "general")})
+        rows.append(
+            {
+                "year": yr,
+                "md": md,
+                "ad": ad,
+                "pd": pd,
+                "chara_sign": int(ch_cur["sign"]),
+                "ju_sign": ju_s,
+                "ju_house": ju_h,
+                "ju_bav": ju_bav,
+                "ju_sav": ju_sav,
+                "sa_sign": sa_s,
+                "sa_house": sa_h,
+                "sa_bav": sa_bav,
+                "sa_sav": sa_sav,
+                "activated_domains": act_doms,
+            }
+        )
+    return rows
