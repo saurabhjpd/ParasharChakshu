@@ -36,9 +36,14 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 ## Lane 5: Forecast engine (M2)
 - DONE: scanner for sign ingress (incl. retrograde re-entry) and stations, bisection to 0.01 s, houses from natal Lagna and Moon; verified against a 1-minute brute force on two 45-day windows (FR-504, FR-505, FR-511, FR-512 partial; AC-511 partial)
 - NEXT: performance: a 1-year all-body scan takes about 13 s locally against the NFR-303 target (p95 4 s); vectorise bisection or cache the timescale
-- NEXT: degree-hit / natal conjunction events, returns, aspects, Sade Sati intervals, double transit (FR-506..510), event record fields, uncertainty and fingerprint (FR-513..515), async windows (FR-516)
+- DONE: natal conjunction and return events (all crossings, brute-force verified), Saturn Sade Sati/Dhaiya intervals, event records with local time, uncertainty bound and fingerprint, 731-day synchronous limit, POST /v1/forecast (FR-506, FR-508, FR-509, FR-513..516 partial)
+- DONE: scanner speed (1-year scan about 2 s, Panchang about 0.1 s) via batched root refinement
+- NEXT: aspects (FR-507), double transit once D-18 is decided (FR-510), asynchronous jobs for longer windows
 
-## Lane 6: Knowledge Bank (M2) - content needs D-09
+## Lane 6: Knowledge Bank and Prediction (M2-M4)
+- PLAN: detailed expert task list in docs/KB_AND_PREDICTION_TASKS.md (KB-xx content and tooling, FX-xx computed facts, PR-xx synthesis, timing, validation). Critical path is content and reviewer capacity.
+
+## Lane 6 (original notes): Knowledge Bank core - content needs D-09
 - DONE: schema, fact registry, declarative conditions, bilingual templates, provenance, policy lint, conflict resolution, grounding, audit trail (FR-601..609, FR-610..612 partial; AC-601, AC-604, AC-606, AC-607, AC-610; rules in tests are synthetic fixtures)
 - NEXT: curated rule content (blocked on D-09), YAML loading, Knowledge Bank release hashing, denylist finalization (R-03)
 

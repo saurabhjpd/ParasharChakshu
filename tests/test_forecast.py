@@ -57,6 +57,24 @@ def test_ac511_matches_bruteforce(eph, start, days):
                 assert abs(a - b) * 86400 <= 900, (body, "station", (a - b) * 86400)
 
 
+@pytest.mark.parametrize(
+    ("body", "station"),
+    [("SA", (2041, 2, 1)), ("VE", (2012, 5, 15)), ("ME", (2022, 10, 2)), ("ME", (1991, 1, 3))],
+    ids=["saturn2041", "venus2012", "mercury2022", "mercury1991"],
+)
+def test_station_next_to_sign_boundary_triple_crossing(eph, body, station):
+    """A station within 0.05 deg of a sign boundary: the dense rescan must catch every crossing."""
+    mid = jd(*station)
+    j0, j1 = mid - 20, mid + 20
+    found = scan_events(eph, CFG, j0, j1, bodies=(body,))
+    b_ing, b_sta = brute(eph, body, j0, j1)
+    s_ing = [e.jd_ut for e in found if e.type == "INGRESS"]
+    assert len(s_ing) == len(b_ing), (len(s_ing), len(b_ing))
+    for a, b in zip(s_ing, b_ing, strict=True):
+        assert abs(a - b) * 86400 <= 60
+    assert len([e for e in found if e.type.startswith("STATION")]) == len(b_sta) >= 1
+
+
 def test_events_sorted_and_houses(eph):
     j0 = jd(2026, 12, 6)
     ev = scan_events(eph, CFG, j0, j0 + 60, natal_lagna_sign=5, natal_moon_sign=10)

@@ -10,6 +10,7 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field, field_validator
 
 from parashar.api.render import render_svg
+from parashar.astrocore.forecast_service import MAX_SYNC_DAYS, WindowTooLong, compute_forecast
 from parashar.astrocore.kundali import (
     BirthInput,
     Kundali,
@@ -28,6 +29,12 @@ from parashar.timeephem.timeconv import (
     NonexistentLocalTime,
     TimeInputError,
 )
+
+
+class ForecastRequest(BaseModel):
+    birth: BirthRequest
+    start: datetime = Field(description="Window start, UTC, ISO 8601")
+    days: int = Field(default=365, ge=1, le=MAX_SYNC_DAYS)
 
 
 class BirthRequest(BaseModel):
@@ -137,6 +144,38 @@ def create_app(eph: EphemerisPort | None = None) -> FastAPI:
                 "periods": dasha_rows(k),
             },
         }
+
+    @app.post("/v1/forecast")
+    def forecast(req: ForecastRequest) -> dict[str, Any]:
+        from datetime import UTC
+
+        from parashar.timeephem.timeconv import julian_day_ut
+
+        k = run(req.birth)
+        b = req.birth
+        inp = BirthInput(
+            local=b.local,
+            latitude=b.latitude,
+            longitude=b.longitude,
+            zone=b.zone,
+            fold=b.fold,
+            manual_offset_seconds=b.manual_offset_seconds,
+            use_lmt=b.use_lmt,
+            year_length=b.year_length,
+        )
+        start = req.start if req.start.tzinfo else req.start.replace(tzinfo=UTC)
+        jd0 = float(julian_day_ut(start.astimezone(UTC)))
+        try:
+            return compute_forecast(
+                inp,
+                k,
+                engine(),
+                EphemerisConfig(ayanamsa=b.ayanamsa, node=b.node),
+                jd0,
+                jd0 + req.days,
+            )
+        except (WindowTooLong, EphemerisRangeError) as e:
+            raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
 
     @app.post("/v1/kundali/chart.svg")
     def chart_svg(

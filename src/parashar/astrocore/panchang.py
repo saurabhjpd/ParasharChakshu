@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
 
 from parashar.astrocore.forecast import jd_to_utc
+from parashar.astrocore.roots import refine_many
 from parashar.contracts.panchang import (
     AMAVASYA,
     KARANA_FIXED,
@@ -22,7 +23,6 @@ from parashar.contracts.zodiac import NAKSHATRA_SPAN, NAKSHATRAS
 
 TITHI_SPAN = Fraction(12)
 KARANA_SPAN = Fraction(6)
-_STEP = 1.0 / 24.0  # 1 hour: shortest running element (Karana about 9.5 h) is far longer
 _TOL = 0.01 / 86400.0
 
 
@@ -79,44 +79,58 @@ def _wrap(x: float) -> float:
     return (x + 180.0) % 360.0 - 180.0
 
 
-def _edges(
-    angle: Callable[[float], float], span: float, jd: float, backward_cap: float = 4.0
-) -> tuple[float, float]:
-    """Start and end instants of the running segment of a monotonically increasing angle."""
-    idx = int((angle(jd) % 360.0) // span)
+_HOURS = 96  # search +/- 4 days; the longest running element (Tithi) is about 26 hours
 
-    def solve(lo: float, hi: float, boundary: float) -> float:
-        flo = _wrap(angle(lo) - boundary)
-        while hi - lo > _TOL:
-            mid = (lo + hi) / 2
-            fm = _wrap(angle(mid) - boundary)
-            if (fm < 0) == (flo < 0):
-                lo, flo = mid, fm
-            else:
-                hi = mid
-        return (lo + hi) / 2
 
-    end_b = ((idx + 1) * span) % 360.0
-    lo = jd
-    while True:
-        hi = lo + _STEP
-        if int((angle(hi) % 360.0) // span) != idx:
-            end = solve(lo, hi, end_b)
-            break
-        lo = hi
-        if lo - jd > backward_cap:
-            raise RuntimeError("no segment end found")
-    start_b = (idx * span) % 360.0
-    hi = jd
-    while True:
-        lo = hi - _STEP
-        if int((angle(lo) % 360.0) // span) != idx:
-            start = solve(lo, hi, start_b)
-            break
-        hi = lo
-        if jd - hi > backward_cap:
-            raise RuntimeError("no segment start found")
-    return start, end
+def _angle(kind: str, sun: float, moon: float) -> float:
+    if kind == "elongation":
+        return (moon - sun) % 360.0
+    if kind == "yoga":
+        return (moon + sun) % 360.0
+    return moon % 360.0
+
+
+def _segments(
+    eph: EphemerisPort, config: EphemerisConfig, jd: float
+) -> dict[str, tuple[float, float]]:
+    """Start and end instants of the running Tithi, Nakshatra, Yoga and Karana."""
+    grid = [jd + k / 24.0 for k in range(-_HOURS, _HOURS + 1)]
+    lon = eph.longitudes(grid, config, ["SU", "MO"])
+    # (name, angle kind, span in degrees)
+    specs = [
+        ("tithi", "elongation", 12.0),
+        ("nakshatra", "moon", 40.0 / 3.0),
+        ("yoga", "yoga", 40.0 / 3.0),
+        ("karana", "elongation", 6.0),
+    ]
+    brackets: list[tuple[float, float]] = []
+    meta: list[tuple[str, str, float, str]] = []  # name, kind, boundary, which
+    for name, kind, span in specs:
+        ang = [_angle(kind, lon["SU"][i], lon["MO"][i]) for i in range(len(grid))]
+        idx = [int(a // span) for a in ang]
+        centre = _HOURS
+        cur = idx[centre]
+        end_k = next((k for k in range(centre + 1, len(grid)) if idx[k] != cur), None)
+        start_k = next((k for k in range(centre - 1, -1, -1) if idx[k] != cur), None)
+        if end_k is None or start_k is None:
+            raise RuntimeError(f"no {name} boundary within {_HOURS} hours")
+        brackets.append((grid[end_k - 1], grid[end_k]))
+        meta.append((name, kind, ((cur + 1) * span) % 360.0, "end"))
+        brackets.append((grid[start_k], grid[start_k + 1]))
+        meta.append((name, kind, (cur * span) % 360.0, "start"))
+
+    def f(idx: Sequence[int], jds: Sequence[float]) -> list[float]:
+        pts = eph.longitudes(list(jds), config, ["SU", "MO"])
+        return [
+            _wrap(_angle(meta[i][1], pts["SU"][k], pts["MO"][k]) - meta[i][2])
+            for k, i in enumerate(idx)
+        ]
+
+    roots = refine_many(f, brackets, _TOL)
+    out: dict[str, list[float]] = {}
+    for (name, _, _, which), root in zip(meta, roots, strict=True):
+        out.setdefault(name, [0.0, 0.0])[0 if which == "start" else 1] = root
+    return {k: (v[0], v[1]) for k, v in out.items()}
 
 
 def compute_panchang(
@@ -127,32 +141,19 @@ def compute_panchang(
     lon_east: float,
     utc_offset_seconds: int,
 ) -> dict[str, Any]:
-    def pair(jd: float) -> tuple[float, float]:
-        d = eph.longitudes([jd], config, ["SU", "MO"])
-        return d["SU"][0], d["MO"][0]
-
-    def a_tithi(jd: float) -> float:
-        sun, moon = pair(jd)
-        return (moon - sun) % 360.0
-
-    def a_yoga(jd: float) -> float:
-        sun, moon = pair(jd)
-        return (moon + sun) % 360.0
-
-    def a_moon(jd: float) -> float:
-        return pair(jd)[1]
-
-    sun, moon = pair(jd_ut)
+    d0 = eph.longitudes([jd_ut], config, ["SU", "MO"])
+    sun, moon = d0["SU"][0], d0["MO"][0]
+    seg = _segments(eph, config, jd_ut)
     t_n = tithi_number(moon, sun)
     t_en, t_hi, paksha = tithi_name(t_n)
-    t_s, t_e = _edges(a_tithi, 12.0, jd_ut)
+    t_s, t_e = seg["tithi"]
     n_n = nakshatra_number(moon)
-    n_s, n_e = _edges(a_moon, 40.0 / 3.0, jd_ut)
+    n_s, n_e = seg["nakshatra"]
     y_n = yoga_number(moon, sun)
-    y_s, y_e = _edges(a_yoga, 40.0 / 3.0, jd_ut)
+    y_s, y_e = seg["yoga"]
     k_i = karana_index(moon, sun)
     k_en, k_hi = karana_name(k_i)
-    k_s, k_e = _edges(a_tithi, 6.0, jd_ut)
+    k_s, k_e = seg["karana"]
 
     # Vara: the civil day begins at local sunrise (FR-358, decision D-14).
     offset_days = utc_offset_seconds / 86400.0
