@@ -10,7 +10,7 @@ from tests.golden.scripts.run_benchmark import compute_corpus_freeze
 
 def test_corpus_freeze_462_rules_and_hashes() -> None:
     freeze = compute_corpus_freeze()
-    assert freeze["total_rules"] == 462
+    assert freeze["total_rules"] == 471
     assert len(freeze["corpora"]) == 9
     assert len(freeze["sources_sha256"]) == 64
 

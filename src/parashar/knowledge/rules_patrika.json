@@ -2,278 +2,638 @@
   {
     "id": "R-PAT-0001",
     "condition": {
-      "key": "patrika.lagna_group",
+      "key": "patrika.lagnesh",
       "op": "eq",
-      "value": "A"
+      "value": "SU"
     },
     "slots": [],
     "templates": {
-      "en": "Medium-to-tall stature, agile frame, and an upright, confident gait.",
-      "hi": "मध्यम से लंबा कद, फुर्तीला शरीर और चलते समय आत्मविश्वास भरी चाल की प्रवृत्ति रहती है।"
+      "en": "Broad-shouldered, medium-tall frame with an upright, dignified posture (Sun Lagnesh).",
+      "hi": "लग्नेश सूर्य होने से चौड़े कंधे, मध्यम-लंबा कद और सीधी, प्रभावशाली चाल-ढाल की प्रवृत्ति रहती है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
     "conflict_group": "pat_stature",
     "conflict_precedence": 0,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
+      "source_id": "BPHS-CH12",
       "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 12.1–4",
+      "reference": "Ch. 12, v. 1-6",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
       "label_hi": "शारीरिक बनावट और कद",
-      "label_en": "Build & Stature",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_en": "Build & Stature"
+    }
   },
   {
     "id": "R-PAT-0002",
     "condition": {
-      "key": "patrika.lagna_group",
+      "key": "patrika.lagnesh",
       "op": "eq",
-      "value": "B"
+      "value": "MO"
     },
     "slots": [],
     "templates": {
-      "en": "Well-proportioned, slightly fuller frame with a calm, gentle gait.",
-      "hi": "सुडौल और भरा हुआ शरीर, सौम्य चाल तथा उम्र बढ़ने पर हल्का भारीपन आने की प्रवृत्ति रहती है।"
+      "en": "Medium, well-rounded build with soft features and a calm, fluid gait (Moon Lagnesh).",
+      "hi": "लग्नेश चंद्र होने से मध्यम और सुडौल शरीर, कोमल मुख-मुद्रा तथा सौम्य चाल की प्रवृत्ति रहती है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
     "conflict_group": "pat_stature",
     "conflict_precedence": 0,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
+      "source_id": "BPHS-CH12",
       "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 12.1–4",
+      "reference": "Ch. 12, v. 1-6",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
       "label_hi": "शारीरिक बनावट और कद",
-      "label_en": "Build & Stature",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_en": "Build & Stature"
+    }
   },
   {
     "id": "R-PAT-0003",
     "condition": {
-      "key": "patrika.lagna_group",
+      "key": "patrika.lagnesh",
       "op": "eq",
-      "value": "C"
+      "value": "MA"
     },
     "slots": [],
     "templates": {
-      "en": "Balanced, lean-to-medium build with quick, nimble movements.",
-      "hi": "संतुलित और छरहरा कद-काठी, तेज हलचल और चुस्त शरीर की प्रवृत्ति रहती है।"
+      "en": "Athletic, muscular, agile build with brisk, energetic movement (Mars Lagnesh).",
+      "hi": "लग्नेश मंगल होने से चुस्त, गठीला शरीर और तेज़, ऊर्जावान चाल की प्रवृत्ति रहती है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
     "conflict_group": "pat_stature",
     "conflict_precedence": 0,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
+      "source_id": "BPHS-CH12",
       "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 12.1–4",
+      "reference": "Ch. 12, v. 1-6",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
       "label_hi": "शारीरिक बनावट और कद",
-      "label_en": "Build & Stature",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_en": "Build & Stature"
+    }
   },
   {
     "id": "R-PAT-0004",
     "condition": {
-      "key": "patrika.lagna_has_sa_ra",
+      "key": "patrika.lagnesh",
       "op": "eq",
-      "value": true
+      "value": "ME"
     },
     "slots": [],
     "templates": {
-      "en": "Saturn or Rahu in Lagna leans toward a leaner, taller, or composed look.",
-      "hi": "लग्न में शनि या राहु होने से शरीर दुबला-पतला या लंबा और चेहरा शांत-गंभीर दिखने की प्रवृत्ति रहती है।"
+      "en": "Youthful, medium-lean frame with quick gestures and expressive hands (Mercury Lagnesh).",
+      "hi": "लग्नेश बुध होने से युवा-सुलभ छरहरा कद, फुर्तीली शारीरिक मुद्रा और भावपूर्ण हाव-भाव रहते हैं।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
-    "conflict_group": null,
+    "conflict_group": "pat_stature",
     "conflict_precedence": 0,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
-      "source_text": "Saravali",
-      "reference": "Ch. 10, Physical Constitution",
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 12, v. 1-6",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
-      "label_hi": "शारीरिक प्रभाव",
-      "label_en": "Lagna Influence",
-      "source_id": "SARAVALI-CH10"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_hi": "शारीरिक बनावट और कद",
+      "label_en": "Build & Stature"
+    }
   },
   {
     "id": "R-PAT-0005",
     "condition": {
-      "key": "patrika.lagna_has_ju_ve",
+      "key": "patrika.lagnesh",
       "op": "eq",
-      "value": true
+      "value": "JU"
     },
     "slots": [],
     "templates": {
-      "en": "Jupiter or Venus in Lagna adds fullness and natural grace.",
-      "hi": "लग्न में गुरु या शुक्र होने से शरीर स्वस्थ, सुडौल और आकर्षक रहने की प्रवृत्ति रहती है।"
+      "en": "Well-proportioned, dignified, slightly fuller frame with a steady gait (Jupiter Lagnesh).",
+      "hi": "लग्नेश गुरु होने से सुडौल, गरिमामय शरीर तथा उम्र के साथ हल्का भारीपन आने की प्रवृत्ति रहती है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
-    "conflict_group": null,
+    "conflict_group": "pat_stature",
     "conflict_precedence": 0,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
-      "source_text": "Saravali",
-      "reference": "Ch. 10, Physical Constitution",
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 12, v. 1-6",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
-      "label_hi": "शारीरिक प्रभाव",
-      "label_en": "Lagna Influence",
-      "source_id": "SARAVALI-CH10"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_hi": "शारीरिक बनावट और कद",
+      "label_en": "Build & Stature"
+    }
   },
   {
     "id": "R-PAT-0006",
     "condition": {
-      "key": "patrika.lagna_bright_aura",
+      "key": "patrika.lagnesh",
       "op": "eq",
-      "value": true
+      "value": "VE"
     },
     "slots": [],
     "templates": {
-      "en": "Bright facial aura, fair-to-wheatish complexion, and expressive eyes.",
-      "hi": "चेहरे पर प्राकृतिक चमक, साफ़ या गेहुँआ-गौर रंग और प्रभावशाली आँखों की प्रवृत्ति रहती है।"
+      "en": "Graceful, symmetrical build with balanced proportions and poised movement (Venus Lagnesh).",
+      "hi": "लग्नेश शुक्र होने से आकर्षक, संतुलित कद-काठी और सधी हुई शालीन चाल की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_stature",
+    "conflict_precedence": 0,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 12, v. 1-6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "शारीरिक बनावट और कद",
+      "label_en": "Build & Stature"
+    }
+  },
+  {
+    "id": "R-PAT-0007",
+    "condition": {
+      "key": "patrika.lagnesh",
+      "op": "eq",
+      "value": "SA"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Tall or lean sinewy build with prominent bone structure and measured pace (Saturn Lagnesh).",
+      "hi": "लग्नेश शनि होने से लंबा या छरहरा, मजबूत अस्थि-संरचना वाला शरीर और सधी हुई चाल रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_stature",
+    "conflict_precedence": 0,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 12, v. 1-6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "शारीरिक बनावट और कद",
+      "label_en": "Build & Stature"
+    }
+  },
+  {
+    "id": "R-PAT-0008",
+    "condition": {
+      "key": "patrika.lagnesh",
+      "op": "eq",
+      "value": "SU"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Radiant, warm-toned face with a clear forehead and commanding gaze.",
+      "hi": "तेजस्वी मुखमंडल, चौड़ा ललाट और आत्मविश्वास भरी दृष्टि की प्रवृत्ति रहती है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
     "conflict_group": "pat_comp",
     "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
+      "source_id": "BPHS-CH12",
       "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 3.12–20",
+      "reference": "Ch. 3, v. 12-20",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
       "label_hi": "रंग-रूप और चेहरा",
-      "label_en": "Complexion & Face",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_en": "Complexion & Face"
+    }
   },
   {
-    "id": "R-PAT-0007",
+    "id": "R-PAT-0009",
     "condition": {
-      "key": "patrika.lagna_serious_aura",
+      "key": "patrika.lagnesh",
       "op": "eq",
-      "value": true
+      "value": "MO"
     },
     "slots": [],
     "templates": {
-      "en": "Wheatish to dusky attractive complexion, deep eyes, and a composed expression.",
-      "hi": "गेहुँआ या हल्का साँवला आकर्षक रंग, गहरी आँखें और चेहरे पर शांत-गंभीर भाव की प्रवृत्ति रहती है।"
+      "en": "Gentle, expressive eyes and a calm, approachable facial expression.",
+      "hi": "सौम्य और भावपूर्ण नेत्र तथा शांत, मिलनसार मुख-मुद्रा की प्रवृत्ति रहती है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
     "conflict_group": "pat_comp",
-    "conflict_precedence": 2,
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
+      "source_id": "BPHS-CH12",
       "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 3.12–20",
+      "reference": "Ch. 3, v. 12-20",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
       "label_hi": "रंग-रूप और चेहरा",
-      "label_en": "Complexion & Face",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_en": "Complexion & Face"
+    }
   },
   {
-    "id": "R-PAT-0008",
+    "id": "R-PAT-0010",
     "condition": {
-      "all": [
-        {
-          "key": "patrika.lagna_bright_aura",
-          "op": "eq",
-          "value": false
-        },
-        {
-          "key": "patrika.lagna_serious_aura",
-          "op": "eq",
-          "value": false
-        }
+      "key": "patrika.lagnesh",
+      "op": "eq",
+      "value": "MA"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Sharp, alert facial features with a reddish/warm undertone and resolute eyes.",
+      "hi": "तीखे और सजग नैन-नक्श, हल्की रक्तिम आभा तथा दृढ़ दृष्टि की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 3, v. 12-20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0011",
+    "condition": {
+      "key": "patrika.lagnesh",
+      "op": "eq",
+      "value": "ME"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Alert, youthful face with lively eyes and an inquisitive expression.",
+      "hi": "चंचल, जिज्ञासु नेत्र और उम्र से कम दिखने वाले युवा चेहरे की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 3, v. 12-20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0058",
+    "condition": {
+      "key": "patrika.lagnesh",
+      "op": "eq",
+      "value": "JU"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Clear, serene complexion with a broad face and reassuring smile.",
+      "hi": "साफ़-निखरा रंग, प्रशस्त मुख और शांत, आश्वस्त करने वाली मुस्कान रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 3, v. 12-20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0059",
+    "condition": {
+      "key": "patrika.lagnesh",
+      "op": "eq",
+      "value": "VE"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Pleasant, well-balanced features with bright eyes and natural charm.",
+      "hi": "आकर्षक, संतुलित नैन-नक्श, चमकदार आँखें और स्वाभाविक सौम्यता रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 3, v. 12-20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0060",
+    "condition": {
+      "key": "patrika.lagnesh",
+      "op": "eq",
+      "value": "SA"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Composed, thoughtful countenance with deep-set eyes and serious poise.",
+      "hi": "गंभीर और विचारशील मुख-मुद्रा, गहरी दृष्टि तथा संयमित भाव रहता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_comp",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 3, v. 12-20",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "रंग-रूप और चेहरा",
+      "label_en": "Complexion & Face"
+    }
+  },
+  {
+    "id": "R-PAT-0061",
+    "condition": {
+      "key": "patrika.h2_lord",
+      "op": "in",
+      "value": [
+        "SU",
+        "MA"
       ]
     },
     "slots": [],
     "templates": {
-      "en": "Clear wheatish complexion, pleasant smile, and an approachable face.",
-      "hi": "साफ़ गेहुँआ रंग, सौम्य मुस्कान और मिलनसार चेहरे की प्रवृत्ति रहती है।"
+      "en": "Clear, firm, and direct speech with natural conviction.",
+      "hi": "स्पष्ट, दृढ़ और सीधी वाणी जिसमें स्वाभाविक आत्मविश्वास झलकता है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
-    "conflict_group": "pat_comp",
-    "conflict_precedence": 3,
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
+      "source_id": "BPHS-CH12",
       "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 3.12–20",
+      "reference": "Ch. 13, v. 1-6",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
-      "label_hi": "रंग-रूप और चेहरा",
-      "label_en": "Complexion & Face",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
   },
   {
-    "id": "R-PAT-0009",
+    "id": "R-PAT-0062",
+    "condition": {
+      "key": "patrika.h2_lord",
+      "op": "in",
+      "value": [
+        "MO",
+        "VE"
+      ]
+    },
+    "slots": [],
+    "templates": {
+      "en": "Soft, courteous, and persuasive tone that puts listeners at ease.",
+      "hi": "मधुर, विनम्र और आकर्षक वाणी जो सुनने वालों को सहज बनाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 13, v. 1-6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
+  },
+  {
+    "id": "R-PAT-0063",
+    "condition": {
+      "key": "patrika.h2_lord",
+      "op": "eq",
+      "value": "ME"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Articulate, witty, and analytical communication style.",
+      "hi": "सुस्पष्ट, तर्कसंगत और हाजिरजवाब संवाद शैली की प्रवृत्ति रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 13, v. 1-6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
+  },
+  {
+    "id": "R-PAT-0064",
+    "condition": {
+      "key": "patrika.h2_lord",
+      "op": "eq",
+      "value": "JU"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Measured, thoughtful, and advisory tone with balanced vocabulary.",
+      "hi": "संतुलित, विचारपूर्ण और मार्गदर्शक वाणी जिसमें शालीन शब्दावली रहती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 13, v. 1-6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
+  },
+  {
+    "id": "R-PAT-0065",
+    "condition": {
+      "key": "patrika.h2_lord",
+      "op": "eq",
+      "value": "SA"
+    },
+    "slots": [],
+    "templates": {
+      "en": "Calm, economical, and deliberate speech — speaks when needed.",
+      "hi": "शांत, संक्षिप्त और तोल-मोल कर बोलने की प्रवृत्ति — आवश्यकतानुसार ही बात कहना।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": "pat_voice",
+    "conflict_precedence": 1,
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "provenance": {
+      "source_id": "BPHS-CH12",
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 13, v. 1-6",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "3.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "आवाज़ और बोलने का ढंग",
+      "label_en": "Voice & Speech"
+    }
+  },
+  {
+    "id": "R-PAT-0066",
     "condition": {
       "key": "patrika.voice_challenged",
       "op": "eq",
@@ -281,104 +641,29 @@
     },
     "slots": [],
     "templates": {
-      "en": "Speech may show occasional hesitation or rushing under pressure; speaking calmly in short sentences steadily improves clarity.",
-      "hi": "बोलते समय कभी-कभी शब्द अटकना, झिझक या मन की बात तुरंत न कह पाने की प्रवृत्ति हो सकती है; शांत होकर छोटे वाक्यों में बोलने से वाणी साफ होती है।"
-    },
-    "language_class": "TENDENCY",
-    "tier": "A",
-    "conflict_group": "pat_voice",
-    "conflict_precedence": 1,
-    "provenance": {
-      "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 13.1–6",
-      "edition": "ParasharChakshu Curated v1",
-      "school": "BPHS",
-      "curator": "ParasharChakshu KB",
-      "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
-      "section_key": "appearance",
-      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
-      "section_en": "Physical Build, Appearance & Voice",
-      "label_hi": "आवाज़ और बोलने का ढंग",
-      "label_en": "Voice & Speech",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
-  },
-  {
-    "id": "R-PAT-0010",
-    "condition": {
-      "key": "patrika.voice_eloquent",
-      "op": "eq",
-      "value": true
-    },
-    "slots": [],
-    "templates": {
-      "en": "Voice tends to be clear, pleasant, and persuasive, with a natural gift for explaining ideas.",
-      "hi": "आवाज़ मधुर, साफ और समझाने वाली रहने की प्रवृत्ति है; बातचीत से लोगों का दिल जीतने की अच्छी क्षमता दिखती है।"
+      "en": "Speech may show occasional hesitation under stress; speaking calmly in short sentences steadily improves clarity.",
+      "hi": "अधिक दबाव में बोलते समय कभी-कभी झिझक हो सकती है; शांत होकर छोटे वाक्यों में बोलने से वाणी स्पष्ट होती है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
     "conflict_group": "pat_voice",
     "conflict_precedence": 2,
+    "interpretation_class": "DIRECT_CLASSICAL",
     "provenance": {
+      "source_id": "BPHS-CH12",
       "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 13.1–6",
+      "reference": "Ch. 13, v. 1-6",
       "edition": "ParasharChakshu Curated v1",
       "school": "BPHS",
       "curator": "ParasharChakshu KB",
       "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
+      "rule_version": "3.0.0",
       "section_key": "appearance",
       "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
       "section_en": "Physical Build, Appearance & Voice",
       "label_hi": "आवाज़ और बोलने का ढंग",
-      "label_en": "Voice & Speech",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
-  },
-  {
-    "id": "R-PAT-0011",
-    "condition": {
-      "all": [
-        {
-          "key": "patrika.voice_challenged",
-          "op": "eq",
-          "value": false
-        },
-        {
-          "key": "patrika.voice_eloquent",
-          "op": "eq",
-          "value": false
-        }
-      ]
-    },
-    "slots": [],
-    "templates": {
-      "en": "Voice is steady and measured; expressive when comfortable.",
-      "hi": "आवाज़ सामान्य और स्पष्ट रहने की प्रवृत्ति है; सहज माहौल में बढ़िया बातचीत होती है।"
-    },
-    "language_class": "TENDENCY",
-    "tier": "A",
-    "conflict_group": "pat_voice",
-    "conflict_precedence": 3,
-    "provenance": {
-      "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "BPHS Ch. 13.1–6",
-      "edition": "ParasharChakshu Curated v1",
-      "school": "BPHS",
-      "curator": "ParasharChakshu KB",
-      "review_date": "2026-12-07",
-      "rule_version": "1.0.0",
-      "section_key": "appearance",
-      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
-      "section_en": "Physical Build, Appearance & Voice",
-      "label_hi": "आवाज़ और बोलने का ढंग",
-      "label_en": "Voice & Speech",
-      "source_id": "BPHS-CH12"
-    },
-    "interpretation_class": "DIRECT_CLASSICAL"
+      "label_en": "Voice & Speech"
+    }
   },
   {
     "id": "R-PAT-0012",

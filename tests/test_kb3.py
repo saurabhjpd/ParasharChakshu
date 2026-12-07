@@ -64,7 +64,7 @@ def test_kb3_500_rules_load_and_link_to_sources() -> None:
             if "Brihat Parashara" in stxt or "BPHS" in stxt:
                 for other in ("Saravali", "Phaladeepika", "Brihat Jataka", "Jataka Parijata"):
                     assert other.lower() not in ref.lower(), f"Conflation in {r.id}: {stxt} ({ref})"
-    assert total == 504
+    assert total == 513
 
 
 def test_kb3_judgement_specialist_and_experimental_decoupled() -> None:

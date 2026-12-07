@@ -69,8 +69,12 @@ def extract_patrika_facts(
     h2_planets = by_house[2]
     me = pmap["ME"]
     me_weak = bool(me["combust"]) or bool(me["retrograde"]) or me["dignity"] == "DEBILITATED"
+    me_afflicted = me["dignity"] == "DEBILITATED" or (
+        bool(me["combust"]) and not bool(me["retrograde"])
+    )
+    h2_malefic_count = sum(1 for p in ("SA", "RA", "KE", "MA") if p in h2_planets)
 
-    voice_challenged = me_weak or any(p in h2_planets for p in ("SA", "RA", "KE"))
+    voice_challenged = (me_afflicted and h2_malefic_count >= 1) or h2_malefic_count >= 2
     voice_eloquent = (not voice_challenged) and (
         "JU" in h2_planets or "VE" in h2_planets or eff_scores.get("ME", 50.0) >= 65.0
     )
