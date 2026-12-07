@@ -1,0 +1,320 @@
+{
+  "total_rules": 462,
+  "total_rule_files": 9,
+  "total_sources_in_registry": 26,
+  "rule_files": {
+    "rules_bhavesh.json": {
+      "count": 144,
+      "tiers": {
+        "A": 42,
+        "B": 102
+      },
+      "schools": {
+        "BPHS": 144
+      },
+      "domains": {
+        "unspecified": 144
+      }
+    },
+    "rules_bphs.json": {
+      "count": 21,
+      "tiers": {
+        "A": 12,
+        "B": 9
+      },
+      "schools": {
+        "BPHS": 21
+      },
+      "domains": {
+        "unspecified": 21
+      }
+    },
+    "rules_graha_bhava.json": {
+      "count": 108,
+      "tiers": {
+        "A": 63,
+        "B": 45
+      },
+      "schools": {
+        "BPHS": 108
+      },
+      "domains": {
+        "unspecified": 108
+      }
+    },
+    "rules_jaimini.json": {
+      "count": 16,
+      "tiers": {
+        "A": 8,
+        "B": 8
+      },
+      "schools": {
+        "JAIMINI": 16
+      },
+      "domains": {
+        "general": 4,
+        "career": 5,
+        "education": 1,
+        "relationships": 4,
+        "wealth": 1,
+        "timing": 1
+      }
+    },
+    "rules_patrika.json": {
+      "count": 57,
+      "tiers": {
+        "A": 40,
+        "B": 17
+      },
+      "schools": {
+        "BPHS": 57
+      },
+      "domains": {
+        "unspecified": 57
+      }
+    },
+    "rules_synthesis.json": {
+      "count": 7,
+      "tiers": {
+        "B": 4,
+        "C": 2,
+        "A": 1
+      },
+      "schools": {
+        "BPHS": 6,
+        "PHALADEEPIKA": 1
+      },
+      "domains": {
+        "education": 3,
+        "career": 3,
+        "relationships": 1
+      }
+    },
+    "rules_timing.json": {
+      "count": 25,
+      "tiers": {
+        "A": 10,
+        "B": 14,
+        "C": 1
+      },
+      "schools": {
+        "LAGHU_PARASHARI": 25
+      },
+      "domains": {
+        "timing": 15,
+        "career": 2,
+        "wealth": 2,
+        "relationships": 2,
+        "education": 2,
+        "health": 2
+      }
+    },
+    "rules_varga.json": {
+      "count": 16,
+      "tiers": {
+        "A": 8,
+        "B": 8
+      },
+      "schools": {
+        "BPHS": 16
+      },
+      "domains": {
+        "relationships": 4,
+        "general": 2,
+        "career": 4,
+        "education": 3,
+        "health": 3
+      }
+    },
+    "rules_yogas.json": {
+      "count": 68,
+      "tiers": {
+        "A": 42,
+        "B": 26
+      },
+      "schools": {
+        "BPHS": 38,
+        "PHALADEEPIKA": 30
+      },
+      "domains": {
+        "unspecified": 68
+      }
+    }
+  },
+  "tier_distribution": {
+    "A": 226,
+    "B": 233,
+    "C": 3
+  },
+  "school_distribution": {
+    "BPHS": 390,
+    "JAIMINI": 16,
+    "PHALADEEPIKA": 31,
+    "LAGHU_PARASHARI": 25
+  },
+  "language_class_distribution": {
+    "DIRECTIONAL": 223,
+    "TENDENCY": 239
+  },
+  "evidence_families_count": 0,
+  "unique_fact_keys_in_rules": 178,
+  "top_30_fact_keys": [
+    [
+      "house.7.rashi_occupants",
+      21
+    ],
+    [
+      "house.1.rashi_occupants",
+      20
+    ],
+    [
+      "house.4.rashi_occupants",
+      20
+    ],
+    [
+      "house.10.rashi_occupants",
+      20
+    ],
+    [
+      "lord_in_house.2.rashi",
+      17
+    ],
+    [
+      "lord_in_house.6.rashi",
+      16
+    ],
+    [
+      "lord_in_house.8.rashi",
+      16
+    ],
+    [
+      "lord_in_house.12.rashi",
+      16
+    ],
+    [
+      "lord_in_house.5.rashi",
+      15
+    ],
+    [
+      "lord_in_house.9.rashi",
+      15
+    ],
+    [
+      "lord_in_house.11.rashi",
+      15
+    ],
+    [
+      "lord_in_house.1.rashi",
+      12
+    ],
+    [
+      "lord_in_house.3.rashi",
+      12
+    ],
+    [
+      "lord_in_house.4.rashi",
+      12
+    ],
+    [
+      "lord_in_house.7.rashi",
+      12
+    ],
+    [
+      "lord_in_house.10.rashi",
+      12
+    ],
+    [
+      "house.2.rashi_occupants",
+      9
+    ],
+    [
+      "house.3.rashi_occupants",
+      9
+    ],
+    [
+      "house.5.rashi_occupants",
+      9
+    ],
+    [
+      "house.6.rashi_occupants",
+      9
+    ],
+    [
+      "house.8.rashi_occupants",
+      9
+    ],
+    [
+      "house.9.rashi_occupants",
+      9
+    ],
+    [
+      "house.11.rashi_occupants",
+      9
+    ],
+    [
+      "house.12.rashi_occupants",
+      9
+    ],
+    [
+      "period.md_ad.sambandha.present",
+      8
+    ],
+    [
+      "period.md.functional_roles",
+      7
+    ],
+    [
+      "period.ad.functional_roles",
+      7
+    ],
+    [
+      "patrika.gender",
+      5
+    ],
+    [
+      "lagna.sign",
+      4
+    ],
+    [
+      "yoga.kemadruma",
+      4
+    ]
+  ],
+  "astrocore_modules": [
+    "avakhada.py",
+    "bhava.py",
+    "charts.py",
+    "dasha.py",
+    "decision.py",
+    "evidence.py",
+    "forecast.py",
+    "gochara.py",
+    "jaimini.py",
+    "jaimini_facts.py",
+    "kundali.py",
+    "markers.py",
+    "matching.py",
+    "muhurta.py",
+    "naamakshar.py",
+    "panchang.py",
+    "patrika_profile.py",
+    "positions.py",
+    "predictor.py",
+    "sensitivity.py",
+    "strength.py",
+    "sukshma.py",
+    "synastry.py",
+    "synthesis.py",
+    "timing_lp.py",
+    "varga_facts.py",
+    "vargas.py",
+    "varshaphal.py",
+    "yogas.py"
+  ],
+  "knowledge_modules": [
+    "corpus.py",
+    "engine.py",
+    "ranker.py",
+    "schema.py"
+  ]
+}

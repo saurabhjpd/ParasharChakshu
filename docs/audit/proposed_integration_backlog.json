@@ -1,0 +1,48 @@
+{
+  "audit_date": "2026-12-07",
+  "strategy": "ParasharChakshu Knowledge Bank 3.0 — Verify & fix provenance first, then expand depth by authority & judgement framework",
+  "phases": [
+    {
+      "priority": 1,
+      "id": "KB3-P1-PROVENANCE",
+      "title": "Fix 20 source-reference conflations, link source_id foreign keys, and add verse numbers",
+      "target_files": ["rules_patrika.json", "rules_synthesis.json", "rules_timing.json", "rules_varga.json", "sources.json"],
+      "acceptance": "0 SOURCE_REFERENCE_CONFLATION issues; 100% rules carry valid source_id from sources.json and interpretation_class (DIRECT_CLASSICAL / COMMENTARIAL / CROSS_TEXT_SYNTHESIS / TRADITIONAL_PRACTICE / MODERN_COMPUTATIONAL)."
+    },
+    {
+      "priority": 2,
+      "id": "KB3-P2-NATAL-AUTHORITIES",
+      "title": "Integrate 4 primary classical authorities (Brihat Jataka, Jataka Parijata, Sarvartha Chintamani, Hora Sara)",
+      "target_files": ["sources.json", "rules_brihat_jataka.json", "rules_jataka_parijata.json", "rules_sarvartha_chintamani.json", "rules_hora_sara.json"],
+      "acceptance": "Only non-duplicate rules with distinct conditions, exceptions, or corroborating indications; edition-pinned in sources.json."
+    },
+    {
+      "priority": 3,
+      "id": "KB3-P3-SUBJECT-DEPTH",
+      "title": "Deepen missing classical subjects (Bhava Bala, Avasthas, Nakshatra/Pada, Upagrahas, Dasha applicability)",
+      "target_files": ["astrocore/strength.py", "astrocore/sukshma.py", "rules_avastha_nakshatra.json"],
+      "acceptance": "Computation + KB coverage for Baladi/Jagradadi/Deeptadi Avasthas, Bhava Bala, 27 Nakshatras, Upagrahas, and Dasha prerequisites."
+    },
+    {
+      "priority": 4,
+      "id": "KB3-P4-ASTROLOGER-JUDGEMENT",
+      "title": "Build 6 human-astrologer judgement modules (Bhava, Graha, Yoga Qualification, Dasha, Contradiction Resolution, Question Synthesis)",
+      "target_files": ["knowledge/judgement.py", "astrocore/decision.py"],
+      "acceptance": "Domain-specific question-to-evidence maps for Career, Marriage, Wealth, Education, Property, and Family."
+    },
+    {
+      "priority": 5,
+      "id": "KB3-P5-SPECIALIST-BANKS",
+      "title": "Separate specialist knowledge banks (Prasna Marga, Muhurta Chintamani, Tajika Neelakanthi, Brihat Samhita)",
+      "target_files": ["knowledge/prasna/", "knowledge/muhurta/", "knowledge/tajika/"],
+      "acceptance": "Decoupled from core Parashari natal engine; own calculation & rule profiles."
+    },
+    {
+      "priority": 6,
+      "id": "KB3-P6-EXPERIMENTAL",
+      "title": "Experimental parallel traditions (KP Astrology & Nadi Jyotish)",
+      "target_files": ["knowledge/experimental/"],
+      "acceptance": "Disabled by default in core Parashari; gated behind explicit tradition flag & expert verification."
+    }
+  ]
+}
