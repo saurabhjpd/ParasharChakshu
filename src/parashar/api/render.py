@@ -75,16 +75,16 @@ def render_svg(chart: Chart, lang: Lang = "hi", devanagari_digits: bool = True) 
         cell = cells[house]
         nx, ny = number_anchor(poly)
         parts.append(
-            f'<text data-rashi="{house}" x="{nx:.2f}" y="{ny:.2f}" font-size="11" '
-            f'font-weight="600" text-anchor="middle" dominant-baseline="central">'
+            f'<text data-rashi="{house}" x="{nx:.2f}" y="{ny:.2f}" font-size="13" '
+            f'font-weight="700" text-anchor="middle" dominant-baseline="central">'
             f"{_digits(cell.rashi, devanagari_digits)}</text>"
         )
         cx, cy = centroid(poly)
         for i, pid in enumerate(cell.planets):
-            y = cy + (i - (len(cell.planets) - 1) / 2) * 15
+            y = cy + (i - (len(cell.planets) - 1) / 2) * 18
             parts.append(
-                f'<text data-planet="{pid}" x="{cx:.2f}" y="{y:.2f}" font-size="13" '
-                f'text-anchor="middle" dominant-baseline="central">{escape(_label(pid, lang))}</text>'
+                f'<text data-planet="{pid}" x="{cx:.2f}" y="{y:.2f}" font-size="16" '
+                f'font-weight="600" text-anchor="middle" dominant-baseline="central">{escape(_label(pid, lang))}</text>'
             )
     parts.append("</svg>")
     return "\n".join(parts)

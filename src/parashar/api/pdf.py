@@ -7,7 +7,7 @@ from typing import Any, Literal
 
 from parashar.api.render import render_svg
 from parashar.astrocore.charts import Chart
-from parashar.contracts.zodiac import PLANETS, SIGNS
+from parashar.contracts.zodiac import NAKSHATRAS, PLANETS, SIGNS
 
 _DEV_TRANS = str.maketrans("0123456789", "०१२३४५६७८९")
 
@@ -56,6 +56,7 @@ def _build_html(
     for p in data["planets"]:
         pname = _planet_name(p["id"], lang)
         sname = _sign_name(int(p["sign"]), lang)
+        nname = NAKSHATRAS[int(p["nakshatra"]) - 1][1 if hi else 0]
         flags = []
         if p["retrograde"]:
             flags.append("वक्री" if hi else "R")
@@ -70,7 +71,7 @@ def _build_html(
             f"<tr><td><b>{escape(pname)}</b></td>"
             f"<td>{escape(sname)}</td>"
             f"<td>{escape(_d(p['degree'], hi))}</td>"
-            f"<td>{escape(p['nakshatra_name'])} ({_d(p['pada'], hi)})</td>"
+            f"<td>{escape(nname)} ({_d(p['pada'], hi)})</td>"
             f"<td>{_d(p['house_whole'], hi)} / {_d(p['house_chalit'], hi)}</td>"
             f"<td>{escape(dig)}</td></tr>"
         )
@@ -143,20 +144,23 @@ def _build_html(
     font-size: 8.5pt;
   }}
   .charts {{
-    display: flex;
-    justify-content: space-between;
-    gap: 14px;
-    margin-bottom: 12px;
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 10px 0;
+    margin: 0 -10px 10px -10px;
   }}
   .chart-box {{
-    flex: 1;
+    display: table-cell;
+    width: 50%;
     border: 1px solid #cbd5e1;
     border-radius: 6px;
     padding: 8px;
     text-align: center;
+    vertical-align: top;
   }}
   .chart-box h3 {{ margin: 0 0 6px; font-size: 9.5pt; color: #0f172a; }}
-  .chart-box svg {{ width: 100%; max-width: 220px; height: auto; color: #0f172a; }}
+  .chart-box svg {{ width: 215px; height: 215px; display: block; margin: 0 auto; color: #0f172a; }}
   h2 {{ font-size: 10.5pt; margin: 10px 0 5px; color: #0f172a; border-left: 3px solid #f59e0b; padding-left: 6px; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 8.3pt; margin-bottom: 10px; }}
   th {{ background: #1e293b; color: #fff; text-align: left; padding: 5px 7px; }}
