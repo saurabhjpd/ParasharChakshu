@@ -109,6 +109,7 @@ def test_ui_exposes_ask_and_timeline_tabs() -> None:
     assert "w.ju_house" in html
     assert "w.sav_total" not in html
     assert "x.title" not in html
+    assert 'lines.join("\\n")' in html
 
 
 def test_wave2_btr_and_wave3_synastry_muhurta() -> None:

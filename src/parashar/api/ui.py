@@ -748,7 +748,7 @@ function exportNotes() {
   if (window.ASK_DATA) {
     lines.push("", "## Ask & Decide Summary", `- Q: ${window.ASK_DATA.question}`, `- ${window.ASK_DATA.summary?.[LANG] || window.ASK_DATA.summary?.en || ""}`);
   }
-  const blob = new Blob([lines.join("\n")], { type: "text/markdown" });
+  const blob = new Blob([lines.join("\\n")], { type: "text/markdown" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "parashar-consultation-notes.md";
