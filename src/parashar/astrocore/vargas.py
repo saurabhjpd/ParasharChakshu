@@ -68,8 +68,16 @@ def varga_sign(longitude: float, division: int) -> int:
         )
     if division == 30:  # Trishamsa (BPHS Ch. 6)
         if is_odd:
-            return 1 if deg < 5.0 else (11 if deg < 10.0 else (9 if deg < 18.0 else (3 if deg < 25.0 else 7)))
-        return 2 if deg < 5.0 else (6 if deg < 12.0 else (12 if deg < 20.0 else (10 if deg < 25.0 else 8)))
+            return (
+                1
+                if deg < 5.0
+                else (11 if deg < 10.0 else (9 if deg < 18.0 else (3 if deg < 25.0 else 7)))
+            )
+        return (
+            2
+            if deg < 5.0
+            else (6 if deg < 12.0 else (12 if deg < 20.0 else (10 if deg < 25.0 else 8)))
+        )
     if division == 60:  # Shashtiamsa
         part = min(59, int(deg // 0.5))
         return (sign_idx + part) % 12 + 1

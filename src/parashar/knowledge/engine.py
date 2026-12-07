@@ -37,6 +37,8 @@ class Statement:
     tier: str
     language_class: str
     flags: tuple[str, ...] = ()
+    evidence_families: tuple[str, ...] = ()
+    conflict_resolution: str = "RESOLVE"
 
 
 @dataclass(frozen=True)
@@ -71,6 +73,8 @@ def _test(cond: dict[str, Any], facts: dict[str, Fact]) -> bool:
         return bool(actual != expected)
     if op == "in":
         return actual in expected
+    if op == "contains":
+        return isinstance(actual, (list, tuple, set, str)) and expected in actual
     if op == "gte":
         return bool(actual >= expected)
     return bool(actual <= expected)  # lte
@@ -144,6 +148,9 @@ def evaluate(
         else:
             kept.append(r)
     for group_rules in groups.values():
+        if all(r.conflict_resolution == "COEXIST" for r in group_rules):
+            kept.extend(group_rules)
+            continue
         best = min(rank(r) for r in group_rules)
         winners = [r for r in group_rules if rank(r) == best]
         for r in group_rules:
@@ -171,6 +178,8 @@ def evaluate(
                 rule.tier,
                 rule.language_class,
                 flags.get(rule.id, ()),
+                rule.evidence_families,
+                rule.conflict_resolution,
             )
         )
         audit.append(AuditEntry(rule.id, True, "FIRED", used))

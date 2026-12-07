@@ -83,6 +83,56 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("patrika.gender", "str"),
         FactSpec("patrika.spouse_karaka", "str"),
         FactSpec("patrika.d30_lagna", "sign"),
+        FactSpec("confidence.birth_time", "float"),
+        FactSpec("confidence.d60", "float"),
+        FactSpec("yoga.gajakesari.formed", "bool"),
+        FactSpec("yoga.gajakesari.qualified", "bool"),
+        FactSpec("yoga.gajakesari.strength", "float"),
+        FactSpec("karaka.7th.natural.primary", "str"),
+        FactSpec("jaimini.ishta_devata", "planet"),
+        *(FactSpec(f"house.{h}.lord", "planet") for h in range(1, 13)),
+        *(FactSpec(f"house.{h}.sav", "int") for h in range(1, 13)),
+        *(FactSpec(f"house.{h}.rashi_occupants", "list") for h in range(1, 13)),
+        *(FactSpec(f"house.{h}.chalit_occupants", "list") for h in range(1, 13)),
+        *(FactSpec(f"lord_in_house.{h}.rashi", "house") for h in range(1, 13)),
+        *(FactSpec(f"lord_in_house.{h}.chalit", "house") for h in range(1, 13)),
+        *(FactSpec(f"lord_in_house.{h}.dignity", "str") for h in range(1, 13)),
+        *(FactSpec(f"kartari.house.{h}.papa.formed", "bool") for h in range(1, 13)),
+        *(FactSpec(f"kartari.house.{h}.papa.severity", "float") for h in range(1, 13)),
+        *(FactSpec(f"kartari.house.{h}.shubha.formed", "bool") for h in range(1, 13)),
+        *(
+            FactSpec(f"graha.{pk}.{suffix}", ftype)
+            for pk in ("su", "mo", "ma", "me", "ju", "ve", "sa")
+            for suffix, ftype in (
+                ("dignity", "str"),
+                ("motion.state", "str"),
+                ("chesta_bala", "float"),
+                ("shadbala.ratio", "float"),
+                ("functional_nature", "str"),
+                ("combust.state", "str"),
+                ("combust.severity", "float"),
+                ("combust.separation_deg", "float"),
+            )
+        ),
+        *(
+            FactSpec(f"neecha_bhanga.{pk}.{suffix}", "bool")
+            for pk in ("su", "mo", "ma", "me", "ju", "ve", "sa")
+            for suffix in ("formed", "raja_yoga")
+        ),
+        *(
+            FactSpec(f"varga_strength.d{div}.graha.{pk}", "float")
+            for div in (9, 10, 24, 30)
+            for pk in ("su", "mo", "ma", "me", "ju", "ve", "sa")
+        ),
+        *(
+            FactSpec(f"graha.{nk}.{suffix}", ftype)
+            for nk in ("ra", "ke")
+            for suffix, ftype in (
+                ("dispositor_strength", "float"),
+                ("bhava_rashi", "house"),
+                ("bhava_chalit", "house"),
+            )
+        ),
     ]
 )
 
@@ -117,6 +167,52 @@ def load_patrika_corpus(
 ) -> tuple[list[Rule], str]:
     """Load, validate, and policy-lint the declarative Patrika profile rules."""
     return load_corpus(Path(__file__).parent / "rules_patrika.json", registry)
+
+
+def load_synthesis_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint the multi-pillar synthesis rules."""
+    return load_corpus(Path(__file__).parent / "rules_synthesis.json", registry)
+
+
+def evaluate_synthesis_rules(
+    normalized_facts: dict[str, Any],
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> list[dict[str, Any]]:
+    """Evaluate synthesis rules against normalized facts and attach evidence traces."""
+    from parashar.knowledge.engine import evaluate
+
+    rules, _ = load_synthesis_corpus(registry)
+    rule_map = {r.id: r for r in rules}
+    facts = {k: Fact(v, STABLE) for k, v in normalized_facts.items() if k in registry}
+    ev = evaluate(rules, facts, registry, school_precedence=SCHOOL_PRECEDENCE)
+    out: list[dict[str, Any]] = []
+    for st in ev.statements:
+        r = rule_map[st.rule_id]
+        out.append(
+            {
+                "rule_id": st.rule_id,
+                "domain": r.provenance.get("domain", "general"),
+                "tier": st.tier,
+                "text": st.text,
+                "provenance": {
+                    "source_text": r.provenance.get("source_text", ""),
+                    "reference": r.provenance.get("reference", ""),
+                    "school": r.provenance.get("school", ""),
+                },
+                "evidence_trace": {
+                    "rule_id": st.rule_id,
+                    "matched_facts": sorted(st.facts.keys()),
+                    "fact_values": st.facts,
+                    "independent_evidence_families": list(st.evidence_families),
+                    "tier": st.tier,
+                    "conflict_group": r.conflict_group or "",
+                    "conflict_resolution": st.conflict_resolution,
+                },
+            }
+        )
+    return out
 
 
 def evaluate_patrika_profile(

@@ -75,6 +75,7 @@ from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
     evaluate_patrika_profile,
+    evaluate_synthesis_rules,
     facts_from_chart_data,
     load_corpus,
 )
@@ -648,6 +649,7 @@ def create_app(
                 gender=req.gender,
             )
             pred["patrika_profile"] = evaluate_patrika_profile(pred.pop("patrika_facts"))
+            pred["synthesis_statements"] = evaluate_synthesis_rules(pred["normalized_facts"])
             return pred
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e

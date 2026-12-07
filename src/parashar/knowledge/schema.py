@@ -15,7 +15,7 @@ LANGS = ("en", "hi")
 TIERS = ("A", "B", "C")
 LANGUAGE_CLASSES = ("TENDENCY", "DIRECTIONAL")
 COMBINATORS = ("all", "any")
-COMPARATORS = ("eq", "ne", "in", "gte", "lte")
+COMPARATORS = ("eq", "ne", "in", "gte", "lte", "contains")
 REQUIRED_PROVENANCE = (
     "source_text",
     "reference",
@@ -105,6 +105,8 @@ class Rule:
     tier: str
     conflict_group: str | None = None
     conflict_precedence: int = 0  # lower wins within a school; used with tier as tiebreaker
+    conflict_resolution: str = "RESOLVE"  # RESOLVE | COEXIST
+    evidence_families: tuple[str, ...] = ()
 
     @property
     def school(self) -> str:
@@ -132,8 +134,8 @@ def condition_keys(cond: dict[str, Any], registry: FactRegistry) -> set[str]:
     if key not in registry:
         raise RuleError("UNKNOWN_KEY", f"fact key {key!r} is not registered")
     value = cond.get("value")
-    ok = isinstance(value, (int, str, bool)) or (
-        isinstance(value, list) and all(isinstance(v, (int, str)) for v in value)
+    ok = isinstance(value, (int, float, str, bool)) or (
+        isinstance(value, list) and all(isinstance(v, (int, float, str)) for v in value)
     )
     if not ok:
         raise RuleError("COND_VALUE", f"value must be a literal: {value!r}")
@@ -196,6 +198,8 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
         tier=tier,
         conflict_group=data.get("conflict_group"),
         conflict_precedence=int(data.get("conflict_precedence", 0)),
+        conflict_resolution=str(data.get("conflict_resolution", "RESOLVE")),
+        evidence_families=tuple(str(x) for x in data.get("evidence_families", ())),
     )
 
 

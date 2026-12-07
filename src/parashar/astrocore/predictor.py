@@ -11,8 +11,20 @@ from parashar.astrocore.dasha import (
     build_yogini_dasha,
     running_at,
 )
+from parashar.astrocore.evidence import (
+    clip,
+    combustion_metrics,
+    compute_domain_vectors,
+    compute_transit_activation,
+    compute_tri_dasha_activation,
+    extract_normalized_facts,
+    gajakesari_status,
+    kartari_by_house,
+    neecha_bhanga_status,
+    node_support,
+)
 from parashar.astrocore.gochara import chandrabala, saturn_phase, tara_bala, vedha_check
-from parashar.astrocore.jaimini import chara_dasha, devata_and_chhayagraha, rashi_drishti
+from parashar.astrocore.jaimini import chara_dasha, devata_and_chhayagraha
 from parashar.astrocore.kundali import Kundali
 from parashar.astrocore.patrika_profile import extract_patrika_facts
 from parashar.astrocore.positions import classify
@@ -28,7 +40,6 @@ from parashar.astrocore.sukshma import sensitive_points
 from parashar.astrocore.vargas import varga_sign, whole_sign_house
 from parashar.astrocore.varshaphal import compute_varshaphal
 from parashar.astrocore.yogas import detect_doshas, detect_yogas
-from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.contracts.zodiac import PLANETS, SIGNS
 from parashar.timeephem.timeconv import julian_day_ut
@@ -50,6 +61,7 @@ def _planet_effective_score(
     sb: dict[str, dict[str, Any]],
     fn: dict[str, dict[str, Any]],
     sens: dict[str, Any],
+    combust_severity: float = 0.0,
 ) -> float:
     """Weighted natal strength [0..100] combining Shadbala, Avastha, Functional Role, and Sensitive Points."""
     if pid not in GRAHAS_7:
@@ -67,8 +79,8 @@ def _planet_effective_score(
         base -= 10.0
     if p["vargottama"]:
         base += 7.0
-    if p["combust"]:
-        base -= 8.0
+    if combust_severity > 0.0:
+        base -= 14.0 * combust_severity
     return float(max(5.0, min(100.0, round(base, 1))))
 
 
@@ -101,8 +113,22 @@ def predict_comprehensive(
     doshas = detect_doshas(k.planets, asc_sign)
     dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
 
-    # 1. Natal effective planet scores
-    eff_scores = {p["id"]: _planet_effective_score(p["id"], p, sb, fn, sens) for p in k.planets}
+    # 1. Normalized modifiers + natal effective planet scores
+    sun_lon = plons["SU"]
+    combust_map = {
+        p["id"]: combustion_metrics(p["id"], float(p["longitude"]), sun_lon, bool(p["retrograde"]))
+        for p in k.planets
+    }
+    kartari_map = kartari_by_house(k.planets, sb)
+    nb_map = neecha_bhanga_status(k.planets, asc_sign, sb)
+    gk_status = gajakesari_status(k.planets, sb, combust_map, nb_map)
+    nodes = node_support(k.planets, sb, fn)
+    eff_scores = {
+        p["id"]: _planet_effective_score(
+            p["id"], p, sb, fn, sens, float(combust_map[p["id"]]["severity"])
+        )
+        for p in k.planets
+    }
 
     # 2. Multi-Dasha active lords as of target_utc
     sec = Fraction(max(0, int((target_utc - k.birth_utc).total_seconds())))
@@ -161,56 +187,59 @@ def predict_comprehensive(
         k.birth_utc.year,
     )
 
-    # 5. Domain-by-domain calibrated predictions
-    lords_by_house = {h: SIGN_LORD[(asc_sign + h - 2) % 12] for h in range(1, 13)}
+    # 5. Domain-by-domain separated promise/capacity/affliction + timing predictions
+    cb_info = chandrabala(t_signs["MO"], natal_mo_sign)
+    cb_good = bool(cb_info.get("favorable", True))
     domains: list[dict[str, Any]] = []
     for key, en_name, hi_name, houses, varga_div in _DOMAINS:
         primary_h = houses[0]
-        lord = lords_by_house[primary_h]
+        vec = compute_domain_vectors(
+            domain_key=key,
+            houses=houses,
+            varga_div=varga_div,
+            k_planets=k.planets,
+            asc_lon=asc_lon,
+            asc_sign=asc_sign,
+            sb=sb,
+            fn=fn,
+            ak=ak,
+            sens=sens,
+            combust_map=combust_map,
+            kartari_map=kartari_map,
+            nb_map=nb_map,
+            yogas=yogas,
+            gender=gender,
+        )
+        lord = str(vec["primary_lord"])
         lord_score = eff_scores[lord]
-        if key == "marriage":
-            spouse_karaka = "VE" if gender == "M" else ("JU" if gender == "F" else None)
-            if spouse_karaka:
-                lord_score = round(0.7 * lord_score + 0.3 * eff_scores[spouse_karaka], 1)
-        sav_avg = sum(ak["sav"][(asc_sign + h - 2) % 12] for h in houses) / len(houses)
         varga_lagna = varga_sign(asc_lon, varga_div)
         varga_lord_sign = varga_sign(plons[lord], varga_div)
         varga_house = whole_sign_house(varga_lord_sign, varga_lagna)
-        varga_bonus = 10.0 if varga_house in (1, 4, 5, 7, 9, 10, 11) else -5.0
+        sav_avg = float(vec["sav_avg"])
 
-        # Dasha convergence bonus
-        dasha_boost = 0.0
-        if vim_lords and vim_lords[0] == lord:
-            dasha_boost += 12.0
-        if len(vim_lords) > 1 and vim_lords[1] == lord:
-            dasha_boost += 8.0
-        if active_yogini["lord"] == lord:
-            dasha_boost += 6.0
-        if active_chara["sign"] == (asc_sign + primary_h - 2) % 12 + 1 or active_chara[
-            "sign"
-        ] in rashi_drishti((asc_sign + primary_h - 2) % 12 + 1):
-            dasha_boost += 6.0
-
-        # Transit support (Jupiter/Saturn in favorable Ashtakavarga houses)
-        transit_boost = (
-            8.0
-            if transit_quality["JU"]["favorable"]
-            and transit_quality["JU"]["house_from_lagna"] in houses
-            else 0.0
+        d_act = compute_tri_dasha_activation(
+            lord=lord,
+            primary_h=primary_h,
+            asc_sign=asc_sign,
+            vim_lords=list(vim_lords),
+            active_yogini_lord=str(active_yogini["lord"]),
+            active_chara_sign=int(active_chara["sign"]),
+            relevant_planets=list(vec["relevant_planets"]),
         )
-        score = max(
-            10,
-            min(
-                98,
-                round(
-                    0.55 * lord_score
-                    + (sav_avg - 25.0) * 1.5
-                    + varga_bonus
-                    + dasha_boost
-                    + transit_boost
-                ),
+        t_act = compute_transit_activation(
+            houses=houses,
+            transit_quality=transit_quality,
+            cb_good=cb_good,
+        )
+        activation_score = round(
+            clip(
+                0.60 * float(d_act["weighted_activation"])
+                + 0.40 * (float(t_act["gd"]) * float(t_act["vedha_factor"]))
             ),
+            3,
         )
+        effective_index = round(float(vec["natal_index"]) * (0.75 + 0.25 * activation_score), 1)
+        score = max(10, min(98, round(effective_index)))
 
         outlook_en = (
             "Strong & Supportive"
@@ -232,23 +261,52 @@ def predict_comprehensive(
                 "domain": key,
                 "title": {"en": en_name, "hi": hi_name},
                 "score": score,
+                "natal_promise_score": vec["natal_promise_score"],
+                "delivery_capacity_score": vec["delivery_capacity_score"],
+                "affliction_load": vec["affliction_load"],
+                "natal_index": vec["natal_index"],
+                "activation_score": activation_score,
+                "effective_index": effective_index,
+                "afflictions": vec["afflictions"],
+                "dasha_activation": d_act,
+                "transit_support": t_act,
                 "outlook": {"en": outlook_en, "hi": outlook_hi},
                 "primary_lord": lord,
                 "varga_division": f"D{varga_div}",
                 "varga_lord_house": varga_house,
-                "dasha_convergence": dasha_boost > 0,
+                "dasha_convergence": d_act["convergence"] in ("HIGH", "MODERATE"),
                 "summary": {
                     "en": (
-                        f"House {primary_h} lord {lord_en} (effective strength {lord_score}/100, "
-                        f"D{varga_div} in {varga_sign_en} H{varga_house}) with SAV avg {sav_avg:.1f} bindus."
+                        f"House {primary_h} lord {lord_en} (effective {lord_score}/100, "
+                        f"promise {vec['natal_promise_score']:.2f}, capacity {vec['delivery_capacity_score']:.2f}, "
+                        f"affliction {vec['affliction_load']:.2f}; D{varga_div} {varga_sign_en} H{varga_house}) "
+                        f"with SAV avg {sav_avg:.1f} bindus."
                     ),
                     "hi": (
-                        f"भाव {primary_h} स्वामी {lord_hi} (प्रभावी बल {lord_score}/100, "
-                        f"D{varga_div} में {varga_sign_hi} भाव {varga_house}) तथा औसत SAV {sav_avg:.1f} बिंदु।"
+                        f"भाव {primary_h} स्वामी {lord_hi} (प्रभावी {lord_score}/100, "
+                        f"मूल योग {vec['natal_promise_score']:.2f}, वितरण क्षमता {vec['delivery_capacity_score']:.2f}, "
+                        f"पीड़ा भार {vec['affliction_load']:.2f}; D{varga_div} {varga_sign_hi} भाव {varga_house}) "
+                        f"तथा औसत SAV {sav_avg:.1f} बिंदु।"
                     ),
                 },
             }
         )
+
+    normalized_facts = extract_normalized_facts(
+        k_planets=k.planets,
+        asc_lon=asc_lon,
+        asc_sign=asc_sign,
+        sb=sb,
+        fn=fn,
+        ak=ak,
+        combust_map=combust_map,
+        kartari_map=kartari_map,
+        nb_map=nb_map,
+        gk_status=gk_status,
+        nodes=nodes,
+        dev_ch=dev_ch,
+        gender=gender,
+    )
 
     return {
         "as_of_utc": target_utc.isoformat(),
@@ -260,7 +318,7 @@ def predict_comprehensive(
         },
         "transit_gate": {
             "tara_bala": tara_bala(t_mo_nak, natal_mo_nak),
-            "chandrabala": chandrabala(t_signs["MO"], natal_mo_sign),
+            "chandrabala": cb_info,
             "saturn_phase": saturn_phase(t_signs["SA"], natal_mo_sign),
             "planets": transit_quality,
         },
@@ -276,4 +334,9 @@ def predict_comprehensive(
         "domains": domains,
         "gender": gender,
         "patrika_facts": extract_patrika_facts(k, eff_scores, doshas, dev_ch, gender=gender),
+        "normalized_facts": normalized_facts,
+        "kartari": kartari_map,
+        "neecha_bhanga": nb_map,
+        "gajakesari": gk_status,
+        "nodes": nodes,
     }

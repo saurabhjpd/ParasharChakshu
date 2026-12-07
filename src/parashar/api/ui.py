@@ -528,15 +528,24 @@ function renderAll() {
       ).join("")
     ).join("");
     const domHtml = (PRED.domains || []).length
-      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "जीवन के मुख्य क्षेत्रों का बल" : "Life Domain Strength"}</h3>` +
-        `<table><thead><tr><th>${LANG === "hi" ? "क्षेत्र" : "Domain"}</th><th>${LANG === "hi" ? "अंक" : "Score"}</th><th>${LANG === "hi" ? "स्थिति" : "Outlook"}</th></tr></thead><tbody>` +
+      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "जीवन के मुख्य क्षेत्रों का विश्लेषण" : "Life Domain Breakdown"}</h3>` +
+        `<table><thead><tr><th>${LANG === "hi" ? "क्षेत्र" : "Domain"}</th><th>${LANG === "hi" ? "मूल योग (P)" : "Promise (P)"}</th><th>${LANG === "hi" ? "क्षमता (C)" : "Capacity (C)"}</th><th>${LANG === "hi" ? "पीड़ा (A)" : "Affliction (A)"}</th><th>${LANG === "hi" ? "सक्रियता (T)" : "Activation (T)"}</th><th>${LANG === "hi" ? "कुल अंक" : "Index"}</th><th>${LANG === "hi" ? "स्थिति" : "Outlook"}</th></tr></thead><tbody>` +
         PRED.domains.map(d =>
-          `<tr><td>${esc(d.title[LANG])}</td><td>${fmtDigits(d.score)}/${fmtDigits(100)}</td><td>${esc(d.outlook[LANG])}</td></tr>`
+          `<tr><td>${esc(d.title[LANG])}</td><td>${d.natal_promise_score != null ? Math.round(d.natal_promise_score * 100) + "%" : "—"}</td><td>${d.delivery_capacity_score != null ? Math.round(d.delivery_capacity_score * 100) + "%" : "—"}</td><td>${d.affliction_load != null ? Math.round(d.affliction_load * 100) + "%" : "—"}</td><td>${d.activation_score != null ? Math.round(d.activation_score * 100) + "%" : "—"}</td><td><strong>${fmtDigits(d.score)}/${fmtDigits(100)}</strong></td><td>${esc(d.outlook[LANG])}</td></tr>`
         ).join("") + `</tbody></table>`
+      : "";
+    const synHtml = (PRED.synthesis_statements || []).length
+      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "विशेष बहु-स्तरीय समन्वय" : "Multi-Pillar Synthesis"}</h3>` +
+        PRED.synthesis_statements.map(st => {
+          const tr = st.evidence_trace || {};
+          const fams = (tr.independent_evidence_families || []).join(", ");
+          const mfacts = (tr.matched_facts || []).join(", ");
+          return `<div class="rule-card">${esc(st.text[LANG])}<details class="prov-box"><summary>${LANG === "hi" ? "तर्क व साक्ष्य विवरण" : "Why this insight (Evidence Trace)"}</summary><div><strong>${esc(st.rule_id)}</strong> · Tier ${esc(st.tier)} · ${esc(st.provenance.source_text || "")} (${esc(st.provenance.reference || "")})<br/>Families: <code>${esc(fams)}</code> · Facts: <code>${esc(mfacts)}</code></div></details></div>`;
+        }).join("")
       : "";
     document.getElementById("tab-profile").innerHTML =
       `<p class="muted">${LANG === "hi" ? "शारीरिक बनावट, रंग-रूप, माता-पिता, भाई-बहन, पढ़ाई, स्वास्थ्य, करियर और सरल उपाय" : "Appearance, Parents, Siblings, Study, Health, Career & Simple Remedies"}</p>` +
-      profHtml + domHtml;
+      profHtml + synHtml + domHtml;
   }
 
   if (FORECAST) {
