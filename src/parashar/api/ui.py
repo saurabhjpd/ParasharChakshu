@@ -490,8 +490,8 @@ function renderAll() {
 
   if (KB) {
     document.getElementById("tab-kb").innerHTML =
-      `<p class="muted">KB Release: ${esc(KB.kb_release_hash.slice(0, 16))}... | School: ${esc(KB.school_precedence.join(" > "))}</p>` +
-      KB.statements.map(s => `<div class="rule-card"><span class="badge">${esc(s.rule_id)}</span><span class="badge">${esc(s.tier)}</span> ${esc(s.text[LANG])}</div>`).join("");
+      `<p class="muted">${LANG === "hi" ? "पराशरी सिद्धांत आधारित फलादेश" : "BPHS-Primary Readings"}</p>` +
+      KB.statements.map(s => `<div class="rule-card">${esc(s.text[LANG])}</div>`).join("");
   }
 
   if (FORECAST) {

@@ -204,11 +204,7 @@ def _build_html(
     )
 
     kb_cards = "".join(
-        f'<div class="kb-card">'
-        f'<span class="badge">{escape(s["rule_id"])} · {escape(s["tier"])}</span> '
-        f"{escape(s['text'][lang])}"
-        f"</div>"
-        for s in (statements or [])[:12]
+        f'<div class="kb-card">{escape(s["text"][lang])}</div>' for s in (statements or [])[:12]
     )
 
     fp_short = m["fingerprint"][:20]
