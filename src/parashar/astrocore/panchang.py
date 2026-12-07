@@ -1,0 +1,194 @@
+"""Panchang: Vara, Tithi, Nakshatra, Yoga, Karana with start/end instants (FR-356..FR-358)."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from fractions import Fraction
+from typing import Any
+
+from parashar.astrocore.forecast import jd_to_utc
+from parashar.contracts.panchang import (
+    AMAVASYA,
+    KARANA_FIXED,
+    KARANA_MOVABLE,
+    PAKSHA,
+    TITHI_NAMES,
+    VARA,
+    YOGA_NAMES,
+)
+from parashar.contracts.ports import EphemerisConfig, EphemerisPort
+from parashar.contracts.zodiac import NAKSHATRA_SPAN, NAKSHATRAS
+
+TITHI_SPAN = Fraction(12)
+KARANA_SPAN = Fraction(6)
+_STEP = 1.0 / 24.0  # 1 hour: shortest running element (Karana about 9.5 h) is far longer
+_TOL = 0.01 / 86400.0
+
+
+def tithi_number(moon: float, sun: float) -> int:
+    return int(((Fraction(moon) - Fraction(sun)) % 360) // TITHI_SPAN) + 1
+
+
+def tithi_name(n: int) -> tuple[str, str, str]:
+    """(en, hi, paksha key) for tithi 1..30."""
+    if n == 30:
+        return (*AMAVASYA, "KRISHNA")
+    idx = (n - 1) % 15
+    paksha = "SHUKLA" if n <= 15 else "KRISHNA"
+    return (*TITHI_NAMES[idx], paksha)
+
+
+def yoga_number(moon: float, sun: float) -> int:
+    return int(((Fraction(moon) + Fraction(sun)) % 360) // NAKSHATRA_SPAN) + 1
+
+
+def karana_index(moon: float, sun: float) -> int:
+    """Half-tithi index 0..59."""
+    return int(((Fraction(moon) - Fraction(sun)) % 360) // KARANA_SPAN)
+
+
+def karana_name(k: int) -> tuple[str, str]:
+    if k in KARANA_FIXED:
+        return KARANA_FIXED[k]
+    return KARANA_MOVABLE[(k - 1) % 7]
+
+
+def nakshatra_number(moon: float) -> int:
+    return int((Fraction(moon) % 360) // NAKSHATRA_SPAN) + 1
+
+
+@dataclass(frozen=True)
+class Element:
+    number: int
+    name_en: str
+    name_hi: str
+    start_jd: float
+    end_jd: float
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "number": self.number,
+            "name": {"en": self.name_en, "hi": self.name_hi},
+            "start_utc": jd_to_utc(self.start_jd).isoformat(timespec="seconds"),
+            "end_utc": jd_to_utc(self.end_jd).isoformat(timespec="seconds"),
+        }
+
+
+def _wrap(x: float) -> float:
+    return (x + 180.0) % 360.0 - 180.0
+
+
+def _edges(
+    angle: Callable[[float], float], span: float, jd: float, backward_cap: float = 4.0
+) -> tuple[float, float]:
+    """Start and end instants of the running segment of a monotonically increasing angle."""
+    idx = int((angle(jd) % 360.0) // span)
+
+    def solve(lo: float, hi: float, boundary: float) -> float:
+        flo = _wrap(angle(lo) - boundary)
+        while hi - lo > _TOL:
+            mid = (lo + hi) / 2
+            fm = _wrap(angle(mid) - boundary)
+            if (fm < 0) == (flo < 0):
+                lo, flo = mid, fm
+            else:
+                hi = mid
+        return (lo + hi) / 2
+
+    end_b = ((idx + 1) * span) % 360.0
+    lo = jd
+    while True:
+        hi = lo + _STEP
+        if int((angle(hi) % 360.0) // span) != idx:
+            end = solve(lo, hi, end_b)
+            break
+        lo = hi
+        if lo - jd > backward_cap:
+            raise RuntimeError("no segment end found")
+    start_b = (idx * span) % 360.0
+    hi = jd
+    while True:
+        lo = hi - _STEP
+        if int((angle(lo) % 360.0) // span) != idx:
+            start = solve(lo, hi, start_b)
+            break
+        hi = lo
+        if jd - hi > backward_cap:
+            raise RuntimeError("no segment start found")
+    return start, end
+
+
+def compute_panchang(
+    eph: EphemerisPort,
+    config: EphemerisConfig,
+    jd_ut: float,
+    lat: float,
+    lon_east: float,
+    utc_offset_seconds: int,
+) -> dict[str, Any]:
+    def pair(jd: float) -> tuple[float, float]:
+        d = eph.longitudes([jd], config, ["SU", "MO"])
+        return d["SU"][0], d["MO"][0]
+
+    def a_tithi(jd: float) -> float:
+        sun, moon = pair(jd)
+        return (moon - sun) % 360.0
+
+    def a_yoga(jd: float) -> float:
+        sun, moon = pair(jd)
+        return (moon + sun) % 360.0
+
+    def a_moon(jd: float) -> float:
+        return pair(jd)[1]
+
+    sun, moon = pair(jd_ut)
+    t_n = tithi_number(moon, sun)
+    t_en, t_hi, paksha = tithi_name(t_n)
+    t_s, t_e = _edges(a_tithi, 12.0, jd_ut)
+    n_n = nakshatra_number(moon)
+    n_s, n_e = _edges(a_moon, 40.0 / 3.0, jd_ut)
+    y_n = yoga_number(moon, sun)
+    y_s, y_e = _edges(a_yoga, 40.0 / 3.0, jd_ut)
+    k_i = karana_index(moon, sun)
+    k_en, k_hi = karana_name(k_i)
+    k_s, k_e = _edges(a_tithi, 6.0, jd_ut)
+
+    # Vara: the civil day begins at local sunrise (FR-358, decision D-14).
+    offset_days = utc_offset_seconds / 86400.0
+    rises = [
+        jd
+        for jd, kind in eph.sun_rise_set(jd_ut - 2.0, jd_ut + 1.0, lat, lon_east)
+        if kind == "rise"
+    ]
+    prior = [r for r in rises if r <= jd_ut]
+    vara: dict[str, Any]
+    if not prior:
+        vara = {"status": "NOT_DEFINED", "reason": "SUNRISE_UNDEFINED"}
+    else:
+        sunrise = max(prior)
+        local_day = jd_to_utc(sunrise + offset_days).date()
+        en, hi, lord = VARA[local_day.weekday()]
+        vara = {
+            "name": {"en": en, "hi": hi},
+            "lord": lord,
+            "sunrise_utc": jd_to_utc(sunrise).isoformat(timespec="seconds"),
+        }
+    sunset = None
+    if prior:
+        later = [
+            jd
+            for jd, kind in eph.sun_rise_set(max(prior), max(prior) + 1.5, lat, lon_east)
+            if kind == "set"
+        ]
+        sunset = jd_to_utc(min(later)).isoformat(timespec="seconds") if later else None
+    return {
+        "vara": vara,
+        "sunset_utc": sunset,
+        "tithi": {**Element(t_n, t_en, t_hi, t_s, t_e).as_dict(), "paksha": PAKSHA[paksha][0]},
+        "nakshatra": Element(
+            n_n, NAKSHATRAS[n_n - 1][0], NAKSHATRAS[n_n - 1][1], n_s, n_e
+        ).as_dict(),
+        "yoga": Element(y_n, *YOGA_NAMES[y_n - 1], y_s, y_e).as_dict(),
+        "karana": Element(k_i + 1, k_en, k_hi, k_s, k_e).as_dict(),
+    }

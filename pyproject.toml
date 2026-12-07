@@ -1,0 +1,50 @@
+[project]
+name = "parashar-chakshu"
+version = "0.0.1"
+description = "Bilingual (en/hi) North Indian Kundali and exact-forecast engine"
+requires-python = ">=3.12"
+dependencies = ["tzdata"]
+
+[project.optional-dependencies]
+ephem = ["skyfield>=1.49", "jplephem", "skyfield-data"]
+oracle = ["pyswisseph"]
+api = ["fastapi", "uvicorn", "skyfield>=1.49", "jplephem", "skyfield-data"]
+dev = ["pytest", "ruff", "mypy", "import-linter", "skyfield>=1.49", "jplephem", "skyfield-data", "fastapi", "httpx"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["oracle: needs pyswisseph (AGPL, dev-only oracle)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.mypy]
+strict = true
+mypy_path = "src"
+packages = ["parashar"]
+
+[[tool.mypy.overrides]]
+module = ["skyfield.*", "skyfield_data.*", "numpy.*", "jplephem.*"]
+ignore_missing_imports = true
+
+[tool.importlinter]
+root_package = "parashar"
+
+[[tool.importlinter.contracts]]
+name = "Layered architecture (NFR-601, NFR-602)"
+type = "layers"
+layers = [
+    "parashar.api",
+    "parashar.knowledge | parashar.astrocore",
+    "parashar.timeephem",
+    "parashar.contracts",
+]
