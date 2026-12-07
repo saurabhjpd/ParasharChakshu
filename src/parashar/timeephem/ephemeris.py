@@ -30,6 +30,22 @@ _AYANAMSAS: dict[str, tuple[float, float]] = {
     # within 0.0003 arcsec over 1900-2050 (tests/oracle). Replace with the ICRC definition once
     # the Astro SME confirms it (ADR D-01).
     "LAHIRI": (2435553.5, 23.250182778 - 0.004658035 + 0.1304 / 3600.0),
+    # Swiss Ephemeris sweph.c ayanamsa[] definitions (mean ayanamsa at epoch JD):
+    "RAMAN": (2415020.0, 21.01397222222222),
+    "KRISHNAMURTI": (2415020.0, 22.36241666666667),
+    "KP": (2415020.0, 22.36241666666667),
+    "FAGAN_BRADLEY": (2433282.5, 24.04204444444444),
+    # True Chitrapaksha: Spica (alpha Virginis) fixed at 180 deg sidereal at J2000.0
+    "TRUE_CHITRAPAKSHA": (2451545.0, 23.845872),
+}
+
+AYANAMSA_IDS: dict[str, str] = {
+    "LAHIRI": "SKYFIELD_LAHIRI",
+    "RAMAN": "SKYFIELD_RAMAN",
+    "KRISHNAMURTI": "SKYFIELD_KRISHNAMURTI",
+    "KP": "SKYFIELD_KRISHNAMURTI",
+    "FAGAN_BRADLEY": "SKYFIELD_FAGAN_BRADLEY",
+    "TRUE_CHITRAPAKSHA": "SKYFIELD_TRUE_CHITRAPAKSHA",
 }
 
 

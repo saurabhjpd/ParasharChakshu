@@ -11,13 +11,13 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-swe = pytest.importorskip("swisseph")
-
 from parashar.astrocore.bhava import bhava_starts, sripati_madhyas
 from parashar.astrocore.panchang import compute_panchang
 from parashar.contracts.ports import EphemerisConfig
 from parashar.timeephem.ephemeris import SkyfieldEphemeris
 from parashar.timeephem.timeconv import julian_day_ut
+
+swe = pytest.importorskip("swisseph")
 
 CFG = EphemerisConfig()
 FLAGS = swe.FLG_MOSEPH | swe.FLG_SIDEREAL | swe.FLG_SPEED
@@ -131,7 +131,9 @@ def test_tithi_and_nakshatra_boundaries(eph):
         return (mo - s) % 360.0
 
     def root(lo, hi, boundary):
-        f = lambda j: ((elong(j) - boundary + 180.0) % 360.0) - 180.0
+        def f(j):
+            return ((elong(j) - boundary + 180.0) % 360.0) - 180.0
+
         for _ in range(50):
             mid = (lo + hi) / 2
             if (f(mid) < 0) == (f(lo) < 0):

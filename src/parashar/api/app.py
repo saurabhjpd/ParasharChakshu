@@ -17,12 +17,14 @@ from parashar.astrocore.kundali import (
     dasha_rows,
 )
 from parashar.astrocore.naamakshar import name_matches
+from parashar.astrocore.sensitivity import analyze_uncertainty
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.timeephem.ephemeris import (
     EphemerisRangeError,
     SkyfieldEphemeris,
     UnsupportedAyanamsa,
 )
+from parashar.timeephem.geocoding import search_places
 from parashar.timeephem.timeconv import (
     AmbiguousLocalTime,
     NonexistentLocalTime,
@@ -39,6 +41,7 @@ class BirthRequest(BaseModel):
     manual_offset_seconds: int | None = Field(default=None, ge=-50400, le=50400)
     use_lmt: bool = False
     year_length: Literal["365.25", "365.2425", "360"] = "365.25"
+    bhava_system: Literal["SRIPATI", "EQUAL", "PLACIDUS"] = "SRIPATI"
     ayanamsa: str = "LAHIRI"
     node: Literal["MEAN", "TRUE"] = "MEAN"
     name: str | None = Field(
@@ -81,6 +84,7 @@ def create_app(eph: EphemerisPort | None = None) -> FastAPI:
             manual_offset_seconds=req.manual_offset_seconds,
             use_lmt=req.use_lmt,
             year_length=req.year_length,
+            bhava_system=req.bhava_system,
         )
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
         try:
@@ -131,6 +135,15 @@ def create_app(eph: EphemerisPort | None = None) -> FastAPI:
             "lagna": k.lagna,
             "planets": k.planets,
             "charts": _chart_json(k),
+            "chalit_shifts": [
+                {
+                    "id": p["id"],
+                    "house_whole": p["house_whole"],
+                    "house_chalit": p["house_chalit"],
+                }
+                for p in k.planets
+                if p["house_chalit"] != p["house_whole"]
+            ],
             "dasha": {
                 "birth_lord": k.dasha.birth_lord,
                 "balance_years": f"{float(k.dasha.balance_years):.6f}",
@@ -149,5 +162,53 @@ def create_app(eph: EphemerisPort | None = None) -> FastAPI:
         return Response(
             render_svg(k.charts[chart], lang, devanagari_digits), media_type="image/svg+xml"
         )
+
+    @app.post("/v1/kundali/uncertainty")
+    def uncertainty(
+        req: BirthRequest,
+        mode: Literal["EXACT", "APPROX", "UNKNOWN"] = "APPROX",
+        window_minutes: int | None = Query(default=30, ge=1, le=720),
+    ) -> dict[str, Any]:
+        inp = BirthInput(
+            local=req.local,
+            latitude=req.latitude,
+            longitude=req.longitude,
+            zone=req.zone,
+            fold=req.fold,
+            manual_offset_seconds=req.manual_offset_seconds,
+            use_lmt=req.use_lmt,
+            year_length=req.year_length,
+            bhava_system=req.bhava_system,
+        )
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        try:
+            return analyze_uncertainty(inp, engine(), cfg, mode=mode, window_minutes=window_minutes)
+        except (
+            AmbiguousLocalTime,
+            NonexistentLocalTime,
+            TimeInputError,
+            EphemerisRangeError,
+            UnsupportedAyanamsa,
+            ValueError,
+        ) as e:
+            raise HTTPException(
+                422, {"code": getattr(e, "code", "INPUT_INVALID"), "message": str(e)}
+            ) from e
+
+    @app.get("/v1/places")
+    def places(
+        q: str = Query(min_length=1, max_length=100), limit: int = Query(default=10, ge=1, le=50)
+    ) -> list[dict[str, Any]]:
+        return [
+            {
+                "name": p.name,
+                "region": p.region,
+                "country": p.country,
+                "latitude": p.latitude,
+                "longitude": p.longitude,
+                "zone": p.zone,
+            }
+            for p in search_places(q, limit=limit)
+        ]
 
     return app

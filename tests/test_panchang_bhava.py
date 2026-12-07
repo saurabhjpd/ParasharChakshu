@@ -103,8 +103,22 @@ def test_avakhada_aries_ashwini():
     assert a["gana"]["en"] == "Deva" and a["yoni"]["en"] == "Ashwa" and a["nadi"]["en"] == "Adi"
     assert a["varna"]["en"] == "Kshatriya" and a["vashya"]["en"] == "Chatushpada"
     assert a["rashi_lord"]["en"] == "Mangal" and a["tatva"]["en"] == "Agni"
+    assert a["paya"]["en"] == "Swarna" and a["yunja"]["en"] == "Adi"
     assert vashya(9, 5) == "Manava" and vashya(9, 20) == "Chatushpada"
     assert vashya(10, 5) == "Chatushpada" and vashya(10, 20) == "Jalachara"
+
+
+def test_equal_and_placidus_bhava_and_polar_fallback(eph):
+    from parashar.astrocore.bhava import resolve_bhava
+
+    m_eq, s_eq, fb_eq = resolve_bhava("EQUAL", 100.0, 10.0, 28.61, 23.85)
+    assert not fb_eq and m_eq[0] == 100.0 and m_eq[1] == 130.0 and s_eq[0] == 85.0
+
+    _, s_pl, fb_pl = resolve_bhava("PLACIDUS", 100.0, 10.0, 28.61, 23.85)
+    assert not fb_pl and s_pl[0] == 100.0 and s_pl[9] == 10.0
+
+    _, _, fb_polar = resolve_bhava("PLACIDUS", 100.0, 10.0, 69.6492, 23.85)
+    assert fb_polar is True
 
 
 def test_kundali_includes_new_artifacts(eph):

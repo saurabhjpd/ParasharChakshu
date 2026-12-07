@@ -10,12 +10,16 @@ from parashar.contracts.panchang import (
     GANA_HI,
     NADI,
     NADI_HI,
+    PAYA,
+    PAYA_HI,
     SIGN_LORD,
     TATVA,
     VARNA,
     VASHYA_HI,
     YONI,
     YONI_HI,
+    YUNJA,
+    YUNJA_HI,
 )
 from parashar.contracts.zodiac import PLANETS, SIGNS
 
@@ -42,6 +46,7 @@ def avakhada(moon_longitude: float) -> dict[str, Any]:
     varna = next(k for k, (_, signs) in VARNA.items() if p.sign in signs)
     tatva = next(k for k, (_, signs) in TATVA.items() if p.sign in signs)
     gana, nadi, yoni = GANA[p.nakshatra - 1], NADI[p.nakshatra - 1], YONI[p.nakshatra - 1]
+    paya, yunja = PAYA[p.nakshatra - 1], YUNJA[p.nakshatra - 1]
     vash = vashya(p.sign, deg)
     lord = SIGN_LORD[p.sign - 1]
     return {
@@ -53,4 +58,6 @@ def avakhada(moon_longitude: float) -> dict[str, Any]:
         "gana": {"en": gana, "hi": GANA_HI[gana]},
         "nadi": {"en": nadi, "hi": NADI_HI[nadi]},
         "tatva": {"en": tatva, "hi": TATVA[tatva][0]},
+        "paya": {"en": paya, "hi": PAYA_HI[paya]},
+        "yunja": {"en": yunja, "hi": YUNJA_HI[yunja]},
     }
