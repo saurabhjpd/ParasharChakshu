@@ -1436,16 +1436,25 @@
   {
     "id": "R-PAT-0046",
     "condition": {
-      "key": "patrika.d9_l7_house",
-      "op": "gte",
-      "value": 1
+      "all": [
+        {
+          "key": "patrika.d9_l7_house",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "key": "patrika.gender",
+          "op": "eq",
+          "value": "M"
+        }
+      ]
     },
     "slots": [
       "patrika.d9_l7_house"
     ],
     "templates": {
-      "en": "Spouse tends to be practical, thoughtful, and family-oriented (Navamsha 7th lord in house {patrika.d9_l7_house}).",
-      "hi": "जीवनसाथी समझदार, व्यावहारिक और परिवार का ध्यान रखने वाला होने की प्रवृत्ति है (नवांश सप्तमेश भाव {patrika.d9_l7_house})।"
+      "en": "With Venus as natural spouse karaka and Navamsha 7th lord in house {patrika.d9_l7_house}, wife tends to be thoughtful, supportive, and family-oriented.",
+      "hi": "पुरुष कुंडली में शुक्र जीवनसाथी का कारक होता है; नवांश सप्तमेश भाव {patrika.d9_l7_house} के अनुसार पत्नी समझदार, सहयोगी और परिवार का ध्यान रखने वाली होने की प्रवृत्ति है।"
     },
     "language_class": "TENDENCY",
     "tier": "A",
@@ -1462,8 +1471,8 @@
       "section_key": "marriage_children",
       "section_hi": "विवाह, जीवनसाथी और संतान",
       "section_en": "Marriage, Spouse & Children",
-      "label_hi": "जीवनसाथी और वैवाहिक तालमेल",
-      "label_en": "Spouse & Marriage"
+      "label_hi": "जीवनसाथी (पत्नी) व वैवाहिक सुख",
+      "label_en": "Spouse (Wife) & Marriage"
     }
   },
   {
@@ -1698,6 +1707,174 @@
       "section_en": "Nakshatra, Lucky Factors & Simple Remedies",
       "label_hi": "शुभ कारक और सरल दैनिक उपाय",
       "label_en": "Lucky Factors & Simple Remedies"
+    }
+  },
+  {
+    "id": "R-PAT-0054",
+    "condition": {
+      "all": [
+        {
+          "key": "patrika.d9_l7_house",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "key": "patrika.gender",
+          "op": "eq",
+          "value": "F"
+        }
+      ]
+    },
+    "slots": [
+      "patrika.d9_l7_house"
+    ],
+    "templates": {
+      "en": "With Jupiter as natural spouse karaka and Navamsha 7th lord in house {patrika.d9_l7_house}, husband tends to be wise, dignified, and supportive.",
+      "hi": "महिला कुंडली में गुरु जीवनसाथी का मुख्य कारक होता है; नवांश सप्तमेश भाव {patrika.d9_l7_house} के अनुसार पति समझदार, सम्माननीय और परिवार का सहयोग करने वाले होने की प्रवृत्ति है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 18 & 80 (Stri-Jataka)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "marriage_children",
+      "section_hi": "विवाह, जीवनसाथी और संतान",
+      "section_en": "Marriage, Spouse & Children",
+      "label_hi": "जीवनसाथी (पति) व वैवाहिक सुख",
+      "label_en": "Spouse (Husband) & Marriage"
+    }
+  },
+  {
+    "id": "R-PAT-0055",
+    "condition": {
+      "all": [
+        {
+          "key": "patrika.d9_l7_house",
+          "op": "gte",
+          "value": 1
+        },
+        {
+          "key": "patrika.gender",
+          "op": "eq",
+          "value": "O"
+        }
+      ]
+    },
+    "slots": [
+      "patrika.d9_l7_house"
+    ],
+    "templates": {
+      "en": "Spouse tends to be practical, thoughtful, and family-oriented (Navamsha 7th lord in house {patrika.d9_l7_house}).",
+      "hi": "जीवनसाथी समझदार, व्यावहारिक और परिवार का ध्यान रखने वाले होने की प्रवृत्ति है (नवांश सप्तमेश भाव {patrika.d9_l7_house})।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 18 (Navamsha)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "marriage_children",
+      "section_hi": "विवाह, जीवनसाथी और संतान",
+      "section_en": "Marriage, Spouse & Children",
+      "label_hi": "जीवनसाथी और वैवाहिक तालमेल",
+      "label_en": "Spouse & Marriage"
+    }
+  },
+  {
+    "id": "R-PAT-0056",
+    "condition": {
+      "all": [
+        {
+          "key": "patrika.gender",
+          "op": "eq",
+          "value": "F"
+        },
+        {
+          "key": "patrika.d30_lagna",
+          "op": "gte",
+          "value": 1
+        }
+      ]
+    },
+    "slots": [
+      "patrika.d30_lagna"
+    ],
+    "templates": {
+      "en": "In Stri-Jataka, Trishamsa (D30) sign {patrika.d30_lagna} reflects inner character, grace, and resilience through life's transitions.",
+      "hi": "स्त्री-जातक में त्रिशांश (D30) लग्न राशि {patrika.d30_lagna} आचरण की मर्यादा, आत्मसम्मान और कठिन समय में धैर्य की क्षमता दिखाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Jataka / BPHS",
+      "reference": "Brihat Jataka Ch. 24 (Stri-Jataka D30)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "स्त्री-जातक त्रिशांश (D30) स्वभाव",
+      "label_en": "Stri-Jataka Trishamsa (D30)"
+    }
+  },
+  {
+    "id": "R-PAT-0057",
+    "condition": {
+      "all": [
+        {
+          "key": "patrika.gender",
+          "op": "eq",
+          "value": "M"
+        },
+        {
+          "key": "patrika.d30_lagna",
+          "op": "gte",
+          "value": 1
+        }
+      ]
+    },
+    "slots": [
+      "patrika.d30_lagna"
+    ],
+    "templates": {
+      "en": "Trishamsa (D30) sign {patrika.d30_lagna} indicates inner fortitude, willpower, and how challenges are handled.",
+      "hi": "पुरुष कुंडली में त्रिशांश (D30) लग्न राशि {patrika.d30_lagna} भीतर की दृढ़ता, संकल्प शक्ति और चुनौतियों से निपटने का तरीका दिखाती है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "conflict_group": null,
+    "conflict_precedence": 0,
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "BPHS Ch. 6 (Trishamsa D30)",
+      "edition": "ParasharChakshu Curated v1",
+      "school": "BPHS",
+      "curator": "ParasharChakshu KB",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0",
+      "section_key": "appearance",
+      "section_hi": "शारीरिक बनावट, रंग-रूप और वाणी",
+      "section_en": "Physical Build, Appearance & Voice",
+      "label_hi": "त्रिशांश (D30) आंतरिक बल",
+      "label_en": "Trishamsa (D30) Fortitude"
     }
   }
 ]

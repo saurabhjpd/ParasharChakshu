@@ -198,3 +198,23 @@ def test_fx20_fx21_m3_m4_invariants_and_expanded_yogas() -> None:
     assert "CHANDRA_MANGALA" in yids
     assert "CHATUSSAGARA" in yids
     assert "AMALA" in yids
+
+
+def test_gender_affects_spouse_karaka_and_patrika_rules() -> None:
+    client = TestClient(create_app())
+    base = {
+        "local": "1990-01-01T12:00:00",
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "zone": "Asia/Kolkata",
+        "name": "Reference",
+    }
+    rm = client.post("/v1/kundali/predict", json={**base, "gender": "M"})
+    rf = client.post("/v1/kundali/predict", json={**base, "gender": "F"})
+    assert rm.status_code == 200 and rf.status_code == 200
+    m_ids = {it["rule_id"] for s in rm.json()["patrika_profile"] for it in s["items"]}
+    f_ids = {it["rule_id"] for s in rf.json()["patrika_profile"] for it in s["items"]}
+    assert {"R-PAT-0046", "R-PAT-0057"} <= m_ids
+    assert {"R-PAT-0054", "R-PAT-0056"} <= f_ids
+    assert "R-PAT-0054" not in m_ids
+    assert "R-PAT-0046" not in f_ids

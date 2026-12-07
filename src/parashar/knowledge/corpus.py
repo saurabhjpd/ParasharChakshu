@@ -80,6 +80,9 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("patrika.gana", "str"),
         FactSpec("patrika.paya", "str"),
         FactSpec("patrika.ishta_planet", "planet"),
+        FactSpec("patrika.gender", "str"),
+        FactSpec("patrika.spouse_karaka", "str"),
+        FactSpec("patrika.d30_lagna", "sign"),
     ]
 )
 

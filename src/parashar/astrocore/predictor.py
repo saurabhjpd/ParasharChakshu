@@ -79,6 +79,7 @@ def predict_comprehensive(
     lat: float,
     lon_east: float,
     as_of_utc: datetime | None = None,
+    gender: str = "O",
 ) -> dict[str, Any]:
     """Synthesize multi-pillar high-precision predictions as of a target UTC instant."""
     target_utc = as_of_utc or k.birth_utc
@@ -167,6 +168,10 @@ def predict_comprehensive(
         primary_h = houses[0]
         lord = lords_by_house[primary_h]
         lord_score = eff_scores[lord]
+        if key == "marriage":
+            spouse_karaka = "VE" if gender == "M" else ("JU" if gender == "F" else None)
+            if spouse_karaka:
+                lord_score = round(0.7 * lord_score + 0.3 * eff_scores[spouse_karaka], 1)
         sav_avg = sum(ak["sav"][(asc_sign + h - 2) % 12] for h in houses) / len(houses)
         varga_lagna = varga_sign(asc_lon, varga_div)
         varga_lord_sign = varga_sign(plons[lord], varga_div)
@@ -269,5 +274,6 @@ def predict_comprehensive(
         "doshas": doshas,
         "ishta_devata": dev_ch["ishta_devata"],
         "domains": domains,
-        "patrika_facts": extract_patrika_facts(k, eff_scores, doshas, dev_ch),
+        "gender": gender,
+        "patrika_facts": extract_patrika_facts(k, eff_scores, doshas, dev_ch, gender=gender),
     }

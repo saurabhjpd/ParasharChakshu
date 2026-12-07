@@ -43,6 +43,7 @@ def extract_patrika_facts(
     eff_scores: dict[str, float],
     doshas: dict[str, Any],
     dev_ch: dict[str, Any],
+    gender: str = "O",
 ) -> dict[str, int | str | bool]:
     """Extract deterministic Patrika profile facts from a Kundali (no prose)."""
     asc_sign = int(k.lagna["sign"])
@@ -159,4 +160,7 @@ def extract_patrika_facts(
         "patrika.gana": str(k.avakhada["gana"]["en"]),
         "patrika.paya": str(k.avakhada["paya"]["en"]),
         "patrika.ishta_planet": str(dev_ch["ishta_devata"]["lord"]),
+        "patrika.gender": gender,
+        "patrika.spouse_karaka": "VE" if gender == "M" else ("JU" if gender == "F" else "VE/JU"),
+        "patrika.d30_lagna": varga_sign(asc_lon, 30),
     }

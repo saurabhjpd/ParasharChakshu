@@ -110,6 +110,7 @@ class BirthRequest(BaseModel):
     name: str | None = Field(
         default=None, max_length=100, description="Validation only; never stored"
     )
+    gender: Literal["M", "F", "O"] = "O"
 
     @field_validator("local")
     @classmethod
@@ -418,7 +419,13 @@ def create_app(
             ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
             cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
             pred = predict_comprehensive(
-                k, engine(), cfg, req.latitude, req.longitude, as_of_utc=datetime.now(UTC)
+                k,
+                engine(),
+                cfg,
+                req.latitude,
+                req.longitude,
+                as_of_utc=datetime.now(UTC),
+                gender=req.gender,
             )
             sm = samvat_and_masa(
                 plons["SU"], int(k.panchang["tithi"]["number"]), req.local.year, req.local.month
@@ -446,6 +453,7 @@ def create_app(
                 "samvat_masa": sm,
                 "domains": pred["domains"],
                 "patrika_profile": evaluate_patrika_profile(pred.pop("patrika_facts")),
+                "gender": req.gender,
                 "hide_provenance": hide_provenance,
                 "eff_scores": pred["effective_planet_scores"],
                 "func_nature": fn,
@@ -631,7 +639,13 @@ def create_app(
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
         try:
             pred = predict_comprehensive(
-                k, engine(), cfg, req.latitude, req.longitude, as_of_utc=as_of_utc
+                k,
+                engine(),
+                cfg,
+                req.latitude,
+                req.longitude,
+                as_of_utc=as_of_utc,
+                gender=req.gender,
             )
             pred["patrika_profile"] = evaluate_patrika_profile(pred.pop("patrika_facts"))
             return pred

@@ -587,6 +587,15 @@ def _build_html(
     }</span><span class="meta-val">{escape(birth_lord)} ({_d(data["dasha"]["balance_years"], dev)} {
         "वर्ष" if hi else "yr"
     })</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{
+        "लिंग (कारक आधार)" if hi else "Gender (Karaka Basis)"
+    }</span><span class="meta-val">{
+        escape(
+            {"M": "पुरुष" if hi else "Male", "F": "महिला" if hi else "Female"}.get(
+                (extended_data or {}).get("gender", "O"), "तटस्थ" if hi else "Unspecified"
+            )
+        )
+    }</span></div>
     </div>
   </div>
 

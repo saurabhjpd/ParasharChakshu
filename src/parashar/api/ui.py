@@ -172,8 +172,20 @@ UI_HTML = """<!doctype html>
         <label id="lbl-lmt" for="use-lmt">Use LMT</label>
       </div>
     </div>
-    <label id="lbl-name" for="name">Name (Validation only, never stored)</label>
-    <input id="name" value="Sample Reference" placeholder="Optional" />
+    <div class="row">
+      <div>
+        <label id="lbl-name" for="name">Name (Validation only, never stored)</label>
+        <input id="name" value="Sample Reference" placeholder="Optional" />
+      </div>
+      <div>
+        <label id="lbl-gender" for="gender">Gender</label>
+        <select id="gender">
+          <option value="M">पुरुष (Male)</option>
+          <option value="F">महिला (Female)</option>
+          <option value="O" selected>अन्य / निर्दिष्ट नहीं</option>
+        </select>
+      </div>
+    </div>
     <button id="btn-gen" type="button" onclick="computeAll()">Compute Kundali</button>
     <div class="btn-row">
       <button id="btn-pdf" class="secondary" type="button" onclick="downloadPdf()">Download PDF</button>
@@ -232,7 +244,7 @@ const I18N = {
     local: "Birth Date & Time (Local)",
     lat: "Latitude", lon: "Longitude", zone: "Timezone (IANA)",
     ay: "Ayanamsa", bhava: "Bhava System", node: "Node", year: "Dasha Year",
-    fold: "DST Fold", lmt: "Use LMT", name: "Name (Validation only, never stored)",
+    fold: "DST Fold", lmt: "Use LMT", name: "Name (Validation only, never stored)", gender: "Gender",
     gen: "Compute Kundali", pdf: "Download PDF", print: "Print Chart",
     charts: "Charts", planets: "Planets & Dasha", panchang: "Panchang & Avakhada",
     uncertainty: "Time Uncertainty", kb: "Knowledge Bank", profile: "Life Profile", forecast: "Forecast (1 yr)",
@@ -246,7 +258,7 @@ const I18N = {
     local: "जन्म तिथि और समय (स्थानीय)",
     lat: "अक्षांश", lon: "देशांतर", zone: "समय क्षेत्र (IANA)",
     ay: "अयनांश", bhava: "भाव प्रणाली", node: "राहु/केतु", year: "दशा वर्ष",
-    fold: "DST फ़ोल्ड", lmt: "स्थानीय माध्य समय (LMT)", name: "नाम (केवल सत्यापन, संग्रहित नहीं)",
+    fold: "DST फ़ोल्ड", lmt: "स्थानीय माध्य समय (LMT)", name: "नाम (केवल सत्यापन, संग्रहित नहीं)", gender: "लिंग",
     gen: "कुंडली बनाएँ", pdf: "PDF डाउनलोड", print: "चार्ट प्रिंट",
     charts: "कुंडली चक्र", planets: "ग्रह एवं दशा", panchang: "पंचांग एवं अवकहड़ा",
     uncertainty: "समय अनिश्चितता", kb: "ज्ञान कोश (BPHS)", profile: "जीवन विवरण", forecast: "गोचर पूर्वानुमान (1 वर्ष)",
@@ -289,7 +301,8 @@ function payload() {
     bhava_system: document.getElementById("bhava").value,
     node: document.getElementById("node").value,
     year_length: document.getElementById("year-length").value,
-    name: document.getElementById("name").value || null
+    name: document.getElementById("name").value || null,
+    gender: document.getElementById("gender").value
   };
 }
 
@@ -331,6 +344,7 @@ function applyLabels() {
   document.getElementById("lbl-fold").textContent = t.fold;
   document.getElementById("lbl-lmt").textContent = t.lmt;
   document.getElementById("lbl-name").textContent = t.name;
+  document.getElementById("lbl-gender").textContent = t.gender;
   document.getElementById("btn-gen").textContent = t.gen;
   document.getElementById("btn-pdf").textContent = t.pdf;
   document.getElementById("btn-print").textContent = t.print;
