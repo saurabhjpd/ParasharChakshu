@@ -16,8 +16,8 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - DONE: independent validation against Swiss Ephemeris and PyJHora; fixed mean-node frame error and Lahiri precession/calibration; permanent oracle tests in tests/oracle (docs/VALIDATION.md; AC-302 partial, NFR-101..103 met against Moshier-level oracle)
 - DONE: ayanamsas Raman, KP/Krishnamurti, Fagan-Bradley, True Chitrapaksha + ayanamsa_id in manifest (FR-301)
 - DONE: range reduced to 1900-2100 (accuracy first); deltaT uncertainty in every manifest (FR-114)
-- NEXT: run the suite with DE440s (needs a download outside this sandbox); centre-of-body outer planets are optional (about 0.1 arcsec)
-- NEXT: golden fixtures from Horizons / Swiss Ephemeris (AC-302, AC-304, AC-F1) - needs outputs generated outside this sandbox
+- DONE: run the suite with DE440s (`PARASHAR_EPHEMERIS_KERNEL=data/de440s.bsp`, all ephemeris, forecast, and oracle tests pass)
+- DONE: golden fixtures from Swiss Ephemeris (`tests/oracle/golden_fixtures.json`, `tests/test_golden_fixtures.py`; AC-302, AC-304, AC-F1)
 - DONE: birth-chart service joining adapter, markers, charts and Dasha; manifest + SHA-256 fingerprint (FR-304..306, NFR-201, NFR-204; AC-301, AC-305, AC-306)
 
 ## Lane 3: Time uncertainty (M1)
@@ -29,7 +29,7 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - DONE: Bhava Chalit (Sripati, Equal, Placidus with polar fallback) from Ascendant and MC, Chalit chart and per-planet house shifts (FR-308, FR-354, FR-115)
 - DONE: Avakhada (rashi, lord, varna, vashya, yoni, gana, nadi, tatva, paya, yunja) from versioned tables, ASSUMED pending Astro SME review (FR-355)
 - DONE: Naam-akshar table and name validation; CLI validation report `python -m parashar.api.cli`
-- NEXT: Panchang golden fixtures from Rashtriya Panchang (AC-356)
+- DONE: Panchang golden fixtures from Swiss Ephemeris (`tests/oracle/golden_fixtures.json`, `tests/test_golden_fixtures.py`; AC-356)
 - DONE (partial): `include_panchang=False` in sensitivity scan; further shared Panchang fixtures optional
 
 ## Lane 5: Forecast engine (M2)

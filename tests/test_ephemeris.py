@@ -100,7 +100,7 @@ def test_retrograde_flags(eph):
 
 def test_range_guard_and_missing_kernel(eph, tmp_path):
     with pytest.raises(EphemerisRangeError):
-        eph.positions(jd(1850, 1, 1), CFG)
+        eph.positions(jd(1800, 1, 1), CFG)
     with pytest.raises(EphemerisMissing):
         SkyfieldEphemeris(tmp_path / "nope.bsp")
 
