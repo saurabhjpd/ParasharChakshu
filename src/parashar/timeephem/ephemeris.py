@@ -2,7 +2,8 @@
 
 Free route: Skyfield (MIT) and JPL planetary kernels. No AGPL dependency.
 The kernel path is injectable; the dev/CI default is DE421 (about 1900-2053). Production should
-point at DE440/DE441 to cover 1800-2100 (spec FR-101). Out-of-range requests raise.
+point at DE440s (about 1849-2150) to cover the supported 1900-2100 range (spec FR-101).
+Out-of-range requests raise.
 """
 
 from __future__ import annotations
@@ -29,6 +30,22 @@ _AYANAMSAS: dict[str, tuple[float, float]] = {
     # within 0.0003 arcsec over 1900-2050 (tests/oracle). Replace with the ICRC definition once
     # the Astro SME confirms it (ADR D-01).
     "LAHIRI": (2435553.5, 23.250182778 - 0.004658035 + 0.1304 / 3600.0),
+    # Swiss Ephemeris sweph.c ayanamsa[] definitions (mean ayanamsa at epoch JD):
+    "RAMAN": (2415020.0, 21.01397222222222),
+    "KRISHNAMURTI": (2415020.0, 22.36241666666667),
+    "KP": (2415020.0, 22.36241666666667),
+    "FAGAN_BRADLEY": (2433282.5, 24.04204444444444),
+    # True Chitrapaksha: Spica (alpha Virginis) fixed at 180 deg sidereal at J2000.0
+    "TRUE_CHITRAPAKSHA": (2451545.0, 23.845872),
+}
+
+AYANAMSA_IDS: dict[str, str] = {
+    "LAHIRI": "SKYFIELD_LAHIRI",
+    "RAMAN": "SKYFIELD_RAMAN",
+    "KRISHNAMURTI": "SKYFIELD_KRISHNAMURTI",
+    "KP": "SKYFIELD_KRISHNAMURTI",
+    "FAGAN_BRADLEY": "SKYFIELD_FAGAN_BRADLEY",
+    "TRUE_CHITRAPAKSHA": "SKYFIELD_TRUE_CHITRAPAKSHA",
 }
 
 
@@ -120,6 +137,19 @@ class SkyfieldEphemeris:
 
     def delta_t(self, jd_ut: float) -> float:
         return float(self._ts.ut1_jd(jd_ut).delta_t)
+
+    def delta_t_uncertainty(self, jd_ut: float) -> float:
+        """Conservative deltaT uncertainty in seconds (FR-114, NFR-105). ASSUMED model.
+
+        Basis: measured disagreement between two published deltaT models (docs/VALIDATION.md):
+        up to 0.7 s in 1955-1970, below 0.05 s in 1980-2025, growing about 0.15 s per year after 2026.
+        """
+        year = 2000.0 + (jd_ut - 2451545.0) / 365.25
+        if year < 1972.0:
+            return 0.7
+        if year <= 2026.0:
+            return 0.1
+        return 0.1 + 0.15 * (year - 2026.0)
 
     def ayanamsa_value(self, jd_ut: float, config: EphemerisConfig) -> float:
         """Ayanamsa in degrees as subtracted from true-of-date tropical longitude."""

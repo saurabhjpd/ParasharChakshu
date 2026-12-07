@@ -1,0 +1,555 @@
+"""Bilingual (en/hi) single-page UI for Parashar Chakshu (FR-701..710)."""
+
+from __future__ import annotations
+
+UI_HTML = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parashar Chakshu — पराशर चक्षु</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --ink: #f8fafc; --muted: #94a3b8;
+      --accent: #f59e0b; --border: #334155; --ok: #22c55e; --warn: #eab308; --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.5;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 14px 24px; border-bottom: 1px solid var(--border); background: #0b1220;
+    }
+    h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
+    h2, h3 { margin: 12px 0 8px; font-size: 1rem; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 350px 1fr; gap: 20px; }
+    @media (max-width: 920px) { .wrap { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select, button {
+      width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: #0f172a; color: var(--ink); font-size: 0.9rem;
+    }
+    input[type="checkbox"] { width: auto; margin-right: 6px; vertical-align: middle; }
+    .chk-row { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 0.85rem; color: var(--muted); }
+    .chk-row label { margin: 0; display: inline; cursor: pointer; }
+    button { background: var(--accent); color: #0f172a; font-weight: 600; border: none; cursor: pointer; margin-top: 12px; }
+    button:hover { filter: brightness(1.06); }
+    button.secondary { background: #334155; color: var(--ink); margin-top: 8px; }
+    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-row button { margin-top: 0; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab { width: auto; margin: 0; padding: 6px 12px; background: #0f172a; color: var(--muted); border: 1px solid var(--border); }
+    .tab.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    tr.clickable { cursor: pointer; }
+    tr.clickable:hover, tr.clickable.selected { background: rgba(245, 158, 11, 0.14); }
+    .chart-grid { display: grid; grid-template-columns: minmax(280px, 440px) 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 1080px) { .chart-grid { grid-template-columns: 1fr; } }
+    .svg-box { background: #fff; color: #0f172a; border-radius: 8px; padding: 12px; width: 100%; max-width: 440px; margin: 0 auto; }
+    .svg-box svg { display: block; width: 100%; height: auto; }
+    .legend {
+      margin-top: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .legend strong { color: var(--ink); }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 0.75rem; background: #334155; margin-right: 4px; }
+    .badge.ok { background: #14532d; color: #bbf7d0; }
+    .badge.warn { background: #713f12; color: #fef08a; }
+    .badge.err { background: #7f1d1d; color: #fecaca; }
+    .places { position: relative; }
+    .place-list { position: absolute; z-index: 10; width: 100%; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; max-height: 180px; overflow: auto; }
+    .place-item { padding: 7px 10px; cursor: pointer; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+    .place-item:hover { background: #334155; }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .error-box { margin-top: 8px; padding: 8px 10px; border-radius: 6px; background: #450a0a; border: 1px solid var(--err); color: #fecaca; font-size: 0.82rem; }
+    .rule-card { margin: 8px 0; padding: 10px; border: 1px solid var(--border); border-radius: 6px; }
+    .dasha-sub { margin-top: 12px; padding-left: 10px; border-left: 2px solid var(--accent); }
+
+    @media print {
+      @page { size: auto; margin: 12mm; }
+      body { background: #fff; color: #000; }
+      header .hdr-actions, .sidebar, .tabs, .btn-row, #status, #error-box { display: none !important; }
+      .wrap { display: block; padding: 0; }
+      .card { background: #fff; border: 1px solid #000; color: #000; }
+      .chart-grid { display: block; }
+      .svg-box { border: 1px solid #000; max-width: none; width: 130mm; margin: 0 auto 10mm; }
+      .svg-box svg { width: 130mm; height: 130mm; color: #000; }
+      .legend, th, td { color: #000; border-color: #000; }
+      .legend strong, .muted { color: #000; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1 id="app-title">Parashar Chakshu — Bilingual Kundali Engine</h1>
+  <div class="hdr-actions">
+    <button id="digit-btn" class="tab" type="button" onclick="toggleDigits()" aria-pressed="false">Digits: 0-9</button>
+    <button id="lang-btn" class="tab active" type="button" onclick="toggleLang()" aria-pressed="false">EN / हिन्दी</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="card sidebar" aria-label="Birth Details">
+    <div class="places">
+      <label id="lbl-place" for="place-q">Place Search (Offline Gazetteer)</label>
+      <input id="place-q" placeholder="Delhi, Mumbai, London..." oninput="searchPlaces(this.value)" autocomplete="off" />
+      <div id="place-list" class="place-list" style="display:none;" role="listbox"></div>
+    </div>
+    <label id="lbl-local" for="local">Birth Date &amp; Time (Local)</label>
+    <input id="local" type="datetime-local" value="1990-05-15T10:30" />
+    <div class="row">
+      <div><label id="lbl-lat" for="lat">Latitude</label><input id="lat" type="number" step="0.0001" value="28.6139" /></div>
+      <div><label id="lbl-lon" for="lon">Longitude</label><input id="lon" type="number" step="0.0001" value="77.2090" /></div>
+    </div>
+    <label id="lbl-zone" for="zone">Timezone (IANA)</label>
+    <input id="zone" value="Asia/Kolkata" />
+    <div class="row">
+      <div>
+        <label id="lbl-ay" for="ayanamsa">Ayanamsa</label>
+        <select id="ayanamsa">
+          <option value="LAHIRI">LAHIRI</option>
+          <option value="RAMAN">RAMAN</option>
+          <option value="KP">KP</option>
+          <option value="FAGAN_BRADLEY">FAGAN_BRADLEY</option>
+          <option value="TRUE_CHITRAPAKSHA">TRUE_CHITRAPAKSHA</option>
+        </select>
+      </div>
+      <div>
+        <label id="lbl-bhava" for="bhava">Bhava System</label>
+        <select id="bhava">
+          <option value="SRIPATI">SRIPATI</option>
+          <option value="EQUAL">EQUAL</option>
+          <option value="PLACIDUS">PLACIDUS</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label id="lbl-node" for="node">Node</label>
+        <select id="node">
+          <option value="MEAN">MEAN</option>
+          <option value="TRUE">TRUE</option>
+        </select>
+      </div>
+      <div>
+        <label id="lbl-year" for="year-length">Dasha Year</label>
+        <select id="year-length">
+          <option value="365.25">365.25</option>
+          <option value="365.2425">365.2425</option>
+          <option value="360">360</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label id="lbl-fold" for="fold">DST Fold</label>
+        <select id="fold">
+          <option value="">Auto</option>
+          <option value="first">first</option>
+          <option value="second">second</option>
+        </select>
+      </div>
+      <div class="chk-row" style="padding-top:22px;">
+        <input id="use-lmt" type="checkbox" />
+        <label id="lbl-lmt" for="use-lmt">Use LMT</label>
+      </div>
+    </div>
+    <label id="lbl-name" for="name">Name (Validation only, never stored)</label>
+    <input id="name" placeholder="Optional" />
+    <button id="btn-gen" type="button" onclick="computeAll()">Compute Kundali</button>
+    <div class="btn-row">
+      <button id="btn-pdf" class="secondary" type="button" onclick="downloadPdf()">Download PDF</button>
+      <button id="btn-print" class="secondary" type="button" onclick="window.print()">Print Chart</button>
+    </div>
+    <p id="status" class="muted" aria-live="polite"></p>
+    <div id="error-box" class="error-box" style="display:none;" role="alert"></div>
+  </aside>
+
+  <main class="card">
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" onclick="showTab('charts', this)" id="t-charts">Charts</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('planets', this)" id="t-planets">Planets &amp; Dasha</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('panchang', this)" id="t-panchang">Panchang &amp; Avakhada</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('uncertainty', this)" id="t-uncertainty">Time Uncertainty</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('kb', this)" id="t-kb">Knowledge Bank</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('forecast', this)" id="t-forecast">Forecast (1 yr)</button>
+    </div>
+
+    <section id="tab-charts">
+      <div class="tabs" role="tablist" aria-label="Chart Type">
+        <button class="tab active" role="tab" aria-selected="true" onclick="selectChart('D1', this)">D1</button>
+        <button class="tab" role="tab" aria-selected="false" onclick="selectChart('CHANDRA', this)">CHANDRA</button>
+        <button class="tab" role="tab" aria-selected="false" onclick="selectChart('D9', this)">D9</button>
+        <button class="tab" role="tab" aria-selected="false" onclick="selectChart('CHALIT', this)">CHALIT</button>
+      </div>
+      <div class="chart-grid">
+        <div>
+          <div id="svg-box" class="svg-box"></div>
+          <div id="chart-legend" class="legend"></div>
+        </div>
+        <div>
+          <h3 id="lbl-chart-table">House Data Table</h3>
+          <div id="chart-table"></div>
+          <div id="chalit-shifts" class="muted" style="margin-top:10px;"></div>
+        </div>
+      </div>
+      <p id="manifest-line" class="muted" style="margin-top:12px;"></p>
+    </section>
+
+    <section id="tab-planets" style="display:none;"></section>
+    <section id="tab-panchang" style="display:none;"></section>
+    <section id="tab-uncertainty" style="display:none;"></section>
+    <section id="tab-kb" style="display:none;"></section>
+    <section id="tab-forecast" style="display:none;"></section>
+  </main>
+</div>
+
+<script>
+const I18N = {
+  en: {
+    title: "Parashar Chakshu — Bilingual Kundali Engine",
+    place: "Place Search (Offline Gazetteer)",
+    local: "Birth Date & Time (Local)",
+    lat: "Latitude", lon: "Longitude", zone: "Timezone (IANA)",
+    ay: "Ayanamsa", bhava: "Bhava System", node: "Node", year: "Dasha Year",
+    fold: "DST Fold", lmt: "Use LMT", name: "Name (Validation only, never stored)",
+    gen: "Compute Kundali", pdf: "Download PDF", print: "Print Chart",
+    charts: "Charts", planets: "Planets & Dasha", panchang: "Panchang & Avakhada",
+    uncertainty: "Time Uncertainty", kb: "Knowledge Bank", forecast: "Forecast (1 yr)",
+    chartTable: "House Data Table", computing: "Computing...", ready: "Ready.",
+    legend: "<strong>As / ल</strong> Lagna &nbsp; <strong>(R)</strong> Retrograde &nbsp; <strong>(C)</strong> Combust &nbsp; <strong>H</strong> Whole-sign &nbsp; <strong>C</strong> Chalit &nbsp; <strong>1–12</strong> Rashi",
+    digitsOn: "Digits: ०-९", digitsOff: "Digits: 0-9"
+  },
+  hi: {
+    title: "पराशर चक्षु — द्विभाषी कुंडली इंजन",
+    place: "स्थान खोजें (ऑफ़लाइन गज़ेटियर)",
+    local: "जन्म तिथि और समय (स्थानीय)",
+    lat: "अक्षांश", lon: "देशांतर", zone: "समय क्षेत्र (IANA)",
+    ay: "अयनांश", bhava: "भाव प्रणाली", node: "राहु/केतु", year: "दशा वर्ष",
+    fold: "DST फ़ोल्ड", lmt: "स्थानीय माध्य समय (LMT)", name: "नाम (केवल सत्यापन, संग्रहित नहीं)",
+    gen: "कुंडली बनाएँ", pdf: "PDF डाउनलोड", print: "चार्ट प्रिंट",
+    charts: "कुंडली चक्र", planets: "ग्रह एवं दशा", panchang: "पंचांग एवं अवकहड़ा",
+    uncertainty: "समय अनिश्चितता", kb: "ज्ञान कोश (BPHS)", forecast: "गोचर पूर्वानुमान (1 वर्ष)",
+    chartTable: "भाव डेटा तालिका", computing: "गणना हो रही है...", ready: "तैयार।",
+    legend: "<strong>ल / As</strong> लग्न &nbsp; <strong>(R)</strong> वक्री &nbsp; <strong>(C)</strong> अस्त &nbsp; <strong>H</strong> राशि भाव &nbsp; <strong>C</strong> चलित भाव &nbsp; <strong>१–१२</strong> राशि",
+    digitsOn: "अंक: ०-९", digitsOff: "अंक: 0-9"
+  }
+};
+
+const RASHI_NAMES = {
+  en: ["", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
+  hi: ["", "मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"]
+};
+
+let LANG = "en", DEV_DIGITS = false, CHART = "D1";
+let DATA = null, KB = null, FORECAST = null, UNCERTAINTY = null;
+let SVGS = {}, PLACES_CACHE = [];
+let SELECTED_MD = 0, SELECTED_AD = 0;
+
+function esc(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function fmtDigits(v) {
+  const s = String(v ?? "");
+  return DEV_DIGITS ? s.replace(/[0-9]/g, d => "०१२३४५६७८९"[d]) : s;
+}
+
+function payload() {
+  const localVal = document.getElementById("local").value;
+  const foldVal = document.getElementById("fold").value;
+  return {
+    local: localVal.length === 16 ? localVal + ":00" : localVal,
+    latitude: parseFloat(document.getElementById("lat").value),
+    longitude: parseFloat(document.getElementById("lon").value),
+    zone: document.getElementById("zone").value || null,
+    fold: foldVal || null,
+    use_lmt: document.getElementById("use-lmt").checked,
+    ayanamsa: document.getElementById("ayanamsa").value,
+    bhava_system: document.getElementById("bhava").value,
+    node: document.getElementById("node").value,
+    year_length: document.getElementById("year-length").value,
+    name: document.getElementById("name").value || null
+  };
+}
+
+async function searchPlaces(q) {
+  const box = document.getElementById("place-list");
+  if (!q || q.length < 2) { box.style.display = "none"; return; }
+  const res = await fetch("/v1/places?q=" + encodeURIComponent(q));
+  if (!res.ok) { box.style.display = "none"; return; }
+  PLACES_CACHE = await res.json();
+  box.innerHTML = PLACES_CACHE.map((p, i) =>
+    `<div class="place-item" role="option" tabindex="0" onclick="pickPlace(${i})" onkeydown="if(event.key==='Enter')pickPlace(${i})">${esc(p.name)}, ${esc(p.region)} (${esc(p.country)})</div>`
+  ).join("");
+  box.style.display = PLACES_CACHE.length ? "block" : "none";
+}
+
+function pickPlace(idx) {
+  const p = PLACES_CACHE[idx];
+  if (!p) return;
+  document.getElementById("place-q").value = `${p.name}, ${p.country}`;
+  document.getElementById("lat").value = p.latitude;
+  document.getElementById("lon").value = p.longitude;
+  document.getElementById("zone").value = p.zone;
+  document.getElementById("place-list").style.display = "none";
+}
+
+function applyLabels() {
+  const t = I18N[LANG];
+  document.documentElement.lang = LANG;
+  document.getElementById("app-title").textContent = t.title;
+  document.getElementById("lbl-place").textContent = t.place;
+  document.getElementById("lbl-local").textContent = t.local;
+  document.getElementById("lbl-lat").textContent = t.lat;
+  document.getElementById("lbl-lon").textContent = t.lon;
+  document.getElementById("lbl-zone").textContent = t.zone;
+  document.getElementById("lbl-ay").textContent = t.ay;
+  document.getElementById("lbl-bhava").textContent = t.bhava;
+  document.getElementById("lbl-node").textContent = t.node;
+  document.getElementById("lbl-year").textContent = t.year;
+  document.getElementById("lbl-fold").textContent = t.fold;
+  document.getElementById("lbl-lmt").textContent = t.lmt;
+  document.getElementById("lbl-name").textContent = t.name;
+  document.getElementById("btn-gen").textContent = t.gen;
+  document.getElementById("btn-pdf").textContent = t.pdf;
+  document.getElementById("btn-print").textContent = t.print;
+  document.getElementById("t-charts").textContent = t.charts;
+  document.getElementById("t-planets").textContent = t.planets;
+  document.getElementById("t-panchang").textContent = t.panchang;
+  document.getElementById("t-uncertainty").textContent = t.uncertainty;
+  document.getElementById("t-kb").textContent = t.kb;
+  document.getElementById("t-forecast").textContent = t.forecast;
+  document.getElementById("lbl-chart-table").textContent = t.chartTable;
+  document.getElementById("chart-legend").innerHTML = t.legend;
+  const dBtn = document.getElementById("digit-btn");
+  dBtn.textContent = DEV_DIGITS ? t.digitsOn : t.digitsOff;
+  dBtn.setAttribute("aria-pressed", String(DEV_DIGITS));
+  document.getElementById("lang-btn").setAttribute("aria-pressed", String(LANG === "hi"));
+}
+
+function toggleLang() {
+  LANG = LANG === "en" ? "hi" : "en";
+  applyLabels();
+  renderAll(); // FR-710: switch language without recomputing
+}
+
+async function toggleDigits() {
+  DEV_DIGITS = !DEV_DIGITS;
+  applyLabels();
+  if (DATA) {
+    await ensureSvg(CHART, LANG, DEV_DIGITS);
+    renderAll();
+  }
+}
+
+function showTab(name, btn) {
+  for (const id of ["charts", "planets", "panchang", "uncertainty", "kb", "forecast"]) {
+    document.getElementById("tab-" + id).style.display = id === name ? "block" : "none";
+  }
+  btn.parentElement.querySelectorAll(".tab").forEach(b => {
+    b.classList.remove("active");
+    b.setAttribute("aria-selected", "false");
+  });
+  btn.classList.add("active");
+  btn.setAttribute("aria-selected", "true");
+}
+
+async function selectChart(kind, btn) {
+  CHART = kind;
+  btn.parentElement.querySelectorAll(".tab").forEach(b => {
+    b.classList.remove("active");
+    b.setAttribute("aria-selected", "false");
+  });
+  btn.classList.add("active");
+  btn.setAttribute("aria-selected", "true");
+  if (DATA) {
+    await ensureSvg(CHART, LANG, DEV_DIGITS);
+    renderChart();
+  }
+}
+
+async function ensureSvg(chart, lang, devDigits) {
+  const key = `${chart}_${lang}_${devDigits ? "dev" : "west"}`;
+  if (SVGS[key]) return SVGS[key];
+  const r = await fetch(`/v1/kundali/chart.svg?chart=${chart}&lang=${lang}&devanagari_digits=${devDigits}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload())
+  });
+  if (r.ok) SVGS[key] = await r.text();
+  return SVGS[key] || "";
+}
+
+function renderChart() {
+  if (!DATA) return;
+  const key = `${CHART}_${LANG}_${DEV_DIGITS ? "dev" : "west"}`;
+  document.getElementById("svg-box").innerHTML = SVGS[key] || "";
+  const cells = DATA.charts[CHART] || [];
+  const rows = cells.map(c => {
+    const rName = RASHI_NAMES[LANG][c.rashi] || c.rashi;
+    const pls = c.planets.length ? c.planets.join(", ") : "—";
+    const aria = `House ${c.house}, ${rName}, ${pls}`;
+    return `<tr tabindex="0" aria-label="${esc(aria)}"><td>H${fmtDigits(c.house)}</td><td>${fmtDigits(c.rashi)} (${esc(rName)})</td><td>${esc(pls)}</td></tr>`;
+  }).join("");
+  document.getElementById("chart-table").innerHTML =
+    `<table><thead><tr><th>House</th><th>Rashi</th><th>Bodies</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+  const shifts = DATA.chalit_shifts || [];
+  document.getElementById("chalit-shifts").innerHTML = shifts.length
+    ? `<strong>Chalit shifts:</strong> ` + shifts.map(s => `${esc(s.id)}: H${fmtDigits(s.house_whole)}→C${fmtDigits(s.house_chalit)}`).join(", ")
+    : "";
+
+  const cfg = DATA.manifest.config;
+  document.getElementById("manifest-line").textContent =
+    `Fingerprint: ${DATA.manifest.fingerprint.slice(0, 16)}... | Ayanamsa: ${cfg.ayanamsa} (${fmtDigits(cfg.ayanamsa_value)}°) | Bhava: ${cfg.bhava_system}`;
+}
+
+function renderDasha() {
+  if (!DATA) return;
+  const periods = DATA.dasha.periods || [];
+  const mds = periods.filter(r => r.level === 1);
+  const md = mds[SELECTED_MD] || mds[0];
+  const ads = md ? periods.filter(r => r.level === 2 && r.lords[0] === md.lords[0] && r.start >= md.start && r.end <= md.end) : [];
+  const ad = ads[SELECTED_AD] || ads[0];
+  const pds = ad ? periods.filter(r => r.level === 3 && r.lords[0] === ad.lords[0] && r.lords[1] === ad.lords[1] && r.start >= ad.start && r.end <= ad.end) : [];
+
+  const mdRows = mds.map((r, i) =>
+    `<tr class="clickable ${i === SELECTED_MD ? "selected" : ""}" tabindex="0" onclick="SELECTED_MD=${i};SELECTED_AD=0;renderDasha()" onkeydown="if(event.key==='Enter'){SELECTED_MD=${i};SELECTED_AD=0;renderDasha()}"><td>${esc(r.lords[0])}</td><td>${fmtDigits(r.start.slice(0, 10))}</td><td>${fmtDigits(r.end.slice(0, 10))}</td></tr>`
+  ).join("");
+  const adRows = ads.map((r, i) =>
+    `<tr class="clickable ${i === SELECTED_AD ? "selected" : ""}" tabindex="0" onclick="SELECTED_AD=${i};renderDasha()" onkeydown="if(event.key==='Enter'){SELECTED_AD=${i};renderDasha()}"><td>${esc(r.lords.join(" / "))}</td><td>${fmtDigits(r.start.slice(0, 10))}</td><td>${fmtDigits(r.end.slice(0, 10))}</td></tr>`
+  ).join("");
+  const pdRows = pds.map(r =>
+    `<tr><td>${esc(r.lords.join(" / "))}</td><td>${fmtDigits(r.start.slice(0, 10))}</td><td>${fmtDigits(r.end.slice(0, 10))}</td></tr>`
+  ).join("");
+
+  const nc = DATA.name_check
+    ? `<p><span class="badge ${DATA.name_check.matches ? "ok" : "warn"}">${DATA.name_check.matches ? "Name matches Naam-akshar" : "Name differs from Naam-akshar"}</span> (${esc(DATA.name_check.expected_syllable[LANG])})</p>`
+    : "";
+  const pRows = DATA.planets.map(p =>
+    `<tr><td>${esc(p.id)}</td><td>${esc(p.sign_name)}</td><td>${fmtDigits(p.degree)}</td><td>${esc(p.nakshatra_name)} (${fmtDigits(p.pada)})</td><td>H${fmtDigits(p.house_whole)} / C${fmtDigits(p.house_chalit)}</td><td>${esc(p.dignity)}${p.retrograde ? " (R)" : ""}${p.combust ? " (C)" : ""}</td></tr>`
+  ).join("");
+
+  document.getElementById("tab-planets").innerHTML =
+    nc +
+    `<table><thead><tr><th>Body</th><th>Sign</th><th>Deg</th><th>Nakshatra</th><th>House</th><th>Status</th></tr></thead><tbody>${pRows}</tbody></table>` +
+    `<h3>Vimshottari Mahadasha (${esc(DATA.dasha.birth_lord)}, bal ${fmtDigits(DATA.dasha.balance_years)}y)</h3>` +
+    `<p class="muted">Select a Mahadasha or Antardasha row to drill down.</p>` +
+    `<table><thead><tr><th>Lord</th><th>Start</th><th>End</th></tr></thead><tbody>${mdRows}</tbody></table>` +
+    (ads.length ? `<div class="dasha-sub"><h4>Antardasha (${esc(md.lords[0])})</h4><table><thead><tr><th>Lords</th><th>Start</th><th>End</th></tr></thead><tbody>${adRows}</tbody></table></div>` : "") +
+    (pds.length ? `<div class="dasha-sub"><h4>Pratyantardasha (${esc(ad.lords.join(" / "))})</h4><table><thead><tr><th>Lords</th><th>Start</th><th>End</th></tr></thead><tbody>${pdRows}</tbody></table></div>` : "");
+}
+
+function renderAll() {
+  if (!DATA) return;
+  renderChart();
+  renderDasha();
+
+  const pan = DATA.panchang, av = DATA.avakhada;
+  document.getElementById("tab-panchang").innerHTML =
+    `<p><b>Vara:</b> ${esc(pan.vara.name[LANG])} | <b>Tithi:</b> ${esc(pan.tithi.name[LANG])} | <b>Nakshatra:</b> ${esc(pan.nakshatra.name[LANG])} | <b>Yoga:</b> ${esc(pan.yoga.name[LANG])} | <b>Karana:</b> ${esc(pan.karana.name[LANG])}</p>` +
+    `<p><b>Naam Akshar:</b> ${esc(DATA.naam_akshar[LANG])}</p>` +
+    `<table><tbody>` +
+    `<tr><th>Rashi</th><td>${esc(av.rashi[LANG])}</td><th>Lord</th><td>${esc(av.rashi_lord[LANG])}</td></tr>` +
+    `<tr><th>Varna</th><td>${esc(av.varna[LANG])}</td><th>Vashya</th><td>${esc(av.vashya[LANG])}</td></tr>` +
+    `<tr><th>Yoni</th><td>${esc(av.yoni[LANG])}</td><th>Gana</th><td>${esc(av.gana[LANG])}</td></tr>` +
+    `<tr><th>Nadi</th><td>${esc(av.nadi[LANG])}</td><th>Tatva</th><td>${esc(av.tatva[LANG])}</td></tr>` +
+    `<tr><th>Paya</th><td>${esc(av.paya[LANG])}</td><th>Yunja</th><td>${esc(av.yunja[LANG])}</td></tr>` +
+    `</tbody></table>`;
+
+  if (UNCERTAINTY) {
+    const items = Object.entries(UNCERTAINTY.fields || {}).map(([k, v]) => {
+      const cls = v.status === "STABLE" ? "ok" : (v.status === "VARIABLE" ? "warn" : "err");
+      return `<tr><td>${esc(k)}</td><td><span class="badge ${cls}">${esc(v.status)}</span></td><td>${esc(JSON.stringify(v.values || v.value || ""))}</td></tr>`;
+    }).join("");
+    document.getElementById("tab-uncertainty").innerHTML =
+      `<p class="muted">Mode: ${esc(UNCERTAINTY.mode)} | Window: ±${fmtDigits(UNCERTAINTY.window_minutes)} min</p>` +
+      `<table><thead><tr><th>Field</th><th>Status</th><th>Values</th></tr></thead><tbody>${items}</tbody></table>`;
+  }
+
+  if (KB) {
+    document.getElementById("tab-kb").innerHTML =
+      `<p class="muted">KB Release: ${esc(KB.kb_release_hash.slice(0, 16))}... | School: ${esc(KB.school_precedence.join(" > "))}</p>` +
+      KB.statements.map(s => `<div class="rule-card"><span class="badge">${esc(s.rule_id)}</span><span class="badge">${esc(s.tier)}</span> ${esc(s.text[LANG])}</div>`).join("");
+  }
+
+  if (FORECAST) {
+    const evRows = FORECAST.events.slice(0, 40).map(e =>
+      `<tr><td>${fmtDigits(e.utc.slice(0, 16))}</td><td>${esc(e.body)}</td><td>${esc(e.type)}</td><td>${fmtDigits(e.sign || "")}</td><td>${fmtDigits(e.house_from_lagna || "")}</td></tr>`
+    ).join("");
+    document.getElementById("tab-forecast").innerHTML =
+      `<p class="muted">Events: ${fmtDigits(FORECAST.events.length)} | Sade Sati intervals: ${fmtDigits(FORECAST.sade_sati_intervals.length)} | Double transit windows: ${fmtDigits(FORECAST.double_transit_windows.length)}</p>` +
+      `<table><thead><tr><th>UTC</th><th>Body</th><th>Type</th><th>Sign</th><th>House</th></tr></thead><tbody>${evRows}</tbody></table>`;
+  }
+}
+
+async function computeAll() {
+  const st = document.getElementById("status");
+  const errBox = document.getElementById("error-box");
+  errBox.style.display = "none";
+  st.textContent = I18N[LANG].computing;
+  const body = JSON.stringify(payload());
+  const hdr = { "Content-Type": "application/json" };
+  try {
+    const [kRes, kbRes, fRes, uRes] = await Promise.all([
+      fetch("/v1/kundali", { method: "POST", headers: hdr, body }),
+      fetch("/v1/kundali/interpret", { method: "POST", headers: hdr, body }),
+      fetch("/v1/forecast", { method: "POST", headers: hdr, body }),
+      fetch("/v1/kundali/uncertainty?mode=APPROX&window_minutes=30", { method: "POST", headers: hdr, body }),
+    ]);
+    if (!kRes.ok) {
+      const errText = await kRes.text();
+      st.textContent = "";
+      errBox.textContent = errText;
+      errBox.style.display = "block";
+      return;
+    }
+    DATA = await kRes.json();
+    KB = kbRes.ok ? await kbRes.json() : null;
+    FORECAST = fRes.ok ? await fRes.json() : null;
+    UNCERTAINTY = uRes.ok ? await uRes.json() : null;
+    SVGS = {};
+    SELECTED_MD = 0;
+    SELECTED_AD = 0;
+    const charts = ["D1", "CHANDRA", "D9", "CHALIT"];
+    await Promise.all(charts.flatMap(ch => ["en", "hi"].map(l => ensureSvg(ch, l, DEV_DIGITS))));
+    st.textContent = I18N[LANG].ready;
+    renderAll();
+  } catch (err) {
+    st.textContent = "";
+    errBox.textContent = String(err);
+    errBox.style.display = "block";
+  }
+}
+
+async function downloadPdf() {
+  const res = await fetch("/v1/kundali/report.pdf", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload())
+  });
+  if (!res.ok) return;
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "kundali-report.pdf";
+  a.click();
+}
+
+applyLabels();
+computeAll();
+</script>
+</body>
+</html>
+"""

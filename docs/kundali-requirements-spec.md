@@ -96,7 +96,7 @@ Version 0.1 draft, 2026-12-03. No application code is in scope of this document.
 
 | ID | Requirement | Pri | Ver | Status |
 |---|---|---|---|---|
-| FR-101 | The system shall accept date (Gregorian, 1800-01-01 to 2100-12-31), local time HH:MM:SS, place, and time-certainty mode. | MUST | test | ASSUMED |
+| FR-101 | The system shall accept date (Gregorian, 1900-01-01 to 2100-12-31), local time HH:MM:SS, place, and time-certainty mode. | MUST | test | ASSUMED |
 | FR-102 | The system shall reject non-existent calendar dates, times outside 00:00:00-23:59:59 and leap-second input, returning a field-level error code with en and hi messages. | MUST | test | ASSUMED |
 | FR-103 | The system shall return up to 10 place candidates per query (name, admin hierarchy, country, latitude and longitude in WGS84 to 4 decimals; hi name where the gazetteer has one) and shall require explicit user selection. | MUST | test | ASSUMED |
 | FR-104 | The system shall accept manual latitude in [-90,90] and longitude in [-180,180] and reject values outside these ranges. | MUST | test | ASSUMED |
@@ -202,7 +202,7 @@ Version 0.1 draft, 2026-12-03. No application code is in scope of this document.
 | FR-513 | Each event shall carry: event ID, type, bodies, target, UTC instant (ISO-8601, 1 s), local instant with offset, house from Lagna and Moon, retrograde flag, uncertainty_s, fingerprint. | MUST | inspection | CONFIRMED |
 | FR-514 | uncertainty_s shall be the root-sum-square of solver tolerance, ephemeris error bound (NFR-104) and deltaT uncertainty (FR-114); in APPROX/UNKNOWN mode, natal-referenced events shall also carry an interval due to birth-time uncertainty. | MUST | test | ASSUMED |
 | FR-515 | The fingerprint shall be SHA-256 over the canonical serialization of input, config and component versions. | MUST | test | CONFIRMED |
-| FR-516 | The default scan window shall be 1 year from the as-of instant; windows up to 2 years run synchronously, up to 10 years as an asynchronous job; the window shall lie within 1800-2100. | MUST | test | ASSUMED |
+| FR-516 | The default scan window shall be 1 year from the as-of instant; windows up to 2 years run synchronously, up to 10 years as an asynchronous job; the window shall lie within 1900-2100. | MUST | test | ASSUMED |
 | FR-517 | The Forecast Engine shall emit facts only and shall produce no interpretive text. | MUST | inspection | CONFIRMED |
 
 ### 2f. Knowledge Bank (FR-6xx)
@@ -256,7 +256,7 @@ Version 0.1 draft, 2026-12-03. No application code is in scope of this document.
 
 | ID | Requirement | Pri | Ver | Status |
 |---|---|---|---|---|
-| NFR-101 | Apparent geocentric tropical longitudes of Sun, Moon, Mercury to Saturn for 1800-2100 shall be within 0.1 arcsec of the JPL DE441-based reference. Justification: the Moon moves about 0.55 arcsec/s, so 0.1 arcsec equals about 0.2 s, far below birth-time precision. | MUST | test | ASSUMED |
+| NFR-101 | Apparent geocentric tropical longitudes of Sun, Moon, Mercury to Saturn for 1900-2100 shall be within 0.1 arcsec of the JPL DE441-based reference. Justification: the Moon moves about 0.55 arcsec/s, so 0.1 arcsec equals about 0.2 s, far below birth-time precision. | MUST | test | ASSUMED |
 | NFR-102 | Mean node shall be within 0.01 arcsec and true node within 0.1 arcsec of the reference. | MUST | test | ASSUMED |
 | NFR-103 | Ayanamsa value shall be within 0.001 arcsec of the library reference for the same ID. | MUST | test | ASSUMED |
 | NFR-104 | Event-time error vs independent oracle (= longitude error / speed) shall not exceed: Moon ingress, Tithi, Nakshatra, Yoga, Karana transitions 2 s; Sun, Mercury, Venus, Mars 10 s; Jupiter 60 s; Saturn and nodes 120 s; stations 10 min (speed is near zero there). | MUST | test | ASSUMED |
@@ -389,7 +389,7 @@ All ACs are Priority MUST, Verification test, Status ASSUMED unless stated. Expe
 
 | ID | Covers | Test input | Expected | Tolerance | Oracle |
 |---|---|---|---|---|---|
-| AC-101 | FR-101, 102 | Accept: 2000-02-29, 2100-12-31 23:59:59. Reject: 1900-02-29, 2023-02-30, 1799-12-31, 2101-01-01, 24:00:00, 23:59:60 | Accept/reject as listed; en and hi error codes on rejects | exact | Python calendar rules |
+| AC-101 | FR-101, 102 | Accept: 2000-02-29, 2100-12-31 23:59:59. Reject: 1900-02-29, 2023-02-30, 1899-12-31, 2101-01-01, 24:00:00, 23:59:60 | Accept/reject as listed; en and hi error codes on rejects | exact | Python calendar rules |
 | AC-103 | FR-103, 104 | Query 'Jamshedpur'; manual lat 90.0001; lon -180 | At most 10 candidates incl. one near lat 22.80, lon 86.20; 90.0001 rejected; -180 accepted | 0.05 deg | GeoNames |
 | AC-105 | FR-105, 106 | Mumbai (19.0760, 72.8777), Kolkata (22.5726, 88.3639), Kathmandu (27.7172, 85.3240); Asia/Kolkata at 1943-06-01 12:00, 1960-06-01 12:00, 1900-06-01 12:00 | Zones Asia/Kolkata, Asia/Kolkata, Asia/Kathmandu; offsets per pinned tzdb (expected +06:30 war time, +05:30, and a pre-1906 non-IST offset) | 0 s | zdump on pinned tzdb |
 | AC-107 | FR-107 | Bombay (18.9667, 72.8333) on 1950-06-01 and 2000-06-01 | Caveat notice on first, none on second (list content per D-24) | exact | Curated list |
@@ -412,7 +412,7 @@ All ACs are Priority MUST, Verification test, Status ASSUMED unless stated. Expe
 | ID | Covers | Test input | Expected | Tolerance | Oracle |
 |---|---|---|---|---|---|
 | AC-301 | FR-301, 303 | Each ayanamsa; node default and TRUE | Name, ID, value recorded; default Lahiri and MEAN; fingerprint changes with any switch | 0.001 arcsec | Swiss Ephemeris |
-| AC-302 | FR-302; NFR-101..103 | 30 dates 1800-2100 (incl. 1900-01-01, 1947-08-15, 2000-01-01, 2026-12-03, 2100-12-31) x 10 bodies | Tropical longitudes match | 0.1 arcsec vs Horizons; 0.001 arcsec vs Swiss Ephemeris | Horizons, swetest |
+| AC-302 | FR-302; NFR-101..103 | 30 dates 1900-2100 (incl. 1900-01-01, 1947-08-15, 2000-01-01, 2026-12-03, 2100-12-31) x 10 bodies | Tropical longitudes match | 0.1 arcsec vs Horizons; 0.001 arcsec vs Swiss Ephemeris | Horizons, swetest |
 | AC-304 | FR-304, 307 | Mercury, Jupiter, Saturn retrograde windows; Rahu/Ketu | R flag iff Horizons speed < 0; Sun, Moon never R; Ketu = Rahu + 180 | 1e-9 deg | Horizons |
 | AC-305 | FR-305 | Mercury 13.9 and 14.1 deg from Sun (direct); 12.1 deg (retro); Venus retro 7.9 deg | Combust, not, not, combust | exact | Spec table |
 | AC-306 | FR-306 | Sun in Aries; Mars 0 deg Capricorn; Moon in Scorpio; planet at 1 deg Aries (D1 and D9 Aries) | Exalted, exalted, debilitated, Vargottama | exact | CR-7 |
@@ -560,4 +560,4 @@ All ACs are Priority MUST, Verification test, Status ASSUMED unless stated. Expe
 - Every FR appears in the traceability table with at least one AC; FR-410 and FR-802 to 805 are Phase 2 and are tested at the phase gate.
 - Items marked CONFIRMED are those derived from the brief's explicit module requirements; every default value, threshold and tolerance is ASSUMED or OPEN until signed off.
 - Expected numeric values from oracles are not invented here; they are captured as golden fixtures at M1. Named historical charts are a candidate list only, to be verified in Astro-Databank.
-- Known limits: the 1800-2100 range, geocentric default and 27-nakshatra Vimshottari are proposals pending D-12, D-19 and R-01.
+- Known limits: the 1900-2100 range, geocentric default and 27-nakshatra Vimshottari are proposals pending D-12, D-19 and R-01.

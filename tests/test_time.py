@@ -39,7 +39,7 @@ def test_ac105_kolkata_offsets():
 
 def test_range_guard():
     with pytest.raises(OutOfRange):
-        resolve_tzdb(datetime(1799, 12, 31), "Asia/Kolkata")
+        resolve_tzdb(datetime(1899, 12, 31), "Asia/Kolkata")
 
 
 def test_ac110_manual_and_lmt():

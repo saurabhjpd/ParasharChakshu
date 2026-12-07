@@ -45,9 +45,21 @@ def test_ayanamsa_lahiri_j2000(eph):
     assert eph.ayanamsa_value(2451545.0, CFG) < mean  # nutation in longitude is negative here
 
 
+def test_all_ayanamsas_supported(eph):
+    lahiri = eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="LAHIRI"))
+    raman = eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="RAMAN"))
+    kp = eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="KP"))
+    krish = eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="KRISHNAMURTI"))
+    fb = eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="FAGAN_BRADLEY"))
+    tc = eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="TRUE_CHITRAPAKSHA"))
+    assert kp == krish
+    assert raman < kp < lahiri < fb
+    assert abs(tc - lahiri) < 0.02
+
+
 def test_unsupported_ayanamsa_is_loud(eph):
     with pytest.raises(UnsupportedAyanamsa):
-        eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="RAMAN"))
+        eph.ayanamsa_value(2451545.0, EphemerisConfig(ayanamsa="UNKNOWN_AYANAMSA"))
 
 
 def test_j2000_tropical_plausibility(eph):
@@ -88,7 +100,7 @@ def test_retrograde_flags(eph):
 
 def test_range_guard_and_missing_kernel(eph, tmp_path):
     with pytest.raises(EphemerisRangeError):
-        eph.positions(jd(1850, 1, 1), CFG)
+        eph.positions(jd(1800, 1, 1), CFG)
     with pytest.raises(EphemerisMissing):
         SkyfieldEphemeris(tmp_path / "nope.bsp")
 
@@ -105,3 +117,9 @@ def test_determinism(eph):
     a = eph.positions(jd(2026, 12, 3), CFG)
     b = eph.positions(jd(2026, 12, 3), CFG)
     assert a == b  # NFR-201 for identical input/config in one process
+
+
+def test_delta_t_uncertainty_is_monotone_after_2026(eph):
+    now = eph.delta_t_uncertainty(2461000.0)  # about 2026
+    later = eph.delta_t_uncertainty(2469000.0)  # about 2048
+    assert now == 0.1 and later > 2.5 and eph.delta_t_uncertainty(2435000.0) == 0.7

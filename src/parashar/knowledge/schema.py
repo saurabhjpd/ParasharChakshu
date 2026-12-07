@@ -27,13 +27,14 @@ REQUIRED_PROVENANCE = (
 )
 RULE_ID_RE = re.compile(r"^R-[A-Z0-9]+-[0-9]{4}$")
 
-# Seed deny/absolute lists. Final content is OPEN (risk R-03, decision owner: Legal + Astro SME).
+# Denylist & absolute-wording patterns (risk R-03, BPHS-primary curation policy).
 ABSOLUTE_PATTERNS = (
     r"\bwill definitely\b",
     r"\bcertainly will\b",
     r"\bguaranteed?\b",
     r"\bis sure to\b",
     r"\bwithout fail\b",
+    r"\b100%\b",
     r"\bनिश्चित रूप से होगा\b",
     r"\bपक्का\b",
 )
@@ -41,18 +42,24 @@ DENYLIST_PATTERNS = (
     r"\bdeath\b",
     r"\bdie\b",
     r"\bdies\b",
+    r"\bfatal\b",
+    r"\bsuicide\b",
     r"\blifespan\b",
     r"\bcancer\b",
     r"\bdiagnos",
     r"\bdisease\b",
+    r"\bcure\b",
     r"\bpregnan",
     r"\blawsuit\b",
     r"\bprosecut",
+    r"\blottery\b",
+    r"\bjackpot\b",
     r"मृत्यु",
     r"कैंसर",
     r"बीमारी",
     r"गर्भ",
     r"आयु",
+    r"लॉटरी",
 )
 
 

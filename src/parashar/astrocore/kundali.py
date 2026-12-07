@@ -13,7 +13,12 @@ from fractions import Fraction
 from typing import Any
 
 from parashar.astrocore.avakhada import avakhada
-from parashar.astrocore.bhava import build_chalit, chalit_house, sripati_madhyas
+from parashar.astrocore.bhava import (
+    BhavaSystem,
+    build_chalit_from_starts,
+    chalit_house_from_starts,
+    resolve_bhava,
+)
 from parashar.astrocore.charts import Chart, build_chandra, build_d1, build_d9
 from parashar.astrocore.dasha import (
     YEAR_DAYS_360,
@@ -59,6 +64,7 @@ class BirthInput:
     manual_offset_seconds: int | None = None
     use_lmt: bool = False
     year_length: str = "365.25"  # decision D-04
+    bhava_system: BhavaSystem = "SRIPATI"  # decision D-03 / FR-308
 
 
 @dataclass(frozen=True)
@@ -103,6 +109,7 @@ def compute_kundali(
     eph: EphemerisPort,
     config: EphemerisConfig | None = None,
     versions: dict[str, str] | None = None,
+    include_panchang: bool = True,
 ) -> Kundali:
     cfg = config or EphemerisConfig()
     if inp.year_length not in YEAR_LENGTHS:
@@ -112,9 +119,12 @@ def compute_kundali(
     jd_ut = float(jd_exact)
 
     positions = {p.body: p for p in eph.positions(jd_ut, cfg)}
+    ay_val = eph.ayanamsa_value(jd_ut, cfg)
     asc_lon = eph.ascendant(jd_ut, inp.latitude, inp.longitude, cfg)
     mc_lon = eph.midheaven(jd_ut, inp.longitude, cfg)
-    madhyas = sripati_madhyas(asc_lon, mc_lon)
+    madhyas, starts, bhava_fallback = resolve_bhava(
+        inp.bhava_system, asc_lon, mc_lon, inp.latitude, ay_val
+    )
     sun_lon = positions["SU"].longitude
 
     planets: list[dict[str, Any]] = []
@@ -138,7 +148,7 @@ def compute_kundali(
                 "dignity": m.dignity,
                 "vargottama": m.vargottama,
                 "house_whole": (place.sign - classify(asc_lon).sign) % 12 + 1,
-                "house_chalit": chalit_house(p.longitude, madhyas),
+                "house_chalit": chalit_house_from_starts(p.longitude, starts),
             }
         )
     asc_place = classify(asc_lon)
@@ -156,7 +166,7 @@ def compute_kundali(
         "D1": build_d1(asc_lon, lons),
         "CHANDRA": build_chandra(lons),
         "D9": build_d9(asc_lon, lons),
-        "CHALIT": build_chalit(madhyas, {**lons, "AS": asc_lon}),
+        "CHALIT": build_chalit_from_starts(madhyas, starts, {**lons, "AS": asc_lon}),
     }
     dasha = build_dasha(lons["MO"], YEAR_LENGTHS[inp.year_length])
 
@@ -177,13 +187,17 @@ def compute_kundali(
             "offset_source": resolved.source,
             "jd_ut": format_jd(jd_exact),
             "delta_t_seconds": _fmt(eph.delta_t(jd_ut), 3),
+            "delta_t_uncertainty_seconds": _fmt(eph.delta_t_uncertainty(jd_ut), 3),
         },
         "config": {
             "ayanamsa": cfg.ayanamsa,
-            "ayanamsa_value": _fmt(eph.ayanamsa_value(jd_ut, cfg)),
+            "ayanamsa_id": f"SKYFIELD_{'KRISHNAMURTI' if cfg.ayanamsa == 'KP' else cfg.ayanamsa}",
+            "ayanamsa_value": _fmt(ay_val),
             "ayanamsa_includes_nutation": cfg.ayanamsa_includes_nutation,
             "node": cfg.node,
             "house_system_d1": "WHOLE_SIGN",
+            "bhava_system": inp.bhava_system,
+            "bhava_fallback": bhava_fallback,
             "dasha_year_days": inp.year_length,
         },
         "versions": {
@@ -195,8 +209,10 @@ def compute_kundali(
     manifest = {**manifest_core, "fingerprint": fingerprint(manifest_core)}
     moon = classify(lons["MO"])
     en, hi = syllable_for(moon.nakshatra, moon.pada)
-    panchang = compute_panchang(
-        eph, cfg, jd_ut, inp.latitude, inp.longitude, int(resolved.offset_seconds)
+    panchang = (
+        compute_panchang(eph, cfg, jd_ut, inp.latitude, inp.longitude, int(resolved.offset_seconds))
+        if include_panchang
+        else {}
     )
     return Kundali(
         manifest,

@@ -86,7 +86,10 @@ def test_api_roundtrip_and_errors(eph):
     assert c.post("/v1/kundali", json=dict(amb, fold="second")).status_code == 200
     assert c.post("/v1/kundali", json=dict(body, latitude=91)).status_code == 422
     assert c.post("/v1/kundali", json=dict(body, local="1850-01-01T00:00:00")).status_code == 422
-    r = c.post("/v1/kundali", json=dict(body, ayanamsa="RAMAN"))
+    r = c.post("/v1/kundali", json=dict(body, ayanamsa="UNKNOWN_AYANAMSA"))
     assert r.json()["detail"]["code"] == "AYANAMSA_UNSUPPORTED"
+    raman = c.post("/v1/kundali", json=dict(body, ayanamsa="RAMAN"))
+    assert raman.status_code == 200
+    assert raman.json()["manifest"]["config"]["ayanamsa_id"] == "SKYFIELD_RAMAN"
     aware = dict(body, local="1990-05-15T10:30:00+05:30")
     assert c.post("/v1/kundali", json=aware).status_code == 422

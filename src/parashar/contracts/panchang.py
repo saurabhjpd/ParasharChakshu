@@ -209,3 +209,41 @@ YONI = (
     "Gau",
     "Gaja",
 )
+PAYA_HI = {
+    "Swarna": "स्वर्ण",
+    "Rajata": "रजत",
+    "Tamra": "ताम्र",
+    "Loha": "लोह",
+}
+# Nakshatra Paya (1..27, ASSUMED pending Astro SME review)
+PAYA = (
+    "Swarna",
+    "Swarna",
+    "Rajata",
+    "Rajata",
+    "Rajata",
+    "Tamra",
+    "Tamra",
+    "Tamra",
+    "Loha",
+    "Loha",
+    "Swarna",
+    "Swarna",
+    "Rajata",
+    "Rajata",
+    "Rajata",
+    "Tamra",
+    "Tamra",
+    "Tamra",
+    "Loha",
+    "Loha",
+    "Swarna",
+    "Swarna",
+    "Rajata",
+    "Rajata",
+    "Rajata",
+    "Tamra",
+    "Tamra",
+)
+YUNJA_HI = {"Adi": "आदि", "Madhya": "मध्य", "Antya": "अन्त्य"}
+YUNJA = (*(("Adi",) * 9), *(("Madhya",) * 9), *(("Antya",) * 9))
