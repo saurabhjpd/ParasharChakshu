@@ -3,9 +3,21 @@
     "id": "R-SYN-0001",
     "condition": {
       "all": [
-        {"op": "eq", "key": "yoga.gajakesari.qualified", "value": true},
-        {"op": "gte", "key": "yoga.gajakesari.strength", "value": 0.65},
-        {"op": "gte", "key": "graha.me.combust.severity", "value": 0.50}
+        {
+          "op": "eq",
+          "key": "yoga.gajakesari.qualified",
+          "value": true
+        },
+        {
+          "op": "gte",
+          "key": "yoga.gajakesari.strength",
+          "value": 0.65
+        },
+        {
+          "op": "gte",
+          "key": "graha.me.combust.severity",
+          "value": 0.50
+        }
       ]
     },
     "slots": [],
@@ -17,7 +29,10 @@
     "tier": "B",
     "conflict_group": "intellect.capacity_vs_expression",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["JUPITER_MOON_YOGA", "MERCURY_COMBUSTION"],
+    "evidence_families": [
+      "JUPITER_MOON_YOGA",
+      "MERCURY_COMBUSTION"
+    ],
     "provenance": {
       "source_text": "BPHS & Phaladeepika",
       "reference": "BPHS Gajakesari Yoga; Phaladeepika Ch. 6; BPHS Combustion",
@@ -33,8 +48,16 @@
     "id": "R-SYN-0002",
     "condition": {
       "all": [
-        {"op": "gte", "key": "varga_strength.d24.graha.ju", "value": 0.75},
-        {"op": "eq", "key": "graha.me.combust.state", "value": "YES"}
+        {
+          "op": "gte",
+          "key": "varga_strength.d24.graha.ju",
+          "value": 0.75
+        },
+        {
+          "op": "eq",
+          "key": "graha.me.combust.state",
+          "value": "YES"
+        }
       ]
     },
     "slots": [],
@@ -46,7 +69,10 @@
     "tier": "B",
     "conflict_group": "education.capacity_vs_expression",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["D24_JUPITER", "MERCURY_COMBUSTION"],
+    "evidence_families": [
+      "D24_JUPITER",
+      "MERCURY_COMBUSTION"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Chaturvimshamsha (D24) & Mercury Significations",
@@ -62,8 +88,20 @@
     "id": "R-SYN-0003",
     "condition": {
       "all": [
-        {"op": "in", "key": "lord_in_house.10.dignity", "value": ["OWN", "EXALTED", "MOOLATRIKONA"]},
-        {"op": "eq", "key": "kartari.house.10.papa.formed", "value": true}
+        {
+          "op": "in",
+          "key": "lord_in_house.10.dignity",
+          "value": [
+            "OWN",
+            "EXALTED",
+            "MOOLATRIKONA"
+          ]
+        },
+        {
+          "op": "eq",
+          "key": "kartari.house.10.papa.formed",
+          "value": true
+        }
       ]
     },
     "slots": [],
@@ -75,7 +113,10 @@
     "tier": "B",
     "conflict_group": "career.strength_vs_pressure",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["H10_LORD_DIGNITY", "H10_PAPAKARTARI"],
+    "evidence_families": [
+      "H10_LORD_DIGNITY",
+      "H10_PAPAKARTARI"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Bhava Considerations & Kartari Yoga",
@@ -91,9 +132,21 @@
     "id": "R-SYN-0004",
     "condition": {
       "all": [
-        {"op": "eq", "key": "graha.sa.motion.state", "value": "RETROGRADE"},
-        {"op": "gte", "key": "graha.sa.shadbala.ratio", "value": 1.0},
-        {"op": "gte", "key": "varga_strength.d10.graha.sa", "value": 0.75}
+        {
+          "op": "eq",
+          "key": "graha.sa.motion.state",
+          "value": "RETROGRADE"
+        },
+        {
+          "op": "gte",
+          "key": "graha.sa.shadbala.ratio",
+          "value": 1.0
+        },
+        {
+          "op": "gte",
+          "key": "varga_strength.d10.graha.sa",
+          "value": 0.75
+        }
       ]
     },
     "slots": [],
@@ -105,7 +158,10 @@
     "tier": "C",
     "conflict_group": "career.working_style",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["SATURN_CHESTA_BALA", "D10_SATURN"],
+    "evidence_families": [
+      "SATURN_CHESTA_BALA",
+      "D10_SATURN"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Cheshta Bala & Dashamsha (D10)",
@@ -121,9 +177,21 @@
     "id": "R-SYN-0005",
     "condition": {
       "all": [
-        {"op": "eq", "key": "graha.me.dignity", "value": "DEBILITATED"},
-        {"op": "eq", "key": "neecha_bhanga.me.formed", "value": true},
-        {"op": "gte", "key": "graha.me.combust.severity", "value": 0.50}
+        {
+          "op": "eq",
+          "key": "graha.me.dignity",
+          "value": "DEBILITATED"
+        },
+        {
+          "op": "eq",
+          "key": "neecha_bhanga.me.formed",
+          "value": true
+        },
+        {
+          "op": "gte",
+          "key": "graha.me.combust.severity",
+          "value": 0.50
+        }
       ]
     },
     "slots": [],
@@ -135,7 +203,10 @@
     "tier": "B",
     "conflict_group": "mercury.debility_vs_cancellation",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["MERCURY_NEECHA_BHANGA", "MERCURY_COMBUSTION"],
+    "evidence_families": [
+      "MERCURY_NEECHA_BHANGA",
+      "MERCURY_COMBUSTION"
+    ],
     "provenance": {
       "source_text": "Phaladeepika & Jataka Parijata",
       "reference": "Phaladeepika Ch. 7 Neecha Bhanga; BPHS Combustion",
@@ -151,8 +222,16 @@
     "id": "R-SYN-0006",
     "condition": {
       "all": [
-        {"op": "contains", "key": "house.7.rashi_occupants", "value": "RA"},
-        {"op": "gte", "key": "graha.ra.dispositor_strength", "value": 0.70}
+        {
+          "op": "contains",
+          "key": "house.7.rashi_occupants",
+          "value": "RA"
+        },
+        {
+          "op": "gte",
+          "key": "graha.ra.dispositor_strength",
+          "value": 0.70
+        }
       ]
     },
     "slots": [],
@@ -164,7 +243,10 @@
     "tier": "C",
     "conflict_group": "marriage.nodal_influence",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["H7_RAHU", "RAHU_DISPOSITOR"],
+    "evidence_families": [
+      "H7_RAHU",
+      "RAHU_DISPOSITOR"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Rahu/Ketu Dispositor & 7th Bhava",
@@ -180,8 +262,16 @@
     "id": "R-SYN-0007",
     "condition": {
       "all": [
-        {"op": "gte", "key": "house.10.sav", "value": 30},
-        {"op": "gte", "key": "confidence.birth_time", "value": 0.80}
+        {
+          "op": "gte",
+          "key": "house.10.sav",
+          "value": 30
+        },
+        {
+          "op": "gte",
+          "key": "confidence.birth_time",
+          "value": 0.80
+        }
       ]
     },
     "slots": [],
@@ -193,7 +283,9 @@
     "tier": "A",
     "conflict_group": "career.sav_support",
     "conflict_resolution": "COEXIST",
-    "evidence_families": ["H10_SAV"],
+    "evidence_families": [
+      "H10_SAV"
+    ],
     "provenance": {
       "source_text": "Brihat Parashara Hora Shastra",
       "reference": "BPHS Ashtakavarga (Ch. 66-72)",
