@@ -291,5 +291,65 @@
       "review_date": "2026-12-07",
       "rule_version": "1.0.0"
     }
+  },
+  {
+    "id": "R-BPHS-0015",
+    "condition": {"key": "yoga.gajakesari", "op": "eq", "value": true},
+    "slots": ["jupiter.house"],
+    "templates": {
+      "en": "Gajakesari Yoga with Jupiter in house {jupiter.house} supports reputation, wisdom, and steady generosity.",
+      "hi": "भाव {jupiter.house} में गुरु के साथ गजकेसरी योग प्रतिष्ठा, विवेक और उदारता की प्रवृत्ति को बल देता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Yoga Adhyaya",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0016",
+    "condition": {"key": "yoga.budhaditya", "op": "eq", "value": true},
+    "slots": ["sun.house"],
+    "templates": {
+      "en": "Budhaditya Yoga in house {sun.house} tends to sharpen analytical intelligence and expressive clarity.",
+      "hi": "भाव {sun.house} में बुधादित्य योग तीक्ष्ण बुद्धि, विश्लेषण क्षमता और स्पष्ट वाक्-शक्ति की प्रवृत्ति दर्शाता है।"
+    },
+    "language_class": "TENDENCY",
+    "tier": "B",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 36, Yoga Adhyaya",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
+  },
+  {
+    "id": "R-BPHS-0017",
+    "condition": {"key": "sav.lagna_bindus", "op": "gte", "value": 28},
+    "slots": ["sav.lagna_bindus"],
+    "templates": {
+      "en": "Sarvashtakavarga strength of {sav.lagna_bindus} bindus in the Lagna sign supports vitality and resilience.",
+      "hi": "लग्न राशि में सर्वाष्टकवर्ग के {sav.lagna_bindus} बिंदु शारीरिक बल, आत्मविश्वास और सहनशीलता के सूचक हैं।"
+    },
+    "language_class": "DIRECTIONAL",
+    "tier": "A",
+    "provenance": {
+      "source_text": "Brihat Parashara Hora Shastra",
+      "reference": "Ch. 66, Ashtakavarga",
+      "edition": "Ranjan / Santhanam",
+      "school": "BPHS",
+      "curator": "ParasharChakshu",
+      "review_date": "2026-12-07",
+      "rule_version": "1.0.0"
+    }
   }
 ]

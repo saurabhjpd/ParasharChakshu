@@ -18,6 +18,8 @@ from pydantic import BaseModel, Field, field_validator
 from parashar.api.pdf import render_kundali_pdf
 from parashar.api.render import render_svg
 from parashar.api.ui import UI_HTML
+from parashar.astrocore.charts import build_varga
+from parashar.astrocore.dasha import YEAR_DAYS_365_25, build_yogini_dasha
 from parashar.astrocore.forecast import forecast_report
 from parashar.astrocore.kundali import (
     BirthInput,
@@ -26,7 +28,17 @@ from parashar.astrocore.kundali import (
     dasha_rows,
 )
 from parashar.astrocore.naamakshar import name_matches
+from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
 from parashar.astrocore.sensitivity import analyze_uncertainty
+from parashar.astrocore.strength import (
+    GRAHAS_7,
+    ashtakavarga,
+    avasthas,
+    functional_nature,
+    panchadha_maitri,
+    shadbala_summary,
+)
+from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
@@ -276,7 +288,13 @@ def create_app(
     @app.post("/v1/kundali/interpret")
     def interpret(req: BirthRequest) -> dict[str, Any]:
         k = run(req)
-        facts = facts_from_chart_data(k.lagna, k.planets, k.dasha.birth_lord)
+        asc_sign = int(k.lagna["sign"])
+        psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+        yogas = detect_yogas(k.planets, asc_sign)
+        av_ak = ashtakavarga(asc_sign, psigns)
+        facts = facts_from_chart_data(
+            k.lagna, k.planets, k.dasha.birth_lord, yogas=yogas, sav=av_ak["sav"]
+        )
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
         return {
             "kb_release_hash": kb_hash,
@@ -311,7 +329,13 @@ def create_app(
             ) from exc
         k = run(req)
         data = _serialize_kundali(k, req.name)
-        facts = facts_from_chart_data(k.lagna, k.planets, k.dasha.birth_lord)
+        asc_sign = int(k.lagna["sign"])
+        psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+        yogas = detect_yogas(k.planets, asc_sign)
+        av_ak = ashtakavarga(asc_sign, psigns)
+        facts = facts_from_chart_data(
+            k.lagna, k.planets, k.dasha.birth_lord, yogas=yogas, sav=av_ak["sav"]
+        )
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
         stmts = [{"rule_id": s.rule_id, "tier": s.tier, "text": s.text} for s in ev.statements]
         pdf_bytes = render_kundali_pdf(
@@ -327,6 +351,46 @@ def create_app(
             media_type="application/pdf",
             headers={"Content-Disposition": 'attachment; filename="kundali-report.pdf"'},
         )
+
+    @app.post("/v1/kundali/analysis")
+    def predictive_analysis(req: BirthRequest) -> dict[str, Any]:
+        k = run(req)
+        asc_lon = float(k.lagna["longitude"])
+        asc_sign = int(k.lagna["sign"])
+        plons = {p["id"]: float(p["longitude"]) for p in k.planets}
+        psigns7 = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+        vargas = {
+            f"D{d}": [
+                {"house": c.house, "rashi": c.rashi, "planets": list(c.planets)}
+                for c in build_varga(d, asc_lon, plons).cells
+            ]
+            for d in (2, 3, 4, 7, 10, 12, 24, 60)
+        }
+        av_map = {
+            p["id"]: avasthas(int(p["sign"]), float(p["longitude"]) % 30.0, p["dignity"])
+            for p in k.planets
+            if p["id"] in GRAHAS_7
+        }
+        su_lon = plons["SU"]
+        tithi_n = int(k.panchang["tithi"]["number"])
+        return {
+            "vargas": vargas,
+            "ashtakavarga": ashtakavarga(asc_sign, psigns7),
+            "panchadha_maitri": panchadha_maitri(psigns7),
+            "functional_nature": functional_nature(asc_sign),
+            "avasthas": av_map,
+            "shadbala": shadbala_summary(k.planets, asc_sign),
+            "yogas": detect_yogas(k.planets, asc_sign),
+            "doshas": detect_doshas(k.planets, asc_sign),
+            "jaimini": jaimini_summary(k.planets, asc_sign),
+            "yogini_dasha": build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
+            "samvat_masa": samvat_and_masa(su_lon, tithi_n, req.local.year, req.local.month),
+            "muhurta": daily_muhurta(
+                k.panchang["vara"].get("sunrise_utc"),
+                k.panchang.get("sunset_utc"),
+                req.local.weekday(),
+            ),
+        }
 
     def _run_forecast(req: ForecastRequest) -> dict[str, Any]:
         k = run(req)

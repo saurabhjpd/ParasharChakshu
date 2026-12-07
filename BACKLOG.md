@@ -45,3 +45,10 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - DONE: FastAPI app: `POST /v1/kundali`, `POST /v1/kundali/chart.svg`, `POST /v1/kundali/uncertainty`, `POST /v1/kundali/interpret`, `POST /v1/kundali/report.pdf`, `POST /v1/forecast`, `POST /v1/forecast/jobs`; typed 422 errors (NFR-604, FR-108, FR-109)
 - DONE: OpenAPI contract tests (`test_api_m2.py`), sliding-window rate limiting (NFR-413), PII-free request logging (NFR-406)
 - DONE: offline deterministic city/place gazetteer `GET /v1/places` (D-10, FR-103), bilingual EN/HI UI (`GET /`) with instant language toggle without recompute (FR-710), PDF export (FR-707, FR-708)
+
+## Lane 8: Predictive Jyotish (M3)
+- DONE: Shodashvarga divisional charts D2, D3, D4, D7, D10, D12, D24, D60 (FR-901)
+- DONE: Panchadha Maitri, Lagna functional nature, Baladi/Jagradadi Avasthas, Ashtakavarga (BAV/SAV 337 bindus), Shadbala (FR-902..906)
+- DONE: Classical Yogas, Manglik/Kaal Sarpa/Graha Yuddha Doshas, Jaimini Chara Karakas/AL/UL (FR-907, FR-908, FR-911)
+- DONE: Sookshma & Yogini Dasha, Gochara Vedha/Tara/Chandrabala, Vikram/Shaka Samvat, Masa, Rahukaal/Abhijit Muhurta (FR-909, FR-910, FR-912)
+- DONE: Expanded BPHS Knowledge Bank (Yogas, SAV) + API `POST /v1/kundali/analysis` (FR-913)

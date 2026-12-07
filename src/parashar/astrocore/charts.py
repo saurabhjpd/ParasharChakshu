@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from parashar.astrocore.positions import classify
-from parashar.astrocore.vargas import navamsa_sign, whole_sign_house
+from parashar.astrocore.vargas import navamsa_sign, varga_sign, whole_sign_house
 
 
 @dataclass(frozen=True)
@@ -50,3 +50,11 @@ def build_d9(asc_lon: float, planet_lons: dict[str, float]) -> Chart:
     signs = {p: navamsa_sign(lon) for p, lon in planet_lons.items()}
     signs["AS"] = lagna
     return _build("D9", lagna, signs)
+
+
+def build_varga(division: int, asc_lon: float, planet_lons: dict[str, float]) -> Chart:
+    """Build any Shodashvarga chart (D2, D3, D4, D7, D9, D10, D12, D24, D60)."""
+    lagna = varga_sign(asc_lon, division)
+    signs = {p: varga_sign(lon, division) for p, lon in planet_lons.items()}
+    signs["AS"] = lagna
+    return _build(f"D{division}", lagna, signs)

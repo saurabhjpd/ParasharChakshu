@@ -1,4 +1,4 @@
-"""Navamsa (D9) per FR-353 and whole-sign house mapping (FR-351, FR-352, FR-502)."""
+"""Parashari Shodashvarga divisional sign mappings (FR-351..353, FR-901) and whole-sign houses."""
 
 from __future__ import annotations
 
@@ -12,11 +12,52 @@ _START_BY_SIGN_MOD4 = {0: 0, 1: 9, 2: 6, 3: 3}
 
 
 def navamsa_sign(longitude: float) -> int:
-    """Navamsa sign (1..12) for a sidereal longitude."""
+    """Navamsa (D9) sign (1..12) for a sidereal longitude."""
     lon = normalize(longitude)
     sign_idx = int(lon // SIGN_SPAN)
     part = int((lon - sign_idx * SIGN_SPAN) // PADA_SPAN)
     return (_START_BY_SIGN_MOD4[sign_idx % 4] + part) % 12 + 1
+
+
+def varga_sign(longitude: float, division: int) -> int:
+    """Compute Parashari divisional sign (1..12) for D1, D2, D3, D4, D7, D9, D10, D12, D24, D60."""
+    lon = normalize(longitude)
+    sign_idx = int(lon // SIGN_SPAN)
+    deg = lon - sign_idx * SIGN_SPAN
+    is_odd = sign_idx % 2 == 0  # sign 1 (Mesha) has sign_idx=0
+
+    if division == 1:
+        return sign_idx + 1
+    if division == 2:  # Hora: Sun (Simha=5) / Moon (Karka=4)
+        first_half = deg < 15.0
+        return (5 if first_half else 4) if is_odd else (4 if first_half else 5)
+    if division == 3:  # Drekkana: 1st, 5th, 9th
+        part = min(2, int(deg // 10.0))
+        return (sign_idx + part * 4) % 12 + 1
+    if division == 4:  # Chaturthamsa: 1st, 4th, 7th, 10th
+        part = min(3, int(deg // 7.5))
+        return (sign_idx + part * 3) % 12 + 1
+    if division == 7:  # Saptamsa: odd from same, even from 7th
+        part = min(6, int(deg * 7.0 / 30.0))
+        start = sign_idx if is_odd else (sign_idx + 6) % 12
+        return (start + part) % 12 + 1
+    if division == 9:
+        return navamsa_sign(longitude)
+    if division == 10:  # Dasamsa: odd from same, even from 9th
+        part = min(9, int(deg // 3.0))
+        start = sign_idx if is_odd else (sign_idx + 8) % 12
+        return (start + part) % 12 + 1
+    if division == 12:  # Dwadasamsa
+        part = min(11, int(deg // 2.5))
+        return (sign_idx + part) % 12 + 1
+    if division == 24:  # Chaturvimshamsa: odd from Simha (4), even from Karka (3)
+        part = min(23, int(deg // 1.25))
+        start = 4 if is_odd else 3
+        return (start + part) % 12 + 1
+    if division == 60:  # Shashtiamsa
+        part = min(59, int(deg // 0.5))
+        return (sign_idx + part) % 12 + 1
+    raise ValueError(f"unsupported varga division: D{division}")
 
 
 def whole_sign_house(sign: int, lagna_sign: int) -> int:
@@ -29,4 +70,4 @@ def is_vargottama(longitude: float) -> bool:
     return int(lon // SIGN_SPAN) + 1 == navamsa_sign(longitude)
 
 
-__all__ = ["Fraction", "is_vargottama", "navamsa_sign", "whole_sign_house"]
+__all__ = ["Fraction", "is_vargottama", "navamsa_sign", "varga_sign", "whole_sign_house"]

@@ -41,6 +41,9 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("rahu.house", "house"),
         FactSpec("ketu.house", "house"),
         FactSpec("dasha.maha_lord", "planet"),
+        FactSpec("yoga.gajakesari", "bool"),
+        FactSpec("yoga.budhaditya", "bool"),
+        FactSpec("sav.lagna_bindus", "int"),
     ]
 )
 
@@ -74,6 +77,8 @@ def facts_from_chart_data(
     lagna: dict[str, Any],
     planets: list[dict[str, Any]],
     birth_dasha_lord: str,
+    yogas: list[dict[str, Any]] | None = None,
+    sav: list[int] | None = None,
 ) -> dict[str, Fact]:
     """Build grounded Fact map from serialized Kundali dicts (keeps L2/L3 decoupled)."""
     facts: dict[str, Fact] = {
@@ -81,6 +86,12 @@ def facts_from_chart_data(
         "lagna.nakshatra": Fact(lagna["nakshatra"], STABLE),
         "dasha.maha_lord": Fact(birth_dasha_lord, STABLE),
     }
+    if yogas is not None:
+        yoga_ids = {y["id"] for y in yogas}
+        facts["yoga.gajakesari"] = Fact("GAJAKESARI" in yoga_ids, STABLE)
+        facts["yoga.budhaditya"] = Fact("BUDHADITYA" in yoga_ids, STABLE)
+    if sav is not None:
+        facts["sav.lagna_bindus"] = Fact(sav[int(lagna["sign"]) - 1], STABLE)
     for p in planets:
         prefix = _BODY_KEY.get(p["id"])
         if not prefix:

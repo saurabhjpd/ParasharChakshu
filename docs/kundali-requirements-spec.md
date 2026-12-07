@@ -561,3 +561,21 @@ All ACs are Priority MUST, Verification test, Status ASSUMED unless stated. Expe
 - Items marked CONFIRMED are those derived from the brief's explicit module requirements; every default value, threshold and tolerance is ASSUMED or OPEN until signed off.
 - Expected numeric values from oracles are not invented here; they are captured as golden fixtures at M1. Named historical charts are a candidate list only, to be verified in Astro-Databank.
 - Known limits: the 1900-2100 range, geocentric default and 27-nakshatra Vimshottari are proposals pending D-12, D-19 and R-01.
+
+## 7. Milestone M3: Predictive Jyotish Expansion (`FR-901..FR-925`)
+
+| ID | Requirement | Priority | Verification | Status |
+|---|---|---|---|---|
+| FR-901 | Support Shodashvarga divisional charts D2 (Hora), D3 (Drekkana), D4 (Chaturthamsa), D7 (Saptamsa), D10 (Dasamsa), D12 (Dwadasamsa), D24 (Chaturvimshamsa), and D60 (Shashtiamsa). | MUST | test | CONFIRMED |
+| FR-902 | Compute Panchadha Maitri (5-fold compound friendship) combining Naisargika (natural) and Tatkalika (temporary) planetary positions. | MUST | test | CONFIRMED |
+| FR-903 | Classify Lagna-specific functional nature (Yogakaraka, Functional Benefic, Functional Malefic, Maraka, Badhaka) for all 12 Ascendants. | MUST | test | CONFIRMED |
+| FR-904 | Compute Baladi and Jagradadi planetary Avasthas. | SHOULD | test | CONFIRMED |
+| FR-905 | Compute Bhinna Ashtakavarga (7 planets + Lagna) and Sarvashtakavarga (SAV, 337 total bindus across 12 signs). | MUST | test | CONFIRMED |
+| FR-906 | Compute Shadbala summary (Sthana, Dig, Kala, Cheshta, Naisargika, Drik Bala) and Ishta/Kashta Phala. | SHOULD | test | CONFIRMED |
+| FR-907 | Detect classical Yogas: Pancha Mahapurusha (Ruchaka, Bhadra, Hamsa, Malavya, Shasha), Raja Yoga, Dhana Yoga, Gajakesari, Budhaditya, Viparita Raja Yoga, Neecha Bhanga, Parivartana Yoga. | MUST | test | CONFIRMED |
+| FR-908 | Detect Doshas and cautions: Manglik (Kuja) Dosha with cancellation checks, Kaal Sarpa Yoga, and Graha Yuddha (planetary war within 1 degree). | MUST | test | CONFIRMED |
+| FR-909 | Support 4th-level Sookshma Dasha and 36-year Yogini Dasha alongside Vimshottari. | MUST | test | CONFIRMED |
+| FR-910 | Compute Gochara Vedha (obstruction), Tara Bala, and Chandrabala for transit evaluation. | MUST | test | CONFIRMED |
+| FR-911 | Compute Jaimini Chara Karakas (AK, AmK, BK, MK, PK, GK, DK), Karakamsa, Arudha Lagna (AL), and Upapada Lagna (UL). | SHOULD | test | CONFIRMED |
+| FR-912 | Compute Vikram Samvat, Shaka Samvat, Lunar Masa (Amanta/Purnimanta), and daily Muhurta windows (Rahukaal, Abhijit Muhurta). | MUST | test | CONFIRMED |
+| FR-913 | Expand BPHS-primary Knowledge Bank with Bhava-lordship, functional benefic/malefic, Yoga, and Ashtakavarga-weighted rules. | MUST | test | CONFIRMED |

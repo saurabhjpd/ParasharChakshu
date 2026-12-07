@@ -1,0 +1,218 @@
+"""Classical Parashari Yogas, Doshas, and Jaimini Karakas/Padas (FR-907, FR-908, FR-911)."""
+
+from __future__ import annotations
+
+from typing import Any
+
+from parashar.astrocore.vargas import navamsa_sign, whole_sign_house
+from parashar.contracts.panchang import SIGN_LORD
+
+_MAHAPURUSHA = {
+    "MA": ("Ruchaka Yoga", "रुचक योग"),
+    "ME": ("Bhadra Yoga", "भद्र योग"),
+    "JU": ("Hamsa Yoga", "हंस योग"),
+    "VE": ("Malavya Yoga", "मालव्य योग"),
+    "SA": ("Shasha Yoga", "शश योग"),
+}
+_EXALT_SIGN = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7}
+_WAR_BODIES = ("MA", "ME", "JU", "VE", "SA")
+_KARAKA_NAMES = ("AK", "AmK", "BK", "MK", "PK", "GK", "DK")
+
+
+def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str, Any]]:
+    """Detect classical Parashari Yogas (FR-907)."""
+    pmap = {p["id"]: p for p in planets}
+    yogas: list[dict[str, Any]] = []
+
+    # 1. Pancha Mahapurusha Yoga
+    for pid, (en, hi) in _MAHAPURUSHA.items():
+        p = pmap[pid]
+        if p["house_whole"] in (1, 4, 7, 10) and p["dignity"] in ("EXALTED", "OWN", "MOOLATRIKONA"):
+            yogas.append(
+                {"id": f"MAHAPURUSHA_{pid}", "name": {"en": en, "hi": hi}, "planets": [pid]}
+            )
+
+    # 2. Gajakesari Yoga
+    ju_from_mo = whole_sign_house(pmap["JU"]["sign"], pmap["MO"]["sign"])
+    if ju_from_mo in (1, 4, 7, 10):
+        yogas.append(
+            {
+                "id": "GAJAKESARI",
+                "name": {"en": "Gajakesari Yoga", "hi": "गजकेसरी योग"},
+                "planets": ["JU", "MO"],
+            }
+        )
+
+    # 3. Budhaditya Yoga
+    if pmap["SU"]["sign"] == pmap["ME"]["sign"]:
+        yogas.append(
+            {
+                "id": "BUDHADITYA",
+                "name": {"en": "Budhaditya Yoga", "hi": "बुधादित्य योग"},
+                "planets": ["SU", "ME"],
+            }
+        )
+
+    # House lordships
+    lords = {h: SIGN_LORD[(asc_sign + h - 2) % 12] for h in range(1, 13)}
+    kendra_lords = {lords[h] for h in (1, 4, 7, 10)}
+    trikona_lords = {lords[h] for h in (1, 5, 9)}
+    dhana_lords = {lords[h] for h in (2, 5, 9, 11)}
+    dusthana_lords = {lords[h] for h in (6, 8, 12)}
+
+    # 4. Raja Yoga (Kendra + Trikona lord conjunction)
+    for k in sorted(kendra_lords):
+        for t in sorted(trikona_lords):
+            if k != t and pmap[k]["sign"] == pmap[t]["sign"]:
+                yogas.append(
+                    {
+                        "id": f"RAJA_{k}_{t}",
+                        "name": {"en": "Raja Yoga", "hi": "राज योग"},
+                        "planets": [k, t],
+                    }
+                )
+                break
+
+    # 5. Dhana Yoga (2/5/9/11 lord conjunction)
+    d_list = sorted(dhana_lords)
+    for i, a in enumerate(d_list):
+        for b in d_list[i + 1 :]:
+            if pmap[a]["sign"] == pmap[b]["sign"]:
+                yogas.append(
+                    {
+                        "id": f"DHANA_{a}_{b}",
+                        "name": {"en": "Dhana Yoga", "hi": "धन योग"},
+                        "planets": [a, b],
+                    }
+                )
+                break
+
+    # 6. Viparita Raja Yoga (6/8/12 lord in 6/8/12)
+    for pid in sorted(dusthana_lords):
+        if pmap[pid]["house_whole"] in (6, 8, 12):
+            yogas.append(
+                {
+                    "id": f"VIPARITA_{pid}",
+                    "name": {"en": "Viparita Raja Yoga", "hi": "विपरीत राज योग"},
+                    "planets": [pid],
+                }
+            )
+
+    # 7. Neecha Bhanga Raja Yoga
+    for pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA"):
+        p = pmap[pid]
+        if p["dignity"] == "DEBILITATED":
+            disp = SIGN_LORD[p["sign"] - 1]
+            ex_lord = SIGN_LORD[_EXALT_SIGN[pid] - 1]
+            for helper in (disp, ex_lord):
+                h_asc = pmap[helper]["house_whole"]
+                h_mo = whole_sign_house(pmap[helper]["sign"], pmap["MO"]["sign"])
+                if h_asc in (1, 4, 7, 10) or h_mo in (1, 4, 7, 10):
+                    yogas.append(
+                        {
+                            "id": f"NEECHA_BHANGA_{pid}",
+                            "name": {"en": "Neecha Bhanga Raja Yoga", "hi": "नीचभंग राज योग"},
+                            "planets": [pid, helper],
+                        }
+                    )
+                    break
+
+    # 8. Parivartana Yoga (mutual sign exchange)
+    g7 = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
+    for i, p1 in enumerate(g7):
+        for p2 in g7[i + 1 :]:
+            if SIGN_LORD[pmap[p1]["sign"] - 1] == p2 and SIGN_LORD[pmap[p2]["sign"] - 1] == p1:
+                yogas.append(
+                    {
+                        "id": f"PARIVARTANA_{p1}_{p2}",
+                        "name": {"en": "Parivartana Yoga", "hi": "परिवर्तन योग"},
+                        "planets": [p1, p2],
+                    }
+                )
+    return yogas
+
+
+def detect_doshas(planets: list[dict[str, Any]], asc_sign: int) -> dict[str, Any]:
+    """Detect Manglik (Kuja) Dosha, Kaal Sarpa, and Graha Yuddha (FR-908)."""
+    pmap = {p["id"]: p for p in planets}
+
+    # Manglik Dosha
+    ma = pmap["MA"]
+    ma_from_lagna = ma["house_whole"]
+    ma_from_moon = whole_sign_house(ma["sign"], pmap["MO"]["sign"])
+    manglik_lagna = ma_from_lagna in (1, 2, 4, 7, 8, 12)
+    manglik_moon = ma_from_moon in (1, 2, 4, 7, 8, 12)
+    cancelled = ma["dignity"] in ("OWN", "EXALTED", "MOOLATRIKONA") or (
+        pmap["JU"]["sign"] == ma["sign"]
+    )
+
+    # Kaal Sarpa Yoga: all 7 planets on one arc between RA and KE
+    ra_lon = float(pmap["RA"]["longitude"])
+    ke_lon = float(pmap["KE"]["longitude"])
+    span_rk = (ke_lon - ra_lon) % 360.0
+    arcs = [
+        ((float(pmap[pid]["longitude"]) - ra_lon) % 360.0) < span_rk
+        for pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
+    ]
+    kaal_sarpa = all(arcs) or not any(arcs)
+
+    # Graha Yuddha: two tara-grahas within 1.0 deg
+    wars: list[dict[str, Any]] = []
+    for i, a in enumerate(_WAR_BODIES):
+        for b in _WAR_BODIES[i + 1 :]:
+            diff = abs(
+                ((float(pmap[a]["longitude"]) - float(pmap[b]["longitude"]) + 180.0) % 360.0)
+                - 180.0
+            )
+            if diff <= 1.0:
+                wars.append({"planets": [a, b], "orb_deg": round(diff, 4)})
+
+    return {
+        "manglik": {
+            "present": (manglik_lagna or manglik_moon) and not cancelled,
+            "from_lagna": manglik_lagna,
+            "from_moon": manglik_moon,
+            "cancelled": cancelled,
+        },
+        "kaal_sarpa": kaal_sarpa,
+        "graha_yuddha": wars,
+    }
+
+
+def jaimini_summary(planets: list[dict[str, Any]], asc_sign: int) -> dict[str, Any]:
+    """Compute Jaimini Chara Karakas (7-karaka), Karakamsa, AL, and UL (FR-911)."""
+    ranked = sorted(
+        (p for p in planets if p["id"] in ("SU", "MO", "MA", "ME", "JU", "VE", "SA")),
+        key=lambda p: float(p["longitude"]) % 30.0,
+        reverse=True,
+    )
+    karakas = [
+        {
+            "karaka": _KARAKA_NAMES[i],
+            "planet": p["id"],
+            "deg_in_sign": round(float(p["longitude"]) % 30.0, 4),
+        }
+        for i, p in enumerate(ranked)
+    ]
+    ak_lon = float(ranked[0]["longitude"])
+    karakamsa_sign = navamsa_sign(ak_lon)
+
+    pmap = {p["id"]: p for p in planets}
+
+    def arudha_pada(house_num: int) -> int:
+        house_sign = (asc_sign + house_num - 2) % 12 + 1
+        lord = SIGN_LORD[house_sign - 1]
+        lord_sign = int(pmap[lord]["sign"])
+        dist = (lord_sign - house_sign) % 12
+        pada = (lord_sign + dist - 1) % 12 + 1
+        # Jaimini exception: if pada falls in 1st or 7th from house_sign, shift +10 signs
+        if pada == house_sign or pada == (house_sign + 5) % 12 + 1:
+            pada = (pada + 9) % 12 + 1
+        return pada
+
+    return {
+        "chara_karakas": karakas,
+        "karakamsa_sign": karakamsa_sign,
+        "arudha_lagna_sign": arudha_pada(1),
+        "upapada_lagna_sign": arudha_pada(12),
+    }

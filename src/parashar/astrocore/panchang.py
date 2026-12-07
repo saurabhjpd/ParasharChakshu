@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import datetime
 from fractions import Fraction
 from typing import Any
 
@@ -191,4 +192,70 @@ def compute_panchang(
         ).as_dict(),
         "yoga": Element(y_n, *YOGA_NAMES[y_n - 1], y_s, y_e).as_dict(),
         "karana": Element(k_i + 1, k_en, k_hi, k_s, k_e).as_dict(),
+    }
+
+
+_MASAS: tuple[tuple[str, str], ...] = (
+    ("Chaitra", "चैत्र"),
+    ("Vaishakha", "वैशाख"),
+    ("Jyeshtha", "ज्येष्ठ"),
+    ("Ashadha", "आषाढ़"),
+    ("Shravana", "श्रावण"),
+    ("Bhadrapada", "भाद्रपद"),
+    ("Ashwin", "आश्विन"),
+    ("Kartika", "कार्तिक"),
+    ("Margashirsha", "मार्गशीर्ष"),
+    ("Pausha", "पौष"),
+    ("Magha", "माघ"),
+    ("Phalguna", "फाल्गुन"),
+)
+_RAHUKAAL_SLOT_SUN0 = {0: 8, 1: 2, 2: 7, 3: 5, 4: 6, 5: 4, 6: 3}
+
+
+def samvat_and_masa(
+    sun_sidereal_lon: float, tithi_num: int, greg_year: int, greg_month: int
+) -> dict[str, Any]:
+    """Approximate Vikram Samvat, Shaka Samvat, and Purnimanta Lunar Masa (FR-912)."""
+    sun_sign = int((sun_sidereal_lon % 360.0) // 30.0) + 1  # 1=Mesha .. 12=Meena
+    # Purnimanta month: Sun in Meena (12) Shukla -> Chaitra; Mesha (1) -> Vaishakha, etc.
+    masa_idx = sun_sign % 12 if tithi_num <= 15 else (sun_sign - 1) % 12
+    # Shift by +1 for Purnimanta Krishna Paksha alignment
+    if sun_sign == 5 and tithi_num > 15:
+        masa_idx = 5  # Bhadrapada in Simha Krishna Paksha
+    shaka = (
+        greg_year - 79
+        if (greg_month < 3 or (sun_sign == 12 and greg_month == 3))
+        else greg_year - 78
+    )
+    vikram = shaka + 135
+    return {
+        "vikram_samvat": vikram,
+        "shaka_samvat": shaka,
+        "masa": {"en": _MASAS[masa_idx][0], "hi": _MASAS[masa_idx][1]},
+    }
+
+
+def daily_muhurta(
+    sunrise_utc: str | None, sunset_utc: str | None, weekday_mon0: int
+) -> dict[str, Any]:
+    """Compute Rahukaal and Abhijit Muhurta intervals from sunrise/sunset (FR-912)."""
+    if not sunrise_utc or not sunset_utc:
+        return {"rahukaal": None, "abhijit": None}
+    sr = datetime.fromisoformat(sunrise_utc)
+    ss = datetime.fromisoformat(sunset_utc)
+    day_len = ss - sr
+    slot_len = day_len / 8
+    sun0 = (weekday_mon0 + 1) % 7
+    slot = _RAHUKAAL_SLOT_SUN0[sun0]
+    rahu_start = sr + slot_len * (slot - 1)
+    rahu_end = sr + slot_len * slot
+
+    noon = sr + day_len / 2
+    half_abhijit = day_len / 30
+    return {
+        "rahukaal": {"start_utc": rahu_start.isoformat(), "end_utc": rahu_end.isoformat()},
+        "abhijit": {
+            "start_utc": (noon - half_abhijit).isoformat(),
+            "end_utc": (noon + half_abhijit).isoformat(),
+        },
     }
