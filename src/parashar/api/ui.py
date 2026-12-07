@@ -543,9 +543,27 @@ function renderAll() {
           return `<div class="rule-card">${esc(st.text[LANG])}<details class="prov-box"><summary>${LANG === "hi" ? "तर्क व साक्ष्य विवरण" : "Why this insight (Evidence Trace)"}</summary><div><strong>${esc(st.rule_id)}</strong> · Tier ${esc(st.tier)} · ${esc(st.provenance.source_text || "")} (${esc(st.provenance.reference || "")})<br/>Families: <code>${esc(fams)}</code> · Facts: <code>${esc(mfacts)}</code></div></details></div>`;
         }).join("")
       : "";
+    const buckets = [
+      { key: "MAIN_INDICATION", en: "Main indications", hi: "मुख्य संकेत" },
+      { key: "QUALIFICATION", en: "Important considerations", hi: "ध्यान देने योग्य बातें" },
+      { key: "TIMING_INFLUENCE", en: "Current period influences", hi: "वर्तमान समय का प्रभाव" }
+    ];
+    const rankedList = PRED.ranked_insights || [];
+    const rankedHtml = rankedList.length
+      ? buckets.map(b => {
+          const items = rankedList.filter(x => x.presentation_category === b.key);
+          if (!items.length) return "";
+          return `<h3 style="margin-top:16px;">${b[LANG]}</h3>` + items.map(st => {
+            const tr = st.evidence_trace || {};
+            const fams = (tr.independent_evidence_families || []).join(", ");
+            const mfacts = (tr.matched_facts || []).join(", ");
+            return `<div class="rule-card">${esc(st.text[LANG])}<details class="prov-box"><summary>${LANG === "hi" ? "आधार व साक्ष्य विवरण" : "Why this appears (Evidence Trace)"}</summary><div><strong>${esc(st.rule_id)}</strong> · Tier ${esc(st.tier)} · Relevance ${fmtDigits(st.relevance_score || 0)} · Confidence ${fmtDigits(Math.round((tr.confidence || 1) * 100))}%<br/>${esc((st.provenance || {}).source_text || "")} (${esc((st.provenance || {}).reference || "")})<br/>Families: <code>${esc(fams)}</code> · Facts: <code>${esc(mfacts)}</code></div></details></div>`;
+          }).join("");
+        }).join("")
+      : "";
     document.getElementById("tab-profile").innerHTML =
       `<p class="muted">${LANG === "hi" ? "शारीरिक बनावट, रंग-रूप, माता-पिता, भाई-बहन, पढ़ाई, स्वास्थ्य, करियर और सरल उपाय" : "Appearance, Parents, Siblings, Study, Health, Career & Simple Remedies"}</p>` +
-      profHtml + synHtml + domHtml;
+      rankedHtml + profHtml + synHtml + domHtml;
   }
 
   if (FORECAST) {

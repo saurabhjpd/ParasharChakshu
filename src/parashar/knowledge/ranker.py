@@ -90,13 +90,28 @@ def _similarity(item_a: dict[str, Any], item_b: dict[str, Any]) -> float:
     return 0.50 * same_claim + 0.30 * fam_sim + 0.20 * same_dom
 
 
+BUCKET_LABELS: dict[str, dict[str, str]] = {
+    "MAIN_INDICATION": {"en": "Main indications", "hi": "मुख्य संकेत"},
+    "QUALIFICATION": {"en": "Important considerations", "hi": "ध्यान देने योग्य बातें"},
+    "TIMING_INFLUENCE": {"en": "Current period influences", "hi": "वर्तमान समय का प्रभाव"},
+}
+
+
 def _classify_presentation(item: dict[str, Any]) -> str:
     rid = str(item.get("rule_id", ""))
     dom = str(item.get("domain", ""))
     cg = str(item.get("evidence_trace", {}).get("conflict_group", ""))
-    if "timing" in dom or rid.startswith("R-TIM-"):
+    if "timing" in dom or "timing" in cg or rid.startswith("R-TIM-"):
         return "TIMING_INFLUENCE"
-    if "pressure" in cg or "combust" in cg or "debility" in cg or "vs_" in cg:
+    if (
+        "pressure" in cg
+        or "combust" in cg
+        or "debility" in cg
+        or "vs_" in cg
+        or "challenge" in cg
+        or "low_compat" in cg
+        or "dusthana" in cg
+    ):
         return "QUALIFICATION"
     return "MAIN_INDICATION"
 
@@ -154,9 +169,11 @@ def rank_statements(
         if score < min_relevance:
             continue
 
+        cat = _classify_presentation(item)
         item["tier"] = eff_tier
         item["relevance_score"] = score
-        item["presentation_category"] = _classify_presentation(item)
+        item["presentation_category"] = cat
+        item["bucket_title"] = BUCKET_LABELS[cat]
         trace["tier"] = eff_tier
         trace["confidence"] = min_conf
         item["evidence_trace"] = trace
@@ -175,6 +192,12 @@ def rank_statements(
 
     selected: list[dict[str, Any]] = []
     domain_counts: dict[str, int] = {}
+    bucket_counts: dict[str, int] = {}
+    bucket_targets = (
+        {"MAIN_INDICATION": 5, "QUALIFICATION": 4, "TIMING_INFLUENCE": 3}
+        if limit > 8
+        else {"MAIN_INDICATION": 4, "QUALIFICATION": 2, "TIMING_INFLUENCE": 2}
+    )
     seen_claims: set[str] = set()
     pool = list(candidates)
 
@@ -195,7 +218,9 @@ def rank_statements(
                 continue
 
             max_sim = max((_similarity(cand, s) for s in selected), default=0.0)
-            mmr = 0.75 * (float(cand["relevance_score"]) / 100.0) - 0.25 * max_sim
+            cat = str(cand.get("presentation_category", "MAIN_INDICATION"))
+            bucket_bonus = 0.12 if bucket_counts.get(cat, 0) < bucket_targets.get(cat, 2) else 0.0
+            mmr = 0.75 * (float(cand["relevance_score"]) / 100.0) - 0.25 * max_sim + bucket_bonus
             if mmr > best_mmr:
                 best_mmr = mmr
                 best_idx = idx
@@ -207,6 +232,8 @@ def rank_statements(
         selected.append(chosen)
         dom = str(chosen.get("domain", "general"))
         domain_counts[dom] = domain_counts.get(dom, 0) + 1
+        cat = str(chosen.get("presentation_category", "MAIN_INDICATION"))
+        bucket_counts[cat] = bucket_counts.get(cat, 0) + 1
         tr = chosen.get("evidence_trace", {})
         claim = str(tr.get("claim_key") or tr.get("conflict_group") or "")
         if claim:

@@ -455,6 +455,9 @@ def create_app(
                 "samvat_masa": sm,
                 "domains": pred["domains"],
                 "patrika_profile": evaluate_patrika_profile(pred.pop("patrika_facts")),
+                "ranked_insights": evaluate_ranked_knowledge_bank(
+                    pred["normalized_facts"], limit=12
+                ),
                 "gender": req.gender,
                 "hide_provenance": hide_provenance,
                 "eff_scores": pred["effective_planet_scores"],

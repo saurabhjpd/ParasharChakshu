@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "PC_GOLDEN_001",
+  "benchmark_type": "BLIND_EXPERT_VALIDATION",
+  "engine_version": "2.4",
+  "rule_corpus_version": "462",
+  "ephemeris": {
+    "engine": "SKYFIELD",
+    "kernel": "DE440S",
+    "ayanamsa": "LAHIRI",
+    "bhava_system": "SRIPATI"
+  },
+  "protocol": {
+    "reviewers": 3,
+    "rating_scale": {
+      "0": "INCORRECT_OR_UNSUPPORTED",
+      "1": "WEAK",
+      "2": "PARTIALLY_SUPPORTED",
+      "3": "GOOD",
+      "4": "STRONGLY_SUPPORTED"
+    },
+    "uncertainty_intervals_minutes": [
+      5,
+      15,
+      30
+    ],
+    "sampling_step_seconds": 30,
+    "ranking_limit": 10,
+    "random_seed": 20261207
+  },
+  "charts": [
+    {
+      "chart_id": "GC001",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC001.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "education"
+      ],
+      "expert_label_ref": "expert_labels/GC001.json"
+    },
+    {
+      "chart_id": "GC002",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC002.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "education"
+      ],
+      "expert_label_ref": "expert_labels/GC002.json"
+    },
+    {
+      "chart_id": "GC003",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC003.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "education"
+      ],
+      "expert_label_ref": "expert_labels/GC003.json"
+    },
+    {
+      "chart_id": "GC004",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC004.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC004.json"
+    },
+    {
+      "chart_id": "GC005",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC005.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC005.json"
+    },
+    {
+      "chart_id": "GC006",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC006.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC006.json"
+    },
+    {
+      "chart_id": "GC007",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC007.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC007.json"
+    },
+    {
+      "chart_id": "GC008",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC008.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC008.json"
+    },
+    {
+      "chart_id": "GC009",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC009.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC009.json"
+    },
+    {
+      "chart_id": "GC010",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC010.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "wealth"
+      ],
+      "expert_label_ref": "expert_labels/GC010.json"
+    },
+    {
+      "chart_id": "GC011",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC011.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "wealth"
+      ],
+      "expert_label_ref": "expert_labels/GC011.json"
+    },
+    {
+      "chart_id": "GC012",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC012.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "wealth"
+      ],
+      "expert_label_ref": "expert_labels/GC012.json"
+    },
+    {
+      "chart_id": "GC013",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC013.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "general"
+      ],
+      "expert_label_ref": "expert_labels/GC013.json"
+    },
+    {
+      "chart_id": "GC014",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC014.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "general"
+      ],
+      "expert_label_ref": "expert_labels/GC014.json"
+    },
+    {
+      "chart_id": "GC015",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC015.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "general"
+      ],
+      "expert_label_ref": "expert_labels/GC015.json"
+    },
+    {
+      "chart_id": "GC016",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC016.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "health"
+      ],
+      "expert_label_ref": "expert_labels/GC016.json"
+    },
+    {
+      "chart_id": "GC017",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC017.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "health"
+      ],
+      "expert_label_ref": "expert_labels/GC017.json"
+    },
+    {
+      "chart_id": "GC018",
+      "category": "BASELINE",
+      "fixture_ref": "chart_fixtures/GC018.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "health"
+      ],
+      "expert_label_ref": "expert_labels/GC018.json"
+    },
+    {
+      "chart_id": "GC019",
+      "category": "INTERACTION_STRESS",
+      "fixture_ref": "chart_fixtures/GC019.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "education",
+        "career",
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC019.json"
+    },
+    {
+      "chart_id": "GC020",
+      "category": "INTERACTION_STRESS",
+      "fixture_ref": "chart_fixtures/GC020.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "education",
+        "career",
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC020.json"
+    },
+    {
+      "chart_id": "GC021",
+      "category": "INTERACTION_STRESS",
+      "fixture_ref": "chart_fixtures/GC021.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "education",
+        "career",
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC021.json"
+    },
+    {
+      "chart_id": "GC022",
+      "category": "INTERACTION_STRESS",
+      "fixture_ref": "chart_fixtures/GC022.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "education",
+        "career",
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC022.json"
+    },
+    {
+      "chart_id": "GC023",
+      "category": "INTERACTION_STRESS",
+      "fixture_ref": "chart_fixtures/GC023.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "education",
+        "career",
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC023.json"
+    },
+    {
+      "chart_id": "GC024",
+      "category": "INTERACTION_STRESS",
+      "fixture_ref": "chart_fixtures/GC024.json",
+      "birth_time_quality": "DOCUMENTED",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "education",
+        "career",
+        "relationships"
+      ],
+      "expert_label_ref": "expert_labels/GC024.json"
+    },
+    {
+      "chart_id": "GC025",
+      "category": "BIRTH_TIME_SENSITIVITY",
+      "fixture_ref": "chart_fixtures/GC025.json",
+      "birth_time_quality": "APPROXIMATE",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "relationships",
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC025.json"
+    },
+    {
+      "chart_id": "GC026",
+      "category": "BIRTH_TIME_SENSITIVITY",
+      "fixture_ref": "chart_fixtures/GC026.json",
+      "birth_time_quality": "APPROXIMATE",
+      "birth_time_uncertainty_minutes": 5,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "relationships",
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC026.json"
+    },
+    {
+      "chart_id": "GC027",
+      "category": "BIRTH_TIME_SENSITIVITY",
+      "fixture_ref": "chart_fixtures/GC027.json",
+      "birth_time_quality": "APPROXIMATE",
+      "birth_time_uncertainty_minutes": 15,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "relationships",
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC027.json"
+    },
+    {
+      "chart_id": "GC028",
+      "category": "BIRTH_TIME_SENSITIVITY",
+      "fixture_ref": "chart_fixtures/GC028.json",
+      "birth_time_quality": "APPROXIMATE",
+      "birth_time_uncertainty_minutes": 15,
+      "lagna_group": "MOVABLE",
+      "expected_domains": [
+        "relationships",
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC028.json"
+    },
+    {
+      "chart_id": "GC029",
+      "category": "BIRTH_TIME_SENSITIVITY",
+      "fixture_ref": "chart_fixtures/GC029.json",
+      "birth_time_quality": "APPROXIMATE",
+      "birth_time_uncertainty_minutes": 30,
+      "lagna_group": "FIXED",
+      "expected_domains": [
+        "relationships",
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC029.json"
+    },
+    {
+      "chart_id": "GC030",
+      "category": "BIRTH_TIME_SENSITIVITY",
+      "fixture_ref": "chart_fixtures/GC030.json",
+      "birth_time_quality": "APPROXIMATE",
+      "birth_time_uncertainty_minutes": 30,
+      "lagna_group": "DUAL",
+      "expected_domains": [
+        "relationships",
+        "career"
+      ],
+      "expert_label_ref": "expert_labels/GC030.json"
+    }
+  ]
+}

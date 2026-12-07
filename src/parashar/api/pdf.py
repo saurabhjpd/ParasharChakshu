@@ -324,6 +324,36 @@ def _build_html(
                         f"<th>{'ग्रंथ एवं अध्याय' if hi else 'Source & Reference'}</th>"
                         f"</tr></thead><tbody>{''.join(prov_rows)}</tbody></table>"
                     )
+            ranked = extended_data.get("ranked_insights") or []
+            if ranked:
+                buckets: list[tuple[str, str, str]] = [
+                    ("MAIN_INDICATION", "मुख्य संकेत", "Main indications"),
+                    ("QUALIFICATION", "ध्यान देने योग्य बातें", "Important considerations"),
+                    ("TIMING_INFLUENCE", "वर्तमान समय का प्रभाव", "Current period influences"),
+                ]
+                b_html = []
+                for b_key, b_hi, b_en in buckets:
+                    b_items = [x for x in ranked if x.get("presentation_category") == b_key]
+                    if not b_items:
+                        continue
+                    rows = "".join(
+                        f'<p style="margin:3px 0;">• {escape(it["text"][lang])} '
+                        f'<span style="color:#666;font-size:8.5pt;">[{escape(it["rule_id"])} · {escape(it["tier"])}]</span></p>'
+                        for it in b_items
+                    )
+                    b_html.append(f'<h3 style="margin-top:8px;">{b_hi if hi else b_en}</h3>{rows}')
+                if b_html:
+                    patrika_profile_html = (
+                        '<div class="page-break"></div>'
+                        f"<h2>{'प्रमुख निष्कर्ष एवं समय संकेत' if hi else 'Key Insights & Period Influences'}</h2>"
+                        + "".join(b_html)
+                        + patrika_profile_html
+                    )
+            patrika_profile_html += (
+                '<p style="margin-top:12px;color:#666;font-size:8pt;">'
+                "Engine: Skyfield DE440s · Ayanamsa: Lahiri · Bhava: Sripati · Knowledge Bank: v2.0 (462 rules)"
+                "</p>"
+            )
 
     return f"""<!doctype html>
 <html lang="{lang}">
