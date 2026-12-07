@@ -43,6 +43,7 @@ from parashar.astrocore.timing_lp import (
     functional_role_vectors,
     md_ad_interaction,
 )
+from parashar.astrocore.varga_facts import extract_varga_facts
 from parashar.astrocore.vargas import varga_sign, whole_sign_house
 from parashar.astrocore.varshaphal import compute_varshaphal
 from parashar.astrocore.yogas import detect_doshas, detect_yogas
@@ -326,6 +327,17 @@ def predict_comprehensive(
         active_chara_sign=int(active_chara["sign"]),
     )
     normalized_facts.update(j_facts)
+    normalized_facts.update(
+        extract_varga_facts(
+            planets=k.planets,
+            asc_lon=asc_lon,
+            asc_sign=asc_sign,
+            eff_scores=eff_scores,
+            yogas=yogas,
+            amk_pid=str(j_facts["karaka.amk.graha"]),
+            gender=gender,
+        )
+    )
 
     return {
         "as_of_utc": target_utc.isoformat(),

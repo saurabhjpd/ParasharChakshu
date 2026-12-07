@@ -141,6 +141,22 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("argala.lagna.net_positive", "bool"),
         FactSpec("dasha.chara.domain_aligned", "bool"),
         FactSpec("jaimini.dk_d9_house", "house"),
+        FactSpec("varga.d9.h7_lord_strong", "bool"),
+        FactSpec("varga.d9.yoga_planet_strong", "bool"),
+        FactSpec("varga.d9.vargottama_benefic", "bool"),
+        FactSpec("varga.d9.karaka_strong", "bool"),
+        FactSpec("varga.d10.h10_lord_strong", "bool"),
+        FactSpec("varga.d10.lagna_lord_strong", "bool"),
+        FactSpec("varga.d10.amk_connected", "bool"),
+        FactSpec("varga.d10.d1_d10_concordance", "bool"),
+        FactSpec("varga.d24.lagna_lord_strong", "bool"),
+        FactSpec("varga.d24.me_ju_connected", "bool"),
+        FactSpec("varga.d24.study_houses_strong", "bool"),
+        FactSpec("varga.d7.h5_lord_strong", "bool"),
+        FactSpec("varga.d7.support_balanced", "bool"),
+        FactSpec("varga.d30.difficulty_confirmed", "bool"),
+        FactSpec("varga.d30.lagna_lord_support", "bool"),
+        FactSpec("varga.d30.strength_vs_affliction", "bool"),
         FactSpec("yoga.gajakesari.formed", "bool"),
         FactSpec("yoga.gajakesari.qualified", "bool"),
         FactSpec("yoga.gajakesari.strength", "float"),
@@ -272,6 +288,13 @@ def load_jaimini_corpus(
     return load_corpus(Path(__file__).parent / "rules_jaimini.json", registry)
 
 
+def load_varga_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint the Divisional Chart confirmation rules (Release 2.3)."""
+    return load_corpus(Path(__file__).parent / "rules_varga.json", registry)
+
+
 def load_sources_registry() -> list[dict[str, Any]]:
     """Load the structured classical Provenance Registry (sources.json)."""
     raw = (Path(__file__).parent / "sources.json").read_text(encoding="utf-8")
@@ -340,6 +363,7 @@ def evaluate_knowledge_bank(
         load_yogas_corpus,
         load_timing_corpus,
         load_jaimini_corpus,
+        load_varga_corpus,
     ):
         loaded, _ = loader(registry)
         rules.extend(loaded)
