@@ -6,4 +6,7 @@ services:
       - "127.0.0.1:8020:8000"
     volumes:
       - ./src:/app/src
+      - ./data:/app/data
+    environment:
+      - PARASHAR_EPHEMERIS_KERNEL=/app/data/de440s.bsp
     restart: unless-stopped

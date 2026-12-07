@@ -43,6 +43,7 @@ from parashar.astrocore.matching import ashta_koota, dasha_koota
 from parashar.astrocore.muhurta import full_muhurta, samskara_muhurta_scan, vrat_calendar
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
+from parashar.astrocore.predictor import predict_comprehensive
 from parashar.astrocore.sensitivity import analyze_uncertainty
 from parashar.astrocore.strength import (
     GRAHAS_7,
@@ -567,6 +568,20 @@ def create_app(
     @app.post("/v1/kundali/synastry")
     def synastry(req: SynastryRequest) -> dict[str, Any]:
         return synastry_overlay(run(req.chart_a), run(req.chart_b))
+
+    @app.post("/v1/kundali/predict")
+    def predict(
+        req: BirthRequest,
+        as_of_utc: datetime | None = Query(default=None),
+    ) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        try:
+            return predict_comprehensive(
+                k, engine(), cfg, req.latitude, req.longitude, as_of_utc=as_of_utc
+            )
+        except EphemerisRangeError as e:
+            raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
 
     def _run_forecast(req: ForecastRequest) -> dict[str, Any]:
         k = run(req)
