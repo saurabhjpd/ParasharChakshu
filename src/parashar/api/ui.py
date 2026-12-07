@@ -110,14 +110,14 @@ UI_HTML = """<!doctype html>
   <aside class="card sidebar" aria-label="Birth Details">
     <div class="places">
       <label id="lbl-place" for="place-q">Place Search (Offline Gazetteer)</label>
-      <input id="place-q" placeholder="Delhi, Mumbai, London..." oninput="searchPlaces(this.value)" autocomplete="off" />
+      <input id="place-q" value="Ranchi, IN" placeholder="Delhi, Mumbai, London..." oninput="searchPlaces(this.value)" autocomplete="off" />
       <div id="place-list" class="place-list" style="display:none;" role="listbox"></div>
     </div>
     <label id="lbl-local" for="local">Birth Date &amp; Time (Local)</label>
-    <input id="local" type="datetime-local" value="1990-05-15T10:30" />
+    <input id="local" type="datetime-local" value="2012-08-02T13:25" />
     <div class="row">
-      <div><label id="lbl-lat" for="lat">Latitude</label><input id="lat" type="number" step="0.0001" value="28.6139" /></div>
-      <div><label id="lbl-lon" for="lon">Longitude</label><input id="lon" type="number" step="0.0001" value="77.2090" /></div>
+      <div><label id="lbl-lat" for="lat">Latitude</label><input id="lat" type="number" step="0.0001" value="23.3432" /></div>
+      <div><label id="lbl-lon" for="lon">Longitude</label><input id="lon" type="number" step="0.0001" value="85.3094" /></div>
     </div>
     <label id="lbl-zone" for="zone">Timezone (IANA)</label>
     <input id="zone" value="Asia/Kolkata" />
@@ -173,7 +173,7 @@ UI_HTML = """<!doctype html>
       </div>
     </div>
     <label id="lbl-name" for="name">Name (Validation only, never stored)</label>
-    <input id="name" placeholder="Optional" />
+    <input id="name" value="Akshat Pandey" placeholder="Optional" />
     <button id="btn-gen" type="button" onclick="computeAll()">Compute Kundali</button>
     <div class="btn-row">
       <button id="btn-pdf" class="secondary" type="button" onclick="downloadPdf()">Download PDF</button>
