@@ -1,0 +1,9 @@
+services:
+  parashar-api:
+    build: .
+    container_name: parashar-api
+    ports:
+      - "127.0.0.1:8020:8000"
+    volumes:
+      - ./src:/app/src
+    restart: unless-stopped
