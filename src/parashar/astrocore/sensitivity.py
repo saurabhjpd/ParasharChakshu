@@ -20,7 +20,7 @@ from parashar.astrocore.kundali import (
 from parashar.astrocore.naamakshar import syllable_for
 from parashar.astrocore.panchang import karana_index, tithi_number, yoga_number
 from parashar.astrocore.positions import classify
-from parashar.astrocore.vargas import navamsa_sign
+from parashar.astrocore.vargas import navamsa_sign, varga_sign
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.contracts.zodiac import NAKSHATRAS, SIGNS
 from parashar.timeephem.timeconv import julian_day_ut
@@ -309,4 +309,66 @@ def analyze_uncertainty(
         "change_instants": all_changes,
         "artifacts": artifacts,
         "dasha_intervals": dasha_intervals,
+    }
+
+
+def calculate_stability(
+    inp: BirthInput,
+    eph: EphemerisPort,
+    cfg: EphemerisConfig | None = None,
+    interval_minutes: int = 0,
+) -> dict[str, Any]:
+    """Perturbation-derived birth-time stability across [-interval_minutes, +interval_minutes]."""
+    cfg = cfg or EphemerisConfig()
+    if interval_minutes <= 0:
+        return {
+            "lagna": 1.0,
+            "bhava_chalit": 1.0,
+            "d9": 1.0,
+            "d10": 1.0,
+            "d60": 1.0,
+            "birth_time_interval_minutes": 0,
+            "method": "EXACT",
+        }
+
+    nominal = compute_kundali(inp, eph, cfg, include_panchang=False)
+    nom_lagna = int(nominal.lagna["sign"])
+    nom_chalit = tuple(int(p["house_chalit"]) for p in nominal.planets)
+    nom_d9 = varga_sign(float(nominal.lagna["longitude"]), 9)
+    nom_d10 = varga_sign(float(nominal.lagna["longitude"]), 10)
+    nom_d60 = varga_sign(float(nominal.lagna["longitude"]), 60)
+
+    # Sample at 30-second resolution (capped at 41 points for fast API latency, always including endpoints)
+    total_sec = interval_minutes * 120
+    step_sec = max(30, total_sec // 40)
+    offsets = list(range(-interval_minutes * 60, interval_minutes * 60 + 1, step_sec))
+    if interval_minutes * 60 not in offsets:
+        offsets.append(interval_minutes * 60)
+
+    c_lagna = c_chalit = c_d9 = c_d10 = c_d60 = 0
+    for sec in offsets:
+        k_s = compute_kundali(
+            replace(inp, local=inp.local + timedelta(seconds=sec)), eph, cfg, include_panchang=False
+        )
+        lon_s = float(k_s.lagna["longitude"])
+        if int(k_s.lagna["sign"]) == nom_lagna:
+            c_lagna += 1
+        if tuple(int(p["house_chalit"]) for p in k_s.planets) == nom_chalit:
+            c_chalit += 1
+        if varga_sign(lon_s, 9) == nom_d9:
+            c_d9 += 1
+        if varga_sign(lon_s, 10) == nom_d10:
+            c_d10 += 1
+        if varga_sign(lon_s, 60) == nom_d60:
+            c_d60 += 1
+
+    n = len(offsets)
+    return {
+        "lagna": round(c_lagna / n, 4),
+        "bhava_chalit": round(c_chalit / n, 4),
+        "d9": round(c_d9 / n, 4),
+        "d10": round(c_d10 / n, 4),
+        "d60": round(c_d60 / n, 4),
+        "birth_time_interval_minutes": interval_minutes,
+        "method": "TIME_PERTURBATION",
     }

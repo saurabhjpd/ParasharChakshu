@@ -44,7 +44,7 @@ from parashar.astrocore.muhurta import full_muhurta, samskara_muhurta_scan, vrat
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
 from parashar.astrocore.predictor import predict_comprehensive
-from parashar.astrocore.sensitivity import analyze_uncertainty
+from parashar.astrocore.sensitivity import analyze_uncertainty, calculate_stability
 from parashar.astrocore.strength import (
     GRAHAS_7,
     ashtakavarga,
@@ -75,6 +75,7 @@ from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
     evaluate_patrika_profile,
+    evaluate_ranked_knowledge_bank,
     evaluate_synthesis_rules,
     facts_from_chart_data,
     load_corpus,
@@ -635,6 +636,7 @@ def create_app(
     def predict(
         req: BirthRequest,
         as_of_utc: datetime | None = Query(default=None),
+        birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
     ) -> dict[str, Any]:
         k = run(req)
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
@@ -648,8 +650,22 @@ def create_app(
                 as_of_utc=as_of_utc,
                 gender=req.gender,
             )
+            stab = calculate_stability(
+                _to_birth_input(req), engine(), cfg, birth_time_interval_minutes
+            )
+            conf_map = {
+                f"confidence.{ck}": float(stab[ck])
+                for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
+            }
+            pred["confidence"] = stab
+            pred["normalized_facts"].update(conf_map)
             pred["patrika_profile"] = evaluate_patrika_profile(pred.pop("patrika_facts"))
             pred["synthesis_statements"] = evaluate_synthesis_rules(pred["normalized_facts"])
+            pred["ranked_insights"] = evaluate_ranked_knowledge_bank(
+                pred["normalized_facts"],
+                confidence_map=conf_map,
+                limit=8,
+            )
             return pred
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e

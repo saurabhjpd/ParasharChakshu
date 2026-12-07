@@ -214,14 +214,15 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 | ID | Task | Owner | Pri | Status / Done when |
 |---|---|---|---|---|
 | PR-34 | Separated `P / C / A / T` domain vectors, continuous combustion, graded Graha Drishti, Kartari, 3-flag Neecha Bhanga, Tri-Dasha + Double Transit, and Synthesis Evidence Trace | ENG | MUST | **DONE** (`2b26f00`: `evidence.py`, `predictor.py`, `rules_synthesis.json`, `ui.py`) |
-| KB-24 | Structured Provenance Registry (`src/parashar/knowledge/sources.json`: `source_id`, text, edition, chapter, verses, school, authority tier) | CUR, ENG | MUST | Schema + loader linked to rule provenance |
-| KB-25 | Batch 1 — *Bhavesh Phala* (`rules_bhavesh.json`, 144 rules: 12 house lords × 12 houses, BPHS Ch. 24) | CUR, ENG | MUST | 144 `R-03`-linted bilingual rules passing CI |
-| KB-26 | Batch 2 — *Graha in Bhava* (`rules_graha_bhava.json`, 108 rules: Sun–Ketu × 12 houses, BPHS Ch. 12–23) | CUR, ENG | MUST | 108 `R-03`-linted bilingual rules passing CI |
-| KB-27 | Batch 3 — Core Yogas & Cancellations (`rules_yogas.json`: Pancha Mahapurusha, Dhana, Vipareeta Raja, Kemadruma + Bhanga, Neecha Bhanga) | CUR, ENG | MUST | 60+ `R-03`-linted bilingual rules passing CI |
+| KB-24 | Structured Provenance Registry (`src/parashar/knowledge/sources.json`: `source_id`, text, edition, chapter, verses, school, authority tier, canonical editions) | CUR, ENG | MUST | **DONE** (`e786626` + canonical editions frozen) |
+| KB-25 | Batch 1 — *Bhavesh Phala* (`rules_bhavesh.json`, 144 rules: 12 house lords × 12 houses, BPHS Ch. 24) | CUR, ENG | MUST | **DONE** (`e786626`: 144 `R-03`-linted bilingual rules) |
+| KB-26 | Batch 2 — *Graha in Bhava* (`rules_graha_bhava.json`, 108 rules: Sun–Ketu × 12 houses, BPHS Ch. 12–23) | CUR, ENG | MUST | **DONE** (`e786626`: 108 `R-03`-linted bilingual rules) |
+| KB-27 | Batch 3 — Core Yogas & Cancellations (`rules_yogas.json`: Pancha Mahapurusha, Dhana, Vipareeta Raja, Kemadruma + Bhanga, Neecha Bhanga) | CUR, ENG | MUST | **DONE** (`e786626`: 60+ `R-03`-linted bilingual rules) |
 | KB-28 | Timing & Dasha Narrative Rules (`rules_timing.json`: Vimshottari MD/AD lordships, Sade Sati, Double Transit activations) | CUR, ENG | SHOULD | Grounded timing statements in `/predict` & PDF |
 | KB-29 | Divisional Chart Rules (`D9`, `D10`, `D24`, `D7`, `D30` placements, Vargottama, and `D30` vulnerability qualifiers) | CUR, ENG | SHOULD | Bilingual varga rules with birth-time confidence gates |
 | KB-30 | Jaimini Rules (`AK`/Karakamsha, `AmK`/`A10`, `DK`, `UL` + 2nd from `UL`, `AL`, Argala) | CUR, ENG | SHOULD | Bilingual Jaimini rules integrated into `evaluate` |
-| KB-31 | Top-N Specificity Ranker (anti-flooding) & Golden-Chart Calibration (`20–50` diverse charts, Jaccard `< 0.50`) | ENG, CUR | MUST | Ranker emits top 8–12 non-redundant insights; CI gate passes |
+| KB-31 | Top-N Specificity Ranker (`RULE_RANKER_V1` + MMR diversity, `8` UI / `12` PDF, max `3`/domain) & Birth-Time Confidence Gating (`calculate_stability`) | ENG, CUR | MUST | **DONE** (`ranker.py`, `sensitivity.py`, `app.py`) |
+| KB-37 | **30-Chart Golden Benchmark & Weight Calibration**: 18 baseline + 6 stress + 6 boundary-sensitivity charts, 3 independent reviewers, constrained 5-fold CV, Spearman `>= 0.60`, NDCG@10 `>= 0.80` | SME, ENG | MUST | Benchmark dataset + calibration report |
 | KB-32 | **Laghu Parashari (*Jataka Chandrika*)** layer: functional benefic/malefic, Yogakaraka, and Dasha lordship rules | CUR, ENG | MUST | Dedicated rule set linked to `functional_nature()` |
 | KB-33 | **Core Parashari Multi-Text Expansion**: `Phaladeepika`, `Saravali` (incl. *Stri-Jataka*), `Brihat Jataka`, `Jataka Parijata`, `Sarvartha Chintamani`, `Uttara Kalamrita` | CUR, SME | MUST | Edition-pinned rules in `sources.json` + school precedence |
 | KB-34 | **Parallel Jaimini Engine** (`Jaimini Upadesha Sutras`): separate `Rashi Drishti` + `Chara Dasha` + `Arudha/UL` evaluator decoupled from Parashari `Graha Drishti` | ENG, SME | MUST | Independent Jaimini rule bank & non-conflated facts |

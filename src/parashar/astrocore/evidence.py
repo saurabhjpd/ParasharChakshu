@@ -608,12 +608,30 @@ def extract_normalized_facts(
     """Build normalized Phase 2 fact dictionary across house.*, graha.*, kartari.*, neecha_bhanga.*, etc."""
     pmap = {p["id"]: p for p in k_planets}
     lords_by_house = {h: SIGN_LORD[(asc_sign + h - 2) % 12] for h in range(1, 13)}
+    mo_sign = int(pmap["MO"]["sign"])
+    non_lum = ("MA", "ME", "JU", "VE", "SA")
+    h2_mo = any(whole_sign_house(int(pmap[p]["sign"]), mo_sign) == 2 for p in non_lum)
+    h12_mo = any(whole_sign_house(int(pmap[p]["sign"]), mo_sign) == 12 for p in non_lum)
+    co_mo = any(int(pmap[p]["sign"]) == mo_sign for p in non_lum)
+    durudhara = h2_mo and h12_mo
+    sunapha = h2_mo and not h12_mo
+    anapha = h12_mo and not h2_mo
+    kemadruma = not h2_mo and not h12_mo and not co_mo
+    mo_kendra_lagna = int(pmap["MO"]["house_whole"]) in (1, 4, 7, 10)
+    ju_mo_kendra = whole_sign_house(int(pmap["JU"]["sign"]), mo_sign) in (1, 4, 7, 10)
+    kemadruma_cancelled = kemadruma and (mo_kendra_lagna or ju_mo_kendra)
+
     facts: dict[str, Any] = {
         "confidence.birth_time": 0.95,
         "confidence.d60": 0.85,
         "yoga.gajakesari.formed": gk_status["formed"],
         "yoga.gajakesari.qualified": gk_status["qualified"],
         "yoga.gajakesari.strength": gk_status["strength"],
+        "yoga.sunapha": sunapha,
+        "yoga.anapha": anapha,
+        "yoga.durudhara": durudhara,
+        "yoga.kemadruma": kemadruma,
+        "yoga.kemadruma.cancelled": kemadruma_cancelled,
     }
 
     for h in range(1, 13):

@@ -84,10 +84,19 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("patrika.spouse_karaka", "str"),
         FactSpec("patrika.d30_lagna", "sign"),
         FactSpec("confidence.birth_time", "float"),
+        FactSpec("confidence.lagna", "float"),
+        FactSpec("confidence.bhava_chalit", "float"),
+        FactSpec("confidence.d9", "float"),
+        FactSpec("confidence.d10", "float"),
         FactSpec("confidence.d60", "float"),
         FactSpec("yoga.gajakesari.formed", "bool"),
         FactSpec("yoga.gajakesari.qualified", "bool"),
         FactSpec("yoga.gajakesari.strength", "float"),
+        FactSpec("yoga.sunapha", "bool"),
+        FactSpec("yoga.anapha", "bool"),
+        FactSpec("yoga.durudhara", "bool"),
+        FactSpec("yoga.kemadruma", "bool"),
+        FactSpec("yoga.kemadruma.cancelled", "bool"),
         FactSpec("karaka.7th.natural.primary", "str"),
         FactSpec("jaimini.ishta_devata", "planet"),
         *(FactSpec(f"house.{h}.lord", "planet") for h in range(1, 13)),
@@ -176,14 +185,42 @@ def load_synthesis_corpus(
     return load_corpus(Path(__file__).parent / "rules_synthesis.json", registry)
 
 
-def evaluate_synthesis_rules(
+def load_bhavesh_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Batch 1 Bhavesh Phala rules (BPHS Ch. 24)."""
+    return load_corpus(Path(__file__).parent / "rules_bhavesh.json", registry)
+
+
+def load_graha_bhava_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Batch 2 Graha in Bhava rules (BPHS Ch. 12-23)."""
+    return load_corpus(Path(__file__).parent / "rules_graha_bhava.json", registry)
+
+
+def load_yogas_corpus(
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> tuple[list[Rule], str]:
+    """Load, validate, and policy-lint Batch 3 Core Yogas & Cancellations rules."""
+    return load_corpus(Path(__file__).parent / "rules_yogas.json", registry)
+
+
+def load_sources_registry() -> list[dict[str, Any]]:
+    """Load the structured classical Provenance Registry (sources.json)."""
+    raw = (Path(__file__).parent / "sources.json").read_text(encoding="utf-8")
+    data: list[dict[str, Any]] = json.loads(raw)
+    return data
+
+
+def _evaluate_rule_list(
+    rules: list[Rule],
     normalized_facts: dict[str, Any],
     registry: FactRegistry = DEFAULT_REGISTRY,
 ) -> list[dict[str, Any]]:
-    """Evaluate synthesis rules against normalized facts and attach evidence traces."""
+    """Evaluate a rule list against normalized facts and attach evidence traces."""
     from parashar.knowledge.engine import evaluate
 
-    rules, _ = load_synthesis_corpus(registry)
     rule_map = {r.id: r for r in rules}
     facts = {k: Fact(v, STABLE) for k, v in normalized_facts.items() if k in registry}
     ev = evaluate(rules, facts, registry, school_precedence=SCHOOL_PRECEDENCE)
@@ -213,6 +250,63 @@ def evaluate_synthesis_rules(
             }
         )
     return out
+
+
+def evaluate_synthesis_rules(
+    normalized_facts: dict[str, Any],
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> list[dict[str, Any]]:
+    """Evaluate synthesis rules against normalized facts and attach evidence traces."""
+    rules, _ = load_synthesis_corpus(registry)
+    return _evaluate_rule_list(rules, normalized_facts, registry)
+
+
+def evaluate_knowledge_bank(
+    normalized_facts: dict[str, Any],
+    registry: FactRegistry = DEFAULT_REGISTRY,
+    include_synthesis: bool = True,
+) -> list[dict[str, Any]]:
+    """Evaluate Bhavesh, Graha-in-Bhava, Yogas, and optional synthesis rules."""
+    rules: list[Rule] = []
+    for loader in (load_bhavesh_corpus, load_graha_bhava_corpus, load_yogas_corpus):
+        loaded, _ = loader(registry)
+        rules.extend(loaded)
+    if include_synthesis:
+        syn, _ = load_synthesis_corpus(registry)
+        rules.extend(syn)
+    return _evaluate_rule_list(rules, normalized_facts, registry)
+
+
+def evaluate_ranked_knowledge_bank(
+    normalized_facts: dict[str, Any],
+    *,
+    confidence_map: dict[str, float] | None = None,
+    limit: int = 8,
+    max_per_domain: int = 3,
+    primary_domain: str | None = None,
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> list[dict[str, Any]]:
+    """Evaluate Bhavesh/Graha-Bhava/Yogas/Synthesis and rank via RULE_RANKER_V1."""
+    from parashar.knowledge.ranker import rank_statements
+
+    raw = evaluate_knowledge_bank(normalized_facts, registry=registry, include_synthesis=True)
+    conf = dict(confidence_map or {})
+    for ck in (
+        "confidence.lagna",
+        "confidence.bhava_chalit",
+        "confidence.d9",
+        "confidence.d10",
+        "confidence.d60",
+    ):
+        if ck not in conf and ck in normalized_facts:
+            conf[ck] = float(normalized_facts[ck])
+    return rank_statements(
+        raw,
+        confidence_map=conf,
+        limit=limit,
+        max_per_domain=max_per_domain,
+        primary_domain=primary_domain,
+    )
 
 
 def evaluate_patrika_profile(
