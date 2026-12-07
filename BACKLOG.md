@@ -61,3 +61,6 @@ Status: DONE = implemented with tests; NEXT = ready; BLOCKED = waits on a decisi
 - NEXT: Upagrahas (Gulika/Mandi/etc.), Gandanta, Pushkara, Mrityu Bhaga, Bhrigu Bindu, Yogi/Avayogi (FR-1008..1010)
 - NEXT: Full Muhurta (Choghadiya, Hora, Panchaka, Bhadra Nivas, Disha Shoola) & Ashta-Koota Matchmaking (FR-1011, FR-1012)
 - NEXT: Prashna (Trisphuta/Chatusphuta/Panchasphuta), Ishta/Palana Devata, Karma-Weighting Synthesis (FR-1013..1015)
+- NEXT: Sarvatobhadra Chakra (SBC), 27-Nakshatra Navatara metadata, Dashakoota 10-Porutham (FR-1016..1018)
+- NEXT: Birth-Time Rectification (BTR), Balarishta/Arishta-Bhanga (R-03 safe), Chhayagraha dispositor model (FR-1019..1021)
+- NEXT: Vrat/Festival Panchang, Samskara Muhurta scanner (incl. Guru/Shukra Moudhya), Spiritual Upaya, Synastry overlay, Extended Patrika PDF (FR-1022..1026)

@@ -599,3 +599,14 @@ All ACs are Priority MUST, Verification test, Status ASSUMED unless stated. Expe
 | FR-1013 | Compute Prashna (Horary) indicators: Trisphuta, Chatusphuta, Panchasphuta, and Prashna Arudha. | SHOULD | test | CONFIRMED |
 | FR-1014 | Compute Ishta Devata (12th from Karakamsa) and Palana Devata (6th from Amatyakaraka) spiritual alignment indicators. | SHOULD | test | CONFIRMED |
 | FR-1015 | Provide a Karma-Weighting Synthesis (Dridha / Dridha-Adridha / Adridha) combining Shadbala, Ashtakavarga, Dasha, and Gochara into ranked confidence statements. | MUST | test | CONFIRMED |
+| FR-1016 | Compute Sarvatobhadra Chakra (9x9 SBC grid) with Nakshatra, Vara, Tithi, Swara, and Akshara Vedha for transit impact. | SHOULD | test | CONFIRMED |
+| FR-1017 | Provide full 27-Nakshatra metadata (Devata, Graha lord, Gana, Yoni, Nadi, Tatva, Direction) and Navatara Chakra mapping. | MUST | test | CONFIRMED |
+| FR-1018 | Support South Indian 10-Porutham (Dashakoota: Dina, Gana, Mahendra, Stree-Deergha, Yoni, Rashi, Rashyadhipati, Vashya, Rajju, Vedha) alongside Ashta-Koota. | SHOULD | test | CONFIRMED |
+| FR-1019 | Provide Birth-Time Rectification (BTR) candidate scoring inside an uncertainty window using dated life events and Dasha/Varga alignments. | SHOULD | test | CONFIRMED |
+| FR-1020 | Evaluate Balarishta and Arishta-Bhanga (protective cancellation) indicators with strict R-03 non-deterministic safety framing (never predicting lifespan/death). | MUST | test | CONFIRMED |
+| FR-1021 | Model Rahu/Ketu (Chhayagraha) dispositor-inheritance and sign/nakshatra lordship effects in Yoga and reading evaluation. | MUST | test | CONFIRMED |
+| FR-1022 | Compute annual Vrat & Festival Panchang dates (Ekadashi Smarta/Vaishnava, Pradosh, Sankashti, Purnima, Amavasya, Sankranti) for any location. | SHOULD | test | CONFIRMED |
+| FR-1023 | Provide a Samskara Muhurta scanner (Namakarana, Annaprashana, Vivaha, Griha Pravesha) checking Tara/Chandrabala and Guru/Shukra Moudhya (combustion). | SHOULD | test | CONFIRMED |
+| FR-1024 | Provide scripture-grounded, non-commercial spiritual discipline guidance (Mantra, Daan, Vrat, Seva) linked to Ishta Devata and functional benefics. | SHOULD | test | CONFIRMED |
+| FR-1025 | Support multi-chart Dasha & Sade Sati overlay (family/partner synastry) without persisting PII. | SHOULD | test | CONFIRMED |
+| FR-1026 | Extend the bilingual Hindi/English PDF Patrika to optionally include D10, Ashtakavarga SAV, Yogas, Jaimini, and Varshaphal pages. | MUST | test | CONFIRMED |
