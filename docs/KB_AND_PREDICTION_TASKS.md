@@ -237,3 +237,17 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 | **2. Core Parashari Natal** | `BPHS`, `Laghu Parashari`, `Phaladeepika`, `Saravali`, `Brihat Jataka`, `Jataka Parijata`, `Sarvartha Chintamani`, `Uttara Kalamrita` | Houses, planets, Vargas, Dashas, Yogas, Ashtakavarga, functional nature, Neecha Bhanga, Stri-Jataka |
 | **3. Parallel Jaimini** | `Jaimini Upadesha Sutras` | Chara Karakas (`AK`/`AmK`/`DK`), `AL`, `UL`, `Karakamsha`, `Rashi Drishti`, `Chara Dasha` |
 | **4. Specialized Engines** | `Tajika Neelakanthi`, `Muhurta Chintamani`, `Prasna Marga` | Varshaphal (annual), Muhurta (electional), Prasna (horary, deferred) |
+
+### I2. Master Roadmap Tracker (`T01..T12`)
+
+| ID | Milestone | Status |
+|---|---|---|
+| T01 | Freeze 462-rule corpus & `sources.json` SHA-256 hashes | **DONE** (`release_462.json`, `test_golden_freeze.py`) |
+| T02 | Audit source provenance & rule-schema consistency | **DONE** (`sources.json`, `schema.py`) |
+| T03 | Implement Golden Benchmark manifest & metrics | **DONE** (`tests/golden/manifest.json`, `metrics.py`) |
+| T04 | Implement expert-label schema & blinded review workflow | **DONE** (`tests/golden/expert_labels/TEMPLATE.json`) |
+| T05 | Run `baseline_405.json` & generate metrics report | **DONE** (`tests/golden/reports/baseline_405.json`) |
+| T06–T08 | Implement 12-Lagna roles, MD–AD matrix, 25 Laghu Parashari rules | **DONE** (`timing_lp.py`, `rules_timing.json`) |
+| T09–T10 | Author Parallel Jaimini (16) & Divisional (16) corpora | **DONE** (`rules_jaimini.json`, `rules_varga.json`) |
+| T11 | Run 462-rule benchmark & compare with 405 baseline | **DONE** (`comparison_405_vs_462.md`: +84% evidence families) |
+| T12 | Publish v2.1 release & collect 3-reviewer blind labels on 30 real charts | **IN PROGRESS** (code released; awaiting human SME blind labels) |

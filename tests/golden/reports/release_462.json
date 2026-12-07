@@ -1,0 +1,66 @@
+{
+  "mode": "v2.1_462",
+  "charts": 5,
+  "mean_jaccard": 0.2747,
+  "mean_distinct_evidence_families": 9.2,
+  "mean_top8_retention_5min": 0.9556,
+  "buckets_covered": [
+    "MAIN_INDICATION",
+    "QUALIFICATION",
+    "TIMING_INFLUENCE"
+  ],
+  "pairwise": {
+    "P01:P02": 0.1429,
+    "P01:P03": 0.3333,
+    "P01:P04": 0.2308,
+    "P01:P05": 0.1429,
+    "P02:P03": 0.3333,
+    "P02:P04": 0.2308,
+    "P02:P05": 0.3333,
+    "P03:P04": 0.3333,
+    "P03:P05": 0.3333,
+    "P04:P05": 0.3333
+  },
+  "corpus_freeze": {
+    "total_rules": 462,
+    "sources_sha256": "caeb68656c672674d0a736a0a2cf92fe0fa1d023cfa8fc1c05b9f5fd87cd6273",
+    "corpora": {
+      "rules_bphs.json": {
+        "count": 21,
+        "sha256": "efc83d49e979c23bc4b35467cea85c96edd6ce51dccfbb879d3991240c9bf67c"
+      },
+      "rules_patrika.json": {
+        "count": 57,
+        "sha256": "b9c77a69482788241747899a7d9b6d6c6bfd9170bc3f2fa63a009e2eb77c64b8"
+      },
+      "rules_synthesis.json": {
+        "count": 7,
+        "sha256": "8bc9d94203e4222951136acf136953ec52db1cedb947849275ea13641c485528"
+      },
+      "rules_bhavesh.json": {
+        "count": 144,
+        "sha256": "895ac8b1523a7dd5d78fdfe0fc0286e6000c7b000b8f2c79cf5af0eae0a7314f"
+      },
+      "rules_graha_bhava.json": {
+        "count": 108,
+        "sha256": "113211e375684f2265aeedb71bfe38f1d19771c2a52a3dac7fffc2592ff542f9"
+      },
+      "rules_yogas.json": {
+        "count": 68,
+        "sha256": "573da6a4ea6e57be2e2923414066a875d20db26ff758e3ab6c190df244d14d75"
+      },
+      "rules_timing.json": {
+        "count": 25,
+        "sha256": "3b0b91f87ddc19b30bf39cac76b2c4a82ba4ad158ba8ef0b7766a14465e0f449"
+      },
+      "rules_jaimini.json": {
+        "count": 16,
+        "sha256": "279d3204646e60c2483e46334a3b94f70da2df4312e68cde264eb7f9eb562ea2"
+      },
+      "rules_varga.json": {
+        "count": 16,
+        "sha256": "60b8f35cba54cf73e3daed41c68f4e2371da9a01db69893ee24af31eb38dea6e"
+      }
+    }
+  }
+}
