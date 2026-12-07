@@ -1,0 +1,101 @@
+"""Tests for Wave 1 P0: Question-Based Decision Engine & 10-Year Personal Timeline."""
+
+from fastapi.testclient import TestClient
+
+from parashar.api.app import create_app
+from parashar.astrocore.decision import classify_question
+
+_SAMPLE_BIRTH = {
+    "local": "1990-05-15T10:30:00",
+    "latitude": 28.6139,
+    "longitude": 77.2090,
+    "zone": "Asia/Kolkata",
+}
+
+
+def test_classify_question_en_and_hi() -> None:
+    assert classify_question("Should I switch my job for career growth?") == "career"
+    assert classify_question("मेरा अगला साल करियर के हिसाब से कैसा रहेगा?") == "career"
+    assert classify_question("When is marriage or partnership likely?") == "relationships"
+    assert classify_question("विवाह के योग कब बन रहे हैं?") == "relationships"
+    assert classify_question("Is this a good year for higher education or exam?") == "education"
+    assert classify_question("Should I invest in property for wealth?") == "wealth"
+    assert classify_question("How is my health and vitality?") == "health"
+
+
+def test_predict_includes_10yr_yearly_outlook() -> None:
+    client = TestClient(create_app())
+    res = client.post("/v1/kundali/predict", json=_SAMPLE_BIRTH)
+    assert res.status_code == 200
+    data = res.json()
+    yo = data.get("yearly_outlook")
+    assert isinstance(yo, list)
+    assert len(yo) == 10
+    first = yo[0]
+    for key in (
+        "year",
+        "md",
+        "ad",
+        "pd",
+        "ju_house",
+        "ju_sav",
+        "sa_house",
+        "sa_sav",
+        "activated_domains",
+    ):
+        assert key in first
+
+
+def test_ask_endpoint_en_and_hi_with_uncertainty() -> None:
+    client = TestClient(create_app())
+
+    res_en = client.post(
+        "/v1/kundali/ask",
+        json={
+            **_SAMPLE_BIRTH,
+            "question": "Should I consider a career change in the next 12 months?",
+            "birth_time_interval_minutes": 15,
+        },
+    )
+    assert res_en.status_code == 200
+    brief = res_en.json()
+    assert brief["domain"] == "career"
+    assert "birth_time_reliability" in brief
+    assert "natal_indications" in brief
+    assert "supporting" in brief["natal_indications"]
+    assert "qualifying" in brief["natal_indications"]
+    assert "current_period" in brief
+    assert "timing_windows" in brief
+    assert "practical_considerations" in brief
+    assert "en" in brief["practical_considerations"]
+    assert "hi" in brief["practical_considerations"]
+    assert "confidence" in brief
+    assert set(brief["confidence"].keys()) >= {
+        "calculation",
+        "birth_time",
+        "interpretation_evidence",
+    }
+    assert "summary" in brief
+
+    res_hi = client.post(
+        "/v1/kundali/ask",
+        json={
+            **_SAMPLE_BIRTH,
+            "question": "मेरा अगला साल करियर के हिसाब से कैसा रहेगा?",
+            "birth_time_interval_minutes": 0,
+        },
+    )
+    assert res_hi.status_code == 200
+    brief_hi = res_hi.json()
+    assert brief_hi["domain"] == "career"
+    assert brief_hi["summary"]["hi"]
+
+
+def test_ui_exposes_ask_and_timeline_tabs() -> None:
+    client = TestClient(create_app())
+    res = client.get("/")
+    assert res.status_code == 200
+    html = res.text
+    assert 'id="tab-ask"' in html
+    assert 'id="tab-timeline"' in html
+    assert "/v1/kundali/ask" in html

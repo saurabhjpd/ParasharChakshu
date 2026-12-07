@@ -251,3 +251,14 @@ Already built on `main` and therefore moved from "build" to "validate": Shodashv
 | T09–T10 | Author Parallel Jaimini (16) & Divisional (16) corpora | **DONE** (`rules_jaimini.json`, `rules_varga.json`) |
 | T11 | Run 462-rule benchmark & compare with 405 baseline | **DONE** (`comparison_405_vs_462.md`: +84% evidence families) |
 | T12 | Publish v2.1 release & collect 3-reviewer blind labels on 30 real charts | **IN PROGRESS** (code released; awaiting human SME blind labels) |
+
+---
+
+### I3. Market Leadership Wave 1–3
+
+| Wave / Pri | Feature | Scope & Endpoints | Status |
+|---|---|---|---|
+| Wave 1 (P0) | **Question-Based Jyotish Decision Intelligence Engine ("Ask & Decide")** | `src/parashar/astrocore/decision.py`, `POST /v1/kundali/ask`, `tab-ask` UI (EN/HI classifier, supporting/qualifying natal evidence, current period, timing windows, practical considerations, 3-part confidence) | **DONE** |
+| Wave 1 (P0) | **10-Year Personal Jyotish Timeline** | `yearly_outlook` in `POST /v1/kundali/predict`, `tab-timeline` UI (10-year MD/AD/PD, Jupiter/Saturn transits, SAV total, activated domains) | **DONE** |
+| Wave 2 (P1) | **Birth-Time Rectification & Astrologer Workbench** | Event-driven BTR (`±5/15/30 min` life-event matching), side-by-side chart comparison, consultation note export | **PLANNED** |
+| Wave 3 (P2) | **Relationship / Synastry & Muhurta Decision Support** | Ashtakoota + D9/UL/DK synastry brief, personalized Muhurta scoring | **PLANNED** |

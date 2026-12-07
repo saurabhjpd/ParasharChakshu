@@ -25,6 +25,7 @@ from parashar.astrocore.dasha import (
     build_kalachakra_dasha,
     build_yogini_dasha,
 )
+from parashar.astrocore.decision import build_decision_brief, classify_question
 from parashar.astrocore.forecast import forecast_report
 from parashar.astrocore.jaimini import (
     argala_analysis,
@@ -124,6 +125,12 @@ class BirthRequest(BaseModel):
         if v.tzinfo is not None:
             raise ValueError("local must be naive (no UTC offset); use zone or manual offset")
         return v
+
+
+class AskRequest(BirthRequest):
+    question: str = Field(min_length=2, max_length=500)
+    domain: str | None = None
+    birth_time_interval_minutes: int = Field(default=0, ge=0, le=120)
 
 
 class ForecastRequest(BirthRequest):
@@ -703,7 +710,59 @@ def create_app(
                 confidence_map=conf_map,
                 limit=8,
             )
+            asc_sign = int(k.lagna["sign"])
+            psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+            ak = ashtakavarga(asc_sign, psigns)
+            pred["yearly_outlook"] = compute_10yr_outlook(
+                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+            )
             return pred
+        except EphemerisRangeError as e:
+            raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
+
+    @app.post("/v1/kundali/ask")
+    def ask_question_endpoint(req: AskRequest) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        try:
+            pred = predict_comprehensive(
+                k,
+                engine(),
+                cfg,
+                req.latitude,
+                req.longitude,
+                as_of_utc=datetime.now(UTC),
+                gender=req.gender,
+            )
+            stab = calculate_stability(
+                _to_birth_input(req), engine(), cfg, req.birth_time_interval_minutes
+            )
+            conf_map = {
+                f"confidence.{ck}": float(stab[ck])
+                for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
+            }
+            pred["normalized_facts"].update(conf_map)
+            target_dom = req.domain or classify_question(req.question)
+            ranked = evaluate_ranked_knowledge_bank(
+                pred["normalized_facts"],
+                confidence_map=conf_map,
+                limit=8,
+                primary_domain=target_dom,
+            )
+            asc_sign = int(k.lagna["sign"])
+            psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+            ak = ashtakavarga(asc_sign, psigns)
+            yearly = compute_10yr_outlook(
+                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+            )
+            return build_decision_brief(
+                question=req.question,
+                pred=pred,
+                confidence=stab,
+                yearly_outlook=yearly,
+                ranked_insights=ranked,
+                domain_override=req.domain,
+            )
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
 
