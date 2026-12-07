@@ -112,6 +112,10 @@ class BirthRequest(BaseModel):
     name: str | None = Field(
         default=None, max_length=100, description="Validation only; never stored"
     )
+    place_name: str | None = Field(default=None, max_length=120)
+    father_name: str | None = Field(default=None, max_length=100)
+    mother_name: str | None = Field(default=None, max_length=100)
+    gotra: str | None = Field(default=None, max_length=80)
     gender: Literal["M", "F", "O"] = "O"
 
     @field_validator("local")
@@ -377,7 +381,7 @@ def create_app(
         devanagari_digits: bool | None = Query(default=None),
         display_zone: str = Query(default="Asia/Kolkata"),
         extended: bool = Query(default=True),
-        hide_provenance: bool = Query(default=False),
+        hide_provenance: bool = Query(default=True),
     ) -> Response:
         try:
             ZoneInfo(display_zone)
@@ -460,6 +464,13 @@ def create_app(
                 ),
                 "jaimini_profile": pred.get("jaimini_profile"),
                 "confidence": calculate_stability(_to_birth_input(req), engine(), cfg, 0),
+                "subject_meta": {
+                    "name": req.name,
+                    "place_name": req.place_name,
+                    "father_name": req.father_name,
+                    "mother_name": req.mother_name,
+                    "gotra": req.gotra,
+                },
                 "gender": req.gender,
                 "hide_provenance": hide_provenance,
                 "eff_scores": pred["effective_planet_scores"],

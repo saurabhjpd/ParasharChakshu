@@ -186,6 +186,26 @@ UI_HTML = """<!doctype html>
         </select>
       </div>
     </div>
+    <div class="row">
+      <div>
+        <label for="father-name">Father's Name / पिता का नाम</label>
+        <input id="father-name" value="" placeholder="Optional" />
+      </div>
+      <div>
+        <label for="mother-name">Mother's Name / माता का नाम</label>
+        <input id="mother-name" value="" placeholder="Optional" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="place-name">Birth Place / जन्म स्थान</label>
+        <input id="place-name" value="New Delhi, India" placeholder="City, Country" />
+      </div>
+      <div>
+        <label for="gotra">Gotra / गोत्र</label>
+        <input id="gotra" value="" placeholder="Optional" />
+      </div>
+    </div>
     <button id="btn-gen" type="button" onclick="computeAll()">Compute Kundali</button>
     <div class="btn-row">
       <button id="btn-pdf" class="secondary" type="button" onclick="downloadPdf()">Download PDF</button>
@@ -302,6 +322,10 @@ function payload() {
     node: document.getElementById("node").value,
     year_length: document.getElementById("year-length").value,
     name: document.getElementById("name").value || null,
+    place_name: document.getElementById("place-name").value || null,
+    father_name: document.getElementById("father-name").value || null,
+    mother_name: document.getElementById("mother-name").value || null,
+    gotra: document.getElementById("gotra").value || null,
     gender: document.getElementById("gender").value
   };
 }

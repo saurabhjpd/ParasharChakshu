@@ -70,8 +70,8 @@ def test_kb20_kb21_pr31_grounded_patrika_and_barnum_control() -> None:
     # KB-21: UI includes provenance toggle; PDF renders both with and without appendix
     ui_html = client.get("/").text
     assert "Source & Rule Provenance" in ui_html
-    pdf_with = client.post("/v1/kundali/report.pdf?lang=hi", json=c1)
-    pdf_without = client.post("/v1/kundali/report.pdf?lang=hi&hide_provenance=true", json=c1)
+    pdf_with = client.post("/v1/kundali/report.pdf?lang=hi&hide_provenance=false", json=c1)
+    pdf_without = client.post("/v1/kundali/report.pdf?lang=hi", json=c1)
     assert pdf_with.status_code == 200 and pdf_with.content[:4] == b"%PDF"
     assert pdf_without.status_code == 200 and pdf_without.content[:4] == b"%PDF"
     assert len(pdf_with.content) > len(pdf_without.content)

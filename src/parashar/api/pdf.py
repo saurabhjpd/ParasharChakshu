@@ -103,7 +103,12 @@ def _build_html(
     bh_key = str(cfg.get("bhava_system", "SRIPATI"))
     ay_lbl = _AYANAMSA_HI.get(ay_key, ay_key) if hi else ay_key
     bh_lbl = _BHAVA_HI.get(bh_key, bh_key) if hi else bh_key
-    subject_name = str(inp.get("name") or "").strip()
+    subj = ext.get("subject_meta") or {}
+    subject_name = str(subj.get("name") or inp.get("name") or "").strip()
+    father_name = str(subj.get("father_name") or "").strip()
+    mother_name = str(subj.get("mother_name") or "").strip()
+    place_name = str(subj.get("place_name") or "").strip()
+    gotra_name = str(subj.get("gotra") or "").strip()
 
     css = build_css(
         header_left="पराशर चक्षु · वैदिक ज्योतिष प्रतिवेदन"
@@ -134,9 +139,11 @@ def _build_html(
 
     <div class="cover-grid">
       <div class="cover-meta">
-        {f'<div class="meta-row"><span class="meta-label">{"जातक / नाम" if hi else "Subject"}</span><span class="meta-val">{escape(subject_name)}</span></div>' if subject_name else ""}
+        {f'<div class="meta-row"><span class="meta-label">{"जातक का नाम" if hi else "Name"}</span><span class="meta-val">{escape(subject_name)}</span></div>' if subject_name else ""}
+        {f'<div class="meta-row"><span class="meta-label">{"पिता / माता" if hi else "Parents (Father / Mother)"}</span><span class="meta-val">{escape(" · ".join(x for x in (father_name, mother_name) if x))}</span></div>' if (father_name or mother_name) else ""}
+        {f'<div class="meta-row"><span class="meta-label">{"गोत्र" if hi else "Gotra"}</span><span class="meta-val">{escape(gotra_name)}</span></div>' if gotra_name else ""}
         <div class="meta-row"><span class="meta-label">{"जन्म तिथि एवं समय" if hi else "Date & Time of Birth"}</span><span class="meta-val">{escape(fmt_digits(date_part, dev))} · {escape(fmt_digits(time_part[:5], dev))} ({escape(tz_lbl)})</span></div>
-        <div class="meta-row"><span class="meta-label">{"स्थान निर्देशांक" if hi else "Birth Coordinates"}</span><span class="meta-val">{escape(fmt_digits(f"{float(inp['latitude']):.4f}° N, {float(inp['longitude']):.4f}° E", dev))}</span></div>
+        <div class="meta-row"><span class="meta-label">{"जन्म स्थान एवं निर्देशांक" if hi else "Birth Place & Coordinates"}</span><span class="meta-val">{f"{escape(place_name)} · " if place_name else ""}{escape(fmt_digits(f"{float(inp['latitude']):.4f}° N, {float(inp['longitude']):.4f}° E", dev))}</span></div>
         <div class="meta-row"><span class="meta-label">{"लग्न एवं राशि" if hi else "Ascendant (Lagna)"}</span><span class="meta-val">{escape(sign_name(asc_sign, lang))} · {escape(fmt_digits(lagna["degree"], dev))}</span></div>
         <div class="meta-row"><span class="meta-label">{"चन्द्र राशि एवं नक्षत्र" if hi else "Moon Sign & Nakshatra"}</span><span class="meta-val">{escape(sign_name(int(moon["sign"]), lang))} · {escape(NAKSHATRAS[int(moon["nakshatra"]) - 1][1 if hi else 0])} ({escape(fmt_digits(moon["pada"], dev))})</span></div>
         <div class="meta-row"><span class="meta-label">{"लिंग (कारक आधार)" if hi else "Profile Basis"}</span><span class="meta-val">{escape(gender_lbl)}</span></div>
@@ -509,9 +516,10 @@ def _build_html(
         </div>
         """
 
-    # ── FINAL PAGE(S): METHODOLOGY, CONFIDENCE & PROVENANCE APPENDIX ──
-    prov_rows: list[str] = []
+    # ── FINAL PAGE(S): METHODOLOGY, CONFIDENCE & PROVENANCE APPENDIX (opt-in) ──
+    p9_html = ""
     if not ext.get("hide_provenance"):
+        prov_rows: list[str] = []
         for s in statements or []:
             pr = s.get("provenance", {})
             prov_rows.append(
@@ -534,19 +542,39 @@ def _build_html(
                     f"<td>{escape(str(it.get('tier', '')))}</td>"
                     f"<td>{escape(str(pr.get('source_text', '')))} ({escape(str(pr.get('reference', '')))})</td></tr>"
                 )
-
-    p9_html = f"""
-    <div class="page-break"></div>
-    {section_header("APPENDIX · METHODOLOGY & PROVENANCE", "गणना पद्धति, स्थिरता एवं शास्त्र संदर्भ" if hi else "Methodology, Confidence & Scholarly Provenance")}
-    <h3 class="sub-head">{"जन्म-समय स्थिरता सूचकांक" if hi else "Birth-Time Stability & Confidence"}</h3>
-    {render_confidence_strip(ext.get("confidence"), lang, dev)}
-    <div class="card">
-      <p style="margin:3px 0;"><strong>{"पंचांग व खगोल इंजन:" if hi else "Ephemeris & Ayanamsa:"}</strong> Skyfield DE440s · {escape(ay_lbl)} · {escape(bh_lbl)}</p>
-      <p style="margin:3px 0;"><strong>{"प्रामाणिक संस्करण:" if hi else "Canonical Editions:"}</strong> BPHS (Ranjan V1/V2), Laghu Parashari, Phaladeepika (Sastri 1937), Saravali (Santhanam 1983), Jaimini Upadesha Sutras (Rath 1997)</p>
-      <p style="margin:3px 0;"><strong>{"सीमाएँ:" if hi else "Interpretive Limits:"}</strong> {"यह प्रतिवेदन पारंपरिक ज्योतिषीय सिद्धांतों पर आधारित है; इसे चिकित्सीय, कानूनी या निश्चित भविष्यवाणी के रूप में न लें।" if hi else "This publication presents traditional Jyotish principles; analytical indices are not statistical event probabilities or medical/legal advice."}</p>
-    </div>
-    {f'<h3 class="sub-head">{"नियम एवं शास्त्र संदर्भ (Provenance)" if hi else "Rule & Classical Provenance"}</h3><table><thead><tr><th>{"नियम" if hi else "Rule ID"}</th><th>{"स्तर" if hi else "Tier"}</th><th>{"ग्रंथ एवं संदर्भ" if hi else "Source & Reference"}</th></tr></thead><tbody>{"".join(prov_rows)}</tbody></table>' if prov_rows else ""}
-    """
+        p9_html = f"""
+        <div class="page-break"></div>
+        {
+            section_header(
+                "APPENDIX · METHODOLOGY & PROVENANCE",
+                "गणना पद्धति, स्थिरता एवं शास्त्र संदर्भ"
+                if hi
+                else "Methodology, Confidence & Scholarly Provenance",
+            )
+        }
+        <h3 class="sub-head">{
+            "जन्म-समय स्थिरता सूचकांक" if hi else "Birth-Time Stability & Confidence"
+        }</h3>
+        {render_confidence_strip(ext.get("confidence"), lang, dev)}
+        <div class="card">
+          <p style="margin:3px 0;"><strong>{
+            "पंचांग व खगोल इंजन:" if hi else "Ephemeris & Ayanamsa:"
+        }</strong> Skyfield DE440s · {escape(ay_lbl)} · {escape(bh_lbl)}</p>
+          <p style="margin:3px 0;"><strong>{
+            "प्रामाणिक संस्करण:" if hi else "Canonical Editions:"
+        }</strong> BPHS (Ranjan V1/V2), Laghu Parashari, Phaladeepika (Sastri 1937), Saravali (Santhanam 1983), Jaimini Upadesha Sutras (Rath 1997)</p>
+          <p style="margin:3px 0;"><strong>{"सीमाएँ:" if hi else "Interpretive Limits:"}</strong> {
+            "यह प्रतिवेदन पारंपरिक ज्योतिषीय सिद्धांतों पर आधारित है; इसे चिकित्सीय, कानूनी या निश्चित भविष्यवाणी के रूप में न लें।"
+            if hi
+            else "This publication presents traditional Jyotish principles; analytical indices are not statistical event probabilities or medical/legal advice."
+        }</p>
+        </div>
+        {
+            f'<h3 class="sub-head">{"नियम एवं शास्त्र संदर्भ (Provenance)" if hi else "Rule & Classical Provenance"}</h3><table><thead><tr><th>{"नियम" if hi else "Rule ID"}</th><th>{"स्तर" if hi else "Tier"}</th><th>{"ग्रंथ एवं संदर्भ" if hi else "Source & Reference"}</th></tr></thead><tbody>{"".join(prov_rows)}</tbody></table>'
+            if prov_rows
+            else ""
+        }
+        """
 
     return f"""<!doctype html>
 <html lang="{lang}">
