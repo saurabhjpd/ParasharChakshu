@@ -433,6 +433,7 @@ def create_app(
                 "karma": f"{ks['karma_class']} ({ks['confidence_score']}%)",
                 "samvat_masa": sm,
                 "domains": pred["domains"],
+                "patrika_profile": pred["patrika_profile"],
                 "eff_scores": pred["effective_planet_scores"],
                 "func_nature": fn,
                 "dasha_conv": pred["dasha_convergence"],

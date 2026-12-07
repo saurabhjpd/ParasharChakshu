@@ -14,6 +14,7 @@ from parashar.astrocore.dasha import (
 from parashar.astrocore.gochara import chandrabala, saturn_phase, tara_bala, vedha_check
 from parashar.astrocore.jaimini import chara_dasha, devata_and_chhayagraha, rashi_drishti
 from parashar.astrocore.kundali import Kundali
+from parashar.astrocore.patrika_profile import build_patrika_profile
 from parashar.astrocore.positions import classify
 from parashar.astrocore.strength import (
     GRAHAS_7,
@@ -268,4 +269,5 @@ def predict_comprehensive(
         "doshas": doshas,
         "ishta_devata": dev_ch["ishta_devata"],
         "domains": domains,
+        "patrika_profile": build_patrika_profile(k, eff_scores, fn, ak, doshas, dev_ch),
     }

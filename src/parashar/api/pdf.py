@@ -222,6 +222,7 @@ def _build_html(
     planet_strength_html = ""
     active_dasha_html = ""
     upaya_html = ""
+    patrika_profile_html = ""
     if extended_data and extended_data.get("domains"):
         domain_rows_html = "".join(
             f"<tr><td><b>{escape(d['title'][lang])}</b></td>"
@@ -280,6 +281,20 @@ def _build_html(
             f'<div class="kb-card"><b>{"आध्यात्मिक एवं वैदिक उपाय (सात्विक)" if hi else "Spiritual Discipline (Upaya)"}:</b> '
             f"{escape(ip.get('mantra', ''))} · {escape(ip.get('daan', ''))} · {escape(ip.get('seva', ''))}</div>"
         )
+        prof_sections = extended_data.get("patrika_profile", [])
+        if prof_sections:
+            sec_blocks: list[str] = []
+            for sec in prof_sections:
+                items_html = "".join(
+                    f'<div class="kb-card"><b>{escape(it["label"][lang])}:</b> {escape(it["text"][lang])}</div>'
+                    for it in sec.get("items", [])
+                )
+                sec_blocks.append(f'<h3 style="margin-top:8px;">{escape(sec["title"][lang])}</h3>{items_html}')
+            patrika_profile_html = (
+                '<div class="page-break"></div>'
+                f'<h2>{"व्यक्तित्व, रंग-रूप, माता-पिता, भाई-बहन एवं जीवन विवरण" if hi else "Appearance, Family, Education, Career & Life Profile"}</h2>'
+                + "".join(sec_blocks)
+            )
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -687,6 +702,7 @@ def _build_html(
     <tbody>{domain_rows_html}</tbody>
   </table>
   {upaya_html}
+  {patrika_profile_html}
   '''
     }
 </body>

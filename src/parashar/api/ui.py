@@ -190,6 +190,7 @@ UI_HTML = """<!doctype html>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('panchang', this)" id="t-panchang">Panchang &amp; Avakhada</button>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('uncertainty', this)" id="t-uncertainty">Time Uncertainty</button>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('kb', this)" id="t-kb">Knowledge Bank</button>
+      <button class="tab" role="tab" aria-selected="false" onclick="showTab('profile', this)" id="t-profile">Life Profile</button>
       <button class="tab" role="tab" aria-selected="false" onclick="showTab('forecast', this)" id="t-forecast">Forecast (1 yr)</button>
     </div>
 
@@ -218,6 +219,7 @@ UI_HTML = """<!doctype html>
     <section id="tab-panchang" style="display:none;"></section>
     <section id="tab-uncertainty" style="display:none;"></section>
     <section id="tab-kb" style="display:none;"></section>
+    <section id="tab-profile" style="display:none;"></section>
     <section id="tab-forecast" style="display:none;"></section>
   </main>
 </div>
@@ -233,7 +235,7 @@ const I18N = {
     fold: "DST Fold", lmt: "Use LMT", name: "Name (Validation only, never stored)",
     gen: "Compute Kundali", pdf: "Download PDF", print: "Print Chart",
     charts: "Charts", planets: "Planets & Dasha", panchang: "Panchang & Avakhada",
-    uncertainty: "Time Uncertainty", kb: "Knowledge Bank", forecast: "Forecast (1 yr)",
+    uncertainty: "Time Uncertainty", kb: "Knowledge Bank", profile: "Life Profile", forecast: "Forecast (1 yr)",
     chartTable: "House Data Table", computing: "Computing...", ready: "Ready.",
     legend: "<strong>As / ल</strong> Lagna &nbsp; <strong>(R)</strong> Retrograde &nbsp; <strong>(C)</strong> Combust &nbsp; <strong>H</strong> Whole-sign &nbsp; <strong>C</strong> Chalit &nbsp; <strong>1–12</strong> Rashi",
     digitsOn: "Digits: ०-९", digitsOff: "Digits: 0-9"
@@ -247,7 +249,7 @@ const I18N = {
     fold: "DST फ़ोल्ड", lmt: "स्थानीय माध्य समय (LMT)", name: "नाम (केवल सत्यापन, संग्रहित नहीं)",
     gen: "कुंडली बनाएँ", pdf: "PDF डाउनलोड", print: "चार्ट प्रिंट",
     charts: "कुंडली चक्र", planets: "ग्रह एवं दशा", panchang: "पंचांग एवं अवकहड़ा",
-    uncertainty: "समय अनिश्चितता", kb: "ज्ञान कोश (BPHS)", forecast: "गोचर पूर्वानुमान (1 वर्ष)",
+    uncertainty: "समय अनिश्चितता", kb: "ज्ञान कोश (BPHS)", profile: "जीवन विवरण", forecast: "गोचर पूर्वानुमान (1 वर्ष)",
     chartTable: "भाव डेटा तालिका", computing: "गणना हो रही है...", ready: "तैयार।",
     legend: "<strong>ल / As</strong> लग्न &nbsp; <strong>(R)</strong> वक्री &nbsp; <strong>(C)</strong> अस्त &nbsp; <strong>H</strong> राशि भाव &nbsp; <strong>C</strong> चलित भाव &nbsp; <strong>१–१२</strong> राशि",
     digitsOn: "अंक: ०-९", digitsOff: "अंक: 0-9"
@@ -260,7 +262,7 @@ const RASHI_NAMES = {
 };
 
 let LANG = "hi", DEV_DIGITS = true, CHART = "D1";
-let DATA = null, KB = null, FORECAST = null, UNCERTAINTY = null;
+let DATA = null, KB = null, PRED = null, FORECAST = null, UNCERTAINTY = null;
 let SVGS = {}, PLACES_CACHE = [];
 let SELECTED_MD = 0, SELECTED_AD = 0;
 
@@ -337,6 +339,7 @@ function applyLabels() {
   document.getElementById("t-panchang").textContent = t.panchang;
   document.getElementById("t-uncertainty").textContent = t.uncertainty;
   document.getElementById("t-kb").textContent = t.kb;
+  document.getElementById("t-profile").textContent = t.profile;
   document.getElementById("t-forecast").textContent = t.forecast;
   document.getElementById("lbl-chart-table").textContent = t.chartTable;
   document.getElementById("chart-legend").innerHTML = t.legend;
@@ -362,7 +365,7 @@ async function toggleDigits() {
 }
 
 function showTab(name, btn) {
-  for (const id of ["charts", "planets", "panchang", "uncertainty", "kb", "forecast"]) {
+  for (const id of ["charts", "planets", "panchang", "uncertainty", "kb", "profile", "forecast"]) {
     document.getElementById("tab-" + id).style.display = id === name ? "block" : "none";
   }
   btn.parentElement.querySelectorAll(".tab").forEach(b => {
@@ -494,6 +497,25 @@ function renderAll() {
       KB.statements.map(s => `<div class="rule-card">${esc(s.text[LANG])}</div>`).join("");
   }
 
+  if (PRED && PRED.patrika_profile) {
+    const profHtml = PRED.patrika_profile.map(sec =>
+      `<h3 style="margin-top:16px;">${esc(sec.title[LANG])}</h3>` +
+      sec.items.map(it =>
+        `<div class="rule-card"><strong>${esc(it.label[LANG])}:</strong> ${esc(it.text[LANG])}</div>`
+      ).join("")
+    ).join("");
+    const domHtml = (PRED.domains || []).length
+      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "जीवन के मुख्य क्षेत्रों का बल" : "Life Domain Strength"}</h3>` +
+        `<table><thead><tr><th>${LANG === "hi" ? "क्षेत्र" : "Domain"}</th><th>${LANG === "hi" ? "अंक" : "Score"}</th><th>${LANG === "hi" ? "स्थिति" : "Outlook"}</th></tr></thead><tbody>` +
+        PRED.domains.map(d =>
+          `<tr><td>${esc(d.title[LANG])}</td><td>${fmtDigits(d.score)}/${fmtDigits(100)}</td><td>${esc(d.outlook[LANG])}</td></tr>`
+        ).join("") + `</tbody></table>`
+      : "";
+    document.getElementById("tab-profile").innerHTML =
+      `<p class="muted">${LANG === "hi" ? "शारीरिक बनावट, रंग-रूप, माता-पिता, भाई-बहन, पढ़ाई, स्वास्थ्य, करियर और सरल उपाय" : "Appearance, Parents, Siblings, Study, Health, Career & Simple Remedies"}</p>` +
+      profHtml + domHtml;
+  }
+
   if (FORECAST) {
     const evRows = FORECAST.events.slice(0, 40).map(e =>
       `<tr><td>${fmtDigits(e.utc.slice(0, 16))}</td><td>${esc(e.body)}</td><td>${esc(e.type)}</td><td>${fmtDigits(e.sign || "")}</td><td>${fmtDigits(e.house_from_lagna || "")}</td></tr>`
@@ -536,9 +558,10 @@ async function computeAll() {
   const body = JSON.stringify(payload());
   const hdr = { "Content-Type": "application/json" };
   try {
-    const [kRes, kbRes] = await Promise.all([
+    const [kRes, kbRes, pRes] = await Promise.all([
       fetch("/v1/kundali", { method: "POST", headers: hdr, body }),
       fetch("/v1/kundali/interpret", { method: "POST", headers: hdr, body }),
+      fetch("/v1/kundali/predict", { method: "POST", headers: hdr, body }),
     ]);
     if (!kRes.ok) {
       const errText = await kRes.text();
@@ -549,6 +572,7 @@ async function computeAll() {
     }
     DATA = await kRes.json();
     KB = kbRes.ok ? await kbRes.json() : null;
+    PRED = pRes.ok ? await pRes.json() : null;
     SVGS = {};
     SELECTED_MD = 0;
     SELECTED_AD = 0;
