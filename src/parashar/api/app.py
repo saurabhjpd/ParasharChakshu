@@ -9,6 +9,7 @@ from collections import defaultdict, deque
 from collections.abc import Awaitable, Callable
 from datetime import datetime
 from typing import Any, Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
@@ -296,13 +297,31 @@ def create_app(
         }
 
     @app.post("/v1/kundali/report.pdf")
-    def report_pdf(req: BirthRequest, lang: Literal["en", "hi"] = "hi") -> Response:
+    def report_pdf(
+        req: BirthRequest,
+        lang: Literal["en", "hi"] = "hi",
+        devanagari_digits: bool | None = Query(default=None),
+        display_zone: str = Query(default="Asia/Kolkata"),
+    ) -> Response:
+        try:
+            ZoneInfo(display_zone)
+        except ZoneInfoNotFoundError as exc:
+            raise HTTPException(
+                422, {"code": "TIME_ZONE_INVALID", "message": f"unknown zone: {display_zone}"}
+            ) from exc
         k = run(req)
         data = _serialize_kundali(k, req.name)
         facts = facts_from_chart_data(k.lagna, k.planets, k.dasha.birth_lord)
         ev = evaluate(kb_rules, facts, DEFAULT_REGISTRY, school_precedence=SCHOOL_PRECEDENCE)
         stmts = [{"rule_id": s.rule_id, "tier": s.tier, "text": s.text} for s in ev.statements]
-        pdf_bytes = render_kundali_pdf(data, k.charts, stmts, lang=lang)
+        pdf_bytes = render_kundali_pdf(
+            data,
+            k.charts,
+            stmts,
+            lang=lang,
+            display_zone=display_zone,
+            devanagari_digits=devanagari_digits,
+        )
         return Response(
             pdf_bytes,
             media_type="application/pdf",

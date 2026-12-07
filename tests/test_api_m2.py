@@ -75,6 +75,12 @@ def test_ui_interpret_pdf_and_forecast_endpoints(eph):
     pdf = c.post("/v1/kundali/report.pdf", json=BODY)
     assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf"
     assert pdf.content.startswith(b"%PDF-1.") and pdf.content.rstrip().endswith(b"%%EOF")
+    pdf_west = c.post(
+        "/v1/kundali/report.pdf?lang=hi&devanagari_digits=false&display_zone=Asia/Kolkata",
+        json=BODY,
+    )
+    assert pdf_west.status_code == 200
+    assert c.post("/v1/kundali/report.pdf?display_zone=Invalid/Zone", json=BODY).status_code == 422
 
     fc = c.post("/v1/forecast", json=dict(BODY, days=30))
     assert fc.status_code == 200 and "events" in fc.json()

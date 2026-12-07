@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from html import escape
 from typing import Any, Literal
+from zoneinfo import ZoneInfo
 
 from parashar.api.render import centroid
 from parashar.astrocore.charts import Chart
@@ -96,13 +98,29 @@ def _render_html_chart(chart: Chart, lang: Literal["en", "hi"], dev: bool) -> st
     return f'<div class="chart-stage">{"".join(lines)}{"".join(overlays)}</div>'
 
 
+def _fmt_date(iso_utc: str, tz: ZoneInfo, dev: bool) -> str:
+    dt = datetime.fromisoformat(iso_utc).astimezone(tz)
+    return _d(dt.strftime("%Y-%m-%d"), dev)
+
+
+def _tz_label(tz_name: str) -> str:
+    if tz_name == "Asia/Kolkata":
+        return "IST"
+    return tz_name.rsplit("/", 1)[-1].replace("_", " ")
+
+
 def _build_html(
     data: dict[str, Any],
     charts: dict[str, Chart],
     statements: list[dict[str, Any]] | None,
     lang: Literal["en", "hi"],
+    display_zone: str = "Asia/Kolkata",
+    devanagari_digits: bool | None = None,
 ) -> str:
     hi = lang == "hi"
+    dev = hi if devanagari_digits is None else devanagari_digits
+    tz = ZoneInfo(display_zone)
+    tz_lbl = _tz_label(display_zone)
     m = data["manifest"]
     inp = m["input"]
     cfg = m["config"]
@@ -110,9 +128,9 @@ def _build_html(
     av = data["avakhada"]
     pan = data["panchang"]
 
-    d1_html = _render_html_chart(charts["D1"], lang, hi)
-    d9_html = _render_html_chart(charts["D9"], lang, hi)
-    chandra_html = _render_html_chart(charts["CHANDRA"], lang, hi)
+    d1_html = _render_html_chart(charts["D1"], lang, dev)
+    d9_html = _render_html_chart(charts["D9"], lang, dev)
+    chandra_html = _render_html_chart(charts["CHANDRA"], lang, dev)
 
     lagna_lbl = _sign_name(int(lagna["sign"]), lang)
     lagna_nak = NAKSHATRAS[int(lagna["nakshatra"]) - 1][1 if hi else 0]
@@ -130,9 +148,9 @@ def _build_html(
     p_rows: list[str] = [
         f"<tr class='lagna-row'><td><b>{'लग्न' if hi else 'Lagna'}</b></td>"
         f"<td>{escape(lagna_lbl)}</td>"
-        f"<td>{_d(lagna['degree'], hi)}</td>"
-        f"<td>{escape(lagna_nak)} ({_d(lagna['pada'], hi)})</td>"
-        f"<td>{_d('1', hi)} / {_d('1', hi)}</td>"
+        f"<td>{_d(lagna['degree'], dev)}</td>"
+        f"<td>{escape(lagna_nak)} ({_d(lagna['pada'], dev)})</td>"
+        f"<td>{_d('1', dev)} / {_d('1', dev)}</td>"
         f"<td>—</td></tr>"
     ]
     for p in data["planets"]:
@@ -154,9 +172,9 @@ def _build_html(
         p_rows.append(
             f"<tr><td><b>{escape(pname)}</b></td>"
             f"<td>{escape(sname)}</td>"
-            f"<td>{escape(_d(p['degree'], hi))}</td>"
-            f"<td>{escape(nname)} ({_d(p['pada'], hi)})</td>"
-            f"<td>{_d(p['house_whole'], hi)} / {_d(p['house_chalit'], hi)}</td>"
+            f"<td>{escape(_d(p['degree'], dev))}</td>"
+            f"<td>{escape(nname)} ({_d(p['pada'], dev)})</td>"
+            f"<td>{_d(p['house_whole'], dev)} / {_d(p['house_chalit'], dev)}</td>"
             f"<td>{escape(dig)}</td></tr>"
         )
 
@@ -167,7 +185,7 @@ def _build_html(
         maha_cards.append(
             f'<div class="dasha-cell">'
             f'<div class="d-lord">{escape(lord)}</div>'
-            f'<div class="d-dates">{_d(row["start"][:10], hi)} → {_d(row["end"][:10], hi)}</div>'
+            f'<div class="d-dates">{_fmt_date(row["start"], tz, dev)} → {_fmt_date(row["end"], tz, dev)}</div>'
             f"</div>"
         )
 
@@ -178,7 +196,7 @@ def _build_html(
     ]
     antar_html = "".join(
         f"<tr><td><b>{escape(_planet_full(r['lords'][0], lang))} – {escape(_planet_full(r['lords'][1], lang))}</b></td>"
-        f"<td>{_d(r['start'][:10], hi)}</td><td>{_d(r['end'][:10], hi)}</td></tr>"
+        f"<td>{_fmt_date(r['start'], tz, dev)}</td><td>{_fmt_date(r['end'], tz, dev)}</td></tr>"
         for r in antar_rows
     )
 
@@ -222,7 +240,7 @@ def _build_html(
       margin-bottom: 2mm;
     }}
     @top-right {{
-      content: "{escape(_d(date_part, hi))} · {escape(_d(time_part[:5], hi))}";
+      content: "{escape(_d(date_part, dev))} · {escape(_d(time_part[:5], dev))} ({escape(tz_lbl)})";
       font-family: "NotoDev", "DejaVu Sans", sans-serif;
       font-size: 7.5pt;
       color: #78716c;
@@ -420,14 +438,14 @@ def _build_html(
 
   <div class="meta-grid">
     <div class="meta-row">
-      <div class="meta-cell"><span class="meta-lbl">{"जन्म तिथि व समय" if hi else "Birth Date & Time"}</span><span class="meta-val">{_d(date_part, hi)} · {_d(time_part[:5], hi)} ({escape(zone_lbl)})</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"स्थान निर्देशांक" if hi else "Coordinates"}</span><span class="meta-val">{_d(inp["latitude"], hi)}° N, {_d(inp["longitude"], hi)}° E</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"लग्न / नामाक्षर" if hi else "Lagna / Naam Akshar"}</span><span class="meta-val">{escape(lagna_lbl)} {_d(lagna["degree"], hi)} · {escape(naam_lbl)}</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{"जन्म तिथि व समय" if hi else "Birth Date & Time"}</span><span class="meta-val">{_d(date_part, dev)} · {_d(time_part[:5], dev)} ({escape(zone_lbl)})</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{"स्थान निर्देशांक" if hi else "Coordinates"}</span><span class="meta-val">{_d(inp["latitude"], dev)}° N, {_d(inp["longitude"], dev)}° E</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{"लग्न / नामाक्षर" if hi else "Lagna / Naam Akshar"}</span><span class="meta-val">{escape(lagna_lbl)} {_d(lagna["degree"], dev)} · {escape(naam_lbl)}</span></div>
     </div>
     <div class="meta-row">
       <div class="meta-cell"><span class="meta-lbl">{"राशि / नक्षत्र-चरण" if hi else "Rashi / Nakshatra-Pada"}</span><span class="meta-val">{escape(av["rashi"][lang])} · {escape(pan["nakshatra"]["name"][lang])}</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"अयनांश / भाव प्रणाली" if hi else "Ayanamsa / Bhava"}</span><span class="meta-val">{escape(ay_lbl)} ({_d(cfg["ayanamsa_value"], hi)}°) · {escape(bhava_lbl)}</span></div>
-      <div class="meta-cell"><span class="meta-lbl">{"जन्म दशा शेष" if hi else "Birth Dasha Balance"}</span><span class="meta-val">{escape(birth_lord)} ({_d(data["dasha"]["balance_years"], hi)} {"वर्ष" if hi else "yr"})</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{"अयनांश / भाव प्रणाली" if hi else "Ayanamsa / Bhava"}</span><span class="meta-val">{escape(ay_lbl)} ({_d(cfg["ayanamsa_value"], dev)}°) · {escape(bhava_lbl)}</span></div>
+      <div class="meta-cell"><span class="meta-lbl">{"जन्म दशा शेष" if hi else "Birth Dasha Balance"}</span><span class="meta-val">{escape(birth_lord)} ({_d(data["dasha"]["balance_years"], dev)} {"वर्ष" if hi else "yr"})</span></div>
     </div>
   </div>
 
@@ -478,13 +496,13 @@ def _build_html(
     <div class="dasha-row">{"".join(maha_cards[6:9])}</div>
   </div>
 
-  <h2>{"प्रथम महादशा — अन्तर्दशा विवरण" if hi else "Birth Mahadasha — Antardasha Breakdown"}</h2>
+  <h2>{"प्रथम महादशा — अन्तर्दशा विवरण" if hi else "Birth Mahadasha — Antardasha Breakdown"} ({escape(tz_lbl)})</h2>
   <table>
     <thead>
       <tr>
         <th>{"महादशा – अन्तर्दशा" if hi else "Mahadasha – Antardasha"}</th>
-        <th>{"प्रारंभ (UTC)" if hi else "Start (UTC)"}</th>
-        <th>{"समाप्ति (UTC)" if hi else "End (UTC)"}</th>
+        <th>{"प्रारंभ" if hi else "Start"} ({escape(tz_lbl)})</th>
+        <th>{"समाप्ति" if hi else "End"} ({escape(tz_lbl)})</th>
       </tr>
     </thead>
     <tbody>{antar_html}</tbody>
@@ -501,10 +519,19 @@ def render_kundali_pdf(
     charts: dict[str, Chart],
     statements: list[dict[str, Any]] | None = None,
     lang: Literal["en", "hi"] = "hi",
+    display_zone: str = "Asia/Kolkata",
+    devanagari_digits: bool | None = None,
 ) -> bytes:
     """Render a full Hindi/English Kundali PDF with Noto Sans Devanagari via WeasyPrint."""
     import weasyprint  # type: ignore[import-not-found]
 
-    html = _build_html(data, charts, statements, lang=lang)
+    html = _build_html(
+        data,
+        charts,
+        statements,
+        lang=lang,
+        display_zone=display_zone,
+        devanagari_digits=devanagari_digits,
+    )
     pdf_bytes: bytes = weasyprint.HTML(string=html).write_pdf()
     return pdf_bytes

@@ -96,8 +96,13 @@ UI_HTML = """<!doctype html>
 <header>
   <h1 id="app-title">Parashar Chakshu — Bilingual Kundali Engine</h1>
   <div class="hdr-actions">
-    <button id="digit-btn" class="tab" type="button" onclick="toggleDigits()" aria-pressed="false">Digits: 0-9</button>
-    <button id="lang-btn" class="tab active" type="button" onclick="toggleLang()" aria-pressed="false">EN / हिन्दी</button>
+    <select id="display-zone" aria-label="Display Timezone" onchange="renderAll()" style="width:auto;padding:5px 8px;font-size:0.82rem;">
+      <option value="Asia/Kolkata" selected>IST (Asia/Kolkata)</option>
+      <option value="UTC">UTC</option>
+      <option value="LOCAL">Birth Zone</option>
+    </select>
+    <button id="digit-btn" class="tab" type="button" onclick="toggleDigits()" aria-pressed="true">अंक: ०-९</button>
+    <button id="lang-btn" class="tab active" type="button" onclick="toggleLang()" aria-pressed="true">EN / हिन्दी</button>
   </div>
 </header>
 
@@ -559,7 +564,11 @@ async function computeAll() {
 }
 
 async function downloadPdf() {
-  const res = await fetch(`/v1/kundali/report.pdf?lang=${LANG}`, {
+  const sel = document.getElementById("display-zone").value;
+  const dz = sel === "LOCAL" ? (document.getElementById("zone").value || "Asia/Kolkata") : sel;
+  const res = await fetch(
+    `/v1/kundali/report.pdf?lang=${LANG}&devanagari_digits=${DEV_DIGITS}&display_zone=${encodeURIComponent(dz)}`,
+    {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload())
