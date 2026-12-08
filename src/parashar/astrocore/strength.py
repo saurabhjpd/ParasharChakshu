@@ -484,7 +484,7 @@ def compute_dispositor_graph(planets: list[dict[str, Any]]) -> dict[str, dict[st
         in_cycle = False
         for _ in range(9):
             if cur in visited:
-                in_cycle = cur == pid or cur != _SIGN_LORDS_12[int(pmap[cur]["sign"]) - 1]
+                in_cycle = cur == pid
                 break
             visited.add(cur)
             if cur not in pmap:
