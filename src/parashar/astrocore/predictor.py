@@ -317,6 +317,10 @@ def predict_comprehensive(
     role_vectors = functional_role_vectors(asc_sign, k.planets)
     md_pid = vim_lords[0] if len(vim_lords) > 0 else k.dasha.birth_lord
     ad_pid = vim_lords[1] if len(vim_lords) > 1 else md_pid
+    normalized_facts["dasha.maha_lord"] = md_pid
+    normalized_facts["dasha.maha_lord.functional_nature"] = (
+        fn[md_pid]["role"] if md_pid in fn else "NEUTRAL"
+    )
     domain_house_map = {key: houses for key, _, _, houses, _ in _DOMAINS}
     period_inter = md_ad_interaction(md_pid, ad_pid, k.planets, role_vectors, domain_house_map)
     normalized_facts.update(extract_period_facts(period_inter))

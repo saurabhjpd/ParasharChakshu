@@ -78,6 +78,8 @@ def combustion_metrics(
     if pid in ("SU", "RA", "KE"):
         return {
             "state": "NO",
+            "is_combust": False,
+            "severity_class": "NONE",
             "separation_deg": 0.0 if pid == "SU" else 180.0,
             "orb_deg": 0.0,
             "severity": 0.0,
@@ -92,8 +94,18 @@ def combustion_metrics(
     diff = abs((lon - sun_lon) % 360.0)
     sep = round(min(diff, 360.0 - diff), 2)
     severity = round((1.0 - sep / orb) ** 2, 4) if (orb > 0.0 and sep < orb) else 0.0
+    if severity == 0.0:
+        sev_cls = "NONE"
+    elif severity < 0.25:
+        sev_cls = "MILD"
+    elif severity < 0.65:
+        sev_cls = "MODERATE"
+    else:
+        sev_cls = "DEEP"
     return {
         "state": "YES" if severity > 0.0 else "NO",
+        "is_combust": severity > 0.0,
+        "severity_class": sev_cls,
         "separation_deg": sep,
         "orb_deg": orb,
         "severity": severity,
@@ -693,6 +705,8 @@ def extract_normalized_facts(
         facts[f"graha.{pk}.shadbala.ratio"] = ratio
         facts[f"graha.{pk}.functional_nature"] = fn[pid]["role"]
         facts[f"graha.{pk}.combust.state"] = combust_map[pid]["state"]
+        facts[f"graha.{pk}.combust.is_combust"] = combust_map[pid]["is_combust"]
+        facts[f"graha.{pk}.combust.severity_class"] = combust_map[pid]["severity_class"]
         facts[f"graha.{pk}.combust.severity"] = combust_map[pid]["severity"]
         facts[f"graha.{pk}.combust.separation_deg"] = combust_map[pid]["separation_deg"]
         facts[f"neecha_bhanga.{pk}.formed"] = nb_map[pid]["has_neecha_bhanga"]

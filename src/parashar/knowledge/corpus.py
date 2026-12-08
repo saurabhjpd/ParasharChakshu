@@ -213,6 +213,8 @@ DEFAULT_REGISTRY = FactRegistry(
                 ("shadbala.ratio", "float"),
                 ("functional_nature", "str"),
                 ("combust.state", "str"),
+                ("combust.is_combust", "bool"),
+                ("combust.severity_class", "str"),
                 ("combust.severity", "float"),
                 ("combust.separation_deg", "float"),
             )
