@@ -1,0 +1,386 @@
+{
+  "benchmark_id": "PC_GOLDEN_001",
+  "manifest_chart_slots": 30,
+  "human_expert_labels_present": 0,
+  "human_validation_status": "PENDING_HUMAN_EXPERT_LABELS",
+  "adversarial_charts_evaluated": 6,
+  "metrics": {
+    "mean_pairwise_jaccard": 0.1034,
+    "duplicate_claim_rate": 0.0,
+    "birth_time_suppression_violations": 0,
+    "ndcg_at_10": null,
+    "pcat_spearman": null,
+    "confidence_mae": null
+  },
+  "charts": [
+    {
+      "chart_id": "C1_Sample_Delhi_1990",
+      "lagna_sign": 4,
+      "stability_15m": {
+        "lagna": 1.0,
+        "bhava_chalit": 0.4634,
+        "d9": 0.5122,
+        "d10": 0.4634,
+        "d60": 0.0732,
+        "birth_time_interval_minutes": 15,
+        "method": "TIME_PERTURBATION"
+      },
+      "top_rules": [
+        "R-SYN-0007",
+        "R-HS-0004",
+        "R-SUBJ-0007",
+        "R-TIM-0013",
+        "R-TIM-0021",
+        "R-JAI-0008",
+        "R-TIM-0019",
+        "R-JAI-0003"
+      ],
+      "varga_concordance": {
+        "D9": "UNSTABLE",
+        "D10": "UNSTABLE",
+        "D24": "QUALIFIES",
+        "D7": "CONFIRMS",
+        "D30": "QUALIFIES"
+      },
+      "dasha_tone": "MIXED_CONTEXTUAL",
+      "pcats": {
+        "career": {
+          "P": 0.665,
+          "C": 0.573,
+          "A": 0.0,
+          "T": 0.5
+        },
+        "wealth": {
+          "P": 0.671,
+          "C": 0.601,
+          "A": 0.0,
+          "T": 0.439
+        },
+        "relationships": {
+          "P": 0.701,
+          "C": 0.638,
+          "A": 0.35,
+          "T": 0.416
+        },
+        "education": {
+          "P": 0.766,
+          "C": 0.604,
+          "A": 0.35,
+          "T": 0.38
+        },
+        "health": {
+          "P": 0.62,
+          "C": 0.543,
+          "A": 0.0,
+          "T": 0.552
+        }
+      }
+    },
+    {
+      "chart_id": "C2_Sun_Exalted_Aries_1990",
+      "lagna_sign": 1,
+      "stability_15m": {
+        "lagna": 1.0,
+        "bhava_chalit": 0.2683,
+        "d9": 0.3415,
+        "d10": 0.3171,
+        "d60": 0.0732,
+        "birth_time_interval_minutes": 15,
+        "method": "TIME_PERTURBATION"
+      },
+      "top_rules": [
+        "R-TIM-0001",
+        "R-SYN-0007",
+        "R-TIM-0019",
+        "R-SUBJ-0001",
+        "R-JAI-0004",
+        "R-JAI-0003",
+        "R-TIM-0008",
+        "R-TIM-0023"
+      ],
+      "varga_concordance": {
+        "D9": "UNSTABLE",
+        "D10": "UNSTABLE",
+        "D24": "CONFIRMS",
+        "D7": "QUALIFIES",
+        "D30": "QUALIFIES"
+      },
+      "dasha_tone": "MIXED_CONTEXTUAL",
+      "pcats": {
+        "career": {
+          "P": 0.714,
+          "C": 0.565,
+          "A": 0.0,
+          "T": 0.528
+        },
+        "wealth": {
+          "P": 0.63,
+          "C": 0.536,
+          "A": 0.0,
+          "T": 0.511
+        },
+        "relationships": {
+          "P": 0.66,
+          "C": 0.593,
+          "A": 0.0,
+          "T": 0.546
+        },
+        "education": {
+          "P": 0.645,
+          "C": 0.526,
+          "A": 0.0,
+          "T": 0.588
+        },
+        "health": {
+          "P": 0.716,
+          "C": 0.591,
+          "A": 0.0,
+          "T": 0.688
+        }
+      }
+    },
+    {
+      "chart_id": "C3_Libra_Yogakaraka_SA",
+      "lagna_sign": 7,
+      "stability_15m": {
+        "lagna": 0.7805,
+        "bhava_chalit": 0.5122,
+        "d9": 0.4634,
+        "d10": 0.4146,
+        "d60": 0.0732,
+        "birth_time_interval_minutes": 15,
+        "method": "TIME_PERTURBATION"
+      },
+      "top_rules": [],
+      "varga_concordance": {
+        "D9": "UNSTABLE",
+        "D10": "UNSTABLE",
+        "D24": "UNSTABLE",
+        "D7": "UNSTABLE",
+        "D30": "UNSTABLE"
+      },
+      "dasha_tone": "CHALLENGING_REQUIRES_DISCIPLINE",
+      "pcats": {
+        "career": {
+          "P": 0.726,
+          "C": 0.505,
+          "A": 0.55,
+          "T": 0.636
+        },
+        "wealth": {
+          "P": 0.559,
+          "C": 0.454,
+          "A": 0.461,
+          "T": 0.459
+        },
+        "relationships": {
+          "P": 0.566,
+          "C": 0.536,
+          "A": 0.28,
+          "T": 0.469
+        },
+        "education": {
+          "P": 0.667,
+          "C": 0.477,
+          "A": 0.521,
+          "T": 0.522
+        },
+        "health": {
+          "P": 0.59,
+          "C": 0.556,
+          "A": 0.676,
+          "T": 0.727
+        }
+      }
+    },
+    {
+      "chart_id": "C4_Taurus_Lagna_JU_Malefic",
+      "lagna_sign": 2,
+      "stability_15m": {
+        "lagna": 1.0,
+        "bhava_chalit": 0.4146,
+        "d9": 0.4146,
+        "d10": 0.3902,
+        "d60": 0.0732,
+        "birth_time_interval_minutes": 15,
+        "method": "TIME_PERTURBATION"
+      },
+      "top_rules": [
+        "R-JAI-0010",
+        "R-TIM-0016",
+        "R-TIM-0018",
+        "R-HS-0004",
+        "R-TIM-0020",
+        "R-TIM-0024",
+        "R-TIM-0007",
+        "R-JAI-0003"
+      ],
+      "varga_concordance": {
+        "D9": "UNSTABLE",
+        "D10": "UNSTABLE",
+        "D24": "CONTRADICTS",
+        "D7": "QUALIFIES",
+        "D30": "QUALIFIES"
+      },
+      "dasha_tone": "CHALLENGING_REQUIRES_DISCIPLINE",
+      "pcats": {
+        "career": {
+          "P": 0.763,
+          "C": 0.529,
+          "A": 0.0,
+          "T": 0.56
+        },
+        "wealth": {
+          "P": 0.74,
+          "C": 0.521,
+          "A": 0.0,
+          "T": 0.606
+        },
+        "relationships": {
+          "P": 0.607,
+          "C": 0.581,
+          "A": 0.532,
+          "T": 0.641
+        },
+        "education": {
+          "P": 0.72,
+          "C": 0.548,
+          "A": 0.0,
+          "T": 0.641
+        },
+        "health": {
+          "P": 0.602,
+          "C": 0.543,
+          "A": 0.0,
+          "T": 0.592
+        }
+      }
+    },
+    {
+      "chart_id": "C5_Cusp_Boundary_Sensitive",
+      "lagna_sign": 12,
+      "stability_15m": {
+        "lagna": 0.9512,
+        "bhava_chalit": 0.6341,
+        "d9": 0.3415,
+        "d10": 0.2927,
+        "d60": 0.0488,
+        "birth_time_interval_minutes": 15,
+        "method": "TIME_PERTURBATION"
+      },
+      "top_rules": [
+        "R-TIM-0001",
+        "R-JAI-0005",
+        "R-TIM-0018",
+        "R-BJ-0009",
+        "R-JAI-0003",
+        "R-SYN-0007",
+        "R-TIM-0020",
+        "R-TIM-0022"
+      ],
+      "varga_concordance": {
+        "D9": "UNSTABLE",
+        "D10": "UNSTABLE",
+        "D24": "CONTRADICTS",
+        "D7": "QUALIFIES",
+        "D30": "QUALIFIES"
+      },
+      "dasha_tone": "MIXED_CONSTRUCTIVE",
+      "pcats": {
+        "career": {
+          "P": 0.816,
+          "C": 0.538,
+          "A": 0.0,
+          "T": 0.556
+        },
+        "wealth": {
+          "P": 0.71,
+          "C": 0.608,
+          "A": 0.532,
+          "T": 0.623
+        },
+        "relationships": {
+          "P": 0.701,
+          "C": 0.486,
+          "A": 0.35,
+          "T": 0.553
+        },
+        "education": {
+          "P": 0.716,
+          "C": 0.527,
+          "A": 0.0,
+          "T": 0.511
+        },
+        "health": {
+          "P": 0.773,
+          "C": 0.578,
+          "A": 0.0,
+          "T": 0.641
+        }
+      }
+    },
+    {
+      "chart_id": "C6_Moon_6_8_12_Dusthana",
+      "lagna_sign": 11,
+      "stability_15m": {
+        "lagna": 1.0,
+        "bhava_chalit": 0.5122,
+        "d9": 0.3902,
+        "d10": 0.3171,
+        "d60": 0.0488,
+        "birth_time_interval_minutes": 15,
+        "method": "TIME_PERTURBATION"
+      },
+      "top_rules": [
+        "R-JAI-0005",
+        "R-BJ-0006",
+        "R-HS-0004",
+        "R-SYN-0007",
+        "R-TIM-0017",
+        "R-TIM-0021",
+        "R-JAI-0014",
+        "R-SUBJ-0009"
+      ],
+      "varga_concordance": {
+        "D9": "UNSTABLE",
+        "D10": "UNSTABLE",
+        "D24": "CONFIRMS",
+        "D7": "CONFIRMS",
+        "D30": "QUALIFIES"
+      },
+      "dasha_tone": "CHALLENGING_REQUIRES_DISCIPLINE",
+      "pcats": {
+        "career": {
+          "P": 0.733,
+          "C": 0.568,
+          "A": 0.0,
+          "T": 0.645
+        },
+        "wealth": {
+          "P": 0.557,
+          "C": 0.524,
+          "A": 0.0,
+          "T": 0.383
+        },
+        "relationships": {
+          "P": 0.611,
+          "C": 0.484,
+          "A": 0.35,
+          "T": 0.519
+        },
+        "education": {
+          "P": 0.684,
+          "C": 0.538,
+          "A": 0.577,
+          "T": 0.424
+        },
+        "health": {
+          "P": 0.707,
+          "C": 0.518,
+          "A": 0.0,
+          "T": 0.676
+        }
+      }
+    }
+  ]
+}

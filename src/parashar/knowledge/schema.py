@@ -24,6 +24,7 @@ INTERPRETATION_CLASSES = (
 )
 FACT_ENUMS: dict[str, tuple[str, ...]] = {
     "combust.state": ("NO", "YES"),
+    "combust.severity_class": ("NONE", "MILD", "MODERATE", "DEEP"),
     "motion.state": ("DIRECT", "RETROGRADE"),
     "functional_nature": ("YOGAKARAKA", "BENEFIC", "NEUTRAL", "MALEFIC"),
     "bala_tier": ("STRONG", "MODERATE", "WEAK"),

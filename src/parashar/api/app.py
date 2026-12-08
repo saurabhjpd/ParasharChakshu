@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import BackgroundTasks, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
@@ -80,6 +80,12 @@ from parashar.astrocore.varshaphal import (
 )
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
+from parashar.decision_intelligence import ConversationManager, investigate_question
+from parashar.services.platform import (
+    AccessDeniedError,
+    PlatformService,
+    ShareExpiredOrRevokedError,
+)
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
@@ -140,6 +146,18 @@ class BirthRequest(BaseModel):
 class AskRequest(BirthRequest):
     question: str = Field(min_length=2, max_length=500)
     domain: str | None = None
+    birth_time_interval_minutes: int = Field(default=0, ge=0, le=120)
+    mode: Literal["simple", "detailed", "scholar"] = "detailed"
+    lang: Literal["en", "hi"] = "en"
+
+
+class ChatRequest(BaseModel):
+    session_id: str | None = None
+    kundali_id: str | None = None
+    birth: BirthRequest | None = None
+    message: str = Field(min_length=2, max_length=500)
+    mode: Literal["simple", "detailed", "scholar"] = "simple"
+    lang: Literal["en", "hi"] = "en"
     birth_time_interval_minutes: int = Field(default=0, ge=0, le=120)
 
 
@@ -285,6 +303,8 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(title="Parashar Chakshu", version="0.2.0")
     store = LibraryStore(db_path=db_path)
+    plat = PlatformService(db_path=db_path)
+    conv_mgr = ConversationManager()
     holder: dict[str, EphemerisPort] = {}
     kb_rules, kb_hash = load_corpus()
     jobs: dict[str, dict[str, Any]] = {}
@@ -1217,5 +1237,268 @@ def create_app(
             req.target_year,
             k.birth_utc.year,
         )
+
+    def _prepare_decision_inputs(
+        breq: BirthRequest, question: str, iv_min: int
+    ) -> tuple[Kundali, dict[str, Any], dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+        from parashar.decision_intelligence import classify_intent
+
+        k = run(breq)
+        cfg = EphemerisConfig(ayanamsa=breq.ayanamsa, node=breq.node)
+        pred = predict_comprehensive(
+            k,
+            engine(),
+            cfg,
+            breq.latitude,
+            breq.longitude,
+            as_of_utc=datetime.now(UTC),
+            gender=breq.gender,
+        )
+        stab = calculate_stability(_to_birth_input(breq), engine(), cfg, iv_min)
+        conf_map = {
+            f"confidence.{ck}": float(stab[ck])
+            for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
+        }
+        pred["normalized_facts"].update(conf_map)
+        ic = classify_intent(question)
+        ranked = evaluate_ranked_knowledge_bank(
+            pred["normalized_facts"], confidence_map=conf_map, limit=8, primary_domain=ic["domain"]
+        )
+        asc_sign = int(k.lagna["sign"])
+        psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+        ak = ashtakavarga(asc_sign, psigns)
+        yearly = compute_10yr_outlook(
+            k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+        )
+        return k, pred, stab, yearly, ranked
+
+    @app.post("/v1/decision/investigate")
+    def decision_investigate(req: AskRequest) -> dict[str, Any]:
+        k, pred, stab, yearly, ranked = _prepare_decision_inputs(
+            req, req.question, req.birth_time_interval_minutes
+        )
+        return investigate_question(
+            question=req.question,
+            k=k,
+            pred=pred,
+            stability=stab,
+            yearly_outlook=yearly,
+            ranked_insights=ranked,
+            mode=req.mode,
+            lang=req.lang,
+        )
+
+    @app.post("/v1/decision/chat")
+    def decision_chat(req: ChatRequest) -> dict[str, Any]:
+        breq = req.birth
+        if breq is None and req.kundali_id:
+            prof = store.get_kundali(req.kundali_id)
+            if not prof:
+                raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": req.kundali_id})
+            breq = BirthRequest.model_validate(prof["birth"])
+        if breq is None:
+            raise HTTPException(
+                422, {"code": "BIRTH_REQUIRED", "message": "Provide birth or kundali_id"}
+            )
+        k, pred, stab, yearly, ranked = _prepare_decision_inputs(
+            breq, req.message, req.birth_time_interval_minutes
+        )
+        return conv_mgr.reply(
+            session_id=req.session_id,
+            kundali_id=req.kundali_id,
+            message=req.message,
+            k=k,
+            pred=pred,
+            stability=stab,
+            yearly_outlook=yearly,
+            ranked_insights=ranked,
+            mode=req.mode,
+            lang=req.lang,
+        )
+
+    # --- Sprint 6: Client Management, Consultation Copilot, Sharing & Workspace ---
+    @app.post("/v1/clients")
+    def create_client(
+        body: dict[str, Any],
+        x_actor_id: str = Header(default="default"),
+    ) -> dict[str, Any]:
+        return plat.create_client(
+            name=str(body.get("name", "Client")),
+            contact=dict(body.get("contact") or {}),
+            consent=bool(body.get("consent", True)),
+            notes=str(body.get("notes", "")),
+            tags=list(body.get("tags") or ["Client"]),
+            kundali_ids=list(body.get("kundali_ids") or []),
+            created_by=x_actor_id,
+            assigned_astrologer=str(body.get("assigned_astrologer", x_actor_id)),
+        )
+
+    @app.get("/v1/clients")
+    def list_clients(
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> list[dict[str, Any]]:
+        return plat.list_clients(actor_id=x_actor_id, actor_role=x_actor_role)
+
+    @app.get("/v1/clients/{cid}")
+    def get_client(
+        cid: str,
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> dict[str, Any]:
+        try:
+            item = plat.get_client(cid, actor_id=x_actor_id, actor_role=x_actor_role)
+        except AccessDeniedError as exc:
+            raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
+        if not item:
+            raise HTTPException(404, {"code": "CLIENT_NOT_FOUND", "message": cid})
+        return item
+
+    @app.patch("/v1/clients/{cid}")
+    def update_client(
+        cid: str,
+        body: dict[str, Any],
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> dict[str, Any]:
+        try:
+            item = plat.update_client(cid, body, actor_id=x_actor_id, actor_role=x_actor_role)
+        except AccessDeniedError as exc:
+            raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
+        if not item:
+            raise HTTPException(404, {"code": "CLIENT_NOT_FOUND", "message": cid})
+        return item
+
+    @app.post("/v1/consultations")
+    def create_consultation(
+        body: dict[str, Any],
+        x_actor_id: str = Header(default="default"),
+    ) -> dict[str, Any]:
+        cid = str(body.get("client_id", ""))
+        kid = str(body.get("kundali_id", ""))
+        q = str(body.get("question", ""))
+        k_prof = store.get_kundali(kid)
+        if not k_prof:
+            raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
+        breq = BirthRequest.model_validate(k_prof["birth"])
+        k, pred, stab, yearly, ranked = _prepare_decision_inputs(breq, q, 15)
+        inv = investigate_question(
+            question=q,
+            k=k,
+            pred=pred,
+            stability=stab,
+            yearly_outlook=yearly,
+            ranked_insights=ranked,
+            mode="scholar",
+            lang="en",
+        )
+        return plat.create_consultation(
+            client_id=cid,
+            kundali_id=kid,
+            question=q,
+            investigation=inv,
+            astrologer_notes=str(body.get("astrologer_notes", "")),
+            follow_up_date=str(body.get("follow_up_date", "")),
+            follow_up_questions=list(body.get("follow_up_questions") or []),
+            created_by=x_actor_id,
+        )
+
+    @app.get("/v1/consultations")
+    def list_consultations(
+        client_id: str = Query(default=""),
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> list[dict[str, Any]]:
+        return plat.list_consultations(
+            client_id=client_id, actor_id=x_actor_id, actor_role=x_actor_role
+        )
+
+    @app.get("/v1/consultations/{con_id}")
+    def get_consultation(
+        con_id: str,
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> dict[str, Any]:
+        try:
+            item = plat.get_consultation(con_id, actor_id=x_actor_id, actor_role=x_actor_role)
+        except AccessDeniedError as exc:
+            raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
+        if not item:
+            raise HTTPException(404, {"code": "CONSULTATION_NOT_FOUND", "message": con_id})
+        return item
+
+    @app.patch("/v1/consultations/{con_id}")
+    def update_consultation(
+        con_id: str,
+        body: dict[str, Any],
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> dict[str, Any]:
+        try:
+            item = plat.update_consultation(
+                con_id, body, actor_id=x_actor_id, actor_role=x_actor_role
+            )
+        except AccessDeniedError as exc:
+            raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
+        if not item:
+            raise HTTPException(404, {"code": "CONSULTATION_NOT_FOUND", "message": con_id})
+        return item
+
+    @app.post("/v1/reports/{rid}/share")
+    def share_report(
+        rid: str,
+        body: dict[str, Any] | None = None,
+        x_actor_id: str = Header(default="default"),
+    ) -> dict[str, Any]:
+        if not store.get_report(rid):
+            raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
+        cfg_b = body or {}
+        return plat.create_share_link(
+            report_id=rid,
+            created_by=x_actor_id,
+            is_public=bool(cfg_b.get("is_public", False)),
+            ttl_hours=int(cfg_b.get("ttl_hours", 72)),
+        )
+
+    @app.get("/v1/share/{token}")
+    def resolve_share(token: str) -> dict[str, Any]:
+        try:
+            link = plat.resolve_share_link(token)
+        except ShareExpiredOrRevokedError as exc:
+            raise HTTPException(410, {"code": "SHARE_UNAVAILABLE", "message": str(exc)}) from exc
+        if not link:
+            raise HTTPException(404, {"code": "SHARE_NOT_FOUND", "message": token})
+        rep = store.get_report(link["report_id"])
+        return {"share": link, "report": rep}
+
+    @app.post("/v1/share/{token}/revoke")
+    def revoke_share(token: str) -> dict[str, Any]:
+        if not plat.revoke_share_link(token):
+            raise HTTPException(404, {"code": "SHARE_NOT_FOUND", "message": token})
+        return {"revoked": True, "token": token}
+
+    @app.get("/v1/workspace/dashboard")
+    def workspace_dashboard(
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> dict[str, Any]:
+        kundalis = store.list_kundalis()
+        reports = store.list_reports()
+        clients = plat.list_clients(actor_id=x_actor_id, actor_role=x_actor_role)
+        consults = plat.list_consultations(actor_id=x_actor_id, actor_role=x_actor_role)
+        return {
+            "modes": ["STANDARD", "PROFESSIONAL"],
+            "counts": {
+                "clients": len(clients),
+                "kundalis": len(kundalis),
+                "reports": len(reports),
+                "consultations": len(consults),
+            },
+            "recent_kundalis": kundalis[:5],
+            "recent_reports": reports[:5],
+            "upcoming_follow_ups": [c for c in consults if c.get("follow_up_date")][:5],
+            "favourites": [k for k in kundalis if k.get("favourite")][:5],
+            "presets": store.list_presets(),
+        }
 
     return app
