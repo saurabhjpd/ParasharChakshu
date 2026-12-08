@@ -80,6 +80,7 @@ from parashar.astrocore.varshaphal import (
 )
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
+from parashar.decision_intelligence import ConversationManager, investigate_question
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
@@ -140,6 +141,18 @@ class BirthRequest(BaseModel):
 class AskRequest(BirthRequest):
     question: str = Field(min_length=2, max_length=500)
     domain: str | None = None
+    birth_time_interval_minutes: int = Field(default=0, ge=0, le=120)
+    mode: Literal["simple", "detailed", "scholar"] = "detailed"
+    lang: Literal["en", "hi"] = "en"
+
+
+class ChatRequest(BaseModel):
+    session_id: str | None = None
+    kundali_id: str | None = None
+    birth: BirthRequest | None = None
+    message: str = Field(min_length=2, max_length=500)
+    mode: Literal["simple", "detailed", "scholar"] = "simple"
+    lang: Literal["en", "hi"] = "en"
     birth_time_interval_minutes: int = Field(default=0, ge=0, le=120)
 
 
@@ -285,6 +298,7 @@ def create_app(
 ) -> FastAPI:
     app = FastAPI(title="Parashar Chakshu", version="0.2.0")
     store = LibraryStore(db_path=db_path)
+    conv_mgr = ConversationManager()
     holder: dict[str, EphemerisPort] = {}
     kb_rules, kb_hash = load_corpus()
     jobs: dict[str, dict[str, Any]] = {}
@@ -1216,6 +1230,84 @@ def create_app(
             req.longitude,
             req.target_year,
             k.birth_utc.year,
+        )
+
+    def _prepare_decision_inputs(
+        breq: BirthRequest, question: str, iv_min: int
+    ) -> tuple[Kundali, dict[str, Any], dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+        from parashar.decision_intelligence import classify_intent
+
+        k = run(breq)
+        cfg = EphemerisConfig(ayanamsa=breq.ayanamsa, node=breq.node)
+        pred = predict_comprehensive(
+            k,
+            engine(),
+            cfg,
+            breq.latitude,
+            breq.longitude,
+            as_of_utc=datetime.now(UTC),
+            gender=breq.gender,
+        )
+        stab = calculate_stability(_to_birth_input(breq), engine(), cfg, iv_min)
+        conf_map = {
+            f"confidence.{ck}": float(stab[ck])
+            for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
+        }
+        pred["normalized_facts"].update(conf_map)
+        ic = classify_intent(question)
+        ranked = evaluate_ranked_knowledge_bank(
+            pred["normalized_facts"], confidence_map=conf_map, limit=8, primary_domain=ic["domain"]
+        )
+        asc_sign = int(k.lagna["sign"])
+        psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
+        ak = ashtakavarga(asc_sign, psigns)
+        yearly = compute_10yr_outlook(
+            k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+        )
+        return k, pred, stab, yearly, ranked
+
+    @app.post("/v1/decision/investigate")
+    def decision_investigate(req: AskRequest) -> dict[str, Any]:
+        k, pred, stab, yearly, ranked = _prepare_decision_inputs(
+            req, req.question, req.birth_time_interval_minutes
+        )
+        return investigate_question(
+            question=req.question,
+            k=k,
+            pred=pred,
+            stability=stab,
+            yearly_outlook=yearly,
+            ranked_insights=ranked,
+            mode=req.mode,
+            lang=req.lang,
+        )
+
+    @app.post("/v1/decision/chat")
+    def decision_chat(req: ChatRequest) -> dict[str, Any]:
+        breq = req.birth
+        if breq is None and req.kundali_id:
+            prof = store.get_kundali(req.kundali_id)
+            if not prof:
+                raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": req.kundali_id})
+            breq = BirthRequest.model_validate(prof["birth"])
+        if breq is None:
+            raise HTTPException(
+                422, {"code": "BIRTH_REQUIRED", "message": "Provide birth or kundali_id"}
+            )
+        k, pred, stab, yearly, ranked = _prepare_decision_inputs(
+            breq, req.message, req.birth_time_interval_minutes
+        )
+        return conv_mgr.reply(
+            session_id=req.session_id,
+            kundali_id=req.kundali_id,
+            message=req.message,
+            k=k,
+            pred=pred,
+            stability=stab,
+            yearly_outlook=yearly,
+            ranked_insights=ranked,
+            mode=req.mode,
+            lang=req.lang,
         )
 
     return app
