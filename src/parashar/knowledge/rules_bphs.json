@@ -31,7 +31,8 @@
       "rule_version": "1.2.0",
       "source_id": "BPHS-CH04"
     },
-    "interpretation_class": "DIRECT_CLASSICAL"
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "rule_role": "FACT"
   },
   {
     "id": "R-BPHS-0002",
@@ -65,7 +66,8 @@
       "rule_version": "1.2.0",
       "source_id": "BPHS-CH04"
     },
-    "interpretation_class": "DIRECT_CLASSICAL"
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "rule_role": "FACT"
   },
   {
     "id": "R-BPHS-0003",
@@ -99,7 +101,8 @@
       "rule_version": "1.2.0",
       "source_id": "BPHS-CH04"
     },
-    "interpretation_class": "DIRECT_CLASSICAL"
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "rule_role": "FACT"
   },
   {
     "id": "R-BPHS-0004",
@@ -133,7 +136,8 @@
       "rule_version": "1.2.0",
       "source_id": "BPHS-CH04"
     },
-    "interpretation_class": "DIRECT_CLASSICAL"
+    "interpretation_class": "DIRECT_CLASSICAL",
+    "rule_role": "FACT"
   },
   {
     "id": "R-BPHS-0005",
@@ -414,13 +418,30 @@
   {
     "id": "R-BPHS-0013",
     "condition": {
-      "key": "dasha.maha_lord",
-      "op": "in",
-      "value": [
-        "JU",
-        "VE",
-        "ME",
-        "MO"
+      "all": [
+        {
+          "key": "dasha.maha_lord",
+          "op": "in",
+          "value": [
+            "SU",
+            "MO",
+            "MA",
+            "ME",
+            "JU",
+            "VE",
+            "SA",
+            "RA",
+            "KE"
+          ]
+        },
+        {
+          "key": "dasha.maha_lord.functional_nature",
+          "op": "in",
+          "value": [
+            "YOGAKARAKA",
+            "BENEFIC"
+          ]
+        }
       ]
     },
     "slots": [
@@ -433,28 +454,41 @@
     "language_class": "DIRECTIONAL",
     "tier": "B",
     "provenance": {
-      "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "Ch. 46, Dasha Phala",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Functional Lordship & Dasha",
       "edition": "Ranjan / Santhanam",
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
       "rule_version": "1.2.0",
-      "source_id": "BPHS-CH04"
+      "source_id": "LAGHU-PARASHARI-CH04"
     },
     "interpretation_class": "DIRECT_CLASSICAL"
   },
   {
     "id": "R-BPHS-0014",
     "condition": {
-      "key": "dasha.maha_lord",
-      "op": "in",
-      "value": [
-        "SU",
-        "MA",
-        "SA",
-        "RA",
-        "KE"
+      "all": [
+        {
+          "key": "dasha.maha_lord",
+          "op": "in",
+          "value": [
+            "SU",
+            "MO",
+            "MA",
+            "ME",
+            "JU",
+            "VE",
+            "SA",
+            "RA",
+            "KE"
+          ]
+        },
+        {
+          "key": "dasha.maha_lord.functional_nature",
+          "op": "eq",
+          "value": "MALEFIC"
+        }
       ]
     },
     "slots": [
@@ -467,14 +501,14 @@
     "language_class": "DIRECTIONAL",
     "tier": "B",
     "provenance": {
-      "source_text": "Brihat Parashara Hora Shastra",
-      "reference": "Ch. 46, Dasha Phala",
+      "source_text": "Laghu Parashari",
+      "reference": "Ch. 4, Functional Lordship & Dasha",
       "edition": "Ranjan / Santhanam",
       "school": "BPHS",
       "curator": "ParasharChakshu",
       "review_date": "2026-12-07",
       "rule_version": "1.2.0",
-      "source_id": "BPHS-CH04"
+      "source_id": "LAGHU-PARASHARI-CH04"
     },
     "interpretation_class": "DIRECT_CLASSICAL"
   },

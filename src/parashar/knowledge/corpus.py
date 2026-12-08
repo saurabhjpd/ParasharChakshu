@@ -169,6 +169,13 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("jaimini.ishta_devata", "planet"),
         FactSpec("dasha.ashtottari.applicable", "bool"),
         FactSpec("lagna.indu_house", "house"),
+        FactSpec("lagna.badhaka_lord", "planet"),
+        FactSpec("lagna.badhaka_lord_house", "house"),
+        FactSpec("yoga.parivartana.maha", "bool"),
+        FactSpec("yoga.parivartana.khala", "bool"),
+        FactSpec("yoga.parivartana.dainya", "bool"),
+        FactSpec("dasha.maha_lord.functional_nature", "str"),
+        FactSpec("graha.mo.paksha", "str"),
         FactSpec("upagraha.dhooma.house", "house"),
         FactSpec("upagraha.upaketu.house", "house"),
         FactSpec("graha.mo.nakshatra_pada", "int"),
@@ -194,6 +201,13 @@ DEFAULT_REGISTRY = FactRegistry(
                 ("baladi", "str"),
                 ("jagradadi", "str"),
                 ("deeptadi", "str"),
+                ("in_graha_yuddha", "bool"),
+                ("yuddha_result", "str"),
+                ("dispositor_house", "house"),
+                ("dispositor_dignity", "str"),
+                ("dispositor_cycle", "bool"),
+                ("nakshatra_lord", "planet"),
+                ("nakshatra_lord_house", "house"),
                 ("motion.state", "str"),
                 ("chesta_bala", "float"),
                 ("shadbala.ratio", "float"),
@@ -514,6 +528,12 @@ def facts_from_chart_data(
         "lagna.sign": Fact(lagna["sign"], STABLE),
         "lagna.nakshatra": Fact(lagna["nakshatra"], STABLE),
         "dasha.maha_lord": Fact(birth_dasha_lord, STABLE),
+        "dasha.maha_lord.functional_nature": Fact(
+            func_nature[birth_dasha_lord]["role"]
+            if (func_nature and birth_dasha_lord in func_nature)
+            else "NEUTRAL",
+            STABLE,
+        ),
     }
     pmap = {p["id"]: p for p in planets}
     if "JU" in pmap and "KE" in pmap:
