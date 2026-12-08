@@ -81,6 +81,7 @@ from parashar.astrocore.varshaphal import (
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.decision_intelligence import ConversationManager, investigate_question
+from parashar.services.auth import AuthError, resolve_actor
 from parashar.services.platform import (
     AccessDeniedError,
     PlatformService,
@@ -330,10 +331,19 @@ def create_app(
             q.append(now)
 
         # NFR-406: PII-free request logging (no query strings, bodies, names, or coordinates)
+        req_id = request.headers.get("X-Request-Id") or uuid.uuid4().hex[:12]
         t0 = time.monotonic()
         resp = await call_next(request)
         ms = round((time.monotonic() - t0) * 1000.0, 2)
-        logger.info("%s %s -> %d (%.2f ms)", request.method, request.url.path, resp.status_code, ms)
+        resp.headers["X-Request-Id"] = req_id
+        logger.info(
+            "%s %s -> %d (%.2f ms) [%s]",
+            request.method,
+            request.url.path,
+            resp.status_code,
+            ms,
+            req_id,
+        )
         return resp
 
     def engine() -> EphemerisPort:
@@ -1316,12 +1326,40 @@ def create_app(
             lang=req.lang,
         )
 
+    def _actor(
+        authorization: str | None,
+        x_actor_id: str | None,
+        x_actor_role: str | None,
+    ) -> tuple[str, str]:
+        try:
+            return resolve_actor(
+                authorization=authorization,
+                x_actor_id=x_actor_id,
+                x_actor_role=x_actor_role,
+            )
+        except AuthError as exc:
+            raise HTTPException(401, {"code": "UNAUTHORIZED", "message": str(exc)}) from exc
+
+    @app.get("/v1/health/ready")
+    def health_ready() -> dict[str, Any]:
+        ephem_ok = engine() is not None
+        kb_ok = len(kb_rules) > 0
+        db_ok = len(store.list_presets()) >= 6
+        return {
+            "status": "READY" if (ephem_ok and kb_ok and db_ok) else "DEGRADED",
+            "checks": {"ephemeris": ephem_ok, "knowledge_bank": kb_ok, "database": db_ok},
+            "kb_hash": kb_hash[:16],
+        }
+
     # --- Sprint 6: Client Management, Consultation Copilot, Sharing & Workspace ---
     @app.post("/v1/clients")
     def create_client(
         body: dict[str, Any],
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, _ = _actor(authorization, x_actor_id, x_actor_role)
         return plat.create_client(
             name=str(body.get("name", "Client")),
             contact=dict(body.get("contact") or {}),
@@ -1329,25 +1367,29 @@ def create_app(
             notes=str(body.get("notes", "")),
             tags=list(body.get("tags") or ["Client"]),
             kundali_ids=list(body.get("kundali_ids") or []),
-            created_by=x_actor_id,
-            assigned_astrologer=str(body.get("assigned_astrologer", x_actor_id)),
+            created_by=aid,
+            assigned_astrologer=str(body.get("assigned_astrologer", aid)),
         )
 
     @app.get("/v1/clients")
     def list_clients(
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
         x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> list[dict[str, Any]]:
-        return plat.list_clients(actor_id=x_actor_id, actor_role=x_actor_role)
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
+        return plat.list_clients(actor_id=aid, actor_role=role)
 
     @app.get("/v1/clients/{cid}")
     def get_client(
         cid: str,
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
         x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
         try:
-            item = plat.get_client(cid, actor_id=x_actor_id, actor_role=x_actor_role)
+            item = plat.get_client(cid, actor_id=aid, actor_role=role)
         except AccessDeniedError as exc:
             raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
         if not item:
@@ -1358,11 +1400,13 @@ def create_app(
     def update_client(
         cid: str,
         body: dict[str, Any],
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
         x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
         try:
-            item = plat.update_client(cid, body, actor_id=x_actor_id, actor_role=x_actor_role)
+            item = plat.update_client(cid, body, actor_id=aid, actor_role=role)
         except AccessDeniedError as exc:
             raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
         if not item:
@@ -1372,8 +1416,11 @@ def create_app(
     @app.post("/v1/consultations")
     def create_consultation(
         body: dict[str, Any],
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, _ = _actor(authorization, x_actor_id, x_actor_role)
         cid = str(body.get("client_id", ""))
         kid = str(body.get("kundali_id", ""))
         q = str(body.get("question", ""))
@@ -1400,27 +1447,29 @@ def create_app(
             astrologer_notes=str(body.get("astrologer_notes", "")),
             follow_up_date=str(body.get("follow_up_date", "")),
             follow_up_questions=list(body.get("follow_up_questions") or []),
-            created_by=x_actor_id,
+            created_by=aid,
         )
 
     @app.get("/v1/consultations")
     def list_consultations(
         client_id: str = Query(default=""),
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
         x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> list[dict[str, Any]]:
-        return plat.list_consultations(
-            client_id=client_id, actor_id=x_actor_id, actor_role=x_actor_role
-        )
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
+        return plat.list_consultations(client_id=client_id, actor_id=aid, actor_role=role)
 
     @app.get("/v1/consultations/{con_id}")
     def get_consultation(
         con_id: str,
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
         x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
         try:
-            item = plat.get_consultation(con_id, actor_id=x_actor_id, actor_role=x_actor_role)
+            item = plat.get_consultation(con_id, actor_id=aid, actor_role=role)
         except AccessDeniedError as exc:
             raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
         if not item:
@@ -1431,13 +1480,13 @@ def create_app(
     def update_consultation(
         con_id: str,
         body: dict[str, Any],
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
         x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
         try:
-            item = plat.update_consultation(
-                con_id, body, actor_id=x_actor_id, actor_role=x_actor_role
-            )
+            item = plat.update_consultation(con_id, body, actor_id=aid, actor_role=role)
         except AccessDeniedError as exc:
             raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
         if not item:
@@ -1448,14 +1497,17 @@ def create_app(
     def share_report(
         rid: str,
         body: dict[str, Any] | None = None,
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, _ = _actor(authorization, x_actor_id, x_actor_role)
         if not store.get_report(rid):
             raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
         cfg_b = body or {}
         return plat.create_share_link(
             report_id=rid,
-            created_by=x_actor_id,
+            created_by=aid,
             is_public=bool(cfg_b.get("is_public", False)),
             ttl_hours=int(cfg_b.get("ttl_hours", 72)),
         )
@@ -1472,20 +1524,32 @@ def create_app(
         return {"share": link, "report": rep}
 
     @app.post("/v1/share/{token}/revoke")
-    def revoke_share(token: str) -> dict[str, Any]:
-        if not plat.revoke_share_link(token):
+    def revoke_share(
+        token: str,
+        authorization: str | None = Header(default=None),
+        x_actor_id: str = Header(default="default"),
+        x_actor_role: str = Header(default="ASTROLOGER"),
+    ) -> dict[str, Any]:
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
+        try:
+            ok = plat.revoke_share_link(token, actor_id=aid, actor_role=role)
+        except AccessDeniedError as exc:
+            raise HTTPException(403, {"code": "ACCESS_DENIED", "message": str(exc)}) from exc
+        if not ok:
             raise HTTPException(404, {"code": "SHARE_NOT_FOUND", "message": token})
         return {"revoked": True, "token": token}
 
     @app.get("/v1/workspace/dashboard")
     def workspace_dashboard(
+        authorization: str | None = Header(default=None),
         x_actor_id: str = Header(default="default"),
         x_actor_role: str = Header(default="ASTROLOGER"),
     ) -> dict[str, Any]:
+        aid, role = _actor(authorization, x_actor_id, x_actor_role)
         kundalis = store.list_kundalis()
         reports = store.list_reports()
-        clients = plat.list_clients(actor_id=x_actor_id, actor_role=x_actor_role)
-        consults = plat.list_consultations(actor_id=x_actor_id, actor_role=x_actor_role)
+        clients = plat.list_clients(actor_id=aid, actor_role=role)
+        consults = plat.list_consultations(actor_id=aid, actor_role=role)
         return {
             "modes": ["STANDARD", "PROFESSIONAL"],
             "counts": {
