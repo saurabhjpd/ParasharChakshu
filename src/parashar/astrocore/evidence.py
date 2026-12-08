@@ -6,7 +6,17 @@ import math
 from typing import Any
 
 from parashar.astrocore.jaimini import rashi_drishti
-from parashar.astrocore.strength import GRAHAS_7, avasthas, compute_avasthas, compute_bhava_bala
+from parashar.astrocore.strength import (
+    GRAHAS_7,
+    avasthas,
+    compute_avasthas,
+    compute_badhakesh,
+    compute_bhava_bala,
+    compute_dispositor_graph,
+    compute_graha_yuddha,
+    detect_parivartana,
+    moon_paksha,
+)
 from parashar.astrocore.vargas import varga_sign, whole_sign_house
 from parashar.contracts.panchang import SIGN_LORD
 
@@ -636,6 +646,10 @@ def extract_normalized_facts(
 
     avastha_map = compute_avasthas(k_planets)
     bhava_bala_map = compute_bhava_bala(asc_sign, lords_by_house, sb, ak["sav"])
+    yuddha_map = compute_graha_yuddha(k_planets)
+    disp_map = compute_dispositor_graph(k_planets)
+    badhaka = compute_badhakesh(asc_sign, k_planets)
+    pariv = detect_parivartana(asc_sign, k_planets)
 
     for h in range(1, 13):
         lord = lords_by_house[h]
@@ -667,6 +681,13 @@ def extract_normalized_facts(
         facts[f"graha.{pk}.baladi"] = avastha_map[pid]["baladi"]
         facts[f"graha.{pk}.jagradadi"] = avastha_map[pid]["jagradadi"]
         facts[f"graha.{pk}.deeptadi"] = avastha_map[pid]["deeptadi"]
+        facts[f"graha.{pk}.in_graha_yuddha"] = yuddha_map[pid]["in_war"]
+        facts[f"graha.{pk}.yuddha_result"] = yuddha_map[pid]["result"]
+        facts[f"graha.{pk}.dispositor_house"] = disp_map[pid]["dispositor_house"]
+        facts[f"graha.{pk}.dispositor_dignity"] = disp_map[pid]["dispositor_dignity"]
+        facts[f"graha.{pk}.dispositor_cycle"] = disp_map[pid]["dispositor_cycle"]
+        facts[f"graha.{pk}.nakshatra_lord"] = disp_map[pid]["nakshatra_lord"]
+        facts[f"graha.{pk}.nakshatra_lord_house"] = disp_map[pid]["nakshatra_lord_house"]
         facts[f"graha.{pk}.motion.state"] = "RETROGRADE" if p["retrograde"] else "DIRECT"
         facts[f"graha.{pk}.chesta_bala"] = float(sb[pid]["cheshta"])
         facts[f"graha.{pk}.shadbala.ratio"] = ratio
@@ -711,6 +732,12 @@ def extract_normalized_facts(
     )
     facts["upagraha.dhooma.house"] = whole_sign_house(dhooma_sign, asc_sign)
     facts["upagraha.upaketu.house"] = whole_sign_house(upaketu_sign, asc_sign)
+    facts["graha.mo.paksha"] = moon_paksha(su_lon, float(pmap["MO"]["longitude"]))
+    facts["lagna.badhaka_lord"] = badhaka["lord"]
+    facts["lagna.badhaka_lord_house"] = badhaka["house"]
+    facts["yoga.parivartana.maha"] = pariv["maha"]
+    facts["yoga.parivartana.khala"] = pariv["khala"]
+    facts["yoga.parivartana.dainya"] = pariv["dainya"]
     facts["graha.mo.nakshatra_pada"] = (
         int((float(pmap["MO"]["longitude"]) % (360.0 / 27.0)) // (360.0 / 108.0)) + 1
     )

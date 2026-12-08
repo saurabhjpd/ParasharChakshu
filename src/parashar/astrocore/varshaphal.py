@@ -135,3 +135,46 @@ def prashna_sphutas(
         "chatusphuta": {"longitude": round(chatusphuta, 4), "sign": int(chatusphuta // 30) + 1},
         "panchasphuta": {"longitude": round(panchasphuta, 4), "sign": int(panchasphuta // 30) + 1},
     }
+
+
+def evaluate_tajika_varshaphal(
+    eph: EphemerisPort,
+    config: EphemerisConfig,
+    natal_sun_lon: float,
+    natal_lagna_sign: int,
+    birth_jd: float,
+    lat: float,
+    lon: float,
+    target_year: int,
+    birth_year: int,
+) -> dict[str, Any]:
+    """Evaluate Varshaphal with Tajika Muntha/Varshesha/Ithasala interpretation (decoupled from natal)."""
+    vp = compute_varshaphal(
+        eph, config, natal_sun_lon, natal_lagna_sign, birth_jd, lat, lon, target_year, birth_year
+    )
+    ithasala_count = sum(1 for y in vp.get("tajika_yogas", []) if y.get("type") == "Ithasala")
+    muntha_house = ((int(vp["muntha_sign"]) - int(vp["varsha_lagna_sign"])) % 12) + 1
+    muntha_favorable = muntha_house not in (6, 8, 12)
+    tier = (
+        "FAVORABLE"
+        if (muntha_favorable and ithasala_count >= 1)
+        else ("MODERATE" if muntha_favorable else "CAUTIONARY")
+    )
+    return {
+        "system": "TAJIKA",
+        **vp,
+        "muntha_house": muntha_house,
+        "muntha_favorable": muntha_favorable,
+        "ithasala_count": ithasala_count,
+        "tier": tier,
+        "summary": {
+            "en": (
+                f"Varshaphal {target_year}: Muntha in H{muntha_house} (Lord {vp['muntha_lord']}), "
+                f"Varshesha={vp['varshesh']}, Tajika Ithasala yogas={ithasala_count}. Annual outlook: {tier}."
+            ),
+            "hi": (
+                f"वर्षफल {target_year}: मुंथा भाव {muntha_house} में (स्वामी {vp['muntha_lord']}), "
+                f"वर्षेश={vp['varshesh']}, ताजिक इत्थसाल योग={ithasala_count}। वार्षिक संकेत: {tier}।"
+            ),
+        },
+    }

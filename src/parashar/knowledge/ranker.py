@@ -24,7 +24,7 @@ CONFIDENCE_CUTOFFS: dict[str, tuple[float, float, float]] = {
 _TIER_ORDER = {"A": 0, "B": 1, "C": 2}
 
 
-def _required_confidence_keys(matched_facts: list[str]) -> list[str]:
+def _required_confidence_keys(matched_facts: list[str], rule_id: str = "") -> list[str]:
     """Identify which confidence.* keys govern a statement's matched facts."""
     keys = {"confidence.lagna"}
     for fk in matched_facts:
@@ -36,6 +36,8 @@ def _required_confidence_keys(matched_facts: list[str]) -> list[str]:
             keys.add("confidence.d10")
         elif "chalit" in fk:
             keys.add("confidence.bhava_chalit")
+    if rule_id.startswith("R-VAR-"):
+        keys.add("confidence.d9")
     return sorted(keys)
 
 
@@ -43,9 +45,10 @@ def apply_confidence_gate(
     tier: str,
     matched_facts: list[str],
     confidence_map: dict[str, float],
+    rule_id: str = "",
 ) -> tuple[str | None, float]:
     """Return (effective_tier_or_None_if_suppressed, min_confidence)."""
-    req_keys = _required_confidence_keys(matched_facts)
+    req_keys = _required_confidence_keys(matched_facts, rule_id=rule_id)
     if not confidence_map:
         return tier, 1.0
 
@@ -130,10 +133,14 @@ def rank_statements(
     candidates: list[dict[str, Any]] = []
 
     for raw in statements:
+        if raw.get("rule_role") in ("FACT", "EVIDENCE"):
+            continue
         item = dict(raw)
         trace = dict(item.get("evidence_trace", {}))
         matched = list(trace.get("matched_facts", []))
-        eff_tier, min_conf = apply_confidence_gate(str(item["tier"]), matched, conf)
+        eff_tier, min_conf = apply_confidence_gate(
+            str(item["tier"]), matched, conf, rule_id=str(item.get("rule_id", ""))
+        )
         if eff_tier is None:
             continue
 
@@ -193,6 +200,7 @@ def rank_statements(
     selected: list[dict[str, Any]] = []
     domain_counts: dict[str, int] = {}
     bucket_counts: dict[str, int] = {}
+    prefix_counts: dict[str, int] = {}
     bucket_targets = (
         {"MAIN_INDICATION": 5, "QUALIFICATION": 4, "TIMING_INFLUENCE": 3}
         if limit > 8
@@ -207,6 +215,9 @@ def rank_statements(
         for idx, cand in enumerate(pool):
             dom = str(cand.get("domain", "general"))
             if domain_counts.get(dom, 0) >= max_per_domain:
+                continue
+            pfx = "-".join(str(cand.get("rule_id", "")).split("-")[:2])
+            if pfx in ("R-JAI", "R-SYN") and prefix_counts.get(pfx, 0) >= 2:
                 continue
             tr = cand.get("evidence_trace", {})
             claim = str(tr.get("claim_key") or tr.get("conflict_group") or "")
@@ -232,6 +243,8 @@ def rank_statements(
         selected.append(chosen)
         dom = str(chosen.get("domain", "general"))
         domain_counts[dom] = domain_counts.get(dom, 0) + 1
+        pfx = "-".join(str(chosen.get("rule_id", "")).split("-")[:2])
+        prefix_counts[pfx] = prefix_counts.get(pfx, 0) + 1
         cat = str(chosen.get("presentation_category", "MAIN_INDICATION"))
         bucket_counts[cat] = bucket_counts.get(cat, 0) + 1
         tr = chosen.get("evidence_trace", {})

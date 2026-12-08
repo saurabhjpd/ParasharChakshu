@@ -14,6 +14,7 @@ SLOT_RE = re.compile(r"\{([a-z0-9_.]+)\}")
 LANGS = ("en", "hi")
 TIERS = ("A", "B", "C")
 LANGUAGE_CLASSES = ("TENDENCY", "DIRECTIONAL")
+RULE_ROLES = ("FACT", "EVIDENCE", "INTERPRETATION", "SYNTHESIS")
 INTERPRETATION_CLASSES = (
     "DIRECT_CLASSICAL",
     "COMMENTARIAL",
@@ -21,6 +22,18 @@ INTERPRETATION_CLASSES = (
     "TRADITIONAL_PRACTICE",
     "MODERN_COMPUTATIONAL",
 )
+FACT_ENUMS: dict[str, tuple[str, ...]] = {
+    "combust.state": ("NO", "YES"),
+    "motion.state": ("DIRECT", "RETROGRADE"),
+    "functional_nature": ("YOGAKARAKA", "BENEFIC", "NEUTRAL", "MALEFIC"),
+    "bala_tier": ("STRONG", "MODERATE", "WEAK"),
+    "baladi": ("BALA", "KUMARA", "YUVA", "VRIDDHA", "MRITA"),
+    "jagradadi": ("JAGRATA", "SWAPNA", "SUSHUPTA"),
+    "deeptadi": ("DEEPTA", "SWASTHA", "MUDITA", "SHANTA", "VIKALA", "KHALA", "DUKHI"),
+    "paksha": ("SHUKLA_STRONG", "SHUKLA_EARLY", "KRISHNA_EARLY", "KRISHNA_DARK"),
+    "yuddha_result": ("WINNER", "LOSER", "NONE"),
+    "house_ownership_profile": ("KENDRA_TRIKONA", "MIXED", "DUSTHANA", "NEUTRAL"),
+}
 COMBINATORS = ("all", "any")
 COMPARATORS = ("eq", "ne", "in", "gte", "lte", "contains")
 REQUIRED_PROVENANCE = (
@@ -113,7 +126,8 @@ class Rule:
     conflict_group: str | None = None
     conflict_precedence: int = 0
     interpretation_class: str = "DIRECT_CLASSICAL"
-    evidence_family: str = "general"  # lower wins within a school; used with tier as tiebreaker
+    evidence_family: str = "general"
+    rule_role: str = "INTERPRETATION"  # lower wins within a school; used with tier as tiebreaker
     conflict_resolution: str = "RESOLVE"  # RESOLVE | COEXIST
     evidence_families: tuple[str, ...] = ()
 
@@ -148,6 +162,14 @@ def condition_keys(cond: dict[str, Any], registry: FactRegistry) -> set[str]:
     )
     if not ok:
         raise RuleError("COND_VALUE", f"value must be a literal: {value!r}")
+    for suffix, allowed in FACT_ENUMS.items():
+        if key.endswith(suffix) and cond.get("op") in ("eq", "ne", "in"):
+            vals = value if isinstance(value, list) else [value]
+            bad = [v for v in vals if v not in allowed]
+            if bad:
+                raise RuleError(
+                    "ENUM_VALUE", f"{key}: invalid enum value(s) {bad}; allowed={allowed}"
+                )
     return {key}
 
 
@@ -181,6 +203,9 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
     icls = str(data.get("interpretation_class", "DIRECT_CLASSICAL"))
     if icls not in INTERPRETATION_CLASSES:
         raise RuleError("INTERP_CLASS", f"{rid}: bad interpretation_class {icls!r}")
+    rrole = str(data.get("rule_role", "INTERPRETATION"))
+    if rrole not in RULE_ROLES:
+        raise RuleError("RULE_ROLE", f"{rid}: bad rule_role {rrole!r}")
 
     condition_keys(data.get("condition", {}), registry)
     slots = tuple(data.get("slots", []))
@@ -212,6 +237,7 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
         conflict_precedence=int(data.get("conflict_precedence", 0)),
         interpretation_class=icls,
         evidence_family=str(data.get("evidence_family", "general")),
+        rule_role=rrole,
         conflict_resolution=str(data.get("conflict_resolution", "RESOLVE")),
         evidence_families=tuple(str(x) for x in data.get("evidence_families", ())),
     )

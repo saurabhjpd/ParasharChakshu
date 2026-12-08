@@ -58,6 +58,7 @@ from parashar.astrocore.strength import (
     shadbala_summary,
     shodhana_and_pinda,
 )
+from parashar.astrocore.prasna import evaluate_prasna
 from parashar.astrocore.sukshma import (
     balarishta_check,
     nakshatra_metadata,
@@ -72,7 +73,11 @@ from parashar.astrocore.synthesis import (
     spiritual_upaya,
     synastry_overlay,
 )
-from parashar.astrocore.varshaphal import compute_varshaphal, prashna_sphutas
+from parashar.astrocore.varshaphal import (
+    compute_varshaphal,
+    evaluate_tajika_varshaphal,
+    prashna_sphutas,
+)
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.knowledge.corpus import (
@@ -216,6 +221,20 @@ class EditEditorialRequest(BaseModel):
 class SavePresetRequest(BaseModel):
     name: str = Field(min_length=2, max_length=80)
     config: dict[str, Any] = Field(default_factory=dict)
+
+
+class PrasnaEvaluateRequest(BaseModel):
+    query_utc: datetime | None = None
+    latitude: float = Field(ge=-90.0, le=90.0)
+    longitude: float = Field(ge=-180.0, le=180.0)
+    target_house: int = Field(default=10, ge=1, le=12)
+    question: str = Field(default="", max_length=300)
+    ayanamsa: Literal["LAHIRI", "RAMAN", "KP"] = "LAHIRI"
+    node: Literal["MEAN", "TRUE"] = "MEAN"
+
+
+class VarshaphalEvaluateRequest(BirthRequest):
+    target_year: int = Field(default=2026, ge=1900, le=2200)
 
 
 def _chart_json(k: Kundali) -> dict[str, Any]:
@@ -518,6 +537,11 @@ def create_app(
             )
             asc_lon = float(k.lagna["longitude"])
             psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
+            stab_pdf = calculate_stability(_to_birth_input(req), engine(), cfg, 0)
+            conf_pdf = {
+                f"confidence.{ck}": float(stab_pdf[ck])
+                for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
+            }
             ext = {
                 "d10": build_varga(10, asc_lon, plons),
                 "vargas": {
@@ -539,7 +563,7 @@ def create_app(
                 "domains": pred["domains"],
                 "patrika_profile": evaluate_patrika_profile(pred.pop("patrika_facts")),
                 "ranked_insights": evaluate_ranked_knowledge_bank(
-                    pred["normalized_facts"], limit=12
+                    pred["normalized_facts"], confidence_map=conf_pdf, limit=12
                 ),
                 "normalized_facts": pred["normalized_facts"],
                 "kartari": pred["kartari"],
@@ -552,7 +576,7 @@ def create_app(
                 "yearly_outlook": compute_10yr_outlook(
                     k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year, years=10
                 ),
-                "confidence": calculate_stability(_to_birth_input(req), engine(), cfg, 0),
+                "confidence": stab_pdf,
                 "subject_meta": {
                     "name": req.name,
                     "place_name": req.place_name,
@@ -1162,5 +1186,36 @@ def create_app(
     @app.post("/v1/library/presets")
     def lib_save_preset(req: SavePresetRequest) -> dict[str, Any]:
         return store.save_preset(req.name, req.config)
+
+    @app.post("/v1/prasna/evaluate")
+    def prasna_evaluate(req: PrasnaEvaluateRequest) -> dict[str, Any]:
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        return evaluate_prasna(
+            query_utc=req.query_utc or datetime.now(UTC),
+            latitude=req.latitude,
+            longitude=req.longitude,
+            eph=engine(),
+            cfg=cfg,
+            target_house=req.target_house,
+            question=req.question,
+        )
+
+    @app.post("/v1/varshaphal/evaluate")
+    def varshaphal_evaluate(req: VarshaphalEvaluateRequest) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        su = next(p for p in k.planets if p["id"] == "SU")
+        birth_jd = float(julian_day_ut(k.birth_utc))
+        return evaluate_tajika_varshaphal(
+            engine(),
+            cfg,
+            float(su["longitude"]),
+            int(k.lagna["sign"]),
+            birth_jd,
+            req.latitude,
+            req.longitude,
+            req.target_year,
+            k.birth_utc.year,
+        )
 
     return app

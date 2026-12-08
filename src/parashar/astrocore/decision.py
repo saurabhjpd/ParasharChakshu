@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from parashar.astrocore.judgement_eval import evaluate_domain_evidence
+
 _DOMAIN_KEYWORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     (
         "career",
@@ -271,10 +273,13 @@ def build_decision_brief(
         f"{round(t_score * 100)}% है। निर्णय लेने से पहले सहायक संकेतों और व्यावहारिक बातों दोनों पर ध्यान दें।"
     )
 
+    dom_evidence = evaluate_domain_evidence(pred.get("normalized_facts", {}), pred, confidence)
+    dom_evidence = evaluate_domain_evidence(pred.get("normalized_facts", {}), pred, confidence)
     return {
         "question": question,
         "domain": domain,
         "birth_time_reliability": bt_rel,
+        "domain_evidence": dom_evidence.get(domain, {}),
         "natal_indications": {
             "supporting": supporting[:5],
             "qualifying": qualifying[:4],

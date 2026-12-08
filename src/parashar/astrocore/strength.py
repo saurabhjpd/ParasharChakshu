@@ -396,3 +396,158 @@ def compute_bhava_bala(
         tier = "STRONG" if score >= 0.95 else ("MODERATE" if score >= 0.72 else "WEAK")
         out[h] = {"lord": lord, "sav": sav_pts, "score": score, "tier": tier}
     return out
+
+
+_YUDDHA_PLANETS = ("MA", "ME", "JU", "VE", "SA")
+_YUDDHA_BRIGHTNESS = {"VE": 5, "JU": 4, "MA": 3, "ME": 2, "SA": 1}
+_SIGN_LORDS_12: tuple[str, ...] = (
+    "MA",
+    "VE",
+    "ME",
+    "MO",
+    "SU",
+    "ME",
+    "VE",
+    "MA",
+    "JU",
+    "SA",
+    "SA",
+    "JU",
+)
+
+
+def compute_graha_yuddha(planets: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Detect Planetary War (Graha Yuddha, <= 1 deg) among MA/ME/JU/VE/SA."""
+    pmap = {p["id"]: p for p in planets if p["id"] in _YUDDHA_PLANETS}
+    res: dict[str, dict[str, Any]] = {
+        pid: {"in_war": False, "result": "NONE", "opponent": None, "separation_deg": None}
+        for pid in GRAHAS_7
+    }
+    ids = list(pmap.keys())
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            a, b = ids[i], ids[j]
+            la, lb = float(pmap[a]["longitude"]), float(pmap[b]["longitude"])
+            diff = abs(la - lb) % 360.0
+            sep = min(diff, 360.0 - diff)
+            if sep <= 1.0:
+                lat_a = float(pmap[a].get("latitude", 0.0))
+                lat_b = float(pmap[b].get("latitude", 0.0))
+                if abs(lat_a - lat_b) > 1e-4:
+                    winner, loser = (a, b) if lat_a > lat_b else (b, a)
+                else:
+                    winner, loser = (
+                        (a, b) if _YUDDHA_BRIGHTNESS[a] >= _YUDDHA_BRIGHTNESS[b] else (b, a)
+                    )
+                res[winner] = {
+                    "in_war": True,
+                    "result": "WINNER",
+                    "opponent": loser,
+                    "separation_deg": round(sep, 4),
+                }
+                res[loser] = {
+                    "in_war": True,
+                    "result": "LOSER",
+                    "opponent": winner,
+                    "separation_deg": round(sep, 4),
+                }
+    return res
+
+
+def moon_paksha(su_lon: float, mo_lon: float) -> str:
+    """Return qualitative Moon Paksha strength without duplicating Shadbala."""
+    diff = (mo_lon - su_lon) % 360.0
+    if 60.0 <= diff <= 180.0:
+        return "SHUKLA_STRONG"
+    if diff < 60.0:
+        return "SHUKLA_EARLY"
+    if diff <= 240.0:
+        return "KRISHNA_EARLY"
+    return "KRISHNA_DARK"
+
+
+def compute_dispositor_graph(planets: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Build sign-dispositor & Nakshatra-lord relationships plus cycle detection."""
+    pmap = {p["id"]: p for p in planets}
+    out: dict[str, dict[str, Any]] = {}
+    for pid, p in pmap.items():
+        sign = int(p["sign"])
+        disp = _SIGN_LORDS_12[sign - 1]
+        dp = pmap.get(disp, p)
+        nak = int(p.get("nakshatra", 1))
+        nak_lord = ("KE", "VE", "SU", "MO", "MA", "RA", "JU", "SA", "ME")[(nak - 1) % 9]
+        np_obj = pmap.get(nak_lord, p)
+
+        # Cycle detection up to 9 steps
+        visited = {pid}
+        cur = disp
+        in_cycle = False
+        for _ in range(9):
+            if cur in visited:
+                in_cycle = cur == pid or cur != _SIGN_LORDS_12[int(pmap[cur]["sign"]) - 1]
+                break
+            visited.add(cur)
+            if cur not in pmap:
+                break
+            cur = _SIGN_LORDS_12[int(pmap[cur]["sign"]) - 1]
+
+        out[pid] = {
+            "dispositor": disp,
+            "dispositor_house": int(dp["house_whole"]),
+            "dispositor_dignity": str(dp.get("dignity") or "NEUTRAL"),
+            "dispositor_cycle": in_cycle,
+            "nakshatra_lord": nak_lord,
+            "nakshatra_lord_house": int(np_obj["house_whole"]),
+        }
+    return out
+
+
+def compute_badhakesh(asc_sign: int, planets: list[dict[str, Any]]) -> dict[str, Any]:
+    """Identify Badhakesh (11th for Chara, 9th for Sthira, 7th for Dwiswabhava Lagna)."""
+    mod = (asc_sign - 1) % 3
+    if mod == 0:
+        b_house, m_name = 11, "CHARA"
+    elif mod == 1:
+        b_house, m_name = 9, "STHIRA"
+    else:
+        b_house, m_name = 7, "DWISWABHAVA"
+    b_sign = ((asc_sign + b_house - 2) % 12) + 1
+    b_lord = _SIGN_LORDS_12[b_sign - 1]
+    bp = next((p for p in planets if p["id"] == b_lord), None)
+    return {
+        "lord": b_lord,
+        "house": int(bp["house_whole"]) if bp else b_house,
+        "badha_bhava": b_house,
+        "modality": m_name,
+    }
+
+
+def detect_parivartana(asc_sign: int, planets: list[dict[str, Any]]) -> dict[str, Any]:
+    """Classify mutual sign exchanges (Parivartana) into Maha, Khala, and Dainya."""
+    pmap = {p["id"]: p for p in planets if p["id"] in GRAHAS_7}
+    lords_by_house = {h: _SIGN_LORDS_12[((asc_sign + h - 2) % 12)] for h in range(1, 13)}
+    house_of_lord: dict[str, list[int]] = {g: [] for g in GRAHAS_7}
+    for h, lord in lords_by_house.items():
+        house_of_lord[lord].append(h)
+
+    exchanges: list[dict[str, Any]] = []
+    maha = khala = dainya = False
+    ids = list(pmap.keys())
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            a, b = ids[i], ids[j]
+            sa, sb = int(pmap[a]["sign"]), int(pmap[b]["sign"])
+            if _SIGN_LORDS_12[sa - 1] == b and _SIGN_LORDS_12[sb - 1] == a:
+                ha, hb = int(pmap[a]["house_whole"]), int(pmap[b]["house_whole"])
+                involved = set(house_of_lord[a] + house_of_lord[b] + [ha, hb])
+                if involved & {6, 8, 12}:
+                    kind = "DAINYA"
+                    dainya = True
+                elif 3 in involved:
+                    kind = "KHALA"
+                    khala = True
+                else:
+                    kind = "MAHA"
+                    maha = True
+                exchanges.append({"planets": [a, b], "houses": [ha, hb], "type": kind})
+    return {"maha": maha, "khala": khala, "dainya": dainya, "exchanges": exchanges}
