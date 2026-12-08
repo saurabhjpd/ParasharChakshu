@@ -389,7 +389,23 @@ class PlatformService:
             "expires_at": row["expires_at"],
         }
 
-    def revoke_share_link(self, token: str) -> bool:
+    def revoke_share_link(
+        self, token: str, *, actor_id: str = "default", actor_role: str = "ASTROLOGER"
+    ) -> bool:
         with self._conn() as con:
+            row = con.execute(
+                "SELECT created_by FROM share_links WHERE token = ?", (token,)
+            ).fetchone()
+            if not row:
+                return False
+            self._check_access(row["created_by"], row["created_by"], actor_id, actor_role)
             cur = con.execute("UPDATE share_links SET revoked = 1 WHERE token = ?", (token,))
             return cur.rowcount > 0
+
+    def backup_to(self, dest_path: str | Path) -> dict[str, Any]:
+        """Create an atomic consistent SQLite online backup."""
+        dest = Path(dest_path)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with sqlite3.connect(str(self.db_path)) as src, sqlite3.connect(str(dest)) as dst:
+            src.backup(dst)
+        return {"backup_path": str(dest), "size_bytes": dest.stat().st_size}
