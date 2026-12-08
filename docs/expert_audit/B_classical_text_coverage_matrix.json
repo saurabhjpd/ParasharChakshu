@@ -1,0 +1,96 @@
+{
+  "audit_date": "2026-12-08",
+  "natal_corpus_total_rules": 513,
+  "specialist_rules": 6,
+  "experimental_rules": 2,
+  "authorities": [
+    {
+      "authority": "Brihat Parashara Hora Shastra (BPHS)",
+      "edition_in_registry": "Ranjan / R. Santhanam (Vol 1-2)",
+      "chapters_covered": ["Ch. 4", "Ch. 6", "Ch. 12-23", "Ch. 24", "Ch. 25", "Ch. 36", "Ch. 45", "Ch. 46", "Ch. 52", "Ch. 74"],
+      "existing_rules": 420,
+      "verse_level_verification": "PARTIAL (42/420 have verse ranges; ~378 chapter-level only)",
+      "major_gaps": ["Full Avastha Phala (Ch. 45)", "Nabhasa/Raja/Dhana Yoga exceptions", "Maraka & Ayurdaya policy-safe longevity qualifiers", "Planetary War & Paksha Bala rules"]
+    },
+    {
+      "authority": "Laghu Parashari (Jataka Chandrika)",
+      "edition_in_registry": "Canonical Ch. 4",
+      "chapters_covered": ["Ch. 1-4 (functional nature, Yogakaraka, Kendradhipati, MD-AD)"],
+      "existing_rules": 25,
+      "verse_level_verification": "CHAPTER_LEVEL",
+      "major_gaps": ["Maraka lordship in Dasha", "2nd/12th neutral lordship determined by association", "Badhaka lordship for Chara/Sthira/Dwiswabhava Lagnas"]
+    },
+    {
+      "authority": "Brihat Jataka (Varahamihira)",
+      "edition_in_registry": "Ranjan / P.S. Sastri",
+      "chapters_covered": ["Ch. 10", "Ch. 13", "Ch. 20", "Ch. 24"],
+      "existing_rules": 11,
+      "verse_level_verification": "VERSE_PINNED (10 new) + Ch.24 Stri-Jataka",
+      "major_gaps": ["32 Nabhasa Yogas", "Ashtakavarga Ayurdaya & Bindu rules", "Full Karmajiva (10th from Lagna/Moon/Sun)", "27 Nakshatra birth results"]
+    },
+    {
+      "authority": "Jataka Parijata (Vaidyanatha)",
+      "edition_in_registry": "Ranjan / V.S. Sastri (3 Vols)",
+      "chapters_covered": ["Ch. 4", "Ch. 7", "Ch. 8", "Ch. 10", "Ch. 14", "Ch. 15"],
+      "existing_rules": 8,
+      "verse_level_verification": "VERSE_PINNED",
+      "major_gaps": ["Gulika/Mandi 12-house results", "Extensive Arishta-Bhanga", "Dasha Phala by house & dignity"]
+    },
+    {
+      "authority": "Sarvartha Chintamani (Venkatesa)",
+      "edition_in_registry": "B. Suryanarain Row (1899)",
+      "chapters_covered": ["Ch. 3-8"],
+      "existing_rules": 8,
+      "verse_level_verification": "VERSE_PINNED",
+      "major_gaps": ["All 12 Bhavas multi-lord combinations", "Bhavesha-in-Bhava qualifiers with aspects", "Vivaha & Santana detailed synthesis"]
+    },
+    {
+      "authority": "Hora Sara (Prithuyasas)",
+      "edition_in_registry": "Ranjan / R. Santhanam",
+      "chapters_covered": ["Ch. 17", "Ch. 20", "Ch. 24", "Ch. 26"],
+      "existing_rules": 7,
+      "verse_level_verification": "VERSE_PINNED",
+      "major_gaps": ["Individual planetary Dasha/AD results", "Navamsha-specific livelihood & character rules", "27 Nakshatra-Pada results"]
+    },
+    {
+      "authority": "Phaladeepika & Saravali",
+      "edition_in_registry": "Sastri / Santhanam",
+      "chapters_covered": ["Phaladeepika Ch. 3, 13", "Saravali Ch. 10"],
+      "existing_rules": 5,
+      "verse_level_verification": "CHAPTER_LEVEL",
+      "major_gaps": ["Shadbala/Cheshta/Ishta-Kashta Phala", "Bhava-Karaka-Bhavesh loss/gain rules (Bhavat Bhavam)"]
+    },
+    {
+      "authority": "Jaimini Upadesha Sutras",
+      "edition_in_registry": "Sanjay Rath / Iranganti Rangacharya",
+      "chapters_covered": ["Ch. 1"],
+      "existing_rules": 16,
+      "verse_level_verification": "CHAPTER_LEVEL",
+      "major_gaps": ["Full Arudha Padas (A2-A12)", "Sthira Karakas", "Chara Dasha sign-by-sign Phala", "Rashi Drishti on Swamsha/Karakamsha"]
+    },
+    {
+      "authority": "Uttara Kalamrita (Kalidasa)",
+      "edition_in_registry": "Not yet in sources.json",
+      "chapters_covered": [],
+      "existing_rules": 0,
+      "verse_level_verification": "MISSING",
+      "major_gaps": ["Special Bhava significations", "Rahu/Ketu as Kendra/Trikona yogakaraka agents", "Retrograde planet strength reversal/exaltation rules"]
+    },
+    {
+      "authority": "Specialist Banks (Prasna Marga, Muhurta Chintamani, Tajika Neelakanthi, Brihat Samhita)",
+      "edition_in_registry": "MLBD / Piyushadhara / 1926 / MLBD",
+      "chapters_covered": ["Starter rules only"],
+      "existing_rules": 6,
+      "verse_level_verification": "STARTER_ONLY",
+      "major_gaps": ["Full Prashna Marga query-time chart evaluator", "16 Tajika Yogas & Sahamas runtime evaluation", "Muhurta Chintamani Nakshatra/Tithi/Vara exceptions"]
+    },
+    {
+      "authority": "Experimental Traditions (KP & Nadi)",
+      "edition_in_registry": "KP Readers / Deva Keralam",
+      "chapters_covered": ["Starter rules only (opt-in disabled)"],
+      "existing_rules": 2,
+      "verse_level_verification": "EXPERIMENTAL",
+      "major_gaps": ["KP 249 Sub-Lord table & Placidus cusp sub-lords", "BNN/Deva Keralam planetary degree-chain engine"]
+    }
+  ]
+}

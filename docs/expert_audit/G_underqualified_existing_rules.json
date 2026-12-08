@@ -1,0 +1,35 @@
+{
+  "audit_date": "2026-12-08",
+  "findings": [
+    {
+      "rule_ids": ["R-BJ-0006", "R-BJ-0009", "R-HS-0004"],
+      "issue": "DEAD_CONDITION_VALUE_MISMATCH",
+      "detail": "Rules check graha.<pk>.combust.state == 'CLEAR', whereas evidence.py emits 'NO', 'MODERATE', or 'DEEP'. These 3 rules never fire.",
+      "recommended_fix": "Change 'CLEAR' to 'NO' in those 3 rules (or normalize evidence.py)."
+    },
+    {
+      "rule_ids": ["R-BPHS-0013", "R-BPHS-0014"],
+      "issue": "OVERBROAD_NATURAL_DASHA_ASSUMPTION",
+      "detail": "Treats JU/VE/ME/MO Mahadasha as unconditionally favorable and SU/MA/SA/RA/KE as unconditionally challenging, ignoring Lagna functional lordship (e.g. Yogakaraka SA for Libra/Taurus, or 8th-lord JU for Taurus).",
+      "recommended_fix": "Qualify by graha.<pk>.functional_nature and house ownership."
+    },
+    {
+      "rule_ids": ["R-BPHS-0005", "R-BPHS-0006", "R-BPHS-0008", "R-BPHS-0010", "R-BPHS-0012"],
+      "issue": "SINGLE_CONDITION_UNQUALIFIED",
+      "detail": "Evaluates planet-in-house without combustion, debilitation, functional maleficence, or Papakartari check.",
+      "recommended_fix": "Add dignity/combustion/functional-nature qualifiers or route through synthesis."
+    },
+    {
+      "rule_ids": ["R-BHAV-0001..0144", "R-GRBH-0001..0108"],
+      "issue": "ISOLATED_PLACEMENT_WITHOUT_DISPOSITOR_OR_STRENGTH",
+      "detail": "252 Bhavesh and Graha-Bhava rules fire on single placement keys without checking Bhava Bala, dispositor dignity, or Graha Yuddha.",
+      "recommended_fix": "Keep as baseline Tier B/A tendencies, and let ranker prioritize multi-condition synthesis/qualified rules over raw single-placement rules."
+    },
+    {
+      "rule_ids": ["R-JAI-0005", "R-SYN-0007"],
+      "issue": "RANKER_DOMINANCE_CROWDING_OUT_SPECIFICS",
+      "detail": "In adversarial testing across 6 distinct charts, R-JAI-0005 and R-SYN-0007 appeared in Top 4 across 4-5 of 6 charts.",
+      "recommended_fix": "Adjust ranker specificity bonus (number of conjunct conditions) so multi-factor chart-specific rules outrank broad single/dual-factor rules."
+    }
+  ]
+}

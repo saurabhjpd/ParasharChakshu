@@ -1,0 +1,22 @@
+{
+  "audit_date": "2026-12-08",
+  "missing_fact_keys": [
+    {"key": "graha.<pk>.dispositor_house", "type": "house", "dependency": "strength.py / kundali.py", "purpose": "Where the sign lord of planet <pk> sits"},
+    {"key": "graha.<pk>.dispositor_dignity", "type": "str", "dependency": "kundali.py", "purpose": "Dignity of planet <pk>'s sign dispositor"},
+    {"key": "graha.<pk>.nakshatra_lord", "type": "planet", "dependency": "panchang / dasha_order", "purpose": "Nakshatra lord of planet <pk>"},
+    {"key": "graha.<pk>.nakshatra_lord_house", "type": "house", "dependency": "kundali.py", "purpose": "House of planet <pk>'s Nakshatra lord"},
+    {"key": "graha.<pk>.in_graha_yuddha", "type": "bool", "dependency": "new planetary_war() helper", "purpose": "Whether planet is within 1 deg of another non-luminary"},
+    {"key": "graha.<pk>.yuddha_result", "type": "str", "dependency": "new planetary_war() helper", "purpose": "WINNER | LOSER | NONE"},
+    {"key": "graha.mo.paksha", "type": "str", "dependency": "sun-moon elongation", "purpose": "SHUKLA_STRONG | SHUKLA_EARLY | KRISHNA_EARLY | KRISHNA_DARK"},
+    {"key": "lagna.badhaka_lord", "type": "planet", "dependency": "asc_sign modality", "purpose": "11th lord (Chara), 9th lord (Sthira), 7th lord (Dwiswabhava)"},
+    {"key": "lagna.badhaka_lord_house", "type": "house", "dependency": "kundali.py", "purpose": "House occupied by Badhaka lord"},
+    {"key": "yoga.parivartana.maha", "type": "bool", "dependency": "yogas.py", "purpose": "Mutual exchange between Kendra/Trikona/2nd/11th lords"},
+    {"key": "yoga.parivartana.dainya", "type": "bool", "dependency": "yogas.py", "purpose": "Mutual exchange involving 6/8/12 lord"},
+    {"key": "upagraha.gulika.house", "type": "house", "dependency": "sukshma.upagrahas()", "purpose": "Whole-sign house of Gulika"},
+    {"key": "upagraha.mandi.house", "type": "house", "dependency": "sukshma.upagrahas()", "purpose": "Whole-sign house of Mandi"},
+    {"key": "varga_strength.d2.graha.<pk>", "type": "float", "dependency": "vargas.py", "purpose": "Hora (D2) solar/lunar dignity"},
+    {"key": "varga_strength.d4.graha.<pk>", "type": "float", "dependency": "vargas.py", "purpose": "Chaturthamsha (D4) property/comfort confirmation"},
+    {"key": "dasha.yogini.applicable", "type": "bool", "dependency": "dasha.py", "purpose": "Applicability flag for Yogini Dasha"},
+    {"key": "dasha.chara.applicable", "type": "bool", "dependency": "jaimini.py", "purpose": "Applicability flag for Jaimini Chara Dasha"}
+  ]
+}

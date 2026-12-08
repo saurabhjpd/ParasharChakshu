@@ -1,0 +1,66 @@
+{
+  "audit_date": "2026-12-08",
+  "reusable_json_patterns": [
+    {
+      "pattern_id": "PAT-CAREER-MODE-SERVICE",
+      "domain": "career",
+      "description": "Service / institutional career vs independent business (Bhava 6 & 10 + D10 + Shadbala)",
+      "condition": {
+        "all": [
+          {"key": "bhava.6.bala_tier", "op": "eq", "value": "STRONG"},
+          {"key": "lord_in_house.10.rashi", "op": "in", "value": [6, 10, 11]},
+          {"key": "graha.sa.shadbala.ratio", "op": "gte", "value": 0.95}
+        ]
+      }
+    },
+    {
+      "pattern_id": "PAT-QUALIFIED-JUPITER-KENDRA",
+      "domain": "wealth",
+      "description": "Jupiter in Kendra ONLY when functional benefic/neutral, uncombust (NO), and not in Graha Yuddha",
+      "condition": {
+        "all": [
+          {"key": "graha.ju.house_whole", "op": "in", "value": [1, 4, 7, 10]},
+          {"key": "graha.ju.functional_nature", "op": "in", "value": ["YOGAKARAKA", "BENEFIC"]},
+          {"key": "graha.ju.combust.state", "op": "eq", "value": "NO"}
+        ]
+      }
+    },
+    {
+      "pattern_id": "PAT-DASHA-FUNCTIONAL-BENEFIC",
+      "domain": "timing",
+      "description": "Functional-lordship-aware Dasha instead of natural-benefic assumption",
+      "condition": {
+        "all": [
+          {"key": "graha.ju.functional_nature", "op": "in", "value": ["YOGAKARAKA", "BENEFIC"]},
+          {"key": "graha.ju.shadbala.ratio", "op": "gte", "value": 1.0},
+          {"key": "graha.ju.deeptadi", "op": "in", "value": ["DEEPTA", "SWASTHA", "MUDITA"]}
+        ]
+      }
+    },
+    {
+      "pattern_id": "PAT-WEALTH-ACCUMULATION-VS-DRAIN",
+      "domain": "wealth",
+      "description": "Strong 2nd/11th SAV & Indu Lagna qualified by 12th Bhava pressure",
+      "condition": {
+        "all": [
+          {"key": "house.2.sav", "op": "gte", "value": 28},
+          {"key": "house.11.sav", "op": "gte", "value": 28},
+          {"key": "lagna.indu_house", "op": "in", "value": [1, 2, 5, 9, 10, 11]},
+          {"key": "bhava.12.bala_tier", "op": "ne", "value": "STRONG"}
+        ]
+      }
+    },
+    {
+      "pattern_id": "PAT-MARRIAGE-CROSS-PILLAR",
+      "domain": "relationships",
+      "description": "7th Bhava Bala + D9 Venus + Shubhakartari/non-Papakartari",
+      "condition": {
+        "all": [
+          {"key": "bhava.7.bala_tier", "op": "in", "value": ["STRONG", "MODERATE"]},
+          {"key": "varga_strength.d9.graha.ve", "op": "gte", "value": 0.75},
+          {"key": "kartari.house.7.papa.formed", "op": "eq", "value": false}
+        ]
+      }
+    }
+  ]
+}

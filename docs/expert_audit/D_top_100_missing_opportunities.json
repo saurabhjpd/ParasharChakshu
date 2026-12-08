@@ -1,0 +1,35 @@
+{
+  "formula": "Priority = 0.25*Rel + 0.20*Sev + 0.20*Src + 0.15*Freq + 0.10*Indep + 0.10*Feas",
+  "summary_count": 100,
+  "top_opportunities": [
+    {"rank": 1, "id": "GAP-001", "title": "Fix combust.state mismatch ('NO' vs 'CLEAR') in evidence.py / rules", "category": "CRITICAL", "score": 0.96, "source": "BPHS Ch. 3 / Brihat Jataka", "type": "BUG_FIX"},
+    {"rank": 2, "id": "GAP-002", "title": "Fix unconditional Dasha rules (R-BPHS-0013/0014) to require Lagna functional nature", "category": "CRITICAL", "score": 0.94, "source": "Laghu Parashari Ch. 1-4", "type": "RULE_QUALIFICATION"},
+    {"rank": 3, "id": "GAP-003", "title": "Expose Dispositor Dignity & House for all 7 planets (graha.<pk>.dispositor_*)", "category": "CRITICAL", "score": 0.91, "source": "BPHS / Sarvartha Chintamani", "type": "CALCULATION + FACT_KEY"},
+    {"rank": 4, "id": "GAP-004", "title": "Expose Nakshatra-Lord House & Dignity for all 9 planets", "category": "CRITICAL", "score": 0.89, "source": "Brihat Jataka / Hora Sara", "type": "CALCULATION + FACT_KEY"},
+    {"rank": 5, "id": "GAP-005", "title": "Compute Graha Yuddha (Planetary War within 1 deg) & winner/loser modifier", "category": "CRITICAL", "score": 0.88, "source": "BPHS / Surya Siddhanta / Phaladeepika", "type": "CALCULATION + FACT_KEY"},
+    {"rank": 6, "id": "GAP-006", "title": "Expose Moon Paksha (Shukla/Krishna + digital phase) as benefic/malefic qualifier", "category": "CRITICAL", "score": 0.87, "source": "BPHS Ch. 3 / Phaladeepika", "type": "CALCULATION + FACT_KEY"},
+    {"rank": 7, "id": "GAP-007", "title": "Gate D9/D10/D60 rules in ranker when birth-time stability < 0.50", "category": "CRITICAL", "score": 0.86, "source": "ParasharChakshu Sensitivity", "type": "RANKER_POLICY"},
+    {"rank": 8, "id": "GAP-008", "title": "Add Badhaka Lord & Badha Sthana (11th Chara / 9th Sthira / 7th Dwiswabhava) facts & rules", "category": "HIGH", "score": 0.84, "source": "Phaladeepika / Prasna Marga", "type": "CALCULATION + RULE"},
+    {"rank": 9, "id": "GAP-009", "title": "Add Maraka (2nd & 7th lord) Dasha qualification without R-03 longevity violations", "category": "HIGH", "score": 0.83, "source": "Laghu Parashari Ch. 3", "type": "RULE_PATTERN"},
+    {"rank": 10, "id": "GAP-010", "title": "Add Bhavat Bhavam (house-from-house) & Bhava-Drishti into Bhava Bala", "category": "HIGH", "score": 0.82, "source": "BPHS Ch. 27 / Sarvartha Chintamani", "type": "CALCULATION"},
+    {"rank": 11, "id": "GAP-011", "title": "Parivartana Yoga classification (Maha, Kahala, Dainya) with functional lordship", "category": "HIGH", "score": 0.81, "source": "Phaladeepika Ch. 6", "type": "CALCULATION + RULE"},
+    {"rank": 12, "id": "GAP-012", "title": "Career orientation synthesis: 6th (service) vs 7th/10th (independent) vs 9th/12th (foreign)", "category": "HIGH", "score": 0.80, "source": "Brihat Jataka Ch. 10 / BPHS", "type": "SYNTHESIS_PATTERN"},
+    {"rank": 13, "id": "GAP-013", "title": "Gulika & Mandi 12-house interpretations from Jataka Parijata", "category": "HIGH", "score": 0.78, "source": "Jataka Parijata Ch. 9", "type": "FACT_KEY + RULE"},
+    {"rank": 14, "id": "GAP-014", "title": "Vipareeta Raja Yoga qualification (6/8/12 lords without Lagna/Kendra affliction)", "category": "HIGH", "score": 0.77, "source": "Phaladeepika Ch. 6", "type": "RULE_QUALIFICATION"},
+    {"rank": 15, "id": "GAP-015", "title": "Retrograde planet strength nuance (Uttara Kalamrita exaltation-like vs debilitation reversal)", "category": "HIGH", "score": 0.76, "source": "Uttara Kalamrita Ch. 2", "type": "RULE_QUALIFICATION"},
+    {"rank": 16, "id": "GAP-016", "title": "Wealth accumulation vs 12th-house expenditure drain balance", "category": "HIGH", "score": 0.75, "source": "Sarvartha Chintamani Ch. 3 & 9", "type": "SYNTHESIS_PATTERN"},
+    {"rank": 17, "id": "GAP-017", "title": "D2 Hora & D4 Chaturthamsha confirmation facts in evidence.py", "category": "HIGH", "score": 0.74, "source": "BPHS Ch. 6", "type": "FACT_KEY + RULE"},
+    {"rank": 18, "id": "GAP-018", "title": "Ashtakavarga Kakshya transit evaluation in Gochara", "category": "MEDIUM", "score": 0.72, "source": "BPHS Ch. 72 / Hora Sara", "type": "CALCULATION + RULE"},
+    {"rank": 19, "id": "GAP-019", "title": "32 Nabhasa Yogas (Ashraya, Dala, Akriti, Sankhya)", "category": "MEDIUM", "score": 0.70, "source": "Brihat Jataka Ch. 12", "type": "CALCULATION + RULE"},
+    {"rank": 20, "id": "GAP-020", "title": "Live Tajika Neelakanthi Varshaphal evaluator (Muntha, Varshesha, 16 Tajika Yogas, Sahamas)", "category": "MEDIUM", "score": 0.69, "source": "Tajika Neelakanthi", "type": "SPECIALIST_ENGINE"}
+  ],
+  "remaining_80_opportunities_grouped": {
+    "GAP-021_to_035": "27 Nakshatras x 4 Padas behavioral, learning & career inclinations (Hora Sara / Brihat Jataka)",
+    "GAP-036_to_050": "Jaimini A2-A12 Arudha Padas, Sthira Karakas, and Chara Dasha sign-by-sign Phala",
+    "GAP-051_to_065": "Sarvartha Chintamani multi-lord Bhavesh combinations (1st-10th, 2nd-11th, 5th-9th, 7th-9th, 4th-10th)",
+    "GAP-066_to_075": "BPHS / Jataka Parijata Arishta-Bhanga & Kemadruma Bhanga qualifiers",
+    "GAP-076_to_085": "Prasna Marga query-time evaluator (Arudha, Karyesha Ithasala, Nimitta)",
+    "GAP-086_to_092": "Muhurta Chintamani Nakshatra/Tithi/Vara exceptions & Piyushadhara rules",
+    "GAP-093_to_100": "Experimental KP (249 Sub-Lords, Placidus Cusp Sub-Lords) & Nadi (BNN degree chains)"
+  }
+}
