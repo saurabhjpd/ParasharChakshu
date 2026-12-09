@@ -19,7 +19,12 @@ from pydantic import BaseModel, Field, field_validator
 
 from parashar.api.library import LibraryStore
 from parashar.api.pdf import render_kundali_pdf
-from parashar.api.render import render_east_indian_svg, render_south_indian_svg, render_svg
+from parashar.api.render import (
+    render_east_indian_svg,
+    render_south_indian_svg,
+    render_sudarshan_chakra_svg,
+    render_svg,
+)
 from parashar.api.ui import UI_HTML
 from parashar.astrocore.charts import build_varga
 from parashar.astrocore.cross_system import evaluate_cross_system
@@ -320,7 +325,7 @@ def _serialize_kundali(k: Kundali, req_name: str | None = None) -> dict[str, Any
 
 def create_app(
     eph: EphemerisPort | None = None,
-    rate_limit_rpm: int = 240,
+    rate_limit_rpm: int = 600,
     db_path: str | Path | None = None,
 ) -> FastAPI:
     app = FastAPI(title="Parashar Chakshu", version="0.2.0")
@@ -810,6 +815,12 @@ def create_app(
             "upagrahas": up,
             "upagrahas_17": compute_17_upagrahas(plons["SU"], asc_lon),
             "avasthas": compute_avasthas(k.planets),
+            "panchadha_maitri": panchadha_maitri(psigns7),
+            "kp": kp_table(k.planets, asc_lon),
+            "tribhagi_dasha": build_tribhagi_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
+            "sudarshan_svg": render_sudarshan_chakra_svg(
+                k.planets, asc_sign, int(moon["sign"]), int(round(plons["SU"] // 30)) + 1
+            ),
             "sensitive_points": sensitive_points(k.planets, asc_lon),
             "balarishta": balarishta_check(k.planets, asc_sign),
             "sarvatobhadra": sarvatobhadra_vedha(
