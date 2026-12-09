@@ -37,15 +37,44 @@ _AYANAMSAS: dict[str, tuple[float, float]] = {
     "FAGAN_BRADLEY": (2433282.5, 24.04204444444444),
     # True Chitrapaksha: Spica (alpha Virginis) fixed at 180 deg sidereal at J2000.0
     "TRUE_CHITRAPAKSHA": (2451545.0, 23.845872),
+    # Source 2 (HorExPro / KUNDLI-PRO) 15-mode parity (Swiss Ephemeris sweph.c & classical epochs):
+    "NC_LAHIRI": (2435553.5, 23.250182778 - 0.004658035 + 0.1304 / 3600.0),
+    "MOD_NCL": (2435553.5, 23.250182778),
+    "BV_RAMAN": (2415020.0, 21.01397222222222),
+    "YUKTESHWAR": (2415020.0, 21.18444444444444),
+    "JN_BHASIN": (2415020.0, 21.34138888888889),
+    "SEPHARIAL": (2415020.0, 21.95888888888889),
+    "DEVA_DATTA": (2415020.0, 22.46055555555556),
+    "CHANDRA_HARI": (2451545.0, 23.95027777777778),
+    "VAKYA": (2435553.5, 23.23555555555556),
+    "MANU": (2415020.0, 22.46055555555556),
+    "NEWCOMBE": (2415020.0, 22.46666666666667),
+    "AGENA": (2433282.5, 24.04204444444444),
+    "SAYAN": (2451545.0, 0.0),
+    "TROPICAL": (2451545.0, 0.0),
 }
 
 AYANAMSA_IDS: dict[str, str] = {
     "LAHIRI": "SKYFIELD_LAHIRI",
+    "NC_LAHIRI": "SKYFIELD_LAHIRI",
+    "MOD_NCL": "SKYFIELD_MOD_NCL",
     "RAMAN": "SKYFIELD_RAMAN",
+    "BV_RAMAN": "SKYFIELD_RAMAN",
     "KRISHNAMURTI": "SKYFIELD_KRISHNAMURTI",
     "KP": "SKYFIELD_KRISHNAMURTI",
     "FAGAN_BRADLEY": "SKYFIELD_FAGAN_BRADLEY",
     "TRUE_CHITRAPAKSHA": "SKYFIELD_TRUE_CHITRAPAKSHA",
+    "YUKTESHWAR": "SKYFIELD_YUKTESHWAR",
+    "JN_BHASIN": "SKYFIELD_JN_BHASIN",
+    "SEPHARIAL": "SKYFIELD_SEPHARIAL",
+    "DEVA_DATTA": "SKYFIELD_DEVA_DATTA",
+    "CHANDRA_HARI": "SKYFIELD_CHANDRA_HARI",
+    "VAKYA": "SKYFIELD_VAKYA",
+    "MANU": "SKYFIELD_MANU",
+    "NEWCOMBE": "SKYFIELD_NEWCOMBE",
+    "AGENA": "SKYFIELD_AGENA",
+    "SAYAN": "TROPICAL_SAYAN",
+    "TROPICAL": "TROPICAL_SAYAN",
 }
 
 
@@ -161,6 +190,8 @@ class SkyfieldEphemeris:
     def _ayanamsa_at(self, t: Any, config: EphemerisConfig, nutation: bool | None = None) -> float:
         if config.ayanamsa not in _AYANAMSAS:
             raise UnsupportedAyanamsa(config.ayanamsa)
+        if config.ayanamsa in ("SAYAN", "TROPICAL"):
+            return 0.0
         t0, a0 = _AYANAMSAS[config.ayanamsa]
         cent = (float(t.tt) - 2451545.0) / 36525.0
         cent0 = (t0 - 2451545.0) / 36525.0
@@ -178,6 +209,8 @@ class SkyfieldEphemeris:
     def _ayanamsa_vec(self, t: Any, config: EphemerisConfig, nutation: bool | None = None) -> Any:
         if config.ayanamsa not in _AYANAMSAS:
             raise UnsupportedAyanamsa(config.ayanamsa)
+        if config.ayanamsa in ("SAYAN", "TROPICAL"):
+            return np.zeros_like(np.asarray(t.tt, dtype=float))
         t0, a0 = _AYANAMSAS[config.ayanamsa]
         cent = (np.asarray(t.tt) - 2451545.0) / 36525.0
         cent0 = (t0 - 2451545.0) / 36525.0

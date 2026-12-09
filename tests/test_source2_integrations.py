@@ -2,14 +2,22 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 from fastapi.testclient import TestClient
 
 from parashar.api.app import create_app
+from parashar.astrocore.jaimini import (
+    arudha_padas_mode,
+    compute_17_upagrahas,
+    extended_special_lagnas,
+)
 from parashar.astrocore.matching import ashta_koota
 from parashar.astrocore.muhurta import list_muhurta_events, score_muhurta_event
 from parashar.astrocore.source2_tables import AYANAMSA_MODES, SAHAM_CATALOG
 from parashar.astrocore.strength import compute_avasthas
-from parashar.astrocore.varshaphal import compute_sahams
+from parashar.astrocore.varshaphal import compute_panchavargiya_bala, compute_sahams
+from parashar.timeephem.geocoding import COUNTRY_GMT_OFFSETS, lookup_country_gmt_offset
 
 
 def test_source2_yoni_14x14_and_graha_maitri() -> None:
@@ -67,3 +75,50 @@ def test_source2_muhurta_118_events_and_api() -> None:
         json={"mcode": "NAAMKARAN", "active_elements": ["T", "D", "N", "L", "M12", "TG"]},
     )
     assert r2.status_code == 200 and r2.json()["auspicious"] is True
+
+
+def test_source2_panchavargiya_jaimini_upagrahas_geo_and_sadesati() -> None:
+    lons = {"SU": 10.0, "MO": 33.0, "MA": 298.0, "ME": 165.0, "JU": 95.0, "VE": 357.0, "SA": 200.0}
+    pb = compute_panchavargiya_bala(lons)
+    assert pb["SU"]["uchcha"] == 20.0
+    assert pb["MO"]["uchcha"] == 20.0
+
+    dt = datetime(1990, 5, 15, 6, 0, tzinfo=UTC)
+    sl = extended_special_lagnas(40.0, 30.0, 125.0, dt, None)
+    assert {
+        "hora_lagna_sign",
+        "ghatika_lagna_sign",
+        "varnada_lagna_sign",
+        "bhava_lagna_sign",
+        "indu_lagna_sign",
+        "sree_lagna_sign",
+    } <= set(sl.keys())
+
+    ps = {"SU": 5, "MO": 4, "MA": 1, "ME": 3, "JU": 9, "VE": 2, "SA": 10}
+    trad = arudha_padas_mode(ps, 1, mode="TRADITIONAL")
+    cond = arudha_padas_mode(ps, 1, mode="CONDITIONAL")
+    assert trad["A1"] == 10 and cond["A1"] == 1
+
+    ups = compute_17_upagrahas(30.0, 45.0)
+    assert len(ups) == 17 and "Dhuma" in ups and "Mandi" in ups
+
+    assert len(COUNTRY_GMT_OFFSETS) == 185
+    assert lookup_country_gmt_offset("India") == 5.5
+    assert lookup_country_gmt_offset("Nepal") == 5.5
+
+    client = TestClient(create_app())
+    payload = {
+        "local": "1990-05-15T10:30:00",
+        "zone": "Asia/Kolkata",
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "ayanamsa": "YUKTESHWAR",
+    }
+    r_ss = client.post("/v1/kundali/sadesati-windows?years=30", json=payload)
+    assert r_ss.status_code == 200
+    assert r_ss.json()["ayanamsa"] == "YUKTESHWAR"
+    assert len(r_ss.json()["windows"]) >= 1
+
+    r_sayan = client.post("/v1/kundali", json={**payload, "ayanamsa": "SAYAN"})
+    assert r_sayan.status_code == 200
+    assert float(r_sayan.json()["manifest"]["config"]["ayanamsa_value"]) == 0.0

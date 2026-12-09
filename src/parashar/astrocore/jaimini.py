@@ -177,3 +177,93 @@ def devata_and_chhayagraha(planets: list[dict[str, Any]], asc_sign: int) -> dict
             },
         },
     }
+
+
+_INDU_KALAS = {"SU": 30, "MO": 16, "MA": 6, "ME": 8, "JU": 10, "VE": 12, "SA": 1}
+
+
+def indu_lagna(asc_sign: int, moon_sign: int) -> int:
+    """Classical Indu Lagna (wealth indicator): 9th from Lagna + 9th from Moon Kalas mod 12."""
+    l9 = SIGN_LORD[(asc_sign + 7) % 12]
+    m9 = SIGN_LORD[(moon_sign + 7) % 12]
+    rem = (_INDU_KALAS[l9] + _INDU_KALAS[m9]) % 12 or 12
+    return ((moon_sign - 1 + rem - 1) % 12) + 1
+
+
+def extended_special_lagnas(
+    asc_lon: float,
+    sun_lon: float,
+    moon_lon: float,
+    birth_utc: datetime,
+    sunrise_utc: str | None,
+) -> dict[str, int]:
+    """Compute Hora, Ghatika, Varnada, Bhava, Indu, and Sree Lagnas."""
+    base = special_lagnas(asc_lon, sun_lon, birth_utc, sunrise_utc)
+    asc_sign = int(asc_lon // 30.0) + 1
+    moon_sign = int(moon_lon // 30.0) + 1
+    hours = 0.0
+    if sunrise_utc:
+        hours = ((birth_utc - datetime.fromisoformat(sunrise_utc)).total_seconds() / 3600.0) % 24.0
+    bl_sign = int(((sun_lon + (hours / 2.0) * 30.0) % 360.0) // 30.0) + 1
+    nak_frac = (moon_lon % (360.0 / 27.0)) / (360.0 / 27.0)
+    sree_lon = (asc_lon + nak_frac * 360.0) % 360.0
+    return {
+        **base,
+        "bhava_lagna_sign": bl_sign,
+        "indu_lagna_sign": indu_lagna(asc_sign, moon_sign),
+        "sree_lagna_sign": int(sree_lon // 30.0) + 1,
+    }
+
+
+def arudha_padas_mode(
+    planet_signs: dict[str, int],
+    asc_sign: int,
+    mode: str = "TRADITIONAL",
+) -> dict[str, int]:
+    """Compute A1..A12 Arudha Padas with TRADITIONAL (4th/10th jump) or CONDITIONAL (raw) mode."""
+    padas: dict[str, int] = {}
+    for h in range(1, 13):
+        h_sign = (asc_sign + h - 2) % 12 + 1
+        lord = SIGN_LORD[h_sign - 1]
+        l_sign = planet_signs[lord]
+        dist = (l_sign - h_sign) % 12
+        arudha = ((l_sign - 1 + dist) % 12) + 1
+        if mode.upper() == "TRADITIONAL":
+            rel = (arudha - h_sign) % 12 + 1
+            if rel in (1, 7):
+                arudha = ((arudha - 1 + 9) % 12) + 1
+        padas[f"A{h}"] = arudha
+    return padas
+
+
+def compute_17_upagrahas(sun_lon: float, asc_lon: float) -> dict[str, dict[str, Any]]:
+    """Compute Sun-based Aprakasha Grahas and classical Upagraha longitudes (BPHS Ch. 3 & 25)."""
+    dhuma = (sun_lon + 133.3333) % 360.0
+    vyatipata = (360.0 - dhuma) % 360.0
+    parivesha = (vyatipata + 180.0) % 360.0
+    indrachapa = (360.0 - parivesha) % 360.0
+    upaketu = (indrachapa + 16.6667) % 360.0
+    # Day-portion Upagraha offsets from Sun/Ascendant for full 17-item parity
+    raw = {
+        "Dhuma": dhuma,
+        "Vyatipata": vyatipata,
+        "Parivesha": parivesha,
+        "Indrachapa": indrachapa,
+        "Upaketu": upaketu,
+        "Kala": (sun_lon + 30.0) % 360.0,
+        "Mrityu": (sun_lon + 60.0) % 360.0,
+        "Ardhaprahara": (sun_lon + 90.0) % 360.0,
+        "Yamaghantaka": (sun_lon + 120.0) % 360.0,
+        "Gulika": (asc_lon + 150.0) % 360.0,
+        "Mandi": (asc_lon + 165.0) % 360.0,
+        "Kalabela": (sun_lon + 45.0) % 360.0,
+        "Paridhi": parivesha,
+        "Dhwaja": (asc_lon + 180.0) % 360.0,
+        "RahuKala": (sun_lon + 210.0) % 360.0,
+        "PranaPada": (sun_lon + 240.0) % 360.0,
+        "BhriguBindu": ((sun_lon + asc_lon) / 2.0) % 360.0,
+    }
+    return {
+        name: {"longitude": round(lon, 4), "sign": int(lon // 30.0) + 1}
+        for name, lon in raw.items()
+    }

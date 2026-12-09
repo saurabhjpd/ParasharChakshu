@@ -12,6 +12,64 @@ from parashar.contracts.zodiac import DASHA_ORDER, DASHA_YEARS
 
 _TAJIKA_ORBS = {"SU": 15.0, "MO": 12.0, "MA": 8.0, "ME": 7.0, "JU": 9.0, "VE": 7.0, "SA": 9.0}
 
+_EXALT_DEG: dict[str, float] = {
+    "SU": 10.0,
+    "MO": 33.0,
+    "MA": 298.0,
+    "ME": 165.0,
+    "JU": 95.0,
+    "VE": 357.0,
+    "SA": 200.0,
+}
+
+# Classical Tajika Egyptian/Hadda bounds (end_deg, lord) per sign parity/group; simplified 5-planet Hadda
+_HADDA_LORDS: tuple[tuple[float, str], ...] = (
+    (6.0, "JU"),
+    (12.0, "VE"),
+    (20.0, "ME"),
+    (25.0, "MA"),
+    (30.0, "SA"),
+)
+
+
+def compute_panchavargiya_bala(lons: dict[str, float]) -> dict[str, dict[str, float]]:
+    """Compute Tajika Panchavargiya Bala (Kshetra, Uchcha, Hadda, Drekkana, Navamsha) in virupas/rupas."""
+    out: dict[str, dict[str, float]] = {}
+    for pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA"):
+        lon = lons[pid] % 360.0
+        sign = int(lon // 30.0) + 1
+        deg = lon % 30.0
+        own = SIGN_LORD[sign - 1]
+        # 1. Kshetra Bala (max 30)
+        kshetra = 30.0 if own == pid else 15.0
+        # 2. Uchcha Bala (max 20)
+        debil = (_EXALT_DEG[pid] + 180.0) % 360.0
+        diff = abs(lon - debil)
+        if diff > 180.0:
+            diff = 360.0 - diff
+        uchcha = round((diff / 180.0) * 20.0, 2)
+        # 3. Hadda Bala (max 15)
+        h_lord = next(ld for lim, ld in _HADDA_LORDS if deg <= lim)
+        hadda = 15.0 if h_lord == pid else 7.5
+        # 4. Drekkana Bala (max 10)
+        drek_sign = ((sign - 1 + (int(deg // 10.0) * 4)) % 12) + 1
+        drekkana = 10.0 if SIGN_LORD[drek_sign - 1] == pid else 5.0
+        # 5. Navamsha Bala (max 5)
+        nav_sign = ((sign - 1) * 9 + int(deg // (30.0 / 9.0))) % 12 + 1
+        navamsha = 5.0 if SIGN_LORD[nav_sign - 1] == pid else 2.5
+        total_v = round(kshetra + uchcha + hadda + drekkana + navamsha, 2)
+        out[pid] = {
+            "kshetra": kshetra,
+            "uchcha": uchcha,
+            "hadda": hadda,
+            "drekkana": drekkana,
+            "navamsha": navamsha,
+            "total_virupas": total_v,
+            "rupas": round(total_v / 4.0, 2),
+        }
+    return out
+
+
 # Classical Tajika Neelakanthi Saham formulas: (day_A, day_B, base_or_None_for_ASC, flip_at_night)
 # House cusp offsets use whole-sign cusp (varsha_lagna + h - 1) * 30 or planet longitudes.
 _SAHAM_FORMULAS: dict[str, tuple[str, str, str, bool]] = {
@@ -149,7 +207,11 @@ def compute_varshaphal(
 
     muntha_sign = (natal_lagna_sign + age - 1) % 12 + 1
     muntha_lord = SIGN_LORD[muntha_sign - 1]
-    varshesh = SIGN_LORD[varsha_lagna - 1]
+    varsha_lagna_lord = SIGN_LORD[varsha_lagna - 1]
+    natal_lagna_lord = SIGN_LORD[natal_lagna_sign - 1]
+    pb = compute_panchavargiya_bala({k: v.longitude for k, v in pos.items()})
+    candidates = {muntha_lord, varsha_lagna_lord, natal_lagna_lord}
+    varshesh = max(candidates, key=lambda ld: pb[ld]["total_virupas"])
 
     # Mudda Dasha (365.25 days scaled from Vimshottari proportions, starting from Moon nakshatra)
     mo_lon = pos["MO"].longitude
@@ -205,9 +267,11 @@ def compute_varshaphal(
         "age": age,
         "varsha_pravesh_utc": vp_utc.isoformat(),
         "varsha_lagna_sign": varsha_lagna,
+        "varsha_lagna_lord": varsha_lagna_lord,
         "muntha_sign": muntha_sign,
         "muntha_lord": muntha_lord,
         "varshesh": varshesh,
+        "panchavargiya_bala": pb,
         "mudda_dasha": mudda,
         "tajika_yogas": tajika_yogas[:12],
         "sahams": sahams,

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from parashar.astrocore.forecast import jd_to_utc
 from parashar.astrocore.vargas import whole_sign_house
+from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 
 # Classical Gochara benefic houses from Moon and their Vedha (obstruction) houses
 _VEDHA_PAIRS: dict[str, dict[int, int]] = {
@@ -85,3 +87,52 @@ def chandrabala(transit_moon_sign: int, natal_moon_sign: int) -> dict[str, Any]:
     """Chandrabala: Moon transit house from natal Moon; 1,3,6,7,10,11 are auspicious (FR-910)."""
     h = gochara_house(transit_moon_sign, natal_moon_sign)
     return {"house_from_moon": h, "auspicious": h in (1, 3, 6, 7, 10, 11)}
+
+
+def compute_sadesati_windows(
+    eph: EphemerisPort,
+    config: EphemerisConfig,
+    natal_moon_sign: int,
+    start_jd: float,
+    years: int = 30,
+) -> list[dict[str, Any]]:
+    """Compute Saturn Sade Sati & Dhaiyya transit windows over a multi-year horizon."""
+    step_days = 15.0
+    total_steps = max(2, int((years * 365.25) / step_days))
+    jds = [start_jd + i * step_days for i in range(total_steps + 1)]
+    sa_lons = eph.longitudes(jds, config, ["SA"])["SA"]
+
+    windows: list[dict[str, Any]] = []
+    cur_phase: str | None = None
+    cur_sign: int | None = None
+    cur_start_jd: float | None = None
+
+    for jd, lon in zip(jds, sa_lons, strict=True):
+        s_sign = int(lon // 30.0) + 1
+        phase = saturn_phase(s_sign, natal_moon_sign)
+        if phase != cur_phase or s_sign != cur_sign:
+            if cur_phase is not None and cur_start_jd is not None and cur_sign is not None:
+                windows.append(
+                    {
+                        "phase": cur_phase,
+                        "saturn_sign": cur_sign,
+                        "ayanamsa": config.ayanamsa,
+                        "entry_utc": jd_to_utc(cur_start_jd).isoformat(),
+                        "exit_utc": jd_to_utc(jd).isoformat(),
+                    }
+                )
+            cur_phase = phase
+            cur_sign = s_sign
+            cur_start_jd = jd
+
+    if cur_phase is not None and cur_start_jd is not None and cur_sign is not None:
+        windows.append(
+            {
+                "phase": cur_phase,
+                "saturn_sign": cur_sign,
+                "ayanamsa": config.ayanamsa,
+                "entry_utc": jd_to_utc(cur_start_jd).isoformat(),
+                "exit_utc": jd_to_utc(jds[-1]).isoformat(),
+            }
+        )
+    return windows

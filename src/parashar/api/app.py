@@ -29,6 +29,7 @@ from parashar.astrocore.dasha import (
 )
 from parashar.astrocore.decision import build_decision_brief, classify_question
 from parashar.astrocore.forecast import forecast_report
+from parashar.astrocore.gochara import compute_sadesati_windows
 from parashar.astrocore.jaimini import (
     argala_analysis,
     chara_dasha,
@@ -826,6 +827,17 @@ def create_app(
             return score_muhurta_event(mcode, active, doshas)
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @app.post("/v1/kundali/sadesati-windows")
+    def sadesati_windows(
+        req: BirthRequest, years: int = Query(default=30, ge=1, le=100)
+    ) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        jd0 = float(julian_day_ut(k.birth_utc))
+        moon = next(p for p in k.planets if p["id"] == "MO")
+        windows = compute_sadesati_windows(engine(), cfg, int(moon["sign"]), jd0, years=years)
+        return {"ayanamsa": req.ayanamsa, "natal_moon_sign": int(moon["sign"]), "windows": windows}
 
     @app.post("/v1/kundali/btr")
     def birth_time_rectification(req: BtrRequest) -> list[dict[str, Any]]:
