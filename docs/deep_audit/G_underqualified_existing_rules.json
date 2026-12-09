@@ -1,0 +1,107 @@
+{
+  "audit": "ParasharChakshu Deep Expert Audit",
+  "date": "2026-12-08",
+  "note": "Existing rules that are too broad, incomplete, overstated, or inadequately sourced. Verified against the live JSON files. Severity: CRITICAL/HIGH/MEDIUM/LOW. Interpretive-qualification issues, not calculation bugs (no production files modified).",
+  "rules": [
+    {
+      "rule_id": "R-BPHS-0013",
+      "file": "src/parashar/knowledge/rules_bphs.json",
+      "issue": "Blanket-favourable Mahadasha rule: fires for ANY maha_lord with functional_nature in (YOGAKARAKA, BENEFIC). Ignores maraka/badhaka ownership, specific dusthana (6/8/12), dignity, and the house being judged.",
+      "severity": "CRITICAL",
+      "current_behavior": "Generic favourable or unfavourable tone based only on YOGAKARAKA/BENEFIC versus MALEFIC.",
+      "required_qualification": "Qualify by md.{pk}.owns_maraka, owns_badhaka, dusthana_houses, trikona_kendra_houses, and dignity before declaring favourable or challenging.",
+      "source": "Laghu Parashari Ch. 4; BPHS maraka/badhaka principles.",
+      "r03": "None (directional timing tone only)."
+    },
+    {
+      "rule_id": "R-BPHS-0014",
+      "file": "src/parashar/knowledge/rules_bphs.json",
+      "issue": "Same blanket-classification flaw as R-BPHS-0013 for MALEFIC maha_lords; no nuance for Yogakaraka Saturn (Libra/Taurus) which classical texts treat as favourable despite being a natural malefic.",
+      "severity": "CRITICAL",
+      "current_behavior": "Generic resilience or self-reliance tone for any MALEFIC maha_lord.",
+      "required_qualification": "Distinguish natural malefic versus functional malefic; credit Yogakaraka and benefic placement.",
+      "source": "Laghu Parashari Ch. 4.",
+      "r03": "None."
+    },
+    {
+      "rule_id": "R-BJ-0006",
+      "file": "src/parashar/knowledge/rules_brihat_jataka.json",
+      "issue": "Checks combust.state equals NO to mean uncombust, but combust.state is YES for any non-zero severity including MILD; there is no combust.is_deep distinction, so mildly combust Venus in a Kendra still fires as favourable.",
+      "severity": "HIGH",
+      "current_behavior": "Treats any non-deep-combust Venus, including MILD or MODERATE, as uncombust and favourable.",
+      "required_qualification": "Require combust.is_deep equals false and preferably severity_class in (NONE, MILD).",
+      "source": "Brihat Jataka Ch. 20; BPHS combustion orbs.",
+      "r03": "None."
+    },
+    {
+      "rule_id": "R-BJ-0009",
+      "file": "src/parashar/knowledge/rules_brihat_jataka.json",
+      "issue": "Same combust granularity flaw as R-BJ-0006 for Jupiter in Lagna or Trikona.",
+      "severity": "HIGH",
+      "current_behavior": "Treats any non-deep-combust Jupiter as uncombust and favourable.",
+      "required_qualification": "Require combust.is_deep equals false; qualify by Jupiter's dignity and functional nature.",
+      "source": "Brihat Jataka Ch. 20.",
+      "r03": "None."
+    },
+    {
+      "rule_id": "R-HS-0004",
+      "file": "src/parashar/knowledge/rules_hora_sara.json",
+      "issue": "Same combust granularity flaw for Mercury (YUVA or KUMARA avastha plus combust.state equals NO).",
+      "severity": "HIGH",
+      "current_behavior": "Treats mildly combust Mercury as uncombust.",
+      "required_qualification": "Require combust.is_deep equals false and consider combustion severity.",
+      "source": "Hora Sara.",
+      "r03": "None."
+    },
+    {
+      "rule_id": "R-BPHS-0018",
+      "file": "src/parashar/knowledge/rules_bphs.json",
+      "issue": "Treats combust OR retrograde Mercury as a single affliction class without distinguishing severity; retrograde Mercury is not inherently afflicted because retrograde raises Cheshta Bala. Overstates the difficulty.",
+      "severity": "MEDIUM",
+      "current_behavior": "Any combust OR retrograde Mercury leads to scattered concentration or speech hesitation.",
+      "required_qualification": "Separate combustion severity (MILD, MODERATE, DEEP) from retrograde; retrograde alone should not be an affliction.",
+      "source": "BPHS combustion plus retrograde Cheshta Bala principles.",
+      "r03": "None."
+    },
+    {
+      "rule_id": "R-YOGA-0011..R-YOGA-0024",
+      "file": "src/parashar/knowledge/rules_yogas.json",
+      "issue": "Dhana Yoga rules only check lord_in_house.{X}.rashi equals {Y} (whole-sign placement) with no dignity, aspect, combustion, or dignity-of-lord condition, and no D2/D11 confirmation. Template text says 2th lord (grammar). These fire as unqualified wealth promises.",
+      "severity": "MEDIUM",
+      "current_behavior": "Unqualified Dhana Yoga from lord-in-house placement alone.",
+      "required_qualification": "Add lord dignity, dispositor strength, combustion, and D2/D11 confirmation before declaring Dhana Yoga.",
+      "source": "BPHS Ch. 41 Dhana Yoga.",
+      "r03": "None (wealth tendency only)."
+    },
+    {
+      "rule_id": "R-YOGA-0002 / 0004 / 0006 / 0008 / 0010",
+      "file": "src/parashar/knowledge/rules_yogas.json",
+      "issue": "Provenance inconsistency: school is PHALADEEPIKA and reference is Ch. 6 Yoga Attenuation, but source_id is BPHS-CH36. Citation contradicts declared school and edition.",
+      "severity": "LOW",
+      "current_behavior": "source_id BPHS-CH36 contradicts Phaladeepika provenance.",
+      "required_qualification": "Correct source_id to the Phaladeepika edition registry entry; verify chapter and verse against the cited edition.",
+      "source": "Phaladeepika Ch. 6 versus BPHS Ch. 35 source mismatch needs SME verification.",
+      "r03": "None."
+    },
+    {
+      "rule_id": "R-TIM-0016 .. R-TIM-0025",
+      "file": "src/parashar/knowledge/rules_timing.json",
+      "issue": "Domain timing rules fire on fixed period.domain_connection.{dk} thresholds (greater than or equal 0.7, or 0.5-0.699) without considering the dasha lord's own dignity, combustion, Graha Yuddha, maraka/badhaka status, or affliction load. A domain can show strong activation while the MD lord is debilitated or combusted.",
+      "severity": "HIGH",
+      "current_behavior": "Threshold-based domain activation independent of planet quality.",
+      "required_qualification": "Gate domain activation on the dasha lord's strength, dignity, and affliction (graha_yuddha, combustion, debility).",
+      "source": "Laghu Parashari dasha phala; BPHS planet strength.",
+      "r03": "None."
+    },
+    {
+      "rule_id": "R-BPHS-0005 / 0006 / 0008 / 0010 / 0012",
+      "file": "src/parashar/knowledge/rules_bphs.json",
+      "issue": "Graha-in-house rules use house_whole (whole-sign) only and ignore house_chalit, aspects received, and the planet's functional nature for the lagna. A planet in a Kendra by whole-sign but shifted to a dusthana in Chalit still fires the favourable Kendra rule.",
+      "severity": "MEDIUM",
+      "current_behavior": "Whole-sign house placement only; no chalit, no aspect, no functional-nature weighting.",
+      "required_qualification": "Cross-check house_chalit, Graha Drishti received, and functional nature before Kendra, trikona, or dusthana judgements.",
+      "source": "BPHS Ch. 12-23 Bhava Phala; Bhava Chalit principles.",
+      "r03": "None."
+    }
+  ]
+}

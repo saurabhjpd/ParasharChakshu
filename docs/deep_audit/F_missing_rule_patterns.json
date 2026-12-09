@@ -1,0 +1,259 @@
+{
+  "audit": "ParasharChakshu Deep Expert Audit",
+  "date": "2026-12-08",
+  "note": "Reusable JSON-ready rule CONDITION patterns (templates with `{pk}` and `{h}` placeholders). Conditions only; templates/interpretation remain separate.",
+  "patterns": [
+    {
+      "id": "PAT-CONNECTED-BHAVA-JUDGEMENT",
+      "name": "Connected 16-factor Bhava judgement skeleton",
+      "description": "Composite condition requiring bhava strength, lord condition, occupants, karaka, drishti, kartari, dispositor, SAV, dasha and varga together before house-level interpretation.",
+      "condition_template": {
+        "all": [
+          {"key": "bhava.{h}.bala_tier", "op": "in", "value": ["STRONG","MODERATE"]},
+          {"key": "house.{h}.lord_dignity", "op": "in", "value": ["EXALTED","OWN","MOOLATRIKONA","FRIEND"]},
+          {"key": "bhava.{h}.drishti_malefic", "op": "lte", "value": 0.4},
+          {"key": "kartari.house.{h}.papa.formed", "op": "eq", "value": false},
+          {"key": "bhava.{h}.karaka_condition", "op": "in", "value": ["STRONG","NEUTRAL"]}
+        ]
+      },
+      "required_fact_keys": ["bhava.{h}.bala_tier", "house.{h}.lord_dignity", "bhava.{h}.drishti_malefic", "kartari.house.{h}.papa.formed", "bhava.{h}.karaka_condition"],
+      "reusable_for": ["All 12 bhava judgements", "career (h10)", "wealth (h2/h11)", "marriage (h7)", "education (h4/h5)", "family (h4/h9)"],
+      "source": "BPHS Ch. 12-23 Bhava Phala + Bhava Bala.",
+      "priority": "CRITICAL"
+    },
+    {
+      "id": "PAT-GRAHA-YUDDHA-PENALTY",
+      "name": "Planetary war delivery penalty",
+      "description": "Conditions a planet's delivery capacity on Graha Yuddha outcome; fires when a planet lost the war.",
+      "condition_template": {
+        "all": [
+          {"key": "graha.{pk}.in_graha_yuddha", "op": "eq", "value": true},
+          {"key": "graha.{pk}.yuddha_result", "op": "eq", "value": "LOSER"},
+          {"key": "graha.{pk}.graha_yuddha.penalty", "op": "gte", "value": 0.5}
+        ]
+      },
+      "required_fact_keys": ["graha.{pk}.in_graha_yuddha", "graha.{pk}.yuddha_result", "graha.{pk}.graha_yuddha.penalty"],
+      "reusable_for": ["Planet capacity for all domains", "dasha delivery qualification"],
+      "source": "BPHS Graha Yuddha (defeated planet weakened).",
+      "priority": "CRITICAL"
+    },
+    {
+      "id": "PAT-DISPOSITOR-CHAIN-STRONG",
+      "name": "Strong dispositor chain",
+      "description": "Planet's dispositor chain is strong, strengthening the planet.",
+      "condition_template": {
+        "all": [
+          {"key": "graha.{pk}.dispositor_chain_strength", "op": "gte", "value": 0.7},
+          {"key": "graha.{pk}.dispositor_dignity", "op": "in", "value": ["EXALTED","OWN","MOOLATRIKONA"]}
+        ]
+      },
+      "required_fact_keys": ["graha.{pk}.dispositor_chain_strength", "graha.{pk}.dispositor_dignity"],
+      "reusable_for": ["Planet strength qualification", "house-lord strength"],
+      "source": "Classical dispositor-chain judgement.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-DISPOSITOR-CHAIN-WEAK",
+      "name": "Weak dispositor chain",
+      "description": "Planet's dispositor chain is weak, weakening the planet despite its own dignity.",
+      "condition_template": {
+        "all": [
+          {"key": "graha.{pk}.dispositor_chain_strength", "op": "lte", "value": 0.4},
+          {"key": "graha.{pk}.dispositor_dignity", "op": "in", "value": ["DEBILITATED","ENEMY"]}
+        ]
+      },
+      "required_fact_keys": ["graha.{pk}.dispositor_chain_strength", "graha.{pk}.dispositor_dignity"],
+      "reusable_for": ["Planet strength qualification", "house-lord weakness"],
+      "source": "Classical dispositor-chain judgement.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-DEEP-COMBUSTION",
+      "name": "Deep combustion affliction",
+      "description": "Planet is deeply combust (severity DEEP), a severe delivery obstruction distinct from mild combustion.",
+      "condition_template": {
+        "all": [
+          {"key": "graha.{pk}.combust.is_deep", "op": "eq", "value": true},
+          {"key": "graha.{pk}.combust.severity_class", "op": "eq", "value": "DEEP"}
+        ]
+      },
+      "required_fact_keys": ["graha.{pk}.combust.is_deep", "graha.{pk}.combust.severity_class"],
+      "reusable_for": ["Planet affliction", "yoga attenuation", "dasha delivery"],
+      "source": "BPHS combustion orbs (deep vs mild).",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-DASHA-MARAKA",
+      "name": "Mahadasha lord is maraka",
+      "description": "Qualifies a dasha period when the MD lord owns a maraka house (2 or 7) for the lagna.",
+      "condition_template": {
+        "all": [
+          {"key": "dasha.maha_lord", "op": "eq", "value": "{pk}"},
+          {"key": "dasha.md.{pk}.owns_maraka", "op": "eq", "value": true}
+        ]
+      },
+      "required_fact_keys": ["dasha.maha_lord", "dasha.md.{pk}.owns_maraka"],
+      "reusable_for": ["All dasha-period interpretations", "marriage timing caution", "health caution"],
+      "source": "Laghu Parashari maraka lordship.",
+      "priority": "CRITICAL"
+    },
+    {
+      "id": "PAT-DASHA-BADHAKA",
+      "name": "Mahadasha lord is badhaka",
+      "description": "Qualifies a dasha period when the MD lord owns the badhaka house for the lagna.",
+      "condition_template": {
+        "all": [
+          {"key": "dasha.maha_lord", "op": "eq", "value": "{pk}"},
+          {"key": "dasha.md.{pk}.owns_badhaka", "op": "eq", "value": true}
+        ]
+      },
+      "required_fact_keys": ["dasha.maha_lord", "dasha.md.{pk}.owns_badhaka"],
+      "reusable_for": ["All dasha-period interpretations"],
+      "source": "Badhakesh principle.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-DASHA-DUSTHANA-OWNERSHIP",
+      "name": "Mahadasha lord owns dusthana(s)",
+      "description": "MD lord owns 6/8/12 house(s); modifies dasha results toward adjustment/problem-solving.",
+      "condition_template": {
+        "all": [
+          {"key": "dasha.maha_lord", "op": "eq", "value": "{pk}"},
+          {"key": "dasha.md.{pk}.dusthana_houses", "op": "contains", "value": 8}
+        ]
+      },
+      "required_fact_keys": ["dasha.maha_lord", "dasha.md.{pk}.dusthana_houses"],
+      "reusable_for": ["Dasha-period tone", "health/career transitions"],
+      "source": "Classical dusthana lordship in dasha phala.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-DASHA-SAMBANDHA-TYPE",
+      "name": "MD-AD planetary link type",
+      "description": "Classifies the MD-AD relationship by the actual sambandha (conjunction/aspect type), not merely present/absent.",
+      "condition_template": {
+        "all": [
+          {"key": "dasha.md_ad.{p1}.{p2}.sambandha_type", "op": "eq", "value": "{type}"}
+        ]
+      },
+      "required_fact_keys": ["dasha.md_ad.{p1}.{p2}.sambandha_type"],
+      "reusable_for": ["MD-AD timing interpretation", "R-TIM-0009/0010 refinement"],
+      "source": "Laghu Parashari sambandha.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-DOUBLE-TRANSIT-TRIGGER",
+      "name": "Double Transit (Jupiter+Saturn) trigger",
+      "description": "True when Jupiter and Saturn jointly aspect/contact the same relevant house — a classical timing trigger.",
+      "condition_template": {
+        "all": [
+          {"key": "gochara.double_transit.ju_sa.trigger", "op": "eq", "value": true}
+        ]
+      },
+      "required_fact_keys": ["gochara.double_transit.ju_sa.trigger"],
+      "reusable_for": ["Event timing (career, marriage, property)", "dasha-transit convergence"],
+      "source": "Double Transit principle (Jupiter + Saturn).",
+      "priority": "CRITICAL"
+    },
+    {
+      "id": "PAT-TRANSIT-OVER-LORD",
+      "name": "Transit over house lord",
+      "description": "Transiting planet aspects the lord of house h — used for event timing tied to that house.",
+      "condition_template": {
+        "all": [
+          {"key": "gochara.transit.{pk}.over_natal_lord.{h}", "op": "gte", "value": 0.75}
+        ]
+      },
+      "required_fact_keys": ["gochara.transit.{pk}.over_natal_lord.{h}"],
+      "reusable_for": ["Transit timing for each house"],
+      "source": "Gochara over house lords.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-UPAPADA-2ND-AFFLICTED",
+      "name": "2nd from Upapada afflicted",
+      "description": "The 2nd house from Upapada Lagna is afflicted (marriage quality caution).",
+      "condition_template": {
+        "all": [
+          {"key": "upapada.second_afflicted", "op": "eq", "value": true}
+        ]
+      },
+      "required_fact_keys": ["upapada.second_afflicted"],
+      "reusable_for": ["Marriage quality", "relationship sustainability"],
+      "source": "Jaimini Upapada 2nd house.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-VARGA-CONFIDENCE-GATE",
+      "name": "Varga rule confidence gate (D9/D10)",
+      "description": "Suppresses or down-weights varga-dependent rules when D9/D10 birth-time stability is below 0.50.",
+      "condition_template": {
+        "all": [
+          {"key": "confidence.d9", "op": "gte", "value": 0.50},
+          {"key": "confidence.d10", "op": "gte", "value": 0.50}
+        ]
+      },
+      "required_fact_keys": ["confidence.d9", "confidence.d10"],
+      "reusable_for": ["All R-VAR-* and D9/D10-dependent rules (R-BJ-0005, R-BJ-0010, etc.)"],
+      "source": "Birth-time reliability principle; vargas are birth-time sensitive.",
+      "priority": "CRITICAL"
+    },
+    {
+      "id": "PAT-DASHA-APPLICABILITY",
+      "name": "Dasha applicability precondition",
+      "description": "Before weighting a secondary dasha, verify its classical applicability precondition.",
+      "condition_template": {
+        "all": [
+          {"key": "dasha.{system}.applicable", "op": "eq", "value": true}
+        ]
+      },
+      "required_fact_keys": ["dasha.{system}.applicable", "dasha.{system}.prerequisite_detail"],
+      "reusable_for": ["Ashtottari, Yogini, Chara dasha weighting"],
+      "source": "BPHS Ch. 46 dasha applicability; Jaimini Chara Dasha.",
+      "priority": "CRITICAL"
+    },
+    {
+      "id": "PAT-NATIVITY-PROMISE-CEILING",
+      "name": "Natal promise ceiling caps transit",
+      "description": "Transit activation cannot exceed the natal promise ceiling for the domain.",
+      "condition_template": {
+        "all": [
+          {"key": "nativity.promise_ceiling", "op": "gte", "value": 0.45}
+        ]
+      },
+      "required_fact_keys": ["nativity.promise_ceiling"],
+      "reusable_for": ["All transit-timing interpretations"],
+      "source": "Laghu Parashari: transit cannot deliver what natal promise + dasha do not permit.",
+      "priority": "CRITICAL"
+    },
+    {
+      "id": "PAT-BHAVA-KARAKA-CONCORDANCE",
+      "name": "Bhava-karaka concordance",
+      "description": "House and its natural karaka agree (both strong) — a corroborating factor.",
+      "condition_template": {
+        "all": [
+          {"key": "bhava.{h}.bala_tier", "op": "eq", "value": "STRONG"},
+          {"key": "bhava.{h}.karaka_condition", "op": "eq", "value": "STRONG"}
+        ]
+      },
+      "required_fact_keys": ["bhava.{h}.bala_tier", "bhava.{h}.karaka_condition"],
+      "reusable_for": ["Corroboration in any house judgement"],
+      "source": "Bhava-karaka concordance principle.",
+      "priority": "HIGH"
+    },
+    {
+      "id": "PAT-VIMPASHOKA-STRONG",
+      "name": "Planet strong by Vimshopaka",
+      "description": "Planet has high Vimshopaka (20-point) dignity across vargas.",
+      "condition_template": {
+        "all": [
+          {"key": "varga.vimshopaka.{pk}", "op": "gte", "value": 0.7}
+        ]
+      },
+      "required_fact_keys": ["varga.vimshopaka.{pk}"],
+      "reusable_for": ["Overall planet strength"],
+      "source": "BPHS Vimshopaka.",
+      "priority": "MEDIUM"
+    }
+  ]
+}

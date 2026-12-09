@@ -68,6 +68,14 @@ def apply_confidence_gate(
             allowed = "A"
         if _TIER_ORDER[allowed] > _TIER_ORDER.get(effective_tier, 2):
             effective_tier = allowed
+    # CRITICAL GATE: Varga rules (R-VAR-*) require D9/D10 stability >= 0.50
+    # because divisional charts are birth-time sensitive (see audit finding).
+    if rule_id.startswith('R-VAR-'):
+        d9_val = float(confidence_map.get('confidence.d9', 1.0))
+        d10_val = float(confidence_map.get('confidence.d10', 1.0))
+        if d9_val < 0.50 or d10_val < 0.50:
+            return None, round(min(min_conf, d9_val, d10_val), 4)
+
     return effective_tier, round(min_conf, 4)
 
 

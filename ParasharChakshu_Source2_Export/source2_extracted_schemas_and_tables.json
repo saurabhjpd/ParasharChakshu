@@ -1,0 +1,4291 @@
+{
+  "meta": {
+    "source_systems": [
+      "HorExProEng v5.00.0003 (PublicSoft)",
+      "Kundli for Windows Pro v3.00 (Computer Zone)"
+    ],
+    "note": "Conceptual schemas, enumerations, and numerical compatibility/ephemeris tables only. No proprietary .mdb/.dat binaries, verbatim prediction prose, help files, or fonts."
+  },
+  "ayanamsa": {
+    "modes": {
+      "1": "NC Lahiri",
+      "10": "Agena",
+      "11": "Yukteshwar",
+      "12": "Sayan",
+      "13": "MOD NCL",
+      "14": "JN Bhasin",
+      "15": "Vakya",
+      "2": "BV Raman",
+      "3": "Krishnamurthy",
+      "4": "Manu",
+      "5": "Fagan/Bradely",
+      "6": "Sepharial",
+      "7": "Chandra Hari",
+      "8": "Deva Datta",
+      "9": "Newcombe"
+    },
+    "bchakra_dll_exports": [
+      "_swe_set_sid_mode@20",
+      "_swe_get_ayanamsa@8",
+      "_swe_calc@24",
+      "_swe_houses@36",
+      "_swe_houses_ex@40",
+      "_swe_house_pos@36",
+      "_swe_julday@24",
+      "_swe_revjul@28",
+      "_swe_deltat@8",
+      "_swe_sidtime@8"
+    ]
+  },
+  "compatibility_matrices": {
+    "scgraha_7x7_graha_maitri": {
+      "dimensions": [
+        7,
+        7
+      ],
+      "allowed_values": [
+        0,
+        0.5,
+        1,
+        3,
+        4,
+        5
+      ],
+      "matrix": [
+        [
+          5,
+          4,
+          0,
+          5,
+          5,
+          0,
+          5
+        ],
+        [
+          4,
+          5,
+          5,
+          0.5,
+          0.5,
+          4,
+          1
+        ],
+        [
+          0,
+          5,
+          5,
+          3,
+          0.5,
+          5,
+          0.5
+        ],
+        [
+          5,
+          0.5,
+          3,
+          5,
+          5,
+          0.5,
+          4
+        ],
+        [
+          5,
+          0.5,
+          0.5,
+          5,
+          5,
+          3,
+          4
+        ],
+        [
+          0,
+          4,
+          5,
+          0.5,
+          3,
+          5,
+          0.5
+        ],
+        [
+          5,
+          1,
+          0.5,
+          4,
+          4,
+          0.5,
+          5
+        ]
+      ]
+    },
+    "scrasi_12x12_vashya_bhakoot": {
+      "dimensions": [
+        12,
+        12
+      ],
+      "allowed_values": [
+        0,
+        7
+      ],
+      "matrix": [
+        [
+          7,
+          0,
+          7,
+          7,
+          0,
+          0,
+          7,
+          0,
+          0,
+          7,
+          7,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          7,
+          7,
+          0,
+          0,
+          7,
+          0,
+          0,
+          7,
+          7
+        ],
+        [
+          7,
+          0,
+          7,
+          0,
+          7,
+          7,
+          0,
+          0,
+          7,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          7,
+          0,
+          7,
+          0,
+          7,
+          7,
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          7,
+          0,
+          7,
+          0,
+          7,
+          7,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          7,
+          0,
+          7,
+          0,
+          7,
+          7,
+          0,
+          0,
+          7
+        ],
+        [
+          7,
+          0,
+          0,
+          7,
+          7,
+          0,
+          7,
+          0,
+          7,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          0,
+          0,
+          7,
+          7,
+          0,
+          7,
+          0,
+          7,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          7,
+          0,
+          0,
+          7,
+          7,
+          0,
+          7,
+          0,
+          7,
+          7
+        ],
+        [
+          7,
+          0,
+          0,
+          7,
+          0,
+          0,
+          7,
+          7,
+          0,
+          7,
+          0,
+          7
+        ],
+        [
+          7,
+          7,
+          0,
+          0,
+          7,
+          0,
+          0,
+          7,
+          7,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          7,
+          7,
+          0,
+          0,
+          7,
+          0,
+          0,
+          7,
+          7,
+          0,
+          7
+        ]
+      ]
+    },
+    "scyoni_14x14_yoni_koota": {
+      "dimensions": [
+        14,
+        14
+      ],
+      "allowed_values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "matrix": [
+        [
+          4,
+          2,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          1,
+          1,
+          3,
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          4,
+          3,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          3,
+          4,
+          3,
+          2,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          2,
+          3,
+          4,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          4,
+          1,
+          1,
+          2,
+          2,
+          1,
+          0,
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          3,
+          2,
+          1,
+          4,
+          0,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          1,
+          0,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          3,
+          1,
+          2,
+          2,
+          2,
+          4,
+          3,
+          0,
+          3,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          1,
+          2,
+          2,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          2,
+          0,
+          1,
+          4,
+          2,
+          1,
+          2,
+          2
+        ],
+        [
+          3,
+          2,
+          3,
+          2,
+          0,
+          2,
+          2,
+          3,
+          2,
+          1,
+          4,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          3,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          4,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          3,
+          0,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          4,
+          4,
+          2
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          1,
+          3,
+          2,
+          2,
+          2,
+          2,
+          4
+        ]
+      ]
+    }
+  },
+  "varshaphala": {
+    "conyear_solar_return_offsets": [
+      {
+        "year": 0,
+        "weekday_offset": 0,
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0
+      },
+      {
+        "year": 1,
+        "weekday_offset": 1,
+        "hours": 6,
+        "minutes": 9,
+        "seconds": 9
+      },
+      {
+        "year": 2,
+        "weekday_offset": 2,
+        "hours": 12,
+        "minutes": 18,
+        "seconds": 19
+      },
+      {
+        "year": 3,
+        "weekday_offset": 3,
+        "hours": 18,
+        "minutes": 27,
+        "seconds": 29
+      },
+      {
+        "year": 4,
+        "weekday_offset": 5,
+        "hours": 0,
+        "minutes": 36,
+        "seconds": 39
+      },
+      {
+        "year": 5,
+        "weekday_offset": 6,
+        "hours": 6,
+        "minutes": 45,
+        "seconds": 49
+      },
+      {
+        "year": 6,
+        "weekday_offset": 0,
+        "hours": 12,
+        "minutes": 54,
+        "seconds": 58
+      },
+      {
+        "year": 7,
+        "weekday_offset": 1,
+        "hours": 19,
+        "minutes": 4,
+        "seconds": 8
+      },
+      {
+        "year": 8,
+        "weekday_offset": 3,
+        "hours": 1,
+        "minutes": 13,
+        "seconds": 18
+      },
+      {
+        "year": 9,
+        "weekday_offset": 4,
+        "hours": 7,
+        "minutes": 22,
+        "seconds": 27
+      },
+      {
+        "year": 10,
+        "weekday_offset": 5,
+        "hours": 13,
+        "minutes": 31,
+        "seconds": 37
+      },
+      {
+        "year": 11,
+        "weekday_offset": 6,
+        "hours": 19,
+        "minutes": 40,
+        "seconds": 47
+      },
+      {
+        "year": 12,
+        "weekday_offset": 1,
+        "hours": 1,
+        "minutes": 49,
+        "seconds": 57
+      },
+      {
+        "year": 13,
+        "weekday_offset": 2,
+        "hours": 7,
+        "minutes": 59,
+        "seconds": 6
+      },
+      {
+        "year": 14,
+        "weekday_offset": 3,
+        "hours": 14,
+        "minutes": 8,
+        "seconds": 16
+      },
+      {
+        "year": 15,
+        "weekday_offset": 4,
+        "hours": 20,
+        "minutes": 17,
+        "seconds": 26
+      },
+      {
+        "year": 16,
+        "weekday_offset": 6,
+        "hours": 2,
+        "minutes": 26,
+        "seconds": 36
+      },
+      {
+        "year": 17,
+        "weekday_offset": 0,
+        "hours": 8,
+        "minutes": 35,
+        "seconds": 45
+      },
+      {
+        "year": 18,
+        "weekday_offset": 1,
+        "hours": 14,
+        "minutes": 44,
+        "seconds": 55
+      },
+      {
+        "year": 19,
+        "weekday_offset": 2,
+        "hours": 20,
+        "minutes": 54,
+        "seconds": 5
+      },
+      {
+        "year": 20,
+        "weekday_offset": 4,
+        "hours": 3,
+        "minutes": 3,
+        "seconds": 14
+      },
+      {
+        "year": 21,
+        "weekday_offset": 5,
+        "hours": 9,
+        "minutes": 12,
+        "seconds": 24
+      },
+      {
+        "year": 22,
+        "weekday_offset": 6,
+        "hours": 15,
+        "minutes": 21,
+        "seconds": 34
+      },
+      {
+        "year": 23,
+        "weekday_offset": 0,
+        "hours": 21,
+        "minutes": 30,
+        "seconds": 44
+      },
+      {
+        "year": 24,
+        "weekday_offset": 2,
+        "hours": 3,
+        "minutes": 39,
+        "seconds": 53
+      },
+      {
+        "year": 25,
+        "weekday_offset": 3,
+        "hours": 9,
+        "minutes": 49,
+        "seconds": 3
+      },
+      {
+        "year": 26,
+        "weekday_offset": 4,
+        "hours": 15,
+        "minutes": 58,
+        "seconds": 13
+      },
+      {
+        "year": 27,
+        "weekday_offset": 5,
+        "hours": 22,
+        "minutes": 7,
+        "seconds": 22
+      },
+      {
+        "year": 28,
+        "weekday_offset": 0,
+        "hours": 4,
+        "minutes": 16,
+        "seconds": 32
+      },
+      {
+        "year": 29,
+        "weekday_offset": 1,
+        "hours": 10,
+        "minutes": 25,
+        "seconds": 42
+      },
+      {
+        "year": 30,
+        "weekday_offset": 2,
+        "hours": 16,
+        "minutes": 34,
+        "seconds": 52
+      },
+      {
+        "year": 31,
+        "weekday_offset": 3,
+        "hours": 22,
+        "minutes": 44,
+        "seconds": 1
+      },
+      {
+        "year": 32,
+        "weekday_offset": 5,
+        "hours": 4,
+        "minutes": 53,
+        "seconds": 11
+      },
+      {
+        "year": 33,
+        "weekday_offset": 6,
+        "hours": 11,
+        "minutes": 2,
+        "seconds": 21
+      },
+      {
+        "year": 34,
+        "weekday_offset": 0,
+        "hours": 17,
+        "minutes": 11,
+        "seconds": 30
+      },
+      {
+        "year": 35,
+        "weekday_offset": 1,
+        "hours": 23,
+        "minutes": 20,
+        "seconds": 40
+      },
+      {
+        "year": 36,
+        "weekday_offset": 3,
+        "hours": 5,
+        "minutes": 29,
+        "seconds": 49
+      },
+      {
+        "year": 37,
+        "weekday_offset": 4,
+        "hours": 11,
+        "minutes": 38,
+        "seconds": 59
+      },
+      {
+        "year": 38,
+        "weekday_offset": 5,
+        "hours": 17,
+        "minutes": 48,
+        "seconds": 9
+      },
+      {
+        "year": 39,
+        "weekday_offset": 6,
+        "hours": 23,
+        "minutes": 57,
+        "seconds": 19
+      },
+      {
+        "year": 40,
+        "weekday_offset": 1,
+        "hours": 6,
+        "minutes": 6,
+        "seconds": 29
+      },
+      {
+        "year": 41,
+        "weekday_offset": 2,
+        "hours": 12,
+        "minutes": 15,
+        "seconds": 38
+      },
+      {
+        "year": 42,
+        "weekday_offset": 3,
+        "hours": 18,
+        "minutes": 24,
+        "seconds": 48
+      },
+      {
+        "year": 43,
+        "weekday_offset": 5,
+        "hours": 0,
+        "minutes": 34,
+        "seconds": 58
+      },
+      {
+        "year": 44,
+        "weekday_offset": 6,
+        "hours": 6,
+        "minutes": 43,
+        "seconds": 7
+      },
+      {
+        "year": 45,
+        "weekday_offset": 0,
+        "hours": 12,
+        "minutes": 52,
+        "seconds": 17
+      },
+      {
+        "year": 46,
+        "weekday_offset": 1,
+        "hours": 19,
+        "minutes": 1,
+        "seconds": 27
+      },
+      {
+        "year": 47,
+        "weekday_offset": 3,
+        "hours": 1,
+        "minutes": 10,
+        "seconds": 37
+      },
+      {
+        "year": 48,
+        "weekday_offset": 4,
+        "hours": 7,
+        "minutes": 19,
+        "seconds": 46
+      },
+      {
+        "year": 49,
+        "weekday_offset": 5,
+        "hours": 13,
+        "minutes": 28,
+        "seconds": 56
+      },
+      {
+        "year": 50,
+        "weekday_offset": 6,
+        "hours": 19,
+        "minutes": 38,
+        "seconds": 6
+      },
+      {
+        "year": 51,
+        "weekday_offset": 1,
+        "hours": 1,
+        "minutes": 47,
+        "seconds": 16
+      },
+      {
+        "year": 1,
+        "weekday_offset": 1,
+        "hours": 6,
+        "minutes": 9,
+        "seconds": 10
+      },
+      {
+        "year": 52,
+        "weekday_offset": 2,
+        "hours": 7,
+        "minutes": 56,
+        "seconds": 25
+      },
+      {
+        "year": 53,
+        "weekday_offset": 3,
+        "hours": 14,
+        "minutes": 5,
+        "seconds": 35
+      },
+      {
+        "year": 54,
+        "weekday_offset": 4,
+        "hours": 20,
+        "minutes": 40,
+        "seconds": 45
+      },
+      {
+        "year": 55,
+        "weekday_offset": 6,
+        "hours": 2,
+        "minutes": 23,
+        "seconds": 55
+      },
+      {
+        "year": 56,
+        "weekday_offset": 0,
+        "hours": 8,
+        "minutes": 33,
+        "seconds": 5
+      },
+      {
+        "year": 57,
+        "weekday_offset": 1,
+        "hours": 14,
+        "minutes": 42,
+        "seconds": 14
+      },
+      {
+        "year": 58,
+        "weekday_offset": 2,
+        "hours": 20,
+        "minutes": 51,
+        "seconds": 24
+      },
+      {
+        "year": 59,
+        "weekday_offset": 4,
+        "hours": 3,
+        "minutes": 0,
+        "seconds": 34
+      },
+      {
+        "year": 60,
+        "weekday_offset": 5,
+        "hours": 9,
+        "minutes": 9,
+        "seconds": 43
+      },
+      {
+        "year": 61,
+        "weekday_offset": 0,
+        "hours": 8,
+        "minutes": 33,
+        "seconds": 5
+      },
+      {
+        "year": 62,
+        "weekday_offset": 1,
+        "hours": 14,
+        "minutes": 42,
+        "seconds": 14
+      },
+      {
+        "year": 63,
+        "weekday_offset": 2,
+        "hours": 20,
+        "minutes": 51,
+        "seconds": 24
+      },
+      {
+        "year": 64,
+        "weekday_offset": 4,
+        "hours": 3,
+        "minutes": 0,
+        "seconds": 34
+      },
+      {
+        "year": 65,
+        "weekday_offset": 4,
+        "hours": 15,
+        "minutes": 55,
+        "seconds": 32
+      },
+      {
+        "year": 66,
+        "weekday_offset": 5,
+        "hours": 22,
+        "minutes": 4,
+        "seconds": 42
+      },
+      {
+        "year": 67,
+        "weekday_offset": 0,
+        "hours": 4,
+        "minutes": 13,
+        "seconds": 51
+      },
+      {
+        "year": 68,
+        "weekday_offset": 1,
+        "hours": 10,
+        "minutes": 23,
+        "seconds": 1
+      },
+      {
+        "year": 69,
+        "weekday_offset": 2,
+        "hours": 16,
+        "minutes": 32,
+        "seconds": 11
+      },
+      {
+        "year": 70,
+        "weekday_offset": 3,
+        "hours": 22,
+        "minutes": 41,
+        "seconds": 20
+      },
+      {
+        "year": 71,
+        "weekday_offset": 5,
+        "hours": 4,
+        "minutes": 50,
+        "seconds": 30
+      },
+      {
+        "year": 72,
+        "weekday_offset": 6,
+        "hours": 10,
+        "minutes": 59,
+        "seconds": 39
+      },
+      {
+        "year": 73,
+        "weekday_offset": 0,
+        "hours": 17,
+        "minutes": 8,
+        "seconds": 49
+      },
+      {
+        "year": 74,
+        "weekday_offset": 1,
+        "hours": 23,
+        "minutes": 17,
+        "seconds": 59
+      },
+      {
+        "year": 75,
+        "weekday_offset": 3,
+        "hours": 5,
+        "minutes": 27,
+        "seconds": 9
+      },
+      {
+        "year": 76,
+        "weekday_offset": 4,
+        "hours": 11,
+        "minutes": 36,
+        "seconds": 19
+      },
+      {
+        "year": 77,
+        "weekday_offset": 5,
+        "hours": 17,
+        "minutes": 45,
+        "seconds": 38
+      },
+      {
+        "year": 78,
+        "weekday_offset": 6,
+        "hours": 23,
+        "minutes": 54,
+        "seconds": 38
+      },
+      {
+        "year": 79,
+        "weekday_offset": 1,
+        "hours": 6,
+        "minutes": 3,
+        "seconds": 48
+      },
+      {
+        "year": 80,
+        "weekday_offset": 2,
+        "hours": 12,
+        "minutes": 12,
+        "seconds": 58
+      },
+      {
+        "year": 81,
+        "weekday_offset": 3,
+        "hours": 18,
+        "minutes": 22,
+        "seconds": 8
+      },
+      {
+        "year": 82,
+        "weekday_offset": 5,
+        "hours": 0,
+        "minutes": 31,
+        "seconds": 17
+      },
+      {
+        "year": 83,
+        "weekday_offset": 6,
+        "hours": 6,
+        "minutes": 40,
+        "seconds": 27
+      },
+      {
+        "year": 84,
+        "weekday_offset": 0,
+        "hours": 12,
+        "minutes": 49,
+        "seconds": 37
+      },
+      {
+        "year": 85,
+        "weekday_offset": 1,
+        "hours": 18,
+        "minutes": 58,
+        "seconds": 56
+      },
+      {
+        "year": 86,
+        "weekday_offset": 3,
+        "hours": 1,
+        "minutes": 8,
+        "seconds": 6
+      },
+      {
+        "year": 87,
+        "weekday_offset": 4,
+        "hours": 7,
+        "minutes": 17,
+        "seconds": 15
+      },
+      {
+        "year": 88,
+        "weekday_offset": 5,
+        "hours": 13,
+        "minutes": 26,
+        "seconds": 25
+      },
+      {
+        "year": 89,
+        "weekday_offset": 6,
+        "hours": 19,
+        "minutes": 35,
+        "seconds": 35
+      },
+      {
+        "year": 90,
+        "weekday_offset": 1,
+        "hours": 1,
+        "minutes": 44,
+        "seconds": 35
+      },
+      {
+        "year": 91,
+        "weekday_offset": 2,
+        "hours": 7,
+        "minutes": 53,
+        "seconds": 45
+      },
+      {
+        "year": 92,
+        "weekday_offset": 3,
+        "hours": 14,
+        "minutes": 2,
+        "seconds": 54
+      },
+      {
+        "year": 93,
+        "weekday_offset": 4,
+        "hours": 20,
+        "minutes": 12,
+        "seconds": 4
+      },
+      {
+        "year": 94,
+        "weekday_offset": 6,
+        "hours": 2,
+        "minutes": 21,
+        "seconds": 14
+      },
+      {
+        "year": 95,
+        "weekday_offset": 0,
+        "hours": 8,
+        "minutes": 30,
+        "seconds": 23
+      },
+      {
+        "year": 96,
+        "weekday_offset": 1,
+        "hours": 14,
+        "minutes": 39,
+        "seconds": 33
+      },
+      {
+        "year": 97,
+        "weekday_offset": 2,
+        "hours": 20,
+        "minutes": 48,
+        "seconds": 42
+      },
+      {
+        "year": 98,
+        "weekday_offset": 4,
+        "hours": 2,
+        "minutes": 57,
+        "seconds": 52
+      },
+      {
+        "year": 99,
+        "weekday_offset": 5,
+        "hours": 9,
+        "minutes": 7,
+        "seconds": 2
+      },
+      {
+        "year": 100,
+        "weekday_offset": 6,
+        "hours": 15,
+        "minutes": 16,
+        "seconds": 12
+      }
+    ],
+    "saham_names": {
+      "1": "Punya",
+      "10": "Pitri",
+      "11": "Raja",
+      "12": "Matri",
+      "13": "Apatya",
+      "14": "Jeeva",
+      "15": "Karma",
+      "16": "Roga",
+      "17": "Kali",
+      "18": "Shastra",
+      "19": "Bandhu",
+      "2": "Vidya",
+      "20": "Nidhana",
+      "21": "Paradesha",
+      "22": "Dhana",
+      "23": "Paradara",
+      "24": "Vanija",
+      "25": "Karyasiddhi",
+      "26": "Vivaha",
+      "27": "Santapa",
+      "28": "Shraddha",
+      "29": "Preeti",
+      "3": "Yasha",
+      "30": "Jadya",
+      "31": "Vyapara",
+      "32": "Shatru",
+      "33": "Jalapatana",
+      "34": "Bandhana",
+      "35": "Apaghat",
+      "36": "Vittahani",
+      "4": "Mitra",
+      "5": "Mahatya",
+      "6": "Asha",
+      "7": "Samartha",
+      "8": "Bhratri",
+      "9": "Gaurav"
+    },
+    "saham_meanings": {
+      "1": "Fortune",
+      "10": "Father",
+      "11": "Authority",
+      "12": "Mother",
+      "13": "Children",
+      "14": "Life",
+      "15": "Action",
+      "16": "Disease",
+      "17": "Strife",
+      "18": "Science",
+      "19": "Relatives",
+      "2": "Learning",
+      "20": "Demise",
+      "21": "Foreign Country",
+      "22": "Finance",
+      "23": "Adultery",
+      "24": "Trade",
+      "25": "Success",
+      "26": "Marriage",
+      "27": "Sorrow",
+      "28": "Devotion",
+      "29": "Love",
+      "3": "Fame",
+      "30": "Chronic Disease",
+      "31": "Business",
+      "32": "Enemy",
+      "33": "Voyage",
+      "34": "Imprisonment",
+      "35": "Accidental Mishap",
+      "36": "Financial Loss",
+      "4": "Friend",
+      "5": "Greatness",
+      "6": "Desire",
+      "7": "Ability",
+      "8": "Brothers",
+      "9": "Respect"
+    },
+    "kundli_pro_varshphal_key_schema": {
+      "total_entries": 108,
+      "key_pattern": "X<Group:B..J><Period:B..M>:",
+      "groups": 9,
+      "periods_per_group": 12
+    }
+  },
+  "shadbala_and_avasthas": {
+    "shadbala_keys": {
+      "AyanBala": "Ayan Bala",
+      "AyanPart": "Ayan Bala Part",
+      "ChestaBala": "Chesta Bala",
+      "ChestaPart": "Chesta Bala Part",
+      "DigBala": "Dig Bala",
+      "DigPart": "Dig Bala Part",
+      "DinaBala": "Dina-Ratri Bala",
+      "DrekkanaBala": "Drekkana Bala",
+      "DrikBala": "Drik Bala",
+      "HoraBala": "Hora Bala",
+      "IshtaPhala": "Ishta Phala",
+      "KaalaBala": "Kaala Bala",
+      "KalaPart": "Kala Bala Part",
+      "KashtaPhala": "Kashta Phala",
+      "KendradiBala": "Kendradi Bala",
+      "MaasaBala": "Maasa Bala",
+      "MinPart": "Part of Min.",
+      "NaisargikBala": "Naisargik Bala",
+      "NatonnatBala": "Natonnat Bala",
+      "PakshaBala": "Paksha Bala",
+      "RelRank": "Relative Rank",
+      "SaptBala": "Saptavargiya Bala",
+      "ShadBalaRupa": "Shad Bala in Rupas",
+      "SthanaBala": "Sthana Bala",
+      "SthanaPart": "Sthana Bala Part",
+      "TotShadbala": "Total Shadbala",
+      "TribhagBala": "Tribhag Bala",
+      "UcchaBala": "Uccha Bala",
+      "VaaraBala": "Vaara Bala",
+      "VarshaBala": "Varsha Bala",
+      "YuddhBala": "Yuddh Bala"
+    },
+    "panchbala_keys": {
+      "Drekkana": "Drekkana",
+      "Hadda": "Hadda",
+      "Kshetra": "Kshetra",
+      "Navamsh": "Navamsh",
+      "Rating": "Rating",
+      "Uchacha": "Uchcha"
+    },
+    "avastha_schemes": {
+      "Ava3": {
+        "1": "Jagrata",
+        "2": "Swapna",
+        "3": "Supta"
+      },
+      "Ava5": {
+        "1": "Baala",
+        "2": "Kumar",
+        "3": "Yuva",
+        "4": "Vriddha",
+        "5": "Mrita"
+      },
+      "Ava6": {
+        "1": "Garvita",
+        "2": "Mudita",
+        "3": "Lajjita",
+        "4": "Kshudita",
+        "5": "Trishita",
+        "6": "Kshobhita"
+      },
+      "Ava9": {
+        "1": "Deepta",
+        "2": "Swastha",
+        "3": "Pramudita",
+        "4": "Shanta",
+        "5": "Deena",
+        "6": "Dhukhita",
+        "7": "Vikal",
+        "8": "Khala",
+        "9": "Kupita"
+      },
+      "Ava10": {
+        "1": "Deepta",
+        "10": "Deena",
+        "2": "Swastha",
+        "3": "Harshita",
+        "4": "Shanta",
+        "5": "Shakta",
+        "6": "Peedita",
+        "7": "Bheeta",
+        "8": "Vikala",
+        "9": "Khala"
+      },
+      "Ava12": {
+        "1": "Shayan",
+        "10": "Nrityalipsa",
+        "11": "Koutaka",
+        "12": "Nidra",
+        "2": "Upaveshana",
+        "3": "Netrapani",
+        "4": "Prakashana",
+        "5": "Gamana",
+        "6": "Agaman",
+        "7": "Sabhastha",
+        "8": "Agam",
+        "9": "Bhojana"
+      }
+    }
+  },
+  "divisional_and_jaimini": {
+    "shodashvarga": {
+      "Akshavedamsha": "Akshvedamsha",
+      "Ashtamamsha": "Ashtamamsha",
+      "Chaturthamsha": "Chaturthamsha",
+      "Chaturvimshamsha": "Chaturvimshamsha",
+      "Dashamamsha": "Dashamamsha",
+      "Drekkana": "Drekkana",
+      "Dwadashamamsha": "Dwadashamamsha",
+      "Ekadashamsha": "Ekadashamsha",
+      "Hora": "Hora",
+      "Khavedamsha": "Khavedamsha",
+      "Lagna": "Lagna",
+      "Navamamsha": "Navamsha",
+      "Padamsh": "Padamsh",
+      "Panchamamsh": "Panchamamsh",
+      "Saptamamsha": "Saptamamsha",
+      "Saptamsha": "Saptamsh",
+      "Saptavimshamsha": "Saptavimshamsha",
+      "Shashtamsh": "Shashtamsh",
+      "Shashtiamsha": "Shashtiamsha",
+      "Shodashamsha": "Shodashamsha",
+      "Trimshamsha": "Trimshamsha",
+      "Vimshamsha": "Vimshamsha"
+    },
+    "jaimini_terms": {
+      "AshtaChara": "Ashta Chara",
+      "BeejaAux1": "Beeja Sphuta Auxiliary 1",
+      "BeejaAux2": "Beeja Sphuta Auxiliary 2",
+      "BeejaSphutaMain": "Beeja Sphuta (Main)",
+      "DrekPrav": "Drekkana Parivritti Traya",
+      "DrekSom": "Drekkana Somanath",
+      "DrekTrad": "Drekkana Traditional",
+      "FrontAspect": "Frontal Aspect",
+      "JaiminiHead": "Jaimini Lagna Kundlis",
+      "JanmaLagna": "Janma Lagna",
+      "Karakas": "Jaimini Karakas",
+      "KarakLagna": "Karakamsha Lagna",
+      "KshetraAux1": "Kshetra Sphuta Auxiliary 1",
+      "KshetraAux2": "Kshetra Sphuta Auxiliary 2",
+      "KshetraMain": "Kshetra Sphuta Main",
+      "LagnaSphutaHead": "Jaimini Lagnas and Sphutas",
+      "LatAspect": "Lateral Aspect",
+      "NavKri": "Navamsha Krishna Mishra",
+      "NavTrad": "Navamsha Traditional",
+      "SaptaBhava": "Sapta Bhava",
+      "SaptaChara": "Sapta Chara",
+      "SaptaSthira": "Sapta Sthira",
+      "Sphuta": "Sphuta",
+      "SphutaHead": "Jaimini Sphutas",
+      "SphutaName": "Sphuta Name",
+      "SwamLagna": "Swamsha Lagna",
+      "UpapadaLagna": "Upapada Lagna (Trad)"
+    },
+    "jaimini_lagnas": {
+      "ArudCond": "Arudha Lagna (Conditional)",
+      "ArudTrad": "Arudha Lagna (Traditional)",
+      "Ayur": "Ayur Lagna",
+      "Bhav": "Bhava Lagna",
+      "Divya": "Divya Lagna",
+      "DrekkPrav": "Drekkana Lagna (Parivritti Traya)",
+      "DrekkSom": "Drekkana Lagna (Somanath)",
+      "DrekkTrad": "Drekkana Lagna (Traditional)",
+      "Ghatika": "Ghatika Lagna",
+      "HoraSav": "Hora Lagna (Savayava)",
+      "HoraTrad": "Hora Lagna (Traditional)",
+      "HoraVri": "Hora Lagna (Vriddhakarika)",
+      "Indu": "Indu Lagna",
+      "Janm": "Janma Lagna",
+      "Karak": "Karakamsha Lagna",
+      "Nak": "Nakshatra Lagna",
+      "NavKri": "Navamsh Lagna (Krishna Mishra)",
+      "NavTrad": "Navamsh Lagna (Traditional)",
+      "Pak": "Paka Lagna",
+      "SapGhat": "Sapada Ghatika Lagna",
+      "Shree": "Shree Lagna",
+      "Sphuta": "Sphuta Yoga Lagna",
+      "Swamsha": "Swamsha Lagna",
+      "Tara": "Tara Lagna",
+      "Tripavana": "Tripravana Lagna",
+      "UpaCond": "Upapada Lagna (Conditional)",
+      "UpaTrad": "Upapada Lagna (Traditional)",
+      "Varnada": "Varnada Lagna"
+    },
+    "sthira_karakas": {
+      "1": "Father",
+      "2": "Intellect",
+      "3": "Spouse",
+      "4": "Courage",
+      "5": "Wealth",
+      "6": "Longevity",
+      "7": "Mother",
+      "8": "Desire",
+      "9": "Emancipation"
+    },
+    "sapta_karakas": {
+      "1": "Atma",
+      "2": "Amatya",
+      "3": "Bhratri",
+      "4": "Matri",
+      "5": "Putra",
+      "6": "Gnati",
+      "7": "Kalatra"
+    },
+    "ashta_karakas": {
+      "1": "Atma",
+      "2": "Amatya",
+      "3": "Bhratri",
+      "4": "Matri",
+      "5": "Pitri",
+      "6": "Putra",
+      "7": "Gnati",
+      "8": "Kalatra"
+    },
+    "upagrahas": {
+      "1": "Dhuma",
+      "10": "Kalabela",
+      "11": "Paridhi",
+      "12": "Mrityu",
+      "13": "Ardhaprahara",
+      "14": "Yamakantaka",
+      "15": "Kodanda",
+      "16": "Gulika",
+      "17": "Mandi",
+      "2": "Vyatipata",
+      "3": "Parivesha",
+      "4": "Indrachapa",
+      "5": "Upaketu",
+      "6": "Bhukampa",
+      "7": "Ulka",
+      "8": "Brahmadanda",
+      "9": "Dhwaja"
+    }
+  },
+  "panchanga_enums": {
+    "planets": {
+      "0": "Ascendant",
+      "1": "Sun",
+      "10": "Uranus",
+      "11": "Neptune",
+      "12": "Pluto",
+      "2": "Mercury",
+      "3": "Venus",
+      "4": "Mars",
+      "5": "Jupiter",
+      "6": "Saturn",
+      "7": "Moon",
+      "8": "Rahu",
+      "9": "Ketu"
+    },
+    "rashis": {
+      "1": "Aries",
+      "10": "Capricorn",
+      "11": "Aquarius",
+      "12": "Pisces",
+      "2": "Taurus",
+      "3": "Gemini",
+      "4": "Cancer",
+      "5": "Leo",
+      "6": "Virgo",
+      "7 ": "Libra",
+      "8": "Scorpio",
+      "9": "Sagittarius"
+    },
+    "nakshatras": {
+      "1": "Ashwini",
+      "10": "Magha",
+      "11": "Poorva",
+      "12": "Uttara",
+      "13": "Hasta",
+      "14": "Chitra",
+      "15": "Swati",
+      "16": "Vishakha",
+      "17": "Anuradha",
+      "18": "Jyestha",
+      "19": "Moola",
+      "2": "Bharani",
+      "20": "P.Sada",
+      "21": "U.Sada",
+      "22": "Sravana",
+      "23": "Dhanishta",
+      "24": "Satabhisha",
+      "25": "P.Bhadra",
+      "26": "U.Bhadra",
+      "27": "Revati",
+      "3": "Krittika",
+      "4": "Rohini",
+      "5": "Mrigsiras",
+      "6": "Aridra",
+      "7": "Punarvasu",
+      "8": "Pushyami",
+      "9": "Ashlesha"
+    },
+    "tithis": {
+      "1": "Pratipad Shukla",
+      "10": "Dashmi Shukla",
+      "11": "Ekadasi Shukla",
+      "12": "Dvadasi Shukla",
+      "13": "Trayodasi Shukla",
+      "14": "Chaturdasi Shukla",
+      "15": "Poornima",
+      "16": "Pratipad Krishna",
+      "17": "Dvitiya Krishna",
+      "18": "Tritiya Krishna",
+      "19": "Chaturthi Krishna",
+      "2": "Dvitiya Shukla",
+      "20": "Panchami Krishna",
+      "21": "Shashti Krishna",
+      "22": "Saptami Krishna",
+      "23": "Ashtami Krishna",
+      "24": "Navami Krishna",
+      "25": "Dashmi Krishna",
+      "26": "Ekadasi Krishna",
+      "27": "Dvadasi Krishna",
+      "28": "Trayodasi Krishna",
+      "29": "Chaturdasi Krishna",
+      "3": "Tritiya Shukla",
+      "30": "Amavasya",
+      "4": "Chaturthi Shukla",
+      "5": "Panchami Shukla",
+      "6": "Shashti Shuklapaksha",
+      "7": "Saptami Shuklapaksha",
+      "8": "Ashtami Shukla",
+      "9": "Navmi Shukla"
+    },
+    "yogas": {
+      "1": "Vishkumbha",
+      "10": "Ganda",
+      "11": "Vriddhi",
+      "12": "Dhruva",
+      "13": "Vyaghata",
+      "14": "Harshana",
+      "15": "Vajra",
+      "16": "Siddhi",
+      "17": "Vyatipata",
+      "18": "Variyan",
+      "19": "Parigha",
+      "2": "Priti",
+      "20": "Siva",
+      "21": "Siddha",
+      "22": "Sadhya",
+      "23": "Subha",
+      "24": "Sukla",
+      "25": "Brahma",
+      "26": "Indra",
+      "27": "Varidhriti",
+      "3": "Ayusman",
+      "4": "Saubhagya",
+      "5": "Shobhana",
+      "6": "Atiganda",
+      "7": "Sukarma",
+      "8": "Dhriti",
+      "9": "Sula"
+    },
+    "karanas": {
+      "1": "Bava",
+      "10": "Naga",
+      "11": "Kimstughna",
+      "2": "Balava",
+      "3": "Kaulava",
+      "4": "Taitika",
+      "5": "Garija",
+      "6": "Vanija",
+      "7": "Vishti",
+      "8": "Shakuni",
+      "9": "Chatushpada"
+    }
+  },
+  "muhurtha": {
+    "events_count": 118,
+    "events": [
+      {
+        "ID": 1,
+        "Category": "BIRTHRITES",
+        "MCODE": "NAAMKARAN",
+        "MNAME": "Naming of the Child",
+        "MaxScore": 70,
+        "ELEMENTS": "T,D,N,L,M12,TG",
+        "SCORE": "TG:10,T:10,D:10,N:10,L:10,M12:10"
+      },
+      {
+        "ID": 2,
+        "Category": "BIRTHRITES",
+        "MCODE": "MUNDAN",
+        "MNAME": "Tonsuring of head",
+        "MaxScore": 50,
+        "ELEMENTS": "M,T,N,M12,TG",
+        "SCORE": "M:10,T:10,N:10,M12:10,TG:10"
+      },
+      {
+        "ID": 3,
+        "Category": "BIRTHRITES",
+        "MCODE": "YAJNOPAVIT",
+        "MNAME": "Yajnopavit (Upanayan)",
+        "MaxScore": 60,
+        "ELEMENTS": "M,T,D,N,M12,TG",
+        "SCORE": "M:10,T:10,D:10,N:10,M12:10,TG:10"
+      },
+      {
+        "ID": 4,
+        "Category": "BIRTHRITES",
+        "MCODE": "KARNCHHEDAN",
+        "MNAME": "Piercing of the ear",
+        "MaxScore": 80,
+        "ELEMENTS": "M,T,D,N,L,RIKTABAD,M12,TG",
+        "SCORE": "M:10,T:10,D:10,N:10,L:10,RIKTABAD:10,M12:10,TG:10"
+      },
+      {
+        "ID": 5,
+        "Category": "BIRTHRITES",
+        "MCODE": "ANNAPRASANN",
+        "MNAME": "First feeding of solids (Annaprasann)",
+        "MaxScore": 40,
+        "ELEMENTS": "T,D,M12,TG",
+        "SCORE": "T:10,D:10,M12:10,TG:10"
+      },
+      {
+        "ID": 6,
+        "Category": "Education",
+        "MCODE": "GENEDUCATION",
+        "MNAME": "Starting - General Topics",
+        "MaxScore": 80,
+        "ELEMENTS": "N,T,L,D,M12,TG,UTTARAYAN,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,UTTARAYAN:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 7,
+        "Category": "Education",
+        "MCODE": "EDUCATIONMATH",
+        "MNAME": "Starting - Mathematics",
+        "MaxScore": 60,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,M12:10,T:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 8,
+        "Category": "Education",
+        "MCODE": "EDUCATIONVEDAS",
+        "MNAME": "Starting - Vedas",
+        "MaxScore": 60,
+        "ELEMENTS": "N,T,D,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 9,
+        "Category": "Education",
+        "MCODE": "EDUCATIONGRAMMAR",
+        "MNAME": "Starting - Grammar",
+        "MaxScore": 60,
+        "ELEMENTS": "N,T,D,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 10,
+        "Category": "Education",
+        "MCODE": "EDUCATIONRELIGION",
+        "MNAME": "Starting - Religious Studies",
+        "MaxScore": 60,
+        "ELEMENTS": "N,T,D,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,TG:10,M12:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 11,
+        "Category": "Education",
+        "MCODE": "EDUCATIONAYURVEDA",
+        "MNAME": "Starting - Ayurveda",
+        "MaxScore": 70,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 12,
+        "Category": "Education",
+        "MCODE": "EDUCATIONGARUDI",
+        "MNAME": "Starting - Garudi (Animal languages)",
+        "MaxScore": 70,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 13,
+        "Category": "Education",
+        "MCODE": "EDUCATIONARMS",
+        "MNAME": "Starting - Arms & Ammunition",
+        "MaxScore": 70,
+        "ELEMENTS": "N,L,D,T,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,L:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 14,
+        "Category": "Education",
+        "MCODE": "EDUCATIONMEDICINE",
+        "MNAME": "Starting - Western Medicine",
+        "MaxScore": 60,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 15,
+        "Category": "Education",
+        "MCODE": "EDUCATIONSURGERY",
+        "MNAME": "Starting - Surgery",
+        "MaxScore": 70,
+        "ELEMENTS": "N,T,D,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,L:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 16,
+        "Category": "Education",
+        "MCODE": "EDUCATIONMUSIC",
+        "MNAME": "Starting - Music",
+        "MaxScore": 50,
+        "ELEMENTS": "N,D,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 17,
+        "Category": "Education",
+        "MCODE": "EDUCATIONDANCE",
+        "MNAME": "Starting - Dance",
+        "MaxScore": 60,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 18,
+        "Category": "Education",
+        "MCODE": "EDUCATIONDRAMA",
+        "MNAME": "Starting - Drama & Film",
+        "MaxScore": 70,
+        "ELEMENTS": "N,T,D,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,L:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 19,
+        "Category": "Education",
+        "MCODE": "EDUCATIONLAW",
+        "MNAME": "Starting - Law",
+        "MaxScore": 70,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,L:10"
+      },
+      {
+        "ID": 20,
+        "Category": "Education",
+        "MCODE": "EDUCATIONSANSKRIT",
+        "MNAME": "Starting - Indian Languages",
+        "MaxScore": 60,
+        "ELEMENTS": "N,T,D,TG,M12,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,TG:10,M12:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 21,
+        "Category": "Education",
+        "MCODE": "EDUCATIONARBI",
+        "MNAME": "Education - Far Eastern Languages",
+        "MaxScore": 70,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,TG:10,M12:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 22,
+        "Category": "Education",
+        "MCODE": "EDUCATIONLANGUAGES",
+        "MNAME": "Starting - Western Languages",
+        "MaxScore": 70,
+        "ELEMENTS": "T,D,N,L,M12,TG,RAHUKAAL",
+        "SCORE": "T:10,D:10,N:10,L:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 23,
+        "Category": "Education",
+        "MCODE": "EDUCATIONSHILPA",
+        "MNAME": "Starting - Architecture, Sculpture",
+        "MaxScore": 70,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 24,
+        "Category": "Education",
+        "MCODE": "EDUCATIONSPORTS",
+        "MNAME": "Starting - Sports & Athletics",
+        "MaxScore": 70,
+        "ELEMENTS": "N,T,D,L,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,L:10,TG:10,M12:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 25,
+        "Category": "Education",
+        "MCODE": "EDUCATIONPAINTING",
+        "MNAME": "Starting - Painting",
+        "MaxScore": 60,
+        "ELEMENTS": "N,T,D,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 26,
+        "Category": "FINANCE",
+        "MCODE": "LOANTAKING",
+        "MNAME": "Loans - Taking",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,DP,TP,PH,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,DP:10,TP:10,PH:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 27,
+        "Category": "FINANCE",
+        "MCODE": "LOANGIVING",
+        "MNAME": "Loans - Giving",
+        "MaxScore": 100,
+        "ELEMENTS": "N,T,D,L,M12,TG,RAHUKAAL,DP,TP,PH",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,DP:10,TP:10,PH:10"
+      },
+      {
+        "ID": 28,
+        "Category": "FINANCE",
+        "MCODE": "DEPOSITMONEY",
+        "MNAME": "Depositing Money in Bank",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,DP,TP,PH",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,DP:10,TP:10,PH:10"
+      },
+      {
+        "ID": 29,
+        "Category": "BUYSELL",
+        "MCODE": "BUYINGGEN",
+        "MNAME": "Buying - General",
+        "MaxScore": 110,
+        "ELEMENTS": "N,T,D,L,M12,TG,RAHUKAAL,DP2,TP2,SD,SSD",
+        "SCORE": "N:10,T:10,D:10,L:10,M12:10,TG:10,RAHUKAAL:10,DP2:10,TP2:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 30,
+        "Category": "BUYSELL",
+        "MCODE": "SELLINGGEN",
+        "MNAME": "Selling - General",
+        "MaxScore": 110,
+        "ELEMENTS": "N,T,D,L,M12,TG,RAHUKAAL,DP,TP,SD,SSD",
+        "SCORE": "N:10,T:10,D:10,L:10,M12:10,TG:10,RAHUKAAL:10,DP:10,TP:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 31,
+        "Category": "BUYSELL",
+        "MCODE": "BUYSELL",
+        "MNAME": "Buying & Selling - General",
+        "MaxScore": 70,
+        "ELEMENTS": "N,D,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 32,
+        "Category": "BUYSELL",
+        "MCODE": "BUYLAND",
+        "MNAME": "Buying Land",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,DP2,TP2,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,DP2:10,TP2:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 33,
+        "Category": "BUYSELL",
+        "MCODE": "SELLLAND",
+        "MNAME": "Selling Land",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,DP,TP,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,DP:10,TP:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 34,
+        "Category": "BUYSELL",
+        "MCODE": "BUYVEHICLE",
+        "MNAME": "Buying a vehicle",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,DP2,TP2,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,DP2:10,TP2:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 35,
+        "Category": "BUYSELL",
+        "MCODE": "SELLVEHICLE",
+        "MNAME": "Selling a vehicle",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,DP,TP,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,DP:10,TP:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 36,
+        "Category": "BUYSELL",
+        "MCODE": "BUYPET",
+        "MNAME": "Buying a pet",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,DP,TP,RAHUKAAL,M12,SD,SSD,TG",
+        "SCORE": "N:10,D:10,T:10,L:10,DP:10,TP:10,RAHUKAAL:10,M12:10,SD:10,SSD:10,TG:10"
+      },
+      {
+        "ID": 37,
+        "Category": "BUYSELL",
+        "MCODE": "SELLPET",
+        "MNAME": "Selling a pet",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,DP,TP,RAHUKAAL,M12,SD,SSD,TG",
+        "SCORE": "N:10,D:10,T:10,L:10,DP:10,TP:10,RAHUKAAL:10,M12:10,SD:10,SSD:10,TG:10"
+      },
+      {
+        "ID": 38,
+        "Category": "Business",
+        "MCODE": "BUSINESSSTART",
+        "MNAME": "Starting a new business",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,T:10,D:10,L:10,M12:10,TG:10,SD:10,SSD:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 39,
+        "Category": "Business",
+        "MCODE": "BusinessAccounts",
+        "MNAME": "Creating new accounts",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,TG,M12,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,TG:10,M12:10,SD:10,SSD:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 40,
+        "Category": "BUYSELL",
+        "MCODE": "BUYGOAT",
+        "MNAME": "Buying Goats, Buffaloes, etc.",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,SD,SSD,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,M12:10,SD:10:,SSD:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 41,
+        "Category": "BUYSELL",
+        "MCODE": "SELLGOAT",
+        "MNAME": "Selling Goats, Buffaloes, etc.",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,SD,SSD,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,M12:10,SD:10:,SSD:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 42,
+        "Category": "BUYSELL",
+        "MCODE": "BUYCOW",
+        "MNAME": "Buying Cows & Bulls",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,TG:10,T:10,M12:10,D:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 43,
+        "Category": "BUYSELL",
+        "MCODE": "SELLCOW",
+        "MNAME": "Selling Cows & Bulls",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,TG:10,T:10,M12:10,D:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 44,
+        "Category": "BUYSELL",
+        "MCODE": "BUYHORSE",
+        "MNAME": "Buying a horse",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,T:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 44,
+        "Category": "BUYSELL",
+        "MCODE": "SELLHORSE",
+        "MNAME": "Selling a horse",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,T:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 46,
+        "Category": "Business",
+        "MCODE": "BUSINESSMACHINE",
+        "MNAME": "Starting - Machinery Related",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 47,
+        "Category": "Business",
+        "MCODE": "BUSINESSCONSTRUCTION",
+        "MNAME": "Starting - Construction Material Related",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 48,
+        "Category": "Business",
+        "MCODE": "BUSINESSCLOTHES",
+        "MNAME": "Starting - Manufacture of Clothes",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 49,
+        "Category": "Business",
+        "MCODE": "BUSINESSGOLD",
+        "MNAME": "Starting - Precious Metals & Gems",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,L:10,TG:10,M12:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 50,
+        "Category": "Business",
+        "MCODE": "BUSINESSIRON",
+        "MNAME": "Starting - Metal Related Business",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,SD:10,SSD:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 51,
+        "Category": "Business",
+        "MCODE": "BUSINESSSMELL",
+        "MNAME": "Starting - Perfume & Smell Related",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,TG:10,M12:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 52,
+        "Category": "Business",
+        "MCODE": "BUSINESSCOSMETICS",
+        "MNAME": "Starting - Cosmetics Related",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,SD:10,SSD:10,RAHUKAAL:10,TG:10"
+      },
+      {
+        "ID": 53,
+        "Category": "Business",
+        "MCODE": "BUSINESSMUSIC",
+        "MNAME": "Starting - Music Related",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,TG:10,M12:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 54,
+        "Category": "Business",
+        "MCODE": "BUSINESSINSTRUMENTS",
+        "MNAME": "Starting - Manufacturing Musical Instruments",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,TG:10,M12:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 55,
+        "Category": "Business",
+        "MCODE": "BUSINESSLEATHER",
+        "MNAME": "Starting - Leather Related",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,TG:10,RAHUKAAL:10,M12:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 56,
+        "Category": "Business",
+        "MCODE": "BUSINESSMEDICINE",
+        "MNAME": "Starting - Medicine Related",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,SD,SSD,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,SD:10,SSD:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 57,
+        "Category": "Business",
+        "MCODE": "BUSINESSDAIRY",
+        "MNAME": "Starting - Business of Dairy Products",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 58,
+        "Category": "Business",
+        "MCODE": "BUSINESSFRUITS",
+        "MNAME": "Starting - Fruits & Dry Fruits Related",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,SD,SSD,TG,M12,RAHUKAAL,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,SD:10,SSD:10,TG:10,M12:10,RAHUKAAL:10,BHADRABAD:10"
+      },
+      {
+        "ID": 59,
+        "Category": "Business",
+        "MCODE": "BUSINESSFILM",
+        "MNAME": "Starting - Film & TV Related Business",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,SD,SSD,TG,M12,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,SD:10,SSD:10,TG:10,M12:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 60,
+        "Category": "Business",
+        "MCODE": "BUSINESSTECHNOLOGY",
+        "MNAME": "Starting - Technology related business",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,SD,SSD,RAHUKAAL,TG,M12,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,SD:10,SSD:10,M12:10,RAHUKAAL:10,TG:10,BHADRABAD:10"
+      },
+      {
+        "ID": 61,
+        "Category": "Business",
+        "MCODE": "BUSINESSPUBLISH",
+        "MNAME": "Starting - Publishing & paper related",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,SD,SSD,M12,TG,RAHUKAAL,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,SD:10,SSD:10,M12:10,TG:10,RAHUKAAL:10,BHADRABAD:10"
+      },
+      {
+        "ID": 62,
+        "Category": "Farming",
+        "MCODE": "FARMSTART",
+        "MNAME": "Farm - Starting a farm",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD,BHADRABAD,EARTHSLEEPING",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL,SD:10,SSD:10,BHADRABAD:10,EARTHSLEEPING:10"
+      },
+      {
+        "ID": 63,
+        "Category": "Farming",
+        "MCODE": "FARMGARDEN",
+        "MNAME": "Farming - Planting a garden",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD,BHADRABAD,EARTHSLEEPING",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10,BHADRABAD:10,EARTHSLEEPING:10"
+      },
+      {
+        "ID": 64,
+        "Category": "Business",
+        "MCODE": "BUSINESSEDUCATION",
+        "MNAME": "Starting - Education related",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,SD,SSD,M12,TG,RAHUKAAL,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10,BHADRABAD:10"
+      },
+      {
+        "ID": 65,
+        "Category": "Farming",
+        "MCODE": "FARMLANDCULTI",
+        "MNAME": "Land cultivation",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,TG,M12,RAHUKAAL,SD,SSD,BHADRABAD,EARTHSLEEPING",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,RAHUKAAL:10,SD:10,SSD:10,TG:10,BHADRABAD:10,EARTHSLEEPING:10"
+      },
+      {
+        "ID": 66,
+        "Category": "Farming",
+        "MCODE": "FARMSEEDING",
+        "MNAME": "Sowing seeds",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,SD,SSD,TG,M12,RAHUKAAL,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,SD:10,SSD:10,M12:10,TG:10,RAHUKAAL:10,BHADRABAD:10"
+      },
+      {
+        "ID": 67,
+        "Category": "Farming",
+        "MCODE": "FARMREAPING",
+        "MNAME": "Cutting the crop",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10,BHADRABAD"
+      },
+      {
+        "ID": 68,
+        "Category": "Farming",
+        "MCODE": "FARMTHRASHING",
+        "MNAME": "Thrashing",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,RAHUKAAL,M12,TG,SD,SSD,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,RAHUKAAL:10,M12:10,TG:10,SD:10,SSD:10,BHADRABAD"
+      },
+      {
+        "ID": 69,
+        "Category": "Farming",
+        "MCODE": "FARMFISH",
+        "MNAME": "Starting a fish farm",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10,BHADRABAD:10"
+      },
+      {
+        "ID": 70,
+        "Category": "Farming",
+        "MCODE": "FARMPOULTRY",
+        "MNAME": "Starting a poultry farm",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD,BHADRABAD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10,BHADRABAD:10"
+      },
+      {
+        "ID": 71,
+        "Category": "Farming",
+        "MCODE": "FARMSTORE",
+        "MNAME": "Storing Grains",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,L,M12,SD,SSD,TG,RAHUKAAL,BHADRABAD:10",
+        "SCORE": "N:10,D:10,L:10,SD:10,SSD:10,TG:10,RAHUKAAL:10,M12:10,BHADRABAD:10"
+      },
+      {
+        "ID": 72,
+        "Category": "Job",
+        "MCODE": "JOBAPPLY",
+        "MNAME": "Applying for a job",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,RAHUKAAL,SD,SSD,TG",
+        "SCORE": "N:10,D:10,T:10,M12:10,RAHUKAAL:10,SD:10,SSD:10,TG:10"
+      },
+      {
+        "ID": 73,
+        "Category": "Job",
+        "MCODE": "JOBJOIN",
+        "MNAME": "Joining service(General)",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 74,
+        "Category": "Job",
+        "MCODE": "JOBGOVT",
+        "MNAME": "Joining service in a government organization",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,SD,SSD,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,SD:10,SSD:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 75,
+        "Category": "Job",
+        "MCODE": "JOBPVT",
+        "MNAME": "Joining service in a private organization",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,SD:10,SSD:10,RAHUKAAL:10,TG:10,M12:10"
+      },
+      {
+        "ID": 76,
+        "Category": "Farming",
+        "MCODE": "FARMTREES",
+        "MNAME": "Starting a tree plantation",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,SD,SSD,M12,TG,RAHUKAAL,BHADRABAD",
+        "SCORE": "N:10,D:10,SD:10,SSD:10,TG:10,M12:10,RAHUKAAL:10,BHADRABAD:10"
+      },
+      {
+        "ID": 77,
+        "Category": "Election",
+        "MCODE": "ELECTIONFILE",
+        "MNAME": "Filing nomination papers",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T.L,SD,SSD,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,SD:10,SSD:10,RAHUKAAL:10,M12:10,TG:10"
+      },
+      {
+        "ID": 78,
+        "Category": "Election",
+        "MCODE": "ELECTIONOATH",
+        "MNAME": "Taking oath",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,SD,SSD,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,SD:10,SSD:10,RAHUKAAL:10,TG:10,M12:10"
+      },
+      {
+        "ID": 79,
+        "Category": "Election",
+        "MCODE": "ELECTIONCHARGE",
+        "MNAME": "Taking charge of office",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,MN,M12,TG,RAHUKAAL,SD,SSD,UTTARAYAN",
+        "SCORE": "N:10,D:10,T:10,L:10,MN:10,M12:10,TG:RAHUKAAL,SD:10,SSD:10,UTTARYAN:10"
+      },
+      {
+        "ID": 80,
+        "Category": "Miscellaneous",
+        "MCODE": "MEETPRESIDENT",
+        "MNAME": "Meeting a head of state",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 81,
+        "Category": "Miscellaneous",
+        "MCODE": "MEETOFFICIAL",
+        "MNAME": "Meeting an important official",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,M12:10,RAHUKAAL:10,SD:10,TG:10,SSD:10"
+      },
+      {
+        "ID": 82,
+        "Category": "Court",
+        "MCODE": "COURTFILE",
+        "MNAME": "Filing a case against someone",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,BHADRA,M12,TG,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,BHADRA:10,M12:10,TG:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 83,
+        "Category": "Court",
+        "MCODE": "COURTPUNISH",
+        "MNAME": "Punishing Enemies",
+        "MaxScore": 50,
+        "ELEMENTS": "N,D,T,L,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10"
+      },
+      {
+        "ID": 84,
+        "Category": "Journey",
+        "MCODE": "JOURNEYGENERAL",
+        "MNAME": "Journey - General (Domestic)",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 85,
+        "Category": "Journey",
+        "MCODE": "JOURNEYEAST",
+        "MNAME": "Journey in the East direction",
+        "MaxScore": 140,
+        "ELEMENTS": "N,D,T,L,TG,M12,RAHUKAAL,SD,SSD,MDIR,YOGNIV,VISHDAY,VISHTITHI,DISHASHULA",
+        "SCORE": "N:10,D:10,T:10,L:10,TG:10,M12:10,RAHUKAAL:10,SD:10,SSD:10,MDIR:10,YOGNIV:10,VISHDAY:10,VISHTITHI:10,DISHASHULA:10"
+      },
+      {
+        "ID": 86,
+        "Category": "Journey",
+        "MCODE": "JOURNEYWEST",
+        "MNAME": "Journey in West Direction",
+        "MaxScore": 140,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,YOGNIV,VISHTITHI,VISHDAY,SD,SSD,MDIR,DISHASHULA:10",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,YOGNIV:10,VISHTITHI:10,VISHDAY:10,SD:10,SSD:10,DISHASHULA:10"
+      },
+      {
+        "ID": 87,
+        "Category": "Journey",
+        "MCODE": "JOURNEYNORTH",
+        "MNAME": "Journey - North",
+        "MaxScore": 140,
+        "ELEMENTS": "N,D,T,L,SD,SSD,VISHDAY,VISHTITHI,YOGNIV,RAHUKAAL,M12,TG,MDIR,DISHASHULA",
+        "SCORE": "N:10,D:10,T:10,L:10,SD:10,SSD:10,VISHDAY:10,VISHTITHI:10,YOGNIV:10,RAHUKAAL:10,M12:10,TG:10,MDIR:10,DISHASHULA:10"
+      },
+      {
+        "ID": 88,
+        "Category": "Journey",
+        "MCODE": "JOURNEYSOUTH",
+        "MNAME": "Journey in South direction",
+        "MaxScore": 140,
+        "ELEMENTS": "N,D,T,L,VISHDAY,VISHTITHI,M12,TG,MDIR,RAHUKAAL,SD,SSD,YOGNIV,DISHASHULA",
+        "SCORE": "N:10,D:10,T:10,L:10,VISHDAY:10,VISHTITHI:10,M12:10,TG:10,MDIR:10,RAHUKAAL:10,SD:10,SSD:10,YOGNIV:10,DISHASHULA:10"
+      },
+      {
+        "ID": 89,
+        "Category": "Journey",
+        "MCODE": "JOURNEYFOREIGN",
+        "MNAME": "Foreign Journey (General)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,VISHDAY,VISHTITHI,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,VISDHDAY:10,VISHTITHI:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 90,
+        "Category": "Journey",
+        "MCODE": "JOURNEYFORSTUDI",
+        "MNAME": "Foreign journey (For studies)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M12,TG,RAHUKAAL,VISHDAY,VISHTITHI,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,RAHUKAAL:10,VISHDAY:10,VISHTITHI:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 91,
+        "Category": "Journey",
+        "MCODE": "JOURNEYFORJOB",
+        "MNAME": "Foreign journey (For Job)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,VISHDAY,VISHTITHI,SD,SSD,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,VISHDAY:10,VISHTITHI:10,SD:10,SSD:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 92,
+        "Category": "Journey",
+        "MCODE": "JOURNEYFORBUSI",
+        "MNAME": "Foreign Journey (For Business)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M12,RAHUKAAL,TG,SD,SSD,VISHDAY,VISHTITHI",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,RAHUKAAL:10,TG:10,SD:10,SSD:10,VISHDAY:10,VISHTITHI:10"
+      },
+      {
+        "ID": 93,
+        "Category": "Journey",
+        "MCODE": "JOURNEYFORFUN",
+        "MNAME": "Foreign Journey (Pleasure)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,VISHDAY,VISHTITHI,M12,RAHUKAAL,TG,SD,SSD",
+        "SCORE": "N:10,D:10,T:10,L:10,VISHDAY:10,VISHTITHI:10,M12:10,RAHUKAAL:10,TG:10,SD:10,SSD:10"
+      },
+      {
+        "ID": 94,
+        "Category": "Journey",
+        "MCODE": "JOURNEYRELIGION",
+        "MNAME": "Journey for religious purpose (Teerth)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M12,RAHUKAAL,TG,SD,SSD,VISHDAY,VISHTITHI",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,RAHUKAAL:10,TG:10,SD:10,SSD:10,VISHDAY:10,VISHTITHI:10"
+      },
+      {
+        "ID": 95,
+        "Category": "Construction",
+        "MCODE": "HOUSEDIGFOUNDATION",
+        "MNAME": "Digging the foundation",
+        "MaxScore": 100,
+        "ELEMENTS": "RAHUMUKH,N,D,T,L,M,SD,SSD,M12,TG,EARTHSLEEPING",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,SD:10,SSD:10,M12:10,TG:10,RAHUMUKH:0,EARTHSLEEPING:10"
+      },
+      {
+        "ID": 96,
+        "Category": "Construction",
+        "MCODE": "HOUSEFILLFOUNDATION",
+        "MNAME": "Filling the foundation",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,L,M12,SD,SSD,TG,RAHUMUKH",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,SD:10,SSD:10,TG:10,RAHUMUKH:0"
+      },
+      {
+        "ID": 97,
+        "Category": "Construction",
+        "MCODE": "HOUSECONSTRUCTING",
+        "MNAME": "Starting the construction of a house",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M,TG,M12,SD,SSD,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,M12:10,TG:10,SD:10,SSD:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 98,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPSOUTH",
+        "MNAME": "Entering a new house (Gate in South)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M,UTTARYAN,SD,SSD,M12,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,UTTARYAN:10,SD:10,SSD:10,M12:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 98,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPNORTH",
+        "MNAME": "Entering a new house (Gate in North)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M,UTTARYAN,SD,SSD,M12,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,UTTARYAN:10,SD:10,SSD:10,M12:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 98,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPWEST",
+        "MNAME": "Entering a new house (Gate in West)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M,UTTARYAN,SD,SSD,M12,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,UTTARYAN:10,SD:10,SSD:10,M12:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 98,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPEAST",
+        "MNAME": "Entering a new house (Gate in East)",
+        "MaxScore": 110,
+        "ELEMENTS": "N,D,T,L,M,UTTARYAN,SD,SSD,M12,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,UTTARYAN:10,SD:10,SSD:10,M12:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 102,
+        "Category": "Construction",
+        "MCODE": "HOUSEMULTISTOREY",
+        "MNAME": "Constructing a Multi Storied Building",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M,SD,SSD,TG,M12,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,SD:10,SSD:10,TG:10,M12:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 103,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPOLDHOME",
+        "MNAME": "Entering an old home",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M,M12,SD,SSD,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,M12:10,SD:10,SSD:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 104,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPPURHOME",
+        "MNAME": "Entering a purchased home.",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M,M12,SD,SSD,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,M12:10,SD:10,SSD:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 105,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPRENTHOME",
+        "MNAME": "Entering a rented home.",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M,M12,SD,SSD,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,M12:10,SD:10,SSD:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 106,
+        "Category": "ENTERHOME",
+        "MCODE": "GRIHAPREPHOME",
+        "MNAME": "Entering a repaired house",
+        "MaxScore": 100,
+        "ELEMENTS": "N,D,T,L,M,M12,SD,SSD,TG,JUPVENCOMBUST",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,M12:10,SD:10,SSD:10,TG:10,JUPVENCOMBUST:10"
+      },
+      {
+        "ID": 107,
+        "Category": "Miscellaneous",
+        "MCODE": "MISCMEDICINE",
+        "MNAME": "To eat medicine",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,M12,TG,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,M12:10,TG:10,SD:10,SSD:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 108,
+        "Category": "Miscellaneous",
+        "MCODE": "MISCCOMPROMISE",
+        "MNAME": "Reaching a compromise",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,M12:10,SD:10,SSD:10,RAHUKAAL:10,TG:10"
+      },
+      {
+        "ID": 109,
+        "Category": "Miscellaneous",
+        "MCODE": "MISCADOPTCHILD",
+        "MNAME": "Adopting a child",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,JUPVENCOMBUST,M12,TG,SD,SSD,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,JUPVENCOMBUST:10,M12:10,TG:10,SD:10,SSD:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 110,
+        "Category": "Miscellaneous",
+        "MCODE": "MISCDIVIDEMONEY",
+        "MNAME": "Dividing the property",
+        "MaxScore": 60,
+        "ELEMENTS": "N,D,T,L,RAHUKAAL,M12,SD,SSD,TG",
+        "SCORE": "N:10,D:10,T:10,L:10,RAHUKAAL:10,M12:10,SD:10,SSD:10,TG:10"
+      },
+      {
+        "ID": 111,
+        "Category": "Miscellaneous",
+        "MCODE": "MISCYAJNA",
+        "MNAME": "Starting Yajna or Havan",
+        "MaxScore": 90,
+        "ELEMENTS": "N,D,T,L,SD,SSD,M12,TG,RAHUKAAL",
+        "SCORE": "N:10,D:10,T:10,L:10,SD:10,SSD:10,M12:10,TG:10,RAHUKAAL:10"
+      },
+      {
+        "ID": 112,
+        "Category": "Marriage",
+        "MCODE": "MARRYVARVARAN",
+        "MNAME": "Finalizing of the groom (Var Varan)",
+        "MaxScore": 70,
+        "ELEMENTS": "N,M,T,L,M12,TG,LAGNASHUDDHI",
+        "SCORE": "N:10,M:10,T:10,L:10,M12:10,TG:10,LAGNASHUDDHI:10"
+      },
+      {
+        "ID": 113,
+        "Category": "Marriage",
+        "MCODE": "MARRYKANYAVARAN",
+        "MNAME": "Finalizing of the bride (Kanya Varan)",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,L,M,TG,M12,LAGNASHUDDHI",
+        "SCORE": "N:10,D:10,T:10,L:10,M:10,TG:10,M12:10,LAGNASHUDDHI:10"
+      },
+      {
+        "ID": 114,
+        "Category": "Marriage",
+        "MCODE": "MARRYENGAGEMENT",
+        "MNAME": "Engagement",
+        "MaxScore": 100,
+        "ELEMENTS": "N,L,D,T,M,M12,TG,SD,SSD,LAGNASHUDDHI",
+        "SCORE": "N:10,L:10,D:10,T:10,M:10,M12:10,TG:10,SD:10,SSD:10,LAGNASHUDDHI:10"
+      },
+      {
+        "ID": 115,
+        "Category": "Marriage",
+        "MCODE": "MARRYENTRY",
+        "MNAME": "First Entrance of the bride (Nav Vadhu Pravesh)",
+        "MaxScore": 80,
+        "ELEMENTS": "N,D,T,M12,TG,SD,SSD,LAGNASHUDDHI",
+        "SCORE": "N:10,D:10,T:10,M12:10,TG:10,SD:10,SSD:10,LAGNASHUDHI:10"
+      },
+      {
+        "ID": 116,
+        "Category": "Marriage",
+        "MCODE": "MARRYOTHER",
+        "MNAME": "For all other marriage related rites",
+        "MaxScore": 10,
+        "ELEMENTS": "N,M12",
+        "SCORE": "N:10,M12:10"
+      },
+      {
+        "ID": 117,
+        "Category": "Marriage",
+        "MCODE": "MARRYDWIR",
+        "MNAME": "Marriage - Dwiragaman",
+        "MaxScore": 100,
+        "ELEMENTS": "N,T,D,L,RAHUKAAL,MDIR,BHADRABAD,M12,TG,SD,SSD,LAGNASHUDDHI",
+        "SCORE": "N:10,T:10,D:10,L:10,RAHUKAAL:10,MDIR:10,BHADRABAD:10,M12:10,TG:10,SD:10,SSD:10,LAGNASHUDDHI:10"
+      },
+      {
+        "ID": 118,
+        "Category": "Marriage",
+        "MCODE": "MARRYVIVAH",
+        "MNAME": "Marriage",
+        "MaxScore": 90,
+        "ELEMENTS": "M,N,T,D,L,LAGNASHUDDHI,VEDHANAK,HARISHAYAN,SD,SSD,JUPVENCOMBUST,LATTADOSH,PAATDOSH,KRANTISAMYA,YUTIDOSH,JAMITRADOSH,EKARGALA,UPAGRAHADOSH,TITHIDAGDHADOSH,KHARMAAS,BOYSURYA,GIRLGURU,BOYMOON,GIRLMOON",
+        "SCORE": "M:10,N:10,T:10,D:10,L:10,TG:10,M12:10,LAGNASHUDDHI:10,VEDHANAK:10,SD:10,SSD:10,JUPVENCOMBUST:10,LATTADOSH:1,PAATDOSH:1,KRANTISAMYA:1,YUTIDOSH:1,JAMITRADOSH:1,EKARGALA:1,UPAGRAHADOSH:1,TITHIDAGDHADOSH:1,D:5"
+      }
+    ],
+    "score_rules_count": 47,
+    "score_rules": [
+      {
+        "ID": 1,
+        "Element": "T",
+        "Presence": 15,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 2,
+        "Element": "N",
+        "Presence": 15,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 3,
+        "Element": "D",
+        "Presence": 15,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 4,
+        "Element": "D2",
+        "Presence": 10,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 5,
+        "Element": "L",
+        "Presence": 15,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 6,
+        "Element": "L2",
+        "Presence": 5,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 7,
+        "Element": "M12",
+        "Presence": 10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 8,
+        "Element": "TG",
+        "Presence": 10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 9,
+        "Element": "M",
+        "Presence": 15,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 10,
+        "Element": "KP",
+        "Presence": 15,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 11,
+        "Element": "SP",
+        "Presence": 15,
+        "MAXEFFECT": true
+      },
+      {
+        "ID": 12,
+        "Element": "UTTARAYAN",
+        "Presence": 10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 13,
+        "Element": "MDIR",
+        "Presence": 10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 14,
+        "Element": "SD",
+        "Presence": 20,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 15,
+        "Element": "SSD",
+        "Presence": 30,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 16,
+        "Element": "DP2",
+        "Presence": 20,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 17,
+        "Element": "TP2",
+        "Presence": 30,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 18,
+        "Element": "BHADRA",
+        "Presence": 10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 19,
+        "Element": "BHADRABAD",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 20,
+        "Element": "YOGNIV",
+        "Presence": 20,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 21,
+        "Element": "RIKTABAD",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 22,
+        "Element": "RAHUKAAL",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 23,
+        "Element": "DP",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 24,
+        "Element": "TP",
+        "Presence": -20,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 25,
+        "Element": "PH",
+        "Presence": -30,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 26,
+        "Element": "DISHASHULA",
+        "Presence": -15,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 27,
+        "Element": "MN",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 28,
+        "Element": "VISHDAY",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 29,
+        "Element": "VISHTITHI",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 30,
+        "Element": "JUPVENCOMBUST",
+        "Presence": -15,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 31,
+        "Element": "LAGNASHUDDHI",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 32,
+        "Element": "VEDHANAK",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 33,
+        "Element": "LATTADOSHA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 34,
+        "Element": "PAATDOSHA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 35,
+        "Element": "KRANTISAMYA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 36,
+        "Element": "YUTIDOSHA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 37,
+        "Element": "JAMITRADOSHA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 38,
+        "Element": "EKARGALADOSHA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 39,
+        "Element": "UPGRAHADOSHA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 40,
+        "Element": "TITHIDAGDHADOSHA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 41,
+        "Element": "EARTHSLEEPING",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 42,
+        "Element": "HARISHAYAN",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 43,
+        "Element": "KHARMAAS",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 44,
+        "Element": "BOYSURYA",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 45,
+        "Element": "GIRLGURU",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 46,
+        "Element": "BOYMOON",
+        "Presence": -10,
+        "MAXEFFECT": false
+      },
+      {
+        "ID": 47,
+        "Element": "GIRLMOON",
+        "Presence": -10,
+        "MAXEFFECT": false
+      }
+    ]
+  },
+  "sadesati_ephemeris_schema": {
+    "tables": {
+      "BEPH": {
+        "rows": 240,
+        "min_dt": "18600101",
+        "max_exit_dt": "21401209"
+      },
+      "KEPH": {
+        "rows": 246,
+        "min_dt": "18600101",
+        "max_exit_dt": "21460116"
+      },
+      "LEPH": {
+        "rows": 242,
+        "min_dt": "18600101",
+        "max_exit_dt": "21401227"
+      },
+      "SEPH": {
+        "rows": 215,
+        "min_dt": "18600101",
+        "max_exit_dt": "21381028"
+      }
+    },
+    "columns": [
+      "RASHI:String",
+      "DT:String(YYYYMMDD)",
+      "ExitDT:String(YYYYMMDD)",
+      "Val:String(double)"
+    ]
+  },
+  "geo_atlas_schema": {
+    "kundli_dat_mdb": {
+      "Countries": {
+        "rows": 232,
+        "columns": [
+          "Country ID:Int32",
+          "country:String",
+          "zone:String"
+        ]
+      },
+      "States": {
+        "rows": 96,
+        "columns": [
+          "Country ID:Int32",
+          "State Id:Int32",
+          "State Name:String",
+          "Zone:String"
+        ],
+        "breakdown": {
+          "USA": 52,
+          "India": 32,
+          "Canada": 12
+        }
+      },
+      "Places": {
+        "rows": 11053,
+        "columns": [
+          "Place ID:Int32",
+          "Country ID:Int32",
+          "State ID:Int32",
+          "Place:String",
+          "District:String",
+          "Latitude:String",
+          "Longitude:String",
+          "PlaceName:String"
+        ]
+      }
+    },
+    "recos_dat": {
+      "City_rows": 10911,
+      "Country_rows": 185,
+      "countries_gmt_offsets": [
+        {
+          "Name": "Afghanistan",
+          "GMTDIF": "+04.30"
+        },
+        {
+          "Name": "Albania",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Algeria",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Andorra",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Angola",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Antigua & Bar.",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Argentina",
+          "GMTDIF": "-03.00"
+        },
+        {
+          "Name": "Armenia",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Australia",
+          "GMTDIF": "+09.30"
+        },
+        {
+          "Name": "Austria",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Bahrain",
+          "GMTDIF": "+04.00"
+        },
+        {
+          "Name": "Bangladesh",
+          "GMTDIF": "+06.00"
+        },
+        {
+          "Name": "Barbados",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Belgium",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Belize",
+          "GMTDIF": "-06.00"
+        },
+        {
+          "Name": "Benin",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Bhutan",
+          "GMTDIF": "+05.30"
+        },
+        {
+          "Name": "Bolivia",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Bosnia & Herz.",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Botswana",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Brazil",
+          "GMTDIF": "-03.00"
+        },
+        {
+          "Name": "Brunei",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "Bulgaria",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Burkina & Fasso",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Burundi",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Cambodia",
+          "GMTDIF": "+07.00"
+        },
+        {
+          "Name": "Cameroon",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Canada",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Canary Is.",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Cen. Afr. Rep.",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Chad",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Chile",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "China",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "Colombia",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Comoros",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Congo",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Cook Is.",
+          "GMTDIF": "-10.00"
+        },
+        {
+          "Name": "Costa Rica",
+          "GMTDIF": "-06.00"
+        },
+        {
+          "Name": "Croatia",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Cuba",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Cyprus",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Czecho",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Denmark",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Dominica",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Dominican Rep.",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Ecuador",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Egypt",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Eq. Guinea",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Estonia",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Ethiopia",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Fiji",
+          "GMTDIF": "+12.00"
+        },
+        {
+          "Name": "Finland",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "France",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Gabon",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Gambia",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Georgia",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Germany",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Ghana",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Greece",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Grenada",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Guadeloupe",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Guam",
+          "GMTDIF": "+10.00"
+        },
+        {
+          "Name": "Guiana",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Guinea",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Guinea-Bissau",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Guyana",
+          "GMTDIF": "-03.00"
+        },
+        {
+          "Name": "Haiti",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Honduras",
+          "GMTDIF": "-06.00"
+        },
+        {
+          "Name": "Hungary",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Iceland",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "India",
+          "GMTDIF": "+05.30"
+        },
+        {
+          "Name": "Indonesia",
+          "GMTDIF": "+07.00"
+        },
+        {
+          "Name": "Iran",
+          "GMTDIF": "+03.30"
+        },
+        {
+          "Name": "Iraq",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Ireland",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Israel",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Italy",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Ivory Coast",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Jamaica",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Japan",
+          "GMTDIF": "+09.00"
+        },
+        {
+          "Name": "Jordan",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Kazakhstan",
+          "GMTDIF": "+05.00"
+        },
+        {
+          "Name": "Kenya",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Kiribati",
+          "GMTDIF": "+12.00"
+        },
+        {
+          "Name": "Kuwait",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Kyrgyzstan",
+          "GMTDIF": "+05.00"
+        },
+        {
+          "Name": "Laos",
+          "GMTDIF": "+07.00"
+        },
+        {
+          "Name": "Latvia",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Lebanon",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Lesotho",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Liberia",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Libya",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Liechtenstein",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Lithuania",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Macedonia",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Madeira",
+          "GMTDIF": "-01.00"
+        },
+        {
+          "Name": "Malaysia",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "Maldives",
+          "GMTDIF": "+05.00"
+        },
+        {
+          "Name": "Mali",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Malta",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Malwi",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Marshall Is.",
+          "GMTDIF": "+11.00"
+        },
+        {
+          "Name": "Martinique",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Mauritania",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Mauritius",
+          "GMTDIF": "+04.00"
+        },
+        {
+          "Name": "Mexico",
+          "GMTDIF": "-06.00"
+        },
+        {
+          "Name": "Moldova",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Mongolia",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "Montserrat",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Morocco",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Mozambique",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Myanmar",
+          "GMTDIF": "+06.00"
+        },
+        {
+          "Name": "Namibia",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Nepal",
+          "GMTDIF": "+05.30"
+        },
+        {
+          "Name": "Netherlands",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "New Caledonia",
+          "GMTDIF": "+11.00"
+        },
+        {
+          "Name": "New Zealand",
+          "GMTDIF": "+12.00"
+        },
+        {
+          "Name": "Nicaragua",
+          "GMTDIF": "-06.00"
+        },
+        {
+          "Name": "Niger",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Nigeria",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "North Korea",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "North MarianasCh",
+          "GMTDIF": "+10.00"
+        },
+        {
+          "Name": "Norway",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Oman",
+          "GMTDIF": "+04.00"
+        },
+        {
+          "Name": "Pakistan",
+          "GMTDIF": "+05.00"
+        },
+        {
+          "Name": "Panama",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Papua New Guinea",
+          "GMTDIF": "+10.00"
+        },
+        {
+          "Name": "Paraguay",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Peru",
+          "GMTDIF": "-05.00"
+        },
+        {
+          "Name": "Philippines",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "Poland",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Portugal",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Puerto Rico",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Romania",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Russia",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Rwanda",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Saint Lucia",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Samoa",
+          "GMTDIF": "-11.00"
+        },
+        {
+          "Name": "Sao Tome & E-Pri",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Saudi Arabia",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Senegal",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Seychelles",
+          "GMTDIF": "+04.00"
+        },
+        {
+          "Name": "Sierra Leone",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "Singapore",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "Slovenia",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Solomon Is.",
+          "GMTDIF": "+11.00"
+        },
+        {
+          "Name": "Somalia",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "South Africa",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "South Korea",
+          "GMTDIF": "+09.00"
+        },
+        {
+          "Name": "Spain",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Sri Lanka",
+          "GMTDIF": "+05.30"
+        },
+        {
+          "Name": "St. Kitts-Nevis",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "St. Vin. & Gren.",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Sudan",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Suriname",
+          "GMTDIF": "-03.00"
+        },
+        {
+          "Name": "Swaziland",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Sweden",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Switzerland",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Syria",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Taiwan",
+          "GMTDIF": "+08.00"
+        },
+        {
+          "Name": "Tajikistan",
+          "GMTDIF": "+04.00"
+        },
+        {
+          "Name": "Tanzania",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Thailand",
+          "GMTDIF": "+07.00"
+        },
+        {
+          "Name": "Togo",
+          "GMTDIF": "+00.00"
+        },
+        {
+          "Name": "Trinidad &Tobago",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Tunisia",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Turkey",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Turkmenistan",
+          "GMTDIF": "+04.00"
+        },
+        {
+          "Name": "Tuvalu",
+          "GMTDIF": "+12.00"
+        },
+        {
+          "Name": "U.A.E.",
+          "GMTDIF": "+04.00"
+        },
+        {
+          "Name": "U.K.",
+          "GMTDIF": "-00.00"
+        },
+        {
+          "Name": "U.S.A.",
+          "GMTDIF": "-06.00"
+        },
+        {
+          "Name": "Uganda",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Ukraine",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Uruguay",
+          "GMTDIF": "-03.00"
+        },
+        {
+          "Name": "Uzbekistan",
+          "GMTDIF": "+05.00"
+        },
+        {
+          "Name": "Venezuella",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "Vietnam",
+          "GMTDIF": "+07.00"
+        },
+        {
+          "Name": "Virgin Is. (UK)",
+          "GMTDIF": "-04.00"
+        },
+        {
+          "Name": "West Sahara",
+          "GMTDIF": "-01.00"
+        },
+        {
+          "Name": "Yemen North",
+          "GMTDIF": "+03.00"
+        },
+        {
+          "Name": "Yugoslavia",
+          "GMTDIF": "+01.00"
+        },
+        {
+          "Name": "Zaire",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Zambia",
+          "GMTDIF": "+02.00"
+        },
+        {
+          "Name": "Zimbabwe",
+          "GMTDIF": "+02.00"
+        }
+      ]
+    }
+  },
+  "ini_report_presets": {
+    "horomodes": {
+      "1": "Horoscope",
+      "2": "Marriage Match",
+      "3": "Muhurta",
+      "4": "Varshaphala"
+    },
+    "printmods_registry": [
+      {
+        "Name": "All Pages",
+        "File": "1All Pages.ini",
+        "HoroMode": "1"
+      },
+      {
+        "Name": "Charts",
+        "File": "1Charts.ini",
+        "HoroMode": "1"
+      },
+      {
+        "Name": "Kundlis",
+        "File": "1Kundlis.ini",
+        "HoroMode": "1"
+      },
+      {
+        "Name": "Module-1",
+        "File": "1Module-1.ini",
+        "HoroMode": "1"
+      },
+      {
+        "Name": "Predictions",
+        "File": "1Predictions.ini",
+        "HoroMode": "1"
+      },
+      {
+        "Name": "All Pages",
+        "File": "2All Pages.ini",
+        "HoroMode": "2"
+      },
+      {
+        "Name": "Koot Milan",
+        "File": "2Koot Milan.ini",
+        "HoroMode": "2"
+      },
+      {
+        "Name": "Koot Milan Analysis",
+        "File": "2Koot Milan Analysis.ini",
+        "HoroMode": "2"
+      },
+      {
+        "Name": "Kundli",
+        "File": "2Kundli.ini",
+        "HoroMode": "2"
+      },
+      {
+        "Name": "All",
+        "File": "3All.ini",
+        "HoroMode": "3"
+      },
+      {
+        "Name": "Analysis",
+        "File": "3Analysis.ini",
+        "HoroMode": "3"
+      },
+      {
+        "Name": "Cover Page",
+        "File": "3Cover Page.ini",
+        "HoroMode": "3"
+      },
+      {
+        "Name": "All Pages",
+        "File": "4All Pages.ini",
+        "HoroMode": "4"
+      },
+      {
+        "Name": "Kundli",
+        "File": "4Kundli.ini",
+        "HoroMode": "4"
+      },
+      {
+        "Name": "Predictions",
+        "File": "4Predictions.ini",
+        "HoroMode": "4"
+      }
+    ],
+    "ini_files": {
+      "1All Pages.ini": {
+        "section": "All Pages",
+        "flags": {
+          "Main": true,
+          "FrontPage": true,
+          "Kundlis": true,
+          "Janma": true,
+          "Page2": true,
+          "Page3": true,
+          "Page4": true,
+          "Page5": true,
+          "Dashas": true,
+          "Vimsot": true,
+          "Pratyantar": true,
+          "Tribhagi": true,
+          "Yogini": true,
+          "Charts": true,
+          "Upagraha": true,
+          "Sudarshan": true,
+          "Bhav": true,
+          "Conjunctions": true,
+          "Maitri": true,
+          "Bhinna1": true,
+          "Bhinna2": true,
+          "Ashtak": true,
+          "Karakas": true,
+          "Shani": true,
+          "Shadbala": true,
+          "Predictions": true,
+          "Conjunct": true,
+          "Gen": true,
+          "Yoga": true,
+          "KP": true,
+          "KPLONG": true,
+          "KPSIGN1": true,
+          "KPSIGN2": true,
+          "KPKUN": true,
+          "Jaimini": true,
+          "JMKUNDLIS": true,
+          "JMLAGNAS": true,
+          "JMSPHUTAS": true
+        }
+      },
+      "1Charts.ini": {
+        "section": "Charts",
+        "flags": {
+          "Main": false,
+          "FrontPage": true,
+          "Kundlis": true,
+          "Janma": true,
+          "Page2": true,
+          "Page3": true,
+          "Page4": true,
+          "Page5": true,
+          "Dashas": false,
+          "Vimsot": false,
+          "Pratyantar": false,
+          "Tribhagi": false,
+          "Yogini": false,
+          "Charts": true,
+          "Upagraha": true,
+          "Sudarshan": true,
+          "Bhav": true,
+          "Conjunctions": true,
+          "Maitri": true,
+          "Bhinna1": true,
+          "Bhinna2": true,
+          "Ashtak": true,
+          "Karakas": true,
+          "Shani": true,
+          "Shadbala": true,
+          "Predictions": false,
+          "Conjunct": false,
+          "Gen": false,
+          "Yoga": false,
+          "KP": false,
+          "KPLONG": false,
+          "KPSIGN1": false,
+          "KPSIGN2": false,
+          "KPKUN": false,
+          "Jaimini": false,
+          "JMKUNDLIS": false,
+          "JMLAGNAS": false,
+          "JMSPHUTAS": false,
+          "JMLAGNA": false,
+          "Grahafala": false,
+          "Bhavafala": false,
+          "Nakshatrafala": false
+        }
+      },
+      "1Kundlis.ini": {
+        "section": "Kundlis",
+        "flags": {
+          "Main": false,
+          "FrontPage": false,
+          "Kundlis": true,
+          "Janma": true,
+          "Page2": true,
+          "Page3": true,
+          "Page4": true,
+          "Page5": true,
+          "Dashas": false,
+          "Vimsot": false,
+          "Pratyantar": false,
+          "Tribhagi": false,
+          "Yogini": false,
+          "Charts": false,
+          "Upagraha": false,
+          "Sudarshan": false,
+          "Bhav": false,
+          "Conjunctions": false,
+          "Maitri": false,
+          "Bhinna1": false,
+          "Bhinna2": false,
+          "Ashtak": false,
+          "Karakas": false,
+          "Shani": false,
+          "Shadbala": false,
+          "Predictions": false,
+          "Conjunct": false,
+          "Gen": false,
+          "Yoga": false,
+          "KP": false,
+          "KPLONG": false,
+          "KPSIGN1": false,
+          "KPSIGN2": false,
+          "KPKUN": false,
+          "Jaimini": false,
+          "JMKUNDLIS": false,
+          "JMLAGNAS": false,
+          "JMSPHUTAS": false,
+          "JMLAGNA": false,
+          "Grahafala": false,
+          "Bhavafala": false,
+          "Nakshatrafala": false
+        }
+      },
+      "1Module-1.ini": {
+        "section": "Module-1",
+        "flags": {
+          "Main": true,
+          "FrontPage": true,
+          "Kundlis": false,
+          "Janma": false,
+          "Page2": false,
+          "Page3": false,
+          "Page4": false,
+          "Page5": false,
+          "Dashas": false,
+          "Vimsot": false,
+          "Pratyantar": false,
+          "Tribhagi": false,
+          "Yogini": false,
+          "Charts": true,
+          "Upagraha": true,
+          "Sudarshan": true,
+          "Bhav": true,
+          "Conjunctions": true,
+          "Maitri": true,
+          "Bhinna1": true,
+          "Bhinna2": true,
+          "Ashtak": true,
+          "Karakas": true,
+          "Shani": true,
+          "Shadbala": true,
+          "Predictions": true,
+          "Conjunct": true,
+          "Gen": true,
+          "Yoga": true,
+          "KP": true,
+          "KPLONG": true,
+          "KPSIGN1": true,
+          "KPSIGN2": true,
+          "KPKUN": true,
+          "Jaimini": true,
+          "JMKUNDLIS": true,
+          "JMLAGNAS": true,
+          "JMSPHUTAS": true,
+          "JMLAGNA": true,
+          "Grahafala": true,
+          "Bhavafala": true,
+          "Nakshatrafala": true
+        }
+      },
+      "1Predictions.ini": {
+        "section": "Predictions",
+        "flags": {
+          "Main": false,
+          "FrontPage": true,
+          "Kundlis": false,
+          "Janma": false,
+          "Page2": false,
+          "Page3": false,
+          "Page4": false,
+          "Page5": false,
+          "Dashas": false,
+          "Vimsot": false,
+          "Pratyantar": false,
+          "Tribhagi": false,
+          "Yogini": false,
+          "Charts": false,
+          "Upagraha": false,
+          "Sudarshan": false,
+          "Bhav": false,
+          "Conjunctions": false,
+          "Maitri": false,
+          "Bhinna1": false,
+          "Bhinna2": false,
+          "Ashtak": false,
+          "Karakas": false,
+          "Shani": false,
+          "Shadbala": false,
+          "Predictions": true,
+          "Conjunct": true,
+          "Gen": true,
+          "Yoga": true,
+          "KP": false,
+          "KPLONG": false,
+          "KPSIGN1": false,
+          "KPSIGN2": false,
+          "KPKUN": false,
+          "Jaimini": false,
+          "JMKUNDLIS": false,
+          "JMLAGNAS": false,
+          "JMSPHUTAS": false,
+          "JMLAGNA": false,
+          "Grahafala": true,
+          "Bhavafala": true,
+          "Nakshatrafala": true
+        }
+      },
+      "3All.ini": {
+        "section": "All",
+        "flags": {
+          "FrontPage": true,
+          "MuhuText": true
+        }
+      },
+      "3Analysis.ini": {
+        "section": "Analysis",
+        "flags": {
+          "Main": false,
+          "MuhuText": true,
+          "FrontPage": false
+        }
+      },
+      "3Cover Page.ini": {
+        "section": "Cover Page",
+        "flags": {
+          "Main": true,
+          "MuhuText": false
+        }
+      }
+    }
+  },
+  "prediction_key_taxonomy": {
+    "lag1_dat_tables": {
+      "ASP": 455,
+      "Bhava": 468,
+      "CNVT": 1519,
+      "DAILY": 420,
+      "FORTUNE": 204,
+      "MarMatch": 528,
+      "Muhu": 291,
+      "Nakshatra": 1300,
+      "Transits": 108,
+      "VPHALA": 273,
+      "Yogas": 592,
+      "YogName": 532
+    },
+    "kundli_def_mdb_tables": {
+      "Dictionary": {
+        "rows": 583,
+        "columns": [
+          "ID",
+          "ENG",
+          "HIN"
+        ]
+      },
+      "Match": {
+        "rows": 57,
+        "columns": [
+          "ID",
+          "ENG",
+          "HIN"
+        ],
+        "id_groups": [
+          "VARNA*",
+          "VASHYA*",
+          "tara/din*",
+          "YONI*",
+          "GRAHA_MAITRI*",
+          "GANA*",
+          "BHAKUT*",
+          "NADI*",
+          "SCO*",
+          "INBOY",
+          "INGIRL",
+          "MATCHGEN",
+          "PREFIX",
+          "BCG*/BFG*/BTG*"
+        ]
+      },
+      "Predictions": {
+        "rows": 306,
+        "columns": [
+          "ID",
+          "English",
+          "Hindi"
+        ],
+        "id_groups": [
+          "L1..L12",
+          "CHAN=1..12",
+          "RAVI/CHAN/MANG/BUDH/GURU/SUKR/SANI/RAHU/KETU/URAN/NEPT/PLUT + (1,2,6,8,S,T)",
+          "FA_*",
+          "FC_*"
+        ]
+      },
+      "Varshphal": {
+        "rows": 108,
+        "columns": [
+          "ID",
+          "English",
+          "Hindi"
+        ],
+        "id_range": "XBBA:..XJMA:"
+      }
+    }
+  }
+}

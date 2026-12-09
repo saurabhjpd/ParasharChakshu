@@ -1,0 +1,351 @@
+{
+  "audit": "ParasharChakshu Deep Expert Audit",
+  "date": "2026-12-08",
+  "note": "Fact keys NOT currently registered in `DEFAULT_REGISTRY` nor emitted by `extract_normalized_facts`. Each entry lists the missing key, type, dependencies, classical source, and priority. New computation in astrocore (NOT prose rules) is required before rules can reference them.",
+  "missing_fact_keys": [
+    {
+      "key": "graha.{pk}.dispositor_chain",
+      "type": "list",
+      "description": "Ordered dispositor chain until a cycle or terminal, e.g. [ME, VE, SU].",
+      "depends_on": ["graha.{pk}.sign", "graha.<disp>.sign"],
+      "source": "BPHS dispositor principle (house-lord judgement).",
+      "priority": "HIGH"
+    },
+    {
+      "key": "graha.{pk}.dispositor_chain_strength",
+      "type": "float",
+      "description": "0..1 strength of the full dispositor chain (weakest link = terminal dispositor dignity x shadbala ratio).",
+      "depends_on": ["graha.{pk}.dispositor_chain", "graha.{*}.dispositor_house", "graha.{*}.dispositor_dignity", "graha.{*}.shadbala.ratio"],
+      "source": "Classical dispositor-chain judgement; a strong dispositor strengthens the planet.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "graha.{pk}.dispositor_of_dispositor",
+      "type": "planet",
+      "description": "The dispositor of the planet's dispositor (2nd hop).",
+      "depends_on": ["graha.{pk}.dispositor"],
+      "source": "Classical multi-hop dispositor assessment.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "graha.{pk}.nakshatra_lord_chain",
+      "type": "list",
+      "description": "Nakshatra-lord chain (planet -> its nakshatra lord -> that lord's nakshatra lord ...).",
+      "depends_on": ["graha.{pk}.nakshatra_lord", "graha.<nak_lord>.nakshatra"],
+      "source": "Nakshatra-lord disposition used in timing and fructification.",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "graha.{pk}.graha_yuddha.penalty",
+      "type": "float",
+      "description": "0..1 delivery-capacity penalty when the planet lost a Graha Yuddha (planetary war, <=1 deg).",
+      "depends_on": ["graha.{pk}.in_graha_yuddha", "graha.{pk}.yuddha_result"],
+      "source": "BPHS Graha Yuddha; the defeated planet is weakened.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "graha.{pk}.graha_yuddha.winner_margin",
+      "type": "float",
+      "description": "0..1 margin of victory in the planetary war (longitude separation and brightness).",
+      "depends_on": ["graha.{pk}.in_graha_yuddha", "graha.{pk}.separation_deg"],
+      "source": "BPHS Graha Yuddha victory rules.",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "graha.{pk}.combust.is_deep",
+      "type": "bool",
+      "description": "True when combustion severity_class is DEEP (>=0.65); planet essentially crippled.",
+      "depends_on": ["graha.{pk}.combust.severity_class"],
+      "source": "BPHS combustion orbs; deep combustion distinct from mild.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "bhava.{h}.drishti_strength",
+      "type": "float",
+      "description": "0..1 total Graha Drishti received by the Bhava Madhya of house h.",
+      "depends_on": ["bhava.{h}.madhya_lon", "graha.{*}.house_whole", "graha.{*}.longitude"],
+      "source": "Classical Bhava Bala / aspects on the bhava madhya.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "bhava.{h}.drishti_benefic",
+      "type": "float",
+      "description": "0..1 benefic Graha Drishti received by Bhava Madhya h.",
+      "depends_on": ["bhava.{h}.madhya_lon", "graha.{benefic}.house_whole"],
+      "source": "Classical Bhava Bala.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "bhava.{h}.drishti_malefic",
+      "type": "float",
+      "description": "0..1 malefic Graha Drishti received by Bhava Madhya h.",
+      "depends_on": ["bhava.{h}.madhya_lon", "graha.{malefic}.house_whole"],
+      "source": "Classical Bhava Bala.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "bhava.{h}.bala_sthana",
+      "type": "float",
+      "description": "Sthana Bala component of classical Bhava Bala for house h.",
+      "depends_on": ["house.{h}.lord", "graha.{lord}.dignity", "graha.{lord}.shadbala.ratio"],
+      "source": "BPHS Bhava Bala (six-fold strength).",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "bhava.{h}.bala_dig",
+      "type": "float",
+      "description": "Dig Bala component of classical Bhava Bala for house h.",
+      "depends_on": ["bhava.{h}.madhya_lon", "graha.{*}.longitude"],
+      "source": "BPHS Bhava Bala.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "bhava.{h}.bala_drik",
+      "type": "float",
+      "description": "Drik Bala (aspect) component of classical Bhava Bala for house h.",
+      "depends_on": ["bhava.{h}.drishti_benefic", "bhava.{h}.drishti_malefic"],
+      "source": "BPHS Bhava Bala.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "bhava.{h}.madhya_lon",
+      "type": "float",
+      "description": "Bhava Madhya (centre) longitude of house h from the selected Chalit system.",
+      "depends_on": ["lagna.ascendant_lon", "mc", "bhava_system"],
+      "source": "Bhava Chalit computation (Sripati/Equal/Placidus).",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "bhava.{h}.cusp_deg",
+      "type": "float",
+      "description": "Degree of the house cusp (sandhi) for house h; cusp-sensitive judgements and birth-time reliability.",
+      "depends_on": ["bhava.{h}.madhya_lon", "bhava.{h-1}.madhya_lon"],
+      "source": "Bhava Chalit sandhis.",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "bhava.{h}.natural_karaka",
+      "type": "planet",
+      "description": "Natural karaka planet of house h (e.g., 1=SU, 4=MO, 7=VE, 10=SU/SA).",
+      "depends_on": [],
+      "source": "BPHS natural significators of houses.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "bhava.{h}.karaka_condition",
+      "type": "str",
+      "description": "Condition of the natural karaka: STRONG/AFFLICTED/COMBUST/DEBILITATED/NEUTRAL.",
+      "depends_on": ["bhava.{h}.natural_karaka", "graha.{karaka}.*"],
+      "source": "Bhava-karaka concordance principle.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "house.{h}.lord_dispositor_house",
+      "type": "house",
+      "description": "House containing the dispositor of the lord of house h.",
+      "depends_on": ["house.{h}.lord", "graha.{lord}.dispositor_house"],
+      "source": "Dispositor of bhavesh in house judgement.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "house.{h}.lord_nakshatra_lord_house",
+      "type": "house",
+      "description": "House containing the nakshatra-lord of the lord of house h.",
+      "depends_on": ["house.{h}.lord", "graha.{lord}.nakshatra_lord_house"],
+      "source": "Nakshatra-lord of bhavesh in house judgement.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "varga_strength.d60.graha.{pk}",
+      "type": "float",
+      "description": "D60 (Shashtiamsa) dignity score for planet pk.",
+      "depends_on": ["graha.{pk}.longitude", "lagna.ascendant_lon"],
+      "source": "Shodashavarga D60; birth-time sensitive.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "varga_strength.d2.graha.{pk}",
+      "type": "float",
+      "description": "D2 (Hora) dignity score for planet pk.",
+      "depends_on": ["graha.{pk}.longitude", "lagna.ascendant_lon"],
+      "source": "Shodashavarga D2 (wealth).",
+      "priority": "HIGH"
+    },
+    {
+      "key": "varga_strength.d4.graha.{pk}",
+      "type": "float",
+      "description": "D4 (Chaturthamsa) dignity score for planet pk.",
+      "depends_on": ["graha.{pk}.longitude", "lagna.ascendant_lon"],
+      "source": "Shodashavarga D4 (property/fortune).",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "varga_strength.d7.graha.{pk}",
+      "type": "float",
+      "description": "D7 (Saptamsa) dignity score for planet pk.",
+      "depends_on": ["graha.{pk}.longitude", "lagna.ascendant_lon"],
+      "source": "Shodashavarga D7 (children/creativity).",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "varga_strength.d12.graha.{pk}",
+      "type": "float",
+      "description": "D12 (Dwadasamsa) dignity score for planet pk.",
+      "depends_on": ["graha.{pk}.longitude", "lagna.ascendant_lon"],
+      "source": "Shodashavarga D12 (parents/ancestry).",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "varga_strength.d3.graha.{pk}",
+      "type": "float",
+      "description": "D3 (Drekkana) dignity score for planet pk.",
+      "depends_on": ["graha.{pk}.longitude", "lagna.ascendant_lon"],
+      "source": "Shodashavarga D3 (siblings/courage).",
+      "priority": "LOW"
+    },
+    {
+      "key": "varga.vimshopaka.{pk}",
+      "type": "float",
+      "description": "0..1 Vimshopaka strength for planet pk across the relevant vargas.",
+      "depends_on": ["varga_strength.d{div}.graha.{pk} for div in (2,3,4,7,9,10,12,24,30,60)"],
+      "source": "BPHS Vimshopaka (20-point dignity scheme).",
+      "priority": "HIGH"
+    },
+    {
+      "key": "graha.{pk}.vargottama_sign",
+      "type": "sign",
+      "description": "The sign in which the planet is vargottama (D1 sign == D9 sign).",
+      "depends_on": ["graha.{pk}.sign", "graha.{pk}.d9_sign"],
+      "source": "Vargottama qualification.",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "dasha.ashtottari.prerequisite_detail",
+      "type": "str",
+      "description": "Reason Ashtottari is or is not applicable.",
+      "depends_on": ["dasha.ashtottari.applicable", "graha.ra.house_whole", "lagna.sign"],
+      "source": "BPHS Ch. 46 Dasha applicability conditions.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "dasha.yogini.applicable",
+      "type": "bool",
+      "description": "Whether Yogini Dasha prerequisites are met.",
+      "depends_on": [],
+      "source": "Classical Yogini Dasha applicability.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "dasha.chara.applicable",
+      "type": "bool",
+      "description": "Whether Chara Dasha prerequisites are met (Jaimini).",
+      "depends_on": [],
+      "source": "Jaimini Upadesha Sutras Chara Dasha applicability.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "dasha.md.{pk}.owns_maraka",
+      "type": "bool",
+      "description": "True if the Mahadasha lord owns a maraka house (2 or 7) for the lagna.",
+      "depends_on": ["lagna.sign", "graha.{pk}.houses_owned"],
+      "source": "Laghu Parashari maraka lordship.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "dasha.md.{pk}.owns_badhaka",
+      "type": "bool",
+      "description": "True if the Mahadasha lord owns the badhaka house for the lagna.",
+      "depends_on": ["lagna.sign", "graha.{pk}.houses_owned", "lagna.badhaka_lord"],
+      "source": "Badhakesh principle.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "dasha.md.{pk}.dusthana_houses",
+      "type": "list",
+      "description": "List of dusthana houses (6/8/12) owned by the Mahadasha lord.",
+      "depends_on": ["graha.{pk}.houses_owned"],
+      "source": "Dusthana lordship modifies dasha results.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "dasha.md.{pk}.trikona_kendra_houses",
+      "type": "list",
+      "description": "List of kendra/trikona houses owned by the Mahadasha lord.",
+      "depends_on": ["graha.{pk}.houses_owned"],
+      "source": "Kendra-trikona ownership supports dasha results.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "dasha.md_ad.{p1}.{p2}.sambandha_type",
+      "type": "str",
+      "description": "Type of link between MD and AD lord: CONJUNCTION, ASPECT_7, ASPECT_4_8, ASPECT_5_9, ASPECT_3_10, NONE.",
+      "depends_on": ["period.md.planet", "period.ad.planet", "graha.{p1}.house_whole", "graha.{p2}.house_whole"],
+      "source": "Laghu Parashari sambandha in dasha.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "gochara.transit.{pk}.over_natal.{npk}.aspect",
+      "type": "float",
+      "description": "Graha Drishti strength of transiting planet pk over natal planet npk.",
+      "depends_on": ["transit.{pk}.sign", "graha.{npk}.sign", "transit.{pk}.longitude"],
+      "source": "Transit over natal planets (Gochara).",
+      "priority": "HIGH"
+    },
+    {
+      "key": "gochara.transit.{pk}.over_natal_lord.{h}",
+      "type": "float",
+      "description": "Graha Drishti strength of transiting planet pk over the lord of house h.",
+      "depends_on": ["transit.{pk}.sign", "house.{h}.lord", "graha.{lord}.sign"],
+      "source": "Transit over house lords.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "gochara.double_transit.ju_sa.trigger",
+      "type": "bool",
+      "description": "True when Jupiter and Saturn jointly contact/aspect the same relevant house.",
+      "depends_on": ["transit.JU.sign", "transit.SA.sign", "house.{h}.sign"],
+      "source": "Double Transit (Jupiter+Saturn) timing principle.",
+      "priority": "CRITICAL"
+    },
+    {
+      "key": "jaimini.sthira_karakas",
+      "type": "dict",
+      "description": "Sthira (fixed) karaka assignments distinct from Chara karakas.",
+      "depends_on": [],
+      "source": "Jaimini Sthira vs Chara karaka distinction.",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "upapada.second_afflicted",
+      "type": "bool",
+      "description": "True if the 2nd house from Upapada Lagna is afflicted.",
+      "depends_on": ["jaimini.ul.sign", "graha.{*}.house_whole"],
+      "source": "Jaimini Upapada 2nd house for marriage quality.",
+      "priority": "HIGH"
+    },
+    {
+      "key": "arudha.{pada}.sign",
+      "type": "sign",
+      "description": "Sign of Arudha Pada p (A1..A12); A1 already exists as jaimini.al.sign.",
+      "depends_on": ["house.{pada}.lord", "graha.{lord}.house_whole"],
+      "source": "Jaimini Arudha Padas.",
+      "priority": "MEDIUM"
+    },
+    {
+      "key": "sensitive.mrityu_bhaga_degree.{pk}",
+      "type": "float",
+      "description": "Exact Mrityu Bhaga degree proximity for planet pk.",
+      "depends_on": ["graha.{pk}.longitude"],
+      "source": "Mrityu Bhaga sensitive points.",
+      "priority": "LOW"
+    },
+    {
+      "key": "nativity.promise_ceiling",
+      "type": "float",
+      "description": "0..1 ceiling on what transit can deliver; caps activation_score.",
+      "depends_on": ["domain.*.natal_promise_score"],
+      "source": "Laghu Parashari: transit cannot deliver what natal promise + dasha do not permit.",
+      "priority": "CRITICAL"
+    }
+  ]
+}
