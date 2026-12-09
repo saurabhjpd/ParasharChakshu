@@ -149,9 +149,11 @@ def rank_statements(
         e_weight = 0.70 + 0.15 * min(f_count - 1, 2)
 
         dom = str(item.get("domain", "general"))
-        if primary_domain and dom == primary_domain:
-            d_prio = "PRIMARY"
-        elif dom in ("career", "relationships", "education", "wealth"):
+        if (
+            primary_domain
+            and dom == primary_domain
+            or dom in ("career", "relationships", "education", "wealth")
+        ):
             d_prio = "PRIMARY"
         elif dom == "general":
             d_prio = "BACKGROUND"

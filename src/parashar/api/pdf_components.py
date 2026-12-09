@@ -201,10 +201,14 @@ def render_sav_chart(
 
     bars: list[str] = [
         f'<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg">',
-        f'<line x1="{pad_l}" y1="{ref_y_svg:.1f}" x2="{w - 8}" y2="{ref_y_svg:.1f}" '
-        f'stroke="{PALETTE["gold"]}" stroke-width="1.2" stroke-dasharray="4,3"/>',
-        f'<text x="4" y="{ref_y_svg + 3:.1f}" font-size="8" fill="{PALETTE["gold"]}" font-weight="bold">'
-        f"{fmt_digits(28, dev)}</text>",
+        (
+            f'<line x1="{pad_l}" y1="{ref_y_svg:.1f}" x2="{w - 8}" y2="{ref_y_svg:.1f}" '
+            f'stroke="{PALETTE["gold"]}" stroke-width="1.2" stroke-dasharray="4,3"/>'
+        ),
+        (
+            f'<text x="4" y="{ref_y_svg + 3:.1f}" font-size="8" fill="{PALETTE["gold"]}" font-weight="bold">'
+            f"{fmt_digits(28, dev)}</text>"
+        ),
     ]
     _ = ref_y
     for idx in range(12):

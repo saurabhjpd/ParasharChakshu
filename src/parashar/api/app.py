@@ -46,7 +46,9 @@ from parashar.astrocore.matching import ashta_koota, dasha_koota
 from parashar.astrocore.muhurta import full_muhurta, samskara_muhurta_scan, vrat_calendar
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
+from parashar.astrocore.prasna import evaluate_prasna
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
+from parashar.astrocore.safety import detect_distress, safety_brief
 from parashar.astrocore.sensitivity import analyze_uncertainty, calculate_stability
 from parashar.astrocore.strength import (
     GRAHAS_7,
@@ -58,7 +60,6 @@ from parashar.astrocore.strength import (
     shadbala_summary,
     shodhana_and_pinda,
 )
-from parashar.astrocore.prasna import evaluate_prasna
 from parashar.astrocore.sukshma import (
     balarishta_check,
     nakshatra_metadata,
@@ -81,12 +82,6 @@ from parashar.astrocore.varshaphal import (
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.decision_intelligence import ConversationManager, investigate_question
-from parashar.services.auth import AuthError, resolve_actor
-from parashar.services.platform import (
-    AccessDeniedError,
-    PlatformService,
-    ShareExpiredOrRevokedError,
-)
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
@@ -99,6 +94,12 @@ from parashar.knowledge.corpus import (
 from parashar.knowledge.engine import evaluate
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
 from parashar.knowledge.specialist_engine import load_specialist_bank
+from parashar.services.auth import AuthError, resolve_actor
+from parashar.services.platform import (
+    AccessDeniedError,
+    PlatformService,
+    ShareExpiredOrRevokedError,
+)
 from parashar.timeephem.ephemeris import (
     EphemerisRangeError,
     SkyfieldEphemeris,
@@ -840,7 +841,7 @@ def create_app(
     @app.post("/v1/kundali/predict")
     def predict(
         req: BirthRequest,
-        as_of_utc: datetime | None = Query(default=None),
+        as_of_utc: datetime | None = Query(default=None),  # noqa: B008
         birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
     ) -> dict[str, Any]:
         k = run(req)
@@ -883,6 +884,8 @@ def create_app(
 
     @app.post("/v1/kundali/ask")
     def ask_question_endpoint(req: AskRequest) -> dict[str, Any]:
+        if detect_distress(req.question):
+            return safety_brief(req.lang)
         k = run(req)
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
         try:
@@ -960,7 +963,7 @@ def create_app(
         def worker() -> None:
             try:
                 jobs[job_id] = {"status": "DONE", "result": _run_forecast(req)}
-            except Exception as exc:  # pragma: no cover
+            except Exception as exc:  # noqa: BLE001  # pragma: no cover
                 jobs[job_id] = {"status": "FAILED", "error": str(exc)}
 
         bg.add_task(worker)
@@ -1284,6 +1287,8 @@ def create_app(
 
     @app.post("/v1/decision/investigate")
     def decision_investigate(req: AskRequest) -> dict[str, Any]:
+        if detect_distress(req.question):
+            return safety_brief(req.lang)
         k, pred, stab, yearly, ranked = _prepare_decision_inputs(
             req, req.question, req.birth_time_interval_minutes
         )

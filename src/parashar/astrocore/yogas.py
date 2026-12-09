@@ -19,6 +19,18 @@ _WAR_BODIES = ("MA", "ME", "JU", "VE", "SA")
 _KARAKA_NAMES = ("AK", "AmK", "BK", "MK", "PK", "GK", "DK")
 
 
+def _exchange(pmap: dict[str, dict[str, Any]], a: str, b: str) -> bool:
+    """Parivartana between two grahas: each occupies the other's sign."""
+    return SIGN_LORD[int(pmap[a]["sign"]) - 1] == b and SIGN_LORD[int(pmap[b]["sign"]) - 1] == a
+
+
+def _jupiter_supportive(pmap: dict[str, dict[str, Any]]) -> bool:
+    """Jupiter is strong by dignity, or friendly to its sign lord (Maitri from the relation pass)."""
+    return pmap["JU"]["dignity"] in ("EXALTED", "OWN", "MOOLATRIKONA") or pmap["JU"].get(
+        "relation_to_sign_lord"
+    ) in ("ADHI_MITRA", "MITRA")
+
+
 def _kemadruma_cancelled(pmap: dict[str, dict[str, Any]]) -> bool:
     """Kemadruma is cancelled when a non-luminary is in a kendra from the Lagna or the Moon (AG-05)."""
     mo_s = int(pmap["MO"]["sign"])
@@ -49,6 +61,10 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
         yogas.append(
             {
                 "id": "GAJAKESARI",
+                "qualified": not any(
+                    pmap[x]["dignity"] == "DEBILITATED" or pmap[x].get("combust", False)
+                    for x in ("JU", "MO")
+                ),
                 "name": {"en": "Gajakesari Yoga", "hi": "गजकेसरी योग"},
                 "planets": ["JU", "MO"],
             }
@@ -75,10 +91,14 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
     # 4. Raja Yoga (Kendra + Trikona lord conjunction)
     for k in sorted(kendra_lords):
         for t in sorted(trikona_lords):
-            if k != t and pmap[k]["sign"] == pmap[t]["sign"]:
+            if k != t and (pmap[k]["sign"] == pmap[t]["sign"] or _exchange(pmap, k, t)):
                 yogas.append(
                     {
                         "id": f"RAJA_{k}_{t}",
+                        "formation": "CONJUNCTION"
+                        if pmap[k]["sign"] == pmap[t]["sign"]
+                        else "EXCHANGE",
+                        "yogakaraka": k in trikona_lords or t in kendra_lords,
                         "name": {"en": "Raja Yoga", "hi": "राज योग"},
                         "planets": [k, t],
                     }
@@ -119,7 +139,14 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
             for helper in (disp, ex_lord):
                 h_asc = pmap[helper]["house_whole"]
                 h_mo = whole_sign_house(pmap[helper]["sign"], pmap["MO"]["sign"])
-                if h_asc in (1, 4, 7, 10) or h_mo in (1, 4, 7, 10):
+                if (
+                    (
+                        p["house_whole"] in (1, 4, 7, 10)
+                        or whole_sign_house(p["sign"], pmap["MO"]["sign"]) in (1, 4, 7, 10)
+                    )
+                    or h_asc in (1, 4, 7, 10)
+                    or h_mo in (1, 4, 7, 10)
+                ):
                     yogas.append(
                         {
                             "id": f"NEECHA_BHANGA_{pid}",
@@ -209,9 +236,9 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
                 "planets": list(benefics),
             }
         )
-    if all(int(pmap[p]["house_whole"]) in (1, 2, 4, 5, 7, 9, 10) for p in benefics) and pmap["JU"][
-        "dignity"
-    ] in ("EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"):
+    if all(
+        int(pmap[p]["house_whole"]) in (1, 2, 4, 5, 7, 9, 10) for p in benefics
+    ) and _jupiter_supportive(pmap):
         yogas.append(
             {
                 "id": "SARASWATI",
@@ -225,6 +252,8 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
         yogas.append(
             {
                 "id": "LAKSHMI",
+                "qualified": pmap[lords[1]]["dignity"] in ("EXALTED", "OWN", "MOOLATRIKONA")
+                or pmap[lords[1]]["house_whole"] in (1, 4, 5, 7, 9, 10),
                 "name": {"en": "Lakshmi Yoga", "hi": "लक्ष्मी योग"},
                 "planets": [lords[9]],
             }

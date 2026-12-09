@@ -276,12 +276,14 @@ def _build_html(
     eff = ext.get("eff_scores") or {}
 
     t_pos_rows = [
-        f"<tr><td><strong>{'लग्न' if hi else 'Lagna'}</strong></td>"
-        f"<td>{fmt_digits(f'{float(lagna["longitude"]):.3f}°', dev)}</td>"
-        f"<td>{escape(sign_name(asc_sign, lang))}</td>"
-        f"<td>{fmt_digits(lagna['degree'], dev)}</td>"
-        f"<td>{escape(NAKSHATRAS[int(lagna['nakshatra']) - 1][1 if hi else 0])} ({fmt_digits(lagna['pada'], dev)})</td>"
-        f"<td>{fmt_digits('1 / 1', dev)}</td><td>—</td></tr>"
+        (
+            f"<tr><td><strong>{'लग्न' if hi else 'Lagna'}</strong></td>"
+            f"<td>{fmt_digits(f'{float(lagna["longitude"]):.3f}°', dev)}</td>"
+            f"<td>{escape(sign_name(asc_sign, lang))}</td>"
+            f"<td>{fmt_digits(lagna['degree'], dev)}</td>"
+            f"<td>{escape(NAKSHATRAS[int(lagna['nakshatra']) - 1][1 if hi else 0])} ({fmt_digits(lagna['pada'], dev)})</td>"
+            f"<td>{fmt_digits('1 / 1', dev)}</td><td>—</td></tr>"
+        )
     ]
     t_cond_rows: list[str] = []
     t_own_rows: list[str] = []
@@ -834,7 +836,7 @@ def render_kundali_pdf(
     extended_data: dict[str, Any] | None = None,
 ) -> bytes:
     """Render an information-dense research-dossier PDF via WeasyPrint."""
-    from weasyprint import HTML  # type: ignore[import-not-found]
+    from weasyprint import HTML
 
     html = _build_html(
         data,

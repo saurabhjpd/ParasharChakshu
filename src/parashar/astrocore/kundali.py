@@ -216,6 +216,8 @@ def compute_kundali(
                 "bhadra_nivas_table": "AG-09_REGISTER",
                 "d45_start_rule": "ASSUMED_UNVALIDATED",
                 "rahu_ketu_dignity": "NOT_MARKED",
+                "rahu_ketu_special_aspects": "NOT_VERIFIED",
+                "paksha_used_in_evidence": True,
             },
         },
         "versions": {

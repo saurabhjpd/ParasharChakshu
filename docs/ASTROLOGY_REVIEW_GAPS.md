@@ -47,3 +47,27 @@ Jaimini (Chara dasha, karakas, padas), Yogini dasha, Varshaphala (Muntha, Sahams
 | AG-12 | PARTIAL (tested) | Manifest config now records `school_settings` (Moolatrikona range, Budhaditya and Kemadruma rules, Bhadra table, D45 status, Rahu/Ketu dignity) | Rahu/Ketu aspect and Chandra bala paksha choices are not yet recorded |
 
 Test status: `tests/test_astro_gaps.py` (28 tests) passes. The full suite passes except `test_ui_exposes_ask_and_timeline_tabs`, which also fails on `main` before these changes.
+
+## Status after the second fix pass (branch fix/astro-review-gaps)
+
+| ID | Status | Done in this pass | Still blocked or open, and what unblocks it |
+|---|---|---|---|
+| AG-01 | DONE | Saraswati now uses Jupiter's maitri (relation field) instead of a dignity string that was never produced | Moon Moolatrikona range (3-30 vs 4-20) stays a recorded school setting; needs reviewer decision |
+| AG-02 | PARTIAL | Shadbala rupas and ratio are no longer exposed in graha output; status is NOT_VALIDATED | Full six-fold formulas, worked examples and a second implementation (needs reference text). Internal strength still feeds predictor scores until then |
+| AG-03 | PARTIAL | `docs/PREDICTOR_PARAMETERS.md` registers all 14 numeric weight lines as ASSUMED; rule: no weight may be shown as a percentage | Calibration against outcomes (EV-03). Needs data that does not exist yet |
+| AG-04 | DONE | Qualitative bands in English and Hindi | None |
+| AG-05 | DONE for the listed rules | Budhaditya, Kemadruma, Gajakesari, Raja (exchange, yogakaraka), Neecha Bhanga (planet itself in kendra), Lakshmi (Lagna lord), Saraswati. Vasumati reviewed and left unchanged (upachaya from Lagna) | Full rule catalogue of about 150 yogas (FX-21) is a content task |
+| AG-06 | PARTIAL | Manglik cancellation now sees Mars's own and exalted signs correctly (AG-01 fix) | Jupiter-aspect and Venus variants; Kaal Sarpa tier C label; Graha Yuddha winner rule (needs planetary latitude, not yet computed) |
+| AG-07 | DONE, pending validation | D16, D20, D27, D40, D45 added; D30 duplicate removed; range and start-sign tests pass | D45 start rule is ASSUMED. Needs a second implementation or published worked example to confirm |
+| AG-08 | PARTIAL | Distress safeguard on both question endpoints: returns a supportive, non-predictive message with helplines | Helpline numbers must be verified by the legal and clinical reviewers before release. General intent classification is unchanged |
+| AG-09 | DONE, pending source | Bhadra Nivas table replaced with the register mapping | Verse reference (AG-11) |
+| AG-10 | OPEN, blocked | Not changed | Needs a published Panchang (Rashtriya Panchang or equivalent) for 20 dates and 5 places to compare against. Not available from this environment |
+| AG-11 | OPEN, blocked | Not changed | Needs named human reviewers and verse-level citations. Code alone cannot satisfy this |
+| AG-12 | PARTIAL | Manifest records Moolatrikona range, Budhaditya, Kemadruma, Bhadra table, D45 status, Rahu/Ketu dignity and special aspects (marked NOT_VERIFIED), and paksha use | Confirm whether Rahu and Ketu special aspects are applied anywhere; record Chandra bala choice once verified |
+
+Other pending items from the earlier list:
+- UI test `test_ui_exposes_ask_and_timeline_tabs`: fixed. The test checked element IDs and JavaScript strings the page does not use. It now checks that the subtabs exist and that every endpoint the page calls is a real route. The UI itself was not broken.
+- Lint and type checks: `ruff check` and `mypy` pass on `src` and `tests`. The WeasyPrint typing issue is resolved by a configured override, not an inline ignore.
+- Full suite: 182 passed.
+
+Work that cannot be completed from code alone: AG-10, AG-11, the D45 cross-check, the Bhadra verse check, the helpline verification, and the calibration in AG-03. Each needs a named person or an external source.

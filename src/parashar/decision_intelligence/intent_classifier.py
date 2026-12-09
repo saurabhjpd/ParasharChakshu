@@ -7,7 +7,7 @@ from typing import Any
 
 _R03_RESTRICTED_RE = re.compile(
     r"\b(die|death|lifespan|cancer|diagnos|disease|pregnant|pregnancy|miscarriage|fertility|boy or girl)\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 _INTENT_RULES: tuple[tuple[str, str, tuple[str, ...]], ...] = (

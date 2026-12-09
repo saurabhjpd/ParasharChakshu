@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from parashar.api.app import create_app
 from parashar.astrocore.jaimini import argala_analysis, rashi_drishti
 from parashar.astrocore.matching import ashta_koota, dasha_koota
-from parashar.astrocore.strength import kakshya_for, shodhana_and_pinda, ashtakavarga
+from parashar.astrocore.strength import ashtakavarga, kakshya_for, shodhana_and_pinda
 from parashar.timeephem.ephemeris import SkyfieldEphemeris
 
 BODY_A = {

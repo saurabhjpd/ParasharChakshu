@@ -171,9 +171,9 @@ def functional_nature(lagna_sign: int) -> dict[str, dict[str, Any]]:
             role = "YOGAKARAKA"
         elif has_trikona and not any(h in (6, 8, 12) for h in hs):
             role = "BENEFIC"
-        elif any(h in (6, 8, 12) for h in hs) and not has_trikona:
-            role = "MALEFIC"
-        elif has_dusthana and not has_trikona:
+        elif (
+            any(h in (6, 8, 12) for h in hs) and not has_trikona or has_dusthana and not has_trikona
+        ):
             role = "MALEFIC"
         else:
             role = "NEUTRAL"

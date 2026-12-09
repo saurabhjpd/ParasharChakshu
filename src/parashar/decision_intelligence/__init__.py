@@ -6,8 +6,8 @@ from parashar.decision_intelligence.evidence_planner import plan_evidence
 from parashar.decision_intelligence.intent_classifier import classify_intent
 
 __all__ = [
-    "classify_intent",
-    "plan_evidence",
-    "investigate_question",
     "ConversationManager",
+    "classify_intent",
+    "investigate_question",
+    "plan_evidence",
 ]
