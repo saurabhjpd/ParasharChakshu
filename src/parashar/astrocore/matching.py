@@ -6,7 +6,8 @@ from typing import Any
 
 from parashar.astrocore.avakhada import vashya
 from parashar.astrocore.positions import classify
-from parashar.astrocore.strength import panchadha_maitri
+from parashar.astrocore.source2_tables import YONI_ANIMALS, YONI_MATRIX_14X14
+from parashar.astrocore.strength import _NATURAL_ENEMIES, _NATURAL_FRIENDS
 from parashar.contracts.panchang import GANA, NADI, SIGN_LORD, VARNA, YONI
 
 _VARNA_RANK = {"Shudra": 1, "Vaishya": 2, "Kshatriya": 3, "Brahmin": 4}
@@ -53,15 +54,33 @@ def ashta_koota(
     tara_pts = 3.0 if tara_diff in (1, 3, 5, 7, 8) else 1.5
 
     b_yoni, g_yoni = YONI[bp.nakshatra - 1], YONI[gp.nakshatra - 1]
-    yoni_pts = 4.0 if b_yoni == g_yoni else 2.0
+    yoni_pts = float(YONI_MATRIX_14X14[YONI_ANIMALS.index(b_yoni)][YONI_ANIMALS.index(g_yoni)])
 
     b_lord, g_lord = SIGN_LORD[bp.sign - 1], SIGN_LORD[gp.sign - 1]
-    maitri = panchadha_maitri({p: 1 for p in ("SU", "MO", "MA", "ME", "JU", "VE", "SA")})
     if b_lord == g_lord:
         maitri_pts = 5.0
     else:
-        rel = maitri[b_lord][g_lord]
-        maitri_pts = {"ADHI_MITRA": 5.0, "MITRA": 4.0, "SAMA": 3.0}.get(rel, 1.0)
+        r_bg = (
+            1
+            if g_lord in _NATURAL_FRIENDS[b_lord]
+            else (-1 if g_lord in _NATURAL_ENEMIES[b_lord] else 0)
+        )
+        r_gb = (
+            1
+            if b_lord in _NATURAL_FRIENDS[g_lord]
+            else (-1 if b_lord in _NATURAL_ENEMIES[g_lord] else 0)
+        )
+        maitri_pts = {
+            (1, 1): 5.0,
+            (1, 0): 4.0,
+            (0, 1): 4.0,
+            (0, 0): 3.0,
+            (1, -1): 1.0,
+            (-1, 1): 1.0,
+            (0, -1): 0.5,
+            (-1, 0): 0.5,
+            (-1, -1): 0.0,
+        }[(r_bg, r_gb)]
 
     gana_pts = float(_GANA_SCORE[(GANA[bp.nakshatra - 1], GANA[gp.nakshatra - 1])])
 

@@ -5,11 +5,98 @@ from __future__ import annotations
 from typing import Any
 
 from parashar.astrocore.forecast import jd_to_utc
+from parashar.astrocore.source2_tables import SAHAM_CATALOG
 from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.contracts.zodiac import DASHA_ORDER, DASHA_YEARS
 
 _TAJIKA_ORBS = {"SU": 15.0, "MO": 12.0, "MA": 8.0, "ME": 7.0, "JU": 9.0, "VE": 7.0, "SA": 9.0}
+
+# Classical Tajika Neelakanthi Saham formulas: (day_A, day_B, base_or_None_for_ASC, flip_at_night)
+# House cusp offsets use whole-sign cusp (varsha_lagna + h - 1) * 30 or planet longitudes.
+_SAHAM_FORMULAS: dict[str, tuple[str, str, str, bool]] = {
+    "Punya": ("MO", "SU", "ASC", True),
+    "Vidya": ("SU", "MO", "ASC", True),
+    "Yashas": ("JU", "Punya", "ASC", True),
+    "Mitra": ("JU", "Punya", "VE", True),
+    "Mahatmya": ("Punya", "MA", "ASC", True),
+    "Asha": ("SA", "MA", "ASC", True),
+    "Samarthya": ("MA", "H1_LORD", "ASC", False),
+    "Bhratri": ("JU", "SA", "ASC", False),
+    "Gaurava": ("JU", "MO", "SU", True),
+    "Pitri": ("SA", "SU", "ASC", True),
+    "Raja": ("SA", "SU", "ASC", True),
+    "Matri": ("MO", "VE", "ASC", True),
+    "Apatya": ("JU", "MO", "ASC", True),
+    "Jeeva": ("SA", "JU", "ASC", True),
+    "Karma": ("MA", "ME", "ASC", True),
+    "Roga": ("ASC", "MO", "ASC", False),
+    "Kali": ("MA", "SA", "ASC", False),
+    "Shastra": ("JU", "SA", "ME", True),
+    "Bandhu": ("ME", "MO", "ASC", True),
+    "Mrityu": ("H8", "MO", "ASC", False),
+    "Paradesha": ("H9_LORD", "H9", "ASC", False),
+    "Artha": ("H2_LORD", "H2", "ASC", False),
+    "Paradara": ("VE", "SU", "ASC", True),
+    "Vanik": ("MO", "ME", "ASC", False),
+    "Karyasiddhi": ("SA", "SU", "H1_LORD", True),
+    "Vivaha": ("VE", "SA", "ASC", False),
+    "Santapa": ("SA", "MO", "H6", True),
+    "Shraddha": ("VE", "MA", "ASC", True),
+    "Preeti": ("Shastra", "Punya", "ASC", True),
+    "Jadya": ("MA", "SA", "ME", True),
+    "Vyapara": ("MA", "SA", "ASC", False),
+    "Shatru": ("MA", "SA", "ASC", True),
+    "Jalapatana": ("SA", "MO", "ASC", True),
+    "Bandhana": ("Punya", "SA", "ASC", True),
+    "Apamrithyu": ("H8", "MA", "ASC", False),
+    "Labha": ("H11", "H11_LORD", "ASC", True),
+}
+
+
+def compute_sahams(
+    asc_lon: float,
+    lons: dict[str, float],
+    is_daytime: bool,
+) -> list[dict[str, Any]]:
+    """Compute all 36 classical Tajika Sahams from Source 2 catalog."""
+    lagna_sign = int(asc_lon // 30) + 1
+    pts: dict[str, float] = dict(lons)
+    pts["ASC"] = asc_lon
+    for h in range(1, 13):
+        h_sign = (lagna_sign + h - 2) % 12 + 1
+        pts[f"H{h}"] = ((h_sign - 1) * 30.0 + (asc_lon % 30.0)) % 360.0
+        pts[f"H{h}_LORD"] = lons.get(SIGN_LORD[h_sign - 1], asc_lon)
+
+    results: list[dict[str, Any]] = []
+    # Compute Punya and Shastra first so dependent Sahams resolve cleanly
+    ordered = sorted(
+        SAHAM_CATALOG,
+        key=lambda x: (0 if x["name"] in ("Punya", "Shastra") else 1, x["id"]),
+    )
+    computed_by_name: dict[str, float] = {}
+    for entry in ordered:
+        name = str(entry["name"])
+        a_key, b_key, c_key, flip = _SAHAM_FORMULAS.get(name, ("MO", "SU", "ASC", True))
+        if flip and not is_daytime:
+            a_key, b_key = b_key, a_key
+        a_val = computed_by_name.get(a_key, pts.get(a_key, asc_lon))
+        b_val = computed_by_name.get(b_key, pts.get(b_key, asc_lon))
+        c_val = computed_by_name.get(c_key, pts.get(c_key, asc_lon))
+        lon = (a_val - b_val + c_val) % 360.0
+        computed_by_name[name] = lon
+        results.append(
+            {
+                "id": entry["id"],
+                "name": name,
+                "meaning": entry["meaning"],
+                "longitude": round(lon, 4),
+                "sign": int(lon // 30) + 1,
+                "deg_in_sign": round(lon % 30.0, 2),
+            }
+        )
+    results.sort(key=lambda r: int(r["id"]))
+    return results
 
 
 def _wrap(d: float) -> float:
@@ -106,6 +193,13 @@ def compute_varshaphal(
                     }
                 )
 
+    is_daytime = ((pos["SU"].longitude - asc_lon) % 360.0) >= 180.0
+    sahams = compute_sahams(
+        asc_lon,
+        {k: v.longitude for k, v in pos.items()},
+        is_daytime=is_daytime,
+    )
+
     return {
         "year": target_year,
         "age": age,
@@ -116,6 +210,7 @@ def compute_varshaphal(
         "varshesh": varshesh,
         "mudda_dasha": mudda,
         "tajika_yogas": tajika_yogas[:12],
+        "sahams": sahams,
     }
 
 

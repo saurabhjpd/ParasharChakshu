@@ -43,7 +43,13 @@ from parashar.astrocore.kundali import (
     dasha_rows,
 )
 from parashar.astrocore.matching import ashta_koota, dasha_koota
-from parashar.astrocore.muhurta import full_muhurta, samskara_muhurta_scan, vrat_calendar
+from parashar.astrocore.muhurta import (
+    full_muhurta,
+    list_muhurta_events,
+    samskara_muhurta_scan,
+    score_muhurta_event,
+    vrat_calendar,
+)
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
@@ -805,6 +811,21 @@ def create_app(
                 engine(), cfg, jd0, days, int(moon["nakshatra"]), int(moon["sign"])
             ),
         }
+
+    @app.get("/v1/muhurta/events")
+    def muhurta_events_catalog(category: str | None = Query(default=None)) -> dict[str, Any]:
+        events = list_muhurta_events(category)
+        return {"count": len(events), "events": events}
+
+    @app.post("/v1/muhurta/score")
+    def muhurta_event_score(body: dict[str, Any]) -> dict[str, Any]:
+        mcode = str(body.get("mcode", ""))
+        active = list(body.get("active_elements", []))
+        doshas = list(body.get("dosha_elements", []))
+        try:
+            return score_muhurta_event(mcode, active, doshas)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
 
     @app.post("/v1/kundali/btr")
     def birth_time_rectification(req: BtrRequest) -> list[dict[str, Any]]:

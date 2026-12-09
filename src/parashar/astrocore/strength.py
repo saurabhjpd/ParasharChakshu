@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from parashar.astrocore.source2_tables import AVASTHA_SHAYANADI_12
 from parashar.contracts.panchang import SIGN_LORD
 
 GRAHAS_7 = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
@@ -361,7 +362,33 @@ def compute_avasthas(planets: list[dict[str, Any]]) -> dict[str, dict[str, str]]
         else:
             deept = "DUKHI"
 
-        out[pid] = {"baladi": baladi, "jagradadi": jag, "deeptadi": deept}
+        # Lajjitadi (6-fold, BPHS Ch. 45 / Source 2 Ava6)
+        house_num = int(p.get("house") or 1)
+        if bool(p.get("combust")):
+            lajjitadi = "Kshobhita"
+        elif dig in ("EXALTED", "MOOLATRIKONA", "OWN_SIGN"):
+            lajjitadi = "Garvita"
+        elif dig in ("ENEMY", "DEBILITATED"):
+            lajjitadi = "Trishita" if sign in (4, 8, 12) else "Kshudhita"
+        elif house_num == 5 and pid in ("SU", "MA", "SA"):
+            lajjitadi = "Lajjita"
+        else:
+            lajjitadi = "Mudita"
+
+        # Shayanadi (12-fold, BPHS Ch. 45 / Source 2 Ava12)
+        p_idx = GRAHAS_7.index(pid) + 1
+        nak = int(float(p["longitude"]) // (360.0 / 27.0)) + 1
+        nav = int(deg // (30.0 / 9.0)) + 1
+        shay_idx = ((nak * p_idx * nav + house_num) % 12) or 12
+        shayanadi = AVASTHA_SHAYANADI_12[shay_idx]
+
+        out[pid] = {
+            "baladi": baladi,
+            "jagradadi": jag,
+            "deeptadi": deept,
+            "lajjitadi": lajjitadi,
+            "shayanadi": shayanadi,
+        }
     return out
 
 

@@ -9,6 +9,7 @@ from parashar.astrocore.forecast import jd_to_utc
 from parashar.astrocore.gochara import chandrabala, tara_bala
 from parashar.astrocore.markers import is_combust
 from parashar.astrocore.panchang import daily_muhurta, tithi_number
+from parashar.astrocore.source2_tables import MUHURTA_EVENTS, MUHURTA_SCORE_RULES
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 
 _CHOGHADIYA_ORDER = ("Udveg", "Char", "Labh", "Amrit", "Kaal", "Shubh", "Rog")
@@ -167,3 +168,50 @@ def samskara_muhurta_scan(
                 }
             )
     return results
+
+
+def list_muhurta_events(category: str | None = None) -> list[dict[str, Any]]:
+    """Return electional Muhurta event definitions (118 events across 14 categories)."""
+    if not category:
+        return list(MUHURTA_EVENTS)
+    cat = category.strip().upper()
+    return [e for e in MUHURTA_EVENTS if str(e["Category"]).upper() == cat]
+
+
+def score_muhurta_event(
+    mcode: str,
+    active_elements: set[str] | list[str],
+    dosha_elements: set[str] | list[str] | None = None,
+) -> dict[str, Any]:
+    """Score a Muhurta event against active Panchanga/electional elements and dosha penalties."""
+    code = mcode.strip().upper()
+    event = next((e for e in MUHURTA_EVENTS if str(e["MCODE"]).upper() == code), None)
+    if event is None:
+        raise ValueError(f"Unknown Muhurta MCODE: {mcode}")
+
+    active = {el.strip() for el in active_elements}
+    doshas = {el.strip() for el in (dosha_elements or ())}
+    rule_weights = {str(r["Element"]): int(r["Presence"]) for r in MUHURTA_SCORE_RULES}
+
+    weights: dict[str, int] = {}
+    for pair in str(event["SCORE"]).split(","):
+        if ":" in pair:
+            el, val = pair.split(":", 1)
+            weights[el.strip()] = int(val)
+
+    earned = sum(w for el, w in weights.items() if el in active)
+    penalty = sum(abs(rule_weights.get(d, -10)) for d in doshas if d in active or d in doshas)
+    max_score = int(event["MaxScore"]) or sum(weights.values()) or 100
+    net_score = max(0, min(max_score, earned - penalty))
+    ratio = round(net_score / max_score, 3) if max_score > 0 else 0.0
+    return {
+        "mcode": event["MCODE"],
+        "name": event["MNAME"],
+        "category": event["Category"],
+        "max_score": max_score,
+        "earned": earned,
+        "penalty": penalty,
+        "net_score": net_score,
+        "ratio": ratio,
+        "auspicious": ratio >= 0.6 and penalty == 0,
+    }

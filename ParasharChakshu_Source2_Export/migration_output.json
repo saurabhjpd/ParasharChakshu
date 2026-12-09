@@ -1,0 +1,138 @@
+[
+  {
+    "source_element": "lag1.dat CNVT (CATEGORY='AyanName', 15 modes: NC Lahiri..Vakya) + BCHAKRA.DLL (_swe_set_sid_mode, _swe_get_ayanamsa)",
+    "target_schema": "astro_config.ayanamsa_modes",
+    "transformation": "INSERT INTO astro_config.ayanamsa_modes (id, code, display_name, is_sidereal) SELECT CAST(HEAD AS INT), LOWER(REPLACE(Val,'/','_')), Val, (HEAD <> '12') FROM cnvt WHERE CATEGORY='AyanName';",
+    "priority": "HIGH",
+    "effort_days": 1,
+    "classical_citation": "Surya Siddhanta Ch. 3 (Ayanamsha); modern Swiss Ephemeris / Lahiri / KP / Raman / Fagan-Bradley definitions"
+  },
+  {
+    "source_element": "SCGRAHA.DAT 7x7 planetary friendship matrix ([H1]..[H7] vs P1..P7, scores 0, 0.5, 1, 3, 4, 5)",
+    "target_schema": "compatibility.graha_maitri_matrix",
+    "transformation": "const grahaMaitri = raw.trim().split(/\\r?\\n/).map(l => l.replace(/\\[\\/?H\\d+\\]/g,'').split('|').filter(Boolean).map(c => parseFloat(c.split('-')[1])));",
+    "priority": "HIGH",
+    "effort_days": 1,
+    "classical_citation": "BPHS Ch. 3 (Naisargika Graha Maitri) & Muhurta Chintamani Vivaha Prakarana (Graha Maitri Koota, 5 pts)"
+  },
+  {
+    "source_element": "SCRASI.DAT 12x12 Vashya/Bhakoot compatibility matrix ([H1]..[H12] vs R1..R12, binary scores 0 or 7)",
+    "target_schema": "compatibility.bhakoot_matrix",
+    "transformation": "const bhakoot = raw.trim().split(/\\r?\\n/).map(l => l.replace(/\\[\\/?H\\d+\\]/g,'').split('|').filter(Boolean).map(c => Number(c.split('-')[1])));",
+    "priority": "HIGH",
+    "effort_days": 1,
+    "classical_citation": "Muhurta Chintamani Vivaha Prakarana (Bhakoot Koota — 7 points)"
+  },
+  {
+    "source_element": "SCYONI.DAT 14x14 Yoni Koota compatibility matrix ([HEAD1]..[HEAD14] vs S1..S14, scores 0..4)",
+    "target_schema": "compatibility.yoni_matrix",
+    "transformation": "const yoni = raw.trim().split(/\\r?\\n/).map(l => l.replace(/\\[\\/?HEAD\\d+\\]/g,'').split('|').filter(Boolean).map(c => Number(c.trim().split('-')[1])));",
+    "priority": "HIGH",
+    "effort_days": 1,
+    "classical_citation": "Muhurta Chintamani Vivaha Prakarana (Yoni Koota 14 animal pairs — 4 max points)"
+  },
+  {
+    "source_element": "lag1.dat CNVT Shodashvarga (16 divisional charts: Lagna through Shashtiamsha) + ShodashNarr",
+    "target_schema": "charts.varga_definitions",
+    "transformation": "INSERT INTO charts.varga_definitions (varga_key, display_name) SELECT HEAD, Val FROM cnvt WHERE CATEGORY='Shodashvarga';",
+    "priority": "HIGH",
+    "effort_days": 2,
+    "classical_citation": "BPHS Ch. 6 (Shodashvarga Adhyaya — D-1 through D-60)"
+  },
+  {
+    "source_element": "lag1.dat CNVT Shadbala (31 keys), Panchbala (8 keys) & Avasthas (Ava3, Ava5, Ava6, Ava9, Ava10, Ava12)",
+    "target_schema": "strengths.shadbala_avastha_schema",
+    "transformation": "INSERT INTO strengths.shadbala_avastha_schema (scheme, code, label) SELECT CATEGORY, HEAD, Val FROM cnvt WHERE CATEGORY IN ('ShadBala','Panchbala','Ava3','Ava5','Ava6','Ava9','Ava10','Ava12');",
+    "priority": "HIGH",
+    "effort_days": 3,
+    "classical_citation": "BPHS Ch. 27 (Shadbala — 6-fold strength) & BPHS Ch. 45 (Planetary Avasthas: Jagradadi, Baladi, Lajjitadi, Deeptadi, Shayanadi)"
+  },
+  {
+    "source_element": "lag1.dat CNVT Jaimini, JaiminiLagnas, SaptaKarak (7), AshtaKarak (8), SthiraKarak (9) + clsJaiminiSystem",
+    "target_schema": "jaimini.system_definitions",
+    "transformation": "INSERT INTO jaimini.system_definitions (category, code, label) SELECT CATEGORY, HEAD, Val FROM cnvt WHERE CATEGORY IN ('Jaimini','JaiminiLagnas','SaptaKarak','AshtaKarak','SthiraKarak');",
+    "priority": "HIGH",
+    "effort_days": 3,
+    "classical_citation": "Jaimini Sutras Adhyaya 1–2 (Chara/Sthira Karakas, Arudha/Upapada Lagnas, Chara & Rashi Dashas)"
+  },
+  {
+    "source_element": "lag1.dat CNVT VimSot, PRATYAN, MuddaCyc, ShatTrimsha + HorExProEng Dasha forms",
+    "target_schema": "dasha.system_configs",
+    "transformation": "const dashas = ['vimshottari','pratyantara','tribhagi','yogini','shat_trimsha','mudda_vimshottari','mudda_yogini','patyayini'];",
+    "priority": "HIGH",
+    "effort_days": 3,
+    "classical_citation": "BPHS Ch. 46 (Vimshottari, Yogini, Shat-Trimsha) & Tajika Neelakanthi (Mudda, Patyayini)"
+  },
+  {
+    "source_element": "lag1.dat CNVT Upagrahas (17 items: Dhuma..Mandi)",
+    "target_schema": "charts.upagraha_definitions",
+    "transformation": "INSERT INTO charts.upagraha_definitions (code, name) SELECT CAST(HEAD AS INT), Val FROM cnvt WHERE CATEGORY='Upagrahas';",
+    "priority": "MEDIUM",
+    "effort_days": 2,
+    "classical_citation": "BPHS Ch. 3 & Ch. 25 (Aprakasha Grahas / Sun-based & Day-based Upagrahas, Gulika, Mandi)"
+  },
+  {
+    "source_element": "CONYEAR.DAT (101 [YEAR] entries 0..100: Year, WeekdayOffset, Hours, Minutes, Seconds)",
+    "target_schema": "varshaphala.solar_return_offsets",
+    "transformation": "const offsets = raw.match(/\\[YEAR\\](.*?)\\[\\/YEAR\\]/g).map(s => { const [y,w,h,m,sec] = s.replace(/\\[\\/?YEAR\\]/g,'').split(',').map(Number); return {year:y, weekdayOffset:w, sec:h*3600+m*60+sec}; });",
+    "priority": "MEDIUM",
+    "effort_days": 1,
+    "classical_citation": "Tajika Neelakanthi (Varsha Pravesha / Dhruvanka constants)"
+  },
+  {
+    "source_element": "Kundli-Def.mdb Varshphal (108 entries XBBA:..XJMA:) + lag1.dat CNVT Saham/SahamMean (36 Sahams)",
+    "target_schema": "varshaphala.period_and_saham_schema",
+    "transformation": "SELECT SUBSTRING(ID,2,1) AS group_code, SUBSTRING(ID,3,1) AS period_code FROM Varshphal; -- join 36 Saham names & meanings from CNVT",
+    "priority": "MEDIUM",
+    "effort_days": 2,
+    "classical_citation": "Tajika Neelakanthi (36 Sahams, Muntha, Varsheshwara, Mudda Dasha)"
+  },
+  {
+    "source_element": "SadeSat.dat (BEPH 240, KEPH 246, LEPH 242, SEPH 215 rows: RASHI, DT, ExitDT, Val covering 1860-2146)",
+    "target_schema": "transits.saturn_ingress_windows",
+    "transformation": "INSERT INTO transits.saturn_ingress_windows (ayanamsa_table, rashi_num, entry_date, exit_date, ingress_deg) SELECT 'LEPH', CAST(Rashi AS INT), TO_DATE(DT,'YYYYMMDD'), TO_DATE(ExitDT,'YYYYMMDD'), CAST(Val AS DOUBLE PRECISION) FROM leph;",
+    "priority": "MEDIUM",
+    "effort_days": 2,
+    "classical_citation": "Phaladeepika Ch. 26 (Gocharaphala — Saturn Sade Sati); precomputed 1860-2146 tables are modern computational"
+  },
+  {
+    "source_element": "MUHU.DAT (MUHU 118 electional events across 14 categories + Score 47 element weights & dosha penalties)",
+    "target_schema": "muhurta.electional_scoring_rules",
+    "transformation": "SELECT m.ID, m.Category, m.MCODE, m.MNAME, m.MaxScore, s.Element, s.Presence, s.MAXEFFECT FROM MUHU m JOIN Score s ON INSTR(m.ELEMENTS, s.Element) > 0;",
+    "priority": "MEDIUM",
+    "effort_days": 2,
+    "classical_citation": "Muhurta Chintamani (Shubha Muhurta, Panchanga Shuddhi, Sarvartha Siddhi, Rahukaal, Dishashula, Bhadra, Panchaka)"
+  },
+  {
+    "source_element": "Kundli-Dat.mdb (Countries 232, States 96 [USA=52, India=32, Canada=12], Places 11,053) + Recos.dat (City 10,911, Country 185)",
+    "target_schema": "geo.locations_atlas",
+    "transformation": "INSERT INTO geo.locations_atlas (place_name, state_name, country_name, lat_deg, lon_deg, tz_meridian) SELECT p.PlaceName, s.[State Name], c.country, parseDMS(p.Latitude), parseDMS(p.Longitude), COALESCE(s.Zone, c.zone) FROM Places p JOIN Countries c ON p.[Country ID]=c.[Country ID] LEFT JOIN States s ON p.[State ID]=s.[State Id];",
+    "priority": "MEDIUM",
+    "effort_days": 2,
+    "classical_citation": "modern computational - no classical source"
+  },
+  {
+    "source_element": "lag1.dat 12-table key taxonomy (5,708 rows across CNVT, Nakshatra, Yogas, YogName, MarMatch, Bhava, ASP, DAILY, Muhu, VPHALA, FORTUNE, Transits)",
+    "target_schema": "interpretations.topic_taxonomy",
+    "transformation": "SELECT table_name, Category, Head FROM legacy_schema_catalog WHERE language='ENG' ORDER BY table_name, Category;",
+    "priority": "MEDIUM",
+    "effort_days": 2,
+    "classical_citation": "BPHS (Bhava, Graha, Yogas, Nakshatra), Phaladeepika Ch. 6-7 & 26, Muhurta Chintamani"
+  },
+  {
+    "source_element": "Kundli-Def.mdb Predictions (306 rows: L1..L12, CHAN=1..12, RAVI..PLUT, FA_*, FC_*) & Match (57 rows: VARNA..NADI, SCO*)",
+    "target_schema": "interpretations.natal_and_match_keys",
+    "transformation": "const classify = id => id.startsWith('FA_') ? 'aspect' : id.startsWith('FC_') ? 'house_factor' : id.startsWith('CHAN=') ? 'moon_sign' : /^L\\d+$/.test(id) ? 'ascendant' : 'planet_trait';",
+    "priority": "MEDIUM",
+    "effort_days": 2,
+    "classical_citation": "BPHS Ch. 11-23 & Phaladeepika Ch. 8-16 (natal); Muhurta Chintamani (Ashta Koota); URAN/NEPT/PLUT are modern Western additions"
+  },
+  {
+    "source_element": "1Predictions.ini (42 boolean flags, 8 True) + PrintMods (HoroMode 1=Horoscope, 2=Match, 3=Muhurta, 4=Varshaphala)",
+    "target_schema": "portal_reports.preset_templates",
+    "transformation": "const parseIni = txt => Object.fromEntries(txt.split(/\\r?\\n/).filter(l => l.includes('=')).map(l => { const [k,v] = l.split('='); return [k.trim(), v.trim().toLowerCase()==='true']; }));",
+    "priority": "LOW",
+    "effort_days": 1,
+    "classical_citation": "modern computational - no classical source"
+  }
+]
