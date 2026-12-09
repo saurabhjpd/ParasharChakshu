@@ -19,6 +19,17 @@ _WAR_BODIES = ("MA", "ME", "JU", "VE", "SA")
 _KARAKA_NAMES = ("AK", "AmK", "BK", "MK", "PK", "GK", "DK")
 
 
+def _kemadruma_cancelled(pmap: dict[str, dict[str, Any]]) -> bool:
+    """Kemadruma is cancelled when a non-luminary is in a kendra from the Lagna or the Moon (AG-05)."""
+    mo_s = int(pmap["MO"]["sign"])
+    for p in ("MA", "ME", "JU", "VE", "SA"):
+        if int(pmap[p]["house_whole"]) in (1, 4, 7, 10):
+            return True
+        if whole_sign_house(int(pmap[p]["sign"]), mo_s) in (1, 4, 7, 10):
+            return True
+    return False
+
+
 def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str, Any]]:
     """Detect classical Parashari Yogas (FR-907)."""
     pmap = {p["id"]: p for p in planets}
@@ -48,6 +59,7 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
         yogas.append(
             {
                 "id": "BUDHADITYA",
+                "qualified": not pmap["ME"].get("combust", False),
                 "name": {"en": "Budhaditya Yoga", "hi": "बुधादित्य योग"},
                 "planets": ["SU", "ME"],
             }
@@ -151,7 +163,7 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
         yogas.append(
             {"id": "ANAPHA", "name": {"en": "Anapha Yoga", "hi": "अनफा योग"}, "planets": h12_mo}
         )
-    elif not any(int(pmap[p]["sign"]) == mo_s for p in non_lum):
+    elif not _kemadruma_cancelled(pmap):
         yogas.append(
             {
                 "id": "KEMADRUMA",

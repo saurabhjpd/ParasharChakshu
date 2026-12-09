@@ -33,6 +33,8 @@ from parashar.astrocore.markers import markers_for
 from parashar.astrocore.naamakshar import syllable_for
 from parashar.astrocore.panchang import compute_panchang
 from parashar.astrocore.positions import classify, format_dms
+from parashar.contracts.dignity import GRAHAS_7, relation_code
+from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.ports import PORTS_VERSION, EphemerisConfig, EphemerisPort
 from parashar.contracts.zodiac import NAKSHATRAS, SIGNS
 from parashar.timeephem.timeconv import (
@@ -151,6 +153,14 @@ def compute_kundali(
                 "house_chalit": chalit_house_from_starts(p.longitude, starts),
             }
         )
+    sign_map = {str(row["id"]): int(row["sign"]) for row in planets if row["id"] in GRAHAS_7}
+    for row in planets:
+        rid = str(row["id"])
+        lord = SIGN_LORD[int(row["sign"]) - 1]
+        row["sign_lord"] = lord
+        row["relation_to_sign_lord"] = (
+            relation_code(rid, lord, sign_map) if rid in sign_map and lord in sign_map else None
+        )
     asc_place = classify(asc_lon)
     lagna = {
         "longitude": _fmt(asc_lon),
@@ -199,6 +209,14 @@ def compute_kundali(
             "bhava_system": inp.bhava_system,
             "bhava_fallback": bhava_fallback,
             "dasha_year_days": inp.year_length,
+            "school_settings": {
+                "moolatrikona_moon_range_deg": "3-30",
+                "budhaditya_requires_uncombust_mercury": True,
+                "kemadruma_cancellation": "PLANET_IN_KENDRA_FROM_LAGNA_OR_MOON",
+                "bhadra_nivas_table": "AG-09_REGISTER",
+                "d45_start_rule": "ASSUMED_UNVALIDATED",
+                "rahu_ketu_dignity": "NOT_MARKED",
+            },
         },
         "versions": {
             "engine": ENGINE_VERSION,

@@ -19,6 +19,27 @@ def navamsa_sign(longitude: float) -> int:
     return (_START_BY_SIGN_MOD4[sign_idx % 4] + part) % 12 + 1
 
 
+def _extra_varga(sign_idx: int, deg: float, division: int) -> int:
+    """Shodasamsa (16), Vimsamsa (20), Nakshatramsa (27), Khavedamsa (40), Akshavedamsa (45).
+
+    Start signs follow the common Parashari convention. The D45 start rule is ASSUMED and not yet
+    validated against a reference (docs/ASTROLOGY_REVIEW_GAPS.md, AG-07).
+    """
+    size = {16: 30 / 16, 20: 30 / 20, 27: 30 / 27, 40: 30 / 40, 45: 30 / 45}[division]
+    part = min(division - 1, int(deg // size))
+    if division == 27:
+        start = (0, 3, 6, 9)[
+            sign_idx % 4
+        ]  # fire from Aries, earth Cancer, air Libra, water Capricorn
+    elif division == 40:
+        start = 0 if sign_idx % 2 == 0 else 6  # odd signs from Aries, even from Libra
+    elif division == 20:
+        start = (0, 8, 4)[sign_idx % 3]  # movable Aries, fixed Sagittarius, dual Leo
+    else:  # 16 and 45
+        start = (0, 4, 8)[sign_idx % 3]  # movable Aries, fixed Leo, dual Sagittarius
+    return (start + part) % 12 + 1
+
+
 def varga_sign(longitude: float, division: int) -> int:
     """Compute Parashari divisional sign (1..12) for D1, D2, D3, D4, D7, D9, D10, D12, D24, D60."""
     lon = normalize(longitude)
@@ -66,18 +87,8 @@ def varga_sign(longitude: float, division: int) -> int:
             if deg < 5.0
             else (6 if deg < 12.0 else (12 if deg < 20.0 else (10 if deg < 25.0 else 8)))
         )
-    if division == 30:  # Trishamsa (BPHS Ch. 6)
-        if is_odd:
-            return (
-                1
-                if deg < 5.0
-                else (11 if deg < 10.0 else (9 if deg < 18.0 else (3 if deg < 25.0 else 7)))
-            )
-        return (
-            2
-            if deg < 5.0
-            else (6 if deg < 12.0 else (12 if deg < 20.0 else (10 if deg < 25.0 else 8)))
-        )
+    if division in (16, 20, 27, 40, 45):
+        return _extra_varga(sign_idx, float(deg), division)
     if division == 60:  # Shashtiamsa
         part = min(59, int(deg // 0.5))
         return (sign_idx + part) % 12 + 1

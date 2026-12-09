@@ -1,0 +1,154 @@
+"""Acceptance tests for the astrological review gaps AG-01, AG-04, AG-05, AG-07, AG-09, AG-12.
+
+Expected values are from the classical rules recorded in docs/ASTROLOGY_REVIEW_GAPS.md. Tests are
+internal-consistency and rule checks; they are not cross-validated against a printed reference.
+"""
+
+import pytest
+
+from parashar.astrocore.markers import dignity
+from parashar.astrocore.muhurta import _BHADRA_NIVAS
+from parashar.astrocore.vargas import varga_sign
+from parashar.astrocore.yogas import detect_yogas
+from parashar.contracts.dignity import relation_code
+
+
+def lon(sign: int, deg: float) -> float:
+    return (sign - 1) * 30.0 + deg
+
+
+# AG-01: own sign, Moolatrikona and exaltation
+@pytest.mark.parametrize(
+    ("body", "sign", "deg", "expected"),
+    [
+        ("SU", 1, 10, "EXALTED"),
+        ("SU", 5, 10, "MOOLATRIKONA"),
+        ("SU", 5, 25, "OWN"),  # beyond 20 deg Moolatrikona, still own sign
+        ("MO", 2, 15, "EXALTED"),
+        ("MO", 4, 15, "OWN"),
+        ("MA", 1, 5, "MOOLATRIKONA"),
+        ("MA", 1, 20, "OWN"),
+        ("MA", 8, 10, "OWN"),
+        ("ME", 6, 17, "EXALTED"),  # Mercury exalted in Virgo: exaltation outranks Moolatrikona
+        ("ME", 3, 10, "OWN"),  # own sign Gemini
+        ("JU", 9, 5, "MOOLATRIKONA"),
+        ("JU", 9, 15, "OWN"),
+        ("VE", 7, 5, "MOOLATRIKONA"),
+        ("VE", 7, 20, "OWN"),
+        ("SA", 11, 10, "MOOLATRIKONA"),
+        ("SA", 10, 10, "OWN"),
+    ],
+)
+def test_ag01_dignity(body, sign, deg, expected):
+    assert dignity(body, lon(sign, deg)) == expected
+
+
+def test_ag01_moolatrikona_boundary_is_exclusive():
+    assert dignity("VE", lon(7, 14.99)) == "MOOLATRIKONA"
+    assert dignity("VE", lon(7, 15.0)) == "OWN"
+
+
+# AG-01: Panchadha Maitri
+def test_ag01_relation_codes():
+    assert relation_code("SU", "SU", {"SU": 1}) == "SELF"
+    assert (
+        relation_code("SU", "MO", {"SU": 1, "MO": 2}) == "ADHI_MITRA"
+    )  # natural + temporary friend
+    assert (
+        relation_code("SU", "SA", {"SU": 1, "SA": 1}) == "ADHI_SHATRU"
+    )  # natural + temporary enemy
+    assert relation_code("MO", "SU", {"MO": 4, "SU": 4}) == "SAMA"  # friend, temporary enemy
+    assert relation_code("ME", "MA", {"ME": 3, "MA": 6}) == "MITRA"  # neutral + temporary friend
+
+
+# AG-07: Shodashamsa, Vimsamsa, Nakshatramsa, Khavedamsa, Akshavedamsa
+def test_ag07_start_signs():
+    assert varga_sign(lon(1, 0.0), 16) == 1  # movable: Aries
+    assert varga_sign(lon(5, 0.0), 16) == 5  # fixed: Leo
+    assert varga_sign(lon(9, 0.0), 16) == 9  # dual: Sagittarius
+    assert varga_sign(lon(5, 0.0), 20) == 9  # fixed in D20: Sagittarius
+    assert varga_sign(lon(3, 0.0), 20) == 5  # dual in D20: Leo
+    assert varga_sign(lon(1, 0.0), 27) == 1  # fire: Aries
+    assert varga_sign(lon(2, 0.0), 27) == 4  # earth: Cancer
+    assert varga_sign(lon(2, 0.0), 40) == 7  # even sign in D40: Libra
+
+
+@pytest.mark.parametrize("division", [16, 20, 27, 40, 45])
+def test_ag07_range_and_coverage(division):
+    seen = set()
+    for k in range(3600):
+        v = varga_sign(k / 10.0, division)
+        assert 1 <= v <= 12
+        seen.add(v)
+    assert seen == set(range(1, 13))
+
+
+# AG-05: Budhaditya qualification and Kemadruma cancellation
+def _planets(pos, asc=1, combust=None):
+    combust = combust or {}
+    out = []
+    for pid, (s, d) in pos.items():
+        x = lon(s, d)
+        out.append(
+            {
+                "id": pid,
+                "sign": s,
+                "longitude": x,
+                "house_whole": (s - asc) % 12 + 1,
+                "dignity": dignity(pid, x),
+                "combust": combust.get(pid, False),
+                "retrograde": False,
+                "vargottama": False,
+            }
+        )
+    return out
+
+
+BASE = {
+    "SU": (5, 5),
+    "MO": (1, 10),
+    "MA": (5, 5),
+    "ME": (5, 5),
+    "JU": (5, 5),
+    "VE": (5, 5),
+    "SA": (5, 5),
+}
+
+
+def _ids(planets, asc=1):
+    return {y["id"] for y in detect_yogas(planets, asc)}
+
+
+def test_ag05_budhaditya_qualified_only_when_mercury_not_combust():
+    pos = dict(BASE, SU=(2, 10), ME=(2, 12))
+    yogas = {y["id"]: y for y in detect_yogas(_planets(pos), 1)}
+    assert yogas["BUDHADITYA"]["qualified"] is True
+    yogas = {y["id"]: y for y in detect_yogas(_planets(pos, combust={"ME": True}), 1)}
+    assert yogas["BUDHADITYA"]["qualified"] is False
+
+
+def test_ag05_kemadruma_present_then_cancelled_by_kendra_planet():
+    pos = dict(BASE)  # Moon Aries; every other graha in Leo, no planet in 2nd or 12th from Moon
+    assert "KEMADRUMA" in _ids(_planets(pos))
+    pos_cancel = dict(pos, JU=(4, 3))  # Jupiter in Cancer: kendra from the Lagna
+    assert "KEMADRUMA" not in _ids(_planets(pos_cancel))
+
+
+# AG-05 / AG-01 link: Shasha (Saturn own sign in kendra)
+def test_ag01_shasha_fires_for_saturn_in_own_sign_kendra():
+    pos = dict(BASE, SA=(10, 10))  # Saturn Capricorn 10 deg, 10th from Aries Lagna
+    assert "MAHAPURUSHA_SA" in _ids(_planets(pos))
+
+
+# AG-09: Bhadra Nivas table
+def test_ag09_bhadra_nivas_mapping():
+    assert _BHADRA_NIVAS[1] == _BHADRA_NIVAS[2] == _BHADRA_NIVAS[3] == _BHADRA_NIVAS[8] == "Swarga"
+    assert (
+        _BHADRA_NIVAS[4]
+        == _BHADRA_NIVAS[5]
+        == _BHADRA_NIVAS[11]
+        == _BHADRA_NIVAS[12]
+        == "Mrityuloka"
+    )
+    assert _BHADRA_NIVAS[6] == _BHADRA_NIVAS[7] == _BHADRA_NIVAS[9] == _BHADRA_NIVAS[10] == "Patala"
+    assert set(_BHADRA_NIVAS) == set(range(1, 13))

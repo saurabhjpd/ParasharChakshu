@@ -36,6 +36,22 @@ _DISHA_SHOOLA = {
 _PANCHAKA_TYPES = {0: "Mrityu", 1: "Agni", 2: "Raj", 3: "Chora", 4: "Roga"}
 
 
+_BHADRA_NIVAS: dict[int, str] = {
+    1: "Swarga",
+    2: "Swarga",
+    3: "Swarga",
+    8: "Swarga",
+    4: "Mrityuloka",
+    5: "Mrityuloka",
+    11: "Mrityuloka",
+    12: "Mrityuloka",
+    6: "Patala",
+    7: "Patala",
+    9: "Patala",
+    10: "Patala",
+}  # AG-09 register mapping; verse reference pending (AG-11)
+
+
 def full_muhurta(
     sunrise_utc: str | None,
     sunset_utc: str | None,
@@ -80,11 +96,7 @@ def full_muhurta(
 
     panchaka = moon_nakshatra >= 23
     panchaka_kind = _PANCHAKA_TYPES[sun0 % 5] if panchaka else None
-    bhadra_nivas = (
-        "Swarga"
-        if moon_sign in (4, 5, 1, 8)
-        else ("Patala" if moon_sign in (3, 6, 9, 12) else "Mrityuloka")
-    )
+    bhadra_nivas = _BHADRA_NIVAS[moon_sign]
 
     return {
         **base,

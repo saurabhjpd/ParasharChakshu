@@ -182,6 +182,22 @@ def classify_question(question: str) -> str:
     return best_dom
 
 
+def _band_en(x: float) -> str:
+    return "strong" if x >= 0.66 else ("moderate" if x >= 0.4 else "limited")
+
+
+def _band_hi(x: float) -> str:
+    return "मजबूत" if x >= 0.66 else ("मध्यम" if x >= 0.4 else "सीमित")
+
+
+def _load_en(x: float) -> str:
+    return "high" if x >= 0.5 else ("moderate" if x >= 0.25 else "low")
+
+
+def _load_hi(x: float) -> str:
+    return "अधिक" if x >= 0.5 else ("मध्यम" if x >= 0.25 else "कम")
+
+
 def build_decision_brief(
     *,
     question: str,
@@ -261,19 +277,20 @@ def build_decision_brief(
     t_score = float(dom_obj.get("activation_score", 0.5))
 
     summary_en = (
-        f"For '{domain}', natal promise is {round(p_score * 100)}% with delivery capacity "
-        f"{round(c_score * 100)}% and affliction load {round(a_score * 100)}%. "
+        f"For '{domain}', natal promise is {_band_en(p_score)}, delivery capacity is "
+        f"{_band_en(c_score)} and affliction load is {_load_en(a_score)}. "
         f"Current {vim[0]}–{vim[1]} period shows {d_act.get('convergence', 'MODERATE').lower()} "
-        f"multi-dasha convergence (activation {round(t_score * 100)}%). "
-        f"Evaluate both supportive indicators and practical considerations before acting."
+        f"multi-dasha convergence (activation {_band_en(t_score)}). "
+        "These are qualitative bands, not calibrated probabilities. "
+        "Evaluate both supportive indicators and practical considerations before acting."
     )
     summary_hi = (
-        f"इस विषय में कुंडली का मूल योग {round(p_score * 100)}%, वितरण क्षमता {round(c_score * 100)}% "
-        f"और चुनौती भार {round(a_score * 100)}% है। वर्तमान {vim[0]}–{vim[1]} दशा में सक्रियता "
-        f"{round(t_score * 100)}% है। निर्णय लेने से पहले सहायक संकेतों और व्यावहारिक बातों दोनों पर ध्यान दें।"
+        f"इस विषय में कुंडली का मूल योग {_band_hi(p_score)}, वितरण क्षमता {_band_hi(c_score)} "
+        f"और चुनौती भार {_load_hi(a_score)} है। वर्तमान {vim[0]}–{vim[1]} दशा में सक्रियता "
+        f"{_band_hi(t_score)} है। ये गुणात्मक स्तर हैं, गणित से सिद्ध संभावनाएँ नहीं। "
+        "निर्णय लेने से पहले सहायक संकेतों और व्यावहारिक बातों दोनों पर ध्यान दें।"
     )
 
-    dom_evidence = evaluate_domain_evidence(pred.get("normalized_facts", {}), pred, confidence)
     dom_evidence = evaluate_domain_evidence(pred.get("normalized_facts", {}), pred, confidence)
     return {
         "question": question,
