@@ -33,9 +33,12 @@ def build_evidence_explorer_tree(
         if h in (kp_data.get("significators") or {})
     }
 
-    md = period_interaction.get("md", "-")
-    ad = period_interaction.get("ad", "-")
-    pd = period_interaction.get("pd", "-")
+    md_raw = period_interaction.get("md", "-")
+    ad_raw = period_interaction.get("ad", "-")
+    pd_raw = period_interaction.get("pd", "-")
+    md = md_raw.get("planet", "-") if isinstance(md_raw, dict) else md_raw
+    ad = ad_raw.get("planet", "-") if isinstance(ad_raw, dict) else ad_raw
+    pd = pd_raw.get("planet", "-") if isinstance(pd_raw, dict) else pd_raw
 
     refs = [
         {
@@ -151,6 +154,10 @@ def evaluate_cross_system(
         else ("CAUTIOUS" if vp_tier == "CAUTIONARY" else "MIXED")
     )
 
+    md_raw = period_interaction.get("md", "-")
+    ad_raw = period_interaction.get("ad", "-")
+    md_lbl = md_raw.get("planet", "-") if isinstance(md_raw, dict) else md_raw
+    ad_lbl = ad_raw.get("planet", "-") if isinstance(ad_raw, dict) else ad_raw
     methods = [
         {
             "method": "Parashari",
@@ -171,7 +178,7 @@ def evaluate_cross_system(
         {
             "method": "Dasha Activation",
             "stance": dasha_stance,
-            "detail": f"MD={period_interaction.get('md', '-')} / AD={period_interaction.get('ad', '-')}",
+            "detail": f"MD={md_lbl} / AD={ad_lbl}",
         },
         {
             "method": "Tajika Varshaphal",
