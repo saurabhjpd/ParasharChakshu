@@ -799,11 +799,24 @@ UI_HTML = """<!doctype html>
           <div>
             <label id="lbl-ay" for="ayanamsa">Ayanamsa</label>
             <select id="ayanamsa" onchange="markDirty()">
-              <option value="LAHIRI">LAHIRI</option>
+              <option value="LAHIRI">LAHIRI (Chitrapaksha)</option>
+              <option value="NC_LAHIRI">NC_LAHIRI</option>
+              <option value="MOD_NCL">MOD_NCL</option>
+              <option value="KP">KP (Krishnamurti)</option>
               <option value="RAMAN">RAMAN</option>
-              <option value="KP">KP</option>
+              <option value="BV_RAMAN">BV_RAMAN</option>
               <option value="FAGAN_BRADLEY">FAGAN_BRADLEY</option>
               <option value="TRUE_CHITRAPAKSHA">TRUE_CHITRAPAKSHA</option>
+              <option value="YUKTESHWAR">YUKTESHWAR</option>
+              <option value="JN_BHASIN">JN_BHASIN</option>
+              <option value="VAKYA">VAKYA</option>
+              <option value="CHANDRA_HARI">CHANDRA_HARI</option>
+              <option value="DEVA_DATTA">DEVA_DATTA</option>
+              <option value="SEPHARIAL">SEPHARIAL</option>
+              <option value="MANU">MANU</option>
+              <option value="NEWCOMBE">NEWCOMBE</option>
+              <option value="AGENA">AGENA</option>
+              <option value="SAYAN">SAYAN (Tropical)</option>
             </select>
           </div>
           <div>
@@ -1745,6 +1758,20 @@ function renderAnalysis() {
     ).join("");
     document.getElementById("sub-dasha-ashtottari").innerHTML =
       `<h3>Ashtottari Dasha</h3><div class="table-wrap"><table><thead><tr><th>Lord</th><th>Start</th><th>End</th></tr></thead><tbody>${ashRows}</tbody></table></div>`;
+    const ex = MASTER.jaimini?.extended_special_lagnas || {};
+    const avMap = MASTER.avasthas || {};
+    const avRows = Object.entries(avMap).map(([pid, av]) =>
+      `<tr><td><b>${esc(PLANET_NAMES[LANG][pid] || pid)}</b></td><td>${esc(av.baladi)}</td><td>${esc(av.jagradadi)}</td><td>${esc(av.deeptadi)}</td><td>${esc(av.lajjitadi || "-")}</td><td>${esc(av.shayanadi || "-")}</td></tr>`
+    ).join("");
+    const up17 = MASTER.upagrahas_17 || {};
+    const upHtml = Object.entries(up17).map(([n, v]) => `<span class="badge">${esc(n)}: ${esc(RASHI_NAMES[LANG][v.sign] || v.sign)}</span>`).join(" ");
+    const jEl = document.getElementById("sub-analysis-jaimini");
+    if (jEl && (Object.keys(ex).length || avRows)) {
+      jEl.innerHTML +=
+        `<p class="muted" style="margin-top:8px;">Indu Lagna: ${esc(RASHI_NAMES[LANG][ex.indu_lagna_sign] || ex.indu_lagna_sign || "-")} · Bhava Lagna: ${esc(RASHI_NAMES[LANG][ex.bhava_lagna_sign] || ex.bhava_lagna_sign || "-")} · Sree Lagna: ${esc(RASHI_NAMES[LANG][ex.sree_lagna_sign] || ex.sree_lagna_sign || "-")}</p>` +
+        (avRows ? `<h4 style="margin-top:12px;">5-Fold Planetary Avasthas (Baladi / Jagradadi / Deeptadi / Lajjitadi / Shayanadi)</h4><div class="table-wrap"><table><thead><tr><th>Graha</th><th>Baladi</th><th>Jagradadi</th><th>Deeptadi</th><th>Lajjitadi</th><th>Shayanadi</th></tr></thead><tbody>${avRows}</tbody></table></div>` : "") +
+        (upHtml ? `<h4 style="margin-top:12px;">17 Upagrahas</h4><div style="display:flex;flex-wrap:wrap;gap:6px;">${upHtml}</div>` : "");
+    }
   }
 }
 
@@ -1912,7 +1939,30 @@ function initInteractiveTools() {
           <button type="button" style="width:auto; margin:0;" onclick="runMuhurtaDecision()">${LANG === "hi" ? "मुहूर्त जाँचें" : "Evaluate Muhurta"}</button>
         </div>
         <div id="muh-result" style="margin-top:10px;"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3>${LANG === "hi" ? "118 मुहूर्त कार्यक्रम एवं स्कोरिंग" : "118-Event Electional Muhurta Scorer"}</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+          <select id="muh-ev-select" style="width:auto; max-width:320px;"></select>
+          <input id="muh-ev-elems" type="text" value="T,D,N,L,M12,TG" placeholder="Active elements (e.g. T,D,N,L)" style="width:220px;" />
+          <button type="button" style="width:auto; margin:0;" onclick="scoreMuhurtaEvent()">${LANG === "hi" ? "स्कोर देखें" : "Score Event"}</button>
+        </div>
+        <div id="muh-ev-result"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3>${LANG === "hi" ? "30-वर्षीय साढ़ेसाती एवं ढैय्या अवधि" : "30-Year Sade Sati & Dhaiyya Windows"}</h3>
+        <button type="button" style="width:auto; margin:0;" onclick="runSadeSatiWindows()">${LANG === "hi" ? "साढ़ेसाती गणना करें" : "Compute Sade Sati Windows"}</button>
+        <div id="sadesati-result" style="margin-top:10px;"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3>${LANG === "hi" ? "ताजिक वर्षफल (पंचवर्गीय बल एवं 36 सहम)" : "Tajika Varshaphal (Panchavargiya Bala & 36 Sahams)"}</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+          <input id="vp-year" type="number" value="2026" min="1900" max="2100" style="width:110px;" />
+          <button type="button" style="width:auto; margin:0;" onclick="runVarshaphalCard()">${LANG === "hi" ? "वर्षफल देखें" : "Evaluate Varshaphal"}</button>
+        </div>
+        <div id="vp-result"></div>
       </div>`;
+    loadMuhurtaEvents();
   }
 
   const btrEl = document.getElementById("sub-tools-btr");
@@ -2021,6 +2071,47 @@ async function runMuhurtaDecision() {
   const d = await res.json();
   const wins = (d.top_windows || []).map(w => `<li>${esc(w.name)} (${esc(w.nature)}): ${fmtDigits(w.start_utc.slice(11, 16))}–${fmtDigits(w.end_utc.slice(11, 16))} UTC</li>`).join("");
   out.innerHTML = `<p><b>${esc(d.verdict)} (${fmtDigits(d.score)}/100)</b></p><p>${esc(d.summary?.[LANG] || d.summary?.en || "")}</p>${wins ? `<ul>${wins}</ul>` : ""}`;
+}
+
+async function loadMuhurtaEvents() {
+  const sel = document.getElementById("muh-ev-select");
+  if (!sel || sel.options.length > 0) return;
+  const res = await fetch("/v1/muhurta/events");
+  if (!res.ok) return;
+  const d = await res.json();
+  sel.innerHTML = (d.events || []).map(e => `<option value="${esc(e.MCODE)}">[${esc(e.Category)}] ${esc(e.MNAME)}</option>`).join("");
+}
+
+async function scoreMuhurtaEvent() {
+  const out = document.getElementById("muh-ev-result");
+  const mcode = document.getElementById("muh-ev-select")?.value || "NAAMKARAN";
+  const elems = (document.getElementById("muh-ev-elems")?.value || "").split(",").map(s => s.trim()).filter(Boolean);
+  const res = await fetch("/v1/muhurta/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mcode, active_elements: elems }) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML = `<p><b>${esc(d.name)} (${esc(d.category)})</b>: ${fmtDigits(d.net_score)}/${fmtDigits(d.max_score)} · ${d.auspicious ? "AUSPICIOUS" : "CAUTION"}</p>`;
+}
+
+async function runSadeSatiWindows() {
+  const out = document.getElementById("sadesati-result");
+  out.innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
+  const res = await fetch("/v1/kundali/sadesati-windows?years=30", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  const rows = (d.windows || []).map(w => `<tr><td><b>${esc(w.phase)}</b></td><td>${esc(RASHI_NAMES[LANG][w.saturn_sign] || w.saturn_sign)}</td><td>${fmtDigits(w.entry_utc.slice(0, 10))}</td><td>${fmtDigits(w.exit_utc.slice(0, 10))}</td></tr>`).join("");
+  out.innerHTML = rows ? `<div class="table-wrap"><table><thead><tr><th>Phase</th><th>Saturn Sign</th><th>Entry</th><th>Exit</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">No Sade Sati / Dhaiyya windows in next 30 years.</p>`;
+}
+
+async function runVarshaphalCard() {
+  const out = document.getElementById("vp-result");
+  out.innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
+  const p = payload();
+  const yr = parseInt(document.getElementById("vp-year")?.value || "2026", 10);
+  const res = await fetch(`/v1/varshaphal/evaluate?target_year=${yr}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  const sahams = (d.sahams || []).slice(0, 12).map(s => `<span class="badge">${esc(s.name)} (${esc(s.meaning)}): ${esc(RASHI_NAMES[LANG][s.sign] || s.sign)}</span>`).join(" ");
+  out.innerHTML = `<p><b>Varshesha:</b> ${esc(PLANET_NAMES[LANG][d.varshesh] || d.varshesh)} · <b>Muntha:</b> H${fmtDigits(d.muntha_house)} · <b>Tier:</b> ${esc(d.tier)}</p><p>${esc(d.summary?.[LANG] || d.summary?.en || "")}</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${sahams}</div>`;
 }
 
 function renderAskResult(d) {

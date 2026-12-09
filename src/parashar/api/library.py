@@ -141,6 +141,60 @@ BUILTIN_PRESETS: tuple[dict[str, Any], ...] = (
             "print_friendly": True,
         },
     },
+    {
+        "id": "preset-horomode-horoscope",
+        "name": "HoroMode 1 — Horoscope",
+        "config": {
+            "report_type": "Complete Birth Horoscope",
+            "language": "hi",
+            "chart_style": "NORTH",
+            "sections": [
+                "birth_panchang",
+                "core_charts",
+                "planets_shadbala",
+                "yogas_doshas",
+                "dasha_md_ad",
+            ],
+            "dasha": {"depth": "summary", "horizon_years": 10, "date_format": "DD-MM-YYYY"},
+            "print_friendly": False,
+        },
+    },
+    {
+        "id": "preset-horomode-match",
+        "name": "HoroMode 2 — Marriage Match",
+        "config": {
+            "report_type": "Marriage and Compatibility",
+            "language": "hi",
+            "chart_style": "NORTH",
+            "sections": ["birth_panchang", "core_charts", "yogas_doshas", "life_profile"],
+            "dasha": {"depth": "summary", "horizon_years": 5, "date_format": "DD-MM-YYYY"},
+            "print_friendly": False,
+        },
+    },
+    {
+        "id": "preset-horomode-muhurta",
+        "name": "HoroMode 3 — Muhurta",
+        "config": {
+            "report_type": "Muhurta Report",
+            "language": "hi",
+            "chart_style": "NORTH",
+            "sections": ["birth_panchang", "core_charts"],
+            "dasha": {"depth": "summary", "horizon_years": 1, "date_format": "DD-MM-YYYY"},
+            "print_friendly": False,
+        },
+    },
+    {
+        "id": "preset-horomode-varshaphal",
+        "name": "HoroMode 4 — Varshaphala",
+        "config": {
+            "report_type": "Annual Outlook",
+            "language": "hi",
+            "chart_style": "NORTH",
+            "sections": ["birth_panchang", "core_charts", "yearly_outlook"],
+            "dasha": {"depth": "summary", "horizon_years": 1, "date_format": "DD-MM-YYYY"},
+            "print_friendly": False,
+        },
+    },
 )
 
 

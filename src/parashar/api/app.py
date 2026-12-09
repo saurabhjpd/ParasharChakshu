@@ -32,8 +32,11 @@ from parashar.astrocore.forecast import forecast_report
 from parashar.astrocore.gochara import compute_sadesati_windows
 from parashar.astrocore.jaimini import (
     argala_analysis,
+    arudha_padas_mode,
     chara_dasha,
+    compute_17_upagrahas,
     devata_and_chhayagraha,
+    extended_special_lagnas,
     rashi_drishti,
     special_lagnas,
 )
@@ -55,10 +58,12 @@ from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
 from parashar.astrocore.sensitivity import analyze_uncertainty, calculate_stability
+from parashar.astrocore.source2_tables import AYANAMSA_MODES
 from parashar.astrocore.strength import (
     GRAHAS_7,
     ashtakavarga,
     avasthas,
+    compute_avasthas,
     functional_nature,
     kakshya_for,
     panchadha_maitri,
@@ -735,6 +740,15 @@ def create_app(
                 "rashi_drishti_lagna": rashi_drishti(asc_sign),
                 "argala_lagna": argala_analysis(psigns_all, asc_sign),
                 "special_lagnas": special_lagnas(asc_lon, plons["SU"], k.birth_utc, sr),
+                "extended_special_lagnas": extended_special_lagnas(
+                    asc_lon, plons["SU"], plons["MO"], k.birth_utc, sr
+                ),
+                "arudha_padas_traditional": arudha_padas_mode(
+                    psigns_all, asc_sign, mode="TRADITIONAL"
+                ),
+                "arudha_padas_conditional": arudha_padas_mode(
+                    psigns_all, asc_sign, mode="CONDITIONAL"
+                ),
                 **dev_ch,
             },
             "ashtottari_dasha": build_ashtottari_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
@@ -742,6 +756,8 @@ def create_app(
             "shodhana_pinda": shodhana_and_pinda(ak["bav"], psigns7),
             "kakshya": {pid: kakshya_for(plons[pid]) for pid in GRAHAS_7},
             "upagrahas": up,
+            "upagrahas_17": compute_17_upagrahas(plons["SU"], asc_lon),
+            "avasthas": compute_avasthas(k.planets),
             "sensitive_points": sensitive_points(k.planets, asc_lon),
             "balarishta": balarishta_check(k.planets, asc_sign),
             "sarvatobhadra": sarvatobhadra_vedha(
@@ -812,6 +828,10 @@ def create_app(
                 engine(), cfg, jd0, days, int(moon["nakshatra"]), int(moon["sign"])
             ),
         }
+
+    @app.get("/v1/ayanamsas")
+    def ayanamsas_catalog() -> dict[str, Any]:
+        return {"count": len(AYANAMSA_MODES), "modes": AYANAMSA_MODES}
 
     @app.get("/v1/muhurta/events")
     def muhurta_events_catalog(category: str | None = Query(default=None)) -> dict[str, Any]:

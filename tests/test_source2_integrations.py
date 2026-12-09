@@ -122,3 +122,26 @@ def test_source2_panchavargiya_jaimini_upagrahas_geo_and_sadesati() -> None:
     r_sayan = client.post("/v1/kundali", json={**payload, "ayanamsa": "SAYAN"})
     assert r_sayan.status_code == 200
     assert float(r_sayan.json()["manifest"]["config"]["ayanamsa_value"]) == 0.0
+
+    r_ay = client.get("/v1/ayanamsas")
+    assert r_ay.status_code == 200 and r_ay.json()["count"] == 15
+
+    r_master = client.post("/v1/kundali/master", json={**payload, "ayanamsa": "LAHIRI"})
+    assert r_master.status_code == 200
+    m = r_master.json()
+    assert "extended_special_lagnas" in m["jaimini"]
+    assert "arudha_padas_traditional" in m["jaimini"]
+    assert "arudha_padas_conditional" in m["jaimini"]
+    assert len(m["upagrahas_17"]) == 17
+    assert "lajjitadi" in m["avasthas"]["SU"] and "shayanadi" in m["avasthas"]["SU"]
+
+    presets = client.get("/v1/library/presets").json()
+    preset_names = {p["name"] for p in presets}
+    assert "HoroMode 1 — Horoscope" in preset_names
+    assert "HoroMode 4 — Varshaphala" in preset_names
+
+    ui_html = client.get("/").text
+    assert "YUKTESHWAR" in ui_html and "SAYAN" in ui_html
+    assert "loadMuhurtaEvents" in ui_html
+    assert "runSadeSatiWindows" in ui_html
+    assert "runVarshaphalCard" in ui_html
