@@ -150,3 +150,128 @@ def render_sudarshan_chakra_svg(
     )
     parts.append("</svg>")
     return "\n".join(parts)
+
+
+_SOUTH_SIGN_POS: dict[int, tuple[int, int]] = {
+    12: (0, 0),
+    1: (1, 0),
+    2: (2, 0),
+    3: (3, 0),
+    4: (3, 1),
+    5: (3, 2),
+    6: (3, 3),
+    7: (2, 3),
+    8: (1, 3),
+    9: (0, 3),
+    10: (0, 2),
+    11: (0, 1),
+}
+
+
+def render_south_indian_svg(
+    chart: Chart,
+    lang: Literal["en", "hi"] = "hi",
+    devanagari_digits: bool = False,
+) -> str:
+    """Render fixed-sign South Indian square Kundali chart."""
+    size = 360
+    cell_sz = size / 4.0
+    by_sign: dict[int, list[str]] = {c.rashi: list(c.planets) for c in chart.cells}
+    asc_sign = next(c.rashi for c in chart.cells if c.house == 1)
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" '
+        f'width="360" height="360" role="img" lang="{lang}" aria-label="South Indian Kundali">',
+        f'<rect x="1" y="1" width="{size - 2}" height="{size - 2}" fill="none" stroke="currentColor" stroke-width="2"/>',
+        f'<rect x="{cell_sz}" y="{cell_sz}" width="{cell_sz * 2}" height="{cell_sz * 2}" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+    ]
+    for sign, (col, row) in _SOUTH_SIGN_POS.items():
+        x = col * cell_sz
+        y = row * cell_sz
+        parts.append(
+            f'<rect data-rashi="{sign}" x="{x:.1f}" y="{y:.1f}" width="{cell_sz:.1f}" height="{cell_sz:.1f}" '
+            'fill="none" stroke="currentColor" stroke-width="1.2"/>'
+        )
+        lbl = f"{_digits(sign, devanagari_digits)}" + (
+            (" · लग्न" if lang == "hi" else " · Asc") if sign == asc_sign else ""
+        )
+        parts.append(
+            f'<text x="{x + 6:.1f}" y="{y + 13:.1f}" font-size="10" font-weight="700">{escape(lbl)}</text>'
+        )
+        pl = by_sign.get(sign, [])
+        for idx, pid in enumerate(pl[:4]):
+            py = y + 32 + idx * 14
+            parts.append(
+                f'<text data-planet="{pid}" x="{x + cell_sz / 2:.1f}" y="{py:.1f}" font-size="12" '
+                f'font-weight="600" text-anchor="middle">{escape(_label(pid, lang))}</text>'
+            )
+    title_lbl = f"{chart.kind} (दक्षिण)" if lang == "hi" else f"{chart.kind} (South)"
+    parts.append(
+        f'<text x="{size / 2}" y="{size / 2}" font-size="14" font-weight="700" '
+        f'text-anchor="middle" dominant-baseline="central">{escape(title_lbl)}</text>'
+    )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+_EAST_SIGN_ANCHORS: dict[int, tuple[float, float]] = {
+    1: (180.0, 55.0),
+    2: (85.0, 32.0),
+    3: (35.0, 82.0),
+    4: (55.0, 180.0),
+    5: (35.0, 278.0),
+    6: (85.0, 328.0),
+    7: (180.0, 305.0),
+    8: (275.0, 328.0),
+    9: (325.0, 278.0),
+    10: (305.0, 180.0),
+    11: (325.0, 82.0),
+    12: (275.0, 32.0),
+}
+
+
+def render_east_indian_svg(
+    chart: Chart,
+    lang: Literal["en", "hi"] = "hi",
+    devanagari_digits: bool = False,
+) -> str:
+    """Render fixed-sign East Indian (Bengali/Odia/Assamese) Kundali chart."""
+    s = 360.0
+    t = 120.0
+    by_sign: dict[int, list[str]] = {c.rashi: list(c.planets) for c in chart.cells}
+    asc_sign = next(c.rashi for c in chart.cells if c.house == 1)
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s} {s}" '
+        f'width="360" height="360" role="img" lang="{lang}" aria-label="East Indian Kundali">',
+        f'<rect x="1" y="1" width="{s - 2}" height="{s - 2}" fill="none" stroke="currentColor" stroke-width="2"/>',
+        f'<line x1="{t}" y1="0" x2="{t}" y2="{s}" stroke="currentColor" stroke-width="1.3"/>',
+        f'<line x1="{2 * t}" y1="0" x2="{2 * t}" y2="{s}" stroke="currentColor" stroke-width="1.3"/>',
+        f'<line x1="0" y1="{t}" x2="{s}" y2="{t}" stroke="currentColor" stroke-width="1.3"/>',
+        f'<line x1="0" y1="{2 * t}" x2="{s}" y2="{2 * t}" stroke="currentColor" stroke-width="1.3"/>',
+        f'<line x1="0" y1="0" x2="{t}" y2="{t}" stroke="currentColor" stroke-width="1.1"/>',
+        f'<line x1="{s}" y1="0" x2="{2 * t}" y2="{t}" stroke="currentColor" stroke-width="1.1"/>',
+        f'<line x1="0" y1="{s}" x2="{t}" y2="{2 * t}" stroke="currentColor" stroke-width="1.1"/>',
+        f'<line x1="{s}" y1="{s}" x2="{2 * t}" y2="{2 * t}" stroke="currentColor" stroke-width="1.1"/>',
+    ]
+    for sign, (ax, ay) in _EAST_SIGN_ANCHORS.items():
+        pl = by_sign.get(sign, [])
+        tag = ("लग्न" if lang == "hi" else "Asc") if sign == asc_sign else ""
+        pl_str = " ".join(_label(p, lang) for p in pl)
+        hdr = f"{_digits(sign, devanagari_digits)}" + (f" {tag}" if tag else "")
+        parts.append(
+            f'<text data-rashi="{sign}" x="{ax:.1f}" y="{ay - 8:.1f}" font-size="10" font-weight="700" '
+            f'text-anchor="middle">{escape(hdr)}</text>'
+        )
+        if pl_str:
+            parts.append(
+                f'<text x="{ax:.1f}" y="{ay + 8:.1f}" font-size="11" font-weight="600" '
+                f'text-anchor="middle">{escape(pl_str)}</text>'
+            )
+    title_lbl = f"{chart.kind} (पूर्व)" if lang == "hi" else f"{chart.kind} (East)"
+    parts.append(
+        f'<text x="{s / 2}" y="{s / 2}" font-size="14" font-weight="700" '
+        f'text-anchor="middle" dominant-baseline="central">{escape(title_lbl)}</text>'
+    )
+    parts.append("</svg>")
+    return "\n".join(parts)

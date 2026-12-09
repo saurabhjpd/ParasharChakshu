@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import time
 import uuid
 from collections import defaultdict, deque
 from collections.abc import Awaitable, Callable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -18,9 +19,10 @@ from pydantic import BaseModel, Field, field_validator
 
 from parashar.api.library import LibraryStore
 from parashar.api.pdf import render_kundali_pdf
-from parashar.api.render import render_svg
+from parashar.api.render import render_east_indian_svg, render_south_indian_svg, render_svg
 from parashar.api.ui import UI_HTML
 from parashar.astrocore.charts import build_varga
+from parashar.astrocore.cross_system import evaluate_cross_system
 from parashar.astrocore.dasha import (
     YEAR_DAYS_365_25,
     build_ashtottari_dasha,
@@ -95,12 +97,17 @@ from parashar.astrocore.varshaphal import (
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.decision_intelligence import ConversationManager, investigate_question
+from parashar.decision_intelligence.response_builder import (
+    format_response_mode,
+    retrieve_classical_citations,
+)
 from parashar.services.auth import AuthError, resolve_actor
 from parashar.services.platform import (
     AccessDeniedError,
     PlatformService,
     ShareExpiredOrRevokedError,
 )
+from parashar.services.research_lab import ResearchLabStore
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
@@ -447,11 +454,17 @@ def create_app(
         chart: Literal["D1", "CHANDRA", "D9", "CHALIT"] = "D1",
         lang: Literal["en", "hi"] = "hi",
         devanagari_digits: bool = Query(default=True),
+        style: Literal["NORTH", "SOUTH", "EAST"] = Query(default="NORTH"),
     ) -> Response:
         k = run(req)
-        return Response(
-            render_svg(k.charts[chart], lang, devanagari_digits), media_type="image/svg+xml"
-        )
+        ch = k.charts[chart]
+        if style == "SOUTH":
+            svg_out = render_south_indian_svg(ch, lang, devanagari_digits)
+        elif style == "EAST":
+            svg_out = render_east_indian_svg(ch, lang, devanagari_digits)
+        else:
+            svg_out = render_svg(ch, lang, devanagari_digits)
+        return Response(svg_out, media_type="image/svg+xml")
 
     @app.post("/v1/kundali/uncertainty")
     def uncertainty(
@@ -891,6 +904,120 @@ def create_app(
         moon = next(p for p in k.planets if p["id"] == "MO")
         windows = compute_sadesati_windows(engine(), cfg, int(moon["sign"]), jd0, years=years)
         return {"ayanamsa": req.ayanamsa, "natal_moon_sign": int(moon["sign"]), "windows": windows}
+
+    research_lab = ResearchLabStore()
+
+    @app.post("/v1/kundali/cross-system")
+    def cross_system_analysis(
+        req: BirthRequest,
+        domain: str = Query(default="career"),
+    ) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        pred = predict_comprehensive(
+            k, engine(), cfg, req.latitude, req.longitude, as_of_utc=datetime.now(UTC)
+        )
+        dom_map = {d["domain"]: d for d in pred["domains"]}
+        dom_data = dom_map.get(domain.lower(), pred["domains"][0])
+        asc_lon = float(k.lagna["longitude"])
+        plons = {p["id"]: float(p["longitude"]) for p in k.planets}
+        kp_data = kp_table(k.planets, asc_lon)
+        vp = evaluate_tajika_varshaphal(
+            engine(),
+            cfg,
+            plons["SU"],
+            int(k.lagna["sign"]),
+            float(julian_day_ut(k.birth_utc)),
+            req.latitude,
+            req.longitude,
+            datetime.now(UTC).year,
+            req.local.year,
+        )
+        ranked = evaluate_ranked_knowledge_bank(pred["normalized_facts"], limit=8)
+        return evaluate_cross_system(
+            domain=domain.lower(),
+            domain_data=dom_data,
+            kp_data=kp_data,
+            jaimini_data=pred,
+            varga_concordance=pred.get("varga_concordance"),
+            period_interaction=pred["period_interaction"],
+            varshaphal=vp,
+            ranked_insights=ranked,
+        )
+
+    @app.post("/v1/kundali/ask-what-if")
+    def ask_what_if(
+        req: AskRequest,
+        delta_minutes: int = Query(default=15, ge=-120, le=120),
+        mode: Literal["simple", "detailed", "scholar"] = Query(default="detailed"),
+        lang: Literal["en", "hi", "hinglish"] = Query(default="en"),
+    ) -> dict[str, Any]:
+        b1 = ask_question_endpoint(req)
+        req2 = req.model_copy(update={"local": req.local + timedelta(minutes=delta_minutes)})
+        b2 = ask_question_endpoint(req2)
+        k1 = run(req)
+        k2 = run(req2)
+        sources_path = Path(__file__).resolve().parents[1] / "knowledge" / "sources.json"
+        sources_reg = (
+            json.loads(sources_path.read_text(encoding="utf-8")) if sources_path.exists() else {}
+        )
+        citations = retrieve_classical_citations(b1.get("evidence_trace", []), sources_reg)
+        return {
+            "base": format_response_mode(b1, mode=mode, lang=lang),
+            "shifted": {
+                "delta_minutes": delta_minutes,
+                "shifted_local": req2.local.isoformat(),
+                "lagna_sign": int(k2.lagna["sign"]),
+                "base_lagna_sign": int(k1.lagna["sign"]),
+                "lagna_changed": int(k2.lagna["sign"]) != int(k1.lagna["sign"]),
+                "summary": b2.get("summary"),
+            },
+            "classical_citations": citations,
+        }
+
+    @app.post("/v1/research/charts")
+    def research_import_chart(body: dict[str, Any]) -> dict[str, Any]:
+        req = BirthRequest.model_validate(body["birth"])
+        k = run(req)
+        yogas = [y["name"]["en"] for y in detect_yogas(k.planets, int(k.lagna["sign"]))]
+        return research_lab.add_chart(
+            case_id=body.get("case_id"),
+            source=str(body.get("source", "user_submitted")),
+            reliability=str(body.get("reliability", "VERIFIED")),
+            asc_sign=int(k.lagna["sign"]),
+            birth_lord=k.dasha.birth_lord,
+            planets=k.planets,
+            yogas=yogas,
+            events=list(body.get("events", [])),
+            birth=body["birth"],
+        )
+
+    @app.get("/v1/research/search")
+    def research_search(
+        planet_in_house: str | None = Query(default=None),
+        yoga_name: str | None = Query(default=None),
+        dasha_lord: str | None = Query(default=None),
+        asc_sign: int | None = Query(default=None),
+        event_domain: str | None = Query(default=None),
+        limit: int = Query(default=100, ge=1, le=500),
+    ) -> dict[str, Any]:
+        matches = research_lab.search_charts(
+            planet_in_house=planet_in_house,
+            yoga_name=yoga_name,
+            dasha_lord=dasha_lord,
+            asc_sign=asc_sign,
+            event_domain=event_domain,
+            limit=limit,
+        )
+        return {"count": len(matches), "charts": matches}
+
+    @app.post("/v1/research/experiment")
+    def research_experiment(body: dict[str, Any]) -> dict[str, Any]:
+        return research_lab.evaluate_hypothesis(
+            condition_type=str(body.get("condition_type", "planet_in_house")),
+            condition_value=str(body.get("condition_value", "JU:10")),
+            target_event_domain=str(body.get("target_event_domain", "career")),
+        )
 
     @app.post("/v1/kundali/btr")
     def birth_time_rectification(req: BtrRequest) -> list[dict[str, Any]]:

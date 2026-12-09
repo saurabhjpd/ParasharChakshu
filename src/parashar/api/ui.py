@@ -827,6 +827,14 @@ UI_HTML = """<!doctype html>
               <option value="PLACIDUS">PLACIDUS</option>
             </select>
           </div>
+          <div>
+            <label for="chart-style">Chart Style</label>
+            <select id="chart-style" onchange="if(DATA) renderChart()">
+              <option value="NORTH">North Indian</option>
+              <option value="SOUTH">South Indian</option>
+              <option value="EAST">East Indian</option>
+            </select>
+          </div>
         </div>
         <div class="row">
           <div>
@@ -1412,7 +1420,8 @@ async function ensureSvg(chart, lang, devDigits) {
   if (!["D1", "CHANDRA", "D9", "CHALIT"].includes(chart)) return "";
   const key = `${chart}_${lang}_${devDigits ? "dev" : "west"}`;
   if (SVGS[key]) return SVGS[key];
-  const r = await fetch(`/v1/kundali/chart.svg?chart=${chart}&lang=${lang}&devanagari_digits=${devDigits}`, {
+  const style = document.getElementById("chart-style")?.value || "NORTH";
+  const r = await fetch(`/v1/kundali/chart.svg?chart=${chart}&lang=${lang}&devanagari_digits=${devDigits}&style=${encodeURIComponent(style)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload())
@@ -1961,6 +1970,27 @@ function initInteractiveTools() {
           <button type="button" style="width:auto; margin:0;" onclick="runVarshaphalCard()">${LANG === "hi" ? "वर्षफल देखें" : "Evaluate Varshaphal"}</button>
         </div>
         <div id="vp-result"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3>${LANG === "hi" ? "क्रॉस-सिस्टम इंटेलिजेंस एवं साक्ष्य ट्री" : "Cross-System Intelligence & Prediction Evidence Explorer"}</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+          <select id="cs-domain" style="width:auto;">
+            <option value="career">Career</option><option value="marriage">Marriage</option><option value="wealth">Wealth</option><option value="education">Education</option><option value="family">Family</option>
+          </select>
+          <button type="button" style="width:auto; margin:0;" onclick="runCrossSystem()">${LANG === "hi" ? "तुलनात्मक विश्लेषण" : "Explore Evidence Tree"}</button>
+        </div>
+        <div id="cs-result"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3>${LANG === "hi" ? "ज्योतिष अनुसंधान प्रयोगशाला (Research Lab)" : "Astrology Research Laboratory"}</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+          <input id="res-ev-dom" type="text" value="career" placeholder="Event domain" style="width:120px;" />
+          <button type="button" style="width:auto; margin:0;" onclick="importResearchChart()">${LANG === "hi" ? "वर्तमान कुंडली जोड़ें" : "Import Current Chart"}</button>
+          <input id="res-q-pih" type="text" placeholder="Planet:House (e.g. JU:10)" style="width:170px;" />
+          <button type="button" class="secondary" style="width:auto;" onclick="searchResearchCharts()">${LANG === "hi" ? "खोजें" : "Search Charts"}</button>
+          <button type="button" class="secondary" style="width:auto;" onclick="runResearchExperiment()">${LANG === "hi" ? "नियम परीक्षण" : "Run Hypothesis"}</button>
+        </div>
+        <div id="res-result"></div>
       </div>`;
     loadMuhurtaEvents();
   }
@@ -2112,6 +2142,51 @@ async function runVarshaphalCard() {
   const d = await res.json();
   const sahams = (d.sahams || []).slice(0, 12).map(s => `<span class="badge">${esc(s.name)} (${esc(s.meaning)}): ${esc(RASHI_NAMES[LANG][s.sign] || s.sign)}</span>`).join(" ");
   out.innerHTML = `<p><b>Varshesha:</b> ${esc(PLANET_NAMES[LANG][d.varshesh] || d.varshesh)} · <b>Muntha:</b> H${fmtDigits(d.muntha_house)} · <b>Tier:</b> ${esc(d.tier)}</p><p>${esc(d.summary?.[LANG] || d.summary?.en || "")}</p><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${sahams}</div>`;
+}
+
+async function runCrossSystem() {
+  const out = document.getElementById("cs-result");
+  out.innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
+  const dom = document.getElementById("cs-domain")?.value || "career";
+  const res = await fetch(`/v1/kundali/cross-system?domain=${encodeURIComponent(dom)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  const rows = (d.methods || []).map(m => `<tr><td><b>${esc(m.method)}</b></td><td>${esc(m.stance)}</td><td>${esc(m.detail)}</td></tr>`).join("");
+  const tree = d.evidence_explorer?.tree || {};
+  out.innerHTML =
+    `<div class="table-wrap"><table><thead><tr><th>System</th><th>Stance</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+    `<p class="muted" style="margin-top:6px;"><b>Agreements:</b> ${esc((d.agreements || []).join(", ") || "None")} · <b>Disagreements:</b> ${esc((d.disagreements || []).join(", ") || "None")}</p>` +
+    `<details style="margin-top:6px;"><summary><b>Evidence Explorer Tree</b></summary><pre style="font-size:11px;white-space:pre-wrap;">${esc(JSON.stringify(tree, null, 2))}</pre></details>`;
+}
+
+async function importResearchChart() {
+  const out = document.getElementById("res-result");
+  const dom = document.getElementById("res-ev-dom")?.value || "career";
+  const res = await fetch("/v1/research/charts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ birth: payload(), source: "ui_workbench", events: [{ domain: dom, date: "2020-01-01" }] }) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML = `<p>Imported <b>${esc(d.case_id)}</b> (Asc Rashi ${fmtDigits(d.asc_sign)}, Events=${fmtDigits(d.events_count)}).</p>`;
+}
+
+async function searchResearchCharts() {
+  const out = document.getElementById("res-result");
+  const pih = document.getElementById("res-q-pih")?.value.trim() || "";
+  const qs = pih ? `?planet_in_house=${encodeURIComponent(pih)}` : "";
+  const res = await fetch(`/v1/research/search${qs}`);
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML = `<p>Found <b>${fmtDigits(d.count)}</b> matching charts.</p>` +
+    `<ul>${(d.charts || []).slice(0, 10).map(c => `<li><b>${esc(c.case_id)}</b> (${esc(c.source)}): Asc ${fmtDigits(c.asc_sign)} · Yogas: ${esc((c.yogas || []).slice(0, 3).join(", "))}</li>`).join("")}</ul>`;
+}
+
+async function runResearchExperiment() {
+  const out = document.getElementById("res-result");
+  const pih = document.getElementById("res-q-pih")?.value.trim() || "JU:10";
+  const dom = document.getElementById("res-ev-dom")?.value.trim() || "career";
+  const res = await fetch("/v1/research/experiment", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ condition_type: "planet_in_house", condition_value: pih, target_event_domain: dom }) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML = `<p><b>Hypothesis ${esc(d.condition_value)} → ${esc(d.target_event_domain)}</b> (${fmtDigits(d.total_charts)} charts): TP=${fmtDigits(d.tp)}, FP=${fmtDigits(d.fp)}, FN=${fmtDigits(d.fn)} · Precision=${fmtDigits(d.precision)}, Recall=${fmtDigits(d.recall)}</p>`;
 }
 
 function renderAskResult(d) {

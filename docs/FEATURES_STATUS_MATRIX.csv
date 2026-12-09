@@ -65,8 +65,8 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 1,Core Astronomical & Birth Chart Engine,Kundli generation,Surya Kundali,IMPLEMENTED,Included in Sudarshan outer ring & charts
 1,Core Astronomical & Birth Chart Engine,Kundli generation,Sudarshan Chakra,IMPLEMENTED,render_sudarshan_chakra_svg in render.py & PDF Section 2
 1,Core Astronomical & Birth Chart Engine,Kundli generation,North Indian chart,IMPLEMENTED,Primary SVG & PDF chart renderer in render.py/pdf_components.py
-1,Core Astronomical & Birth Chart Engine,Kundli generation,South Indian chart,NOT_IMPLEMENTED,Only North Indian diamond SVG implemented
-1,Core Astronomical & Birth Chart Engine,Kundli generation,East Indian chart,NOT_IMPLEMENTED,Only North Indian diamond SVG implemented
+1,Core Astronomical & Birth Chart Engine,Kundli generation,South Indian chart,IMPLEMENTED,"render_south_indian_svg in render.py, /v1/kundali/chart.svg?style=SOUTH & UI"
+1,Core Astronomical & Birth Chart Engine,Kundli generation,East Indian chart,IMPLEMENTED,"render_east_indian_svg in render.py, /v1/kundali/chart.svg?style=EAST & UI"
 1,Core Astronomical & Birth Chart Engine,Kundli generation,Custom chart layouts,PARTIAL,Custom PDF section presets exist; custom SVG chart geometry not implemented
 1,Core Astronomical & Birth Chart Engine,Kundli generation,Multi-chart comparison,IMPLEMENTED,/v1/library/kundalis/compare & synastry endpoints
 2,Classical Vedic Astrology Engine,Parashari astrology,Twelve-house interpretation,IMPLEMENTED,bhava_judgement.py & PDF Section 4
@@ -178,7 +178,7 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 3,Advanced Predictive Intelligence Engine,D. Prediction quality and intelligence,"Confidence score, provenance, rule explanation, BTR sensitivity",IMPLEMENTED,"ranker.py, sensitivity.py, evidence_graph.py"
 3,Advanced Predictive Intelligence Engine,D. Prediction quality and intelligence,Historical accuracy tracking (FP/FN) & expert calibration,PARTIAL,Golden benchmark runner exists (tests/golden/expert_validation_v1); PENDING_HUMAN_EXPERT_LABELS
 4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,Context-aware Q&A in EN/HI using chart facts,IMPLEMENTED,decision_intelligence/ + /v1/kundali/ask & /v1/kundali/chat
-4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,Hinglish conversations,PARTIAL,EN and HI supported; dedicated Hinglish mode not implemented
+4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,Hinglish conversations,IMPLEMENTED,lang=hinglish in response_builder.py & /v1/kundali/ask-what-if
 4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,Voice-based questions,NOT_IMPLEMENTED,Text-only; voice-to-text not implemented
 4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,"Simple, Detailed and Scholar explanation modes",IMPLEMENTED,response_builder.py supports simple/detailed/scholar
 4,AI Astrologer & Intelligent Interpretation,Intelligent interpretation,"Automatic summary, domains, 10-yr outlook, provenance",IMPLEMENTED,"patrika_profile.py, predictor.py, PDF & UI"
@@ -200,7 +200,7 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 10,"Nadi, Special Chakras & Traditional Systems","Nadi, Special Chakras & Traditional Systems","Kota, Ghata, Pancha Pakshi, Shoola Chakras & Nadi",NOT_IMPLEMENTED,Not implemented
 11,"Numerology, Vastu & Complementary Systems","Numerology, Vastu & Complementary Systems","Vedic/Chaldean/Pythagorean Numerology, Lo Shu & Vastu",NOT_IMPLEMENTED,Independent complementary modules not built (Naam Akshar only)
 12,Historical Kundli Library & Research,Kundli Repository & Benchmark,"Personal/Client Kundali library, 30-chart benchmark runner, golden fixtures",PARTIAL,Library CRUD & benchmark runner built; public famous-charts search & human SME labels pending
-12,Historical Kundli Library & Research,Historical Kundli Library & Research,Research Lab (search by Yoga/Dasha across 1000s of charts),NOT_IMPLEMENTED,Bulk combination query engine not built
+12,Historical Kundli Library & Research,Historical Kundli Library & Research,Research Lab (search by Yoga/Dasha across 1000s of charts),IMPLEMENTED,ResearchLabStore in services/research_lab.py + /v1/research/* & UI
 13,Classical Astrology Knowledge Repository,Integrated Texts & Citations,"BPHS, Brihat Jataka, Hora Sara, Jataka Parijata, Sarvartha Chintamani, Jaimini, Tajika",IMPLEMENTED,14 JSON rule files + sources.json in src/parashar/knowledge/
 13,Classical Astrology Knowledge Repository,Classical Astrology Knowledge Repository,Full Sanskrit verse search & audio learning,NOT_IMPLEMENTED,Provenance citations stored; full searchable Sanskrit corpus & audio not built
 14,AI-Powered Kundli Image Recognition,AI-Powered Kundli Image Recognition,Handwritten/printed Kundli OCR & chart reconstruction,NOT_IMPLEMENTED,Not implemented
