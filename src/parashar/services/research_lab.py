@@ -49,6 +49,30 @@ class ResearchLabStore:
                 )
                 """
             )
+            con.execute(
+                """
+                CREATE TABLE IF NOT EXISTS sme_annotations (
+                    id TEXT PRIMARY KEY,
+                    case_id TEXT NOT NULL,
+                    reviewer TEXT NOT NULL,
+                    rating INTEGER NOT NULL,
+                    notes TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+                """
+            )
+            con.execute(
+                """
+                CREATE TABLE IF NOT EXISTS ai_corrections (
+                    id TEXT PRIMARY KEY,
+                    question TEXT NOT NULL,
+                    original_summary TEXT NOT NULL,
+                    corrected_text TEXT NOT NULL,
+                    astrologer_id TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+                """
+            )
 
     def add_chart(
         self,
@@ -95,9 +119,11 @@ class ResearchLabStore:
         dasha_lord: str | None = None,
         asc_sign: int | None = None,
         event_domain: str | None = None,
+        varga_d9_planet: str | None = None,
+        planet_deg_range: str | None = None,
         limit: int = 100,
     ) -> list[dict[str, Any]]:
-        """Search research charts by planetary placement (e.g. JU:10), Yoga, Dasha lord, Lagna, or event."""
+        """Search research charts by placement, Yoga, Dasha, D9 sign, degree range, or event."""
         with self._conn() as con:
             rows = con.execute("SELECT * FROM research_charts ORDER BY created_at DESC").fetchall()
 
@@ -106,6 +132,19 @@ class ResearchLabStore:
             p_str, h_str = planet_in_house.split(":", 1)
             target_pid = p_str.strip().upper()
             target_h = int(h_str.strip())
+
+        d9_pid, d9_sign = None, None
+        if varga_d9_planet and ":" in varga_d9_planet:
+            p_str, s_str = varga_d9_planet.split(":", 1)
+            d9_pid = p_str.strip().upper()
+            d9_sign = int(s_str.strip())
+
+        deg_pid, deg_lo, deg_hi = None, 0.0, 360.0
+        if planet_deg_range and ":" in planet_deg_range and "-" in planet_deg_range:
+            p_str, rng = planet_deg_range.split(":", 1)
+            lo_s, hi_s = rng.split("-", 1)
+            deg_pid = p_str.strip().upper()
+            deg_lo, deg_hi = float(lo_s), float(hi_s)
 
         results: list[dict[str, Any]] = []
         for r in rows:
@@ -121,6 +160,20 @@ class ResearchLabStore:
                 if not any(
                     str(p.get("id")).upper() == target_pid
                     and int(p.get("house_whole") or 0) == target_h
+                    for p in planets
+                ):
+                    continue
+            if d9_pid and d9_sign is not None:
+                if not any(
+                    str(p.get("id")).upper() == d9_pid
+                    and (int(float(p.get("longitude", 0.0)) // (30.0 / 9.0)) % 12 + 1) == d9_sign
+                    for p in planets
+                ):
+                    continue
+            if deg_pid is not None:
+                if not any(
+                    str(p.get("id")).upper() == deg_pid
+                    and deg_lo <= float(p.get("longitude", -1.0)) <= deg_hi
                     for p in planets
                 ):
                     continue
@@ -147,6 +200,51 @@ class ResearchLabStore:
             if len(results) >= limit:
                 break
         return results
+
+    def add_annotation(
+        self,
+        *,
+        case_id: str,
+        reviewer: str,
+        rating: int,
+        notes: str,
+    ) -> dict[str, Any]:
+        aid = f"ann-{uuid.uuid4().hex[:8]}"
+        now = datetime.now(UTC).isoformat()
+        with self._conn() as con:
+            con.execute(
+                "INSERT INTO sme_annotations (id, case_id, reviewer, rating, notes, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (aid, case_id, reviewer, int(rating), notes, now),
+            )
+        return {"id": aid, "case_id": case_id, "reviewer": reviewer, "rating": int(rating)}
+
+    def save_correction(
+        self,
+        *,
+        question: str,
+        original_summary: str,
+        corrected_text: str,
+        astrologer_id: str = "astro-1",
+    ) -> dict[str, Any]:
+        cid = f"corr-{uuid.uuid4().hex[:8]}"
+        now = datetime.now(UTC).isoformat()
+        with self._conn() as con:
+            con.execute(
+                "INSERT INTO ai_corrections (id, question, original_summary, corrected_text, astrologer_id, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (cid, question, original_summary, corrected_text, astrologer_id, now),
+            )
+        return {"id": cid, "astrologer_id": astrologer_id, "created_at": now}
+
+    def dashboard_summary(self) -> dict[str, Any]:
+        with self._conn() as con:
+            c_cnt = con.execute("SELECT COUNT(*) FROM research_charts").fetchone()[0]
+            a_cnt = con.execute("SELECT COUNT(*) FROM sme_annotations").fetchone()[0]
+            k_cnt = con.execute("SELECT COUNT(*) FROM ai_corrections").fetchone()[0]
+        return {
+            "total_charts": int(c_cnt),
+            "sme_annotations": int(a_cnt),
+            "ai_corrections": int(k_cnt),
+        }
 
     def evaluate_hypothesis(
         self,

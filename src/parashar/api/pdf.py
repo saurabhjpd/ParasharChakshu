@@ -18,7 +18,11 @@ from parashar.api.pdf_components import (
     sign_name,
 )
 from parashar.api.pdf_theme import build_css
-from parashar.api.render import render_sudarshan_chakra_svg
+from parashar.api.render import (
+    render_east_indian_svg,
+    render_south_indian_svg,
+    render_sudarshan_chakra_svg,
+)
 from parashar.astrocore.charts import Chart
 from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.zodiac import NAKSHATRAS
@@ -220,16 +224,27 @@ def _build_html(
     d10_chart = ext.get("d10")
     vargas_map: dict[str, Chart] = ext.get("vargas") or {}
 
+    c_style = str(
+        (ext.get("report_meta") or {}).get("chart_style") or ext.get("chart_style") or "NORTH"
+    ).upper()
+
+    def _chart_svg(ch: Chart, large: bool = False) -> str:
+        if c_style == "SOUTH":
+            return render_south_indian_svg(ch, lang, dev)
+        if c_style == "EAST":
+            return render_east_indian_svg(ch, lang, dev)
+        return render_kundali_svg(ch, lang, dev, large=large)
+
     primary_pair_1 = f"""
     <div class="charts-2up">
-      <div class="chart-panel"><div class="chart-title">{"लग्न कुंडली (राशि चक्र)" if hi else "D1 Rashi Kundali"}</div>{render_kundali_svg(charts["D1"], lang, dev, large=True)}</div>
-      <div class="chart-panel"><div class="chart-title">{"नवांश कुंडली" if hi else "D9 Navamsha Kundali"}</div>{render_kundali_svg(charts["D9"], lang, dev, large=True)}</div>
+      <div class="chart-panel"><div class="chart-title">{"लग्न कुंडली (राशि चक्र)" if hi else "D1 Rashi Kundali"}</div>{_chart_svg(charts["D1"], large=True)}</div>
+      <div class="chart-panel"><div class="chart-title">{"नवांश कुंडली" if hi else "D9 Navamsha Kundali"}</div>{_chart_svg(charts["D9"], large=True)}</div>
     </div>
     """
     primary_pair_2 = f"""
     <div class="charts-2up">
-      <div class="chart-panel"><div class="chart-title">{"चन्द्र कुंडली" if hi else "Chandra Kundali"}</div>{render_kundali_svg(charts["CHANDRA"], lang, dev, large=True)}</div>
-      {f'<div class="chart-panel"><div class="chart-title">{"दशमांश कुंडली (कर्म)" if hi else "D10 Dashamsha (Career)"}</div>{render_kundali_svg(d10_chart, lang, dev, large=True)}</div>' if d10_chart else ""}
+      <div class="chart-panel"><div class="chart-title">{"चन्द्र कुंडली" if hi else "Chandra Kundali"}</div>{_chart_svg(charts["CHANDRA"], large=True)}</div>
+      {f'<div class="chart-panel"><div class="chart-title">{"दशमांश कुंडली (कर्म)" if hi else "D10 Dashamsha (Career)"}</div>{_chart_svg(d10_chart, large=True)}</div>' if d10_chart else ""}
     </div>
     """
 
@@ -254,7 +269,7 @@ def _build_html(
                 f'<div class="chart-panel">'
                 f'<div class="chart-title">{escape(vt)}</div>'
                 f'<div class="two-col" style="margin-bottom:0;">'
-                f'<div style="flex:1.05;">{render_kundali_svg(ch, lang, dev)}</div>'
+                f'<div style="flex:1.05;">{_chart_svg(ch)}</div>'
                 f'<div style="flex:0.95;">{_varga_companion_table(ch, lang, dev)}</div>'
                 f"</div></div>"
             )

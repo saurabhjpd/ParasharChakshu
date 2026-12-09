@@ -89,6 +89,16 @@ class PlatformService:
                     allowed INTEGER NOT NULL,
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS appointments (
+                    id TEXT PRIMARY KEY,
+                    client_id TEXT NOT NULL,
+                    title TEXT NOT NULL,
+                    scheduled_at TEXT NOT NULL,
+                    notes TEXT DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'SCHEDULED',
+                    created_by TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
                 """
             )
 
@@ -409,3 +419,44 @@ class PlatformService:
         with sqlite3.connect(str(self.db_path)) as src, sqlite3.connect(str(dest)) as dst:
             src.backup(dst)
         return {"backup_path": str(dest), "size_bytes": dest.stat().st_size}
+
+    # --- Appointment Calendar ---
+    def schedule_appointment(
+        self,
+        *,
+        client_id: str,
+        title: str,
+        scheduled_at: str,
+        notes: str = "",
+        actor_id: str = "default",
+    ) -> dict[str, Any]:
+        aid = f"appt-{uuid.uuid4().hex[:8]}"
+        now = _now().isoformat()
+        with self._conn() as con:
+            con.execute(
+                "INSERT INTO appointments (id, client_id, title, scheduled_at, notes, status, created_by, created_at) VALUES (?, ?, ?, ?, ?, 'SCHEDULED', ?, ?)",
+                (aid, client_id, title, scheduled_at, notes, actor_id, now),
+            )
+        return {
+            "id": aid,
+            "client_id": client_id,
+            "title": title,
+            "scheduled_at": scheduled_at,
+            "notes": notes,
+            "status": "SCHEDULED",
+        }
+
+    def list_appointments(
+        self, *, actor_id: str = "default", actor_role: str = "ASTROLOGER"
+    ) -> list[dict[str, Any]]:
+        with self._conn() as con:
+            if actor_role.upper() == "ADMIN":
+                rows = con.execute(
+                    "SELECT * FROM appointments ORDER BY scheduled_at ASC"
+                ).fetchall()
+            else:
+                rows = con.execute(
+                    "SELECT * FROM appointments WHERE created_by = ? ORDER BY scheduled_at ASC",
+                    (actor_id,),
+                ).fetchall()
+        return [dict(r) for r in rows]

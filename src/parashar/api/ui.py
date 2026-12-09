@@ -1911,7 +1911,12 @@ function initInteractiveTools() {
         <select id="ask-interval" style="width:auto;">
           <option value="0">±0 min</option><option value="5">±5 min</option><option value="15" selected>±15 min</option><option value="30">±30 min</option>
         </select>
+        <select id="ask-lang" style="width:auto;">
+          <option value="en">EN</option><option value="hi">HI</option><option value="hinglish">Hinglish</option>
+        </select>
         <button type="button" style="width:auto; margin:0;" onclick="askQuestion()">${LANG === "hi" ? "विश्लेषण करें" : "Analyze"}</button>
+        <button type="button" class="secondary" style="width:auto;" onclick="runWhatIfAsk()">${LANG === "hi" ? "समय-परिवर्तन (What-If)" : "What-If (±Δm)"}</button>
+        <button type="button" class="secondary" style="width:auto;" onclick="saveAiCorrection()">${LANG === "hi" ? "सुधार सहेजें" : "Save Correction"}</button>
       </div>
       <div id="ask-result"></div>`;
   }
@@ -1989,8 +1994,19 @@ function initInteractiveTools() {
           <input id="res-q-pih" type="text" placeholder="Planet:House (e.g. JU:10)" style="width:170px;" />
           <button type="button" class="secondary" style="width:auto;" onclick="searchResearchCharts()">${LANG === "hi" ? "खोजें" : "Search Charts"}</button>
           <button type="button" class="secondary" style="width:auto;" onclick="runResearchExperiment()">${LANG === "hi" ? "नियम परीक्षण" : "Run Hypothesis"}</button>
+          <button type="button" class="secondary" style="width:auto;" onclick="loadResearchDashboard()">${LANG === "hi" ? "डैशबोर्ड" : "Lab Dashboard"}</button>
         </div>
         <div id="res-result"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3>${LANG === "hi" ? "परामर्श अपॉइंटमेंट कैलेंडर" : "Consultation Appointment Calendar"}</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+          <input id="appt-title" type="text" value="Kundali Consultation" style="width:180px;" />
+          <input id="appt-dt" type="datetime-local" value="2026-12-15T11:00" style="width:auto;" />
+          <button type="button" style="width:auto; margin:0;" onclick="scheduleAppt()">${LANG === "hi" ? "अपॉइंटमेंट जोड़ें" : "Schedule"}</button>
+          <button type="button" class="secondary" style="width:auto;" onclick="loadAppts()">${LANG === "hi" ? "सूची देखें" : "Refresh"}</button>
+        </div>
+        <div id="appt-result"></div>
       </div>`;
     loadMuhurtaEvents();
   }
@@ -2189,6 +2205,49 @@ async function runResearchExperiment() {
   out.innerHTML = `<p><b>Hypothesis ${esc(d.condition_value)} → ${esc(d.target_event_domain)}</b> (${fmtDigits(d.total_charts)} charts): TP=${fmtDigits(d.tp)}, FP=${fmtDigits(d.fp)}, FN=${fmtDigits(d.fn)} · Precision=${fmtDigits(d.precision)}, Recall=${fmtDigits(d.recall)}</p>`;
 }
 
+async function loadResearchDashboard() {
+  const out = document.getElementById("res-result");
+  const res = await fetch("/v1/research/dashboard");
+  if (!res.ok) return;
+  const d = await res.json();
+  out.innerHTML = `<p><b>Research Lab Summary:</b> Charts=${fmtDigits(d.total_charts)} · SME Annotations=${fmtDigits(d.sme_annotations)} · AI Corrections=${fmtDigits(d.ai_corrections)}</p>`;
+}
+
+async function scheduleAppt() {
+  const title = document.getElementById("appt-title")?.value || "Consultation";
+  const dt = document.getElementById("appt-dt")?.value || "2026-12-15T11:00";
+  await fetch("/v1/workspace/appointments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title, scheduled_at: dt }) });
+  loadAppts();
+}
+
+async function loadAppts() {
+  const out = document.getElementById("appt-result");
+  const res = await fetch("/v1/workspace/appointments");
+  if (!res.ok) return;
+  const rows = await res.json();
+  out.innerHTML = rows.length ? `<ul>${rows.map(a => `<li><b>${esc(a.scheduled_at)}</b> — ${esc(a.title)} (${esc(a.status)})</li>`).join("")}</ul>` : `<p class="muted">No scheduled appointments.</p>`;
+}
+
+async function runWhatIfAsk() {
+  const out = document.getElementById("ask-result");
+  const q = document.getElementById("ask-input")?.value.trim() || "How is my career?";
+  const dm = parseInt(document.getElementById("ask-interval")?.value || "15", 10) || 15;
+  const al = document.getElementById("ask-lang")?.value || LANG;
+  out.innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
+  const res = await fetch(`/v1/kundali/ask-what-if?delta_minutes=${dm}&mode=scholar&lang=${encodeURIComponent(al)}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload(), question: q }) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML = `<div class="card"><p><b>${esc(d.base?.headline || "")}</b></p><p class="muted">What-If (+${fmtDigits(dm)}m): Lagna Changed=${d.shifted?.lagna_changed ? "YES" : "NO"} · Citations=${fmtDigits((d.classical_citations || []).length)}</p></div>`;
+}
+
+async function saveAiCorrection() {
+  const q = document.getElementById("ask-input")?.value.trim() || "";
+  const note = prompt("Enter astrologer correction / review note:");
+  if (!note) return;
+  await fetch("/v1/research/corrections", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, original_summary: window.ASK_DATA?.summary?.en || "", corrected_text: note }) });
+  alert("Correction saved to Research Lab.");
+}
+
 function renderAskResult(d) {
   const out = document.getElementById("ask-result");
   if (!out || !d) return;
@@ -2299,7 +2358,8 @@ async function confirmDownloadPdf() {
   const dz = sel === "LOCAL" ? (document.getElementById("zone").value || "Asia/Kolkata") : sel;
   const ext = document.getElementById("modal-pdf-ext").checked;
   closePdfModal();
-  const res = await fetch(`/v1/kundali/report.pdf?lang=${l}&devanagari_digits=${DEV_DIGITS}&display_zone=${encodeURIComponent(dz)}&extended=${ext}`, {
+  const cStyle = document.getElementById("chart-style")?.value || "NORTH";
+  const res = await fetch(`/v1/kundali/report.pdf?lang=${l}&devanagari_digits=${DEV_DIGITS}&display_zone=${encodeURIComponent(dz)}&extended=${ext}&chart_style=${encodeURIComponent(cStyle)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload())

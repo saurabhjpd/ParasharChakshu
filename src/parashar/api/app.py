@@ -532,6 +532,7 @@ def create_app(
         extended: bool = True,
         hide_provenance: bool = True,
         report_meta: dict[str, Any] | None = None,
+        chart_style: Literal["NORTH", "SOUTH", "EAST"] = "NORTH",
     ) -> bytes:
         k = run(req)
         data = _serialize_kundali(k, req.name)
@@ -680,7 +681,10 @@ def create_app(
                 "avayogi": sens["yogi"]["avayogi_lord"],
                 "upaya": upaya,
                 "report_meta": report_meta,
+                "chart_style": chart_style,
             }
+        elif chart_style != "NORTH":
+            ext = {"chart_style": chart_style}
         return render_kundali_pdf(
             data,
             k.charts,
@@ -699,6 +703,7 @@ def create_app(
         display_zone: str = Query(default="Asia/Kolkata"),
         extended: bool = Query(default=True),
         hide_provenance: bool = Query(default=True),
+        chart_style: Literal["NORTH", "SOUTH", "EAST"] = Query(default="NORTH"),
     ) -> Response:
         try:
             ZoneInfo(display_zone)
@@ -713,6 +718,7 @@ def create_app(
             display_zone=display_zone,
             extended=extended,
             hide_provenance=hide_provenance,
+            chart_style=chart_style,
         )
         return Response(
             pdf_bytes,
@@ -999,6 +1005,8 @@ def create_app(
         dasha_lord: str | None = Query(default=None),
         asc_sign: int | None = Query(default=None),
         event_domain: str | None = Query(default=None),
+        varga_d9_planet: str | None = Query(default=None),
+        planet_deg_range: str | None = Query(default=None),
         limit: int = Query(default=100, ge=1, le=500),
     ) -> dict[str, Any]:
         matches = research_lab.search_charts(
@@ -1007,9 +1015,40 @@ def create_app(
             dasha_lord=dasha_lord,
             asc_sign=asc_sign,
             event_domain=event_domain,
+            varga_d9_planet=varga_d9_planet,
+            planet_deg_range=planet_deg_range,
             limit=limit,
         )
         return {"count": len(matches), "charts": matches}
+
+    @app.post("/v1/research/bulk-import")
+    def research_bulk_import(body: dict[str, Any]) -> dict[str, Any]:
+        imported: list[dict[str, Any]] = []
+        for item in body.get("charts", []):
+            imported.append(research_import_chart(item))
+        return {"imported_count": len(imported), "charts": imported}
+
+    @app.post("/v1/research/annotate")
+    def research_annotate(body: dict[str, Any]) -> dict[str, Any]:
+        return research_lab.add_annotation(
+            case_id=str(body["case_id"]),
+            reviewer=str(body.get("reviewer", "sme-1")),
+            rating=int(body.get("rating", 3)),
+            notes=str(body.get("notes", "")),
+        )
+
+    @app.post("/v1/research/corrections")
+    def research_save_correction(body: dict[str, Any]) -> dict[str, Any]:
+        return research_lab.save_correction(
+            question=str(body.get("question", "")),
+            original_summary=str(body.get("original_summary", "")),
+            corrected_text=str(body.get("corrected_text", "")),
+            astrologer_id=str(body.get("astrologer_id", "astro-1")),
+        )
+
+    @app.get("/v1/research/dashboard")
+    def research_dashboard() -> dict[str, Any]:
+        return research_lab.dashboard_summary()
 
     @app.post("/v1/research/experiment")
     def research_experiment(body: dict[str, Any]) -> dict[str, Any]:
@@ -1018,6 +1057,31 @@ def create_app(
             condition_value=str(body.get("condition_value", "JU:10")),
             target_event_domain=str(body.get("target_event_domain", "career")),
         )
+
+    @app.post("/v1/workspace/appointments")
+    def create_appointment(
+        body: dict[str, Any],
+        x_actor_id: str | None = Header(default=None, alias="X-Actor-Id"),
+        x_actor_role: str | None = Header(default=None, alias="X-Actor-Role"),
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> dict[str, Any]:
+        aid, _role = _actor(x_actor_id, x_actor_role, authorization)
+        return plat.schedule_appointment(
+            client_id=str(body.get("client_id", "general")),
+            title=str(body.get("title", "Consultation")),
+            scheduled_at=str(body.get("scheduled_at", datetime.now(UTC).isoformat())),
+            notes=str(body.get("notes", "")),
+            actor_id=aid,
+        )
+
+    @app.get("/v1/workspace/appointments")
+    def get_appointments(
+        x_actor_id: str | None = Header(default=None, alias="X-Actor-Id"),
+        x_actor_role: str | None = Header(default=None, alias="X-Actor-Role"),
+        authorization: str | None = Header(default=None, alias="Authorization"),
+    ) -> list[dict[str, Any]]:
+        aid, role = _actor(x_actor_id, x_actor_role, authorization)
+        return plat.list_appointments(actor_id=aid, actor_role=role)
 
     @app.post("/v1/kundali/btr")
     def birth_time_rectification(req: BtrRequest) -> list[dict[str, Any]]:
