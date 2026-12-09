@@ -5,6 +5,7 @@ Reference renderer used for PDF export. Geometry comes only from contracts (CR-3
 
 from __future__ import annotations
 
+import math
 from typing import Literal
 from xml.sax.saxutils import escape
 
@@ -86,5 +87,66 @@ def render_svg(chart: Chart, lang: Lang = "hi", devanagari_digits: bool = True) 
                 f'<text data-planet="{pid}" x="{cx:.2f}" y="{y:.2f}" font-size="16" '
                 f'font-weight="600" text-anchor="middle" dominant-baseline="central">{escape(_label(pid, lang))}</text>'
             )
+    parts.append("</svg>")
+    return "\n".join(parts)
+
+
+def render_sudarshan_chakra_svg(
+    planets: list[dict[str, object]],
+    lagna_sign: int,
+    moon_sign: int,
+    sun_sign: int,
+    lang: Literal["en", "hi"] = "hi",
+    devanagari_digits: bool = False,
+) -> str:
+    """Render concentric 3-ring Sudarshan Chakra (Inner=Lagna, Middle=Chandra, Outer=Surya)."""
+    cx, cy = 180.0, 180.0
+    radii = (165.0, 125.0, 85.0, 40.0)
+    parts: list[str] = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" '
+        'width="260" height="260" role="img" aria-label="Sudarshan Chakra">',
+    ]
+    for r in radii:
+        parts.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="currentColor" stroke-width="1.4"/>'
+        )
+    # 12 radial dividers starting at top (-90 deg) counter-clockwise
+    for h in range(12):
+        ang = math.radians(-90.0 - 15.0 - h * 30.0)
+        x1 = cx + radii[-1] * math.cos(ang)
+        y1 = cy + radii[-1] * math.sin(ang)
+        x2 = cx + radii[0] * math.cos(ang)
+        y2 = cy + radii[0] * math.sin(ang)
+        parts.append(
+            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+            'stroke="currentColor" stroke-width="1"/>'
+        )
+
+    by_sign: dict[int, list[str]] = {s: [] for s in range(1, 13)}
+    for p in planets:
+        by_sign[int(str(p["sign"]))].append(str(p["id"]))
+
+    ring_refs = (
+        (lagna_sign, 62.5, "L"),
+        (moon_sign, 105.0, "M"),
+        (sun_sign, 145.0, "S"),
+    )
+    for ref_sign, r_mid, _tag in ring_refs:
+        for h in range(12):
+            s = ((ref_sign - 1 + h) % 12) + 1
+            ang = math.radians(-90.0 - h * 30.0)
+            tx = cx + r_mid * math.cos(ang)
+            ty = cy + r_mid * math.sin(ang)
+            pl_str = " ".join(_label(pid, lang) for pid in by_sign[s])
+            txt = f"{_digits(s, devanagari_digits)}" + (f" {pl_str}" if pl_str else "")
+            parts.append(
+                f'<text x="{tx:.1f}" y="{ty:.1f}" font-size="8.5" font-weight="600" '
+                f'text-anchor="middle" dominant-baseline="central">{escape(txt)}</text>'
+            )
+    center_lbl = "सुदर्शन" if lang == "hi" else "Sudarshan"
+    parts.append(
+        f'<text x="{cx}" y="{cy}" font-size="10" font-weight="700" '
+        f'text-anchor="middle" dominant-baseline="central">{center_lbl}</text>'
+    )
     parts.append("</svg>")
     return "\n".join(parts)

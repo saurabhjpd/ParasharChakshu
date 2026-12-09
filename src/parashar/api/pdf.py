@@ -18,6 +18,7 @@ from parashar.api.pdf_components import (
     sign_name,
 )
 from parashar.api.pdf_theme import build_css
+from parashar.api.render import render_sudarshan_chakra_svg
 from parashar.astrocore.charts import Chart
 from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.zodiac import NAKSHATRAS
@@ -259,11 +260,21 @@ def _build_html(
             )
         varga_pairs.append(f'<div class="charts-2up">{"".join(pair_html)}</div>')
 
+    p_list = data["planets"]
+    moon_sign_num = next((int(p["sign"]) for p in p_list if p["id"] == "MO"), asc_sign)
+    sun_sign_num = next((int(p["sign"]) for p in p_list if p["id"] == "SU"), asc_sign)
+    sudarshan_svg = render_sudarshan_chakra_svg(
+        p_list, asc_sign, moon_sign_num, sun_sign_num, lang=lang, devanagari_digits=dev
+    )
     s2_html = f"""
     {section_header("खण्ड २ · कुंडली संग्रह" if hi else "SECTION 2 · KUNDALI ATLAS", "मुख्य एवं विभागीय कुंडली संग्रह" if hi else "Main Kundali Charts & Divisional Atlas")}
     <div class="legend-strip"><strong>{"संकेत:" if hi else "Abbreviations:"}</strong> {escape(" · ".join(legend_parts))} · {("व = वक्री, अ = अस्त, वर्गो = वर्गोत्तम" if hi else "R = Retrograde, C = Combust, V = Vargottama")}</div>
     {primary_pair_1}
     {primary_pair_2}
+    <div class="chart-panel" style="margin-top:8px;">
+      <div class="chart-title">{"सुदर्शन चक्र (लग्न · चंद्र · सूर्य)" if hi else "Sudarshan Chakra (Lagna · Chandra · Surya)"}</div>
+      <div style="text-align:center;">{sudarshan_svg}</div>
+    </div>
     <h3 class="sub-head">{"अन्य विभागीय कुंडलियाँ (होरा से षष्ट्यांश)" if hi else "Supporting Divisional Charts (D2–D60)"}</h3>
     {"".join(varga_pairs)}
     <div class="note">{"सूचना: षष्ट्यांश चक्र जन्म-समय के प्रति अत्यधिक संवेदनशील है; सटीक समय के बिना इसके निष्कर्ष निर्णायक न मानें।" if hi else "Note: D60 Shashtiamsha is highly sensitive to exact birth-minute accuracy; treat as contextual unless birth time is verified."}</div>
@@ -380,6 +391,36 @@ def _build_html(
       </div>
     </div>
     """
+    pm_map = ext.get("panchadha_maitri") or {}
+    if pm_map:
+        g7 = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
+        pm_hdr = "".join(f"<th>{escape(planet_abbr(g, lang))}</th>" for g in g7)
+        pm_rows = "".join(
+            f"<tr><td><strong>{escape(planet_abbr(g1, lang))}</strong></td>"
+            + "".join(
+                f"<td>{escape('—' if g1 == g2 else str(pm_map.get(g1, {}).get(g2, '—'))[:4])}</td>"
+                for g2 in g7
+            )
+            + "</tr>"
+            for g1 in g7
+        )
+        s3_html += f'<h3 class="sub-head">{"पंचधा मैत्री चक्र (7×7)" if hi else "Panchadha Maitri (7×7 Friendship Grid)"}</h3><table><thead><tr><th></th>{pm_hdr}</tr></thead><tbody>{pm_rows}</tbody></table>'
+
+    av5 = ext.get("avasthas") or {}
+    if av5:
+        av5_rows = "".join(
+            f"<tr><td><strong>{escape(planet_abbr(pid, lang))}</strong></td><td>{escape(str(v.get('baladi', '')))}</td><td>{escape(str(v.get('jagradadi', '')))}</td><td>{escape(str(v.get('deeptadi', '')))}</td><td>{escape(str(v.get('lajjitadi', '')))}</td><td>{escape(str(v.get('shayanadi', '')))}</td></tr>"
+            for pid, v in av5.items()
+        )
+        s3_html += f'<h3 class="sub-head">{"पंचविध ग्रह अवस्था (बालादि से शयनादि)" if hi else "5-Fold Planetary Avasthas (incl. Lajjitadi & Shayanadi)"}</h3><table><thead><tr><th>{"ग्रह" if hi else "Body"}</th><th>Baladi</th><th>Jagradadi</th><th>Deeptadi</th><th>Lajjitadi</th><th>Shayanadi</th></tr></thead><tbody>{av5_rows}</tbody></table>'
+
+    up17 = ext.get("upagrahas_17") or {}
+    if up17:
+        up17_items = " · ".join(
+            f"<strong>{escape(k)}</strong>: {escape(sign_name(int(v['sign']), lang))} ({fmt_digits(str(round(float(v['longitude']), 1)) + '°', dev)})"
+            for k, v in up17.items()
+        )
+        s3_html += f'<div class="box" style="margin-top:6px;"><h3 class="sub-head">{"सप्तदश उपग्रह (17 Upagrahas)" if hi else "17 Classical Upagrahas"}</h3><p style="font-size:8pt;margin:2px 0;">{up17_items}</p></div>'
 
     # ── SECTION 4: 12-HOUSE BHAVA ANALYSIS ──
     kartari = ext.get("kartari") or {}
@@ -662,6 +703,29 @@ def _build_html(
       </div>
     </div>
     """
+    ex_sl = ext.get("extended_special_lagnas") or {}
+    ar_padas = ext.get("arudha_padas") or {}
+    if ex_sl or ar_padas:
+        sl_txt = (
+            f"Indu: {escape(sign_name(int(ex_sl.get('indu_lagna_sign', 1)), lang))} · "
+            f"Bhava: {escape(sign_name(int(ex_sl.get('bhava_lagna_sign', 1)), lang))} · "
+            f"Sree: {escape(sign_name(int(ex_sl.get('sree_lagna_sign', 1)), lang))} · "
+            f"Hora: {escape(sign_name(int(ex_sl.get('hora_lagna_sign', 1)), lang))} · "
+            f"Ghatika: {escape(sign_name(int(ex_sl.get('ghatika_lagna_sign', 1)), lang))} · "
+            f"Varnada: {escape(sign_name(int(ex_sl.get('varnada_lagna_sign', 1)), lang))}"
+            if ex_sl
+            else ""
+        )
+        ap_txt = " · ".join(f"{k}: {escape(sign_name(int(v), lang))}" for k, v in ar_padas.items())
+        s9_10_html += f'<div class="box" style="margin-top:6px;"><p style="margin:2px 0;"><strong>{"जैमिनी विशेष लग्न:" if hi else "Special Lagnas:"}</strong> {sl_txt}</p><p style="margin:2px 0;font-size:8pt;"><strong>{"आरूढ़ पद (A1–A12):" if hi else "Arudha Padas (A1–A12):"}</strong> {ap_txt}</p></div>'
+
+    trib_rows = ext.get("tribhagi_dasha") or []
+    if trib_rows:
+        t_trs = "".join(
+            f"<tr><td><strong>{escape(planet_abbr(str(r['lord']), lang))}</strong></td><td>{fmt_digits(r['years'], dev)}y</td><td>{fmt_digits(str(r['start'])[:10], dev)}</td><td>{fmt_digits(str(r['end'])[:10], dev)}</td></tr>"
+            for r in trib_rows[:9]
+        )
+        s9_10_html += f'<h3 class="sub-head">{"त्रिभागी दशा (80 वर्ष)" if hi else "Tribhagi Dasha (80-Year Cycle)"}</h3><table><thead><tr><th>{"स्वामी" if hi else "Lord"}</th><th>{"वर्ष" if hi else "Years"}</th><th>{"आरंभ" if hi else "Start"}</th><th>{"समाप्ति" if hi else "End"}</th></tr></thead><tbody>{t_trs}</tbody></table>'
 
     # ── SECTION 11: 10-YEAR YEAR-ON-YEAR DASHA & GOCHARA OUTLOOK ──
     yr_rows = ext.get("yearly_outlook") or []
@@ -720,6 +784,75 @@ def _build_html(
     {f'<h3 class="sub-head">{"प्रमुख समन्वित निष्कर्ष" if hi else "Key Synthesized Insights"}</h3><table><thead><tr><th style="width:22%;">{"श्रेणी" if hi else "Category"}</th><th>{"विश्लेषण" if hi else "Interpretation"}</th></tr></thead><tbody>{ins_trs}</tbody></table>' if ins_trs else ""}
     {f'<h3 class="sub-head">{"जीवन विवरण" if hi else "Life Profile Details"}</h3><table><thead><tr><th style="width:26%;">{"विषय" if hi else "Topic"}</th><th>{"विवरण" if hi else "Details"}</th></tr></thead><tbody>{prof_trs}</tbody></table>' if prof_trs else ""}
     """
+
+    s_kp_sade_vp_html = ""
+    kp_data = ext.get("kp") or {}
+    ss_wins = ext.get("sadesati_windows") or []
+    vp_data = ext.get("varshaphal") or {}
+    if kp_data or ss_wins or vp_data:
+        parts_ext: list[str] = [
+            section_header(
+                "खण्ड १३ · के.पी., साढ़ेसाती व ताजिक वर्षफल"
+                if hi
+                else "SECTION 13 · KP SYSTEM, SADE SATI & TAJIKA VARSHAPHALA",
+                "कृष्णमूर्ति उप-स्वामी, शनि साढ़ेसाती एवं वार्षिक सहम"
+                if hi
+                else "KP Star/Sub-Lord, Saturn Sade Sati Windows & Tajika Sahams",
+            )
+        ]
+        if kp_data:
+            kp_p_trs = "".join(
+                f"<tr><td><strong>{escape(planet_abbr(str(r['id']), lang))}</strong></td>"
+                f"<td>{fmt_digits(str(round(float(r['longitude']), 2)) + '°', dev)}</td>"
+                f"<td>{escape(planet_abbr(str(r['sign_lord']), lang))}</td>"
+                f"<td>{escape(planet_abbr(str(r['star_lord']), lang))}</td>"
+                f"<td>{escape(planet_abbr(str(r['sub_lord']), lang))}</td>"
+                f"<td>{escape(planet_abbr(str(r['sub_sub_lord']), lang))}</td></tr>"
+                for r in kp_data.get("planets", [])
+            )
+            kp_c_trs = "".join(
+                f"<tr><td><strong>H{fmt_digits(r['house'], dev)}</strong></td>"
+                f"<td>{escape(planet_abbr(str(r['sign_lord']), lang))} / {escape(planet_abbr(str(r['star_lord']), lang))} / {escape(planet_abbr(str(r['sub_lord']), lang))}</td>"
+                f"<td>{escape(', '.join(planet_abbr(s, lang) for s in kp_data.get('significators', {}).get(r['house'], [])))}</td></tr>"
+                for r in kp_data.get("cusps", [])
+            )
+            parts_ext.append(
+                f'<div class="two-col">'
+                f'<div class="col"><h3 class="sub-head">{"के.पी. ग्रह उप-स्वामी (KPLONG)" if hi else "KP Planetary Star/Sub/Sub-Sub Lords"}</h3>'
+                f"<table><thead><tr><th>{'ग्रह' if hi else 'Body'}</th><th>{'अंश' if hi else 'Lon'}</th><th>SL</th><th>NL</th><th>Sub</th><th>SS</th></tr></thead><tbody>{kp_p_trs}</tbody></table></div>"
+                f'<div class="col"><h3 class="sub-head">{"के.पी. भाव संधि व कार्येश (KPSIGN)" if hi else "KP Cuspal Sub-Lords & Significators"}</h3>'
+                f"<table><thead><tr><th>{'भाव' if hi else 'Cusp'}</th><th>SL / NL / Sub</th><th>{'कार्येश' if hi else 'Significators'}</th></tr></thead><tbody>{kp_c_trs}</tbody></table></div>"
+                f"</div>"
+            )
+        if ss_wins:
+            ss_trs = "".join(
+                f"<tr><td><strong>{escape(str(w['phase']))}</strong></td><td>{escape(sign_name(int(w['saturn_sign']), lang))}</td><td>{fmt_digits(str(w['entry_utc'])[:10], dev)}</td><td>{fmt_digits(str(w['exit_utc'])[:10], dev)}</td></tr>"
+                for w in ss_wins[:12]
+            )
+            parts_ext.append(
+                f'<h3 class="sub-head">{"शनि साढ़ेसाती एवं ढैय्या अवधि (30 वर्ष)" if hi else "Saturn Sade Sati & Dhaiyya Windows (30-Yr Horizon)"}</h3>'
+                f"<table><thead><tr><th>{'चरण' if hi else 'Phase'}</th><th>{'शनि राशि' if hi else 'Saturn Sign'}</th><th>{'प्रवेश' if hi else 'Entry'}</th><th>{'निर्गम' if hi else 'Exit'}</th></tr></thead><tbody>{ss_trs}</tbody></table>"
+            )
+        if vp_data:
+            pb_vp = vp_data.get("panchavargiya_bala") or {}
+            pb_str = " · ".join(
+                f"{escape(planet_abbr(k, lang))}: {fmt_digits(v['rupas'], dev)}R"
+                for k, v in pb_vp.items()
+            )
+            sah_str = " · ".join(
+                f"{escape(str(s['name']))}: {escape(sign_name(int(s['sign']), lang))}"
+                for s in (vp_data.get("sahams") or [])[:12]
+            )
+            parts_ext.append(
+                f'<div class="box" style="margin-top:6px;">'
+                f'<h3 class="sub-head">{"ताजिक वर्षफल (" + str(vp_data.get("year", "")) + ")" if hi else "Tajika Varshaphala (" + str(vp_data.get("year", "")) + ")"}</h3>'
+                f'<p style="margin:2px 0;"><strong>Varshesha:</strong> {escape(planet_full(str(vp_data.get("varshesh", "SU")), lang))} · '
+                f"<strong>Muntha:</strong> H{fmt_digits(vp_data.get('muntha_house', 1), dev)} · "
+                f"<strong>Panchavargiya Bala:</strong> {pb_str}</p>"
+                f'<p style="margin:2px 0;font-size:8pt;"><strong>{"प्रमुख ताजिक सहम:" if hi else "Key Tajika Sahams:"}</strong> {sah_str}</p>'
+                f"</div>"
+            )
+        s_kp_sade_vp_html = "".join(parts_ext)
 
     # Opt-in Provenance Appendix only when hide_provenance=False
     s13_html = ""
@@ -793,6 +926,7 @@ def _build_html(
         (not use_filter or "dasha_yogini_chara" in sel_sec or "jaimini" in sel_sec, s9_10_html),
         (not use_filter or "yearly_outlook" in sel_sec, s11_html),
         (not use_filter or "life_profile" in sel_sec, s12_html),
+        (not use_filter or "kp_varshaphal" in sel_sec or len(sel_sec) >= 10, s_kp_sade_vp_html),
         (not use_filter or "provenance" in sel_sec, s13_html),
     ]
     body_html = "".join(blk for keep, blk in sec_blocks if keep)

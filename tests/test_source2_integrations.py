@@ -7,11 +7,14 @@ from datetime import UTC, datetime
 from fastapi.testclient import TestClient
 
 from parashar.api.app import create_app
+from parashar.api.render import render_sudarshan_chakra_svg
+from parashar.astrocore.dasha import build_tribhagi_dasha
 from parashar.astrocore.jaimini import (
     arudha_padas_mode,
     compute_17_upagrahas,
     extended_special_lagnas,
 )
+from parashar.astrocore.kp import kp_table
 from parashar.astrocore.matching import ashta_koota
 from parashar.astrocore.muhurta import list_muhurta_events, score_muhurta_event
 from parashar.astrocore.source2_tables import AYANAMSA_MODES, SAHAM_CATALOG
@@ -145,3 +148,35 @@ def test_source2_panchavargiya_jaimini_upagrahas_geo_and_sadesati() -> None:
     assert "loadMuhurtaEvents" in ui_html
     assert "runSadeSatiWindows" in ui_html
     assert "runVarshaphalCard" in ui_html
+
+
+def test_source2_kp_tribhagi_sudarshan_and_full_pdf() -> None:
+    planets = [
+        {"id": "SU", "longitude": 30.5, "sign": 2, "house_whole": 1},
+        {"id": "MO", "longitude": 125.0, "sign": 5, "house_whole": 4},
+        {"id": "MA", "longitude": 210.0, "sign": 8, "house_whole": 7},
+    ]
+    kp = kp_table(planets, 15.0)
+    assert len(kp["planets"]) == 3 and len(kp["cusps"]) == 12
+    assert kp["planets"][0]["sub_lord"] and kp["planets"][0]["sub_sub_lord"]
+
+    dt = datetime(1990, 5, 15, 6, 0, tzinfo=UTC)
+    trib = build_tribhagi_dasha(125.0, dt)
+    assert len(trib) == 9
+    assert round(sum(float(str(r["years"])) for r in trib), 1) == 80.0
+
+    svg = render_sudarshan_chakra_svg(planets, 1, 5, 2, lang="en")
+    assert "<svg" in svg and "Sudarshan" in svg
+
+    client = TestClient(create_app())
+    payload = {
+        "local": "1990-05-15T10:30:00",
+        "zone": "Asia/Kolkata",
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "ayanamsa": "LAHIRI",
+    }
+    pdf_res = client.post("/v1/kundali/report.pdf?lang=en&extended=true", json=payload)
+    assert pdf_res.status_code == 200
+    assert pdf_res.content[:4] == b"%PDF"
+    assert len(pdf_res.content) > 40_000

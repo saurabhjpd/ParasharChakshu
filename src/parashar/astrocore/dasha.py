@@ -299,3 +299,33 @@ def build_kalachakra_dasha(
         )
         cursor += length
     return {"savya": savya, "deha_sign": deha, "jeeva_sign": jeeva, "periods": periods}
+
+
+def build_tribhagi_dasha(
+    moon_longitude: float,
+    birth_utc: datetime,
+    year_days: Fraction = YEAR_DAYS_365_25,
+) -> list[dict[str, object]]:
+    """Compute 80-year Tribhagi Dasha (2/3 of Vimshottari Mahadasha durations)."""
+    lon = normalize(moon_longitude)
+    nak_idx = int(lon // NAKSHATRA_SPAN)
+    lord0 = DASHA_ORDER[nak_idx % 9]
+    start_i = DASHA_ORDER.index(lord0)
+    elapsed_frac = (lon - nak_idx * NAKSHATRA_SPAN) / NAKSHATRA_SPAN
+    first_yrs = Fraction(DASHA_YEARS[lord0]) * Fraction(2, 3)
+    cursor = -_years_to_seconds(first_yrs * elapsed_frac, year_days)
+    out: list[dict[str, object]] = []
+    for k in range(9):
+        lord = DASHA_ORDER[(start_i + k) % 9]
+        yrs = Fraction(DASHA_YEARS[lord]) * Fraction(2, 3)
+        length = _years_to_seconds(yrs, year_days)
+        out.append(
+            {
+                "lord": lord,
+                "years": round(float(yrs), 2),
+                "start": to_datetime(birth_utc, cursor).isoformat(),
+                "end": to_datetime(birth_utc, cursor + length).isoformat(),
+            }
+        )
+        cursor += length
+    return out

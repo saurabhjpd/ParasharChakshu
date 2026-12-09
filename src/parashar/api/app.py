@@ -25,6 +25,7 @@ from parashar.astrocore.dasha import (
     YEAR_DAYS_365_25,
     build_ashtottari_dasha,
     build_kalachakra_dasha,
+    build_tribhagi_dasha,
     build_yogini_dasha,
 )
 from parashar.astrocore.decision import build_decision_brief, classify_question
@@ -40,6 +41,7 @@ from parashar.astrocore.jaimini import (
     rashi_drishti,
     special_lagnas,
 )
+from parashar.astrocore.kp import kp_table
 from parashar.astrocore.kundali import (
     BirthInput,
     Kundali,
@@ -613,6 +615,37 @@ def create_app(
                 "gajakesari": pred["gajakesari"],
                 "period_interaction": pred["period_interaction"],
                 "jaimini_profile": pred.get("jaimini_profile"),
+                "panchadha_maitri": panchadha_maitri(psigns),
+                "avasthas": compute_avasthas(k.planets),
+                "upagrahas_17": compute_17_upagrahas(plons["SU"], asc_lon),
+                "extended_special_lagnas": extended_special_lagnas(
+                    asc_lon,
+                    plons["SU"],
+                    plons["MO"],
+                    k.birth_utc,
+                    k.panchang["vara"].get("sunrise_utc"),
+                ),
+                "arudha_padas": arudha_padas_mode(psigns_all, asc_sign, mode="TRADITIONAL"),
+                "tribhagi_dasha": build_tribhagi_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
+                "kp": kp_table(k.planets, asc_lon),
+                "sadesati_windows": compute_sadesati_windows(
+                    engine(),
+                    cfg,
+                    int(next(p for p in k.planets if p["id"] == "MO")["sign"]),
+                    float(julian_day_ut(k.birth_utc)),
+                    years=30,
+                ),
+                "varshaphal": evaluate_tajika_varshaphal(
+                    engine(),
+                    cfg,
+                    plons["SU"],
+                    asc_sign,
+                    float(julian_day_ut(k.birth_utc)),
+                    req.latitude,
+                    req.longitude,
+                    datetime.now(UTC).year,
+                    req.local.year,
+                ),
                 "yogini_all": build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
                 "chara_all": chara_dasha(psigns_all, asc_sign, k.birth_utc),
                 "yearly_outlook": compute_10yr_outlook(
