@@ -1,0 +1,217 @@
+Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
+1,Core Astronomical & Birth Chart Engine,Birth data management,Multiple birth profiles,IMPLEMENTED,SQLite Kundali & Client CRUD in library.py and services/platform.py
+1,Core Astronomical & Birth Chart Engine,Birth data management,"Name, gender and birth details",IMPLEMENTED,BirthRequest in app.py & Client/Kundali schemas
+1,Core Astronomical & Birth Chart Engine,Birth data management,Date and time with seconds-level precision,IMPLEMENTED,ISO 8601 datetime with seconds in BirthRequest & timeconv.py
+1,Core Astronomical & Birth Chart Engine,Birth data management,Birthplace search,IMPLEMENTED,Offline GeoNames cities15000.tsv.gz in geocoding.py + /v1/places/search
+1,Core Astronomical & Birth Chart Engine,Birth data management,Latitude and longitude,IMPLEMENTED,Validated lat/lon in BirthRequest & ephem
+1,Core Astronomical & Birth Chart Engine,Birth data management,Historical timezone and DST handling,IMPLEMENTED,zoneinfo IANA + LMT + fold disambiguation in timeconv.py
+1,Core Astronomical & Birth Chart Engine,Birth data management,Manual coordinates,IMPLEMENTED,Supported in BirthRequest & UI
+1,Core Astronomical & Birth Chart Engine,Birth data management,Birth-time accuracy indicator,IMPLEMENTED,sensitivity.py interval perturbation & confidence gating
+1,Core Astronomical & Birth Chart Engine,Birth data management,Unknown or approximate birth time,PARTIAL,Interval uncertainty supported via /v1/kundali/uncertainty; unknown-time Chandra-only mode partial
+1,Core Astronomical & Birth Chart Engine,Birth data management,Birth-time range support,IMPLEMENTED,birth_time_interval_minutes & BTR window_minutes
+1,Core Astronomical & Birth Chart Engine,Birth data management,Birth-time correction and rectification,IMPLEMENTED,rectify_birth_time in sensitivity.py + /v1/kundali/btr
+1,Core Astronomical & Birth Chart Engine,Birth data management,Multiple possible birth-time comparison,IMPLEMENTED,Ranked BTR candidates returned by /v1/kundali/btr
+1,Core Astronomical & Birth Chart Engine,Birth data management,Save original and rectified birth details,IMPLEMENTED,ReportLibraryStore & BTR versioned regeneration in library.py
+1,Core Astronomical & Birth Chart Engine,Birth data management,Family and relationship profiles,IMPLEMENTED,Tags (Personal/Family/Client) & multi-Kundali per client in platform.py
+1,Core Astronomical & Birth Chart Engine,Birth data management,Duplicate birth-profile detection,PARTIAL,Kundali duplicate action exists; automatic dedupe check on save not enforced
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Planetary longitude and latitude,PARTIAL,Sidereal ecliptic longitude implemented in ephemeris.py; ecliptic latitude not exposed
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Geocentric and topocentric positions,PARTIAL,Geocentric Skyfield/DE440s implemented; topocentric parallax toggle not exposed
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Sidereal and tropical calculations,IMPLEMENTED,Sidereal ayanamsas + SAYAN/TROPICAL (0.0 deg) in ephemeris.py
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Mean and true Rahu/Ketu,IMPLEMENTED,MEAN and TRUE node modes in ephemeris.py
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Planetary retrograde and direct motion,IMPLEMENTED,Daily speed & retrograde flag in positions/ephemeris.py
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Planetary speed,IMPLEMENTED,Signed deg/day speed computed in ephemeris.py
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Planetary combustion,IMPLEMENTED,"3-way combustion (boolean, severity class, continuous) in markers.py & evidence.py"
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Planetary declination,NOT_IMPLEMENTED,Declination (Kranti) not computed or exposed
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Planetary conjunctions,IMPLEMENTED,Same-sign & orb conjunctions in evidence.py & yogas.py
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Planetary aspects,IMPLEMENTED,Parashari Graha Drishti & Jaimini Rashi Drishti implemented
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Sunrise and sunset,IMPLEMENTED,Horizon sunrise/sunset computed in ephemeris.py & panchang.py
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Moonrise and moonset,NOT_IMPLEMENTED,Moonrise/moonset not computed
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Local astronomical events,PARTIAL,Vrat/eclipse/transit basics via forecast; full local astronomical event almanac partial
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Historical planetary positions,IMPLEMENTED,JPL DE440s kernel supports historical dates
+1,Core Astronomical & Birth Chart Engine,Astronomical calculations,Future planetary positions,IMPLEMENTED,JPL DE440s kernel supports future dates & 10-yr/30-yr scans
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Lahiri Ayanamsha,IMPLEMENTED,"LAHIRI, NC_LAHIRI, MOD_NCL in ephemeris.py"
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Raman Ayanamsha,IMPLEMENTED,RAMAN / BV_RAMAN in ephemeris.py
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,KP Ayanamsha,IMPLEMENTED,KP / KRISHNAMURTI in ephemeris.py
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Fagan-Bradley,IMPLEMENTED,FAGAN_BRADLEY in ephemeris.py
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,True Chitrapaksha,IMPLEMENTED,TRUE_CHITRAPAKSHA in ephemeris.py (+10 more Source 2 modes)
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Configurable Bhava systems,IMPLEMENTED,"SRIPATI, EQUAL, PLACIDUS in bhava.py"
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Configurable calculation precision,PARTIAL,Fixed DE440s double precision; user-selectable precision toggle not exposed
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Reproducible calculation profiles,IMPLEMENTED,Manifest SHA-256 fingerprint in kundali.py
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Calculation engine version tracking,IMPLEMENTED,ENGINE_VERSION & PORTS_VERSION in manifest
+1,Core Astronomical & Birth Chart Engine,Configuration and calculation standards,Calculation comparison between different settings,PARTIAL,Possible via API calls; dedicated side-by-side settings diff UI pending
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D1 Rashi chart,IMPLEMENTED,Whole-sign D1 in charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D2 Hora,IMPLEMENTED,vargas.py & charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D3 Drekkana,IMPLEMENTED,vargas.py & charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D4 Chaturthamsha,IMPLEMENTED,vargas.py & charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D5 Panchamsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D6 Shashtamsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D7 Saptamsha,IMPLEMENTED,vargas.py & charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D8 Ashtamsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D9 Navamsha,IMPLEMENTED,vargas.py & charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D10 Dashamsha,IMPLEMENTED,vargas.py & charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D11 Rudramsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D12 Dwadashamsha,IMPLEMENTED,vargas.py & charts.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D16 Shodashamsha,PARTIAL,Check vargas.py; D2/3/4/7/9/10/12/24/30/60 rendered in PDF
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D20 Vimshamsha,PARTIAL,Supported in vargas.py if div=20; not in default PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D24 Chaturvimshamsha,IMPLEMENTED,vargas.py & PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D27 Saptavimshamsha,PARTIAL,Supported in vargas.py if div=27; not in default PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D30 Trimshamsha,IMPLEMENTED,vargas.py & PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D40 Khavedamsha,PARTIAL,Supported in vargas.py if div=40; not in default PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D45 Akshavedamsha,PARTIAL,Supported in vargas.py if div=45; not in default PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D60 Shashtiamsha,IMPLEMENTED,vargas.py & PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,"D81, D108 and D144",NOT_IMPLEMENTED,Higher Vargas beyond D60 not implemented
+1,Core Astronomical & Birth Chart Engine,Kundli generation,Bhava Chalit,IMPLEMENTED,bhava.py & PDF Section 2
+1,Core Astronomical & Birth Chart Engine,Kundli generation,Chandra Kundali,IMPLEMENTED,charts.py & PDF Section 2
+1,Core Astronomical & Birth Chart Engine,Kundli generation,Surya Kundali,IMPLEMENTED,Included in Sudarshan outer ring & charts
+1,Core Astronomical & Birth Chart Engine,Kundli generation,Sudarshan Chakra,IMPLEMENTED,render_sudarshan_chakra_svg in render.py & PDF Section 2
+1,Core Astronomical & Birth Chart Engine,Kundli generation,North Indian chart,IMPLEMENTED,Primary SVG & PDF chart renderer in render.py/pdf_components.py
+1,Core Astronomical & Birth Chart Engine,Kundli generation,South Indian chart,NOT_IMPLEMENTED,Only North Indian diamond SVG implemented
+1,Core Astronomical & Birth Chart Engine,Kundli generation,East Indian chart,NOT_IMPLEMENTED,Only North Indian diamond SVG implemented
+1,Core Astronomical & Birth Chart Engine,Kundli generation,Custom chart layouts,PARTIAL,Custom PDF section presets exist; custom SVG chart geometry not implemented
+1,Core Astronomical & Birth Chart Engine,Kundli generation,Multi-chart comparison,IMPLEMENTED,/v1/library/kundalis/compare & synastry endpoints
+2,Classical Vedic Astrology Engine,Parashari astrology,Twelve-house interpretation,IMPLEMENTED,bhava_judgement.py & PDF Section 4
+2,Classical Vedic Astrology Engine,Parashari astrology,House lordship and ownership,IMPLEMENTED,functional_nature in strength.py & evidence.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Natural and functional benefics/malefics,IMPLEMENTED,functional_nature across all 12 Lagnas in strength.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Planetary dignity,IMPLEMENTED,Exalted/MT/Own/Friend/Neutral/Enemy/Debilitated in positions.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Exaltation and debilitation,IMPLEMENTED,positions.py & strength.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Moolatrikona,IMPLEMENTED,positions.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Own sign and friendly/enemy sign,IMPLEMENTED,positions.py & panchadha_maitri
+2,Classical Vedic Astrology Engine,Parashari astrology,Planetary conjunctions,IMPLEMENTED,evidence.py & yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Graha Drishti,IMPLEMENTED,Special aspects MA/JU/SA + 7th in evidence.py & bhava_judgement.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Rashi Drishti,IMPLEMENTED,rashi_drishti in jaimini.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Bhava Drishti,PARTIAL,House-level aspect facts present; full Sripati cuspal Bhava Drishti partial
+2,Classical Vedic Astrology Engine,Parashari astrology,Bhavat Bhavam,PARTIAL,Supported in domain reasoning/rules; dedicated Bhavat-Bhavam matrix partial
+2,Classical Vedic Astrology Engine,Parashari astrology,"Kendra, Trikona, Dusthana analysis",IMPLEMENTED,"strength.py, bhava_judgement.py & KB rules"
+2,Classical Vedic Astrology Engine,Parashari astrology,Maraka analysis,IMPLEMENTED,Maraka & Badhaka classification in functional_nature
+2,Classical Vedic Astrology Engine,Parashari astrology,Kendradhipati Dosha,IMPLEMENTED,Detected in functional_nature / yogas & KB rules
+2,Classical Vedic Astrology Engine,Parashari astrology,Vipareeta Raja Yoga,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Neecha Bhanga Raja Yoga,IMPLEMENTED,yogas.py & evidence.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Parivartana Yoga,IMPLEMENTED,Maha/Khala/Dainya Parivartana in yogas.py/evidence.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Dharma-Karmadhipati Yoga,IMPLEMENTED,yogas.py (Raja Yoga variants)
+2,Classical Vedic Astrology Engine,Parashari astrology,Panch Mahapurusha Yoga,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Dhana Yogas,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Raja Yogas,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Arishta Yogas,PARTIAL,Balarishta check in yogas.py; broader Arishta/Arishta-Bhanga partial
+2,Classical Vedic Astrology Engine,Parashari astrology,Kemadruma Yoga,IMPLEMENTED,yogas.py with cancellation
+2,Classical Vedic Astrology Engine,Parashari astrology,Gajakesari Yoga,IMPLEMENTED,yogas.py & predictor.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Budhaditya Yoga,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Chandra-Mangal Yoga,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Lakshmi Yoga,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Saraswati Yoga,IMPLEMENTED,yogas.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Multiple Yoga combinations,PARTIAL,Core ~25 yogas detected; 592-yoga Source 2 taxonomy not yet authored
+2,Classical Vedic Astrology Engine,Parashari astrology,Yoga cancellation conditions,IMPLEMENTED,Kemadruma/Neecha-Bhanga/Kartari cancellations in yogas.py/evidence.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Yoga strength and activation,IMPLEMENTED,graha_judgement.py & dasha_judgement.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Planetary Avasthas,IMPLEMENTED,"5-fold Avasthas in strength.py, master API & PDF"
+2,Classical Vedic Astrology Engine,Parashari astrology,Baladi Avastha,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Jagradadi Avastha,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Deeptadi Avastha,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Lajjitadi Avastha,IMPLEMENTED,Added from Source 2 Ava6 in strength.py & PDF
+2,Classical Vedic Astrology Engine,Parashari astrology,Combustion and planetary war,IMPLEMENTED,Combustion & Graha Yuddha in markers.py/evidence.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Argala and Virodhargala,IMPLEMENTED,argala_analysis in jaimini.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Arudha Padas,IMPLEMENTED,arudha_padas_mode (TRADITIONAL/CONDITIONAL A1-A12) in jaimini.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Upapada Lagna,IMPLEMENTED,jaimini.py & domain_judgement/marriage.py
+2,Classical Vedic Astrology Engine,Parashari astrology,Karakamsha,IMPLEMENTED,jaimini_summary & PDF Section 9/10
+2,Classical Vedic Astrology Engine,Parashari astrology,Special Lagnas,IMPLEMENTED,"Hora, Ghatika, Varnada, Bhava, Indu, Sree Lagnas in jaimini.py"
+2,Classical Vedic Astrology Engine,Parashari astrology,Upagrahas,IMPLEMENTED,"17 Upagrahas in jaimini.py, master API & PDF"
+2,Classical Vedic Astrology Engine,Parashari astrology,Gulika and Mandi,IMPLEMENTED,Computed in panchanga/upagrahas
+2,Classical Vedic Astrology Engine,Parashari astrology,Ishta and Kashta Phala,IMPLEMENTED,Computed in strength.py shadbala_summary
+2,Classical Vedic Astrology Engine,Planetary and house strength,Shadbala,IMPLEMENTED,shadbala_summary in strength.py & PDF Section 3
+2,Classical Vedic Astrology Engine,Planetary and house strength,Sthana Bala,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Dig Bala,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Kala Bala,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Cheshta Bala,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Naisargika Bala,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Drik Bala,IMPLEMENTED,strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Bhava Bala,IMPLEMENTED,compute_bhava_bala in strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Vimsopaka Bala,PARTIAL,Referenced in graha_judgement; full 4-scheme Shodashavarga Vimsopaka partial
+2,Classical Vedic Astrology Engine,Planetary and house strength,Ashtakavarga,IMPLEMENTED,ashtakavarga in strength.py (337 bindus) & PDF Section 7
+2,Classical Vedic Astrology Engine,Planetary and house strength,Bhinnashtakavarga,IMPLEMENTED,Full 7-planet BAV matrix in strength.py & PDF
+2,Classical Vedic Astrology Engine,Planetary and house strength,Sarvashtakavarga,IMPLEMENTED,SAV array & chart in strength.py & PDF
+2,Classical Vedic Astrology Engine,Planetary and house strength,Trikona Shodhana,IMPLEMENTED,shodhana_and_pinda in strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Ekadhipatya Shodhana,IMPLEMENTED,shodhana_and_pinda in strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Pinda calculations,IMPLEMENTED,shodhana_and_pinda in strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,Kakshya analysis,IMPLEMENTED,kakshya_for in strength.py & master API
+2,Classical Vedic Astrology Engine,Planetary and house strength,Planetary strength ranking,IMPLEMENTED,Shadbala rupas & required ratio in strength.py
+2,Classical Vedic Astrology Engine,Planetary and house strength,House strength ranking,IMPLEMENTED,Bhava Bala & SAV ranking
+2,Classical Vedic Astrology Engine,Planetary and house strength,Strength comparison across Vargas,IMPLEMENTED,varga_concordance.py
+2,Classical Vedic Astrology Engine,Jaimini system,Atmakaraka to Darakaraka (7 Karakas),IMPLEMENTED,chara_karakas in yogas.py & PDF Section 9/10
+2,Classical Vedic Astrology Engine,Jaimini system,Eight-karaka system,PARTIAL,7-karaka implemented; 8-karaka (incl Rahu) schema in Source 2
+2,Classical Vedic Astrology Engine,Jaimini system,Chara Karaka variations,PARTIAL,7-karaka active; 8-karaka toggle pending
+2,Classical Vedic Astrology Engine,Jaimini system,Karakamsha analysis,IMPLEMENTED,jaimini_summary & Ishta Devata in jaimini.py
+2,Classical Vedic Astrology Engine,Jaimini system,Swamsha analysis,PARTIAL,Karakamsha implemented; separate Swamsha view partial
+2,Classical Vedic Astrology Engine,Jaimini system,Jaimini Rashi Drishti,IMPLEMENTED,rashi_drishti in jaimini.py
+2,Classical Vedic Astrology Engine,Jaimini system,Arudha Lagna & Upapada Lagna,IMPLEMENTED,jaimini.py & PDF
+2,Classical Vedic Astrology Engine,Jaimini system,Argala,IMPLEMENTED,argala_analysis in jaimini.py
+2,Classical Vedic Astrology Engine,Jaimini system,Chara Dasha,IMPLEMENTED,chara_dasha in jaimini.py & PDF
+2,Classical Vedic Astrology Engine,Jaimini system,Sthira Dasha,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Jaimini system,Narayana Dasha,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Jaimini system,Jaimini Raja Yoga,PARTIAL,Basic Jaimini KB rules in rules_jaimini.json
+2,Classical Vedic Astrology Engine,Jaimini system,Jaimini marriage and career analysis,IMPLEMENTED,AK/AmK/DK/UL corroboration in domain_judgement
+2,Classical Vedic Astrology Engine,KP astrology,KP Ayanamsha,IMPLEMENTED,KP / KRISHNAMURTI in ephemeris.py
+2,Classical Vedic Astrology Engine,KP astrology,Placidus house cusps,IMPLEMENTED,PLACIDUS supported in bhava.py
+2,Classical Vedic Astrology Engine,KP astrology,"Nakshatra Lord, Sub Lord, Sub-Sub Lord",IMPLEMENTED,kp_lords_for_longitude in astrocore/kp.py & PDF Sec 13
+2,Classical Vedic Astrology Engine,KP astrology,Sub-Sub-Sub Lord,NOT_IMPLEMENTED,Computed down to Sub-Sub Lord (3 levels); 4th level pending
+2,Classical Vedic Astrology Engine,KP astrology,Planet & Cusp significators (4-step),IMPLEMENTED,kp_table in astrocore/kp.py & PDF Sec 13
+2,Classical Vedic Astrology Engine,KP astrology,Ruling Planets,NOT_IMPLEMENTED,KP Ruling Planets at query moment not implemented
+2,Classical Vedic Astrology Engine,KP astrology,KP House Group Analysis & Cuspal Sub Lord judgement,PARTIAL,Raw significators & cuspal sub-lords computed; event-specific KP rule bank pending
+2,Classical Vedic Astrology Engine,KP astrology,KP Horary 1-249 & KP Prashna,NOT_IMPLEMENTED,Prashna uses Parashari/Tajika Sphutas; KP 1-249 horary number table not implemented
+2,Classical Vedic Astrology Engine,KP astrology,KP Dasha & KP transit timing,NOT_IMPLEMENTED,KP-specific timing workflow not separated from Vimshottari
+2,Classical Vedic Astrology Engine,Additional systems,Nadi astrology / Bhrigu Nandi Nadi,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Additional systems,Tajika astrology & Varshaphal,IMPLEMENTED,"varshaphal.py (Panchavargiya Bala, 36 Sahams, Mudda, Ithasala) & PDF Sec 13"
+2,Classical Vedic Astrology Engine,Additional systems,Lal Kitab,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Additional systems,Western astrology / Tropical chart,PARTIAL,SAYAN/TROPICAL longitudes supported; Western aspects/houses/interpretations not implemented
+2,Classical Vedic Astrology Engine,Additional systems,"Ashtottari, Yogini, Kalachakra, Tribhagi Dashas",IMPLEMENTED,All 4 implemented in dasha.py & master/PDF
+2,Classical Vedic Astrology Engine,Additional systems,Shoola Dasha,NOT_IMPLEMENTED,Not implemented
+3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,"Marriage prediction, timing, delay, stability, compatibility",IMPLEMENTED,domain_judgement/marriage.py & synastry.py
+3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,Love vs arranged marriage / separation / spouse background,PARTIAL,Promise/maintenance/compatibility covered; granular love-vs-arranged & spouse family sub-models partial
+3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,"Career direction, job vs business, promotion, foreign work",IMPLEMENTED,domain_judgement/career.py
+3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,"Education, higher education, competitive exams",IMPLEMENTED,domain_judgement/education.py
+3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,"Financial growth, wealth accumulation, assets, expenditure",IMPLEMENTED,domain_judgement/wealth.py
+3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,"Family, parents, siblings, property, residence",IMPLEMENTED,domain_judgement/family.py (R-03 compliant: no pregnancy/medical claims)
+3,Advanced Predictive Intelligence Engine,B. Prediction reasoning framework,"Natal promise, capacity, affliction, activation (P/C/A/T)",IMPLEMENTED,"predictor.py, evidence_graph.py, domain_judgement"
+3,Advanced Predictive Intelligence Engine,B. Prediction reasoning framework,Supporting vs contradictory evidence & confidence gating,IMPLEMENTED,"evidence_graph.py, ranker.py & decision_evaluator.py"
+3,Advanced Predictive Intelligence Engine,B. Prediction reasoning framework,"Dasha, Transit, Ashtakavarga, Varga & Jaimini corroboration",IMPLEMENTED,judgement_eval.py & varga_concordance.py
+3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,"Vimshottari MD/AD/PD/Sookshma, Yogini, Chara, Mudda, Tribhagi",IMPLEMENTED,"dasha.py, suksma.py, jaimini.py, varshaphal.py"
+3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,Prana Dasha,NOT_IMPLEMENTED,Stops at Sookshma (4 levels)
+3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,"Double Transit (JU-SA), Vedha, Kakshya, Ashtakavarga transit",IMPLEMENTED,"gochara.py, forecast.py, strength.py"
+3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,Eclipse influence analysis,NOT_IMPLEMENTED,Solar/Lunar eclipse calendar & natal hit analysis not implemented
+3,Advanced Predictive Intelligence Engine,D. Prediction quality and intelligence,"Confidence score, provenance, rule explanation, BTR sensitivity",IMPLEMENTED,"ranker.py, sensitivity.py, evidence_graph.py"
+3,Advanced Predictive Intelligence Engine,D. Prediction quality and intelligence,Historical accuracy tracking (FP/FN) & expert calibration,PARTIAL,Golden benchmark runner exists (tests/golden/expert_validation_v1); PENDING_HUMAN_EXPERT_LABELS
+4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,Context-aware Q&A in EN/HI using chart facts,IMPLEMENTED,decision_intelligence/ + /v1/kundali/ask & /v1/kundali/chat
+4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,Hinglish conversations,PARTIAL,EN and HI supported; dedicated Hinglish mode not implemented
+4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,Voice-based questions,NOT_IMPLEMENTED,Text-only; voice-to-text not implemented
+4,AI Astrologer & Intelligent Interpretation,Conversational astrologer,"Simple, Detailed and Scholar explanation modes",IMPLEMENTED,response_builder.py supports simple/detailed/scholar
+4,AI Astrologer & Intelligent Interpretation,Intelligent interpretation,"Automatic summary, domains, 10-yr outlook, provenance",IMPLEMENTED,"patrika_profile.py, predictor.py, PDF & UI"
+4,AI Astrologer & Intelligent Interpretation,Advanced AI capabilities,"Human astrologer review, annotations & rule feedback",IMPLEMENTED,services/platform.py consultation copilot & editorial editing
+5,Birth Time Rectification & Verification,Birth time rectification,Event-based second/minute BTR with D1/D9/D10 sensitivity,IMPLEMENTED,rectify_birth_time in sensitivity.py + /v1/kundali/btr + UI
+5,Birth Time Rectification & Verification,Historical event verification,User-defined event DB & rule-level verification,PARTIAL,Event list supported in BTR endpoint; persistent life-event database partial
+6,Kundli Matching & Relationship Intelligence,Ashtakoota & Porutham,36 Guna Milan (incl. exact 14x14 Yoni & Naisargika Maitri) + 10-Porutham,IMPLEMENTED,matching.py upgraded with Source 2 matrices
+6,Kundli Matching & Relationship Intelligence,Manglik & Deep Synastry,"Manglik + cancellation, D9 harmony, Jaimini UL/DK cross-check",IMPLEMENTED,synastry.py build_synastry_brief
+6,Kundli Matching & Relationship Intelligence,Kundli Matching & Relationship Intelligence,KP / Nadi / BNN compatibility & dedicated Match PDF,PARTIAL,HoroMode 2 preset exists; dedicated KP/BNN matching & standalone Match PDF pending
+7,"Panchang, Muhurat & Electional Astrology",Daily Panchang,"Tithi, Vara, Nakshatra, Yoga, Karana, Sunrise/Sunset, Rahu/Yama/Gulika Kaal",IMPLEMENTED,panchang.py
+7,"Panchang, Muhurat & Electional Astrology","Panchang, Muhurat & Electional Astrology",Moonrise and moonset,NOT_IMPLEMENTED,Not computed
+7,"Panchang, Muhurat & Electional Astrology",Muhurat & Calendar,"Choghadiya, Hora, Tarabala, Chandrabala, Panchaka, Bhadra, Disha Shool, Vrat & Samskara",IMPLEMENTED,"muhurta.py + 118-event scorer (/v1/muhurta/events, /v1/muhurta/score)"
+7,"Panchang, Muhurat & Electional Astrology","Panchang, Muhurat & Electional Astrology",Tithi Pravesh,NOT_IMPLEMENTED,Solar return implemented; lunar Tithi Pravesh not implemented
+8,Advanced Transit & Time Intelligence,Gochar & Sade Sati,"Gochar, Double Transit, Vedha, Sade Sati & 30-yr Dhaiyya windows",IMPLEMENTED,gochara.py + /v1/kundali/sadesati-windows + PDF Sec 13
+8,Advanced Transit & Time Intelligence,Advanced Transit & Time Intelligence,Transit alerts & Eclipse calendar,NOT_IMPLEMENTED,Push/email alerts and eclipse calendars not implemented
+9,Varshaphal & Annual Prediction Engine,Tajika Varshaphal,"Solar Return, Muntha, Varshesha, Panchavargiya Bala, 36 Sahams, Mudda Dasha, Ithasala/Easrafa",IMPLEMENTED,varshaphal.py + /v1/varshaphal/evaluate + UI + PDF Sec 13
+9,Varshaphal & Annual Prediction Engine,Varshaphal & Annual Prediction Engine,"Patyayini Dasha, Nakta/Yamaya Yogas, Month-wise forecast",NOT_IMPLEMENTED,Mudda Dasha & Ithasala/Easrafa done; Patyayini & Nakta/Yamaya pending
+10,"Nadi, Special Chakras & Traditional Systems",Traditional Chakras,"Sarvatobhadra Chakra, Sudarshan Chakra, Avakhada Chakra, Navtara",IMPLEMENTED,yogas.py/avakhada.py/render.py
+10,"Nadi, Special Chakras & Traditional Systems","Nadi, Special Chakras & Traditional Systems","Kota, Ghata, Pancha Pakshi, Shoola Chakras & Nadi",NOT_IMPLEMENTED,Not implemented
+11,"Numerology, Vastu & Complementary Systems","Numerology, Vastu & Complementary Systems","Vedic/Chaldean/Pythagorean Numerology, Lo Shu & Vastu",NOT_IMPLEMENTED,Independent complementary modules not built (Naam Akshar only)
+12,Historical Kundli Library & Research,Kundli Repository & Benchmark,"Personal/Client Kundali library, 30-chart benchmark runner, golden fixtures",PARTIAL,Library CRUD & benchmark runner built; public famous-charts search & human SME labels pending
+12,Historical Kundli Library & Research,Historical Kundli Library & Research,Research Lab (search by Yoga/Dasha across 1000s of charts),NOT_IMPLEMENTED,Bulk combination query engine not built
+13,Classical Astrology Knowledge Repository,Integrated Texts & Citations,"BPHS, Brihat Jataka, Hora Sara, Jataka Parijata, Sarvartha Chintamani, Jaimini, Tajika",IMPLEMENTED,14 JSON rule files + sources.json in src/parashar/knowledge/
+13,Classical Astrology Knowledge Repository,Classical Astrology Knowledge Repository,Full Sanskrit verse search & audio learning,NOT_IMPLEMENTED,Provenance citations stored; full searchable Sanskrit corpus & audio not built
+14,AI-Powered Kundli Image Recognition,AI-Powered Kundli Image Recognition,Handwritten/printed Kundli OCR & chart reconstruction,NOT_IMPLEMENTED,Not implemented
+15,Professional Astrologer Workspace,Professional Astrologer Workspace,"Client CRM, Consultations, Notes, Branding, Presets",IMPLEMENTED,"services/platform.py, library.py, PDF branding, /v1/workspace/dashboard"
+15,Professional Astrologer Workspace,Professional Astrologer Workspace,Appointment calendar & Drag-and-drop custom layouts,PARTIAL,Follow-up reminders exist; full calendar scheduling & drag-and-drop UI pending
+16,Personal Life Timeline & Dashboard,Personal Life Timeline & Dashboard,"10-Yr Timeline, Dasha & Transit Visualization",IMPLEMENTED,predictor.py compute_10yr_outlook + UI Timeline tab
+17,"Remedies, Guidance & Traditional Recommendations","Remedies, Guidance & Traditional Recommendations",Traditional Upaya (Deity/Mantra/Vrat/Shanti),IMPLEMENTED,"spiritual_upaya in predictor.py & PDF (non-fear, R-03 compliant)"
+18,"Reports, Export & Publishing Engine","Reports, Export & Publishing Engine","Bilingual PDF, Versioning, Presets, SVG/JSON/MD Export",IMPLEMENTED,"pdf.py (Sections 1-13), library.py versioning, SVG/PDF/Markdown export"
+18,"Reports, Export & Publishing Engine","Reports, Export & Publishing Engine",DOCX & CSV chart data export,NOT_IMPLEMENTED,PDF/HTML/JSON/SVG/MD supported; DOCX export not implemented
+19,"Platform, Integrations & Developer Ecosystem","Platform, Integrations & Developer Ecosystem",Responsive Web App & REST API (EN/HI),IMPLEMENTED,FastAPI + responsive UI on port 8020
+19,"Platform, Integrations & Developer Ecosystem","Platform, Integrations & Developer Ecosystem",Regional languages (BN/MR/GU/TA/TE/KN/ML/PA/NE),NOT_IMPLEMENTED,EN and HI supported; 9 additional regional languages pending
+19,"Platform, Integrations & Developer Ecosystem","Platform, Integrations & Developer Ecosystem","Native Mobile (Android/iOS), Desktop, Python/JS SDKs, MCP, Webhooks",NOT_IMPLEMENTED,REST API only; native apps/SDKs/MCP server pending
+20,"Security, Privacy, Quality & Reliability","Security, Privacy, Quality & Reliability","Signed HMAC Auth, RBAC, Isolation, Share Revocation, Audit Log, Backups, Health Probe",IMPLEMENTED,"services/auth.py, platform.py backup_to, /v1/health/ready, X-Request-Id"
+20,"Security, Privacy, Quality & Reliability","Security, Privacy, Quality & Reliability","MFA, At-rest SQLCipher DB encryption, Automated vulnerability scanning",PARTIAL,Signed Bearer auth & RBAC enforced; MFA & SQLCipher disk encryption pending
