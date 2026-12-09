@@ -1418,9 +1418,9 @@ async function selectVarga(varga) {
 
 async function ensureSvg(chart, lang, devDigits) {
   if (!["D1", "CHANDRA", "D9", "CHALIT"].includes(chart)) return "";
-  const key = `${chart}_${lang}_${devDigits ? "dev" : "west"}`;
-  if (SVGS[key]) return SVGS[key];
   const style = document.getElementById("chart-style")?.value || "NORTH";
+  const key = `${chart}_${lang}_${devDigits ? "dev" : "west"}_${style}`;
+  if (SVGS[key]) return SVGS[key];
   const r = await fetch(`/v1/kundali/chart.svg?chart=${chart}&lang=${lang}&devanagari_digits=${devDigits}&style=${encodeURIComponent(style)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -1513,9 +1513,18 @@ function renderChart() {
   if (!DATA) return;
   let cells = DATA.charts[CHART];
   let svgHtml = "";
+  const style = document.getElementById("chart-style")?.value || "NORTH";
   if (["D1", "CHANDRA", "D9", "CHALIT"].includes(CHART)) {
-    const key = `${CHART}_${LANG}_${DEV_DIGITS ? "dev" : "west"}`;
+    const key = `${CHART}_${LANG}_${DEV_DIGITS ? "dev" : "west"}_${style}`;
     svgHtml = SVGS[key] || "";
+    if (!svgHtml) {
+      ensureSvg(CHART, LANG, DEV_DIGITS).then(html => {
+        if (html) {
+          document.getElementById("svg-box").innerHTML = html;
+          wireSvgInteractions();
+        }
+      });
+    }
   } else if (ANALYSIS && ANALYSIS.vargas && ANALYSIS.vargas[CHART]) {
     cells = ANALYSIS.vargas[CHART];
     svgHtml = buildClientVargaSvg(cells, `${CHART} Chart`);
