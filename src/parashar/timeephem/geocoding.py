@@ -22,11 +22,13 @@ class Place:
 
 
 _DATA_FILE = Path(__file__).with_name("cities15000.tsv.gz")
+_SOURCE2_PLACES_FILE = Path(__file__).with_name("source2_places.tsv.gz")
 
 
 @lru_cache(maxsize=1)
 def _load_gazetteer() -> tuple[tuple[str, str, Place], ...]:
     entries: list[tuple[str, str, Place]] = []
+    seen_names: set[str] = set()
     if _DATA_FILE.is_file():
         with gzip.open(_DATA_FILE, "rt", encoding="utf-8") as fh:
             for line in fh:
@@ -43,7 +45,29 @@ def _load_gazetteer() -> tuple[tuple[str, str, Place], ...]:
                     longitude=float(lon_s),
                     zone=tz,
                 )
+                cf = display.casefold()
+                seen_names.add(cf)
                 entries.append((ascii_name.casefold(), name.casefold(), place))
+    if _SOURCE2_PLACES_FILE.is_file():
+        with gzip.open(_SOURCE2_PLACES_FILE, "rt", encoding="utf-8") as fh:
+            for line in fh:
+                cols = line.rstrip("\n").split("\t")
+                if len(cols) < 5:
+                    continue
+                name, country, lat_s, lon_s, tz = cols[:5]
+                cf = name.casefold()
+                if cf in seen_names:
+                    continue
+                seen_names.add(cf)
+                place = Place(
+                    name=name,
+                    region=country,
+                    country=country,
+                    latitude=float(lat_s),
+                    longitude=float(lon_s),
+                    zone=tz if tz != "Etc/GMT" else "UTC",
+                )
+                entries.append((cf, cf, place))
     return tuple(entries)
 
 

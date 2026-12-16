@@ -140,6 +140,9 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     assert client.get("/v1/knowledge/guard?topic=pregnancy").json()["allowed"] is False
     assert client.get("/v1/knowledge/guard?topic=career").json()["allowed"] is True
 
+    pl = client.get("/v1/places?q=Abhanpur").json()
+    assert len(pl) >= 1 and pl[0]["zone"] == "Asia/Kolkata"
+
 
 def test_20_chart_deterministic_cross_check() -> None:
     client = TestClient(create_app())
