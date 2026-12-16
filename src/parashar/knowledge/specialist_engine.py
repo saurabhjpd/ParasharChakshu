@@ -40,6 +40,67 @@ def load_experimental_bank(
     return [r for r in data if r.get("system") == target_sys]
 
 
+DEFAULT_CONNECTIVE_CONFIG: dict[str, Any] = {
+    "rahu_kala_weekday_order": [8, 2, 7, 5, 6, 4, 3],
+    "abhijit_avoid_wednesday": True,
+    "tajika_deeptamsha_orbs": {
+        "SU": 15.0,
+        "MO": 12.0,
+        "MA": 8.0,
+        "ME": 7.0,
+        "JU": 9.0,
+        "VE": 7.0,
+        "SA": 9.0,
+    },
+    "mudda_dasha_year_days": 365.25,
+    "chara_dasha_school": "KN_RAO",
+    "karaka_scheme": 7,
+}
+
+_EXCLUDED_DOMAIN_TERMS: tuple[str, ...] = (
+    "health",
+    "medical",
+    "disease",
+    "illness",
+    "lifespan",
+    "longevity",
+    "death",
+    "pregnancy",
+    "fertility",
+    "gender",
+    "putra saham",
+    "roga saham",
+    "mrityu saham",
+    "naidhana",
+)
+
+
+def _infer_aspect_system(rule: dict[str, Any]) -> str:
+    explicit = str(rule.get("aspect_system", "")).strip().lower()
+    if explicit in ("parashari", "tajika", "jaimini"):
+        return explicit
+    bank = str(rule.get("bank", "")).strip().lower()
+    if bank == "tajika":
+        return "tajika"
+    if bank == "jaimini":
+        return "jaimini"
+    return "parashari"
+
+
+def check_excluded_domain(topic: str) -> dict[str, Any]:
+    """R-03 guard: decline mapping for excluded domains (health, lifespan, pregnancy, gender)."""
+    low = topic.strip().lower()
+    matched = [t for t in _EXCLUDED_DOMAIN_TERMS if t in low]
+    if matched:
+        return {
+            "allowed": False,
+            "reason": "R03_EXCLUDED_DOMAIN",
+            "matched_terms": matched,
+            "message": "Excluded domain per R-03 safety policy; consult a qualified professional.",
+        }
+    return {"allowed": True, "matched_terms": []}
+
+
 def load_connective_rules(
     bank: str | None = None,
     *,
@@ -52,7 +113,10 @@ def load_connective_rules(
     for fname in ("connective_rules_33.json", "connective_rules_batch2.json"):
         payload: dict[str, Any] = json.loads((base / fname).read_text(encoding="utf-8"))
         meta_list.append(payload.get("meta", {}))
-        rules.extend(payload.get("rules", []))
+        for raw in payload.get("rules", []):
+            r = dict(raw)
+            r["aspect_system"] = _infer_aspect_system(r)
+            rules.append(r)
     if bank:
         target = bank.strip().lower()
         rules = [r for r in rules if str(r.get("bank", "")).lower() == target]
@@ -61,7 +125,49 @@ def load_connective_rules(
     return {
         "meta": meta_list[0] if meta_list else {},
         "batches": meta_list,
+        "config": dict(DEFAULT_CONNECTIVE_CONFIG),
         "include_drafts": include_drafts,
         "count": len(rules),
         "rules": rules,
+    }
+
+
+def validate_connective_graph() -> dict[str, Any]:
+    """Validate requires/modulates DAG (reject cycles) and aspect_system tagging."""
+    data = load_connective_rules(include_drafts=True)
+    rules: list[dict[str, Any]] = data["rules"]
+    by_id = {r["id"]: r for r in rules}
+    state: dict[str, int] = {}  # 0=unvisited, 1=visiting, 2=done
+
+    def dfs(rid: str) -> None:
+        st = state.get(rid, 0)
+        if st == 1:
+            raise ValueError(f"Cycle detected in connective rule graph at {rid}")
+        if st == 2:
+            return
+        state[rid] = 1
+        rule = by_id.get(rid)
+        if rule:
+            for dep in (*rule.get("requires", ()), *rule.get("modulates", ())):
+                if dep in by_id:
+                    dfs(dep)
+        state[rid] = 2
+
+    for rid in by_id:
+        dfs(rid)
+
+    aspect_counts: dict[str, int] = {"parashari": 0, "tajika": 0, "jaimini": 0}
+    draft_count = 0
+    for r in rules:
+        aspect_counts[r["aspect_system"]] = aspect_counts.get(r["aspect_system"], 0) + 1
+        if r.get("draft", False):
+            draft_count += 1
+
+    return {
+        "total_rules": len(rules),
+        "published_rules": len(rules) - draft_count,
+        "draft_rules": draft_count,
+        "acyclic": True,
+        "aspect_system_counts": aspect_counts,
+        "config": dict(DEFAULT_CONNECTIVE_CONFIG),
     }

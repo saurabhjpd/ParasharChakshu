@@ -140,7 +140,12 @@ from parashar.knowledge.corpus import (
 )
 from parashar.knowledge.engine import evaluate
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
-from parashar.knowledge.specialist_engine import load_connective_rules, load_specialist_bank
+from parashar.knowledge.specialist_engine import (
+    check_excluded_domain,
+    load_connective_rules,
+    load_specialist_bank,
+    validate_connective_graph,
+)
 from parashar.timeephem.ephemeris import (
     EphemerisRangeError,
     SkyfieldEphemeris,
@@ -1414,6 +1419,14 @@ def create_app(
         include_drafts: bool = Query(default=False),
     ) -> dict[str, Any]:
         return load_connective_rules(bank=bank, include_drafts=include_drafts)
+
+    @app.get("/v1/knowledge/connective/validate")
+    def connective_validate() -> dict[str, Any]:
+        return validate_connective_graph()
+
+    @app.get("/v1/knowledge/guard")
+    def knowledge_domain_guard(topic: str = Query(min_length=1)) -> dict[str, Any]:
+        return check_excluded_domain(topic)
 
     @app.get("/v1/places")
     def places(

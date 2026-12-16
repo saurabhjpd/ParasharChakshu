@@ -129,3 +129,37 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     conn_lp = client.get("/v1/knowledge/connective?bank=laghu_parashari&include_drafts=true")
     assert conn_lp.status_code == 200
     assert conn_lp.json()["count"] == 12
+
+    val = client.get("/v1/knowledge/connective/validate")
+    assert val.status_code == 200
+    vd = val.json()
+    assert vd["acyclic"] is True and vd["total_rules"] == 59 and vd["draft_rules"] == 33
+    assert vd["aspect_system_counts"] == {"parashari": 43, "tajika": 8, "jaimini": 8}
+
+    assert client.get("/v1/knowledge/guard?topic=lifespan").json()["allowed"] is False
+    assert client.get("/v1/knowledge/guard?topic=pregnancy").json()["allowed"] is False
+    assert client.get("/v1/knowledge/guard?topic=career").json()["allowed"] is True
+
+
+def test_20_chart_deterministic_cross_check() -> None:
+    client = TestClient(create_app())
+    for i in range(20):
+        yr = 1975 + i
+        mo = (i % 12) + 1
+        dy = (i % 27) + 1
+        hr = (i * 3) % 24
+        req = {
+            "local": f"{yr:04d}-{mo:02d}-{dy:02d}T{hr:02d}:15:00",
+            "zone": "Asia/Kolkata",
+            "latitude": 12.97 + (i % 10),
+            "longitude": 77.59 + (i % 10) * 0.5,
+            "ayanamsa": "LAHIRI",
+        }
+        kr = client.post("/v1/kundali", json=req)
+        assert kr.status_code == 200
+        kd = kr.json()
+        assert 1 <= kd["lagna"]["sign"] <= 12
+        assert len([p for p in kd["dasha"]["periods"] if p["level"] == 1]) == 9
+        vr = client.post(f"/v1/varshaphal/evaluate?target_year={2026}", json=req)
+        assert vr.status_code == 200
+        assert 1 <= vr.json()["muntha_sign"] <= 12
