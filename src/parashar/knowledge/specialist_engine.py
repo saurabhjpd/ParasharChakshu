@@ -219,3 +219,88 @@ def load_legacy_imported_corpus(
         "returned": min(len(rows), limit),
         "rows": rows[:limit],
     }
+
+
+@lru_cache(maxsize=1)
+def _published_connective_by_id() -> dict[str, dict[str, Any]]:
+    data = load_connective_rules(include_drafts=False)
+    return {r["id"]: r for r in data["rules"]}
+
+
+def evaluate_connective_for_chart(
+    *,
+    asc_sign: int,
+    moon_nakshatra_idx: int,
+    moon_pada: int,
+    moon_sign: int,
+    md_lord: str,
+    ad_lord: str,
+    ju_moon_house: int | None = None,
+    sa_moon_house: int | None = None,
+    muntha_house: int | None = None,
+    limit: int = 24,
+) -> list[dict[str, Any]]:
+    """Deterministically match published (draft=false) connective/matrix rules for a chart."""
+    by_id = _published_connective_by_id()
+    matched: list[dict[str, Any]] = []
+
+    def _pick(rid: str) -> None:
+        r = by_id.get(rid)
+        if r is not None:
+            matched.append(
+                {
+                    "id": r["id"],
+                    "bank": r["bank"],
+                    "aspect_system": r["aspect_system"],
+                    "source": r["source"],
+                    "locator": r["locator"],
+                    "citation_status": r["citation_status"],
+                    "hi": r["hi"],
+                    "en": r["en"],
+                    "requires": r.get("requires", []),
+                    "modulates": r.get("modulates", []),
+                }
+            )
+
+    # 1. Moon Nakshatra & Pada + Top Nakshatra Attributes
+    if 1 <= moon_nakshatra_idx <= 27:
+        _pick(f"NK-{moon_nakshatra_idx:02d}")
+        if 1 <= moon_pada <= 4:
+            pada_num = (moon_nakshatra_idx - 1) * 4 + moon_pada
+            _pick(f"PADA-{pada_num:03d}")
+        for attr_offset in (0, 3, 5, 9):  # Deity, Work, Relationships, Growth
+            nkat_num = (moon_nakshatra_idx - 1) * 10 + attr_offset + 1
+            _pick(f"NKAT-{nkat_num:03d}")
+
+    # 2. Active Vimshottari MD x AD
+    order_9 = ("SU", "MO", "MA", "ME", "JU", "VE", "SA", "RA", "KE")
+    if md_lord in order_9 and ad_lord in order_9:
+        mdad_num = order_9.index(md_lord) * 9 + order_9.index(ad_lord) + 1
+        _pick(f"MDAD-{mdad_num:03d}")
+
+    # 3. Lagna Functional Role + Key Bhava-in-Sign (1H, 7H, 10H)
+    if 1 <= asc_sign <= 12:
+        _pick(f"L-{asc_sign:02d}")
+        for h in (1, 7, 10):
+            sign_in_h = ((asc_sign - 1 + h - 1) % 12) + 1
+            bhavs_num = (h - 1) * 12 + sign_in_h
+            _pick(f"BHAVS-{bhavs_num:03d}")
+
+    # 4. Jupiter & Saturn Gochara from Natal Moon
+    if ju_moon_house and 1 <= ju_moon_house <= 12:
+        goch_ju = 4 * 12 + ju_moon_house
+        _pick(f"GOCH-{goch_ju:03d}")
+    if sa_moon_house and 1 <= sa_moon_house <= 12:
+        goch_sa = 6 * 12 + sa_moon_house
+        _pick(f"GOCH-{goch_sa:03d}")
+
+    # 5. Varshaphal Muntha + Mudda (using active MD lord as annual proxy)
+    if muntha_house and 1 <= muntha_house <= 12 and md_lord in order_9:
+        vph_num = (muntha_house - 1) * 9 + order_9.index(md_lord) + 1
+        _pick(f"VPH-{vph_num:03d}")
+
+    # 6. Core Published Connective Rules (Parashari/Timing + Jaimini)
+    for rid in ("D-01", "D-02", "D-05", "N-02", "J-01", "J-02", "J-04", "J-06", "J-07"):
+        _pick(rid)
+
+    return matched[:limit]

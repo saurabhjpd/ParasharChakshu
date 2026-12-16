@@ -1972,7 +1972,14 @@ function renderAll() {
           }).join("");
         }).join("")
       : "";
-    document.getElementById("sub-predictions-profile").innerHTML = rankedHtml + profHtml + synHtml + domHtml;
+    const connList = PRED.connective_insights || [];
+    const connHtml = connList.length
+      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "नक्षत्र, पद, गोचर व दशा समन्वय (विस्तारित ज्ञान कोष)" : "Nakshatra, Pada, Gochara & Connective Insights"}</h3>` +
+        connList.map(c =>
+          `<div class="rule-card">${esc(c[LANG] || c.hi)}<details class="pro-only muted"><summary style="cursor:pointer;">${LANG === "hi" ? "स्रोत व नियम विवरण" : "Source & Locator"}</summary><div><strong>${esc(c.id)}</strong> · ${esc(c.bank)} · ${esc(c.aspect_system)} · ${esc(c.source)} (${esc(c.locator)})</div></details></div>`
+        ).join("")
+      : "";
+    document.getElementById("sub-predictions-profile").innerHTML = rankedHtml + profHtml + synHtml + connHtml + domHtml;
     document.getElementById("sub-predictions-evidence").innerHTML =
       `<h3>Evidence Trace Registry</h3>` +
       rankedList.map(st => {

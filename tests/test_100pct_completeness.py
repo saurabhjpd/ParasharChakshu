@@ -158,6 +158,17 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     leg_kp = client.get("/v1/knowledge/legacy?source=KUNDLI_PRO_DEF&limit=5").json()
     assert leg_kp["matched"] == 1054
 
+    pr = client.post("/v1/kundali/predict", json=payload)
+    assert pr.status_code == 200
+    ci = pr.json()["connective_insights"]
+    assert len(ci) >= 15
+    ci_ids = {r["id"] for r in ci}
+    assert any(x.startswith("NK-") for x in ci_ids)
+    assert any(x.startswith("PADA-") for x in ci_ids)
+    assert any(x.startswith("MDAD-") for x in ci_ids)
+    assert any(x.startswith("GOCH-") for x in ci_ids)
+    assert "connective_insights" in ui_html
+
 
 def test_20_chart_deterministic_cross_check() -> None:
     client = TestClient(create_app())

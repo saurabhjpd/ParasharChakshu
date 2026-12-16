@@ -142,6 +142,7 @@ from parashar.knowledge.engine import evaluate
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
 from parashar.knowledge.specialist_engine import (
     check_excluded_domain,
+    evaluate_connective_for_chart,
     load_connective_rules,
     load_legacy_imported_corpus,
     load_specialist_bank,
@@ -1298,6 +1299,26 @@ def create_app(
             ak = ashtakavarga(asc_sign, psigns)
             pred["yearly_outlook"] = compute_10yr_outlook(
                 k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+            )
+            moon_p = next(p for p in k.planets if p["id"] == "MO")
+            moon_sign = int(moon_p["sign"])
+            yo0 = pred["yearly_outlook"][0] if pred["yearly_outlook"] else {}
+            ju_mh = ((int(yo0.get("ju_sign", moon_sign)) - moon_sign) % 12) + 1
+            sa_mh = ((int(yo0.get("sa_sign", moon_sign)) - moon_sign) % 12) + 1
+            age_yrs = max(0, datetime.now(UTC).year - req.local.year)
+            muntha_s = ((asc_sign - 1 + age_yrs) % 12) + 1
+            muntha_h = ((muntha_s - asc_sign) % 12) + 1
+            pred["connective_insights"] = evaluate_connective_for_chart(
+                asc_sign=asc_sign,
+                moon_nakshatra_idx=int(moon_p.get("nakshatra", 1)),
+                moon_pada=int(moon_p.get("pada", 1)),
+                moon_sign=moon_sign,
+                md_lord=str(yo0.get("md", k.dasha.birth_lord)),
+                ad_lord=str(yo0.get("ad", k.dasha.birth_lord)),
+                ju_moon_house=ju_mh,
+                sa_moon_house=sa_mh,
+                muntha_house=muntha_h,
+                limit=24,
             )
             return pred
         except EphemerisRangeError as e:
