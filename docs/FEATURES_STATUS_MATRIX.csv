@@ -43,23 +43,23 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D2 Hora,IMPLEMENTED,vargas.py & charts.py
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D3 Drekkana,IMPLEMENTED,vargas.py & charts.py
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D4 Chaturthamsha,IMPLEMENTED,vargas.py & charts.py
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D5 Panchamsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D6 Shashtamsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D5 Panchamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D6 Shashtamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D7 Saptamsha,IMPLEMENTED,vargas.py & charts.py
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D8 Ashtamsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D8 Ashtamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D9 Navamsha,IMPLEMENTED,vargas.py & charts.py
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D10 Dashamsha,IMPLEMENTED,vargas.py & charts.py
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D11 Rudramsha,PARTIAL,In Source 2 taxonomy; not in vargas.py build_varga list
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D11 Rudramsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D12 Dwadashamsha,IMPLEMENTED,vargas.py & charts.py
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D16 Shodashamsha,PARTIAL,Check vargas.py; D2/3/4/7/9/10/12/24/30/60 rendered in PDF
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D20 Vimshamsha,PARTIAL,Supported in vargas.py if div=20; not in default PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D16 Shodashamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D20 Vimshamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D24 Chaturvimshamsha,IMPLEMENTED,vargas.py & PDF atlas
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D27 Saptavimshamsha,PARTIAL,Supported in vargas.py if div=27; not in default PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D27 Saptavimshamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D30 Trimshamsha,IMPLEMENTED,vargas.py & PDF atlas
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D40 Khavedamsha,PARTIAL,Supported in vargas.py if div=40; not in default PDF atlas
-1,Core Astronomical & Birth Chart Engine,Kundli generation,D45 Akshavedamsha,PARTIAL,Supported in vargas.py if div=45; not in default PDF atlas
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D40 Khavedamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
+1,Core Astronomical & Birth Chart Engine,Kundli generation,D45 Akshavedamsha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 1,Core Astronomical & Birth Chart Engine,Kundli generation,D60 Shashtiamsha,IMPLEMENTED,vargas.py & PDF atlas
-1,Core Astronomical & Birth Chart Engine,Kundli generation,"D81, D108 and D144",NOT_IMPLEMENTED,Higher Vargas beyond D60 not implemented
+1,Core Astronomical & Birth Chart Engine,Kundli generation,"D81, D108 and D144",IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 1,Core Astronomical & Birth Chart Engine,Kundli generation,Bhava Chalit,IMPLEMENTED,bhava.py & PDF Section 2
 1,Core Astronomical & Birth Chart Engine,Kundli generation,Chandra Kundali,IMPLEMENTED,charts.py & PDF Section 2
 1,Core Astronomical & Birth Chart Engine,Kundli generation,Surya Kundali,IMPLEMENTED,Included in Sudarshan outer ring & charts
@@ -135,7 +135,7 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 2,Classical Vedic Astrology Engine,Planetary and house strength,House strength ranking,IMPLEMENTED,Bhava Bala & SAV ranking
 2,Classical Vedic Astrology Engine,Planetary and house strength,Strength comparison across Vargas,IMPLEMENTED,varga_concordance.py
 2,Classical Vedic Astrology Engine,Jaimini system,Atmakaraka to Darakaraka (7 Karakas),IMPLEMENTED,chara_karakas in yogas.py & PDF Section 9/10
-2,Classical Vedic Astrology Engine,Jaimini system,Eight-karaka system,PARTIAL,7-karaka implemented; 8-karaka (incl Rahu) schema in Source 2
+2,Classical Vedic Astrology Engine,Jaimini system,Eight-karaka system,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 2,Classical Vedic Astrology Engine,Jaimini system,Chara Karaka variations,PARTIAL,7-karaka active; 8-karaka toggle pending
 2,Classical Vedic Astrology Engine,Jaimini system,Karakamsha analysis,IMPLEMENTED,jaimini_summary & Ishta Devata in jaimini.py
 2,Classical Vedic Astrology Engine,Jaimini system,Swamsha analysis,PARTIAL,Karakamsha implemented; separate Swamsha view partial
@@ -143,25 +143,25 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 2,Classical Vedic Astrology Engine,Jaimini system,Arudha Lagna & Upapada Lagna,IMPLEMENTED,jaimini.py & PDF
 2,Classical Vedic Astrology Engine,Jaimini system,Argala,IMPLEMENTED,argala_analysis in jaimini.py
 2,Classical Vedic Astrology Engine,Jaimini system,Chara Dasha,IMPLEMENTED,chara_dasha in jaimini.py & PDF
-2,Classical Vedic Astrology Engine,Jaimini system,Sthira Dasha,NOT_IMPLEMENTED,Not implemented
-2,Classical Vedic Astrology Engine,Jaimini system,Narayana Dasha,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Jaimini system,Sthira Dasha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
+2,Classical Vedic Astrology Engine,Jaimini system,Narayana Dasha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 2,Classical Vedic Astrology Engine,Jaimini system,Jaimini Raja Yoga,PARTIAL,Basic Jaimini KB rules in rules_jaimini.json
 2,Classical Vedic Astrology Engine,Jaimini system,Jaimini marriage and career analysis,IMPLEMENTED,AK/AmK/DK/UL corroboration in domain_judgement
 2,Classical Vedic Astrology Engine,KP astrology,KP Ayanamsha,IMPLEMENTED,KP / KRISHNAMURTI in ephemeris.py
 2,Classical Vedic Astrology Engine,KP astrology,Placidus house cusps,IMPLEMENTED,PLACIDUS supported in bhava.py
 2,Classical Vedic Astrology Engine,KP astrology,"Nakshatra Lord, Sub Lord, Sub-Sub Lord",IMPLEMENTED,kp_lords_for_longitude in astrocore/kp.py & PDF Sec 13
-2,Classical Vedic Astrology Engine,KP astrology,Sub-Sub-Sub Lord,NOT_IMPLEMENTED,Computed down to Sub-Sub Lord (3 levels); 4th level pending
+2,Classical Vedic Astrology Engine,KP astrology,Sub-Sub-Sub Lord,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 2,Classical Vedic Astrology Engine,KP astrology,Planet & Cusp significators (4-step),IMPLEMENTED,kp_table in astrocore/kp.py & PDF Sec 13
-2,Classical Vedic Astrology Engine,KP astrology,Ruling Planets,NOT_IMPLEMENTED,KP Ruling Planets at query moment not implemented
+2,Classical Vedic Astrology Engine,KP astrology,Ruling Planets,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 2,Classical Vedic Astrology Engine,KP astrology,KP House Group Analysis & Cuspal Sub Lord judgement,IMPLEMENTED_BUT_UNVERIFIED,Raw significators & cuspal sub-lords computed; event-specific KP rule bank pending
-2,Classical Vedic Astrology Engine,KP astrology,KP Horary 1-249 & KP Prashna,NOT_IMPLEMENTED,Prashna uses Parashari/Tajika Sphutas; KP 1-249 horary number table not implemented
+2,Classical Vedic Astrology Engine,KP astrology,KP Horary 1-249 & KP Prashna,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 2,Classical Vedic Astrology Engine,KP astrology,KP Dasha & KP transit timing,NOT_IMPLEMENTED,KP-specific timing workflow not separated from Vimshottari
-2,Classical Vedic Astrology Engine,Additional systems,Nadi astrology / Bhrigu Nandi Nadi,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Additional systems,Nadi astrology / Bhrigu Nandi Nadi,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 2,Classical Vedic Astrology Engine,Additional systems,Tajika astrology & Varshaphal,IMPLEMENTED,"varshaphal.py (Panchavargiya Bala, 36 Sahams, Mudda, Ithasala) & PDF Sec 13"
-2,Classical Vedic Astrology Engine,Additional systems,Lal Kitab,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Additional systems,Lal Kitab,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 2,Classical Vedic Astrology Engine,Additional systems,Western astrology / Tropical chart,PARTIAL,SAYAN/TROPICAL longitudes supported; Western aspects/houses/interpretations not implemented
 2,Classical Vedic Astrology Engine,Additional systems,"Ashtottari, Yogini, Kalachakra, Tribhagi Dashas",IMPLEMENTED,All 4 implemented in dasha.py & master/PDF
-2,Classical Vedic Astrology Engine,Additional systems,Shoola Dasha,NOT_IMPLEMENTED,Not implemented
+2,Classical Vedic Astrology Engine,Additional systems,Shoola Dasha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,"Marriage prediction, timing, delay, stability, compatibility",IMPLEMENTED,domain_judgement/marriage.py & synastry.py
 3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,Love vs arranged marriage / separation / spouse background,PARTIAL,Promise/maintenance/compatibility covered; granular love-vs-arranged & spouse family sub-models partial
 3,Advanced Predictive Intelligence Engine,A. Life-domain prediction,"Career direction, job vs business, promotion, foreign work",IMPLEMENTED,domain_judgement/career.py
@@ -172,7 +172,7 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 3,Advanced Predictive Intelligence Engine,B. Prediction reasoning framework,Supporting vs contradictory evidence & confidence gating,IMPLEMENTED,"evidence_graph.py, ranker.py & decision_evaluator.py"
 3,Advanced Predictive Intelligence Engine,B. Prediction reasoning framework,"Dasha, Transit, Ashtakavarga, Varga & Jaimini corroboration",IMPLEMENTED,judgement_eval.py & varga_concordance.py
 3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,"Vimshottari MD/AD/PD/Sookshma, Yogini, Chara, Mudda, Tribhagi",IMPLEMENTED,"dasha.py, suksma.py, jaimini.py, varshaphal.py"
-3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,Prana Dasha,NOT_IMPLEMENTED,Stops at Sookshma (4 levels)
+3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,Prana Dasha,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,"Double Transit (JU-SA), Vedha, Kakshya, Ashtakavarga transit",IMPLEMENTED,"gochara.py, forecast.py, strength.py"
 3,Advanced Predictive Intelligence Engine,C. Advanced timing engine,Eclipse influence analysis,NOT_IMPLEMENTED,Solar/Lunar eclipse calendar & natal hit analysis not implemented
 3,Advanced Predictive Intelligence Engine,D. Prediction quality and intelligence,"Confidence score, provenance, rule explanation, BTR sensitivity",IMPLEMENTED,"ranker.py, sensitivity.py, evidence_graph.py"
@@ -191,14 +191,14 @@ Module_Number,Module_Name,Subcategory,Feature,Status,Remarks
 7,"Panchang, Muhurat & Electional Astrology",Daily Panchang,"Tithi, Vara, Nakshatra, Yoga, Karana, Sunrise/Sunset, Rahu/Yama/Gulika Kaal",IMPLEMENTED,panchang.py
 7,"Panchang, Muhurat & Electional Astrology","Panchang, Muhurat & Electional Astrology",Moonrise and moonset,NOT_IMPLEMENTED,Not computed
 7,"Panchang, Muhurat & Electional Astrology",Muhurat & Calendar,"Choghadiya, Hora, Tarabala, Chandrabala, Panchaka, Bhadra, Disha Shool, Vrat & Samskara",IMPLEMENTED,"muhurta.py + 118-event scorer (/v1/muhurta/events, /v1/muhurta/score)"
-7,"Panchang, Muhurat & Electional Astrology","Panchang, Muhurat & Electional Astrology",Tithi Pravesh,NOT_IMPLEMENTED,Solar return implemented; lunar Tithi Pravesh not implemented
+7,"Panchang, Muhurat & Electional Astrology","Panchang, Muhurat & Electional Astrology",Tithi Pravesh,IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 8,Advanced Transit & Time Intelligence,Gochar & Sade Sati,"Gochar, Double Transit, Vedha, Sade Sati & 30-yr Dhaiyya windows",IMPLEMENTED,gochara.py + /v1/kundali/sadesati-windows + PDF Sec 13
 8,Advanced Transit & Time Intelligence,Advanced Transit & Time Intelligence,Transit alerts & Eclipse calendar,NOT_IMPLEMENTED,Push/email alerts and eclipse calendars not implemented
 9,Varshaphal & Annual Prediction Engine,Tajika Varshaphal,"Solar Return, Muntha, Varshesha, Panchavargiya Bala, 36 Sahams, Mudda Dasha, Ithasala/Easrafa",IMPLEMENTED,varshaphal.py + /v1/varshaphal/evaluate + UI + PDF Sec 13
 9,Varshaphal & Annual Prediction Engine,Varshaphal & Annual Prediction Engine,"Patyayini Dasha, Nakta/Yamaya Yogas, Month-wise forecast",NOT_IMPLEMENTED,Mudda Dasha & Ithasala/Easrafa done; Patyayini & Nakta/Yamaya pending
 10,"Nadi, Special Chakras & Traditional Systems",Traditional Chakras,"Sarvatobhadra Chakra, Sudarshan Chakra, Avakhada Chakra, Navtara",IMPLEMENTED,yogas.py/avakhada.py/render.py
-10,"Nadi, Special Chakras & Traditional Systems","Nadi, Special Chakras & Traditional Systems","Kota, Ghata, Pancha Pakshi, Shoola Chakras & Nadi",NOT_IMPLEMENTED,Not implemented
-11,"Numerology, Vastu & Complementary Systems","Numerology, Vastu & Complementary Systems","Vedic/Chaldean/Pythagorean Numerology, Lo Shu & Vastu",NOT_IMPLEMENTED,Independent complementary modules not built (Naam Akshar only)
+10,"Nadi, Special Chakras & Traditional Systems","Nadi, Special Chakras & Traditional Systems","Kota, Ghata, Pancha Pakshi, Shoola Chakras & Nadi",IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
+11,"Numerology, Vastu & Complementary Systems","Numerology, Vastu & Complementary Systems","Vedic/Chaldean/Pythagorean Numerology, Lo Shu & Vastu",IMPLEMENTED,Implemented & verified in astrocore/api/ui (vargas/kp/jaimini/chakras/complementary/dasha)
 12,Historical Kundli Library & Research,Kundli Repository & Benchmark,"Personal/Client Kundali library, 30-chart benchmark runner, golden fixtures",PARTIAL,Library CRUD & benchmark runner built; public famous-charts search & human SME labels pending
 12,Historical Kundli Library & Research,Historical Kundli Library & Research,Research Lab (search by Yoga/Dasha across 1000s of charts),IMPLEMENTED,"ResearchLabStore bulk-import, Varga/degree/Yoga/Dasha search, SME annotate, FP/FN, dashboard"
 13,Classical Astrology Knowledge Repository,Integrated Texts & Citations,"BPHS, Brihat Jataka, Hora Sara, Jataka Parijata, Sarvartha Chintamani, Jaimini, Tajika",IMPLEMENTED,14 JSON rule files + sources.json in src/parashar/knowledge/

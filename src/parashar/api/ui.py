@@ -949,6 +949,7 @@ UI_HTML = """<!doctype html>
           <button type="button" class="icon-btn" onclick="zoomChart(0.1)" title="Zoom In">+</button>
           <button type="button" class="icon-btn" onclick="resetZoom()">Reset</button>
           <button type="button" class="icon-btn" onclick="downloadSvg()">SVG</button>
+          <button type="button" class="icon-btn" onclick="exportKundaliCsv()">CSV</button>
           <button type="button" class="icon-btn" onclick="toggleRightPane()" id="btn-toggle-right" title="Toggle Inspector">Inspector</button>
         </div>
       </div>
@@ -1041,6 +1042,7 @@ UI_HTML = """<!doctype html>
         <button class="tab" role="tab" onclick="showSub('tools', 'synastry', this)">Compatibility</button>
         <button class="tab" role="tab" onclick="showSub('tools', 'prashna', this)">Prashna</button>
         <button class="tab" role="tab" onclick="showSub('tools', 'btr', this)">BTR &amp; Notes</button>
+        <button class="tab" role="tab" onclick="showSub('tools', 'chakras', this)">Chakras &amp; Numerology</button>
         <button class="tab" role="tab" onclick="showSub('tools', 'uncertainty', this)">Time Uncertainty</button>
       </div>
       <div id="sub-tools-varshaphal"></div>
@@ -1048,6 +1050,7 @@ UI_HTML = """<!doctype html>
       <div id="sub-tools-synastry" style="display:none;"></div>
       <div id="sub-tools-prashna" style="display:none;"></div>
       <div id="sub-tools-btr" style="display:none;"></div>
+      <div id="sub-tools-chakras" style="display:none;"></div>
       <div id="tab-uncertainty" style="display:none;"></div>
     </section>
 
@@ -2147,6 +2150,29 @@ function initInteractiveTools() {
       </div>`;
   }
 
+  const chkEl = document.getElementById("sub-tools-chakras");
+  if (chkEl && chkEl.dataset.lang !== LANG) {
+    chkEl.dataset.lang = LANG;
+    chkEl.innerHTML = `
+      <div class="card">
+        <h3>Traditional Chakras, KP 1–249 Horary, BNN &amp; Lal Kitab</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <button type="button" style="width:auto;margin:0;" onclick="runTraditionalChakras()">Compute Chakras &amp; BNN</button>
+          <input id="kp-num" type="number" min="1" max="249" value="108" style="width:90px;" />
+          <button type="button" class="secondary" style="width:auto;" onclick="runKpHorary()">KP 1–249 Horary</button>
+        </div>
+        <div id="chakras-result"></div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h3>Numerology (Lo Shu Grid) &amp; Vastu (Kua)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
+          <select id="vastu-facing" style="width:auto;"><option value="North">North</option><option value="East">East</option><option value="South">South</option><option value="West">West</option></select>
+          <button type="button" style="width:auto;margin:0;" onclick="runNumVastu()">Evaluate Numerology &amp; Vastu</button>
+        </div>
+        <div id="num-vastu-result"></div>
+      </div>`;
+  }
+
   const labEl = document.getElementById("sub-workspace-lab");
   if (labEl && labEl.dataset.lang !== LANG) {
     labEl.dataset.lang = LANG;
@@ -2384,6 +2410,49 @@ async function submitSmeAnnotation() {
   if (!cid) return;
   const res = await fetch("/v1/research/annotate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ case_id: cid, rating, notes }) });
   if (res.ok) loadResearchDashboard();
+}
+
+async function exportKundaliCsv() {
+  const res = await fetch("/v1/kundali/export?fmt=csv", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+  if (!res.ok) return;
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "kundali-planets.csv";
+  a.click();
+}
+
+async function runTraditionalChakras() {
+  const out = document.getElementById("chakras-result");
+  const res = await fetch("/v1/kundali/chakras", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML =
+    `<p><b>Kota Swami:</b> ${esc(d.kota_chakra?.kota_swami)} · <b>Pancha Pakshi:</b> ${esc(d.pancha_pakshi?.birth_bird)} · <b>Ghata Rashi:</b> ${fmtDigits(d.ghata_chakra?.ghata_rashi)} · <b>Tithi Pravesh:</b> ${fmtDigits(String(d.tithi_pravesh?.tithi_pravesh_utc || "").slice(0, 10))}</p>` +
+    `<p class="muted">Ashta-Karakas: ${(d.ashta_karakas || []).map(k => `${k.karaka}:${k.planet}`).join(", ")} · Lal Kitab Sleeping Houses: ${(d.lal_kitab?.sleeping_houses || []).join(", ")}</p>`;
+}
+
+async function runKpHorary() {
+  const out = document.getElementById("chakras-result");
+  const num = parseInt(document.getElementById("kp-num")?.value || "108", 10);
+  const res = await fetch(`/v1/kp/horary?horary_number=${num}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
+  if (!res.ok) { out.innerHTML = `<div class="error-box">${esc(await res.text())}</div>`; return; }
+  const d = await res.json();
+  out.innerHTML = `<p><b>KP Horary #${fmtDigits(num)}:</b> ${fmtDigits(d.horary?.start_deg)}°–${fmtDigits(d.horary?.end_deg)}° · SL=${esc(d.horary?.sign_lord)} / NL=${esc(d.horary?.star_lord)} / Sub=${esc(d.horary?.sub_lord)}</p>` +
+    `<p class="muted">Ruling Planets: ${(d.ruling_planets?.ruling_planets || []).join(", ")}</p>`;
+}
+
+async function runNumVastu() {
+  const out = document.getElementById("num-vastu-result");
+  const p = payload();
+  const name = document.getElementById("name")?.value || "Sample";
+  const facing = document.getElementById("vastu-facing")?.value || "North";
+  const r1 = await fetch("/v1/complementary/numerology", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, birth_date: p.local.slice(0, 10) }) });
+  const r2 = await fetch("/v1/complementary/vastu", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ birth_year: parseInt(p.local.slice(0, 4), 10), facing }) });
+  if (!r1.ok || !r2.ok) return;
+  const n = await r1.json(), v = await r2.json();
+  out.innerHTML = `<p><b>Driver:</b> ${fmtDigits(n.driver_number)} · <b>Conductor:</b> ${fmtDigits(n.conductor_number)} · <b>Chaldean Root:</b> ${fmtDigits(n.chaldean_name_root)} · <b>Personal Year:</b> ${fmtDigits(n.personal_year)} · <b>Missing Lo Shu:</b> ${(n.missing_numbers || []).join(", ") || "None"}</p>` +
+    `<p><b>Kua #${fmtDigits(v.kua_number)} (${esc(v.group)}):</b> Favorable Directions = ${(v.favorable_directions || []).join(", ")} · Facing ${esc(v.facing)}: ${v.facing_compatible ? "COMPATIBLE" : "AVOID"}</p>`;
 }
 
 async function importResearchChart() {

@@ -1,0 +1,96 @@
+"""Tests for remaining astrological systems, chakras, complementary modules, exports, and UI."""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from parashar.api.app import create_app
+from parashar.astrocore.dasha import build_dasha, prana_periods, sookshma_periods
+from parashar.astrocore.vargas import varga_sign
+
+
+def test_all_vargas_and_prana_dasha() -> None:
+    for div in (
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        20,
+        24,
+        27,
+        30,
+        40,
+        45,
+        60,
+        81,
+        108,
+        144,
+    ):
+        s = varga_sign(123.45, div)
+        assert 1 <= s <= 12
+
+    res = build_dasha(123.45)
+    pd = res.maha[0].children[0].children[0]
+    sk = sookshma_periods(pd)[0]
+    pr = prana_periods(sk)
+    assert len(pr) == 9 and pr[0].level == 5
+
+
+def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
+    client = TestClient(create_app())
+    payload = {
+        "local": "1990-05-15T10:30:00",
+        "zone": "Asia/Kolkata",
+        "latitude": 28.6139,
+        "longitude": 77.2090,
+        "ayanamsa": "LAHIRI",
+    }
+
+    assert client.get("/favicon.ico").status_code == 200
+    assert len(client.get("/v1/ecosystem/manifest").json()["mcp_tools"]) >= 6
+
+    kh = client.post("/v1/kp/horary?horary_number=108", json=payload)
+    assert kh.status_code == 200
+    kd = kh.json()
+    assert kd["horary"]["horary_number"] == 108
+    assert "sub_sub_sub_lord" in kd["horary"]
+    assert len(kd["ruling_planets"]["ruling_planets"]) >= 2
+
+    chk = client.post("/v1/kundali/chakras", json=payload)
+    assert chk.status_code == 200
+    cd = chk.json()
+    assert "kota_chakra" in cd and "pancha_pakshi" in cd and "tithi_pravesh" in cd
+    assert len(cd["ashta_karakas"]) == 8
+    assert len(cd["sthira_dasha"]) == 12
+    assert len(cd["shoola_dasha"]) == 12
+
+    num = client.post(
+        "/v1/complementary/numerology", json={"name": "Sample", "birth_date": "1990-05-15"}
+    )
+    assert num.status_code == 200 and num.json()["driver_number"] == 6
+
+    vas = client.post(
+        "/v1/complementary/vastu", json={"birth_year": 1990, "gender": "M", "facing": "North"}
+    )
+    assert vas.status_code == 200 and "kua_number" in vas.json()
+
+    csv_r = client.post("/v1/kundali/export?fmt=csv", json=payload)
+    assert csv_r.status_code == 200 and "body,sign,sign_name" in csv_r.text
+
+    html_r = client.post("/v1/kundali/export?fmt=html", json=payload)
+    assert html_r.status_code == 200 and "ParasharChakshu Export" in html_r.text
+
+    ui_html = client.get("/").text
+    assert "runTraditionalChakras" in ui_html
+    assert "runKpHorary" in ui_html
+    assert "runNumVastu" in ui_html
+    assert "exportKundaliCsv" in ui_html

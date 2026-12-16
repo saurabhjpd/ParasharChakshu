@@ -40,14 +40,31 @@ def kp_lords_for_longitude(longitude: float) -> dict[str, Any]:
     sub_rem = max(0.0, nak_rem - sub_start)
     ss_start_i = DASHA_ORDER.index(sub_lord)
     sub_sub_lord = sub_lord
+    ss_start = 0.0
+    ss_span = sub_span
     acc2 = 0.0
     for k in range(9):
         ld2 = DASHA_ORDER[(ss_start_i + k) % 9]
         span2 = sub_span * (DASHA_YEARS[ld2] / 120.0)
         if sub_rem <= acc2 + span2 + 1e-9 or k == 8:
             sub_sub_lord = ld2
+            ss_start = acc2
+            ss_span = span2
             break
         acc2 += span2
+
+    # 4th-level Sub-Sub-Sub-Lord (Sookshma) inside the Sub-Sub-Lord span
+    sss_rem = max(0.0, sub_rem - ss_start)
+    sss_start_i = DASHA_ORDER.index(sub_sub_lord)
+    sub_sub_sub_lord = sub_sub_lord
+    acc3 = 0.0
+    for k in range(9):
+        ld3 = DASHA_ORDER[(sss_start_i + k) % 9]
+        span3 = ss_span * (DASHA_YEARS[ld3] / 120.0)
+        if sss_rem <= acc3 + span3 + 1e-9 or k == 8:
+            sub_sub_sub_lord = ld3
+            break
+        acc3 += span3
 
     return {
         "longitude": round(lon, 4),
@@ -58,6 +75,66 @@ def kp_lords_for_longitude(longitude: float) -> dict[str, Any]:
         "star_lord": nak_lord,
         "sub_lord": sub_lord,
         "sub_sub_lord": sub_sub_lord,
+        "sub_sub_sub_lord": sub_sub_sub_lord,
+    }
+
+
+def kp_ruling_planets(moon_lon: float, asc_lon: float, day_lord: str) -> dict[str, Any]:
+    """Compute KP Ruling Planets (Day Lord, Moon Star/Sign, Asc Star/Sign)."""
+    mo = kp_lords_for_longitude(moon_lon)
+    asc = kp_lords_for_longitude(asc_lon)
+    ordered = []
+    for p in (
+        day_lord,
+        str(mo["star_lord"]),
+        str(mo["sign_lord"]),
+        str(asc["star_lord"]),
+        str(asc["sign_lord"]),
+    ):
+        if p not in ordered:
+            ordered.append(p)
+    return {
+        "day_lord": day_lord,
+        "moon_star_lord": mo["star_lord"],
+        "moon_sign_lord": mo["sign_lord"],
+        "asc_star_lord": asc["star_lord"],
+        "asc_sign_lord": asc["sign_lord"],
+        "ruling_planets": ordered,
+    }
+
+
+def kp_horary_ascendant(horary_number: int) -> dict[str, Any]:
+    """Map KP Horary 1..249 sub-division to exact sidereal ascendant longitude."""
+    if not 1 <= horary_number <= 249:
+        raise ValueError("KP Horary number must be between 1 and 249")
+    # Build the 249-sub table across 0..360 deg (27 nakshatras * 9 subs + 6 sign-boundary splits)
+    subs: list[tuple[float, float]] = []
+    for nak_idx in range(27):
+        nak_start = nak_idx * _NAK_SPAN
+        nak_lord = DASHA_ORDER[nak_idx % 9]
+        si = DASHA_ORDER.index(nak_lord)
+        acc = nak_start
+        for k in range(9):
+            ld = DASHA_ORDER[(si + k) % 9]
+            span = _NAK_SPAN * (DASHA_YEARS[ld] / 120.0)
+            end = acc + span
+            # Split across 30-deg sign boundary if crossed
+            s0 = int(acc // 30.0)
+            s1 = int((end - 1e-9) // 30.0)
+            if s1 > s0:
+                b = s1 * 30.0
+                subs.append((acc, b))
+                subs.append((b, end))
+            else:
+                subs.append((acc, end))
+            acc = end
+    lo, hi = subs[horary_number - 1]
+    info = kp_lords_for_longitude(lo + 1e-4)
+    return {
+        "horary_number": horary_number,
+        "start_deg": round(lo, 4),
+        "end_deg": round(hi, 4),
+        **info,
     }
 
 

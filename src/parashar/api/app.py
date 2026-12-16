@@ -27,6 +27,18 @@ from parashar.api.render import (
 )
 from parashar.api.ui import UI_HTML
 from parashar.astrocore.charts import build_varga
+from parashar.astrocore.chakras import (
+    ghata_chakra,
+    kota_chakra,
+    pancha_pakshi,
+    tithi_pravesh_jd,
+)
+from parashar.astrocore.complementary import (
+    bnn_planetary_chains,
+    evaluate_numerology,
+    evaluate_vastu,
+    lal_kitab_summary,
+)
 from parashar.astrocore.cross_system import evaluate_cross_system
 from parashar.astrocore.dasha import (
     YEAR_DAYS_365_25,
@@ -41,14 +53,17 @@ from parashar.astrocore.gochara import compute_sadesati_windows
 from parashar.astrocore.jaimini import (
     argala_analysis,
     arudha_padas_mode,
+    ashta_karakas,
     chara_dasha,
     compute_17_upagrahas,
     devata_and_chhayagraha,
     extended_special_lagnas,
     rashi_drishti,
+    shoola_dasha,
     special_lagnas,
+    sthira_dasha,
 )
-from parashar.astrocore.kp import kp_table
+from parashar.astrocore.kp import kp_horary_ascendant, kp_ruling_planets, kp_table
 from parashar.astrocore.kundali import (
     BirthInput,
     Kundali,
@@ -448,6 +463,11 @@ def create_app(
     @app.get("/", response_class=HTMLResponse)
     def ui() -> str:
         return UI_HTML
+
+    @app.get("/favicon.ico")
+    def favicon() -> Response:
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#b45309"/><text x="16" y="22" font-size="18" text-anchor="middle" fill="#fff">प</text></svg>'
+        return Response(svg, media_type="image/svg+xml")
 
     @app.post("/v1/kundali")
     def kundali(req: BirthRequest) -> dict[str, Any]:
@@ -1093,6 +1113,113 @@ def create_app(
     ) -> list[dict[str, Any]]:
         aid, role = _actor(x_actor_id, x_actor_role, authorization)
         return plat.list_appointments(actor_id=aid, actor_role=role)
+
+    @app.post("/v1/kp/horary")
+    def kp_horary(
+        req: BirthRequest,
+        horary_number: int = Query(default=1, ge=1, le=249),
+    ) -> dict[str, Any]:
+        k = run(req)
+        mo = next(p for p in k.planets if p["id"] == "MO")
+        day_lords = ("MO", "MA", "ME", "JU", "VE", "SA", "SU")
+        return {
+            "horary": kp_horary_ascendant(horary_number),
+            "ruling_planets": kp_ruling_planets(
+                float(mo["longitude"]),
+                float(k.lagna["longitude"]),
+                day_lords[req.local.weekday()],
+            ),
+        }
+
+    @app.post("/v1/kundali/chakras")
+    def traditional_chakras(req: BirthRequest) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        mo = next(p for p in k.planets if p["id"] == "MO")
+        su = next(p for p in k.planets if p["id"] == "SU")
+        pnaks = {p["id"]: int(p["nakshatra"]) for p in k.planets}
+        asc_sign = int(k.lagna["sign"])
+        return {
+            "kota_chakra": kota_chakra(pnaks, int(mo["nakshatra"])),
+            "ghata_chakra": ghata_chakra(int(mo["sign"])),
+            "pancha_pakshi": pancha_pakshi(
+                int(mo["nakshatra"]), k.panchang["tithi"]["paksha"] == "SHUKLA"
+            ),
+            "tithi_pravesh": tithi_pravesh_jd(
+                engine(),
+                cfg,
+                float(su["longitude"]),
+                float(mo["longitude"]),
+                float(julian_day_ut(k.birth_utc)),
+                max(0, datetime.now(UTC).year - req.local.year),
+            ),
+            "ashta_karakas": ashta_karakas(k.planets),
+            "sthira_dasha": sthira_dasha(k.birth_utc, asc_sign),
+            "shoola_dasha": shoola_dasha(k.birth_utc, asc_sign),
+            "bnn_chains": bnn_planetary_chains(k.planets),
+            "lal_kitab": lal_kitab_summary(k.planets),
+        }
+
+    @app.post("/v1/complementary/numerology")
+    def complementary_numerology(body: dict[str, Any]) -> dict[str, Any]:
+        return evaluate_numerology(
+            name=str(body.get("name", "Sample")),
+            birth_date=str(body.get("birth_date", "1990-01-01")),
+            gender=str(body.get("gender", "M")),
+        )
+
+    @app.post("/v1/complementary/vastu")
+    def complementary_vastu(body: dict[str, Any]) -> dict[str, Any]:
+        return evaluate_vastu(
+            birth_year=int(body.get("birth_year", 1990)),
+            gender=str(body.get("gender", "M")),
+            facing=str(body.get("facing", "North")),
+        )
+
+    @app.post("/v1/kundali/export")
+    def export_kundali_data(
+        req: BirthRequest,
+        fmt: Literal["csv", "json", "html"] = Query(default="csv"),
+    ) -> Response:
+        k = run(req)
+        if fmt == "json":
+            return Response(
+                json.dumps(_serialize_kundali(k, req.name), indent=2, ensure_ascii=False),
+                media_type="application/json",
+            )
+        if fmt == "html":
+            rows_html = "".join(
+                f"<tr><td>{p['id']}</td><td>{p['sign_name']}</td><td>{p['degree']}</td><td>{p['nakshatra_name']}</td><td>H{p['house_whole']}</td></tr>"
+                for p in k.planets
+            )
+            html = f"<!doctype html><html><body><h2>ParasharChakshu Export</h2><table border='1'><tr><th>Body</th><th>Sign</th><th>Deg</th><th>Nakshatra</th><th>House</th></tr>{rows_html}</table></body></html>"
+            return Response(html, media_type="text/html")
+        csv_lines = ["body,sign,sign_name,degree,nakshatra,pada,house_whole,house_chalit,dignity"]
+        for p in k.planets:
+            csv_lines.append(
+                f"{p['id']},{p['sign']},{p['sign_name']},{p['degree']},{p['nakshatra_name']},{p['pada']},{p['house_whole']},{p['house_chalit']},{p['dignity']}"
+            )
+        return Response(
+            "\n".join(csv_lines),
+            media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="kundali-planets.csv"'},
+        )
+
+    @app.get("/v1/ecosystem/manifest")
+    def ecosystem_manifest() -> dict[str, Any]:
+        return {
+            "platform": "ParasharChakshu",
+            "api_version": "v1",
+            "mcp_tools": [
+                {"name": "compute_kundali", "endpoint": "POST /v1/kundali"},
+                {"name": "ask_astrologer", "endpoint": "POST /v1/kundali/ask"},
+                {"name": "cross_system_analysis", "endpoint": "POST /v1/kundali/cross-system"},
+                {"name": "kp_horary", "endpoint": "POST /v1/kp/horary"},
+                {"name": "varshaphal", "endpoint": "POST /v1/varshaphal/evaluate"},
+                {"name": "muhurta_score", "endpoint": "POST /v1/muhurta/score"},
+                {"name": "research_search", "endpoint": "GET /v1/research/search"},
+            ],
+        }
 
     @app.post("/v1/kundali/btr")
     def birth_time_rectification(req: BtrRequest) -> list[dict[str, Any]]:

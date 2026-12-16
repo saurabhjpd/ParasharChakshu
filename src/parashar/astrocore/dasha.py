@@ -329,3 +329,8 @@ def build_tribhagi_dasha(
         )
         cursor += length
     return out
+
+
+def prana_periods(sookshma: Period) -> tuple[Period, ...]:
+    """Level-5 Prana Dasha periods under a Sookshma period."""
+    return _children(sookshma, 5, 5)

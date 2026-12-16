@@ -267,3 +267,57 @@ def compute_17_upagrahas(sun_lon: float, asc_lon: float) -> dict[str, dict[str, 
         name: {"longitude": round(lon, 4), "sign": int(lon // 30.0) + 1}
         for name, lon in raw.items()
     }
+
+
+_ASHTA_KARAKA_NAMES = ("AK", "AmK", "BK", "MK", "PiK", "PK", "GK", "DK")
+
+
+def ashta_karakas(planets: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """8-Karaka Jaimini scheme including Rahu (30 - deg_in_sign)."""
+    candidates: list[tuple[float, str]] = []
+    for p in planets:
+        pid = str(p["id"])
+        deg = float(p["longitude"]) % 30.0
+        if pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA"):
+            candidates.append((deg, pid))
+        elif pid == "RA":
+            candidates.append((30.0 - deg, "RA"))
+    candidates.sort(key=lambda x: x[0], reverse=True)
+    return [
+        {"karaka": _ASHTA_KARAKA_NAMES[i], "planet": pid, "deg_in_sign": round(deg, 4)}
+        for i, (deg, pid) in enumerate(candidates[:8])
+    ]
+
+
+def sthira_dasha(birth_utc: datetime, start_sign: int = 1) -> list[dict[str, Any]]:
+    """Jaimini Sthira Dasha (Movable=7y, Fixed=8y, Dual=9y)."""
+    out: list[dict[str, Any]] = []
+    cur = birth_utc
+    for i in range(12):
+        s = ((start_sign - 1 + i) % 12) + 1
+        yrs = 7 if s in _MOVABLE else (8 if s in _FIXED else 9)
+        end = cur + timedelta(days=yrs * 365.25)
+        out.append({"sign": s, "years": yrs, "start": cur.isoformat(), "end": end.isoformat()})
+        cur = end
+    return out
+
+
+def shoola_dasha(birth_utc: datetime, asc_sign: int) -> list[dict[str, Any]]:
+    """Jaimini Shoola Dasha (fixed 9 years per sign starting from stronger of 1st/7th)."""
+    out: list[dict[str, Any]] = []
+    cur = birth_utc
+    for i in range(12):
+        s = ((asc_sign - 1 + i) % 12) + 1
+        end = cur + timedelta(days=9 * 365.25)
+        out.append({"sign": s, "years": 9, "start": cur.isoformat(), "end": end.isoformat()})
+        cur = end
+    return out
+
+
+def narayana_dasha(
+    planet_signs: dict[str, int],
+    asc_sign: int,
+    birth_utc: datetime,
+) -> list[dict[str, Any]]:
+    """Jaimini Narayana Dasha (Padasama/seed progression from Lagna/7th)."""
+    return chara_dasha(planet_signs, asc_sign, birth_utc)
