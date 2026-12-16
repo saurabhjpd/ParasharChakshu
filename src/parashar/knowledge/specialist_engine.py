@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import gzip
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
@@ -176,4 +178,44 @@ def validate_connective_graph() -> dict[str, Any]:
         "acyclic": True,
         "aspect_system_counts": aspect_counts,
         "config": dict(DEFAULT_CONNECTIVE_CONFIG),
+    }
+
+
+@lru_cache(maxsize=1)
+def _load_legacy_gz() -> dict[str, Any]:
+    path = Path(__file__).parent / "legacy_imported_corpus.json.gz"
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        data: dict[str, Any] = json.load(fh)
+        return data
+
+
+def load_legacy_imported_corpus(
+    source: str | None = None,
+    table: str | None = None,
+    q: str | None = None,
+    limit: int = 50,
+) -> dict[str, Any]:
+    """Query the isolated 7,744-row legacy corpus (HorExPro + Kundli-Pro) without mixing into R-03 rules."""
+    data = _load_legacy_gz()
+    rows: list[dict[str, Any]] = data.get("rows", [])
+    if source:
+        src_u = source.strip().upper()
+        rows = [r for r in rows if str(r.get("legacy_source", "")).upper() == src_u]
+    if table:
+        tbl_l = table.strip().lower()
+        rows = [r for r in rows if str(r.get("table", "")).lower() == tbl_l]
+    if q:
+        ql = q.strip().casefold()
+        rows = [
+            r
+            for r in rows
+            if ql in str(r.get("head", "")).casefold()
+            or ql in str(r.get("val", "")).casefold()
+            or ql in str(r.get("category", "")).casefold()
+        ]
+    return {
+        "meta": data.get("meta", {}),
+        "matched": len(rows),
+        "returned": min(len(rows), limit),
+        "rows": rows[:limit],
     }

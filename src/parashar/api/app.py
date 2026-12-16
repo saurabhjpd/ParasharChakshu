@@ -143,6 +143,7 @@ from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradic
 from parashar.knowledge.specialist_engine import (
     check_excluded_domain,
     load_connective_rules,
+    load_legacy_imported_corpus,
     load_specialist_bank,
     validate_connective_graph,
 )
@@ -1427,6 +1428,15 @@ def create_app(
     @app.get("/v1/knowledge/guard")
     def knowledge_domain_guard(topic: str = Query(min_length=1)) -> dict[str, Any]:
         return check_excluded_domain(topic)
+
+    @app.get("/v1/knowledge/legacy")
+    def legacy_knowledge(
+        source: str | None = Query(default=None),
+        table: str | None = Query(default=None),
+        q: str | None = Query(default=None),
+        limit: int = Query(default=50, ge=1, le=500),
+    ) -> dict[str, Any]:
+        return load_legacy_imported_corpus(source=source, table=table, q=q, limit=limit)
 
     @app.get("/v1/places")
     def places(
