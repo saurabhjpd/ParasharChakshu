@@ -106,3 +106,17 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
         assert "महादशा" in row["basis"]["hi"]
         assert "उपाय:" in row["text"]["hi"]
         assert "Upaya:" in row["text"]["en"]
+
+    conn_pub = client.get("/v1/knowledge/connective")
+    assert conn_pub.status_code == 200
+    pub_rules = conn_pub.json()["rules"]
+    assert all(not r["draft"] for r in pub_rules)
+    assert len(pub_rules) == 14
+
+    conn_all = client.get("/v1/knowledge/connective?include_drafts=true")
+    assert conn_all.status_code == 200
+    assert conn_all.json()["count"] == 33
+
+    conn_taj = client.get("/v1/knowledge/connective?bank=tajika&include_drafts=true")
+    assert conn_taj.status_code == 200
+    assert conn_taj.json()["count"] == 8

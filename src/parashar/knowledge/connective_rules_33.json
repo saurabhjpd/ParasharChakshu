@@ -1,0 +1,575 @@
+{
+  "meta": {
+    "name": "ParasharChakshu knowledge bank additions",
+    "generated": "2026-12-16",
+    "rule_count": 33,
+    "core_30": [
+      "T-01",
+      "T-02",
+      "T-03",
+      "T-04",
+      "T-05",
+      "T-06",
+      "T-07",
+      "P-01",
+      "P-02",
+      "P-03",
+      "P-04",
+      "M-01",
+      "M-02",
+      "M-03",
+      "M-04",
+      "K-01",
+      "K-02",
+      "K-03",
+      "K-04",
+      "D-01",
+      "D-02",
+      "D-03",
+      "D-04",
+      "D-05",
+      "N-01",
+      "N-02",
+      "N-03",
+      "U-01",
+      "U-02",
+      "U-03"
+    ],
+    "extras": [
+      "T-08",
+      "M-05",
+      "D-06"
+    ],
+    "citation_policy": "No chapter or verse locator has been verified. Rules with draft=true load as drafts and must stay out of user-facing output until a human checks them against the edition.",
+    "safety_exclusions": [
+      "Putra/Roga/Mrityu sahams",
+      "Naidhana-tara health or lifespan readings",
+      "Gandanta parent-harm claims",
+      "pregnancy/gender",
+      "guaranteed outcomes"
+    ],
+    "config_values": {
+      "rahu_kala_weekday_order": [8, 2, 7, 5, 6, 4, 3],
+      "abhijit_avoid_wednesday": true,
+      "tajika_deeptamsha_orbs": {
+        "SU": 15.0,
+        "MO": 12.0,
+        "MA": 8.0,
+        "ME": 7.0,
+        "JU": 9.0,
+        "VE": 7.0,
+        "SA": 9.0
+      },
+      "mudda_dasha_year_days": 365.25
+    }
+  },
+  "rules": [
+    {
+      "id": "T-01",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi (Neelakantha)",
+      "locator": "Varshaphala / Varshesha (Panchadhikari) section",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Varsha chart (Sun returns to natal longitude). Candidates: Muntha-sign lord, Janma-lagna lord, Varsha-lagna lord, Trirashi lord, Dinaratri lord. Varshesha = candidate with a Tajika aspect to Varsha lagna and the highest Panchavargiya strength.",
+      "exception": "Candidates with no Tajika aspect to Varsha lagna are dropped. If none qualify, fall back to the Varsha-lagna lord. Never judge the year on Varshesha alone; confirm with Muntha and Ithasala.",
+      "hi": "इस साल का वर्षेश जिस ग्रह को चुना गया, उसकी स्थिति पूरे वर्ष का मिज़ाज बताती है। वह बलवान हो तो प्रयासों का फल मिलने की संभावना बेहतर दिखती है; कमज़ोर हो तो धैर्य और योजना ज़्यादा काम आएगी।",
+      "en": "The year's lord sets the tone for the whole year. If he is strong, effort has a better chance of bearing fruit; if he is weak, patience and careful planning will matter more than speed."
+    },
+    {
+      "id": "T-02",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi",
+      "locator": "Muntha phala",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [],
+      "condition": "Muntha sign = natal lagna sign + completed years (mod 12). Locate Muntha house in the Varsha chart. Traditionally supportive: 1,2,5,9,10,11; testing: 6,8,12; 3 mixed. Then weigh Muntha-lord strength and Tajika aspects to Muntha.",
+      "exception": "A testing Muntha house is softened if its lord is strong and receives benefic Tajika aspects. A supportive house is dulled if its lord is combust, debilitated or afflicted.",
+      "hi": "इस साल मुन्था जिस भाव में आया है, वहीं जीवन का ध्यान ज़्यादा रहेगा। भाव अनुकूल हो और उसका स्वामी मज़बूत हो तो उस क्षेत्र में सहजता मिलती है; वरना थोड़ी मेहनत और सावधानी चाहिए।",
+      "en": "The house where Muntha falls is where life's attention gathers this year. If the house is favourable and its lord is sound, that area tends to flow more easily; otherwise it asks for more effort and care."
+    },
+    {
+      "id": "T-03",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi",
+      "locator": "Sixteen Tajika Yogas, Ithasala/Easarpha",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Tajika aspect by sign-gap: 3/11 and 5/9 friendly; 4/10 and 1/7 inimical; 2/6/8/12 none. Ithasala (applying) = faster planet behind the slower one, within the combined deeptamsha moieties (Sun 15, Moon 12, Mars 8, Mercury 7, Jupiter 9, Venus 7, Saturn 9). Easarpha = separating. Run it between Varsha-lagna lord and the lord of the question-house.",
+      "exception": "Does not complete if either planet is combust, retrograde or debilitated, or if the Moon is void and nothing else carries the light (see T-05, T-06). Aspect from 2/6/8/12 signs creates no yoga.",
+      "hi": "वर्ष कुंडली में लग्नेश और कार्य-भाव के स्वामी का इत्थसाल बने तो उस विषय में बात आगे बढ़ती दिखती है। इसराफ़ हो तो मौक़ा निकल चुका सा लगता है। नतीजा बाकी ग्रहों की स्थिति पर भी निर्भर करेगा।",
+      "en": "When the year's ascendant lord and the lord of the matter form an applying link, things tend to move forward. A separating link feels like the moment has passed. The outcome still depends on the rest of the chart."
+    },
+    {
+      "id": "T-04",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi",
+      "locator": "Kamboola yoga",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "T-03"
+      ],
+      "modulates": [],
+      "condition": "Ithasala between lagna lord and karya-bhava lord AND the Moon also forms Ithasala with one of them, Moon being reasonably strong (own/exalted/friendly sign, benefic aspect).",
+      "exception": "Weak, afflicted or void Moon downgrades it. Gairi-Kamboola (Moon weaker in sign) is treated as partial. Does not apply if the base Ithasala is spoiled (T-06).",
+      "hi": "जब मुख्य ग्रहों का इत्थसाल हो और चंद्रमा भी उसमें साथ दे, तो कार्य के पूरा होने की संभावना काफ़ी मज़बूत दिखती है। चंद्रमा कमज़ोर हो तो वही बात आधी-अधूरी सी रह सकती है।",
+      "en": "When the main planets connect and the Moon joins in, the chance of a matter reaching completion looks quite strong. If the Moon is weak, the same promise can stay partly unfulfilled."
+    },
+    {
+      "id": "T-05",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi",
+      "locator": "Nakta and Yamaya yogas",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [
+        "T-03"
+      ],
+      "modulates": [],
+      "condition": "Lagna lord and karya lord have no direct Ithasala, but a third planet connects both. Nakta: a faster planet in between transfers light. Yamaya: a slower planet collects light from both.",
+      "exception": "The mediator must not be combust, debilitated or in 6/8/12 from the lagna. If it is, the link is considered weak and may stall.",
+      "hi": "सीधा संबंध नहीं बन रहा, पर बीच में कोई तीसरा ग्रह दोनों को जोड़ रहा है, तो काम किसी बिचौलिए या सिफ़ारिश के ज़रिए बनता दिखता है। वह ग्रह कमज़ोर हो तो बीच में अटकाव आ सकता है।",
+      "en": "There is no direct link, but a third planet connects the two, so the matter tends to get done through an intermediary or a referral. If that planet is weak, expect hold-ups along the way."
+    },
+    {
+      "id": "T-06",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi",
+      "locator": "Radda / Duhphali-Kuttha (definitions vary by commentary)",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "T-03",
+        "T-04"
+      ],
+      "condition": "An otherwise valid Ithasala where one planet is combust, retrograde, debilitated or in 6/8/12, or the Moon is void of course. Mark as 'damaged yoga'.",
+      "exception": "Damage is reduced if Nakta/Yamaya (T-05) supplies an unspoiled mediator, or if the damaged planet is in own sign or receives a benefic Tajika aspect.",
+      "hi": "संबंध बनता तो दिखता है, पर किसी ग्रह की कमज़ोरी की वजह से काम में देरी या अधूरापन आ सकता है। अगर बीच में कोई मज़बूत ग्रह मदद करे, तो बात संभल भी सकती है।",
+      "en": "The link is there, but a weakened planet can bring delay or an incomplete result. If a sound planet steps in as a go-between, the situation can still be rescued."
+    },
+    {
+      "id": "T-07",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi",
+      "locator": "Sahams section. Verify each formula before coding.",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "T-01",
+        "T-02"
+      ],
+      "modulates": [],
+      "condition": "Compute Saham points (day/night reversal rule): e.g. Punya = Moon - Sun + Lagna (day; reversed at night). Candidates for Karma and Vivaha sahams: verify formulas. Judge by Saham-sign lord strength and its link to Muntha or Varshesha.",
+      "exception": "Skip Putra, Roga and Mrityu sahams per safety policy. A Saham with a weak, combust or dusthana lord gives little; use it only as supporting evidence.",
+      "hi": "वर्ष-कुंडली के सहम से किसी विषय की ओर इशारा मिलता है, जैसे पुण्य या कर्म। उसका स्वामी बलवान हो और मुन्था या वर्षेश से जुड़े तो संकेत मज़बूत माना जाता है, अकेले सहम पर भरोसा नहीं करना चाहिए।",
+      "en": "A Saham in the annual chart points toward a theme such as merit or career. If its lord is strong and tied to Muntha or the year-lord, the signal is firmer, but a Saham should never be read alone."
+    },
+    {
+      "id": "T-08",
+      "bank": "tajika",
+      "source": "Tajika Neelakanthi",
+      "locator": "Mudda dasha",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "T-01",
+        "T-03"
+      ],
+      "modulates": [],
+      "condition": "Mudda dasha (annual compressed Vimshottari) lord and sub-lord's relation to Varshesha, Muntha and the karya-bhava lord. Use to place events within the year.",
+      "exception": "Use only after the year's promise is shown by Ithasala/Muntha. Skip if the Mudda computation method (365.25 vs 360-day basis) is not fixed by the engine.",
+      "hi": "वर्ष के भीतर कौन-सा समय किस विषय को उभारेगा, यह मुद्दा दशा से देखा जाता है। जिस ग्रह की दशा हो वह वर्षेश या कार्य-भाव से जुड़े तो उसी दौर में हलचल दिखती है।",
+      "en": "Mudda dasha shows which stretch of the year brings a theme forward. When the running lord links to the year-lord or the matter's house, that stretch is where movement is likely."
+    },
+    {
+      "id": "P-01",
+      "bank": "prasna",
+      "source": "Prasna Marga (Harihara)",
+      "locator": "Prasna-lagna judgement",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Cast chart for time/place of the question. Supportive: lagna lord strong, Moon in kendra/trikona/11 with benefic aspect, karya-bhava lord linked to lagna lord or Moon. Adverse: Moon in 6/8/12 with malefics, lagna lord combust or in dusthana.",
+      "exception": "If the lagna is at a sign-end (last degrees), treat the chart as unreliable and advise re-asking later. A strong lagna does not override an afflicted karya-bhava lord.",
+      "hi": "सवाल के समय की कुंडली में लग्नेश और चंद्रमा ठीक स्थिति में हों और कार्य-भाव से जुड़े हों, तो बात सकारात्मक दिशा में दिखती है। चंद्रमा कमज़ोर हो तो फ़ैसला टालकर थोड़ा रुकना बेहतर रहेगा।",
+      "en": "If the question chart shows a sound ascendant lord and Moon, connected to the matter's house, the answer leans positive. With a weak Moon, it is wiser to pause and revisit the decision a little later."
+    },
+    {
+      "id": "P-02",
+      "bank": "prasna",
+      "source": "Prasna Marga (Harihara)",
+      "locator": "Bhava-to-question mapping",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "P-01"
+      ],
+      "modulates": [],
+      "condition": "Map the question to a karya-bhava (career 10, money 2/11, travel 3/9/12, relationships 7, property 4, education 4/5). Check the lord's link to Prasna lagna or Moon using Tajika-style Ithasala.",
+      "exception": "If the question falls outside the allowed domains (health, lifespan, pregnancy), the engine should decline mapping and suggest a qualified professional.",
+      "hi": "हर सवाल का अपना भाव होता है, जैसे नौकरी के लिए दसवाँ। उस भाव का स्वामी लग्न या चंद्रमा से जुड़े तो बात बनने की संभावना दिखती है, नहीं जुड़े तो रास्ता लंबा हो सकता है।",
+      "en": "Every question has its own house, such as the tenth for career. If that house's lord links with the ascendant or Moon, the matter looks workable; if not, the path may be longer."
+    },
+    {
+      "id": "P-03",
+      "bank": "prasna",
+      "source": "Prasna Marga (Harihara)",
+      "locator": "Lagna-nature (chara/sthira/dvisvabhava) judgement",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "P-01"
+      ],
+      "condition": "Prasna lagna sign: movable = quicker movement, fixed = delay but stability, dual = mixed or reversal of plans. Combine with Moon's sign nature.",
+      "exception": "A strong karya-bhava lord link can override the speed tendency. Don't assert timing from this alone; use it as a modifier.",
+      "hi": "चर लग्न में बात जल्दी हिलती है, स्थिर में देर लगती है पर टिकाऊपन रहता है, और द्विस्वभाव में योजना बदलने की गुंजाइश रहती है। इसे सिर्फ़ झुकाव समझिए, पक्का समय नहीं।",
+      "en": "A movable ascendant suggests quicker movement, a fixed one suggests delay but durability, and a dual one suggests plans may change. Treat it as a tendency, not a fixed timetable."
+    },
+    {
+      "id": "P-04",
+      "bank": "prasna",
+      "source": "Prasna Marga (Harihara)",
+      "locator": "Numeric Arudha method",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "P-01"
+      ],
+      "condition": "Optional cross-check: querent gives a number (1-108). Derive Arudha sign/navamsa by the text's modulo method. Compare Arudha with Prasna lagna: kendra/trikona relation supports, 6/8/12 relation cautions.",
+      "exception": "Do not use if the number was prompted or suggested by the engine. Treat as advisory only; never override core chart evidence.",
+      "hi": "अगर पूछने वाले ने खुद कोई संख्या बताई हो, तो उससे बना आरूढ़ भी एक सहायक संकेत देता है। वह लग्न से अनुकूल जुड़े तो बात को बल मिलता है, पर यह मुख्य कुंडली से ऊपर नहीं जाता।",
+      "en": "If the querent freely names a number, the Arudha derived from it gives a supporting signal. A friendly relation to the ascendant adds weight, but it never outranks the main chart."
+    },
+    {
+      "id": "M-01",
+      "bank": "muhurta",
+      "source": "Muhurta Chintamani (Daivajna Rama)",
+      "locator": "Tithi/Nakshatra shuddhi sections",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Panchanga shuddhi for auspicious starts: avoid Rikta tithis (4,9,14) and Amavasya; check vara-nakshatra compatibility; avoid Vishti karana and inauspicious yogas.",
+      "exception": "Rikta tithis can suit certain assertive or technical tasks per tradition. If a Muhurta is chosen by emergency, note it as a compromise.",
+      "hi": "शुभ कार्य के लिए तिथि, वार, नक्षत्र, योग और करण का मेल देखा जाता है। रिक्ता तिथि और विष्टि करण से आम तौर पर बचा जाता है। मजबूरी हो तो बाकी बलों से संतुलन बनाया जा सकता है।",
+      "en": "For an auspicious start, the day's five limbs should agree. Rikta tithis and Vishti karana are usually avoided, but if a date can't be moved, other strengths can balance the compromise."
+    },
+    {
+      "id": "M-02",
+      "bank": "muhurta",
+      "source": "Muhurta Chintamani; also BPHS-based Tara scheme",
+      "locator": "Chandrabala and Tarabala",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Chandrabala: transit Moon in 1,3,6,7,10,11 from natal Moon is good; 4,8,12 weak. Tarabala: count from janma nakshatra mod 9; Sampat, Kshema, Sadhaka, Mitra, Ati-mitra favourable; Janma, Vipat, Pratyari, Naidhana unfavourable.",
+      "exception": "A strongly placed benefic-aspected Moon (exalted/own) partly offsets a weak Chandrabala. Do not use if birth time or nakshatra is unknown.",
+      "hi": "आपकी जन्म राशि और नक्षत्र से उस दिन का चंद्रमा और तारा देखा जाता है। दोनों अनुकूल हों तो दिन सहज माना जाता है। एक कमज़ोर हो तो बाकी अच्छे योगों से संतुलन बनाने की कोशिश करें।",
+      "en": "The day's Moon and Tara are checked against your birth Moon and star. If both are friendly, the day feels smoother. If one is weak, try to balance it with other favourable factors."
+    },
+    {
+      "id": "M-03",
+      "bank": "muhurta",
+      "source": "Muhurta Chintamani and regional Panchanga tradition",
+      "locator": "Rahu Kala / Yamaganda / Gulika / Abhijit",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [],
+      "condition": "Compute daily Rahu Kala, Yamaganda and Gulika segments from local sunrise/sunset (weekday-specific order). Abhijit muhurta (approx. mid-day) treated as a faint-dosha window.",
+      "exception": "Rahu Kala ordering differs by region; store the order as configurable. Abhijit is not universal (e.g. some traditions avoid it on Wednesdays).",
+      "hi": "नया काम शुरू करने के लिए राहुकाल, यमगंड और गुलिक काल से बचना पारंपरिक सलाह है। अभिजित मुहूर्त को अपेक्षाकृत शुभ माना जाता है, पर क्षेत्र के पंचांग के नियम अलग हो सकते हैं।",
+      "en": "Tradition advises starting new work outside Rahu Kala, Yamaganda and Gulika. Abhijit is seen as a gentler window, though regional almanacs differ, so always follow your local Panchang."
+    },
+    {
+      "id": "M-04",
+      "bank": "muhurta",
+      "source": "Muhurta Chintamani",
+      "locator": "Lagna-shuddhi",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Muhurta lagna: 8th house empty, Moon not in 6/8/12 or lagna (task-dependent), malefics in 3/6/11, benefics in kendra/trikona, lagna lord not combust.",
+      "exception": "Task-specific modifications apply (marriage, travel, housewarming each have own rules). If the best lagna is unavailable, prefer an empty 8th and strong Moon.",
+      "hi": "शुभ लग्न में आठवाँ भाव खाली, चंद्रमा मज़बूत, और शुभ ग्रह केंद्र-त्रिकोण में हों तो मुहूर्त अच्छा माना जाता है। हर कार्य के अपने नियम भी होते हैं, इसलिए इसे कार्य के हिसाब से देखें।",
+      "en": "A good muhurta lagna has an empty eighth, a sound Moon and benefics in angles or trines. Each activity has its own refinements, so judge the lagna according to the task."
+    },
+    {
+      "id": "M-05",
+      "bank": "muhurta",
+      "source": "Muhurta Chintamani",
+      "locator": "Task-specific muhurta (travel / griha-pravesha / vivaha)",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "M-01",
+        "M-04"
+      ],
+      "modulates": [],
+      "condition": "Per-task rule sets: e.g. travel avoids Dikshula direction by weekday and Moon in 8th; housewarming prefers fixed lagna and shukla paksha; marriage needs Jupiter and Venus not combust. Store as separate rule sets.",
+      "exception": "Region and community customs vary; treat as configurable. Never present a muhurta as a guarantee of outcome.",
+      "hi": "यात्रा, गृहप्रवेश और विवाह के मुहूर्त के नियम अलग-अलग होते हैं, इसलिए हर काम के लिए अलग कसौटी देखी जाती है। स्थानीय परंपरा भी मायने रखती है, इसलिए अपने पंडित या पंचांग से मिलान कर लीजिए।",
+      "en": "Travel, housewarming and marriage each have their own muhurta rules, so each is checked separately. Local customs matter too, so please confirm with your priest or local Panchang."
+    },
+    {
+      "id": "K-01",
+      "bank": "kp",
+      "source": "KP Reader III & IV (K.S. Krishnamurti)",
+      "locator": "Cuspal sub-lord theory",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [
+        "K-02"
+      ],
+      "modulates": [],
+      "condition": "Promise test: cusp sub-lord of the relevant house must signify the required houses (marriage 2/7/11; job 2/6/10/11; foreign travel 3/9/12; gains 2/6/11). Evaluate through the 4-step hierarchy (K-02).",
+      "exception": "If the sub-lord also strongly signifies denial houses (e.g. 1/6/10 for marriage), mark as conflicted. Do not assert guaranteed outcomes.",
+      "hi": "केपी में सबसे पहले देखते हैं कि संबंधित भाव का सब-लॉर्ड ज़रूरी भावों का कारक है या नहीं। है तो वादा मज़बूत दिखता है। विरोधी भाव भी जुड़े हों तो मिश्रित फल मानकर आगे जाँचिए।",
+      "en": "In KP, first check whether the sub-lord of the relevant cusp signifies the right houses. If so, the promise looks strong. If opposing houses are also involved, treat the result as mixed and examine further."
+    },
+    {
+      "id": "K-02",
+      "bank": "kp",
+      "source": "KP Reader I & III",
+      "locator": "Four-step significator hierarchy",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Significators ranked: (1) planets in the star of the occupant, (2) the occupant, (3) planets in the star of the house owner, (4) the owner. Rahu/Ketu act through their dispositor and conjunct planets.",
+      "exception": "A planet in step 1 outranks step 4. A planet that is a significator of both favourable and denial houses is judged by its sub-lord.",
+      "hi": "किसी भाव के कारक चार स्तरों पर देखे जाते हैं, और सबसे प्रबल वह ग्रह है जो उस भाव में बैठे ग्रह के नक्षत्र में हो। राहु-केतु अपने स्वामी और साथ बैठे ग्रहों का फल देते हैं।",
+      "en": "A house's significators are ranked in four steps, strongest being a planet in the star of an occupant. Rahu and Ketu deliver the results of their dispositor and any planet conjunct them."
+    },
+    {
+      "id": "K-03",
+      "bank": "kp",
+      "source": "KP Reader III",
+      "locator": "Dasha-Bhukti-Antara activation",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "K-01"
+      ],
+      "modulates": [],
+      "condition": "Event window is plausible only when dasha, bhukti and antara lords all signify the needed houses. Cross-check transit of Sun/Moon/Jupiter over relevant sub-lord star/sub.",
+      "exception": "If any of the three lords signifies strongly denial houses, push the window later. A promise denied by K-01 cannot be rescued by timing.",
+      "hi": "घटना का समय तभी बनता दिखता है जब दशा, भुक्ति और अंतर के स्वामी तीनों ज़रूरी भावों से जुड़े हों। अगर किसी का संबंध उलटे भावों से है तो समय आगे खिसक सकता है।",
+      "en": "A time window opens when the dasha, bhukti and antara lords all connect to the needed houses. If one of them leans toward opposing houses, the timing may shift later."
+    },
+    {
+      "id": "K-04",
+      "bank": "kp",
+      "source": "KP Reader VI (Horary & Mundane) and Reader III",
+      "locator": "Ruling Planets",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [
+        "K-01"
+      ],
+      "modulates": [
+        "K-03"
+      ],
+      "condition": "Ruling planets at the moment of judgement: day lord, lagna sign lord, lagna star lord, Moon sign lord, Moon star lord. Planets common to RPs and event significators indicate the timing candidates.",
+      "exception": "RPs are supportive, not primary. If no overlap, do not force a date; say the picture is unclear.",
+      "hi": "विचार के क्षण के रूलिंग प्लैनेट्स और घटना के कारक ग्रह एक ही हों, तो उसी दशा-भुक्ति के आसपास समय बनने की संभावना दिखती है। कोई मेल न हो तो तारीख़ ज़बरदस्ती न बताइए।",
+      "en": "When the ruling planets at the time of judgement overlap with the event's significators, that dasha or bhukti becomes a good timing candidate. If there is no overlap, don't force a date."
+    },
+    {
+      "id": "D-01",
+      "bank": "timing",
+      "source": "Laghu Parashari (Uduyoga Dipika)",
+      "locator": "Yogakaraka rule",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Planet owning both a kendra and a trikona is a yogakaraka for that lagna. Its dasha/bhukti tends to give rise-oriented results if well placed (own/exalted/kendra/trikona, unafflicted).",
+      "exception": "Cancelled or reduced if the yogakaraka is debilitated, combust, in 6/8/12, or heavily afflicted. Does not apply to Moon/Sun/Rahu/Ketu without special logic.",
+      "hi": "जो ग्रह केंद्र और त्रिकोण दोनों का स्वामी हो, उसकी दशा आम तौर पर उन्नति का अवसर देती है, बशर्ते वह अच्छी स्थिति में हो। अस्त, नीच या दुःस्थान में हो तो फल हल्का पड़ सकता है।",
+      "en": "A planet ruling both an angle and a trine usually offers growth in its period, provided it is well placed. If it is combust, debilitated or in a difficult house, the result is toned down."
+    },
+    {
+      "id": "D-02",
+      "bank": "timing",
+      "source": "Laghu Parashari",
+      "locator": "Kendradhipati dosha and cancellation",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "Natural benefics (Jupiter, Venus, Mercury, waxing Moon) owning a kendra lose some benefic strength. Cancelled when the planet also owns a trikona, sits in its own/exalted sign, or is in a kendra/trikona itself.",
+      "exception": "Does not apply to natural malefics owning kendras (they gain neutrality). Moon's rule depends on waxing/waning status.",
+      "hi": "शुभ ग्रह केंद्र के स्वामी बनें तो अपनी शुभता कुछ खो सकते हैं, पर त्रिकोण का स्वामित्व या स्वराशि-उच्च स्थिति इस दोष को काफ़ी हद तक संभाल देती है। इसलिए दशा-फल देखते समय दोनों बातें साथ तौलें।",
+      "en": "A natural benefic owning an angle can lose some of its gentleness, but also owning a trine, or sitting in its own or exalted sign, largely repairs this. Weigh both before judging its period."
+    },
+    {
+      "id": "D-03",
+      "bank": "timing",
+      "source": "Uttara Kalamrita (Kalidasa); BPHS Antardasha chapters",
+      "locator": "Dasha-Bhukti relationship",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [],
+      "condition": "Relationship of bhukti lord to dasha lord: 6/8 (shadashtaka) = friction, 2/12 = drain or distance, 1/7/4/10/5/9 = supportive in varied ways. Modulate by natural and temporary (panchadha) friendship.",
+      "exception": "Shadashtaka friction is softened if both planets are strong, in own/exalted signs, or aspected by benefics. Temporary friendship can override natural enmity.",
+      "hi": "दशा और भुक्ति के स्वामी आपस में छह-आठ पर हों तो उस दौर में खिंचाव या उलझन ज़्यादा लग सकती है। दोनों ग्रह बलवान हों या मित्र हों तो यह असर काफ़ी नरम हो जाता है।",
+      "en": "When the dasha and bhukti lords sit six-eight from each other, that stretch can feel more strained. If both planets are strong or friendly, the friction softens considerably."
+    },
+    {
+      "id": "D-04",
+      "bank": "timing",
+      "source": "Jaimini tradition / KP-popularised; no single classical verse confirmed",
+      "locator": "Double-transit",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "D-03"
+      ],
+      "modulates": [
+        "D-05"
+      ],
+      "condition": "Transiting Jupiter and Saturn both aspect/occupy the sign of the dasha-activated house or its lord. Use as a trigger for events indicated by the dasha.",
+      "exception": "Needs prior promise (natal + dasha). Do not predict events from transit alone. Reduce weight if the house has low Ashtakavarga bindus.",
+      "hi": "दशा जिस भाव को सक्रिय कर रही हो, उस पर गुरु और शनि का गोचर साथ पड़े, तो उस विषय में हलचल की संभावना बढ़ती है। यह सिर्फ़ ट्रिगर है, वादा कुंडली में पहले से दिखना चाहिए।",
+      "en": "When Jupiter and Saturn both transit onto the house a dasha has activated, events in that area become more likely. It is only a trigger; the promise must already be visible in the chart."
+    },
+    {
+      "id": "D-05",
+      "bank": "timing",
+      "source": "BPHS Ashtakavarga chapters",
+      "locator": "Ashtakavarga transit scoring",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-03"
+      ],
+      "condition": "For the dasha lord's transit through a sign, use its Bhinnashtakavarga bindus: 4+ supportive, 0-2 weak, 3 neutral. Check Sarvashtakavarga of the house being activated.",
+      "exception": "Bindus modulate, not create, results. Ignore if the birth time is uncertain, since house totals shift with lagna.",
+      "hi": "दशा-स्वामी जिस राशि से गोचर कर रहा हो, उसमें उसके बिंदु ज़्यादा हों तो उस दौर में सहारा मिलता दिखता है। बिंदु कम हों तो काम में अतिरिक्त मेहनत और धैर्य की ज़रूरत पड़ सकती है।",
+      "en": "When the dasha lord transits a sign where it holds many Ashtakavarga points, that period tends to feel supported. With few points, expect to need extra effort and patience."
+    },
+    {
+      "id": "D-06",
+      "bank": "timing",
+      "source": "Uttara Kalamrita (Kalidasa)",
+      "locator": "Dasha-phala principles",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-03"
+      ],
+      "condition": "Dasha lord's dignity across D1, D9 and D10 (vargottama, own, exalted, debilitated) as a strength multiplier on the results promised by its house lordship and placement.",
+      "exception": "Debilitation cancelled by Neecha-bhanga conditions (verify engine rule set). Do not escalate predictions beyond 'tendency' language.",
+      "hi": "दशा-स्वामी राशि कुंडली, नवांश और दशमांश तीनों में मज़बूत हो तो उसका अच्छा फल ज़्यादा पुख़्ता माना जाता है। कहीं कमज़ोर हो तो फल हल्का या देर से मिल सकता है।",
+      "en": "If the dasha lord is strong in the birth chart, navamsa and dashamsa alike, its promise is more dependable. Where it is weak, results may come lighter or later."
+    },
+    {
+      "id": "N-01",
+      "bank": "nakshatra",
+      "source": "BPHS (Gandanta / Moola-related passages); Muhurta tradition",
+      "locator": "Gandanta",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [],
+      "condition": "Moon or lagna within about 3°20' of the water-to-fire sign junctions (Pisces-Aries, Cancer-Leo, Scorpio-Sagittarius). Flag as a Gandanta sensitivity and consider the specific pada.",
+      "exception": "Avoid any claims about parents or birth danger. Strength of Moon/lagna lord and a benefic aspect softens intensity. Present only as a theme of karmic intensity and a case for traditional shanti.",
+      "hi": "चंद्रमा या लग्न गंडांत क्षेत्र में हो तो स्वभाव में गहराई और जीवन में बड़े बदलावों का रुझान माना जाता है। परंपरा में शांति-पूजा की सलाह दी जाती है, पर इसे डरने की बात न समझें।",
+      "en": "A Moon or ascendant at a Gandanta junction is traditionally read as depth of temperament and a theme of major life transitions. Tradition suggests a shanti ritual, but it is not a reason for fear."
+    },
+    {
+      "id": "N-02",
+      "bank": "nakshatra",
+      "source": "BPHS Nakshatra/Navamsa chapters; Brihat Jataka",
+      "locator": "Pada-navamsa refinement",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "condition": "For Moon, lagna and key planets, combine nakshatra lord with the navamsa sign of the pada. Use the pair (star lord, pada sign lord) to refine temperament and dasha flavour.",
+      "exception": "Vargottama or very strong pada lords amplify the effect; if birth time is imprecise (pada boundaries), downgrade to nakshatra-level reading.",
+      "hi": "नक्षत्र के साथ पद का नवांश देखने से स्वभाव की बारीकी मिलती है। एक ही नक्षत्र में जन्मे लोगों में भी पद के हिसाब से फ़र्क़ दिखता है। जन्म समय पक्का न हो तो यह बारीकी भरोसेमंद नहीं रहती।",
+      "en": "Looking at the pada's navamsa along with the nakshatra adds finer detail to temperament. People born in the same star can differ by pada, but this needs an accurate birth time to be reliable."
+    },
+    {
+      "id": "N-03",
+      "bank": "nakshatra",
+      "source": "Tara-chakra tradition (BPHS-based); Muhurta Chintamani",
+      "locator": "Tara from janma nakshatra",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-03",
+        "D-06"
+      ],
+      "condition": "Count the nakshatra of the running dasha lord's placement from janma nakshatra (mod 9). Sampat/Kshema/Sadhaka/Mitra/Ati-mitra = supportive flavour; Vipat/Pratyari/Naidhana = obstacle flavour.",
+      "exception": "Modulation only. Strong dasha-lord dignity and benefic aspects override. Skip Naidhana-based health or lifespan talk entirely.",
+      "hi": "चल रही दशा के ग्रह का नक्षत्र आपके जन्म नक्षत्र से अनुकूल तारा में हो तो दौर सहज रहता है। प्रतिकूल तारा हो तो रुकावटें ज़्यादा महसूस हो सकती हैं, पर ग्रह की मज़बूती इसे संभाल लेती है।",
+      "en": "If the running dasha lord sits in a friendly Tara from your birth star, the period tends to feel smoother. An unfriendly Tara can add friction, though a strong planet largely holds its own."
+    },
+    {
+      "id": "U-01",
+      "bank": "upaya",
+      "source": "BPHS (remedies / graha-shanti chapters)",
+      "locator": "Strengthening remedies",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [],
+      "condition": "Suggest strengthening remedies (mantra, seva, dana, conduct) for a weak but functionally benefic planet in the running dasha. Gemstones only for lagna, trikona or yogakaraka lords; avoid gems for 6/8/12 lords.",
+      "exception": "No remedy needed for already strong planets. Never frame remedies as medical, legal or financial guarantees; present them as spiritual practice.",
+      "hi": "जो ग्रह आपके लिए शुभ है पर कमज़ोर है, उसके लिए मंत्र, सेवा या दान जैसे उपाय सहायक माने जाते हैं। रत्न सोच-समझकर ही पहनें, और इसे किसी चीज़ की गारंटी न समझें।",
+      "en": "For a planet that is helpful to you but weak, practices like mantra, service or charity are traditionally supportive. Choose gemstones carefully, and treat all remedies as practice, never as a guarantee."
+    },
+    {
+      "id": "U-02",
+      "bank": "upaya",
+      "source": "BPHS remedies; regional Shani/Graha-puja tradition",
+      "locator": "Day-linked graha practice",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [],
+      "condition": "In a graha's dasha/bhukti when it is afflicted or a functional malefic, offer its day-linked practice (e.g. Saturday for Saturn: service to elders and workers, discipline; Sunday for Sun: respect for father figures, early rising).",
+      "exception": "Skip if the planet is a strong yogakaraka. Avoid any practice involving harm, fear tactics, or expensive rituals.",
+      "hi": "किसी ग्रह की दशा में उसके दिन से जुड़ा सरल अभ्यास अपनाया जा सकता है, जैसे शनिवार को बड़ों और कामगारों की सेवा। यह जीवन में अनुशासन और संतुलन लाता है। किसी महंगे अनुष्ठान की ज़रूरत नहीं है।",
+      "en": "In a planet's period, a simple practice tied to its day can help, such as serving elders and workers on Saturdays. It builds discipline and balance, and no expensive ritual is needed."
+    },
+    {
+      "id": "U-03",
+      "bank": "upaya",
+      "source": "Gochara tradition; BPHS Ashtakavarga for modulation",
+      "locator": "Sade Sati / Saturn transit from Moon",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-05"
+      ],
+      "condition": "Saturn transiting 12th, 1st or 2nd from natal Moon (Sade Sati) or 8th from Moon. Modulate by Saturn's Ashtakavarga bindus in that sign and the Moon's strength.",
+      "exception": "High bindus, a strong Moon, or Saturn as a yogakaraka soften the phase. Never use fear language or predict loss, illness or death.",
+      "hi": "शनि का चंद्रमा से यह गोचर अक्सर ज़िम्मेदारियों और धैर्य की परीक्षा का समय माना जाता है। बिंदु अच्छे हों या चंद्रमा मज़बूत हो तो असर नरम रहता है। नियमित दिनचर्या और ईमानदार मेहनत सबसे अच्छा उपाय है।",
+      "en": "This Saturn transit from the Moon is traditionally seen as a test of responsibility and patience. Good bindus or a strong Moon soften it. A steady routine and honest effort are the best remedy."
+    }
+  ]
+}

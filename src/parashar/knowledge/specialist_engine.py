@@ -38,3 +38,25 @@ def load_experimental_bank(
     data: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
     target_sys = f"EXPERIMENTAL_{tradition.upper()}"
     return [r for r in data if r.get("system") == target_sys]
+
+
+def load_connective_rules(
+    bank: str | None = None,
+    *,
+    include_drafts: bool = False,
+) -> dict[str, Any]:
+    """Load the 33-rule connective corpus with strict draft=true gating by default."""
+    path = Path(__file__).parent / "connective_rules_33.json"
+    payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    rules: list[dict[str, Any]] = payload.get("rules", [])
+    if bank:
+        target = bank.strip().lower()
+        rules = [r for r in rules if str(r.get("bank", "")).lower() == target]
+    if not include_drafts:
+        rules = [r for r in rules if not bool(r.get("draft", False))]
+    return {
+        "meta": payload.get("meta", {}),
+        "include_drafts": include_drafts,
+        "count": len(rules),
+        "rules": rules,
+    }

@@ -140,7 +140,7 @@ from parashar.knowledge.corpus import (
 )
 from parashar.knowledge.engine import evaluate
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
-from parashar.knowledge.specialist_engine import load_specialist_bank
+from parashar.knowledge.specialist_engine import load_connective_rules, load_specialist_bank
 from parashar.timeephem.ephemeris import (
     EphemerisRangeError,
     SkyfieldEphemeris,
@@ -1407,6 +1407,13 @@ def create_app(
             raise HTTPException(404, {"code": "UNKNOWN_SYSTEM", "message": system})
         rules = load_specialist_bank(sys_u)  # type: ignore[arg-type]
         return {"system": sys_u, "count": len(rules), "rules": rules}
+
+    @app.get("/v1/knowledge/connective")
+    def connective_knowledge(
+        bank: str | None = Query(default=None),
+        include_drafts: bool = Query(default=False),
+    ) -> dict[str, Any]:
+        return load_connective_rules(bank=bank, include_drafts=include_drafts)
 
     @app.get("/v1/places")
     def places(
