@@ -1,0 +1,478 @@
+{
+  "meta": {
+    "name": "ParasharChakshu knowledge bank additions, batch 2",
+    "generated": "2026-12-16",
+    "rule_count": 26,
+    "scope": "Items 1-3 of the 8-item priority list (Uttara Kalamrita/Phaladeepika connective rules, Laghu Parashari 12-Lagna roles, Jaimini). Item 4 (27 Nakshatra profiles) is held for its own batch.",
+    "id_prefixes": {
+      "B": "uttara_kalamrita",
+      "L": "laghu_parashari",
+      "J": "jaimini"
+    },
+    "citation_policy": "No chapter or verse locator has been verified. draft=true rules must stay out of user-facing output until a human checks them against the edition.",
+    "design_notes": [
+      "B-02 uses the classical Vipareeta Raja Yoga condition (dusthana lord in another dusthana). Dusthana lord conjoining a Lagna/kendra/trikona lord is handled as dilution in B-03.",
+      "B-05 reframes 'maraka' as demanding-period logic; lifespan and death statements are excluded.",
+      "L-01..L-12 are baseline functional roles. Sources differ on borderline planets; keep as configurable weights.",
+      "J rules need aspect_system=jaimini tagging to avoid mixing with Parashari aspects."
+    ],
+    "safety_exclusions": [
+      "lifespan/death",
+      "health or survival of relatives",
+      "separation/divorce certainty",
+      "pregnancy/gender",
+      "guaranteed outcomes"
+    ]
+  },
+  "rules": [
+    {
+      "id": "B-01",
+      "bank": "uttara_kalamrita",
+      "source": "Phaladeepika; Uttara Kalamrita (principle widely cited, source of exact verse uncertain)",
+      "locator": "Bhavat Bhavam",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [],
+      "condition": "For a house matter, also read the house counted the same number from that house (nth from nth): 10th from 10th = 7th, 9th from 9th = 5th, 4th from 4th = 7th, 7th from 7th = 1st, 5th from 5th = 9th. Use as confirmation of the primary house, never as a replacement.",
+      "exception": "Applies only when the primary house and its lord already give a clear signal. If the Bhavat Bhavam house is badly afflicted but the primary is strong, treat as a minor caution, not a denial.",
+      "hi": "किसी भाव का फल पक्का करने के लिए उस भाव से उतनी ही गिनती का भाव भी देखा जाता है, जैसे दसवें से दसवाँ यानी सातवाँ। यह मुख्य भाव की पुष्टि करता है, उसकी जगह नहीं लेता।",
+      "en": "To confirm a house's promise, also look at the house counted the same number from it, such as the tenth from the tenth, which is the seventh. It supports the main house; it never replaces it."
+    },
+    {
+      "id": "B-02",
+      "bank": "uttara_kalamrita",
+      "source": "Phaladeepika; BPHS Vipareeta Raja Yoga passages",
+      "locator": "Vipareeta Raja Yoga (Harsha / Sarala / Vimala) activation",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-06"
+      ],
+      "condition": "Classical form: lord of 6, 8 or 12 placed in another dusthana (6/8/12), or conjunct another dusthana lord. Harsha = 6th lord, Sarala = 8th lord, Vimala = 12th lord. Results surface mainly in the dasha/bhukti of the participating lords, typically after a phase of difficulty.",
+      "exception": "Do not infer this yoga from a dusthana lord merely conjoining a Lagna, kendra or trikona lord: that usually dilutes the dusthana lord's reversal and is handled by B-03. Needs the dusthana lord itself reasonably unafflicted by other malefics.",
+      "hi": "छठे, आठवें या बारहवें भाव का स्वामी जब दूसरे दुःस्थान में बैठे, तो पहले कठिनाई के बाद उलटे में लाभ का योग माना जाता है। फल अक्सर उन्हीं ग्रहों की दशा-भुक्ति में दिखता है, और यह कोई गारंटी नहीं है।",
+      "en": "When the lord of the sixth, eighth or twelfth sits in another difficult house, tradition sees gains arising after a hard phase, usually in that lord's own periods. It is a tendency, never a guarantee."
+    },
+    {
+      "id": "B-03",
+      "bank": "uttara_kalamrita",
+      "source": "Phaladeepika; BPHS (cancellation conditions as taught by commentators)",
+      "locator": "Vipareeta Raja Yoga failure / dilution",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "B-02"
+      ],
+      "modulates": [],
+      "condition": "Treat B-02 as failed or diluted when: the dusthana lord is also a strong kendra/trikona lord or sits with a Lagna/kendra/trikona lord; is combust or debilitated without Neecha-bhanga; or is heavily aspected by natural malefics. Then read the planet by its ordinary lordships instead.",
+      "exception": "Neecha-bhanga, own-sign placement or a benefic aspect can partly restore the yoga. Commentators differ on conjunction cases; keep as a configurable weight, not a hard cancel.",
+      "hi": "अगर दुःस्थान का स्वामी साथ में किसी शुभ भाव के स्वामी से जुड़ा हो, अस्त या नीच हो, या पाप ग्रहों से पीड़ित हो, तो उलटे राजयोग का फल कमज़ोर पड़ता है। तब ग्रह को उसके सामान्य स्वामित्व से पढ़ें।",
+      "en": "If a dusthana lord is tied to a lord of a good house, or is combust, debilitated or heavily afflicted, the reversal weakens. In that case read the planet by its ordinary lordships instead."
+    },
+    {
+      "id": "B-04",
+      "bank": "uttara_kalamrita",
+      "source": "Parashari tradition; Uttara Kalamrita (Badhaka theory)",
+      "locator": "Badhakesh and Badhakasthana",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-03",
+        "D-06"
+      ],
+      "condition": "Badhaka house by Lagna: movable signs = 11th, fixed = 9th, dual = 7th. In the dasha/bhukti of the Badhaka lord, or a planet placed in the Badhaka house, read recurring obstacles or hidden friction around the matters that planet rules.",
+      "exception": "Softened when the Badhakesh is also a yogakaraka, in own/exalted sign, vargottama or strong in D9 (use D-06 logic), or aspected by benefics. Present as 'delay and indirect hurdles', never as fate or fear.",
+      "hi": "बाधकेश की दशा में अप्रत्यक्ष रुकावटें या देरी ज़्यादा महसूस हो सकती हैं। वह ग्रह योगकारक हो, स्वराशि या नवांश में बलवान हो, तो असर काफ़ी हल्का हो जाता है। इसे डर की बात नहीं, सावधानी का संकेत समझें।",
+      "en": "In the period of the Badhaka lord, indirect hurdles or delays can feel stronger. If that planet is a yogakaraka or strong in its sign or navamsa, the effect softens considerably. Treat it as a note of caution, not fear."
+    },
+    {
+      "id": "B-05",
+      "bank": "uttara_kalamrita",
+      "source": "Parashari tradition; Phaladeepika (2nd/7th lord as 'maraka' in classical wording)",
+      "locator": "2nd/7th lord demanding-period rule (maraka reframed)",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-03"
+      ],
+      "condition": "Classical texts call the 2nd and 7th lords maraka. In this engine, use only the non-lifespan meaning: during their dasha/bhukti, expect heavier demands on money, family obligations or partnerships. Weigh by dignity, house placement and links to 6/8/12.",
+      "exception": "NEVER output lifespan or death statements. A 2nd/7th lord that is also a yogakaraka, trikona lord or strongly placed turns the same period into one of resources and partnerships rather than strain.",
+      "hi": "दूसरे और सातवें भाव के स्वामी की दशा में धन, परिवार की ज़िम्मेदारियों या साझेदारी की माँगें बढ़ सकती हैं। ग्रह योगकारक या बलवान हो तो यही दौर संसाधन और सहयोग बढ़ाने वाला भी बन सकता है।",
+      "en": "In the period of the second or seventh lord, demands on money, family duties or partnerships can rise. If that planet is a yogakaraka or strong, the same period can bring resources and cooperation instead."
+    },
+    {
+      "id": "B-06",
+      "bank": "uttara_kalamrita",
+      "source": "Phaladeepika; classical 'karako bhava nashaya' maxim",
+      "locator": "Karaka in own bhava (bhava-nasha tendency)",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "B-01"
+      ],
+      "condition": "A significator placed in the very house it signifies (e.g. Jupiter in 5th for children/learning, Venus in 7th for partnership, Sun in 9th for father/dharma, Moon in 4th for mother/home) can over-emphasise that theme and cause delay or unevenness in its direct results, while still enriching it.",
+      "exception": "Does not apply when the house lord is strong and well placed, or when the karaka is in own/exalted sign. Never make claims about the health or survival of relatives; read only as 'effort, delay or intensity' of the theme.",
+      "hi": "कोई कारक ग्रह अपने ही कारक-भाव में बैठे तो उस विषय में कभी देरी या असमानता दिख सकती है, हालाँकि विषय समृद्ध भी होता है। भाव का स्वामी मज़बूत हो तो यह बात लगभग बेअसर रहती है।",
+      "en": "A significator sitting in the very house it signifies can bring some delay or unevenness there, even while enriching the theme. If the house lord is strong, this tendency largely fades."
+    },
+    {
+      "id": "L-01",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Aries Lagna",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Aries. Supportive: Sun (5), Mars (1,8 as Lagna lord), Jupiter (9,12). Demanding: Saturn (10,11), Mercury (3,6), Venus (2,7). Moon (4) neutral to mildly supportive. No single yogakaraka; Sun-Jupiter-Mars periods are the main supports.",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "मेष लग्न में सूर्य, मंगल और गुरु की दशाएँ आम तौर पर सहारा देती हैं, जबकि बुध, शुक्र और शनि की दशाओं में मेहनत और संयम ज़्यादा माँगा जाता है। ग्रह की स्थिति और बल से यह तस्वीर बदल सकती है।",
+      "en": "For Aries ascendant, Sun, Mars and Jupiter periods generally support, while Mercury, Venus and Saturn periods ask for more effort and restraint. A planet's placement and strength can change this picture."
+    },
+    {
+      "id": "L-02",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Taurus Lagna",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Taurus. Yogakaraka: Saturn (9,10). Supportive: Venus (Lagna lord), Saturn, Mercury (2,5), Sun (4) mildly. Demanding: Jupiter (8,11), Mars (7,12), Moon (3).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "वृष लग्न में शनि योगकारक है, इसलिए उसकी दशा में उन्नति के अवसर बन सकते हैं। शुक्र और बुध भी सहायक रहते हैं, जबकि गुरु और मंगल की दशा में ज़्यादा सावधानी और धैर्य चाहिए।",
+      "en": "For Taurus ascendant, Saturn is the yogakaraka, so its period can open real growth. Venus and Mercury also help, while Jupiter and Mars periods call for more care and patience."
+    },
+    {
+      "id": "L-03",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Gemini Lagna",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Gemini. Supportive: Mercury (1,4), Venus (5,12). Mixed-to-supportive: Saturn (8,9). Demanding: Mars (6,11), Sun (3). Jupiter (7,10) owns two kendras so its benefic strength is reduced (see D-02). Moon (2) neutral.",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "मिथुन लग्न में बुध और शुक्र की दशाएँ अनुकूल रहती हैं। गुरु दो केंद्रों का स्वामी होने से अपेक्षित शुभ फल कम देता है, और मंगल की दशा में उलझनें ज़्यादा हो सकती हैं।",
+      "en": "For Gemini ascendant, Mercury and Venus periods tend to be favourable. Jupiter owns two angles, so it delivers less than its reputation suggests, and Mars periods can bring more complications."
+    },
+    {
+      "id": "L-04",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Cancer Lagna",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Cancer. Yogakaraka: Mars (5,10). Supportive: Moon (Lagna lord), Jupiter (6,9, mixed but leaning supportive via 9th), Sun (2) mildly. Demanding: Venus (4,11), Mercury (3,12), Saturn (7,8).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "कर्क लग्न में मंगल योगकारक है, इसलिए उसकी दशा में कर्म और प्रगति के योग बन सकते हैं। चंद्र और गुरु भी साथ देते हैं, जबकि शनि और बुध की दशा में अधिक धैर्य और योजना चाहिए।",
+      "en": "For Cancer ascendant, Mars is the yogakaraka, so its period can favour effort and progress. The Moon and Jupiter also support, while Saturn and Mercury periods need more patience and planning."
+    },
+    {
+      "id": "L-05",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Leo Lagna",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Leo. Yogakaraka: Mars (4,9). Supportive: Sun (Lagna lord), Jupiter (5,8, trikona outweighs 8th), Moon (12) neutral. Demanding: Mercury (2,11), Venus (3,10) mixed-demanding, Saturn (6,7).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "सिंह लग्न में मंगल योगकारक है और सूर्य तथा गुरु भी सहायक माने जाते हैं। शनि की दशा में ज़िम्मेदारियाँ और परीक्षा ज़्यादा लग सकती है, जबकि शुक्र और बुध का फल मिला-जुला रहता है।",
+      "en": "For Leo ascendant, Mars is the yogakaraka, and the Sun and Jupiter also support. Saturn's period can feel heavier with duties, while Venus and Mercury give mixed results."
+    },
+    {
+      "id": "L-06",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Virgo Lagna",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Virgo. Supportive: Mercury (1,10), Venus (2,9). Mixed: Saturn (5,6). Demanding: Mars (3,8), Moon (11). Jupiter (4,7) owns two kendras so is treated as reduced or demanding (see D-02). Sun (12) neutral.",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "कन्या लग्न में बुध और शुक्र की दशाएँ अनुकूल मानी जाती हैं। गुरु दो केंद्रों के स्वामी होने से वैसा शुभ फल नहीं देता, और मंगल की दशा में अतिरिक्त सावधानी की ज़रूरत पड़ सकती है।",
+      "en": "For Virgo ascendant, Mercury and Venus periods are considered favourable. Jupiter owns two angles and does not give its usual blessings, and Mars periods may call for extra caution."
+    },
+    {
+      "id": "L-07",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Libra Lagna",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Libra. Yogakaraka: Saturn (4,5). Supportive: Venus (Lagna lord), Mercury (9,12), Moon (10). Demanding: Jupiter (3,6), Sun (11), Mars (2,7).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "तुला लग्न में शनि योगकारक है, इसलिए उसकी दशा में स्थिरता और उन्नति के अवसर बनते हैं। बुध और चंद्र भी अच्छे रहते हैं, जबकि गुरु और मंगल की दशा में ज़्यादा मेहनत लग सकती है।",
+      "en": "For Libra ascendant, Saturn is the yogakaraka, so its period can bring stability and growth. Mercury and the Moon also help, while Jupiter and Mars periods may ask for more effort."
+    },
+    {
+      "id": "L-08",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Scorpio Lagna",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Scorpio. Supportive: Mars (1,6 as Lagna lord), Jupiter (2,5), Moon (9), Sun (10). Demanding: Mercury (8,11), Venus (7,12). Mixed: Saturn (3,4).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "वृश्चिक लग्न में सूर्य, चंद्र, मंगल और गुरु की दशाएँ आम तौर पर सहायक मानी जाती हैं। बुध और शुक्र की दशा में उतार-चढ़ाव ज़्यादा हो सकते हैं, इसलिए योजना सोच-समझकर बनाएँ।",
+      "en": "For Scorpio ascendant, Sun, Moon, Mars and Jupiter periods are generally supportive. Mercury and Venus periods may bring more ups and downs, so it pays to plan with care."
+    },
+    {
+      "id": "L-09",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Sagittarius Lagna",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Sagittarius. Supportive: Jupiter (1,4), Sun (9), Mars (5,12). Mixed: Mercury (7,10, kendra-lord reduction), Saturn (2,3) leaning demanding. Demanding: Venus (6,11). Moon (8) neutral.",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "धनु लग्न में गुरु, सूर्य और मंगल की दशाएँ सहायक रहती हैं। शुक्र की दशा में अधिक मेहनत और सावधानी चाहिए, जबकि बुध और शनि का फल स्थिति के हिसाब से मिला-जुला रहता है।",
+      "en": "For Sagittarius ascendant, Jupiter, Sun and Mars periods tend to support. Venus periods need more effort and care, while Mercury and Saturn give mixed results depending on placement."
+    },
+    {
+      "id": "L-10",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Capricorn Lagna",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Capricorn. Yogakaraka: Venus (5,10). Supportive: Saturn (1,2), Mercury (6,9) leaning supportive via 9th. Mixed: Mars (4,11). Demanding: Jupiter (3,12), Sun (8), Moon (7).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "मकर लग्न में शुक्र योगकारक है और शनि लग्नेश के रूप में सहारा देता है। बुध भी सहायक है, जबकि गुरु और सूर्य की दशा में ज़्यादा धैर्य और मेहनत की ज़रूरत पड़ सकती है।",
+      "en": "For Capricorn ascendant, Venus is the yogakaraka and Saturn supports as ascendant lord. Mercury also helps, while Jupiter and Sun periods may need more patience and effort."
+    },
+    {
+      "id": "L-11",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Aquarius Lagna",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Aquarius. Yogakaraka: Venus (4,9). Supportive: Saturn (1,12 as Lagna lord), Mercury (5,8) leaning supportive via 5th. Mixed: Mars (3,10), Jupiter (2,11). Demanding: Sun (7), Moon (6).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "कुंभ लग्न में शुक्र योगकारक है और शनि लग्नेश के रूप में सहायक रहता है। बुध भी साथ देता है। सूर्य और चंद्र की दशाओं में ज़िम्मेदारियाँ और खिंचाव ज़्यादा महसूस हो सकते हैं।",
+      "en": "For Aquarius ascendant, Venus is the yogakaraka and Saturn supports as ascendant lord. Mercury also helps. Sun and Moon periods may bring more responsibilities and strain."
+    },
+    {
+      "id": "L-12",
+      "bank": "laghu_parashari",
+      "source": "Laghu Parashari (Uduyoga Dipika); BPHS lordship-by-Lagna chapters",
+      "locator": "Functional benefic/malefic roles for Pisces Lagna",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [],
+      "modulates": [
+        "D-01",
+        "D-02",
+        "D-06"
+      ],
+      "condition": "Lagna Pisces. Supportive: Jupiter (1,10), Mars (2,9), Moon (5). Demanding: Saturn (11,12), Venus (3,8), Sun (6). Mercury (4,7) owns two kendras so is reduced (see D-02).",
+      "exception": "Baseline only. Modify by dignity, house placement, combustion, retrogression and D9. Commentaries differ on borderline cases (Sun, Moon, mixed lords): keep as configurable weights, not absolute rulings.",
+      "hi": "मीन लग्न में गुरु, मंगल और चंद्र की दशाएँ अनुकूल मानी जाती हैं। शनि, शुक्र और सूर्य की दशा में अधिक सावधानी चाहिए, और बुध दो केंद्रों का स्वामी होकर अपेक्षित शुभ फल कम देता है।",
+      "en": "For Pisces ascendant, Jupiter, Mars and Moon periods are considered favourable. Saturn, Venus and Sun periods call for more care, and Mercury, owning two angles, gives less than expected."
+    },
+    {
+      "id": "J-01",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "Rashi drishti (sign aspects)",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [],
+      "modulates": [],
+      "aspect_system": "jaimini",
+      "condition": "Prerequisite for all Jaimini rules. Movable signs aspect fixed signs except the adjacent one; fixed signs aspect movable signs except the adjacent one; dual signs aspect each other. All planets in an aspecting sign aspect all planets in the aspected sign.",
+      "exception": "Sign aspect is not Parashari graha drishti and is not a strength measure. Tag every Jaimini rule with aspect_system=jaimini to prevent mixing with the 144 Bhavesh rules.",
+      "hi": "जैमिनी में दृष्टि ग्रह की नहीं, राशि की होती है: चर राशि स्थिर को देखती है (पास वाली छोड़कर), स्थिर चर को, और द्विस्वभाव एक-दूसरे को। इसे सामान्य पाराशरी दृष्टि से मिलाकर न पढ़ें।",
+      "en": "In Jaimini, aspect belongs to signs: movable signs see fixed ones except the adjacent, fixed see movable, and dual signs see each other. Do not mix this with ordinary Parashari aspects."
+    },
+    {
+      "id": "J-02",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "Karakamsha / Swamsha (Atmakaraka's navamsa sign)",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [
+        "J-01"
+      ],
+      "modulates": [],
+      "aspect_system": "jaimini",
+      "condition": "Find the Atmakaraka (planet with highest degree in its sign). Take its navamsa sign (Swamsha) and place that sign in the rashi chart as Karakamsha. Planets in or aspecting Karakamsha (J-01) colour the person's deeper inclinations, learning style and calling.",
+      "exception": "Needs reliable birth time and degrees. Use 7 or 8 karaka scheme as a configurable setting, since schools differ. Read as inclination, not as an occupation prediction.",
+      "hi": "आत्मकारक ग्रह के नवांश की राशि जिस भाव में आती है, वही कारकांश है। उसमें बैठे या उसे देखने वाले ग्रह आपकी गहरी रुचि और सीखने के ढंग का रंग बताते हैं। इसे पेशे की भविष्यवाणी नहीं, झुकाव समझिए।",
+      "en": "The sign of the soul-planet's navamsa, placed in the birth chart, is Karakamsha. Planets in it or aspecting it colour your deeper interests and way of learning. Read it as inclination, not as a job forecast."
+    },
+    {
+      "id": "J-03",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "Career flavour from Karakamsha and Amatyakaraka",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "J-02"
+      ],
+      "modulates": [],
+      "aspect_system": "jaimini",
+      "condition": "For career style, read the 10th from Karakamsha, planets in or aspecting it, and the Amatyakaraka (second-highest degree) by sign, house and dignity. Combine with 10th house/lord from the Lagna. Agreement between the two systems strengthens the reading.",
+      "exception": "If the two systems point in different directions, give both as 'two sides of your work life' rather than choosing one. Skip if karakas are within one degree of each other without a clear ranking.",
+      "hi": "काम के ढंग को कारकांश से दसवें भाव और अमात्यकारक की स्थिति से भी देखा जाता है। लग्न से दसवाँ और यह दोनों एक दिशा दिखाएँ तो बात मज़बूत मानी जाती है; अलग दिखाएँ तो दोनों पहलू बताइए।",
+      "en": "For work style, look at the tenth from Karakamsha and the minister-planet's placement, alongside the usual tenth house. When both point the same way the reading is firmer; if they differ, describe both sides."
+    },
+    {
+      "id": "J-04",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "Upapada Lagna (UL)",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [
+        "J-01"
+      ],
+      "modulates": [],
+      "aspect_system": "jaimini",
+      "condition": "UL = arudha pada of the 12th house (count from the 12th house to its lord, then the same distance again; apply the exceptions when the result falls in the 12th itself or its 7th). Read the UL sign, its lord's strength, and the 7th from UL as the shape of the marital bond and the partner's role.",
+      "exception": "Apply the standard arudha exception (result in the same or 7th sign moves 10 signs ahead). Always cross-check with the Lagna-based 7th house. Never state separation or break-up as certain.",
+      "hi": "उपपद लग्न बारहवें भाव का आरूढ़ है, और उसका स्वामी, उसमें बैठे ग्रह तथा उससे सातवाँ भाव वैवाहिक रिश्ते का स्वरूप दिखाते हैं। इसे सामान्य सप्तम भाव के साथ मिलाकर पढ़ें; यह कोई अंतिम फ़ैसला नहीं है।",
+      "en": "The Upapada is the arudha of the twelfth house. Its sign, its lord, and the seventh from it show the shape of the marital bond. Read it together with the ordinary seventh house; it is never a final verdict."
+    },
+    {
+      "id": "J-05",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "2nd from Upapada: relationship stability and support",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "J-04"
+      ],
+      "modulates": [],
+      "aspect_system": "jaimini",
+      "condition": "The 2nd house from UL, its lord, and planets there describe how steady and supportive the long-term bond tends to be. Benefic or own-sign lord with benefic influence supports continuity; malefics or the lord in 6/8/12 from UL point to more adjustment.",
+      "exception": "Do not predict separation or divorce. If UL lord and 2nd-from-UL lord are both strong, the bond is read as resilient even with malefics present. Cross-check with Navamsa 7th and dasha.",
+      "hi": "उपपद से दूसरे भाव और उसके स्वामी की स्थिति से रिश्ते की स्थिरता और आपसी सहयोग का अंदाज़ा मिलता है। यहाँ शुभ प्रभाव हो तो साथ टिकाऊ दिखता है; कठिन प्रभाव हो तो समझ और तालमेल पर ज़्यादा काम करना पड़ता है।",
+      "en": "The second house from the Upapada, and its lord, show how steady and supportive a long-term bond tends to be. Benefic influence suggests continuity; harsher influence suggests more work on understanding and adjustment."
+    },
+    {
+      "id": "J-06",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "Argala (planetary intervention)",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [
+        "J-01"
+      ],
+      "modulates": [],
+      "aspect_system": "jaimini",
+      "condition": "Planets in the 2nd, 4th and 11th from a house or planet exert Argala on it (the 5th is a secondary argala in some schools). Count the planets in each argala house; stronger, more numerous benefic argala supports the matter, malefic argala pressures it.",
+      "exception": "Ketu's argala is generally ignored in traditional readings; mention if the engine includes nodes. Only evaluate argala for houses that matter to the question, to avoid noisy output.",
+      "hi": "किसी भाव या ग्रह से दूसरे, चौथे और ग्यारहवें स्थान के ग्रह उस पर अर्गला डालते हैं, यानी असर और दखल देते हैं। शुभ अर्गला विषय को सहारा देती है, जबकि पाप अर्गला उस पर दबाव बनाती है।",
+      "en": "Planets in the second, fourth and eleventh from a house or planet exert argala, meaning an intervening influence on it. Benefic argala supports the matter, while malefic argala puts pressure on it."
+    },
+    {
+      "id": "J-07",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "Virodhargala (obstruction of argala)",
+      "citation_status": "TEXT_CONFIRMED_LOCATOR_UNVERIFIED",
+      "draft": false,
+      "requires": [
+        "J-06"
+      ],
+      "modulates": [],
+      "aspect_system": "jaimini",
+      "condition": "Argala is obstructed by planets in the opposing houses: 12th obstructs 2nd, 10th obstructs 4th, 3rd obstructs 11th. Argala stands if its planets outnumber those in the obstructing house; if the obstructor is equal or stronger, the intervention is cancelled or muted.",
+      "exception": "If the obstructing house is empty, argala stands in full. Use planet count first, then strength, as a configurable ordering. Do not over-interpret when only a single weak planet is involved.",
+      "hi": "अर्गला को सामने के भाव के ग्रह रोकते हैं: बारहवाँ दूसरे को, दसवाँ चौथे को और तीसरा ग्यारहवें को। रोकने वाले ग्रह ज़्यादा या बराबर बलवान हों तो अर्गला का असर कम या ख़त्म माना जाता है।",
+      "en": "Argala is blocked by planets in the opposing houses: the twelfth blocks the second, the tenth the fourth, and the third the eleventh. If the blockers match or outweigh the argala, its influence is reduced or cancelled."
+    },
+    {
+      "id": "J-08",
+      "bank": "jaimini",
+      "source": "Jaimini Upadesha Sutras",
+      "locator": "Chara Dasha: sign-based activation",
+      "citation_status": "NEEDS_SOURCE_VERIFICATION",
+      "draft": true,
+      "requires": [
+        "J-01",
+        "J-06"
+      ],
+      "modulates": [
+        "D-03"
+      ],
+      "aspect_system": "jaimini",
+      "condition": "Chara Dasha runs by signs, not planets. Activate matters in the running sign period by: planets in the sign, its lord's placement, signs it aspects by rashi drishti (J-01), and argala on it (J-06). Sub-periods are the same signs in order. Direction and duration formulas differ by school (K.N. Rao vs Sanjay Rath); store as configurable.",
+      "exception": "Chara Dasha is a second opinion, not a replacement for Vimshottari. Use it only to confirm or temper timing, and never predict an event from a sign period alone.",
+      "hi": "जैमिनी की चर दशा ग्रहों की नहीं, राशियों की चलती है। चल रही राशि में बैठे ग्रह, उसका स्वामी और उसकी दृष्टि बताती है कि किस विषय में हलचल है। इसे विंशोत्तरी की पुष्टि की तरह देखें, अकेले आधार नहीं।",
+      "en": "Jaimini's Chara Dasha runs through signs rather than planets. The running sign's occupants, its lord and its aspects show which themes are stirred. Use it to confirm Vimshottari timing, never as the sole basis."
+    }
+  ]
+}

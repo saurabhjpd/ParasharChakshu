@@ -45,17 +45,22 @@ def load_connective_rules(
     *,
     include_drafts: bool = False,
 ) -> dict[str, Any]:
-    """Load the 33-rule connective corpus with strict draft=true gating by default."""
-    path = Path(__file__).parent / "connective_rules_33.json"
-    payload: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-    rules: list[dict[str, Any]] = payload.get("rules", [])
+    """Load the connective corpora (59 rules across batch 1 + batch 2) with strict draft gating."""
+    base = Path(__file__).parent
+    rules: list[dict[str, Any]] = []
+    meta_list: list[dict[str, Any]] = []
+    for fname in ("connective_rules_33.json", "connective_rules_batch2.json"):
+        payload: dict[str, Any] = json.loads((base / fname).read_text(encoding="utf-8"))
+        meta_list.append(payload.get("meta", {}))
+        rules.extend(payload.get("rules", []))
     if bank:
         target = bank.strip().lower()
         rules = [r for r in rules if str(r.get("bank", "")).lower() == target]
     if not include_drafts:
         rules = [r for r in rules if not bool(r.get("draft", False))]
     return {
-        "meta": payload.get("meta", {}),
+        "meta": meta_list[0] if meta_list else {},
+        "batches": meta_list,
         "include_drafts": include_drafts,
         "count": len(rules),
         "rules": rules,

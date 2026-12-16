@@ -111,12 +111,21 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     assert conn_pub.status_code == 200
     pub_rules = conn_pub.json()["rules"]
     assert all(not r["draft"] for r in pub_rules)
-    assert len(pub_rules) == 14
+    assert len(pub_rules) == 26
 
     conn_all = client.get("/v1/knowledge/connective?include_drafts=true")
     assert conn_all.status_code == 200
-    assert conn_all.json()["count"] == 33
+    assert conn_all.json()["count"] == 59
 
     conn_taj = client.get("/v1/knowledge/connective?bank=tajika&include_drafts=true")
     assert conn_taj.status_code == 200
     assert conn_taj.json()["count"] == 8
+
+    conn_jai = client.get("/v1/knowledge/connective?bank=jaimini&include_drafts=true")
+    assert conn_jai.status_code == 200
+    assert conn_jai.json()["count"] == 8
+    assert all(r.get("aspect_system") == "jaimini" for r in conn_jai.json()["rules"])
+
+    conn_lp = client.get("/v1/knowledge/connective?bank=laghu_parashari&include_drafts=true")
+    assert conn_lp.status_code == 200
+    assert conn_lp.json()["count"] == 12
