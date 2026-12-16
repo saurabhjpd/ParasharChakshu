@@ -115,6 +115,7 @@ def load_connective_rules(
         "connective_rules_batch2.json",
         "connective_rules_batch3.json",
         "connective_rules_batch4_matrices.json",
+        "connective_rules_batch5_rich.json",
     ):
         payload: dict[str, Any] = json.loads((base / fname).read_text(encoding="utf-8"))
         meta_list.append(payload.get("meta", {}))
