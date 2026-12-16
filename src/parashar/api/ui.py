@@ -1982,11 +1982,20 @@ function renderAll() {
   }
 
   if (FORECAST) {
+    const mCards = (FORECAST.monthly_phaladesh || []).map(m =>
+      `<div class="rule-card" style="margin-bottom:10px;">
+        <div style="font-weight:700; color:var(--accent);">${esc(m.title[LANG] || m.title.hi)}</div>
+        <div class="muted" style="font-size:12px; margin-bottom:6px;">(${esc(m.basis[LANG] || m.basis.hi)})</div>
+        <div style="line-height:1.6;">${esc(m.text[LANG] || m.text.hi)}</div>
+      </div>`
+    ).join("");
+    const mHeading = `<h3>${LANG === "hi" ? "१२-मासिक फलादेश (सरल ज्योतिषी शैली)" : "12-Month Phaladesh (Astrologer Summary)"}</h3>`;
     const evRows = FORECAST.events.slice(0, 40).map(e =>
       `<tr><td>${fmtDigits(e.utc.slice(0, 16))}</td><td>${esc(e.body)}</td><td>${esc(e.type)}</td><td>${fmtDigits(e.sign || "")}</td><td>${fmtDigits(e.house_from_lagna || "")}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-forecast").innerHTML =
-      `<p class="muted">Events: ${fmtDigits(FORECAST.events.length)} | Sade Sati: ${fmtDigits(FORECAST.sade_sati_intervals.length)} | Double transit: ${fmtDigits(FORECAST.double_transit_windows.length)}</p>` +
+      (mCards ? mHeading + mCards : "") +
+      `<p class="muted" style="margin-top:14px;">Events: ${fmtDigits(FORECAST.events.length)} | Sade Sati: ${fmtDigits(FORECAST.sade_sati_intervals.length)} | Double transit: ${fmtDigits(FORECAST.double_transit_windows.length)}</p>` +
       `<div class="table-wrap"><table><thead><tr><th>UTC</th><th>Body</th><th>Type</th><th>Sign</th><th>House</th></tr></thead><tbody>${evRows}</tbody></table></div>`;
   }
 

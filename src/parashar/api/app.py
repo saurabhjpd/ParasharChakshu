@@ -50,6 +50,7 @@ from parashar.astrocore.dasha import (
 from parashar.astrocore.decision import build_decision_brief, classify_question
 from parashar.astrocore.forecast import forecast_report
 from parashar.astrocore.gochara import compute_sadesati_windows
+from parashar.astrocore.monthly_phaladesh import generate_monthly_phaladesh
 from parashar.astrocore.jaimini import (
     argala_analysis,
     arudha_padas_mode,
@@ -1352,7 +1353,7 @@ def create_app(
         jd1 = jd0 + req.days
         natal_lons = {p["id"]: float(p["longitude"]) for p in k.planets}
         moon = next(p for p in k.planets if p["id"] == "MO")
-        return forecast_report(
+        rep = forecast_report(
             engine(),
             cfg,
             jd0,
@@ -1362,6 +1363,18 @@ def create_app(
             natal_lons=natal_lons,
             include_aspects=req.include_aspects,
         )
+        m_start = req.start_utc or max(k.birth_utc, datetime.now(UTC))
+        rep["monthly_phaladesh"] = generate_monthly_phaladesh(
+            engine(),
+            cfg,
+            k.dasha,
+            k.birth_utc,
+            m_start,
+            natal_lagna_sign=int(k.lagna["sign"]),
+            natal_moon_sign=int(moon["sign"]),
+            months=12,
+        )
+        return rep
 
     @app.post("/v1/forecast")
     def forecast(req: ForecastRequest) -> dict[str, Any]:

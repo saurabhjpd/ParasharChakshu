@@ -94,3 +94,15 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     assert "runKpHorary" in ui_html
     assert "runNumVastu" in ui_html
     assert "exportKundaliCsv" in ui_html
+    assert "monthly_phaladesh" in ui_html
+
+    fc = client.post("/v1/forecast", json=payload)
+    assert fc.status_code == 200
+    months = fc.json()["monthly_phaladesh"]
+    assert len(months) == 12
+    for row in months:
+        assert 10 <= row["word_count"]["hi"] < 100
+        assert 10 <= row["word_count"]["en"] < 100
+        assert "महादशा" in row["basis"]["hi"]
+        assert "उपाय:" in row["text"]["hi"]
+        assert "Upaya:" in row["text"]["en"]
