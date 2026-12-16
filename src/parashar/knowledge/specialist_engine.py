@@ -106,11 +106,15 @@ def load_connective_rules(
     *,
     include_drafts: bool = False,
 ) -> dict[str, Any]:
-    """Load the connective corpora (59 rules across batch 1 + batch 2) with strict draft gating."""
+    """Load the connective corpora (97 rules across batches 1-3) with strict draft gating."""
     base = Path(__file__).parent
     rules: list[dict[str, Any]] = []
     meta_list: list[dict[str, Any]] = []
-    for fname in ("connective_rules_33.json", "connective_rules_batch2.json"):
+    for fname in (
+        "connective_rules_33.json",
+        "connective_rules_batch2.json",
+        "connective_rules_batch3.json",
+    ):
         payload: dict[str, Any] = json.loads((base / fname).read_text(encoding="utf-8"))
         meta_list.append(payload.get("meta", {}))
         for raw in payload.get("rules", []):
