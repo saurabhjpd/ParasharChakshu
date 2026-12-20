@@ -14,6 +14,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from parashar.knowledge.krutidev import krutidev_to_unicode
+
 # Tables containing astrological interpretations / rules (4,869 rows total).
 ASTRO_TABLES: dict[tuple[str, str], str] = {
     ("HOREXPRO_LAG1", "ASP"): "LEGACY_ASP",
@@ -114,8 +116,12 @@ def extract_legacy_astro_rules(
             continue
 
         en_text, hi_text, hi_enc = _split_bilingual_field(str(row.get("val") or ""))
+        hi_raw_krutidev = ""
         if hi_enc == "KRUTIDEV_LEGACY":
             krutidev_count += 1
+            hi_raw_krutidev = hi_text
+            hi_text = krutidev_to_unicode(hi_text)
+            hi_enc = "UNICODE_CONVERTED_FROM_KRUTIDEV"
 
         rule: dict[str, Any] = {
             "id": str(row.get("id") or ""),
@@ -132,6 +138,8 @@ def extract_legacy_astro_rules(
             "verse_cited": False,
             "draft": False,
         }
+        if hi_raw_krutidev:
+            rule["hi_raw_krutidev"] = hi_raw_krutidev
         extracted.append(rule)
         extracted_by_bank[bank] = extracted_by_bank.get(bank, 0) + 1
 

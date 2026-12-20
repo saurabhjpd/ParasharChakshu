@@ -132,6 +132,7 @@ from parashar.services.platform import (
     ShareExpiredOrRevokedError,
 )
 from parashar.services.research_lab import ResearchLabStore
+from parashar.knowledge.bphs_gate import audit_tier_a_rules, compute_bphs_coverage
 from parashar.knowledge.compiler import load_compiled_kb
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
@@ -1522,6 +1523,19 @@ def create_app(
             raise HTTPException(404, {"code": "UNKNOWN_SYSTEM", "message": system})
         rules = load_specialist_bank(sys_u)  # type: ignore[arg-type]
         return {"system": sys_u, "count": len(rules), "rules": rules}
+
+    @app.get("/v1/knowledge/bphs/coverage")
+    def bphs_coverage() -> dict[str, Any]:
+        """Live canonical 97-chapter BPHS Calculation vs Interpretive coverage & Tier-A gate."""
+        audit = audit_tier_a_rules()
+        return {
+            "coverage": compute_bphs_coverage(),
+            "tier_a_gate": {
+                "tier_a_total": audit["tier_a_total"],
+                "tier_a_compliant": audit["tier_a_compliant"],
+                "tier_a_violations": audit["tier_a_violations"],
+            },
+        }
 
     @app.get("/v1/knowledge/compiled")
     def compiled_knowledge(

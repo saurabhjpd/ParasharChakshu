@@ -23,10 +23,12 @@ def test_legacy_extractor_filters_ui_labels_and_flags_krutidev() -> None:
     assert "KUNDLI_PRO_DEF:Dictionary" in excluded_keys
     assert "HOREXPRO_LAG1:YogName" in excluded_keys
 
-    # Ensure no UI label table leaked in and KrutiDev rows are flagged explicitly
+    # Ensure no UI label table leaked in and KrutiDev rows are converted cleanly with raw backup
     assert all(r["table"] not in ("CNVT", "Dictionary", "YogName", "Muhu") for r in rules)
     kp_rows = [r for r in rules if r["legacy_source"] == "KUNDLI_PRO_DEF" and r["hi"]]
-    assert kp_rows and all(r["hi_encoding"] == "KRUTIDEV_LEGACY" for r in kp_rows)
+    assert kp_rows and all(r["hi_encoding"] == "UNICODE_CONVERTED_FROM_KRUTIDEV" for r in kp_rows)
+    assert all(any("\u0900" <= ch <= "\u097f" for ch in r["hi"]) for r in kp_rows)
+    assert all(r.get("hi_raw_krutidev") for r in kp_rows)
 
 
 def test_compiled_bundle_is_lossless_and_has_zero_duplicate_ids() -> None:
