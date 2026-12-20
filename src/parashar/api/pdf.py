@@ -37,6 +37,65 @@ _DIGNITY_HI = {
     "NEUTRAL": "सम",
 }
 _PAKSHA_HI = {"SHUKLA": "शुक्ल", "KRISHNA": "कृष्ण"}
+_NODE_HI = {"MEAN": "माध्य राहु", "TRUE": "स्पष्ट राहु"}
+_AVASTHA_HI = {
+    # Baladi
+    "BALA": "बाल",
+    "KUMARA": "कुमार",
+    "YUVA": "युवा",
+    "VRIDDHA": "वृद्ध",
+    "MRITA": "मृत",
+    # Jagradadi
+    "JAGRATA": "जाग्रत",
+    "SWAPNA": "स्वप्न",
+    "SUSHUPTI": "सुषुप्ति",
+    # Deeptadi
+    "DEEPTA": "दीप्त",
+    "SWASTHA": "स्वस्थ",
+    "MUDITA": "मुदित",
+    "PRAMUDITA": "प्रमुदित",
+    "SHANTA": "शान्त",
+    "SHAKTA": "शक्त",
+    "VIKALA": "विकल",
+    "KHALA": "खल",
+    "KOPA": "कोप",
+    "KOPITA": "कोपित",
+    "BHITA": "भीत",
+    "DINA": "दीन",
+    "DUKHA": "दुःख",
+    "DUKHITA": "दुःखित",
+    # Lajjitadi / General
+    "SAMA": "सम",
+    "ADHI": "अधि",
+    "LAJJITA": "लज्जित",
+    "GARVITA": "गर्वित",
+    "KSHUDHITA": "क्षुधित",
+    "TRISHITA": "तृषित",
+    "KSHOBHITA": "क्षोभित",
+    # Shayanadi
+    "SHAYANA": "शयन",
+    "UPAVESANA": "उपवेशन",
+    "UPAVESHANA": "उपवेशन",
+    "NETRAPANI": "नेत्रपाणि",
+    "PRAKASHANA": "प्रकाशन",
+    "GAMANA": "गमन",
+    "AGAMANA": "आगमन",
+    "SABHA": "सभा",
+    "AGAMA": "आगम",
+    "BHOJANA": "भोजन",
+    "NRITYALIPSA": "नृत्यलिप्सा",
+    "KAUTUKA": "कौतुक",
+    "NIDRA": "निद्रा",
+}
+
+
+def _avastha_lbl(val: Any, hi: bool) -> str:
+    raw = str(val or "").strip()
+    if not hi:
+        return raw
+    return _AVASTHA_HI.get(raw.upper(), raw)
+
+
 _BHAVA_HI = {"SRIPATI": "श्रीपति", "EQUAL": "समान", "PLACIDUS": "प्लैसिडस"}
 _AYANAMSA_HI = {
     "LAHIRI": "लाहिड़ी (चित्रापक्ष)",
@@ -159,9 +218,17 @@ def _build_html(
     )
     ay_key = str(cfg.get("ayanamsa", "LAHIRI"))
     bh_key = str(cfg.get("bhava_system", "SRIPATI"))
+    node_key = str(cfg.get("node", "MEAN")).upper()
+    year_days_str = str(cfg.get("dasha_year_days", "365.25"))
+    vers = m.get("versions") or {}
+    eng_ver = str(vers.get("engine", "0.1.0"))
+    ports_ver = str(vers.get("ports", "0.5.0"))
     ay_lbl = _AYANAMSA_HI.get(ay_key, ay_key) if hi else ay_key
     bh_lbl = _BHAVA_HI.get(bh_key, bh_key) if hi else bh_key
-    ay_deg = float(lagna.get("ayanamsa_deg", cfg.get("ayanamsa_deg", 23.72)))
+    node_lbl = _NODE_HI.get(node_key, node_key) if hi else f"{node_key.title()} Node"
+    # Read actual computed ayanamsa_value from manifest config (never hardcoded fallback 23.72).
+    ay_raw = cfg.get("ayanamsa_value", cfg.get("ayanamsa_deg", lagna.get("ayanamsa_deg", 0.0)))
+    ay_deg = float(ay_raw)
 
     css = build_css(
         header_left="पराशर चक्षु · वैदिक कुंडली शोध प्रतिवेदन"
@@ -169,9 +236,9 @@ def _build_html(
         else "PARASHARCHAKSHU · Vedic Horoscope Dossier",
         header_right=f"{subject_name} · {fmt_digits(date_part, dev)} {fmt_digits(time_part[:5], dev)} ({tz_lbl})",
         footer_left=(
-            f"खगोलीय गणना · {ay_lbl} · {bh_lbl} · प्रमाणांक: {fp_short}"
+            f"Skyfield DE440s · इंजन v{eng_ver} (पोर्ट {ports_ver}) · {ay_lbl} {ay_deg:.4f}° · {node_lbl} · {bh_lbl} · वर्ष={year_days_str} · प्रमाणांक: {fp_short}"
             if hi
-            else f"Skyfield DE440s · {ay_lbl} · {bh_lbl} · SHA-256: {fp_short}"
+            else f"Skyfield DE440s · Engine v{eng_ver} (Ports {ports_ver}) · {ay_lbl} {ay_deg:.4f}° · {node_lbl} · {bh_lbl} · Yr={year_days_str}d · SHA-256: {fp_short}"
         ),
         page_word="पृष्ठ " if hi else "Page ",
     )
@@ -218,8 +285,8 @@ def _build_html(
       <div class="kv-cell"><span class="kv-lbl">{"योग / करण" if hi else "Yoga / Karana"}</span><span class="kv-val">{escape(pan["yoga"]["name"][lang])} · {escape(pan["karana"]["name"][lang])}</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"अवकहड़ा (गण/नाड़ी/पाया)" if hi else "Avakhada (Gana/Nadi/Paya)"}</span><span class="kv-val">{escape(ava["gana"][lang])} · {escape(ava["nadi"][lang])} · {escape(ava["paya"][lang])}</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"अयनांश" if hi else "Ayanamsa"}</span><span class="kv-val">{escape(ay_lbl)} ({fmt_digits(f"{ay_deg:.4f}°", dev)})</span></div>
-      <div class="kv-cell"><span class="kv-lbl">{"भाव प्रणाली / गणना" if hi else "Bhava / Engine"}</span><span class="kv-val">{escape(bh_lbl)} · {"आधुनिक खगोल गणना" if hi else "Skyfield DE440s"}</span></div>
-      <div class="kv-cell"><span class="kv-lbl">{"जन्म दशा शेष" if hi else "Birth Dasha Balance"}</span><span class="kv-val">{escape(planet_full(data["dasha"]["birth_lord"], lang))} ({fmt_digits(round(float(data["dasha"]["balance_years"]), 2), dev)} {"वर्ष" if hi else "y"} · {escape(d_mode)})</span></div>
+      <div class="kv-cell"><span class="kv-lbl">{"भाव प्रणाली / गणना / राहु-केतु" if hi else "Bhava / Engine / Node"}</span><span class="kv-val">{escape(bh_lbl)} · {"DE440s" if hi else "Skyfield DE440s"} · {escape(node_lbl)}</span></div>
+      <div class="kv-cell"><span class="kv-lbl">{"जन्म दशा शेष / वर्ष मान" if hi else "Birth Dasha Balance / Yr"}</span><span class="kv-val">{escape(planet_full(data["dasha"]["birth_lord"], lang))} ({fmt_digits(round(float(data["dasha"]["balance_years"]), 2), dev)} {"वर्ष" if hi else "y"} · {escape(d_mode)} · {fmt_digits(year_days_str, dev)}{"दि" if hi else "d"})</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"इष्टकाल (घटी:पल:विघटी)" if hi else "Ishta Kala (G:P:V)"}</span><span class="kv-val">{fmt_digits(ik_str, dev)}</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"भयात् / भभोग / भोग्य" if hi else "Bhayat / Bhabhog / Bhogya"}</span><span class="kv-val">{fmt_digits(bhayat_str, dev)} / {fmt_digits(bhabhog_str, dev)} / {fmt_digits(bhogya_str, dev)}</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"नक्षत्र / तिथि भुक्त %" if hi else "Nakshatra / Tithi Elapsed"}</span><span class="kv-val">{fmt_digits(nak_el_pct, dev)}% / {fmt_digits(tit_el_pct, dev)}%</span></div>
@@ -437,10 +504,15 @@ def _build_html(
     av5 = ext.get("avasthas") or {}
     if av5:
         av5_rows = "".join(
-            f"<tr><td><strong>{escape(planet_abbr(pid, lang))}</strong></td><td>{escape(str(v.get('baladi', '')))}</td><td>{escape(str(v.get('jagradadi', '')))}</td><td>{escape(str(v.get('deeptadi', '')))}</td><td>{escape(str(v.get('lajjitadi', '')))}</td><td>{escape(str(v.get('shayanadi', '')))}</td></tr>"
+            f"<tr><td><strong>{escape(planet_abbr(pid, lang))}</strong></td><td>{escape(_avastha_lbl(v.get('baladi'), hi))}</td><td>{escape(_avastha_lbl(v.get('jagradadi'), hi))}</td><td>{escape(_avastha_lbl(v.get('deeptadi'), hi))}</td><td>{escape(_avastha_lbl(v.get('lajjitadi'), hi))}</td><td>{escape(_avastha_lbl(v.get('shayanadi'), hi))}</td></tr>"
             for pid, v in av5.items()
         )
-        s3_html += f'<h3 class="sub-head">{"पंचविध ग्रह अवस्था (बालादि से शयनादि)" if hi else "5-Fold Planetary Avasthas (incl. Lajjitadi & Shayanadi)"}</h3><table><thead><tr><th>{"ग्रह" if hi else "Body"}</th><th>Baladi</th><th>Jagradadi</th><th>Deeptadi</th><th>Lajjitadi</th><th>Shayanadi</th></tr></thead><tbody>{av5_rows}</tbody></table>'
+        av5_hdr = (
+            "<th>ग्रह</th><th>बालादि</th><th>जाग्रदादि</th><th>दीप्तादि</th><th>लज्जितादि</th><th>शयनादि</th>"
+            if hi
+            else "<th>Body</th><th>Baladi</th><th>Jagradadi</th><th>Deeptadi</th><th>Lajjitadi</th><th>Shayanadi</th>"
+        )
+        s3_html += f'<h3 class="sub-head">{"पंचविध ग्रह अवस्था (बालादि से शयनादि)" if hi else "5-Fold Planetary Avasthas (incl. Lajjitadi & Shayanadi)"}</h3><table><thead><tr>{av5_hdr}</tr></thead><tbody>{av5_rows}</tbody></table>'
 
     up17 = ext.get("upagrahas_17") or {}
     if up17:
@@ -875,7 +947,7 @@ def _build_html(
                 f'<div class="box" style="margin-top:6px;">'
                 f'<h3 class="sub-head">{"ताजिक वर्षफल (" + str(vp_data.get("year", "")) + ")" if hi else "Tajika Varshaphala (" + str(vp_data.get("year", "")) + ")"}</h3>'
                 f'<p style="margin:2px 0;"><strong>Varshesha:</strong> {escape(planet_full(str(vp_data.get("varshesh", "SU")), lang))} · '
-                f"<strong>Muntha:</strong> H{fmt_digits(vp_data.get('muntha_house', 1), dev)} · "
+                f"<strong>{'मुंथा (वर्ष लग्न से):' if hi else 'Muntha (from Varsha Lagna):'}</strong> H{fmt_digits(vp_data.get('muntha_house', 1), dev)} · "
                 f"<strong>Panchavargiya Bala:</strong> {pb_str}</p>"
                 f'<p style="margin:2px 0;font-size:8pt;"><strong>{"प्रमुख ताजिक सहम:" if hi else "Key Tajika Sahams:"}</strong> {sah_str}</p>'
                 f"</div>"
@@ -1007,4 +1079,4 @@ def render_kundali_pdf(
         devanagari_digits=devanagari_digits,
         extended_data=extended_data,
     )
-    return bytes(HTML(string=html).write_pdf())
+    return bytes(HTML(string=html).write_pdf(full_fonts=True, pdf_tags=True))
