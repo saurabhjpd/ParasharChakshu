@@ -124,7 +124,20 @@ def _step_1_blind_predictions(base_url: str, subjects: list[dict[str, Any]], git
             continue
 
         birth = _birth_payload(s, dasha_mode="ANGULAR")
-        k_ang = _post_json(base_url, "/v1/kundali", birth)
+        try:
+            k_ang = _post_json(base_url, "/v1/kundali", birth)
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="ignore")[:300]
+            record = {
+                "frozen_at_utc": datetime.now(UTC).isoformat(),
+                "engine_git_sha": git_sha,
+                "blind_protocol": "BIRTH_DETAILS_ONLY_NO_EVENTS_EXPOSED",
+                "error": f"HTTP {exc.code}: {err_body}",
+                "data": None,
+            }
+            _write_json(fpath, record)
+            out[sid] = record
+            continue
         # Reproducibility probe: identical second call
         k_ang_2 = _post_json(base_url, "/v1/kundali", birth)
         k_bhb = _post_json(base_url, "/v1/kundali", _birth_payload(s, dasha_mode="BHAYAT_BHABHOG"))
@@ -160,6 +173,31 @@ def _step_2_astro_and_panchanga(subjects: list[dict[str, Any]], frozen: dict[str
 
     for s in subjects:
         sid = s["subject_id"]
+        if frozen[sid].get("data") is None:
+            astro_rows.append(
+                {
+                    "subject_id": sid,
+                    "name": s["name"],
+                    "rodden_rating": s["rodden_rating"],
+                    "expected_utc": str(s.get("expected_utc") or ""),
+                    "computed_utc": f"ERROR: {frozen[sid].get('error', '')[:80]}",
+                    "utc_diff_sec": None,
+                    "lagna_sign": None,
+                    "lagna_lon": None,
+                    "sun_lon": None,
+                    "moon_lon": None,
+                    "moon_nakshatra": None,
+                    "moon_pada": None,
+                    "retrograde_planets": "",
+                    "tithi": None,
+                    "yoga": None,
+                    "karana": None,
+                    "sunrise_utc": None,
+                    "sunset_utc": None,
+                    "reproducible": False,
+                }
+            )
+            continue
         k = frozen[sid]["data"]["kundali_angular"]
         repro = bool(frozen[sid]["data"]["reproducible_identical"])
         computed_utc = str(((k.get("manifest") or {}).get("time") or {}).get("utc") or k.get("birth_utc") or "")
@@ -249,6 +287,8 @@ def _step_3_dasha_comparison(
 
     for s in subjects:
         sid = s["subject_id"]
+        if frozen[sid].get("data") is None:
+            continue
         d_ang = frozen[sid]["data"]["kundali_angular"].get("dasha") or {}
         d_bhb = frozen[sid]["data"]["kundali_bhayat_bhabhog"].get("dasha") or {}
         bal_ang_raw = d_ang.get("balance_years")
@@ -297,6 +337,8 @@ def _step_4_birth_time_sensitivity(base_url: str, subjects: list[dict[str, Any]]
     rows: list[dict[str, Any]] = []
     for s in subjects:
         sid = s["subject_id"]
+        if frozen[sid].get("data") is None:
+            continue
         base_k = frozen[sid]["data"]["kundali_angular"]
         base_dt = datetime.fromisoformat(s["birth_local"])
         base_lagna = (base_k.get("lagna") or {}).get("sign")
@@ -355,7 +397,7 @@ def _step_5_blind_evaluation(
         domain_stats.setdefault(dom, {"total_events": 0, "addressed_by_frozen_predict": 0, "random_baseline_hits": 0})
         domain_stats[dom]["total_events"] += 1
 
-        pred = frozen[sid]["data"].get("predict_output") or {}
+        pred = (frozen[sid].get("data") or {}).get("predict_output") or {}
         has_predict_payload = isinstance(pred, dict) and "error" not in pred and bool(pred)
         # Check if domain explicitly appears in any dated window (strict matching, no vague hindsight!)
         addressed = False
