@@ -758,7 +758,7 @@ def create_app(
                     psigns_all, asc_sign, k.birth_utc, planet_longitudes=plons
                 ),
                 "yearly_outlook": compute_10yr_outlook(
-                    k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year, years=10
+                    k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year - 3, years=11
                 ),
                 "confidence": stab_pdf,
                 "subject_meta": {
@@ -1384,12 +1384,16 @@ def create_app(
             asc_sign = int(k.lagna["sign"])
             psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
             ak = ashtakavarga(asc_sign, psigns)
+            cur_yr = datetime.now(UTC).year
             pred["yearly_outlook"] = compute_10yr_outlook(
-                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+                k, engine(), cfg, ak, asc_sign, cur_yr - 3, years=11
             )
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
-            yo0 = pred["yearly_outlook"][0] if pred["yearly_outlook"] else {}
+            yo0 = next(
+                (y for y in pred["yearly_outlook"] if int(y.get("year", 0)) == cur_yr),
+                pred["yearly_outlook"][0] if pred["yearly_outlook"] else {},
+            )
             ju_mh = ((int(yo0.get("ju_sign", moon_sign)) - moon_sign) % 12) + 1
             sa_mh = ((int(yo0.get("sa_sign", moon_sign)) - moon_sign) % 12) + 1
             age_yrs = max(0, datetime.now(UTC).year - req.local.year)
@@ -1446,7 +1450,7 @@ def create_app(
             psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
             ak = ashtakavarga(asc_sign, psigns)
             yearly = compute_10yr_outlook(
-                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
             )
             return build_decision_brief(
                 question=req.question,
@@ -1902,7 +1906,7 @@ def create_app(
         psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
         ak = ashtakavarga(asc_sign, psigns)
         yearly = compute_10yr_outlook(
-            k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year, years=10
+            k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
         )
         return k, pred, stab, yearly, ranked
 

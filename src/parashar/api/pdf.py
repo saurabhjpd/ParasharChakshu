@@ -37,6 +37,20 @@ _DIGNITY_HI = {
     "NEUTRAL": "सम",
 }
 _PAKSHA_HI = {"SHUKLA": "शुक्ल", "KRISHNA": "कृष्ण"}
+_MAITRI_HI = {
+    "ADHI_MITRA": "अधिमित्र",
+    "MITRA": "मित्र",
+    "SAMA": "सम",
+    "SHATRU": "शत्रु",
+    "ADHI_SHATRU": "अधिशत्रु",
+}
+_MAITRI_EN = {
+    "ADHI_MITRA": "A-Fr",
+    "MITRA": "Fr",
+    "SAMA": "Neu",
+    "SHATRU": "En",
+    "ADHI_SHATRU": "A-En",
+}
 _NODE_HI = {"MEAN": "माध्य राहु", "TRUE": "स्पष्ट राहु"}
 _AVASTHA_HI = {
     # Baladi
@@ -493,7 +507,7 @@ def _build_html(
         pm_rows = "".join(
             f"<tr><td><strong>{escape(planet_abbr(g1, lang))}</strong></td>"
             + "".join(
-                f"<td>{escape('—' if g1 == g2 else str(pm_map.get(g1, {}).get(g2, '—'))[:4])}</td>"
+                f"<td>{escape('—' if g1 == g2 else (_MAITRI_HI if hi else _MAITRI_EN).get(str(pm_map.get(g1, {}).get(g2, '—')).upper(), str(pm_map.get(g1, {}).get(g2, '—'))))}</td>"
                 for g2 in g7
             )
             + "</tr>"
@@ -827,15 +841,31 @@ def _build_html(
         )
         s9_10_html += f'<h3 class="sub-head">{"त्रिभागी दशा (80 वर्ष)" if hi else "Tribhagi Dasha (80-Year Cycle)"}</h3><table><thead><tr><th>{"स्वामी" if hi else "Lord"}</th><th>{"वर्ष" if hi else "Years"}</th><th>{"आरंभ" if hi else "Start"}</th><th>{"समाप्ति" if hi else "End"}</th></tr></thead><tbody>{t_trs}</tbody></table>'
 
-    # ── SECTION 11: 10-YEAR YEAR-ON-YEAR DASHA & GOCHARA OUTLOOK ──
+    # ── SECTION 11: YEAR-ON-YEAR DASHA & GOCHARA OUTLOOK (-3y .. +7y) ──
     yr_rows = ext.get("yearly_outlook") or []
+    cur_yr_pdf = datetime.now(UTC).year
+    yr_span = (
+        f"{yr_rows[0]['year']}–{yr_rows[-1]['year']}"
+        if yr_rows
+        else f"{cur_yr_pdf - 3}–{cur_yr_pdf + 7}"
+    )
     y10_trs = []
     for y in yr_rows:
         act = ", ".join(_DOM_HI.get(d, d) if hi else d.title() for d in y["activated_domains"])
         h_lbl = "भाव " if hi else "H"
         bav_lbl = "बिंदु " if hi else "BAV "
+        y_num = int(y["year"])
+        if y_num == cur_yr_pdf:
+            phase = " (वर्तमान)" if hi else " (Current)"
+            tr_style = ' style="background:#fef3c7;"'
+        elif y_num < cur_yr_pdf:
+            phase = " (गत)" if hi else " (Past)"
+            tr_style = ""
+        else:
+            phase = " (आगामी)" if hi else " (Upcoming)"
+            tr_style = ""
         y10_trs.append(
-            f"<tr><td><strong>{fmt_digits(y['year'], dev)}</strong></td>"
+            f"<tr{tr_style}><td><strong>{fmt_digits(y_num, dev)}</strong><span style='font-size:6.8pt;color:#64748b;'>{phase}</span></td>"
             f"<td>{escape(planet_abbr(y['md'], lang))} / {escape(planet_abbr(y['ad'], lang))} / {escape(planet_abbr(y['pd'], lang))}</td>"
             f"<td>{escape(sign_name(y['ju_sign'], lang))} ({h_lbl}{fmt_digits(y['ju_house'], dev)}, {bav_lbl}{fmt_digits(y['ju_bav'], dev)})</td>"
             f"<td>{escape(sign_name(y['sa_sign'], lang))} ({h_lbl}{fmt_digits(y['sa_house'], dev)}, {bav_lbl}{fmt_digits(y['sa_bav'], dev)})</td>"
@@ -843,7 +873,7 @@ def _build_html(
             f"<td>{escape(act)}</td></tr>"
         )
     s11_html = f"""
-    {section_header("खण्ड ११ · १०-वर्षीय फल" if hi else "SECTION 11 · 10-YEAR OUTLOOK", "१०-वर्षीय दशा एवं गोचर वार्षिक विश्लेषण" if hi else "10-Year Dasha & Gochara Year-on-Year Outlook")}
+    {section_header(f"खण्ड ११ · वार्षिक फल ({fmt_digits(yr_span, dev)})" if hi else f"SECTION 11 · YEAR-ON-YEAR ({yr_span})", f"गत ३ वर्ष + आगामी ७ वर्ष वार्षिक विश्लेषण ({fmt_digits(yr_span, dev)})" if hi else f"Year-on-Year Dasha & Gochara Outlook: 3 Yrs Past + 7 Yrs Upcoming ({yr_span})")}
     <div class="note">{"टिप्पणी: यह वार्षिक सारणी वास्तविक विंशोत्तरी दशा, गुरु-शनि गोचर तथा अष्टकवर्ग बिंदु पर आधारित है।" if hi else "Note: Annual table reflects real Vimshottari Dasha, mid-year Jupiter/Saturn Gochara transits, and Ashtakavarga (BAV/SAV) support — not event probabilities."}</div>
     <table><thead><tr>
       <th>{"वर्ष" if hi else "Year"}</th><th>{"महा / अंत / प्रत्य" if hi else "MD / AD / PD"}</th>
