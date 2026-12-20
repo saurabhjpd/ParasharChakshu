@@ -48,10 +48,24 @@ def ashta_koota(
 
     b_vash = vashya(bp.sign, float(bp.deg_in_sign))
     g_vash = vashya(gp.sign, float(gp.deg_in_sign))
-    vashya_pts = 2.0 if b_vash == g_vash else 1.0
+    _vash_pair = {b_vash, g_vash}
+    if b_vash == g_vash:
+        vashya_pts = 2.0
+    elif _vash_pair in ({"Chatushpad", "Nara"}, {"Jalchar", "Nara"}, {"Vanchar", "Nara"}):
+        vashya_pts = 1.0
+    elif _vash_pair in ({"Chatushpad", "Jalchar"}, {"Vanchar", "Jalchar"}, {"Keet", "Jalchar"}):
+        vashya_pts = 0.5
+    elif "Vanchar" in _vash_pair or "Keet" in _vash_pair:
+        vashya_pts = 0.0
+    else:
+        vashya_pts = 1.0
 
-    tara_diff = (gp.nakshatra - bp.nakshatra) % 9
-    tara_pts = 3.0 if tara_diff in (1, 3, 5, 7, 8) else 1.5
+    # Classical bidirectional Tara koota (1-indexed mod 9; good = 2, 4, 6, 8, 0)
+    tara_bg = ((gp.nakshatra - bp.nakshatra) % 27 + 1) % 9
+    tara_gb = ((bp.nakshatra - gp.nakshatra) % 27 + 1) % 9
+    good_bg = tara_bg in (2, 4, 6, 8, 0)
+    good_gb = tara_gb in (2, 4, 6, 8, 0)
+    tara_pts = (1.5 if good_bg else 0.0) + (1.5 if good_gb else 0.0)
 
     b_yoni, g_yoni = YONI[bp.nakshatra - 1], YONI[gp.nakshatra - 1]
     yoni_pts = float(YONI_MATRIX_14X14[YONI_ANIMALS.index(b_yoni)][YONI_ANIMALS.index(g_yoni)])
@@ -151,7 +165,10 @@ def dasha_koota(bride_moon_lon: float, groom_moon_lon: float) -> dict[str, Any]:
         or GANA[gp.nakshatra - 1] == "Deva",
         "mahendra": dist_nak in (4, 7, 10, 13, 16, 19, 22, 25),
         "stree_deergha": dist_nak > 13,
-        "yoni": YONI[bp.nakshatra - 1] == YONI[gp.nakshatra - 1] or True,
+        "yoni": YONI_MATRIX_14X14[YONI_ANIMALS.index(YONI[bp.nakshatra - 1])][
+            YONI_ANIMALS.index(YONI[gp.nakshatra - 1])
+        ]
+        >= 2,
         "rashi": dist_sign not in (2, 6, 8, 12),
         "rashyadhipati": SIGN_LORD[bp.sign - 1] == SIGN_LORD[gp.sign - 1] or dist_sign in (1, 5, 9),
         "vashya": vashya(bp.sign, float(bp.deg_in_sign)) == vashya(gp.sign, float(gp.deg_in_sign)),

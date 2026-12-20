@@ -5,8 +5,9 @@ services:
     ports:
       - "127.0.0.1:8020:8000"
     volumes:
-      - ./src:/app/src
       - ./data:/app/data
     environment:
       - PARASHAR_EPHEMERIS_KERNEL=/app/data/de440s.bsp
+      - PARASHAR_REQUIRE_SIGNED_AUTH=${PARASHAR_REQUIRE_SIGNED_AUTH:-true}
+      - PARASHAR_AUTH_SECRET=${PARASHAR_AUTH_SECRET:?Set PARASHAR_AUTH_SECRET in host environment}
     restart: unless-stopped

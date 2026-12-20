@@ -324,11 +324,17 @@ class SkyfieldEphemeris:
         dpsi_deps = nutationlib.iau2000b_radians(t)
         eps = math.radians(float(nutationlib.mean_obliquity(t.tdb)) / 3600.0) + float(dpsi_deps[1])
         phi = math.radians(lat)
-        lam = math.degrees(
-            math.atan2(
-                math.cos(ramc), -(math.sin(ramc) * math.cos(eps) + math.tan(phi) * math.sin(eps))
-            )
+        lam_rad = math.atan2(
+            math.cos(ramc), -(math.sin(ramc) * math.cos(eps) + math.tan(phi) * math.sin(eps))
         )
+        # Ensure eastern horizon intersection (dot product with East vector (-sin(ramc), cos(ramc), 0) > 0),
+        # fixing the 180-deg flip at polar latitudes (review finding A-1).
+        east_dot = -math.sin(ramc) * math.cos(lam_rad) + math.cos(ramc) * math.sin(
+            lam_rad
+        ) * math.cos(eps)
+        if east_dot < 0.0:
+            lam_rad += math.pi
+        lam = math.degrees(lam_rad) % 360.0
         return (lam - self._ayanamsa_at(t, config)) % 360.0
 
     def midheaven(self, jd_ut: float, lon_east: float, config: EphemerisConfig) -> float:

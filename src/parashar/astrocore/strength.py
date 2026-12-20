@@ -219,39 +219,149 @@ def ashtakavarga(asc_sign: int, planet_signs: dict[str, int]) -> dict[str, Any]:
     return {"bav": bav, "sav": sav, "total_sav": sum(sav)}
 
 
+_EXALT_DEG = {
+    "SU": 10.0,  # Aries 10
+    "MO": 33.0,  # Taurus 3
+    "MA": 298.0,  # Capricorn 28
+    "ME": 165.0,  # Virgo 15
+    "JU": 95.0,  # Cancer 5
+    "VE": 357.0,  # Pisces 27
+    "SA": 200.0,  # Libra 20
+}
+
+
+def _drik_aspect_virupas(aspecting: str, angle: float) -> float:
+    """Classical Parashari Drishti (BPHS Ch. 26) in Virupas (0..60) for angular separation 0..360."""
+    a = angle % 360.0
+    if a < 30.0 or a > 300.0:
+        return 0.0
+    if a < 60.0:
+        val = (a - 30.0) / 2.0
+    elif a < 90.0:
+        val = 15.0 + (a - 60.0)
+    elif a < 120.0:
+        val = 45.0 - (a - 90.0) / 2.0
+    elif a < 150.0:
+        val = 30.0 - (a - 120.0)
+    elif a < 180.0:
+        val = (a - 150.0) * 2.0
+    else:
+        val = (300.0 - a) / 2.0
+    # Special full aspects (60 virupas)
+    if aspecting == "MA" and (90.0 <= a <= 120.0 or 210.0 <= a <= 240.0):
+        val = max(val, 45.0 if (a < 100.0 or a > 230.0) else 60.0)
+    elif aspecting == "JU" and (120.0 <= a <= 150.0 or 240.0 <= a <= 270.0):
+        val = max(val, 45.0 if (a < 130.0 or a > 260.0) else 60.0)
+    elif aspecting == "SA" and (60.0 <= a <= 90.0 or 270.0 <= a <= 300.0):
+        val = max(val, 45.0 if (a < 70.0 or a > 290.0) else 60.0)
+    return max(0.0, min(60.0, val))
+
+
 def shadbala_summary(
     planets: list[dict[str, Any]],
     asc_sign: int,
 ) -> dict[str, dict[str, Any]]:
-    """Compute 6-fold Shadbala summary in Virupas and Rupas (FR-906)."""
+    """Compute classical 6-fold Shadbala (BPHS Ch. 27) in Virupas and Rupas (FR-906)."""
     pmap = {p["id"]: p for p in planets if p["id"] in GRAHAS_7}
+    sun_lon = float(pmap["SU"]["longitude"]) if "SU" in pmap else 0.0
+    moon_lon = float(pmap["MO"]["longitude"]) if "MO" in pmap else 0.0
+    paksha_deg = abs(((moon_lon - sun_lon + 180.0) % 360.0) - 180.0)
+    benefics = {"JU", "VE", "MO"} if paksha_deg > 72.0 else {"JU", "VE"}
+
     out: dict[str, dict[str, Any]] = {}
     for pid in GRAHAS_7:
         p = pmap[pid]
-        dig_score = {
-            "EXALTED": 60.0,
+        lon = float(p["longitude"])
+        sign = int(p["sign"])
+        deg = lon % 30.0
+
+        # 1. Sthana Bala = Uchcha + Saptavargaja (dignity proxy) + Ojayugma + Kendradi + Drekkana
+        debil_deg = (_EXALT_DEG[pid] + 180.0) % 360.0
+        arc_from_debil = abs(((lon - debil_deg + 180.0) % 360.0) - 180.0)
+        uchcha = round(arc_from_debil / 3.0, 2)  # 0..60 virupas
+
+        dig_v = {
+            "EXALTED": 45.0,
             "MOOLATRIKONA": 45.0,
             "OWN": 30.0,
-            "DEBILITATED": 5.0,
-        }.get(p["dignity"] or "", 20.0)
-        sthana = dig_score + (30.0 if p["vargottama"] else 0.0) + 30.0
-
+            "DEBILITATED": 2.0,
+        }.get(p["dignity"] or "", 15.0)
+        saptavargaja = dig_v * 2.5 + (30.0 if p.get("vargottama") else 0.0)
+        is_odd_sign = sign % 2 == 1
+        ojayugma = (
+            15.0
+            if (pid in ("MO", "VE") and not is_odd_sign)
+            or (pid not in ("MO", "VE") and is_odd_sign)
+            else 0.0
+        )
         h = int(p["house_whole"])
-        best_h = _DIG_BEST_HOUSE[pid]
-        dist_from_best = min((h - best_h) % 12, (best_h - h) % 12)
-        dig = max(0.0, 60.0 - dist_from_best * 10.0)
+        kendradi = 60.0 if h in (1, 4, 7, 10) else (30.0 if h in (2, 5, 8, 11) else 15.0)
+        drek_part = int(deg // 10.0)
+        drekkana = (
+            15.0
+            if (
+                (pid in ("SU", "MA", "JU") and drek_part == 0)
+                or (pid in ("MO", "VE") and drek_part == 1)
+                or (pid in ("ME", "SA") and drek_part == 2)
+            )
+            else 0.0
+        )
+        sthana = round(uchcha + saptavargaja + ojayugma + kendradi + drekkana, 2)
 
-        cheshta = 60.0 if p["retrograde"] else 30.0
-        kala = 45.0 if pid in ("SU", "JU", "VE") else 35.0
+        # 2. Dig Bala: continuous house arc from weakest house (0..60 virupas)
+        best_h = _DIG_BEST_HOUSE[pid]
+        weakest_h = ((best_h + 5) % 12) + 1
+        dist_from_weak = min((h - weakest_h) % 12, (weakest_h - h) % 12)
+        dig = round(dist_from_weak * 10.0, 2)
+
+        # 3. Kala Bala: Paksha Bala + diurnal/nocturnal bonus (BPHS Ch. 27)
+        paksha_raw = paksha_deg / 3.0  # 0..60 virupas
+        if pid in ("JU", "VE", "MO"):
+            paksha_bala = paksha_raw
+        elif pid == "ME":
+            paksha_bala = paksha_raw
+        else:
+            paksha_bala = 60.0 - paksha_raw
+        diurnal_bonus = 30.0 if pid in ("SU", "JU", "VE") else (30.0 if pid == "ME" else 15.0)
+        kala = round(paksha_bala + diurnal_bonus, 2)
+
+        # 4. Chesta Bala: luminaries use Ayana/Paksha; tara-grahas use motion state
+        if pid == "SU":
+            cheshta = uchcha
+        elif pid == "MO":
+            cheshta = round(paksha_raw, 2)
+        else:
+            cheshta = 60.0 if p.get("retrograde") else 30.0
+
+        # 5. Naisargika Bala (exact BPHS constant)
         naisargika = _NAISARGIKA_BALA[pid]
-        drik = 20.0
+
+        # 6. Drik Bala: net benefic minus malefic Parashari Drishti / 4
+        drik_sum = 0.0
+        for other_id in GRAHAS_7:
+            if other_id == pid:
+                continue
+            other_lon = float(pmap[other_id]["longitude"])
+            sep = (lon - other_lon) % 360.0
+            asp = _drik_aspect_virupas(other_id, sep)
+            drik_sum += (asp / 4.0) if other_id in benefics else -(asp / 4.0)
+        drik = round(drik_sum, 2)
+
         total_virupas = round(sthana + dig + kala + cheshta + naisargika + drik, 2)
         rupas = round(total_virupas / 60.0, 2)
         req = _REQUIRED_SHADBALA_RUPAS[pid]
-        ishta = round((sthana + cheshta) / 2.0, 2)
-        kashta = round(max(0.0, 60.0 - ishta), 2)
+        # Classical Ishta / Kashta Phala = sqrt(Uchcha * Chesta) and sqrt((60-Uchcha) * (60-Chesta))
+        ishta = round((max(0.0, uchcha) * max(0.0, cheshta)) ** 0.5, 2)
+        kashta = round((max(0.0, 60.0 - uchcha) * max(0.0, 60.0 - cheshta)) ** 0.5, 2)
         out[pid] = {
             "sthana": sthana,
+            "sthana_components": {
+                "uchcha": uchcha,
+                "saptavargaja": round(saptavargaja, 2),
+                "ojayugma": ojayugma,
+                "kendradi": kendradi,
+                "drekkana": drekkana,
+            },
             "dig": dig,
             "kala": kala,
             "cheshta": cheshta,
@@ -263,6 +373,7 @@ def shadbala_summary(
             "strong": rupas >= req,
             "ishta_phala": ishta,
             "kashta_phala": kashta,
+            "validation_status": "CLASSICAL_PARTIAL_PENDING_PYJHORA_ORACLE",
         }
     return out
 

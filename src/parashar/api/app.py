@@ -145,7 +145,6 @@ from parashar.knowledge.specialist_engine import (
     check_excluded_domain,
     evaluate_connective_for_chart,
     load_connective_rules,
-    load_legacy_imported_corpus,
     load_specialist_bank,
     validate_connective_graph,
 )
@@ -368,9 +367,32 @@ def create_app(
     async def _rate_limit_and_log(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
-        # NFR-413: sliding-window rate limit per client IP
+        # S-3: enforce actor authentication on private library & research routes
+        path = request.url.path
+        if path.startswith(("/v1/library/kundalis", "/v1/library/reports", "/v1/research/")):
+            try:
+                resolve_actor(
+                    authorization=request.headers.get("Authorization"),
+                    x_actor_id=request.headers.get("X-Actor-Id"),
+                    x_actor_role=request.headers.get("X-Actor-Role"),
+                )
+            except AuthError as exc:
+                return JSONResponse(
+                    status_code=401,
+                    content={"detail": {"code": "UNAUTHORIZED", "message": str(exc)}},
+                )
+
+        # NFR-413 / S-7: sliding-window rate limit keyed on real client IP (bounded dict)
         if rate_limit_rpm > 0:
-            client = request.client.host if request.client else "local"
+            xff = request.headers.get("X-Forwarded-For", "").strip()
+            real_ip = request.headers.get("X-Real-IP", "").strip()
+            client = (
+                xff.split(",", 1)[0].strip()
+                if xff
+                else (real_ip or (request.client.host if request.client else "local"))
+            )
+            if len(hits) > 10000 and client not in hits:
+                hits.pop(next(iter(hits)))
             now = time.monotonic()
             q = hits[client]
             while q and now - q[0] > 60.0:
@@ -388,6 +410,19 @@ def create_app(
         resp = await call_next(request)
         ms = round((time.monotonic() - t0) * 1000.0, 2)
         resp.headers["X-Request-Id"] = req_id
+        # S-6: baseline HTTP security headers
+        resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+        resp.headers.setdefault("X-Frame-Options", "DENY")
+        resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        resp.headers.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
+        resp.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self' 'unsafe-inline'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com data:; "
+            "img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'",
+        )
         logger.info(
             "%s %s -> %d (%.2f ms) [%s]",
             request.method,
@@ -1464,7 +1499,14 @@ def create_app(
         q: str | None = Query(default=None),
         limit: int = Query(default=50, ge=1, le=500),
     ) -> dict[str, Any]:
-        return load_legacy_imported_corpus(source=source, table=table, q=q, limit=limit)
+        # L-1: Disabled pending legal/IP review of legacy imported corpus.
+        raise HTTPException(
+            410,
+            {
+                "code": "LEGACY_CORPUS_DISABLED",
+                "message": "Endpoint disabled pending legal/IP review (L-1).",
+            },
+        )
 
     @app.get("/v1/places")
     def places(

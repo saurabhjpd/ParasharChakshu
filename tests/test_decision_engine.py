@@ -1,6 +1,6 @@
-import re
-
 """Tests for Wave 1 P0: Question-Based Decision Engine & 10-Year Personal Timeline."""
+
+import re
 
 from fastapi.testclient import TestClient
 

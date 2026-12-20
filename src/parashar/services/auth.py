@@ -7,14 +7,26 @@ import hashlib
 import hmac
 import json
 import os
+import secrets
+
+# Per-process random fallback used ONLY in non-strict dev/test mode when
+# PARASHAR_AUTH_SECRET is not set. Never predictable across processes.
+_EPHEMERAL_DEV_SECRET = secrets.token_hex(32)
 
 
 class AuthError(PermissionError):
     """Raised when actor authentication fails or is missing in strict mode."""
 
 
-def _secret(override: str | None = None) -> str:
-    return override or os.environ.get("PARASHAR_AUTH_SECRET") or "parashar-dev-ephemeral-secret"
+def _secret(override: str | None = None, *, require_configured: bool = False) -> str:
+    if override:
+        return override
+    env = os.environ.get("PARASHAR_AUTH_SECRET", "").strip()
+    if env:
+        return env
+    if require_configured:
+        raise AuthError("PARASHAR_AUTH_SECRET must be configured when signed auth is required")
+    return _EPHEMERAL_DEV_SECRET
 
 
 def issue_actor_token(actor_id: str, actor_role: str, secret: str | None = None) -> str:
@@ -27,13 +39,17 @@ def issue_actor_token(actor_id: str, actor_role: str, secret: str | None = None)
     return f"{b64}.{sig}"
 
 
-def verify_actor_token(token: str, secret: str | None = None) -> tuple[str, str]:
+def verify_actor_token(
+    token: str, secret: str | None = None, *, require_configured: bool = False
+) -> tuple[str, str]:
     """Verify signed HMAC-SHA256 bearer token and return (actor_id, actor_role)."""
     if "." not in token:
         raise AuthError("Malformed bearer token")
     b64, sig = token.split(".", 1)
     expected = hmac.new(
-        _secret(secret).encode("utf-8"), b64.encode("ascii"), hashlib.sha256
+        _secret(secret, require_configured=require_configured).encode("utf-8"),
+        b64.encode("ascii"),
+        hashlib.sha256,
     ).hexdigest()
     if not hmac.compare_digest(sig, expected):
         raise AuthError("Invalid token signature")
@@ -62,7 +78,7 @@ def resolve_actor(
     )
     if authorization and authorization.lower().startswith("bearer "):
         tok = authorization[7:].strip()
-        return verify_actor_token(tok, secret=secret)
+        return verify_actor_token(tok, secret=secret, require_configured=strict)
     if strict:
         raise AuthError("Signed Bearer token required")
     aid = (x_actor_id or "default").strip() or "default"

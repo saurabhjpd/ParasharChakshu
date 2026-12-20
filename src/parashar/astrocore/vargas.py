@@ -72,7 +72,7 @@ def varga_sign(longitude: float, division: int) -> int:
         return (start + part) % 12 + 1
     if division == 8:  # Ashtamsha: movable=0, fixed=8, dual=4
         part = min(7, int(deg // 3.75))
-        start = (sign_idx % 3) * 4
+        start = (0, 8, 4)[sign_idx % 3]
         return (start + part) % 12 + 1
     if division == 9:
         return navamsa_sign(longitude)

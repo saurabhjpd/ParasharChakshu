@@ -130,31 +130,49 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
                 }
             )
 
-    # 7. Neecha Bhanga Raja Yoga
+    # 7. Neecha Bhanga Raja Yoga (classical BPHS cancellation conditions)
     for pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA"):
         p = pmap[pid]
         if p["dignity"] == "DEBILITATED":
             disp = SIGN_LORD[p["sign"] - 1]
             ex_lord = SIGN_LORD[_EXALT_SIGN[pid] - 1]
-            for helper in (disp, ex_lord):
+            reasons: list[str] = []
+            helpers: list[str] = []
+            p_kendra = p["house_whole"] in (1, 4, 7, 10) or whole_sign_house(
+                p["sign"], pmap["MO"]["sign"]
+            ) in (1, 4, 7, 10)
+            for label, helper in (("DISPOSITOR", disp), ("EXALTATION_LORD", ex_lord)):
+                if helper == pid:
+                    continue
                 h_asc = pmap[helper]["house_whole"]
                 h_mo = whole_sign_house(pmap[helper]["sign"], pmap["MO"]["sign"])
-                if (
-                    (
-                        p["house_whole"] in (1, 4, 7, 10)
-                        or whole_sign_house(p["sign"], pmap["MO"]["sign"]) in (1, 4, 7, 10)
-                    )
-                    or h_asc in (1, 4, 7, 10)
-                    or h_mo in (1, 4, 7, 10)
-                ):
-                    yogas.append(
-                        {
-                            "id": f"NEECHA_BHANGA_{pid}",
-                            "name": {"en": "Neecha Bhanga Raja Yoga", "hi": "नीचभंग राज योग"},
-                            "planets": [pid, helper],
-                        }
-                    )
-                    break
+                if h_asc in (1, 4, 7, 10) or h_mo in (1, 4, 7, 10):
+                    reasons.append(f"{label}_IN_KENDRA")
+                    helpers.append(helper)
+            # Mutual exchange with dispositor
+            if disp != pid and _exchange(pmap, pid, disp):
+                reasons.append("DISPOSITOR_EXCHANGE")
+                helpers.append(disp)
+            # Dispositor aspects debilitated planet (7th aspect)
+            if disp != pid and whole_sign_house(int(p["sign"]), int(pmap[disp]["sign"])) == 7:
+                reasons.append("DISPOSITOR_ASPECT")
+                helpers.append(disp)
+            # Exalted in Navamsa (D9)
+            if navamsa_sign(float(p["longitude"])) == _EXALT_SIGN[pid]:
+                reasons.append("EXALTED_IN_D9")
+            # Planet itself in kendra from Lagna/Moon when a non-self helper is present
+            if p_kendra and disp != pid and not reasons:
+                reasons.append("DEBILITATED_IN_KENDRA")
+            if reasons:
+                unique_helpers = list(dict.fromkeys([pid, *helpers]))
+                yogas.append(
+                    {
+                        "id": f"NEECHA_BHANGA_{pid}",
+                        "name": {"en": "Neecha Bhanga Raja Yoga", "hi": "नीचभंग राज योग"},
+                        "planets": unique_helpers,
+                        "cancellation_reasons": list(dict.fromkeys(reasons)),
+                    }
+                )
 
     # 8. Parivartana Yoga (mutual sign exchange)
     g7 = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
@@ -364,9 +382,9 @@ def jaimini_summary(planets: list[dict[str, Any]], asc_sign: int) -> dict[str, A
         lord_sign = int(pmap[lord]["sign"])
         dist = (lord_sign - house_sign) % 12
         pada = (lord_sign + dist - 1) % 12 + 1
-        # Jaimini exception: if pada falls in 1st or 7th from house_sign, shift +10 signs
+        # Jaimini exception: if pada falls in 1st or 7th from house_sign, shift to the 10th sign
         if pada == house_sign or pada == (house_sign + 5) % 12 + 1:
-            pada = (pada + 9) % 12 + 1
+            pada = (pada + 8) % 12 + 1
         return pada
 
     return {

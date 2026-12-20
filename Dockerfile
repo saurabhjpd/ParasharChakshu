@@ -15,8 +15,8 @@ RUN apt-get update -qq && \
 COPY pyproject.toml ./
 COPY src ./src
 
-RUN pip install --no-cache-dir -e ".[api]" watchfiles weasyprint
+RUN pip install --no-cache-dir -e ".[api]" weasyprint
 
 EXPOSE 8000
 
-CMD ["uvicorn", "--factory", "parashar.api.app:create_app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "/app/src"]
+CMD ["uvicorn", "--factory", "parashar.api.app:create_app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]

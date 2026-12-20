@@ -20,10 +20,10 @@ UI_HTML = """<!doctype html>
       --muted: #64748B;
       --border: #E2E8F0;
       --border-strong: #CBD5E1;
-      --accent: #C58B28;
-      --accent-hover: #B07A20;
-      --accent-soft: rgba(197, 139, 40, 0.10);
-      --accent-border: rgba(197, 139, 40, 0.35);
+      --accent: #8F5D0A;
+      --accent-hover: #734A08;
+      --accent-soft: rgba(143, 93, 10, 0.10);
+      --accent-border: rgba(143, 93, 10, 0.45);
       --ok: #15803D;
       --ok-bg: #DCFCE7;
       --warn: #B45309;
@@ -39,7 +39,7 @@ UI_HTML = """<!doctype html>
     }
 
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
+    html, body { height: 100%; overflow-x: clip; }
     body {
       margin: 0;
       font-family: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
@@ -245,8 +245,8 @@ UI_HTML = """<!doctype html>
       .workspace.hide-left,
       .workspace.hide-right,
       .workspace.hide-left.hide-right { grid-template-columns: 1fr; padding: 8px; gap: 12px; }
-      .left-pane { order: 1; }
-      .center-pane { order: 0; padding: 12px; }
+      .left-pane { order: 0; }
+      .center-pane { order: 1; padding: 12px; }
       .right-pane { order: 2; }
       .canvas-stage { padding: 8px; }
       .svg-box { padding: 8px; max-width: 100%; }
@@ -1294,12 +1294,16 @@ function payload() {
   };
 }
 
+let _PLACE_UNCONFIRMED = false;
+let _PLACE_TIMER = null;
+
 function validateForm() {
   const localVal = document.getElementById("local").value;
   const lat = parseFloat(document.getElementById("lat").value);
   const lon = parseFloat(document.getElementById("lon").value);
   const zone = document.getElementById("zone").value.trim();
   if (!localVal) return LANG === "hi" ? "कृपया जन्म तिथि और समय दर्ज करें।" : "Please enter birth date and time.";
+  if (_PLACE_UNCONFIRMED) return LANG === "hi" ? "कृपया सूची में से जन्म स्थान चुनें ताकि सही अक्षांश/देशांतर उपयोग हों।" : "Please pick a location from the dropdown list so coordinates match your typed place.";
   if (isNaN(lat) || lat < -90 || lat > 90) return LANG === "hi" ? "अक्षांश -90 से 90 के बीच होना चाहिए।" : "Latitude must be between -90 and 90.";
   if (isNaN(lon) || lon < -180 || lon > 180) return LANG === "hi" ? "देशांतर -180 से 180 के बीच होना चाहिए।" : "Longitude must be between -180 and 180.";
   if (!zone) return LANG === "hi" ? "कृपया समय क्षेत्र (IANA) दर्ज करें।" : "Please enter a valid IANA timezone.";
@@ -1307,20 +1311,25 @@ function validateForm() {
 }
 
 async function searchPlaces(q) {
+  _PLACE_UNCONFIRMED = true;
   const box = document.getElementById("place-list");
+  if (_PLACE_TIMER) clearTimeout(_PLACE_TIMER);
   if (!q || q.length < 2) { box.style.display = "none"; return; }
-  const res = await fetch("/v1/places?q=" + encodeURIComponent(q));
-  if (!res.ok) { box.style.display = "none"; return; }
-  PLACES_CACHE = await res.json();
-  box.innerHTML = PLACES_CACHE.map((p, i) =>
-    `<div class="place-item" role="option" tabindex="0" onclick="pickPlace(${i})" onkeydown="if(event.key==='Enter')pickPlace(${i})">${esc(p.name)}, ${esc(p.region)} (${esc(p.country)})</div>`
-  ).join("");
-  box.style.display = PLACES_CACHE.length ? "block" : "none";
+  _PLACE_TIMER = setTimeout(async () => {
+    const res = await fetch("/v1/places?q=" + encodeURIComponent(q));
+    if (!res.ok) { box.style.display = "none"; return; }
+    PLACES_CACHE = await res.json();
+    box.innerHTML = PLACES_CACHE.map((p, i) =>
+      `<div class="place-item" role="option" tabindex="0" onclick="pickPlace(${i})" onkeydown="if(event.key==='Enter')pickPlace(${i})">${esc(p.name)}, ${esc(p.region)} (${esc(p.country)})</div>`
+    ).join("");
+    box.style.display = PLACES_CACHE.length ? "block" : "none";
+  }, 250);
 }
 
 function pickPlace(idx) {
   const p = PLACES_CACHE[idx];
   if (!p) return;
+  _PLACE_UNCONFIRMED = false;
   document.getElementById("place-q").value = `${p.name}, ${p.country}`;
   document.getElementById("place-name").value = `${p.name}, ${p.country}`;
   document.getElementById("lat").value = p.latitude;

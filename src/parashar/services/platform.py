@@ -122,7 +122,7 @@ class PlatformService:
 
     @staticmethod
     def _check_access(owner: str, assigned: str, actor_id: str, actor_role: str) -> None:
-        if actor_role.upper() == "ADMIN" or actor_id == "default":
+        if actor_role.upper() == "ADMIN":
             return
         if actor_id not in (owner, assigned):
             raise AccessDeniedError(
@@ -209,7 +209,7 @@ class PlatformService:
                     "SELECT * FROM clients WHERE archived = 0 ORDER BY updated_at DESC"
                 ).fetchall()
             ]
-        if actor_role.upper() == "ADMIN" or actor_id == "default":
+        if actor_role.upper() == "ADMIN":
             return rows
         return [r for r in rows if actor_id in (r["created_by"], r["assigned_astrologer"])]
 
@@ -354,7 +354,7 @@ class PlatformService:
         sql += " ORDER BY updated_at DESC"
         with self._conn() as con:
             rows = [self._row_to_consultation(r) for r in con.execute(sql, params).fetchall()]
-        if actor_role.upper() == "ADMIN" or actor_id == "default":
+        if actor_role.upper() == "ADMIN":
             return rows
         return [r for r in rows if r["created_by"] == actor_id]
 

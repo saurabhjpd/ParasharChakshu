@@ -88,12 +88,50 @@ def special_lagnas(
     }
 
 
+_EXALT_SIGN = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7, "RA": 2, "KE": 8}
+_DEBIL_SIGN = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1, "RA": 8, "KE": 2}
+_OWN_SIGNS = {
+    "SU": {5},
+    "MO": {4},
+    "MA": {1, 8},
+    "ME": {3, 6},
+    "JU": {9, 12},
+    "VE": {2, 7},
+    "SA": {10, 11},
+    "RA": {11},
+    "KE": {8},
+}
+
+
+def _stronger_dual_lord(sign: int, a: str, b: str, planet_signs: dict[str, int]) -> str:
+    """Select stronger co-lord for Scorpio (MA/KE) or Aquarius (SA/RA) per KN Rao Chara rules."""
+    sa, sb = planet_signs.get(a, 1), planet_signs.get(b, 1)
+    # 1. If one lord sits in the sign itself and the other doesn't, pick the OTHER lord
+    if sa == sign and sb != sign:
+        return b
+    if sb == sign and sa != sign:
+        return a
+    # 2. More planets conjoined with the lord wins
+    cnt_a = sum(1 for p, s in planet_signs.items() if p != a and s == sa)
+    cnt_b = sum(1 for p, s in planet_signs.items() if p != b and s == sb)
+    if cnt_a != cnt_b:
+        return a if cnt_a > cnt_b else b
+    # 3. Exaltation / own sign strength
+    dig_a = 2 if sa == _EXALT_SIGN.get(a) else (1 if sa in _OWN_SIGNS.get(a, set()) else 0)
+    dig_b = 2 if sb == _EXALT_SIGN.get(b) else (1 if sb in _OWN_SIGNS.get(b, set()) else 0)
+    if dig_a != dig_b:
+        return a if dig_a > dig_b else b
+    return a
+
+
 def chara_dasha(
     planet_signs: dict[str, int],
     asc_sign: int,
     birth_utc: datetime,
+    *,
+    cycles: int = 1,
 ) -> list[dict[str, Any]]:
-    """Jaimini Chara Dasha 12-sign cycle (FR-1001)."""
+    """Jaimini Chara Dasha (KN Rao school) with dual-lord strength, +/-1 yr exalt/debil, and 2nd cycle (FR-1001)."""
     # Direction: Savya (direct) if 9th sign from Lagna is odd-footed (1,2,3,7,8,9), else Apasavya (reverse)
     ninth = (asc_sign + 7) % 12 + 1
     direct = ninth in (1, 2, 3, 7, 8, 9)
@@ -101,39 +139,48 @@ def chara_dasha(
 
     def lord_of(s: int) -> str:
         if s == 8:
-            # Stronger of MA / KE
-            return (
-                "KE" if planet_signs.get("KE", 1) != s and planet_signs.get("MA", 1) == s else "MA"
-            )
+            return _stronger_dual_lord(8, "MA", "KE", planet_signs)
         if s == 11:
-            return (
-                "RA" if planet_signs.get("RA", 1) != s and planet_signs.get("SA", 1) == s else "SA"
-            )
+            return _stronger_dual_lord(11, "SA", "RA", planet_signs)
         return SIGN_LORD[s - 1]
 
     periods: list[dict[str, Any]] = []
     cur = birth_utc
-    for i in range(12):
-        sign = ((asc_sign - 1 + i * step) % 12) + 1
-        lord = lord_of(sign)
-        lsign = planet_signs[lord]
-        # Count houses from sign to lord (direct for odd-footed, reverse for even-footed)
-        if sign in (1, 2, 3, 7, 8, 9):
-            dist = (lsign - sign) % 12
-        else:
-            dist = (sign - lsign) % 12
-        years = 12 if dist == 0 else dist
-        end = cur + timedelta(days=years * 365.25)
-        periods.append(
-            {
-                "sign": sign,
-                "lord": lord,
-                "years": years,
-                "start": cur.isoformat(),
-                "end": end.isoformat(),
-            }
-        )
-        cur = end
+    for cycle in range(max(1, cycles)):
+        for i in range(12):
+            sign = ((asc_sign - 1 + i * step) % 12) + 1
+            lord = lord_of(sign)
+            lsign = planet_signs[lord]
+            # Count houses from sign to lord (direct for odd-footed, reverse for even-footed)
+            if sign in (1, 2, 3, 7, 8, 9):
+                dist = (lsign - sign) % 12
+            else:
+                dist = (sign - lsign) % 12
+            base_years = 12 if dist == 0 else dist
+            # Exalted +1 yr, debilitated -1 yr (when lord is not in its own sign)
+            adj = 0
+            if lsign != sign:
+                if lsign == _EXALT_SIGN.get(lord):
+                    adj = 1
+                elif lsign == _DEBIL_SIGN.get(lord):
+                    adj = -1
+            if cycle == 0:
+                years = max(1, min(12, base_years + adj))
+            else:
+                # 2nd cycle = 12 - first cycle years (minimum 1)
+                years = max(1, 12 - base_years)
+            end = cur + timedelta(days=years * 365.25)
+            periods.append(
+                {
+                    "sign": sign,
+                    "lord": lord,
+                    "years": years,
+                    "cycle": cycle + 1,
+                    "start": cur.isoformat(),
+                    "end": end.isoformat(),
+                }
+            )
+            cur = end
     return periods
 
 

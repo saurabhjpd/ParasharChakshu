@@ -208,33 +208,33 @@ _ASHTOTTARI_NAK_MAP = (
     0,  # Ashwini..Rohini -> SU(6) wait: Ardra(5)..Ashlesha(8)=SU, Magha..Hasta=MO, etc.
 )
 _ASHTOTTARI_LORDS_27 = (
-    "RA",
-    "VE",
-    "VE",
-    "VE",  # 1-4: Ashwini..Rohini
-    "SU",
-    "SU",
-    "SU",
-    "SU",  # 5-8: Mrigashira..Ashlesha (starts Ardra=SU)
-    "MO",
-    "MO",
-    "MO",  # 9-11: Magha..P.Phalguni
-    "MA",
-    "MA",
-    "MA",
-    "MA",  # 12-15: U.Phalguni..Swati
-    "ME",
-    "ME",
-    "ME",  # 16-18: Vishakha..Jyeshtha
-    "SA",
-    "SA",
-    "SA",
-    "SA",  # 19-22: Mula..Shravana (incl Abhijit)
-    "JU",
-    "JU",
-    "JU",  # 23-25: Dhanishta..P.Bhadrapada
-    "RA",
-    "RA",  # 26-27: U.Bhadrapada..Revati
+    "RA",  # 0: Ashwini
+    "VE",  # 1: Bharani
+    "VE",  # 2: Krittika
+    "VE",  # 3: Rohini
+    "VE",  # 4: Mrigashira
+    "SU",  # 5: Ardra
+    "SU",  # 6: Punarvasu
+    "SU",  # 7: Pushya
+    "SU",  # 8: Ashlesha
+    "MO",  # 9: Magha
+    "MO",  # 10: P.Phalguni
+    "MO",  # 11: U.Phalguni
+    "MA",  # 12: Hasta
+    "MA",  # 13: Chitra
+    "MA",  # 14: Swati
+    "MA",  # 15: Vishakha
+    "ME",  # 16: Anuradha
+    "ME",  # 17: Jyeshtha
+    "ME",  # 18: Mula
+    "SA",  # 19: P.Ashadha
+    "SA",  # 20: U.Ashadha
+    "SA",  # 21: Shravana
+    "JU",  # 22: Dhanishta
+    "JU",  # 23: Shatabhisha
+    "JU",  # 24: P.Bhadrapada
+    "RA",  # 25: U.Bhadrapada
+    "RA",  # 26: Revati
 )
 
 
@@ -243,12 +243,19 @@ def build_ashtottari_dasha(
     birth_utc: datetime,
     year_days: Fraction = YEAR_DAYS_365_25,
 ) -> list[dict[str, object]]:
-    """Compute one 108-year Ashtottari Dasha cycle (FR-1002)."""
+    """Compute one 108-year Ashtottari Dasha cycle using whole-lord-group balance (FR-1002)."""
     lon = normalize(moon_longitude)
     nak_idx = int(lon // NAKSHATRA_SPAN)
     lord0 = _ASHTOTTARI_LORDS_27[nak_idx]
     start_pos = next(i for i, (ld, _) in enumerate(ASHTOTTARI_ORDER) if ld == lord0)
-    elapsed_frac = (lon - nak_idx * NAKSHATRA_SPAN) / NAKSHATRA_SPAN
+    group_len = sum(1 for ld in _ASHTOTTARI_LORDS_27 if ld == lord0)
+    group_pos = 0
+    step = (nak_idx - 1) % 27
+    while _ASHTOTTARI_LORDS_27[step] == lord0 and group_pos < group_len:
+        group_pos += 1
+        step = (step - 1) % 27
+    elapsed_in_nak = (lon - nak_idx * NAKSHATRA_SPAN) / NAKSHATRA_SPAN
+    elapsed_frac = (group_pos + elapsed_in_nak) / group_len
     first_yrs = Fraction(ASHTOTTARI_ORDER[start_pos][1])
     cursor = -_years_to_seconds(first_yrs * elapsed_frac, year_days)
     out: list[dict[str, object]] = []
@@ -281,8 +288,33 @@ _KCD_SIGN_YEARS = {
     11: 4,
     12: 10,
 }
-_KCD_SAVYA = (1, 2, 3, 4, 5, 6, 7, 8, 9)
-_KCD_APASAVYA = (9, 8, 7, 6, 5, 4, 3, 2, 1)
+# BPHS Kalachakra Dasha canonical 9-sign sequences per (nak_idx % 3, pada 0..3).
+# Savya groups: nakshatras 1-3, 7-9, 13-15, 19-21, 25-27.
+# Apasavya groups: nakshatras 4-6, 10-12, 16-18, 22-24.
+_KCD_SAVYA_ODD: tuple[tuple[int, ...], ...] = (
+    (1, 2, 3, 4, 5, 6, 7, 8, 9),
+    (10, 11, 12, 8, 7, 6, 4, 5, 3),
+    (2, 1, 12, 11, 10, 9, 1, 2, 3),
+    (4, 5, 6, 7, 8, 9, 10, 11, 12),
+)
+_KCD_SAVYA_EVEN: tuple[tuple[int, ...], ...] = (
+    (8, 7, 6, 4, 5, 3, 2, 1, 12),
+    (11, 10, 9, 1, 2, 3, 4, 5, 6),
+    (7, 8, 9, 10, 11, 12, 8, 7, 6),
+    (4, 5, 3, 2, 1, 12, 11, 10, 9),
+)
+_KCD_APASAVYA_ODD: tuple[tuple[int, ...], ...] = (
+    (9, 10, 11, 12, 1, 2, 3, 5, 4),
+    (6, 7, 8, 12, 11, 10, 9, 8, 7),
+    (6, 5, 4, 3, 2, 1, 9, 10, 11),
+    (12, 1, 2, 3, 5, 4, 6, 7, 8),
+)
+_KCD_APASAVYA_EVEN: tuple[tuple[int, ...], ...] = (
+    (12, 11, 10, 9, 8, 7, 6, 5, 4),
+    (3, 2, 1, 9, 10, 11, 12, 1, 2),
+    (3, 5, 4, 6, 7, 8, 12, 11, 10),
+    (9, 8, 7, 6, 5, 4, 3, 2, 1),
+)
 
 
 def build_kalachakra_dasha(
@@ -290,15 +322,18 @@ def build_kalachakra_dasha(
     birth_utc: datetime,
     year_days: Fraction = YEAR_DAYS_365_25,
 ) -> dict[str, object]:
-    """Compute Kalachakra Dasha (Savya/Apasavya, Deha, Jeeva, 9-sign cycle) (FR-1002)."""
+    """Compute Kalachakra Dasha from BPHS Savya/Apasavya pada tables (FR-1002)."""
     lon = normalize(moon_longitude)
     nak_idx = int(lon // NAKSHATRA_SPAN)
-    pada = int((lon - nak_idx * NAKSHATRA_SPAN) // (NAKSHATRA_SPAN / 4))
+    pada = min(3, int((lon - nak_idx * NAKSHATRA_SPAN) // (NAKSHATRA_SPAN / 4)))
     # Savya nakshatras: groups of 3 alternating (1-3, 7-9, 13-15, 19-21, 25-27)
     savya = (nak_idx // 3) % 2 == 0
-    seq = _KCD_SAVYA if savya else _KCD_APASAVYA
-    offset = (nak_idx % 3) * 4 + pada
-    rotated = [((seq[(offset + k) % 9] + (0 if savya else 3) - 1) % 12) + 1 for k in range(9)]
+    is_middle = nak_idx % 3 == 1
+    if savya:
+        table = _KCD_SAVYA_EVEN if is_middle else _KCD_SAVYA_ODD
+    else:
+        table = _KCD_APASAVYA_EVEN if is_middle else _KCD_APASAVYA_ODD
+    rotated = list(table[pada])
     deha = rotated[0]
     jeeva = rotated[-1]
     pada_span = NAKSHATRA_SPAN / 4
@@ -318,7 +353,13 @@ def build_kalachakra_dasha(
             }
         )
         cursor += length
-    return {"savya": savya, "deha_sign": deha, "jeeva_sign": jeeva, "periods": periods}
+    return {
+        "savya": savya,
+        "deha_sign": deha,
+        "jeeva_sign": jeeva,
+        "periods": periods,
+        "table_source": "BPHS_SAVYA_APASAVYA",
+    }
 
 
 def build_tribhagi_dasha(
