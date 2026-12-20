@@ -85,6 +85,7 @@ from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa, vara_weekday_mon0
 from parashar.astrocore.prasna import evaluate_prasna
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
+from parashar.astrocore.yearly_narrative import enrich_yearly_outlook_with_narratives
 from parashar.astrocore.safety import detect_distress, safety_brief
 from parashar.astrocore.sensitivity import analyze_uncertainty, calculate_stability
 from parashar.astrocore.source2_tables import AYANAMSA_MODES
@@ -757,8 +758,11 @@ def create_app(
                 "chara_all": chara_dasha(
                     psigns_all, asc_sign, k.birth_utc, planet_longitudes=plons
                 ),
-                "yearly_outlook": compute_10yr_outlook(
-                    k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year - 3, years=11
+                "yearly_outlook": enrich_yearly_outlook_with_narratives(
+                    compute_10yr_outlook(
+                        k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year - 3, years=11
+                    ),
+                    current_year=datetime.now(UTC).year,
                 ),
                 "confidence": stab_pdf,
                 "subject_meta": {
@@ -1385,8 +1389,9 @@ def create_app(
             psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
             ak = ashtakavarga(asc_sign, psigns)
             cur_yr = datetime.now(UTC).year
-            pred["yearly_outlook"] = compute_10yr_outlook(
-                k, engine(), cfg, ak, asc_sign, cur_yr - 3, years=11
+            pred["yearly_outlook"] = enrich_yearly_outlook_with_narratives(
+                compute_10yr_outlook(k, engine(), cfg, ak, asc_sign, cur_yr - 3, years=11),
+                current_year=cur_yr,
             )
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
@@ -1449,8 +1454,11 @@ def create_app(
             asc_sign = int(k.lagna["sign"])
             psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
             ak = ashtakavarga(asc_sign, psigns)
-            yearly = compute_10yr_outlook(
-                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
+            yearly = enrich_yearly_outlook_with_narratives(
+                compute_10yr_outlook(
+                    k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
+                ),
+                current_year=datetime.now(UTC).year,
             )
             return build_decision_brief(
                 question=req.question,
@@ -1905,8 +1913,11 @@ def create_app(
         asc_sign = int(k.lagna["sign"])
         psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
         ak = ashtakavarga(asc_sign, psigns)
-        yearly = compute_10yr_outlook(
-            k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
+        yearly = enrich_yearly_outlook_with_narratives(
+            compute_10yr_outlook(
+                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
+            ),
+            current_year=datetime.now(UTC).year,
         )
         return k, pred, stab, yearly, ranked
 

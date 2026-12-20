@@ -849,6 +849,12 @@ def _build_html(
         if yr_rows
         else f"{cur_yr_pdf - 3}–{cur_yr_pdf + 7}"
     )
+    cur_yr_pdf = datetime.now(UTC).year
+    yr_span = (
+        f"{yr_rows[0]['year']}–{yr_rows[-1]['year']}"
+        if yr_rows
+        else f"{cur_yr_pdf - 3}–{cur_yr_pdf + 7}"
+    )
     y10_trs = []
     for y in yr_rows:
         act = ", ".join(_DOM_HI.get(d, d) if hi else d.title() for d in y["activated_domains"])
@@ -872,6 +878,47 @@ def _build_html(
             f"<td>{fmt_digits(y['ju_sav'], dev)} / {fmt_digits(y['sa_sav'], dev)}</td>"
             f"<td>{escape(act)}</td></tr>"
         )
+    y10_blocks: list[str] = []
+    for y in yr_rows:
+        y_num = int(y["year"])
+        narr = ((y.get("narrative") or {}).get(lang) or "").strip()
+        sols = (y.get("solutions") or {}).get(lang) or []
+        if not narr:
+            continue
+        if y_num == cur_yr_pdf:
+            phase_b = "वर्तमान मुख्य वर्ष" if hi else "Current Focus Year"
+            border_c = "#8F5D0A"
+        elif y_num < cur_yr_pdf:
+            phase_b = "गत वर्ष समीक्षा" if hi else "Retrospective Year"
+            border_c = "#64748B"
+        else:
+            phase_b = "आगामी वर्ष योजना" if hi else "Upcoming Year"
+            border_c = "#1D4ED8"
+        paras = "".join(
+            f"<p style='margin:3px 0;font-size:8.4pt;line-height:1.48;text-align:justify;'>{escape(p)}</p>"
+            for p in narr.split("\n\n")
+            if p.strip()
+        )
+        sol_lis = "".join(
+            f"<li style='margin:2px 0;font-size:8.2pt;'>{escape(s)}</li>" for s in sols
+        )
+        sol_hdr = "इस वर्ष के प्रमुख उपाय एवं समाधान:" if hi else "Key Solutions & Upaya for this Year:"
+        sol_html = (
+            f"<div style='margin-top:4px;padding:5px 8px;background:#f8fafc;border-radius:4px;'>"
+            f"<strong style='font-size:8.2pt;'>{sol_hdr}</strong>"
+            f"<ul style='margin:2px 0 0 16px;padding:0;'>{sol_lis}</ul></div>"
+            if sol_lis
+            else ""
+        )
+        y10_blocks.append(
+            f"<div style='margin:8px 0;padding:8px 10px;border-left:3px solid {border_c};"
+            f"background:#fff;border-top:1px solid #e2e8f0;border-right:1px solid #e2e8f0;"
+            f"border-bottom:1px solid #e2e8f0;page-break-inside:avoid;'>"
+            f"<div style='font-size:9.8pt;font-weight:700;color:#172033;margin-bottom:4px;'>"
+            f"{'वर्ष ' if hi else 'Year '}{fmt_digits(y_num, dev)} · {phase_b} · "
+            f"{escape(planet_abbr(y['md'], lang))} / {escape(planet_abbr(y['ad'], lang))} / {escape(planet_abbr(y['pd'], lang))}"
+            f"</div>{paras}{sol_html}</div>"
+        )
     s11_html = f"""
     {section_header(f"खण्ड ११ · वार्षिक फल ({fmt_digits(yr_span, dev)})" if hi else f"SECTION 11 · YEAR-ON-YEAR ({yr_span})", f"गत ३ वर्ष + आगामी ७ वर्ष वार्षिक विश्लेषण ({fmt_digits(yr_span, dev)})" if hi else f"Year-on-Year Dasha & Gochara Outlook: 3 Yrs Past + 7 Yrs Upcoming ({yr_span})")}
     <div class="note">{"टिप्पणी: यह वार्षिक सारणी वास्तविक विंशोत्तरी दशा, गुरु-शनि गोचर तथा अष्टकवर्ग बिंदु पर आधारित है।" if hi else "Note: Annual table reflects real Vimshottari Dasha, mid-year Jupiter/Saturn Gochara transits, and Ashtakavarga (BAV/SAV) support — not event probabilities."}</div>
@@ -880,6 +927,8 @@ def _build_html(
       <th>{"गुरु गोचर" if hi else "Jupiter Transit"}</th><th>{"शनि गोचर" if hi else "Saturn Transit"}</th>
       <th>{"अष्टकवर्ग (गु/श)" if hi else "SAV (JU/SA)"}</th><th>{"सक्रिय क्षेत्र" if hi else "Activated Domains"}</th>
     </tr></thead><tbody>{"".join(y10_trs)}</tbody></table>
+    <h3 class="sub-head" style="margin-top:10px;">{"विस्तृत वार्षिक फलादेश एवं उपाय (प्रत्येक वर्ष ~५०० शब्द)" if hi else "Detailed Year-by-Year Astrologer Reading & Remedies (~500 words/year)"}</h3>
+    {"".join(y10_blocks)}
     """
 
     # ── SECTION 12: P/C/A/T DOMAINS, RANKED INSIGHTS & LIFE PROFILE ──
