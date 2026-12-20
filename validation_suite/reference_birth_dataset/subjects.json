@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "dataset_version": "1.0.0-seed",
+    "created_at": "2026-12-20",
+    "status": "SEED_4_OF_100_REQUIRED",
+    "note": "Initial 4 verified Rodden AA reference subjects. Expand progressively to 100-150+ verified subjects (keep >=20% in holdout). Do not add fabricated birth times."
+  },
+  "subjects": [
+    {
+      "subject_id": "ADB-OBAMA-1961",
+      "name": "Barack Obama",
+      "birth_local": "1961-08-04T19:24:00",
+      "timezone": "Pacific/Honolulu",
+      "expected_utc_offset": "-10:00",
+      "expected_utc": "1961-08-05T05:24:00Z",
+      "latitude": 21.3069,
+      "longitude": -157.8583,
+      "place": "Honolulu, Hawaii, USA",
+      "rodden_rating": "AA",
+      "rating_tier": "PRIMARY",
+      "source_url": "https://www.astro.com/astro-databank/Obama,_Barack",
+      "source_evidence": "Quoted from birth certificate / official Hawaii birth record on file (19:24 HST).",
+      "time_precision_minutes": 1,
+      "sensitivity_offsets_minutes": [1, 5, 15, 30],
+      "split": "calibration"
+    },
+    {
+      "subject_id": "ADB-ELIZABETHII-1926",
+      "name": "Queen Elizabeth II",
+      "birth_local": "1926-04-21T02:40:00",
+      "timezone": "Europe/London",
+      "expected_utc_offset": "+01:00",
+      "expected_utc": "1926-04-21T01:40:00Z",
+      "latitude": 51.509,
+      "longitude": -0.1476,
+      "place": "Mayfair, London, United Kingdom",
+      "rodden_rating": "AA",
+      "rating_tier": "PRIMARY",
+      "source_url": "https://www.astro.com/astro-databank/Elizabeth_II,_Queen_of_England",
+      "source_evidence": "Quoted from official royal birth announcement / birth certificate (02:40 BST, summer time active).",
+      "time_precision_minutes": 1,
+      "sensitivity_offsets_minutes": [1, 5, 15, 30],
+      "split": "calibration"
+    },
+    {
+      "subject_id": "ADB-FORD-1942",
+      "name": "Harrison Ford",
+      "birth_local": "1942-07-13T11:41:00",
+      "timezone": "America/Chicago",
+      "expected_utc_offset": "-05:00",
+      "expected_utc": "1942-07-13T16:41:00Z",
+      "latitude": 41.8781,
+      "longitude": -87.6298,
+      "place": "Chicago, Illinois, USA",
+      "rodden_rating": "AA",
+      "rating_tier": "PRIMARY",
+      "source_url": "https://www.astro.com/astro-databank/Ford,_Harrison",
+      "source_evidence": "Birth certificate in hand (11:41 AM CWT - Central War Time).",
+      "time_precision_minutes": 1,
+      "sensitivity_offsets_minutes": [1, 5, 15, 30],
+      "split": "calibration"
+    },
+    {
+      "subject_id": "ADB-DAY-1922",
+      "name": "Doris Day",
+      "birth_local": "1922-04-03T16:30:00",
+      "timezone": "America/New_York",
+      "expected_utc_offset": "-05:00",
+      "expected_utc": "1922-04-03T21:30:00Z",
+      "latitude": 39.1031,
+      "longitude": -84.512,
+      "place": "Cincinnati, Ohio, USA",
+      "rodden_rating": "AA",
+      "rating_tier": "PRIMARY",
+      "source_url": "https://www.astro.com/astro-databank/Day,_Doris",
+      "source_evidence": "Birth certificate / official birth record. Historical note: verify Cincinnati 1922 CST (-06:00) vs EST (-05:00) timezone zoneinfo boundary.",
+      "time_precision_minutes": 1,
+      "sensitivity_offsets_minutes": [1, 5, 15, 30],
+      "split": "holdout"
+    }
+  ]
+}
