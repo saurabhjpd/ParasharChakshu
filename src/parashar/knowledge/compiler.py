@@ -38,6 +38,9 @@ def _load_json_file(path: Path) -> tuple[Any, str]:
 def _discover_source_files(kb_dir: Path) -> dict[str, list[Path]]:
     classical = sorted(kb_dir.glob("rules_*.json"))
     connective = sorted(kb_dir.glob("connective_rules_*.json"))
+    bphs_waves = (
+        sorted((kb_dir / "bphs_waves").glob("*.json")) if (kb_dir / "bphs_waves").exists() else []
+    )
     specialist = (
         sorted((kb_dir / "specialist").glob("*.json")) if (kb_dir / "specialist").exists() else []
     )
@@ -49,6 +52,7 @@ def _discover_source_files(kb_dir: Path) -> dict[str, list[Path]]:
     return {
         "classical": classical,
         "connective": connective,
+        "bphs_waves": bphs_waves,
         "specialist": specialist,
         "experimental": experimental,
     }

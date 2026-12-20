@@ -120,6 +120,9 @@ def compute_bphs_coverage(toc_path: Path = DEFAULT_TOC_PATH) -> dict[str, Any]:
 
     applicable_interp = [c for c in chapters if c["interpretive_status"] != "POLICY_EXCLUDED"]
     interp_complete = [c for c in applicable_interp if c["interpretive_status"] == "COMPLETE"]
+    interp_authored = [
+        c for c in applicable_interp if c["interpretive_status"] == "AUTHORED_PENDING_SME"
+    ]
     interp_partial = [c for c in applicable_interp if c["interpretive_status"] == "PARTIAL"]
     sme_done = [c for c in applicable_interp if c.get("sme_reviewed") is True]
 
@@ -130,9 +133,13 @@ def compute_bphs_coverage(toc_path: Path = DEFAULT_TOC_PATH) -> dict[str, Any]:
         sub_calc_done = sum(1 for c in sub if c["calc_status"] in _VERIFIED_CALC)
         sub_calc_oracle = sum(1 for c in sub if c["calc_status"] == "VERIFIED_ORACLE")
         sub_interp_partial = sum(
-            1 for c in sub if c["interpretive_status"] in ("PARTIAL", "COMPLETE")
+            1
+            for c in sub
+            if c["interpretive_status"] in ("PARTIAL", "AUTHORED_PENDING_SME", "COMPLETE")
         )
-        sub_interp_done = sum(1 for c in sub if c["interpretive_status"] == "COMPLETE")
+        sub_interp_done = sum(
+            1 for c in sub if c["interpretive_status"] in ("AUTHORED_PENDING_SME", "COMPLETE")
+        )
         waves[wave_name] = {
             "chapters": len(sub),
             "calc_implemented": sub_calc_done,
@@ -158,13 +165,17 @@ def compute_bphs_coverage(toc_path: Path = DEFAULT_TOC_PATH) -> dict[str, Any]:
         "interpretive_bphs": {
             "applicable_chapters": len(applicable_interp),
             "complete": len(interp_complete),
+            "authored_pending_sme": len(interp_authored),
             "partial": len(interp_partial),
             "sme_reviewed": len(sme_done),
             "complete_pct": round(100.0 * len(interp_complete) / len(applicable_interp), 1)
             if applicable_interp
             else 0.0,
             "touched_pct": round(
-                100.0 * (len(interp_complete) + len(interp_partial)) / len(applicable_interp), 1
+                100.0
+                * (len(interp_complete) + len(interp_authored) + len(interp_partial))
+                / len(applicable_interp),
+                1,
             )
             if applicable_interp
             else 0.0,
