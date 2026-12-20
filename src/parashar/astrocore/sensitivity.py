@@ -251,9 +251,7 @@ def analyze_uncertainty(
     total_jd = jd_end - jd_start
     artifacts: dict[str, Any] = {}
     for key in keys:
-        is_lagna_dep = (
-            key in _LAGNA_ARTIFACTS or key.endswith("_house_whole") or key.endswith("_house_chalit")
-        )
+        is_lagna_dep = key in _LAGNA_ARTIFACTS or key.endswith(("_house_whole", "_house_chalit"))
         if mode == "UNKNOWN" and is_lagna_dep:
             artifacts[key] = {"status": "SUPPRESSED", "flag": flag_text}
             continue

@@ -119,9 +119,7 @@ def judge_all_grahas(
             },
             "strength": (
                 {
-                    "rupas": float(sb[pid]["rupas"]),
-                    "required_rupas": float(sb[pid]["required_rupas"]),
-                    "ratio": float(nf.get(f"graha.{pk}.shadbala.ratio", 1.0)),
+                    "status": "NOT_VALIDATED",  # AG-02: Shadbala values are not exposed until validated
                 }
                 if is_seven and pid in sb
                 else {"dispositor_strength": float(nf.get(f"graha.{pk}.dispositor_strength", 0.5))}

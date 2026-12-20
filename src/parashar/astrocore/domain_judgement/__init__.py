@@ -8,8 +8,8 @@ from parashar.astrocore.domain_judgement.wealth import judge_wealth
 
 __all__ = [
     "judge_career",
-    "judge_wealth",
-    "judge_marriage",
     "judge_education",
     "judge_family",
+    "judge_marriage",
+    "judge_wealth",
 ]

@@ -14,9 +14,9 @@ from parashar.astrocore.domain_judgement import (
     judge_wealth,
 )
 from parashar.astrocore.graha_judgement import judge_all_grahas
+from parashar.astrocore.kundali import Kundali
 from parashar.astrocore.strength import functional_nature, shadbala_summary
 from parashar.astrocore.varga_concordance import evaluate_varga_concordance
-from parashar.astrocore.kundali import Kundali
 
 
 def build_integrated_evidence_graph(

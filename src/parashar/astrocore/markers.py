@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 from parashar.astrocore.positions import classify
 from parashar.astrocore.vargas import is_vargottama
+from parashar.contracts.dignity import MOOLATRIKONA, OWN_SIGNS
 
 # Combustion orbs in degrees from the Sun: (direct, retrograde). Decision D-13, configurable.
 DEFAULT_ORBS: dict[str, tuple[float, float]] = {
@@ -53,11 +54,20 @@ def is_combust(
 
 
 def dignity(body: str, lon: float) -> str | None:
-    sign = classify(lon).sign
-    if EXALTED.get(body) == sign:
+    """Sign-level dignity with degree-level Moolatrikona (AG-01).
+
+    Order: exaltation, debilitation, Moolatrikona (within its degree range), own sign.
+    """
+    p = classify(lon)
+    if EXALTED.get(body) == p.sign:
         return "EXALTED"
-    if DEBILITATED.get(body) == sign:
+    if DEBILITATED.get(body) == p.sign:
         return "DEBILITATED"
+    mt = MOOLATRIKONA.get(body)
+    if mt is not None and mt[0] == p.sign and mt[1] <= float(p.deg_in_sign) < mt[2]:
+        return "MOOLATRIKONA"
+    if p.sign in OWN_SIGNS.get(body, ()):
+        return "OWN"
     return None
 
 
