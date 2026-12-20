@@ -28,7 +28,8 @@ def build_integrated_evidence_graph(
     asc_sign = int(k.lagna["sign"])
     asc_lon = float(k.lagna["longitude"])
     nf = pred["normalized_facts"]
-    sb = shadbala_summary(k.planets, asc_sign)
+    # Reuse the full (birth-moment) Shadbala computed by the predictor when present.
+    sb = pred.get("shadbala") or shadbala_summary(k.planets, asc_sign)
     fn = functional_nature(asc_sign)
 
     grahas = judge_all_grahas(k.planets, asc_lon, nf, sb, fn, stability)

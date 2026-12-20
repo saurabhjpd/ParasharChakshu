@@ -7,7 +7,7 @@ Validation raises RuleError with a stable code so CI can fail loudly.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 SLOT_RE = re.compile(r"\{([a-z0-9_.]+)\}")
@@ -131,6 +131,8 @@ class Rule:
     rule_role: str = "INTERPRETATION"  # lower wins within a school; used with tier as tiebreaker
     conflict_resolution: str = "RESOLVE"  # RESOLVE | COEXIST
     evidence_families: tuple[str, ...] = ()
+    tier_declared: str = ""  # tier as written in the JSON (set by apply_tier_gate)
+    tier_demotion_reason: str = ""  # non-empty when the Tier-A gate demoted the rule
 
     @property
     def school(self) -> str:
@@ -242,6 +244,64 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
         conflict_resolution=str(data.get("conflict_resolution", "RESOLVE")),
         evidence_families=tuple(str(x) for x in data.get("evidence_families", ())),
     )
+
+
+# Tier-A gate: a verse-level locator is a chapter AND a verse/shloka/sutra number
+# ("Ch. 24, v. 12", "Ch. 13, vv. 3-5", "Adhyaya 7 shloka 4"), or a dotted chapter.verse
+# reference ("24.12", "Jaimini Sutras 1.1.11"). A chapter alone ("Ch. 24, Bhavesh Phala") is not.
+_CHAPTER_RE = re.compile(r"\b(?:ch|chap|chapter|adhyaya|adh)\.?\s*\d+", re.IGNORECASE)
+_VERSE_RE = re.compile(
+    r"\b(?:v|vv|verse|verses|sl|shl|shloka|shlokas|sloka|slokas|sutra|sutras)\.?\s*\d+",
+    re.IGNORECASE,
+)
+_DOTTED_RE = re.compile(r"(?<![\d.])\d{1,3}\.\d{1,3}(?:\.\d{1,3})?(?![\d.])")
+TIER_DEMOTION_NO_VERSE = "TIER_A_REQUIRES_VERSE_LOCATOR"
+
+
+def has_verse_locator(reference: str) -> bool:
+    """True when ``reference`` pins a chapter and a verse (not just a chapter)."""
+    ref = str(reference or "")
+    if _DOTTED_RE.search(ref):
+        return True
+    return bool(_CHAPTER_RE.search(ref) and _VERSE_RE.search(ref))
+
+
+def apply_tier_gate(rules: list[Rule]) -> list[Rule]:
+    """Demote Tier-A rules without a verse-level locator to Tier B and record why.
+
+    JSON is not rewritten; the declared tier and the reason travel on the Rule.
+    """
+    out: list[Rule] = []
+    for r in rules:
+        if r.tier == "A" and not has_verse_locator(r.provenance.get("reference", "")):
+            out.append(
+                replace(
+                    r,
+                    tier="B",
+                    tier_declared="A",
+                    tier_demotion_reason=(
+                        f"{TIER_DEMOTION_NO_VERSE}: reference "
+                        f"{r.provenance.get('reference', '')!r} has no chapter+verse locator"
+                    ),
+                )
+            )
+        else:
+            out.append(replace(r, tier_declared=r.tier))
+    return out
+
+
+def tier_demotions(rules: list[Rule]) -> list[dict[str, str]]:
+    """Rules the Tier-A gate demoted, with their reasons (for reports and APIs)."""
+    return [
+        {
+            "rule_id": r.id,
+            "declared": r.tier_declared,
+            "effective": r.tier,
+            "reason": r.tier_demotion_reason,
+        }
+        for r in rules
+        if r.tier_demotion_reason
+    ]
 
 
 def load_rules(items: list[dict[str, Any]], registry: FactRegistry) -> list[Rule]:

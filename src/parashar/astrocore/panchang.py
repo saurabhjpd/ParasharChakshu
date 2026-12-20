@@ -299,6 +299,46 @@ def samvat_and_masa(
     }
 
 
+_VARA_LORDS_MON0 = tuple(v[2] for v in VARA)  # MO, MA, ME, JU, VE, SA, SU
+
+
+def vara_index_at(
+    eph: EphemerisPort,
+    jd_ut: float,
+    lat: float,
+    lon_east: float,
+    utc_offset_seconds: int | None = None,
+) -> int:
+    """Sunrise-based weekday (Vara) of an instant: 0 = Sunday .. 6 = Saturday (D-14).
+
+    The Vara runs from one local sunrise to the next, so a birth before sunrise belongs to
+    the previous civil weekday. The local date of the sunrise uses ``utc_offset_seconds`` when
+    given, else local mean time from ``lon_east``. With no sunrise in the previous two days
+    (polar night) the civil date of the instant is used.
+    """
+    offset_days = (
+        utc_offset_seconds / 86400.0 if utc_offset_seconds is not None else lon_east / 360.0
+    )
+    rises = [
+        jd for jd, kind in eph.sun_rise_set(jd_ut - 2.0, jd_ut, lat, lon_east) if kind == "rise"
+    ]
+    anchor = max(rises) if rises else jd_ut
+    return (jd_to_utc(anchor + offset_days).date().weekday() + 1) % 7
+
+
+def vara_weekday_mon0(panchang: dict[str, Any], fallback_mon0: int) -> int:
+    """Monday=0 weekday of the sunrise-based Vara already in ``compute_panchang`` output.
+
+    Use this instead of the civil ``datetime.weekday()`` for Rahukaal, upagrahas and horas:
+    a birth before local sunrise belongs to the previous weekday. Falls back to
+    ``fallback_mon0`` when the Vara is NOT_DEFINED (no sunrise, polar regions).
+    """
+    lord = (panchang.get("vara") or {}).get("lord")
+    if lord in _VARA_LORDS_MON0:
+        return _VARA_LORDS_MON0.index(lord)
+    return fallback_mon0
+
+
 def daily_muhurta(
     sunrise_utc: str | None, sunset_utc: str | None, weekday_mon0: int
 ) -> dict[str, Any]:

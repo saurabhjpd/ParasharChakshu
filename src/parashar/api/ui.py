@@ -17,7 +17,7 @@ UI_HTML = """<!doctype html>
       --workspace: #F5F7FA;
       --surface-subtle: #F8FAFC;
       --ink: #172033;
-      --muted: #64748B;
+      --muted: #5B6779; /* 5.3:1 on --workspace (was #64748B, 4.4:1) */
       --border: #E2E8F0;
       --border-strong: #CBD5E1;
       --accent: #8F5D0A;
@@ -30,6 +30,7 @@ UI_HTML = """<!doctype html>
       --warn-bg: #FEF3C7;
       --err: #B91C1C;
       --err-bg: #FEE2E2;
+      --focus: #1D4ED8;
       --radius-sm: 8px;
       --radius-md: 10px;
       --radius-lg: 12px;
@@ -248,8 +249,8 @@ UI_HTML = """<!doctype html>
       .left-pane { order: 0; }
       .center-pane { order: 1; padding: 12px; }
       .right-pane { order: 2; }
-      .canvas-stage { padding: 8px; }
-      .svg-box { padding: 8px; max-width: 100%; }
+      .canvas-stage { padding: 4px; }
+      .svg-box { padding: 2px; max-width: 100%; }
     }
 
     .panel {
@@ -340,10 +341,37 @@ UI_HTML = """<!doctype html>
       font-weight: 500;
     }
     button.secondary:hover, .btn-sec:hover { background: var(--workspace); border-color: var(--border-strong); }
-    button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
-      outline: 2px solid var(--accent);
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
+    a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
       outline-offset: 2px;
+      box-shadow: 0 0 0 5px #FFFFFF;
     }
+    .skip-link {
+      position: absolute;
+      left: 8px;
+      top: -60px;
+      z-index: 100;
+      padding: 10px 16px;
+      min-height: 44px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 8px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    [aria-invalid="true"] { border-color: var(--err) !important; box-shadow: 0 0 0 1px var(--err); }
+    /* WCAG 2.5.8 target size: >= 24x24 for all controls, 44px for primary actions */
+    button, select, .tab, .icon-btn, .pill-btn, .mod-btn, .hdr-btn { min-height: 28px; }
+    .icon-btn { min-width: 32px; }
+    input:not([type="checkbox"]):not([type="radio"]) { min-height: 32px; }
+    input[type="checkbox"] { width: 20px; height: 20px; }
+    #btn-gen { min-height: 44px; }
 
     .btn-row {
       display: grid;
@@ -361,6 +389,7 @@ UI_HTML = """<!doctype html>
       padding: 8px 10px;
     }
     details.acc summary {
+      min-height: 28px;
       cursor: pointer;
       font-size: 12px;
       font-weight: 600;
@@ -394,7 +423,8 @@ UI_HTML = """<!doctype html>
       border-bottom: 1px solid var(--border);
     }
     .place-item:last-child { border-bottom: none; }
-    .place-item:hover { background: var(--workspace); }
+    .place-item:hover, .place-item.active { background: var(--accent-soft); }
+    .place-item.active { outline: 2px solid var(--focus); outline-offset: -2px; }
 
     .dirty-banner {
       margin-top: 10px;
@@ -495,6 +525,15 @@ UI_HTML = """<!doctype html>
       width: 100%;
       height: auto;
     }
+    /* Grid/flex children may shrink below their content width (no sideways scroll on phones) */
+    .left-pane, .center-pane, .right-pane, .row > * { min-width: 0; }
+    select { max-width: 100%; }
+    @media (max-width: 860px) {
+      /* Give the chart the full phone width so labels stay readable */
+      .workspace .center-pane { padding: 10px; }
+      .canvas-stage { padding: 4px; }
+      .svg-box { padding: 2px; }
+    }
     .svg-box svg polygon[data-house] {
       cursor: pointer;
       transition: fill 0.12s;
@@ -512,19 +551,18 @@ UI_HTML = """<!doctype html>
     }
     .svg-box svg text[data-rashi] {
       fill: var(--muted);
-      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
     }
     .svg-box svg text[data-planet] {
       fill: var(--ink);
-      font-size: 17px;
       font-weight: 700;
       cursor: pointer;
     }
     .svg-box svg text[data-planet="AS"] {
       fill: var(--accent);
     }
+    .svg-box svg text[data-planet] tspan.pmark { fill: var(--muted); font-weight: 500; }
     .svg-box svg text[data-planet]:hover {
       fill: var(--accent-hover);
     }
@@ -705,6 +743,7 @@ UI_HTML = """<!doctype html>
   </style>
 </head>
 <body class="mode-standard">
+<a class="skip-link" href="#main" id="skip-link" data-hi="मुख्य सामग्री पर जाएँ">Skip to main content</a>
 
 <header class="topbar">
   <div class="brand">
@@ -715,76 +754,77 @@ UI_HTML = """<!doctype html>
     </div>
   </div>
 
-  <nav class="primary-nav" role="tablist" aria-label="Workspace Modules">
-    <button class="mod-btn" role="tab" aria-selected="false" id="m-dashboard" onclick="showModule('dashboard', this)">Dashboard</button>
-    <button class="mod-btn active" role="tab" aria-selected="true" id="m-kundali" onclick="showModule('kundali', this)">Kundali</button>
-    <button class="mod-btn" role="tab" aria-selected="false" id="m-analysis" onclick="showModule('analysis', this)">Analysis</button>
-    <button class="mod-btn" role="tab" aria-selected="false" id="m-dasha" onclick="showModule('dasha', this)">Dasha &amp; Timing</button>
-    <button class="mod-btn" role="tab" aria-selected="false" id="m-predictions" onclick="showModule('predictions', this)">Predictions</button>
-    <button class="mod-btn" role="tab" aria-selected="false" id="m-tools" onclick="showModule('tools', this)">Varshaphal &amp; Tools</button>
-    <button class="mod-btn" role="tab" aria-selected="false" id="m-workspace" onclick="showModule('workspace', this)">Workspace &amp; Lab</button>
-    <button class="mod-btn" role="tab" aria-selected="false" id="m-reports" onclick="showModule('reports', this); loadLibrary();">Reports</button>
-  </nav>
+  <nav class="primary-nav" aria-label="Workspace Modules" data-hi-aria="कार्य मॉड्यूल"><div role="tablist" aria-label="Workspace Modules" data-hi-aria="कार्य मॉड्यूल" style="display:contents;">
+    <button class="mod-btn" type="button" role="tab" aria-selected="false" aria-controls="mod-dashboard" tabindex="-1" id="m-dashboard" data-hi="डैशबोर्ड" onclick="showModule('dashboard', this)">Dashboard</button>
+    <button class="mod-btn active" type="button" role="tab" aria-selected="true" aria-controls="mod-kundali" tabindex="0" id="m-kundali" data-hi="कुंडली" onclick="showModule('kundali', this)">Kundali</button>
+    <button class="mod-btn" type="button" role="tab" aria-selected="false" aria-controls="mod-analysis" tabindex="-1" id="m-analysis" data-hi="विश्लेषण" onclick="showModule('analysis', this)">Analysis</button>
+    <button class="mod-btn" type="button" role="tab" aria-selected="false" aria-controls="mod-dasha" tabindex="-1" id="m-dasha" data-hi="दशा एवं गोचर" onclick="showModule('dasha', this)">Dasha &amp; Timing</button>
+    <button class="mod-btn" type="button" role="tab" aria-selected="false" aria-controls="mod-predictions" tabindex="-1" id="m-predictions" data-hi="फलादेश" onclick="showModule('predictions', this)">Predictions</button>
+    <button class="mod-btn" type="button" role="tab" aria-selected="false" aria-controls="mod-tools" tabindex="-1" id="m-tools" data-hi="वर्षफल एवं उपकरण" onclick="showModule('tools', this)">Varshaphal &amp; Tools</button>
+    <button class="mod-btn" type="button" role="tab" aria-selected="false" aria-controls="mod-workspace" tabindex="-1" id="m-workspace" data-hi="कार्यक्षेत्र एवं प्रयोगशाला" onclick="showModule('workspace', this)">Workspace &amp; Lab</button>
+    <button class="mod-btn" type="button" role="tab" aria-selected="false" aria-controls="mod-reports" tabindex="-1" id="m-reports" data-hi="रिपोर्ट व संग्रह" onclick="showModule('reports', this); loadLibrary();">Reports</button>
+  </div></nav>
 
   <div class="hdr-actions">
     <div id="calc-pill" class="status-pill" aria-live="polite">
       <span id="calc-dot" class="status-dot"></span>
-      <span id="calc-pill-text">Ready</span>
+      <span id="calc-pill-text" data-hi="तैयार">Ready</span>
     </div>
-    <div class="seg" role="group" aria-label="Experience Mode">
-      <button id="mode-std" class="active" type="button" onclick="setMode('standard')">Standard</button>
-      <button id="mode-pro" type="button" onclick="setMode('pro')">Professional</button>
+    <div class="seg" role="group" aria-label="Experience Mode" data-hi-aria="अनुभव मोड">
+      <button id="mode-std" class="active" type="button" aria-pressed="true" data-hi="सामान्य" onclick="setMode('standard')">Standard</button>
+      <button id="mode-pro" type="button" aria-pressed="false" data-hi="पेशेवर" onclick="setMode('pro')">Professional</button>
     </div>
-    <select id="display-zone" class="hdr-select" aria-label="Display Timezone" onchange="renderAll()">
+    <select id="display-zone" class="hdr-select" aria-label="Display Timezone" data-hi-aria="प्रदर्शन समय क्षेत्र" onchange="renderAll()">
       <option value="Asia/Kolkata" selected>IST (Asia/Kolkata)</option>
       <option value="UTC">UTC</option>
-      <option value="LOCAL">Birth Zone</option>
+      <option value="LOCAL" data-hi="जन्म समय क्षेत्र">Birth Zone</option>
     </select>
     <button id="digit-btn" class="hdr-btn" type="button" onclick="toggleDigits()" aria-pressed="true">अंक: ०-९</button>
-    <button id="lang-btn" class="hdr-btn active" type="button" onclick="toggleLang()" aria-pressed="true">EN / हिन्दी</button>
+    <button id="lang-btn" class="hdr-btn active" type="button" onclick="toggleLang()" aria-pressed="true" aria-label="भाषा बदलें: English / हिन्दी" lang="hi">EN / हिन्दी</button>
   </div>
 </header>
 
 <div id="workspace" class="workspace">
   <!-- LEFT PANEL: Birth Details -->
-  <aside class="panel left-pane" aria-label="Birth Details">
+  <aside class="panel left-pane" aria-label="Birth Details" data-hi-aria="जन्म विवरण">
     <div class="pane-hdr">
       <h2 id="lbl-birth-hdr" class="pane-title">Birth Details</h2>
-      <button type="button" class="icon-btn" onclick="toggleLeftPane()" title="Collapse Birth Panel">«</button>
+      <button type="button" class="icon-btn" onclick="toggleLeftPane()" title="Collapse Birth Panel" aria-label="Collapse birth panel" data-hi-title="जन्म पैनल छिपाएँ" data-hi-aria="जन्म पैनल छिपाएँ"><span aria-hidden="true">«</span></button>
     </div>
 
     <div>
       <label id="lbl-saved-quick" for="quick-saved-select">Saved Kundali</label>
       <select id="quick-saved-select" onchange="loadQuickSaved(this.value)">
-        <option value="">-- Current / New Entry --</option>
+        <option value="" data-hi="-- वर्तमान / नई प्रविष्टि --">-- Current / New Entry --</option>
       </select>
     </div>
 
     <div class="row">
       <div>
         <label id="lbl-name" for="name">Subject Name</label>
-        <input id="name" value="Sample Reference" placeholder="Enter name" oninput="markDirty()" />
+        <input id="name" value="Sample Reference" placeholder="Enter name" data-hi-ph="नाम लिखें" autocomplete="name" oninput="markDirty()" />
       </div>
       <div>
         <label id="lbl-gender" for="gender">Profile</label>
         <select id="gender" onchange="markDirty()">
-          <option value="M">पुरुष (Male)</option>
-          <option value="F">महिला (Female)</option>
-          <option value="O" selected>अन्य / सामान्य</option>
+          <option value="M" data-hi="पुरुष">Male</option>
+          <option value="F" data-hi="महिला">Female</option>
+          <option value="O" selected data-hi="अन्य / सामान्य">Other / General</option>
         </select>
       </div>
     </div>
 
     <div>
       <label id="lbl-local" class="req" for="local">Birth Date &amp; Time (Local)</label>
-      <input id="local" type="datetime-local" value="1990-01-01T12:00" oninput="markDirty()" />
+      <input id="local" type="datetime-local" value="1990-01-01T12:00" required aria-required="true" aria-describedby="tz-hint" oninput="markDirty()" />
       <div id="tz-hint" class="field-hint">Zone: Asia/Kolkata · 24h local time</div>
     </div>
 
     <div class="places">
       <label id="lbl-place" class="req" for="place-q">Birth Location</label>
-      <input id="place-q" value="New Delhi, IN" placeholder="Search city (e.g. Delhi, Mumbai)..." oninput="searchPlaces(this.value)" autocomplete="off" />
-      <div id="place-list" class="place-list" style="display:none;" role="listbox"></div>
+      <input id="place-q" value="New Delhi, IN" placeholder="Search city (e.g. Delhi, Mumbai)..." data-hi-ph="शहर खोजें (जैसे दिल्ली, मुंबई)..." oninput="searchPlaces(this.value)" onkeydown="placeKey(event)" onblur="setTimeout(closePlaces, 150)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="place-list" aria-required="true" aria-describedby="coord-hint" />
+      <div id="place-list" class="place-list" style="display:none;" role="listbox" aria-labelledby="lbl-place"></div>
+      <div id="place-live" class="sr-only" aria-live="polite"></div>
       <div id="coord-hint" class="field-hint">28.6139° N, 77.2090° E</div>
     </div>
 
@@ -792,11 +832,11 @@ UI_HTML = """<!doctype html>
       <summary id="lbl-adv-settings">Advanced Calculation Settings</summary>
       <div class="acc-body">
         <div class="row">
-          <div><label id="lbl-lat" for="lat">Latitude</label><input id="lat" type="number" step="0.0001" value="28.6139" oninput="markDirty();updateCoordHint()" /></div>
-          <div><label id="lbl-lon" for="lon">Longitude</label><input id="lon" type="number" step="0.0001" value="77.2090" oninput="markDirty();updateCoordHint()" /></div>
+          <div><label id="lbl-lat" for="lat">Latitude</label><input id="lat" type="number" step="0.0001" inputmode="decimal" value="28.6139" oninput="markDirty();updateCoordHint()" /></div>
+          <div><label id="lbl-lon" for="lon">Longitude</label><input id="lon" type="number" step="0.0001" inputmode="decimal" value="77.2090" oninput="markDirty();updateCoordHint()" /></div>
         </div>
         <label id="lbl-zone" for="zone">Timezone (IANA)</label>
-        <input id="zone" value="Asia/Kolkata" oninput="markDirty();updateCoordHint()" />
+        <input id="zone" value="Asia/Kolkata" autocomplete="off" oninput="markDirty();updateCoordHint()" />
         <div class="row">
           <div>
             <label id="lbl-ay" for="ayanamsa">Ayanamsa</label>
@@ -830,11 +870,11 @@ UI_HTML = """<!doctype html>
             </select>
           </div>
           <div>
-            <label for="chart-style">Chart Style</label>
+            <label for="chart-style" data-hi="चार्ट शैली">Chart Style</label>
             <select id="chart-style" onchange="if(DATA) renderChart()">
-              <option value="NORTH">North Indian</option>
-              <option value="SOUTH">South Indian</option>
-              <option value="EAST">East Indian</option>
+              <option value="NORTH" data-hi="उत्तर भारतीय">North Indian</option>
+              <option value="SOUTH" data-hi="दक्षिण भारतीय">South Indian</option>
+              <option value="EAST" data-hi="पूर्व भारतीय">East Indian</option>
             </select>
           </div>
         </div>
@@ -859,7 +899,7 @@ UI_HTML = """<!doctype html>
           <div>
             <label id="lbl-fold" for="fold">DST Fold</label>
             <select id="fold" onchange="markDirty()">
-              <option value="">Auto</option>
+              <option value="" data-hi="स्वतः">Auto</option>
               <option value="first">first</option>
               <option value="second">second</option>
             </select>
@@ -877,28 +917,28 @@ UI_HTML = """<!doctype html>
       <div class="acc-body">
         <div class="row">
           <div>
-            <label for="father-name">Father's Name / पिता</label>
-            <input id="father-name" value="" placeholder="Optional" oninput="markDirty()" />
+            <label for="father-name" data-hi="पिता का नाम">Father's Name</label>
+            <input id="father-name" value="" placeholder="Optional" data-hi-ph="वैकल्पिक" oninput="markDirty()" />
           </div>
           <div>
-            <label for="mother-name">Mother's Name / माता</label>
-            <input id="mother-name" value="" placeholder="Optional" oninput="markDirty()" />
+            <label for="mother-name" data-hi="माता का नाम">Mother's Name</label>
+            <input id="mother-name" value="" placeholder="Optional" data-hi-ph="वैकल्पिक" oninput="markDirty()" />
           </div>
         </div>
         <div class="row">
           <div>
-            <label for="place-name">Display Place</label>
-            <input id="place-name" value="New Delhi, India" placeholder="City, Country" oninput="markDirty()" />
+            <label for="place-name" data-hi="प्रदर्शित स्थान">Display Place</label>
+            <input id="place-name" value="New Delhi, India" placeholder="City, Country" data-hi-ph="शहर, देश" oninput="markDirty()" />
           </div>
           <div>
-            <label for="gotra">Gotra / गोत्र</label>
-            <input id="gotra" value="" placeholder="Optional" oninput="markDirty()" />
+            <label for="gotra" data-hi="गोत्र">Gotra</label>
+            <input id="gotra" value="" placeholder="Optional" data-hi-ph="वैकल्पिक" oninput="markDirty()" />
           </div>
         </div>
       </div>
     </details>
 
-    <div id="dirty-banner" class="dirty-banner">Inputs modified. Generate Kundali to update charts.</div>
+    <div id="dirty-banner" class="dirty-banner" role="status" data-hi="विवरण बदले गए हैं। चार्ट अद्यतन करने के लिए कुंडली बनाएँ।">Inputs modified. Generate Kundali to update charts.</div>
     <button id="btn-gen" type="button" onclick="computeAll()">Generate Kundali</button>
     <div class="btn-row">
       <button id="btn-save-quick" class="secondary" type="button" onclick="saveQuickKundali()">Save</button>
@@ -910,51 +950,53 @@ UI_HTML = """<!doctype html>
   </aside>
 
   <!-- CENTER PANEL: Main Workspace -->
-  <main class="panel center-pane">
+  <main class="panel center-pane" id="main" tabindex="-1">
     <!-- MODULE 0: CEO / PERSONAL DASHBOARD -->
-    <section id="mod-dashboard" style="display:none;">
+    <section id="mod-dashboard" role="tabpanel" aria-labelledby="m-dashboard" tabindex="0" style="display:none;">
       <div id="dashboard-overview"></div>
     </section>
 
     <!-- MODULE 1: KUNDALI -->
-    <section id="mod-kundali">
+    <section id="mod-kundali" role="tabpanel" aria-labelledby="m-kundali" tabindex="0">
       <div class="chart-toolbar">
-        <div class="chart-controls" role="tablist" aria-label="Chart Type">
-          <button class="tab active" role="tab" aria-selected="true" onclick="selectChart('D1', this)" id="c-D1">D1</button>
-          <button class="tab" role="tab" aria-selected="false" onclick="selectChart('D9', this)" id="c-D9">D9</button>
-          <button class="tab" role="tab" aria-selected="false" onclick="selectChart('CHANDRA', this)" id="c-CHANDRA">Chandra</button>
-          <button class="tab" role="tab" aria-selected="false" onclick="selectChart('CHALIT', this)" id="c-CHALIT">Chalit</button>
-          <button class="tab" role="tab" aria-selected="false" onclick="selectChart('SUDARSHAN', this)" id="c-SUDARSHAN">Sudarshan</button>
-          <select id="varga-select" class="varga-select" aria-label="Varga Chart Selector" onchange="selectVarga(this.value)">
-            <option value="">More Vargas (D2–D60)...</option>
-            <option value="D2">D2 · Hora (Wealth)</option>
-            <option value="D3">D3 · Drekkana (Siblings)</option>
-            <option value="D4">D4 · Chaturthamsha (Assets)</option>
-            <option value="D7">D7 · Saptamsha (Progeny)</option>
-            <option value="D10">D10 · Dashamsha (Career)</option>
-            <option value="D12">D12 · Dwadashamsha (Parents)</option>
-            <option value="D24">D24 · Chaturvimshamsha (Education)</option>
-            <option value="D60">D60 · Shashtiamsha (Karma)</option>
+        <div class="chart-controls">
+          <div class="chart-controls" role="tablist" aria-label="Chart Type" data-hi-aria="चार्ट प्रकार">
+          <button class="tab active" type="button" role="tab" aria-selected="true" aria-controls="chart-panel" tabindex="0" onclick="selectChart('D1', this)" id="c-D1" aria-label="D1 Rashi chart" data-hi-aria="D1 राशि कुंडली">D1</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" onclick="selectChart('D9', this)" id="c-D9" aria-label="D9 Navamsha chart" data-hi-aria="D9 नवांश कुंडली">D9</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" onclick="selectChart('CHANDRA', this)" id="c-CHANDRA" data-hi="चंद्र">Chandra</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" onclick="selectChart('CHALIT', this)" id="c-CHALIT" data-hi="चलित">Chalit</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="chart-panel" tabindex="-1" onclick="selectChart('SUDARSHAN', this)" id="c-SUDARSHAN" data-hi="सुदर्शन">Sudarshan</button>
+          </div>
+          <select id="varga-select" class="varga-select" aria-label="Varga Chart Selector" data-hi-aria="वर्ग कुंडली चुनें" onchange="selectVarga(this.value)">
+            <option value="" data-hi="अन्य वर्ग (D2–D60)...">More Vargas (D2–D60)...</option>
+            <option value="D2" data-hi="D2 · होरा (धन)">D2 · Hora (Wealth)</option>
+            <option value="D3" data-hi="D3 · द्रेष्काण (भाई-बहन)">D3 · Drekkana (Siblings)</option>
+            <option value="D4" data-hi="D4 · चतुर्थांश (संपत्ति)">D4 · Chaturthamsha (Assets)</option>
+            <option value="D7" data-hi="D7 · सप्तांश (संतान)">D7 · Saptamsha (Progeny)</option>
+            <option value="D10" data-hi="D10 · दशमांश (करियर)">D10 · Dashamsha (Career)</option>
+            <option value="D12" data-hi="D12 · द्वादशांश (माता-पिता)">D12 · Dwadashamsha (Parents)</option>
+            <option value="D24" data-hi="D24 · चतुर्विंशांश (शिक्षा)">D24 · Chaturvimshamsha (Education)</option>
+            <option value="D60" data-hi="D60 · षष्ट्यंश (कर्म)">D60 · Shashtiamsha (Karma)</option>
           </select>
-          <select class="varga-select" aria-label="Quick Chart Style" onchange="document.getElementById('chart-style').value=this.value; if(DATA) renderChart();" id="quick-chart-style">
-            <option value="NORTH">North Indian</option>
-            <option value="SOUTH">South Indian</option>
-            <option value="EAST">East Indian</option>
+          <select class="varga-select" aria-label="Quick Chart Style" data-hi-aria="चार्ट शैली" onchange="document.getElementById('chart-style').value=this.value; if(DATA) renderChart();" id="quick-chart-style">
+            <option value="NORTH" data-hi="उत्तर भारतीय">North Indian</option>
+            <option value="SOUTH" data-hi="दक्षिण भारतीय">South Indian</option>
+            <option value="EAST" data-hi="पूर्व भारतीय">East Indian</option>
           </select>
         </div>
         <div class="chart-controls">
-          <button type="button" class="icon-btn" onclick="toggleLeftPane()" id="btn-toggle-left" title="Toggle Birth Panel">Birth Form</button>
-          <button type="button" class="icon-btn" onclick="zoomChart(-0.1)" title="Zoom Out">-</button>
-          <span id="zoom-lbl" class="muted">100%</span>
-          <button type="button" class="icon-btn" onclick="zoomChart(0.1)" title="Zoom In">+</button>
-          <button type="button" class="icon-btn" onclick="resetZoom()">Reset</button>
-          <button type="button" class="icon-btn" onclick="downloadSvg()">SVG</button>
-          <button type="button" class="icon-btn" onclick="exportKundaliCsv()">CSV</button>
-          <button type="button" class="icon-btn" onclick="toggleRightPane()" id="btn-toggle-right" title="Toggle Inspector">Inspector</button>
+          <button type="button" class="icon-btn" onclick="toggleLeftPane()" id="btn-toggle-left" title="Toggle Birth Panel" data-hi-title="जन्म पैनल दिखाएँ/छिपाएँ" data-hi="जन्म फ़ॉर्म">Birth Form</button>
+          <button type="button" class="icon-btn" onclick="zoomChart(-0.1)" title="Zoom Out" aria-label="Zoom out" data-hi-title="छोटा करें" data-hi-aria="छोटा करें"><span aria-hidden="true">−</span></button>
+          <span id="zoom-lbl" class="muted" aria-live="polite">100%</span>
+          <button type="button" class="icon-btn" onclick="zoomChart(0.1)" title="Zoom In" aria-label="Zoom in" data-hi-title="बड़ा करें" data-hi-aria="बड़ा करें"><span aria-hidden="true">+</span></button>
+          <button type="button" class="icon-btn" onclick="resetZoom()" data-hi="रीसेट">Reset</button>
+          <button type="button" class="icon-btn" onclick="downloadSvg()" aria-label="Download chart as SVG" data-hi-aria="चार्ट SVG डाउनलोड करें">SVG</button>
+          <button type="button" class="icon-btn" onclick="exportKundaliCsv()" aria-label="Export positions as CSV" data-hi-aria="स्थितियाँ CSV में निर्यात करें">CSV</button>
+          <button type="button" class="icon-btn" onclick="toggleRightPane()" id="btn-toggle-right" title="Toggle Inspector" data-hi-title="निरीक्षक दिखाएँ/छिपाएँ" data-hi="निरीक्षक">Inspector</button>
         </div>
       </div>
 
-      <div class="canvas-stage">
+      <div class="canvas-stage" id="chart-panel" role="tabpanel" aria-labelledby="c-D1" tabindex="0">
         <div id="svg-box" class="svg-box"></div>
         <div id="chart-legend" class="legend"></div>
       </div>
@@ -975,116 +1017,116 @@ UI_HTML = """<!doctype html>
     </section>
 
     <!-- MODULE 2: ANALYSIS -->
-    <section id="mod-analysis" style="display:none;">
-      <div class="subtabs" role="tablist" aria-label="Analysis Submodules">
-        <button class="tab active" role="tab" onclick="showSub('analysis', 'graha', this)">Graha &amp; Dignity</button>
-        <button class="tab" role="tab" onclick="showSub('analysis', 'bhava', this)">Bhava &amp; Chalit</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('analysis', 'shadbala', this)">Shadbala &amp; Avastha</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('analysis', 'maitri', this)">Maitri (7×7)</button>
-        <button class="tab" role="tab" onclick="showSub('analysis', 'yogas', this)">Yogas &amp; Doshas</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('analysis', 'ashtakavarga', this)">Ashtakavarga</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('analysis', 'jaimini', this)">Jaimini</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('analysis', 'kp', this)">KP System</button>
-        <button class="tab" role="tab" onclick="showSub('analysis', 'panchang', this)">Panchanga &amp; Avakhada</button>
+    <section id="mod-analysis" role="tabpanel" aria-labelledby="m-analysis" tabindex="0" style="display:none;">
+      <div class="subtabs" role="tablist" aria-label="Analysis Submodules" data-hi-aria="विश्लेषण उप-मॉड्यूल">
+        <button class="tab active" type="button" role="tab" aria-selected="true" tabindex="0" onclick="showSub('analysis', 'graha', this)" data-hi="ग्रह एवं अवस्था">Graha &amp; Dignity</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'bhava', this)" data-hi="भाव एवं चलित">Bhava &amp; Chalit</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'shadbala', this)" data-hi="षड्बल एवं अवस्था">Shadbala &amp; Avastha</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'maitri', this)" data-hi="मैत्री (७×७)">Maitri (7×7)</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'yogas', this)" data-hi="योग एवं दोष">Yogas &amp; Doshas</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'ashtakavarga', this)" data-hi="अष्टकवर्ग">Ashtakavarga</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'jaimini', this)" data-hi="जैमिनी">Jaimini</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'kp', this)" data-hi="केपी पद्धति">KP System</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('analysis', 'panchang', this)" data-hi="पंचांग एवं अवकहड़ा">Panchanga &amp; Avakhada</button>
       </div>
-      <div id="sub-analysis-graha"></div>
-      <div id="sub-analysis-bhava" style="display:none;"></div>
-      <div id="sub-analysis-shadbala" style="display:none;"></div>
-      <div id="sub-analysis-maitri" style="display:none;"></div>
-      <div id="sub-analysis-yogas" style="display:none;"></div>
-      <div id="sub-analysis-ashtakavarga" style="display:none;"></div>
-      <div id="sub-analysis-jaimini" style="display:none;"></div>
-      <div id="sub-analysis-kp" style="display:none;"></div>
-      <div id="sub-analysis-panchang" style="display:none;"></div>
+      <div id="sub-analysis-graha" role="tabpanel"None></div>
+      <div id="sub-analysis-bhava" role="tabpanel" style="display:none;"></div>
+      <div id="sub-analysis-shadbala" role="tabpanel" style="display:none;"></div>
+      <div id="sub-analysis-maitri" role="tabpanel" style="display:none;"></div>
+      <div id="sub-analysis-yogas" role="tabpanel" style="display:none;"></div>
+      <div id="sub-analysis-ashtakavarga" role="tabpanel" style="display:none;"></div>
+      <div id="sub-analysis-jaimini" role="tabpanel" style="display:none;"></div>
+      <div id="sub-analysis-kp" role="tabpanel" style="display:none;"></div>
+      <div id="sub-analysis-panchang" role="tabpanel" style="display:none;"></div>
     </section>
 
     <!-- MODULE 3: DASHA & TIMING -->
-    <section id="mod-dasha" style="display:none;">
-      <div class="subtabs" role="tablist" aria-label="Dasha and Timing Submodules">
-        <button class="tab active" role="tab" onclick="showSub('dasha', 'vimshottari', this)">Vimshottari</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('dasha', 'yogini', this)">Yogini</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('dasha', 'ashtottari', this)">Ashtottari &amp; Tribhagi</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('dasha', 'chara', this)">Chara Dasha</button>
-        <button class="tab" role="tab" onclick="showSub('dasha', 'forecast', this)">Gochara (1-Yr)</button>
-        <button class="tab" role="tab" onclick="showSub('dasha', 'timeline', this)">10-Yr Timeline</button>
-        <button class="tab" role="tab" onclick="showSub('dasha', 'sadesati', this)">Sade Sati (30-Yr)</button>
+    <section id="mod-dasha" role="tabpanel" aria-labelledby="m-dasha" tabindex="0" style="display:none;">
+      <div class="subtabs" role="tablist" aria-label="Dasha and Timing Submodules" data-hi-aria="दशा एवं गोचर उप-मॉड्यूल">
+        <button class="tab active" type="button" role="tab" aria-selected="true" tabindex="0" onclick="showSub('dasha', 'vimshottari', this)" data-hi="विंशोत्तरी">Vimshottari</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'yogini', this)" data-hi="योगिनी">Yogini</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'ashtottari', this)" data-hi="अष्टोत्तरी एवं त्रिभागी">Ashtottari &amp; Tribhagi</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'chara', this)" data-hi="चर दशा">Chara Dasha</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'forecast', this)" data-hi="गोचर (१ वर्ष)">Gochara (1-Yr)</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'timeline', this)" data-hi="१० वर्ष समय-रेखा">10-Yr Timeline</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'sadesati', this)" data-hi="साढ़ेसाती (३० वर्ष)">Sade Sati (30-Yr)</button>
       </div>
-      <div id="sub-dasha-vimshottari"></div>
-      <div id="sub-dasha-yogini" style="display:none;"></div>
-      <div id="sub-dasha-ashtottari" style="display:none;"></div>
-      <div id="sub-dasha-chara" style="display:none;"></div>
-      <div id="sub-dasha-forecast" style="display:none;"></div>
-      <div id="sub-dasha-timeline" style="display:none;"></div>
-      <div id="sub-dasha-sadesati" style="display:none;"></div>
+      <div id="sub-dasha-vimshottari" role="tabpanel"None></div>
+      <div id="sub-dasha-yogini" role="tabpanel" style="display:none;"></div>
+      <div id="sub-dasha-ashtottari" role="tabpanel" style="display:none;"></div>
+      <div id="sub-dasha-chara" role="tabpanel" style="display:none;"></div>
+      <div id="sub-dasha-forecast" role="tabpanel" style="display:none;"></div>
+      <div id="sub-dasha-timeline" role="tabpanel" style="display:none;"></div>
+      <div id="sub-dasha-sadesati" role="tabpanel" style="display:none;"></div>
     </section>
 
     <!-- MODULE 4: PREDICTIONS -->
-    <section id="mod-predictions" style="display:none;">
-      <div class="subtabs" role="tablist" aria-label="Predictions Submodules">
-        <button class="tab active" role="tab" onclick="showSub('predictions', 'profile', this)">Life Profile</button>
-        <button class="tab" role="tab" onclick="showSub('predictions', 'ask', this)">AI Astrologer</button>
-        <button class="tab" role="tab" onclick="showSub('predictions', 'cross', this)">Cross-System &amp; Evidence</button>
-        <button class="tab" role="tab" onclick="showSub('predictions', 'kb', this)">Knowledge Bank</button>
-        <button class="tab pro-only" role="tab" onclick="showSub('predictions', 'evidence', this)">Evidence Trace</button>
+    <section id="mod-predictions" role="tabpanel" aria-labelledby="m-predictions" tabindex="0" style="display:none;">
+      <div class="subtabs" role="tablist" aria-label="Predictions Submodules" data-hi-aria="फलादेश उप-मॉड्यूल">
+        <button class="tab active" type="button" role="tab" aria-selected="true" tabindex="0" onclick="showSub('predictions', 'profile', this)" data-hi="जीवन प्रोफ़ाइल">Life Profile</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('predictions', 'ask', this)" data-hi="AI ज्योतिषी">AI Astrologer</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('predictions', 'cross', this)" data-hi="बहु-पद्धति एवं साक्ष्य">Cross-System &amp; Evidence</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('predictions', 'kb', this)" data-hi="ज्ञान कोष">Knowledge Bank</button>
+        <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('predictions', 'evidence', this)" data-hi="साक्ष्य विवरण">Evidence Trace</button>
       </div>
-      <div id="sub-predictions-profile"></div>
-      <div id="sub-predictions-ask" style="display:none;"></div>
-      <div id="sub-predictions-cross" style="display:none;"></div>
-      <div id="sub-predictions-kb" style="display:none;"></div>
-      <div id="sub-predictions-evidence" style="display:none;"></div>
+      <div id="sub-predictions-profile" role="tabpanel"None></div>
+      <div id="sub-predictions-ask" role="tabpanel" style="display:none;"></div>
+      <div id="sub-predictions-cross" role="tabpanel" style="display:none;"></div>
+      <div id="sub-predictions-kb" role="tabpanel" style="display:none;"></div>
+      <div id="sub-predictions-evidence" role="tabpanel" style="display:none;"></div>
     </section>
 
     <!-- MODULE 5: VARSHAPHAL & TOOLS -->
-    <section id="mod-tools" style="display:none;">
-      <div class="subtabs" role="tablist" aria-label="Varshaphal and Tools Submodules">
-        <button class="tab active" role="tab" onclick="showSub('tools', 'varshaphal', this)">Varshaphal</button>
-        <button class="tab" role="tab" onclick="showSub('tools', 'muhurta', this)">Muhurta (118-Event)</button>
-        <button class="tab" role="tab" onclick="showSub('tools', 'synastry', this)">Compatibility</button>
-        <button class="tab" role="tab" onclick="showSub('tools', 'prashna', this)">Prashna</button>
-        <button class="tab" role="tab" onclick="showSub('tools', 'btr', this)">BTR &amp; Notes</button>
-        <button class="tab" role="tab" onclick="showSub('tools', 'chakras', this)">Chakras &amp; Numerology</button>
-        <button class="tab" role="tab" onclick="showSub('tools', 'uncertainty', this)">Time Uncertainty</button>
+    <section id="mod-tools" role="tabpanel" aria-labelledby="m-tools" tabindex="0" style="display:none;">
+      <div class="subtabs" role="tablist" aria-label="Varshaphal and Tools Submodules" data-hi-aria="वर्षफल एवं उपकरण उप-मॉड्यूल">
+        <button class="tab active" type="button" role="tab" aria-selected="true" tabindex="0" onclick="showSub('tools', 'varshaphal', this)" data-hi="वर्षफल">Varshaphal</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('tools', 'muhurta', this)" data-hi="मुहूर्त (११८ कार्य)">Muhurta (118-Event)</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('tools', 'synastry', this)" data-hi="मिलान">Compatibility</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('tools', 'prashna', this)" data-hi="प्रश्न">Prashna</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('tools', 'btr', this)" data-hi="जन्म-समय संशोधन एवं नोट्स">BTR &amp; Notes</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('tools', 'chakras', this)" data-hi="चक्र एवं अंक ज्योतिष">Chakras &amp; Numerology</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('tools', 'uncertainty', this)" data-hi="समय अनिश्चितता">Time Uncertainty</button>
       </div>
-      <div id="sub-tools-varshaphal"></div>
-      <div id="sub-tools-muhurta" style="display:none;"></div>
-      <div id="sub-tools-synastry" style="display:none;"></div>
-      <div id="sub-tools-prashna" style="display:none;"></div>
-      <div id="sub-tools-btr" style="display:none;"></div>
-      <div id="sub-tools-chakras" style="display:none;"></div>
-      <div id="tab-uncertainty" style="display:none;"></div>
+      <div id="sub-tools-varshaphal" role="tabpanel"None></div>
+      <div id="sub-tools-muhurta" role="tabpanel" style="display:none;"></div>
+      <div id="sub-tools-synastry" role="tabpanel" style="display:none;"></div>
+      <div id="sub-tools-prashna" role="tabpanel" style="display:none;"></div>
+      <div id="sub-tools-btr" role="tabpanel" style="display:none;"></div>
+      <div id="sub-tools-chakras" role="tabpanel" style="display:none;"></div>
+      <div id="tab-uncertainty" role="tabpanel" style="display:none;"></div>
     </section>
 
     <!-- MODULE 6: WORKSPACE & RESEARCH LAB -->
-    <section id="mod-workspace" style="display:none;">
-      <div class="subtabs" role="tablist" aria-label="Workspace and Research Lab">
-        <button class="tab active" role="tab" onclick="showSub('workspace', 'crm', this)">Client CRM &amp; Calendar</button>
-        <button class="tab" role="tab" onclick="showSub('workspace', 'lab', this)">Research Lab</button>
+    <section id="mod-workspace" role="tabpanel" aria-labelledby="m-workspace" tabindex="0" style="display:none;">
+      <div class="subtabs" role="tablist" aria-label="Workspace and Research Lab" data-hi-aria="कार्यक्षेत्र एवं प्रयोगशाला">
+        <button class="tab active" type="button" role="tab" aria-selected="true" tabindex="0" onclick="showSub('workspace', 'crm', this)" data-hi="ग्राहक प्रबंधन एवं कैलेंडर">Client CRM &amp; Calendar</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('workspace', 'lab', this)" data-hi="अनुसंधान प्रयोगशाला">Research Lab</button>
       </div>
-      <div id="sub-workspace-crm"></div>
-      <div id="sub-workspace-lab" style="display:none;"></div>
+      <div id="sub-workspace-crm" role="tabpanel"None></div>
+      <div id="sub-workspace-lab" role="tabpanel" style="display:none;"></div>
     </section>
 
     <!-- MODULE 6: REPORTS -->
-    <section id="mod-reports" style="display:none;">
+    <section id="mod-reports" role="tabpanel" aria-labelledby="m-reports" tabindex="0" style="display:none;">
       <div id="tab-library"></div>
     </section>
   </main>
 
   <!-- RIGHT PANEL: Contextual Bhava & Graha Inspector -->
-  <aside class="panel right-pane" aria-label="Chart Inspector">
+  <aside class="panel right-pane" aria-label="Chart Inspector" data-hi-aria="भाव एवं ग्रह निरीक्षक">
     <div class="pane-hdr">
       <h2 id="lbl-inspector-hdr" class="pane-title">Chart Inspector</h2>
       <div style="display:flex; gap:6px; align-items:center;">
-        <div class="seg">
-          <button id="insp-mode-bhava" class="active" type="button" onclick="setInspectorMode('bhava')">Bhava</button>
-          <button id="insp-mode-graha" type="button" onclick="setInspectorMode('graha')">Graha</button>
+        <div class="seg" role="group" aria-label="Inspector mode" data-hi-aria="निरीक्षक मोड">
+          <button id="insp-mode-bhava" class="active" type="button" aria-pressed="true" data-hi="भाव" onclick="setInspectorMode('bhava')">Bhava</button>
+          <button id="insp-mode-graha" type="button" aria-pressed="false" data-hi="ग्रह" onclick="setInspectorMode('graha')">Graha</button>
         </div>
-        <button type="button" class="icon-btn" onclick="toggleRightPane()" title="Collapse Inspector">»</button>
+        <button type="button" class="icon-btn" onclick="toggleRightPane()" title="Collapse Inspector" aria-label="Collapse inspector" data-hi-title="निरीक्षक छिपाएँ" data-hi-aria="निरीक्षक छिपाएँ"><span aria-hidden="true">»</span></button>
       </div>
     </div>
 
     <div id="inspector-selector"></div>
-    <div id="inspector-body" class="muted">Click any house or planet in the chart to inspect details.</div>
+    <div id="inspector-body" class="muted" aria-live="polite" data-hi="विवरण देखने के लिए चार्ट में किसी भाव या ग्रह पर क्लिक करें।">Click any house or planet in the chart to inspect details.</div>
   </aside>
 </div>
 
@@ -1092,27 +1134,27 @@ UI_HTML = """<!doctype html>
 <div id="pdf-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
   <div class="modal">
     <div class="modal-hdr">
-      <h3 id="pdf-modal-title" style="margin:0;">Export Kundali PDF Report</h3>
-      <button type="button" class="icon-btn" onclick="closePdfModal()">✕</button>
+      <h3 id="pdf-modal-title" style="margin:0;" data-hi="कुंडली PDF रिपोर्ट निर्यात">Export Kundali PDF Report</h3>
+      <button type="button" class="icon-btn" onclick="closePdfModal()" aria-label="Close" data-hi-aria="बंद करें"><span aria-hidden="true">✕</span></button>
     </div>
-    <label for="modal-pdf-lang">Report Language</label>
+    <label for="modal-pdf-lang" data-hi="रिपोर्ट की भाषा">Report Language</label>
     <select id="modal-pdf-lang">
       <option value="hi">हिन्दी (Hindi)</option>
       <option value="en">English</option>
     </select>
-    <label for="modal-pdf-dz">Display Timezone</label>
+    <label for="modal-pdf-dz" data-hi="प्रदर्शन समय क्षेत्र">Display Timezone</label>
     <select id="modal-pdf-dz">
       <option value="Asia/Kolkata">IST (Asia/Kolkata)</option>
       <option value="UTC">UTC</option>
-      <option value="LOCAL">Birth Zone</option>
+      <option value="LOCAL" data-hi="जन्म समय क्षेत्र">Birth Zone</option>
     </select>
     <div class="chk-row">
       <input id="modal-pdf-ext" type="checkbox" checked />
-      <label for="modal-pdf-ext">Include Extended Analysis (Vargas, Shadbala, Yogas, Dasha)</label>
+      <label for="modal-pdf-ext" data-hi="विस्तृत विश्लेषण शामिल करें (वर्ग, षड्बल, योग, दशा)">Include Extended Analysis (Vargas, Shadbala, Yogas, Dasha)</label>
     </div>
     <div style="display:flex; gap:8px; margin-top:16px;">
-      <button type="button" onclick="confirmDownloadPdf()" style="margin:0;">Download PDF</button>
-      <button type="button" class="secondary" onclick="closePdfModal(); showModule('reports', document.getElementById('m-reports')); loadLibrary(); showLibSub('settings');">Full Report Builder</button>
+      <button type="button" onclick="confirmDownloadPdf()" style="margin:0;" data-hi="PDF डाउनलोड करें">Download PDF</button>
+      <button type="button" class="secondary" onclick="closePdfModal(); showModule('reports', document.getElementById('m-reports')); loadLibrary(); showLibSub('settings');" data-hi="पूर्ण रिपोर्ट निर्माता">Full Report Builder</button>
     </div>
   </div>
 </div>
@@ -1133,13 +1175,14 @@ const I18N = {
     idSettings: "Family & Identity Details",
     gen: "Generate Kundali", saveQuick: "Save", pdf: "PDF", print: "Print",
     mKundali: "Kundali", mAnalysis: "Analysis", mDasha: "Dasha & Timing",
-    mPred: "Predictions", mTools: "Jyotish Tools", mReports: "Reports",
+    mPred: "Predictions", mTools: "Varshaphal & Tools", mReports: "Reports",
     inspectorHdr: "Chart Inspector",
     chartTable: "House Data Table",
     planetSummary: "Planetary Positions (Click row to inspect)",
     computing: "Calculating...", ready: "Calculated",
-    legend: "<strong>As / ल</strong> Lagna &nbsp; <strong>(R)</strong> Retrograde &nbsp; <strong>(C)</strong> Combust &nbsp; <strong>H</strong> Whole-sign &nbsp; <strong>C</strong> Chalit &nbsp; <strong>1–12</strong> Rashi",
-    digitsOn: "अंक: ०-९", digitsOff: "Digits: 0-9"
+    legend: "<span><strong>As</strong> Lagna</span> <span><strong>(R)</strong> Retrograde</span> <span><strong>(C)</strong> Combust</span> <span><strong>0°23′</strong> Degree in sign</span> <span><strong>H</strong> Whole-sign house</span> <span><strong>C</strong> Chalit house</span> <span><strong>1–12</strong> Rashi number</span>",
+    digitsOn: "Digits: ०-९", digitsOff: "Digits: 0-9", readyPill: "Ready",
+    langAria: "Switch language: English / हिन्दी"
   },
   hi: {
     title: "पराशर चक्षु — Parashar Chakshu",
@@ -1150,7 +1193,7 @@ const I18N = {
     local: "जन्म तिथि और समय (स्थानीय)",
     lat: "अक्षांश", lon: "देशांतर", zone: "समय क्षेत्र (IANA)",
     ay: "अयनांश", bhava: "भाव प्रणाली", node: "राहु/केतु", year: "दशा वर्ष",
-    fold: "DST फ़ोल्ड", lmt: "स्थानीय माध्य समय (LMT)", name: "नाम", gender: "प्रोफ़ाइल",
+    fold: "DST (ग्रीष्मकालीन समय) विकल्प", lmt: "स्थानीय माध्य समय (LMT)", name: "नाम", gender: "प्रोफ़ाइल",
     advSettings: "उन्नत गणना सेटिंग्स",
     idSettings: "पारिवारिक व अतिरिक्त विवरण",
     gen: "कुंडली बनाएँ", saveQuick: "सहेजें", pdf: "PDF", print: "प्रिंट",
@@ -1160,15 +1203,18 @@ const I18N = {
     chartTable: "भाव डेटा तालिका",
     planetSummary: "ग्रह स्थिति (विवरण देखने के लिए पंक्ति पर क्लिक करें)",
     computing: "गणना हो रही है...", ready: "गणना पूर्ण",
-    legend: "<strong>ल / As</strong> लग्न &nbsp; <strong>(R)</strong> वक्री &nbsp; <strong>(C)</strong> अस्त &nbsp; <strong>H</strong> राशि भाव &nbsp; <strong>C</strong> चलित भाव &nbsp; <strong>१–१२</strong> राशि",
-    digitsOn: "अंक: ०-९", digitsOff: "Digits: 0-9"
+    legend: "<span><strong>ल</strong> लग्न</span> <span><strong>(R)</strong> वक्री</span> <span><strong>(C)</strong> अस्त</span> <span><strong>०°२३′</strong> राशि में अंश</span> <span><strong>भा</strong> राशि भाव</span> <span><strong>च</strong> चलित भाव</span> <span><strong>१–१२</strong> राशि क्रमांक</span>",
+    digitsOn: "अंक: ०-९", digitsOff: "अंक: 0-9", readyPill: "तैयार",
+    langAria: "भाषा बदलें: English / हिन्दी"
   }
 };
 
 const RASHI_NAMES = {
-  en: ["", "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
+  en: ["", "Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanu", "Makara", "Kumbha", "Meena"],
   hi: ["", "मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"]
 };
+const YOGINI_HI = { Mangala: "मंगला", Pingala: "पिंगला", Dhanya: "धान्या", Bhramari: "भ्रामरी", Bhadrika: "भद्रिका", Ulka: "उल्का", Siddha: "सिद्धा", Sankata: "संकटा" };
+const EVENT_HI = { INGRESS: "राशि प्रवेश", ASPECT: "दृष्टि", CONJUNCTION: "युति", RETURN: "पुनरागमन", STATION_DIRECT: "मार्गी", STATION_RETRO: "वक्री आरंभ", STATION_RETROGRADE: "वक्री आरंभ" };
 const RASHI_LORDS = ["", "MA", "VE", "ME", "MO", "SU", "ME", "VE", "MA", "JU", "SA", "SA", "JU"];
 const PLANET_NAMES = {
   en: { AS: "Lagna", SU: "Sun", MO: "Moon", MA: "Mars", ME: "Mercury", JU: "Jupiter", VE: "Venus", SA: "Saturn", RA: "Rahu", KE: "Ketu" },
@@ -1214,12 +1260,390 @@ function fmtDigits(v) {
   return DEV_DIGITS ? s.replace(/[0-9]/g, d => "०१२३४५६७८९"[d]) : s;
 }
 
+const T = (en, hi) => (LANG === "hi" ? hi : en);
+const NAK_NAMES_HI = ["", "अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशिरा", "आर्द्रा", "पुनर्वसु", "पुष्य", "आश्लेषा", "मघा", "पूर्वा फाल्गुनी", "उत्तरा फाल्गुनी", "हस्त", "चित्रा", "स्वाति", "विशाखा", "अनुराधा", "ज्येष्ठा", "मूल", "पूर्वाषाढ़ा", "उत्तराषाढ़ा", "श्रवण", "धनिष्ठा", "शतभिषा", "पूर्वभाद्रपद", "उत्तरभाद्रपद", "रेवती"];
+const DIGNITY_NAMES = {
+  en: { EXALTED: "Exalted", DEBILITATED: "Debilitated", OWN: "Own sign", OWN_SIGN: "Own sign", MOOLATRIKONA: "Moolatrikona", FRIEND: "Friendly sign", ENEMY: "Enemy sign", NEUTRAL: "Neutral" },
+  hi: { EXALTED: "उच्च", DEBILITATED: "नीच", OWN: "स्वग्रही", OWN_SIGN: "स्वग्रही", MOOLATRIKONA: "मूलत्रिकोण", FRIEND: "मित्र राशि", ENEMY: "शत्रु राशि", NEUTRAL: "सम" }
+};
+const ROLE_NAMES = {
+  en: { YOGAKARAKA: "Yogakaraka", BENEFIC: "Benefic", NEUTRAL: "Neutral", MALEFIC: "Malefic", MARAKA: "Maraka", BADHAKA: "Badhaka" },
+  hi: { YOGAKARAKA: "योगकारक", BENEFIC: "शुभ", NEUTRAL: "सम", MALEFIC: "अशुभ", MARAKA: "मारक", BADHAKA: "बाधक" }
+};
+const RELATION_NAMES = {
+  en: { ADHI_MITRA: "Great friend", MITRA: "Friend", SAMA: "Neutral", SHATRU: "Enemy", ADHI_SHATRU: "Great enemy", SELF: "Own" },
+  hi: { ADHI_MITRA: "अधिमित्र", MITRA: "मित्र", SAMA: "सम", SHATRU: "शत्रु", ADHI_SHATRU: "अधिशत्रु", SELF: "स्व" }
+};
+function rashiName(n) { return RASHI_NAMES[LANG][Number(n)] || String(n ?? ""); }
+function nakName(idx, fallback) { return LANG === "hi" ? (NAK_NAMES_HI[Number(idx)] || fallback || "") : (fallback || ""); }
+function planetName(pid) { return PLANET_NAMES[LANG][pid] || pid; }
+function dignityName(d) { return d ? (DIGNITY_NAMES[LANG][d] || String(d)) : "—"; }
+function roleName(r) { return r ? (ROLE_NAMES[LANG][r] || String(r)) : ""; }
+function relationName(r) { return r ? (RELATION_NAMES[LANG][r] || String(r)) : ""; }
+function fnNature(fnObj) {
+  if (!fnObj) return "—";
+  return [roleName(fnObj.role), fnObj.maraka ? roleName("MARAKA") : "", fnObj.badhaka ? roleName("BADHAKA") : ""].filter(Boolean).join(" · ") || "—";
+}
+function houseTag(prefix, n) {
+  const p = prefix === "C" ? T("C", "च") : T("H", "भा");
+  return p + fmtDigits(n);
+}
+/* D°M'S" strings already carry their own degree sign; plain numbers get one. */
+function fmtDeg(v) {
+  if (v == null || v === "") return "—";
+  const s = String(v);
+  if (s.includes("°")) return fmtDigits(s.replace(/'/g, "′").replace(/"/g, "″").replace(/°+$/, "°"));
+  return fmtDigits(s) + "°";
+}
+function shortDeg(v) {
+  const m = /^\\s*(\\d+)\\s*°\\s*(\\d+)/.exec(String(v ?? ""));
+  if (!m) return "";
+  return fmtDigits(`${parseInt(m[1], 10)}°${m[2].padStart(2, "0")}′`);
+}
+/* Dasha balance in years/months/days using the configured dasha year length. */
+function fmtBalance(years) {
+  const y = Number(years);
+  if (!isFinite(y)) return "—";
+  const yearDays = Number(DATA?.manifest?.config?.dasha_year_days) || 365.25;
+  let yy = Math.floor(y);
+  const remDays = (y - yy) * yearDays;
+  const monthDays = yearDays / 12;
+  let mm = Math.floor(remDays / monthDays);
+  let dd = Math.floor(remDays - mm * monthDays);
+  if (mm >= 12) { yy += 1; mm = 0; }
+  return LANG === "hi"
+    ? `${fmtDigits(yy)} वर्ष ${fmtDigits(mm)} माह ${fmtDigits(dd)} दिन`
+    : `${fmtDigits(yy)} y ${fmtDigits(mm)} m ${fmtDigits(dd)} d`;
+}
+function fmtDate(iso) { return fmtDigits(String(iso || "").slice(0, 10)); }
+
+
+/* Hindi for fixed headings and table headers rendered from English templates. */
+const HI_TERMS = {
+  "Yogas": "योग", "Yoga": "योग", "Doshas": "दोष", "Manglik": "मांगलिक", "Kaal Sarpa": "कालसर्प", "Graha Yuddha": "ग्रह युद्ध",
+  "Present": "उपस्थित", "Not Present": "अनुपस्थित", "Present (Cancelled)": "उपस्थित (निरस्त)", "None": "कोई नहीं",
+  "Year": "वर्ष", "Dasha (MD/AD/PD)": "दशा (महा/अंतर/प्रत्यंतर)", "Jupiter": "गुरु", "Saturn": "शनि", "Focus Areas": "मुख्य क्षेत्र",
+  "Shadbala Strength (Rupas)": "षड्बल (रूप)", "Graha": "ग्रह", "Total Rupas": "कुल रूप", "Sthana": "स्थान", "Dig": "दिक्", "Kala": "काल", "Cheshta": "चेष्टा",
+  "Sarvashtakavarga (SAV)": "सर्वाष्टकवर्ग (SAV)", "Chara Karakas": "चर कारक", "Karaka": "कारक", "Planet": "ग्रह", "Deg": "अंश",
+  "Panchadha Maitri (7×7 Planetary Friendship)": "पंचधा मैत्री (ग्रह मित्रता)", "Yogini Dasha": "योगिनी दशा", "Yogini": "योगिनी",
+  "Start": "आरंभ", "End": "समाप्ति", "Lord": "स्वामी", "Lords": "स्वामी", "Years": "वर्ष", "Rashi": "राशि", "Body": "ग्रह", "Lon": "भोगांश",
+  "Jaimini Chara Dasha": "जैमिनी चर दशा", "Ashtottari Dasha": "अष्टोत्तरी दशा", "Tribhagi Dasha (80-Yr)": "त्रिभागी दशा",
+  "KP Planetary Star / Sub / Sub-Sub Lords (KPLONG)": "केपी ग्रह नक्षत्र / उप / उप-उप स्वामी", "KP Cuspal Sub-Lords & 4-Step Significators (KPSIGN)": "केपी भाव उप-स्वामी एवं कारक",
+  "Cusp": "भाव", "Significators": "कारक ग्रह", "Evidence Trace Registry": "साक्ष्य विवरण सूची", "Field": "क्षेत्र", "Status": "स्थिति", "Values": "मान",
+  "UTC": "UTC", "Type": "प्रकार", "Sign": "राशि", "House": "भाव", "17 Upagrahas": "१७ उपग्रह",
+  "5-Fold Planetary Avasthas (Baladi / Jagradadi / Deeptadi / Lajjitadi / Shayanadi)": "पंचविध ग्रह अवस्था (बालादि / जाग्रदादि / दीप्तादि / लज्जितादि / शयनादि)",
+  "Baladi": "बालादि", "Jagradadi": "जाग्रदादि", "Deeptadi": "दीप्तादि", "Lajjitadi": "लज्जितादि", "Shayanadi": "शयनादि",
+  "Save Current": "वर्तमान सहेजें", "No saved Kundalis yet.": "अभी कोई कुंडली सहेजी नहीं गई।", "Compare Two Saved Kundalis": "दो सहेजी कुंडलियों की तुलना",
+  "Compare": "तुलना करें", "No generated reports yet.": "अभी कोई रिपोर्ट नहीं बनी।", "PDF Presets": "PDF प्रीसेट", "Save Preset": "प्रीसेट सहेजें",
+  "Report Identity & Attribution": "रिपोर्ट पहचान एवं श्रेय", "Select Report Sections": "रिपोर्ट खंड चुनें", "Open": "खोलें",
+  "Generate Report": "रिपोर्ट बनाएँ", "Delete": "हटाएँ", "Download PDF": "PDF डाउनलोड करें", "Verify": "सत्यापित करें",
+  "No major classical yogas flagged.": "कोई प्रमुख शास्त्रीय योग नहीं मिला।", "Personal": "व्यक्तिगत", "Family": "परिवार", "Client": "ग्राहक",
+  "Research": "अनुसंधान", "All Tags": "सभी टैग", "Complete Birth Horoscope": "संपूर्ण जन्म कुंडली", "Quick Kundali": "संक्षिप्त कुंडली",
+  "Professional Astrologer Report": "पेशेवर ज्योतिषी रिपोर्ट"
+};
+function localizeTree(root) {
+  if (LANG !== "hi" || !root) return;
+  root.querySelectorAll("h3, h4, th, b, strong, .badge, button, option, td, p.muted").forEach(el => {
+    if (el.children.length) return;
+    const t = el.textContent.trim();
+    const hi = HI_TERMS[t];
+    if (hi) el.textContent = hi;
+    else if (/^(health|wealth|career|siblings|education|relationships|general|marriage|progeny|family)(, ?(health|wealth|career|siblings|education|relationships|general|marriage|progeny|family))*$/.test(t)) {
+      const D = { health: "स्वास्थ्य", wealth: "धन", career: "करियर", siblings: "भाई-बहन", education: "शिक्षा", relationships: "संबंध", general: "सामान्य", marriage: "विवाह", progeny: "संतान", family: "परिवार" };
+      el.textContent = t.split(/, ?/).map(w => D[w] || w).join(", ");
+    }
+  });
+}
+/* Static bilingual text: data-hi (text), data-hi-ph (placeholder), data-hi-aria, data-hi-title. */
+function applyStaticI18n(root) {
+  const scope = root || document;
+  const swap = (attr, store, read, write) => {
+    scope.querySelectorAll(`[${attr}]`).forEach(el => {
+      if (el.dataset[store] === undefined) el.dataset[store] = read(el) || "";
+      write(el, LANG === "hi" ? el.getAttribute(attr) : el.dataset[store]);
+    });
+  };
+  swap("data-hi", "en", el => el.textContent, (el, v) => { el.textContent = v; });
+  swap("data-hi-ph", "enPh", el => el.getAttribute("placeholder"), (el, v) => el.setAttribute("placeholder", v));
+  swap("data-hi-aria", "enAria", el => el.getAttribute("aria-label"), (el, v) => el.setAttribute("aria-label", v));
+  swap("data-hi-title", "enTitle", el => el.getAttribute("title"), (el, v) => el.setAttribute("title", v));
+}
+
+/* WAI-ARIA tabs: roles, aria-selected/aria-controls, roving tabindex, arrow keys. */
+let _TAB_SEQ = 0;
+function tabPanelFor(tab) {
+  const oc = tab.getAttribute("onclick") || "";
+  let m = /showSub\\('(\\w+)', '(\\w+)'/.exec(oc);
+  if (m) return m[2] === "uncertainty" ? "tab-uncertainty" : `sub-${m[1]}-${m[2]}`;
+  m = /showLibSub\\('(\\w+)'\\)/.exec(oc);
+  if (m) return `lib-sub-${m[1]}`;
+  return tab.getAttribute("aria-controls") || "";
+}
+function initTabs(root) {
+  (root || document).querySelectorAll("[role=tablist]").forEach(list => {
+    const tabs = [...list.querySelectorAll("[role=tab]")];
+    if (!tabs.length) return;
+    let active = tabs.find(t => t.classList.contains("active")) || tabs[0];
+    tabs.forEach(t => {
+      if (!t.id) t.id = "tab-auto-" + (++_TAB_SEQ);
+      const pid = tabPanelFor(t);
+      if (pid) {
+        t.setAttribute("aria-controls", pid);
+        const panel = document.getElementById(pid);
+        if (panel && t === active) {
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("tabindex", "0");
+          panel.setAttribute("aria-labelledby", t.id);
+        } else if (panel && !panel.hasAttribute("role")) {
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("tabindex", "0");
+          panel.setAttribute("aria-labelledby", t.id);
+        }
+      }
+      const on = t === active;
+      t.setAttribute("aria-selected", String(on));
+      t.setAttribute("tabindex", on ? "0" : "-1");
+    });
+  });
+}
+function markTabActive(btn) {
+  if (!btn) return;
+  const list = btn.closest("[role=tablist]");
+  if (!list) return;
+  list.querySelectorAll("[role=tab]").forEach(t => {
+    const on = t === btn;
+    t.classList.toggle("active", on);
+    t.setAttribute("aria-selected", String(on));
+    t.setAttribute("tabindex", on ? "0" : "-1");
+  });
+  const pid = btn.getAttribute("aria-controls");
+  const panel = pid && document.getElementById(pid);
+  if (panel) panel.setAttribute("aria-labelledby", btn.id);
+}
+function clearTabSelection(list) {
+  if (!list) return;
+  const tabs = [...list.querySelectorAll("[role=tab]")];
+  tabs.forEach((t, i) => {
+    t.classList.remove("active");
+    t.setAttribute("aria-selected", "false");
+    t.setAttribute("tabindex", i === 0 ? "0" : "-1");
+  });
+}
+document.addEventListener("keydown", (e) => {
+  const tab = e.target.closest && e.target.closest("[role=tab]");
+  if (!tab) return;
+  const list = tab.closest("[role=tablist]");
+  const tabs = [...list.querySelectorAll("[role=tab]")].filter(t => t.offsetParent !== null);
+  const i = tabs.indexOf(tab);
+  let next = null;
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = tabs[(i + 1) % tabs.length];
+  else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = tabs[(i - 1 + tabs.length) % tabs.length];
+  else if (e.key === "Home") next = tabs[0];
+  else if (e.key === "End") next = tabs[tabs.length - 1];
+  if (next) {
+    e.preventDefault();
+    next.focus();
+    next.click();
+  }
+});
+
+/* North Indian chart, same layout rules as parashar.api.render.render_svg. */
+const CHART_MIN_FONT = 12, CHART_MAX_FONT = 15, CHART_PAD = 4, SUFFIX_SCALE = 0.85;
+function chartTextW(text, size) {
+  let w = 0;
+  for (const ch of text) {
+    if (ch === " ") w += 0.30;
+    else if ("()°′″.:".includes(ch)) w += 0.36;
+    else if (ch >= "\\u0900" && ch <= "\\u097f") w += 0.62;
+    else w += 0.60;
+  }
+  return w * size;
+}
+function chartLineW(item, size) {
+  return chartTextW(item[0], size) + (item[1] ? chartTextW(" " + item[1], size * SUFFIX_SCALE) : 0);
+}
+function polySpanAt(poly, y) {
+  const xs = [];
+  for (let i = 0; i < poly.length; i++) {
+    const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length];
+    if (y0 === y1) { if (Math.abs(y - y0) < 1e-9) xs.push(x0, x1); continue; }
+    if (Math.min(y0, y1) - 1e-9 <= y && y <= Math.max(y0, y1) + 1e-9) xs.push(x0 + (y - y0) * (x1 - x0) / (y1 - y0));
+  }
+  return xs.length ? [Math.min(...xs), Math.max(...xs)] : null;
+}
+function chartLineSlot(poly, y, size, nb) {
+  const top = polySpanAt(poly, y - size * 0.6), bot = polySpanAt(poly, y + size * 0.6);
+  if (!top || !bot) return null;
+  let lo = Math.max(top[0], bot[0]) + CHART_PAD, hi = Math.min(top[1], bot[1]) - CHART_PAD;
+  if (hi <= lo) return null;
+  const [nx0, ny0, nx1, ny1] = nb;
+  if (y + size * 0.6 > ny0 && y - size * 0.6 < ny1 && nx1 > lo && nx0 < hi) {
+    const left = [lo, nx0], right = [nx1, hi];
+    [lo, hi] = (left[1] - left[0]) >= (right[1] - right[0]) ? left : right;
+    if (hi <= lo) return null;
+  }
+  return [lo, hi];
+}
+function chartLayout(poly, items) {
+  const n = items.length;
+  if (!n) return { size: CHART_MAX_FONT, spots: [] };
+  const [cx, cy] = polyCentroid(poly);
+  const [nx, ny] = numberAnchor(poly);
+  const nb = [nx - 11, ny - 9, nx + 11, ny + 9];
+  for (let size = CHART_MAX_FONT; size >= CHART_MIN_FONT - 1e-9; size -= 0.5) {
+    const lh = size * 1.22;
+    for (const cols of [1, 2]) {
+      const rows = Math.ceil(n / cols);
+      for (const shift of [0, -0.5, 0.5, -1, 1, -1.5, 1.5, -2, 2]) {
+        const y0 = cy + shift * lh - (rows - 1) * lh / 2;
+        const spots = [];
+        let ok = true;
+        for (let r = 0; r < rows && ok; r++) {
+          const y = y0 + r * lh;
+          const slot = chartLineSlot(poly, y, size, nb);
+          if (!slot) { ok = false; break; }
+          const row = items.slice(r * cols, (r + 1) * cols);
+          const cw = (slot[1] - slot[0]) / cols;
+          if (row.some(t => chartLineW(t, size) > cw - (cols > 1 ? 4 : 0))) { ok = false; break; }
+          if (cols === 1) {
+            const half = chartLineW(row[0], size) / 2;
+            spots.push([Math.min(Math.max(cx, slot[0] + half), slot[1] - half), y]);
+          } else {
+            row.forEach((_, c) => spots.push([slot[0] + cw * (c + 0.5), y]));
+          }
+        }
+        if (ok) return { size, spots };
+      }
+    }
+  }
+  return null;
+}
+function buildNorthSvg(cells, kind) {
+  const byHouse = {};
+  for (const c of cells) byHouse[c.house] = c;
+  const info = {};
+  for (const p of (DATA?.planets || [])) info[p.id] = p;
+  const showDeg = ["D1", "CHANDRA", "CHALIT"].includes(kind);
+  const title = T(`${kind} chart`, `${kind} कुंडली`);
+  const descParts = [T(`North Indian diamond chart; house ${fmtDigits(1)} at top centre, houses proceed counter-clockwise.`, `उत्तर भारतीय कुंडली; भाव ${fmtDigits(1)} ऊपर मध्य में, भाव वामावर्त क्रम में।`)];
+  const body = [];
+  for (let h = 1; h <= 12; h++) {
+    const poly = HOUSE_POLYGONS[h];
+    const pts = poly.map(p => `${p[0]},${p[1]}`).join(" ");
+    const cell = byHouse[h] || { house: h, rashi: h, planets: [] };
+    body.push(`<polygon data-house="${h}" points="${pts}" fill="none" stroke="currentColor" stroke-width="2"/>`);
+    const [nx, ny] = numberAnchor(poly);
+    body.push(`<text data-rashi="${h}" x="${nx.toFixed(2)}" y="${ny.toFixed(2)}" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">${fmtDigits(cell.rashi)}</text>`);
+    const pls = cell.planets || [];
+    let items = pls.map(pid => {
+      const p = info[pid] || {};
+      const bits = [];
+      if (showDeg && pid !== "AS") { const d = shortDeg(p.degree); if (d) bits.push(d); }
+      if (p.retrograde) bits.push("(R)");
+      if (p.combust) bits.push("(C)");
+      return [PLANET_ABBR[LANG][pid] || pid, bits.join(" ")];
+    });
+    const descNames = pls.map((pid, i) => {
+      if (pid === "AS") return T("Lagna", "लग्न");
+      const p = info[pid] || {};
+      const extra = [];
+      if (showDeg) { const d = shortDeg(p.degree); if (d) extra.push(d); }
+      if (p.retrograde) extra.push(T("retrograde", "वक्री"));
+      if (p.combust) extra.push(T("combust", "अस्त"));
+      return planetName(pid) + (extra.length ? " " + extra.join(" ") : "");
+    });
+    descParts.push(`${T("House", "भाव")} ${fmtDigits(h)} (${T("sign", "राशि")} ${fmtDigits(cell.rashi)}, ${rashiName(cell.rashi)}): ${descNames.length ? descNames.join(", ") : T("empty", "रिक्त")}.`);
+    let laid = chartLayout(poly, items);
+    if (!laid) {
+      items = items.map(([l, s]) => [l, s.split(" ").filter(t => t === "(R)" || t === "(C)").join(" ")]);
+      laid = chartLayout(poly, items);
+    }
+    if (!laid) {
+      const [cx, cy] = polyCentroid(poly);
+      const lh = 11 * 1.22, rows = Math.ceil(items.length / 2);
+      laid = { size: 11, spots: items.map((_, i) => [cx + (items.length > 1 ? ((i % 2) - 0.5) * 44 : 0), cy - (rows - 1) * lh / 2 + Math.floor(i / 2) * lh]) };
+    }
+    items.forEach(([lbl, suffix], i) => {
+      const [x, y] = laid.spots[i];
+      const tail = suffix ? ` <tspan class="pmark" font-size="${(laid.size * SUFFIX_SCALE).toFixed(1)}">${esc(suffix)}</tspan>` : "";
+      body.push(`<text data-planet="${esc(pls[i])}" x="${x.toFixed(2)}" y="${y.toFixed(2)}" font-size="${laid.size.toFixed(1)}" font-weight="600" text-anchor="middle" dominant-baseline="central">${esc(lbl)}${tail}</text>`);
+    });
+  }
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" font-family="Noto Sans Devanagari, sans-serif" role="img" lang="${LANG}" aria-labelledby="chart-svg-title chart-svg-desc">`,
+    `<title id="chart-svg-title">${esc(title)}</title>`,
+    `<desc id="chart-svg-desc">${esc(descParts.join(" "))}</desc>`,
+    ...body,
+    "</svg>"
+  ].join("");
+}
+
+/* Place search combobox (WAI-ARIA APG combobox with listbox popup). */
+let PLACE_ACTIVE = -1;
+function closePlaces() {
+  const box = document.getElementById("place-list");
+  box.style.display = "none";
+  const inp = document.getElementById("place-q");
+  inp.setAttribute("aria-expanded", "false");
+  inp.removeAttribute("aria-activedescendant");
+  PLACE_ACTIVE = -1;
+}
+function setPlaceActive(i) {
+  const opts = [...document.querySelectorAll("#place-list [role=option]")];
+  if (!opts.length) return;
+  PLACE_ACTIVE = (i + opts.length) % opts.length;
+  opts.forEach((o, j) => {
+    const on = j === PLACE_ACTIVE;
+    o.classList.toggle("active", on);
+    o.setAttribute("aria-selected", String(on));
+  });
+  const cur = opts[PLACE_ACTIVE];
+  document.getElementById("place-q").setAttribute("aria-activedescendant", cur.id);
+  cur.scrollIntoView({ block: "nearest" });
+}
+function placeKey(e) {
+  const open = document.getElementById("place-list").style.display !== "none";
+  if (e.key === "ArrowDown") { e.preventDefault(); if (open) setPlaceActive(PLACE_ACTIVE + 1); else if (PLACES_CACHE.length) { showPlaces(); setPlaceActive(0); } }
+  else if (e.key === "ArrowUp") { e.preventDefault(); if (open) setPlaceActive(PLACE_ACTIVE - 1); }
+  else if (e.key === "Enter") { if (open && PLACE_ACTIVE >= 0) { e.preventDefault(); pickPlace(PLACE_ACTIVE); } }
+  else if (e.key === "Escape") { if (open) { e.preventDefault(); e.stopPropagation(); closePlaces(); } }
+}
+function showPlaces() {
+  const box = document.getElementById("place-list");
+  box.style.display = PLACES_CACHE.length ? "block" : "none";
+  document.getElementById("place-q").setAttribute("aria-expanded", String(!!PLACES_CACHE.length));
+}
+
+/* Field validation state: aria-invalid + aria-describedby pointing at the error. */
+const INVALIDABLE = ["local", "place-q", "lat", "lon", "zone"];
+function clearInvalid() {
+  for (const id of INVALIDABLE) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.removeAttribute("aria-invalid");
+    const d = (el.getAttribute("aria-describedby") || "").split(" ").filter(x => x && x !== "error-box");
+    if (d.length) el.setAttribute("aria-describedby", d.join(" ")); else el.removeAttribute("aria-describedby");
+  }
+}
+function markInvalid(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.setAttribute("aria-invalid", "true");
+  const d = (el.getAttribute("aria-describedby") || "").split(" ").filter(Boolean);
+  if (!d.includes("error-box")) d.push("error-box");
+  el.setAttribute("aria-describedby", d.join(" "));
+  if (id === "lat" || id === "lon" || id === "zone") document.getElementById("adv-settings").open = true;
+  el.focus();
+}
+
 function setMode(m) {
   MODE = m;
   document.body.classList.toggle("mode-standard", m === "standard");
   document.body.classList.toggle("mode-pro", m === "pro");
   document.getElementById("mode-std").classList.toggle("active", m === "standard");
   document.getElementById("mode-pro").classList.toggle("active", m === "pro");
+  document.getElementById("mode-std").setAttribute("aria-pressed", String(m === "standard"));
+  document.getElementById("mode-pro").setAttribute("aria-pressed", String(m === "pro"));
   if (m === "pro") {
     document.getElementById("adv-settings").open = true;
   }
@@ -1258,11 +1682,11 @@ function updateCoordHint() {
   const lon = parseFloat(document.getElementById("lon").value);
   const z = document.getElementById("zone").value || "Asia/Kolkata";
   if (!isNaN(lat) && !isNaN(lon)) {
-    const ns = lat >= 0 ? "N" : "S";
-    const ew = lon >= 0 ? "E" : "W";
-    document.getElementById("coord-hint").textContent = `${Math.abs(lat).toFixed(4)}° ${ns}, ${Math.abs(lon).toFixed(4)}° ${ew} · ${z}`;
+    const ns = lat >= 0 ? T("N", "उ") : T("S", "द");
+    const ew = lon >= 0 ? T("E", "पू") : T("W", "प");
+    document.getElementById("coord-hint").textContent = `${fmtDigits(Math.abs(lat).toFixed(4))}° ${ns}, ${fmtDigits(Math.abs(lon).toFixed(4))}° ${ew} · ${z}`;
   }
-  document.getElementById("tz-hint").textContent = `Zone: ${z} · 24h local time`;
+  document.getElementById("tz-hint").textContent = T(`Zone: ${z} · 24h local time`, `समय क्षेत्र: ${z} · २४-घंटे स्थानीय समय`.replace(/२४/, fmtDigits(24)));
 }
 
 function updateCalcPill(state, text) {
@@ -1302,11 +1726,11 @@ function validateForm() {
   const lat = parseFloat(document.getElementById("lat").value);
   const lon = parseFloat(document.getElementById("lon").value);
   const zone = document.getElementById("zone").value.trim();
-  if (!localVal) return LANG === "hi" ? "कृपया जन्म तिथि और समय दर्ज करें।" : "Please enter birth date and time.";
-  if (_PLACE_UNCONFIRMED) return LANG === "hi" ? "कृपया सूची में से जन्म स्थान चुनें ताकि सही अक्षांश/देशांतर उपयोग हों।" : "Please pick a location from the dropdown list so coordinates match your typed place.";
-  if (isNaN(lat) || lat < -90 || lat > 90) return LANG === "hi" ? "अक्षांश -90 से 90 के बीच होना चाहिए।" : "Latitude must be between -90 and 90.";
-  if (isNaN(lon) || lon < -180 || lon > 180) return LANG === "hi" ? "देशांतर -180 से 180 के बीच होना चाहिए।" : "Longitude must be between -180 and 180.";
-  if (!zone) return LANG === "hi" ? "कृपया समय क्षेत्र (IANA) दर्ज करें।" : "Please enter a valid IANA timezone.";
+  if (!localVal) return { field: "local", msg: T("Please enter birth date and time.", "कृपया जन्म तिथि और समय दर्ज करें।") };
+  if (_PLACE_UNCONFIRMED) return { field: "place-q", msg: T("Please pick a location from the dropdown list so coordinates match your typed place.", "कृपया सूची में से जन्म स्थान चुनें ताकि सही अक्षांश/देशांतर उपयोग हों।") };
+  if (isNaN(lat) || lat < -90 || lat > 90) return { field: "lat", msg: T(`Latitude must be between ${fmtDigits(-90)} and ${fmtDigits(90)}.`, `अक्षांश ${fmtDigits(-90)} से ${fmtDigits(90)} के बीच होना चाहिए।`) };
+  if (isNaN(lon) || lon < -180 || lon > 180) return { field: "lon", msg: T(`Longitude must be between ${fmtDigits(-180)} and ${fmtDigits(180)}.`, `देशांतर ${fmtDigits(-180)} से ${fmtDigits(180)} के बीच होना चाहिए।`) };
+  if (!zone) return { field: "zone", msg: T("Please enter a valid IANA timezone.", "कृपया समय क्षेत्र (IANA) दर्ज करें।") };
   return null;
 }
 
@@ -1314,15 +1738,20 @@ async function searchPlaces(q) {
   _PLACE_UNCONFIRMED = true;
   const box = document.getElementById("place-list");
   if (_PLACE_TIMER) clearTimeout(_PLACE_TIMER);
-  if (!q || q.length < 2) { box.style.display = "none"; return; }
+  if (!q || q.length < 2) { PLACES_CACHE = []; closePlaces(); return; }
   _PLACE_TIMER = setTimeout(async () => {
     const res = await fetch("/v1/places?q=" + encodeURIComponent(q));
-    if (!res.ok) { box.style.display = "none"; return; }
+    if (!res.ok) { closePlaces(); return; }
     PLACES_CACHE = await res.json();
+    PLACE_ACTIVE = -1;
     box.innerHTML = PLACES_CACHE.map((p, i) =>
-      `<div class="place-item" role="option" tabindex="0" onclick="pickPlace(${i})" onkeydown="if(event.key==='Enter')pickPlace(${i})">${esc(p.name)}, ${esc(p.region)} (${esc(p.country)})</div>`
+      `<div class="place-item" role="option" id="place-opt-${i}" aria-selected="false" onmousedown="event.preventDefault()" onclick="pickPlace(${i})">${esc(p.name)}, ${esc(p.region)} (${esc(p.country)})</div>`
     ).join("");
-    box.style.display = PLACES_CACHE.length ? "block" : "none";
+    document.getElementById("place-q").removeAttribute("aria-activedescendant");
+    showPlaces();
+    document.getElementById("place-live").textContent = PLACES_CACHE.length
+      ? T(`${PLACES_CACHE.length} places found. Use up and down arrows to choose.`, `${fmtDigits(PLACES_CACHE.length)} स्थान मिले। चुनने के लिए ऊपर-नीचे तीर कुंजी दबाएँ।`)
+      : T("No places found.", "कोई स्थान नहीं मिला।");
   }, 250);
 }
 
@@ -1335,7 +1764,9 @@ function pickPlace(idx) {
   document.getElementById("lat").value = p.latitude;
   document.getElementById("lon").value = p.longitude;
   document.getElementById("zone").value = p.zone;
-  document.getElementById("place-list").style.display = "none";
+  closePlaces();
+  document.getElementById("place-q").removeAttribute("aria-invalid");
+  document.getElementById("place-live").textContent = T(`Selected ${p.name}, ${p.country}`, `चुना गया: ${p.name}, ${p.country}`);
   updateCoordHint();
   markDirty();
 }
@@ -1343,6 +1774,7 @@ function pickPlace(idx) {
 function applyLabels() {
   const t = I18N[LANG];
   document.documentElement.lang = LANG;
+  document.title = LANG === "hi" ? "पराशर चक्षु — Parashar Chakshu" : "Parashar Chakshu";
   document.getElementById("app-title").textContent = t.title;
   document.getElementById("app-subtitle").textContent = t.subtitle;
   document.getElementById("lbl-birth-hdr").textContent = t.birthHdr;
@@ -1366,12 +1798,6 @@ function applyLabels() {
   document.getElementById("btn-save-quick").textContent = t.saveQuick;
   document.getElementById("btn-pdf").textContent = t.pdf;
   document.getElementById("btn-print").textContent = t.print;
-  document.getElementById("m-kundali").textContent = t.mKundali;
-  document.getElementById("m-analysis").textContent = t.mAnalysis;
-  document.getElementById("m-dasha").textContent = t.mDasha;
-  document.getElementById("m-predictions").textContent = t.mPred;
-  document.getElementById("m-tools").textContent = t.mTools;
-  document.getElementById("m-reports").textContent = t.mReports;
   document.getElementById("lbl-inspector-hdr").textContent = t.inspectorHdr;
   document.getElementById("lbl-chart-table").textContent = t.chartTable;
   document.getElementById("lbl-planet-summary").textContent = t.planetSummary;
@@ -1380,11 +1806,26 @@ function applyLabels() {
   dBtn.textContent = DEV_DIGITS ? t.digitsOn : t.digitsOff;
   dBtn.setAttribute("aria-pressed", String(DEV_DIGITS));
   document.getElementById("lang-btn").setAttribute("aria-pressed", String(LANG === "hi"));
+  document.getElementById("lang-btn").setAttribute("aria-label", t.langAria);
+  if (!DATA) document.getElementById("calc-pill-text").textContent = t.readyPill;
+  document.getElementById("zoom-lbl").textContent = fmtDigits(Math.round(CHART_ZOOM * 100)) + "%";
+  applyStaticI18n();
+  updateCoordHint();
 }
 
 function toggleLang() {
   LANG = LANG === "en" ? "hi" : "en";
+  // Digit style follows the language; the digit button can still override it afterwards.
+  DEV_DIGITS = LANG === "hi";
   applyLabels();
+  if (DATA) {
+    const st = document.getElementById("status");
+    if (st.textContent) st.textContent = I18N[LANG].ready;
+    const cfg = DATA.manifest.config;
+    updateCalcPill("ok", `${I18N[LANG].ready} · ${cfg.ayanamsa} · ${cfg.bhava_system} · DE440s`);
+  }
+  refreshQuickSaved();
+  if (ACTIVE_MOD === "reports") loadLibrary();
   renderAll();
 }
 
@@ -1396,6 +1837,8 @@ async function toggleDigits() {
       await ensureSvg(CHART, LANG, DEV_DIGITS);
     }
     renderAll();
+  } else {
+    updateCoordHint();
   }
 }
 
@@ -1405,14 +1848,7 @@ function showModule(mod, btn) {
     const el = document.getElementById("mod-" + id);
     if (el) el.style.display = id === mod ? "block" : "none";
   }
-  document.querySelectorAll(".primary-nav .mod-btn").forEach(b => {
-    b.classList.remove("active");
-    b.setAttribute("aria-selected", "false");
-  });
-  if (btn) {
-    btn.classList.add("active");
-    btn.setAttribute("aria-selected", "true");
-  }
+  markTabActive(btn || document.getElementById("m-" + mod));
   if (mod === "analysis" && !ANALYSIS && DATA) loadAnalysis();
   if (mod === "dasha" && !ANALYSIS && DATA) loadAnalysis();
 }
@@ -1424,10 +1860,7 @@ function showSub(mod, sub, btn) {
   });
   const target = sub === "uncertainty" ? document.getElementById("tab-uncertainty") : document.getElementById(`sub-${mod}-${sub}`);
   if (target) target.style.display = "block";
-  if (btn && btn.parentElement) {
-    btn.parentElement.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
+  markTabActive(btn);
   if (sub === "forecast" && !FORECAST && DATA) loadForecast();
   if (sub === "uncertainty" && !UNCERTAINTY && DATA) loadUncertainty();
   if (["shadbala", "yogas", "ashtakavarga", "jaimini", "yogini"].includes(sub) && !ANALYSIS && DATA) loadAnalysis();
@@ -1437,14 +1870,7 @@ function showSub(mod, sub, btn) {
 async function selectChart(kind, btn) {
   CHART = kind;
   document.getElementById("varga-select").value = "";
-  document.querySelectorAll("#mod-kundali .chart-controls .tab").forEach(b => {
-    b.classList.remove("active");
-    b.setAttribute("aria-selected", "false");
-  });
-  if (btn) {
-    btn.classList.add("active");
-    btn.setAttribute("aria-selected", "true");
-  }
+  markTabActive(btn || document.getElementById("c-" + kind));
   if (DATA) {
     await ensureSvg(CHART, LANG, DEV_DIGITS);
     renderChart();
@@ -1454,10 +1880,7 @@ async function selectChart(kind, btn) {
 async function selectVarga(varga) {
   if (!varga) return;
   CHART = varga;
-  document.querySelectorAll("#mod-kundali .chart-controls .tab").forEach(b => {
-    b.classList.remove("active");
-    b.setAttribute("aria-selected", "false");
-  });
+  clearTabSelection(document.querySelector("#mod-kundali [role=tablist]"));
   if (!ANALYSIS && DATA) await loadAnalysis();
   renderChart();
 }
@@ -1563,6 +1986,8 @@ function renderChart() {
   if (CHART === "SUDARSHAN") {
     svgHtml = (MASTER && MASTER.sudarshan_svg) ? MASTER.sudarshan_svg : `<p class="muted">Loading Sudarshan Chakra...</p>`;
     if (!MASTER && DATA) loadMaster();
+  } else if (style === "NORTH" && ["D1", "CHANDRA", "D9", "CHALIT"].includes(CHART)) {
+    svgHtml = buildNorthSvg(cells || [], CHART);
   } else if (["D1", "CHANDRA", "D9", "CHALIT"].includes(CHART)) {
     const key = `${CHART}_${LANG}_${DEV_DIGITS ? "dev" : "west"}_${style}`;
     svgHtml = SVGS[key] || "";
@@ -1576,17 +2001,17 @@ function renderChart() {
     }
   } else if (ANALYSIS && ANALYSIS.vargas && ANALYSIS.vargas[CHART]) {
     cells = ANALYSIS.vargas[CHART];
-    svgHtml = buildClientVargaSvg(cells, `${CHART} Chart`);
+    svgHtml = style === "NORTH" ? buildNorthSvg(cells, CHART) : buildClientVargaSvg(cells, `${CHART} Chart`);
   }
   document.getElementById("svg-box").innerHTML = svgHtml;
   wireSvgInteractions();
 
   const rows = (cells || []).map(c => {
-    const rName = RASHI_NAMES[LANG][c.rashi] || c.rashi;
-    const pls = c.planets.length ? c.planets.map(pid => PLANET_NAMES[LANG][pid] || pid).join(", ") : "—";
-    const aria = `House ${c.house}, ${rName}, ${pls}`;
+    const rName = rashiName(c.rashi);
+    const pls = c.planets.length ? c.planets.map(pid => planetName(pid)).join(", ") : "—";
+    const aria = T(`House ${c.house}, ${rName}, ${pls}`, `भाव ${fmtDigits(c.house)}, ${rName}, ${pls}`);
     const sel = INSPECTOR_MODE === "bhava" && SELECTED_HOUSE === c.house ? "selected" : "";
-    return `<tr class="clickable ${sel}" tabindex="0" aria-label="${esc(aria)}" onclick="inspectHouse(${c.house})" onkeydown="if(event.key==='Enter')inspectHouse(${c.house})"><td>H${fmtDigits(c.house)} · ${esc(HOUSE_THEMES[LANG][c.house])}</td><td>${fmtDigits(c.rashi)} (${esc(rName)})</td><td>${esc(pls)}</td></tr>`;
+    return `<tr class="clickable ${sel}" tabindex="0" aria-label="${esc(aria)}" onclick="inspectHouse(${c.house})" onkeydown="if(event.key==='Enter')inspectHouse(${c.house})"><td>${houseTag("H", c.house)} · ${esc(HOUSE_THEMES[LANG][c.house])}</td><td>${fmtDigits(c.rashi)} (${esc(rName)})</td><td>${esc(pls)}</td></tr>`;
   }).join("");
   document.getElementById("chart-table").innerHTML =
     `<table><thead><tr><th>${LANG === "hi" ? "भाव" : "House"}</th><th>${LANG === "hi" ? "राशि" : "Rashi"}</th><th>${LANG === "hi" ? "ग्रह" : "Bodies"}</th></tr></thead><tbody>${rows}</tbody></table>`;
@@ -1594,26 +2019,25 @@ function renderChart() {
   const pRows = (DATA.planets || []).map(p => {
     const pName = PLANET_NAMES[LANG][p.id] || p.id;
     const sel = INSPECTOR_MODE === "graha" && SELECTED_PLANET === p.id ? "selected" : "";
-    return `<tr class="clickable ${sel}" tabindex="0" onclick="inspectPlanet('${esc(p.id)}')" onkeydown="if(event.key==='Enter')inspectPlanet('${esc(p.id)}')"><td><strong>${esc(pName)}</strong> (${esc(p.id)})</td><td>${esc(p.sign_name)}</td><td>${fmtDigits(p.degree)}°</td><td>${esc(p.nakshatra_name)} (${fmtDigits(p.pada)})</td><td>H${fmtDigits(p.house_whole)} / C${fmtDigits(p.house_chalit)}</td><td>${esc(p.dignity)}${p.retrograde ? " (R)" : ""}${p.combust ? " (C)" : ""}</td></tr>`;
+    return `<tr class="clickable ${sel}" tabindex="0" onclick="inspectPlanet('${esc(p.id)}')" onkeydown="if(event.key==='Enter')inspectPlanet('${esc(p.id)}')"><td><strong>${esc(pName)}</strong>${LANG === "hi" ? "" : ` (${esc(p.id)})`}</td><td>${esc(rashiName(p.sign))}</td><td>${fmtDeg(p.degree)}</td><td>${esc(nakName(p.nakshatra, p.nakshatra_name))} (${fmtDigits(p.pada)})</td><td>${houseTag("H", p.house_whole)} / ${houseTag("C", p.house_chalit)}</td><td>${statusText(p)}</td></tr>`;
   }).join("");
   document.getElementById("planet-summary-table").innerHTML =
     `<table><thead><tr><th>${LANG === "hi" ? "ग्रह" : "Body"}</th><th>${LANG === "hi" ? "राशि" : "Sign"}</th><th>${LANG === "hi" ? "अंश" : "Deg"}</th><th>${LANG === "hi" ? "नक्षत्र" : "Nakshatra"}</th><th>${LANG === "hi" ? "भाव" : "House"}</th><th>${LANG === "hi" ? "स्थिति" : "Status"}</th></tr></thead><tbody>${pRows}</tbody></table>`;
 
   const shifts = DATA.chalit_shifts || [];
   document.getElementById("chalit-shifts").innerHTML = shifts.length
-    ? `<strong>${LANG === "hi" ? "चलित परिवर्तन:" : "Chalit shifts:"}</strong> ` + shifts.map(s => `${esc(s.id)}: H${fmtDigits(s.house_whole)}→C${fmtDigits(s.house_chalit)}`).join(", ")
+    ? `<strong>${LANG === "hi" ? "चलित परिवर्तन:" : "Chalit shifts:"}</strong> ` + shifts.map(s => `${esc(planetName(s.id))}: ${houseTag("H", s.house_whole)}→${houseTag("C", s.house_chalit)}`).join(", ")
     : "";
 
   const cfg = DATA.manifest.config;
   document.getElementById("manifest-line").textContent =
-    `Fingerprint: ${DATA.manifest.fingerprint.slice(0, 16)}... | Ayanamsa: ${cfg.ayanamsa} (${fmtDigits(cfg.ayanamsa_value)}°) | Bhava: ${cfg.bhava_system} | DE440s`;
+    `${T("Fingerprint", "पहचान-चिह्न")}: ${DATA.manifest.fingerprint.slice(0, 16)}… | ${T("Ayanamsa", "अयनांश")}: ${cfg.ayanamsa} (${fmtDeg(Number(cfg.ayanamsa_value).toFixed(6))}) | ${T("Bhava", "भाव")}: ${cfg.bhava_system} | DE440s`;
 }
 
 /* RIGHT INSPECTOR */
 function setInspectorMode(mode) {
   INSPECTOR_MODE = mode;
-  document.getElementById("insp-mode-bhava").classList.toggle("active", mode === "bhava");
-  document.getElementById("insp-mode-graha").classList.toggle("active", mode === "graha");
+  syncInspectorButtons();
   renderInspector();
   if (DATA) wireSvgInteractions();
 }
@@ -1621,8 +2045,7 @@ function setInspectorMode(mode) {
 function inspectHouse(h) {
   SELECTED_HOUSE = h;
   INSPECTOR_MODE = "bhava";
-  document.getElementById("insp-mode-bhava").classList.add("active");
-  document.getElementById("insp-mode-graha").classList.remove("active");
+  syncInspectorButtons();
   document.getElementById("workspace").classList.remove("hide-right");
   renderInspector();
   renderChart();
@@ -1631,11 +2054,25 @@ function inspectHouse(h) {
 function inspectPlanet(pid) {
   SELECTED_PLANET = pid;
   INSPECTOR_MODE = "graha";
-  document.getElementById("insp-mode-graha").classList.add("active");
-  document.getElementById("insp-mode-bhava").classList.remove("active");
+  syncInspectorButtons();
   document.getElementById("workspace").classList.remove("hide-right");
   renderInspector();
   renderChart();
+}
+
+function syncInspectorButtons() {
+  for (const m of ["bhava", "graha"]) {
+    const b = document.getElementById("insp-mode-" + m);
+    b.classList.toggle("active", INSPECTOR_MODE === m);
+    b.setAttribute("aria-pressed", String(INSPECTOR_MODE === m));
+  }
+}
+function statusText(p) {
+  const bits = [];
+  if (p.dignity) bits.push(esc(dignityName(p.dignity)));
+  if (p.retrograde) bits.push(`(R) <span class="sr-only">${T("retrograde", "वक्री")}</span>`);
+  if (p.combust) bits.push(`(C) <span class="sr-only">${T("combust", "अस्त")}</span>`);
+  return bits.join(" ") || "—";
 }
 
 function renderInspector() {
@@ -1643,12 +2080,12 @@ function renderInspector() {
   const bodyEl = document.getElementById("inspector-body");
   if (INSPECTOR_MODE === "bhava") {
     selEl.innerHTML = `<div class="house-pills">` + Array.from({length: 12}, (_, i) => i + 1).map(h =>
-      `<button type="button" class="pill-btn ${SELECTED_HOUSE === h ? "active" : ""}" onclick="inspectHouse(${h})">${fmtDigits(h)} · ${esc(HOUSE_THEMES[LANG][h])}</button>`
+      `<button type="button" class="pill-btn ${SELECTED_HOUSE === h ? "active" : ""}" aria-pressed="${SELECTED_HOUSE === h}" onclick="inspectHouse(${h})">${fmtDigits(h)} · ${esc(HOUSE_THEMES[LANG][h])}</button>`
     ).join("") + `</div>`;
-    if (!DATA) { bodyEl.innerHTML = `<p class="muted">Generate a Kundali to inspect houses.</p>`; return; }
+    if (!DATA) { bodyEl.innerHTML = `<p class="muted">${T("Generate a Kundali to inspect houses.", "भाव देखने के लिए कुंडली बनाएँ।")}</p>`; return; }
     const cells = DATA.charts[CHART] || DATA.charts.D1 || [];
     const cell = cells.find(c => c.house === SELECTED_HOUSE) || { house: SELECTED_HOUSE, rashi: 1, planets: [] };
-    const rName = RASHI_NAMES[LANG][cell.rashi] || cell.rashi;
+    const rName = rashiName(cell.rashi);
     const lordId = RASHI_LORDS[cell.rashi];
     const lordName = PLANET_NAMES[LANG][lordId] || lordId;
     const chalitPlanets = (DATA.charts.CHALIT || []).find(c => c.house === SELECTED_HOUSE)?.planets || [];
@@ -1657,7 +2094,7 @@ function renderInspector() {
       `<button type="button" class="badge accent" style="width:auto;margin:0;cursor:pointer;" onclick="inspectPlanet('${esc(p)}')">${esc(PLANET_NAMES[LANG][p] || p)}</button>`
     ).join("") || `<span class="muted">${LANG === "hi" ? "रिक्त" : "Empty"}</span>`;
     const fnObj = ANALYSIS?.functional_nature?.[lordId];
-    const lordNature = fnObj ? `${fnObj.role || ""}${fnObj.maraka ? " · Maraka" : ""}${fnObj.badhaka ? " · Badhaka" : ""}` : "—";
+    const lordNature = fnNature(fnObj);
 
     bodyEl.innerHTML = `
       <div style="margin-bottom:10px;">
@@ -1668,42 +2105,42 @@ function renderInspector() {
         <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "राशि" : "Sign"}</span><span class="kv-v">${fmtDigits(cell.rashi)} · ${esc(rName)}</span></div>
         <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "भावेश (स्वामी)" : "House Lord"}</span><span class="kv-v">${esc(lordName)} (${esc(lordNature)})</span></div>
         <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "स्थित ग्रह (राशि)" : "Occupants (Rashi)"}</span><span class="kv-v">${occupants}</span></div>
-        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "चलित स्थिति" : "Chalit Placement"}</span><span class="kv-v">${chalitPlanets.length ? esc(chalitPlanets.join(", ")) : "—"}</span></div>
-        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "सर्वाष्टकवर्ग (SAV)" : "SAV Bindus"}</span><span class="kv-v">${sav != null ? fmtDigits(sav) + " / 56" : (MODE === "pro" ? "Loading..." : "Pro Mode")}</span></div>
+        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "चलित स्थिति" : "Chalit Placement"}</span><span class="kv-v">${chalitPlanets.length ? esc(chalitPlanets.map(planetName).join(", ")) : "—"}</span></div>
+        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "सर्वाष्टकवर्ग (SAV)" : "SAV Bindus"}</span><span class="kv-v">${sav != null ? fmtDigits(sav) + " / " + fmtDigits(56) : (MODE === "pro" ? T("Loading...", "लोड हो रहा है...") : T("Pro Mode", "पेशेवर मोड"))}</span></div>
       </div>
     `;
   } else {
     const pids = ["SU", "MO", "MA", "ME", "JU", "VE", "SA", "RA", "KE"];
     selEl.innerHTML = `<div class="planet-pills">` + pids.map(pid =>
-      `<button type="button" class="pill-btn ${SELECTED_PLANET === pid ? "active" : ""}" onclick="inspectPlanet('${pid}')">${esc(PLANET_ABBR[LANG][pid] || pid)}</button>`
+      `<button type="button" class="pill-btn ${SELECTED_PLANET === pid ? "active" : ""}" aria-pressed="${SELECTED_PLANET === pid}" aria-label="${esc(planetName(pid))}" onclick="inspectPlanet('${pid}')">${esc(PLANET_ABBR[LANG][pid] || pid)}</button>`
     ).join("") + `</div>`;
-    if (!DATA) { bodyEl.innerHTML = `<p class="muted">Generate a Kundali to inspect planets.</p>`; return; }
+    if (!DATA) { bodyEl.innerHTML = `<p class="muted">${T("Generate a Kundali to inspect planets.", "ग्रह देखने के लिए कुंडली बनाएँ।")}</p>`; return; }
     const p = (DATA.planets || []).find(x => x.id === SELECTED_PLANET);
     if (!p) return;
     const pName = PLANET_NAMES[LANG][p.id] || p.id;
     const sb = ANALYSIS?.shadbala?.[p.id];
     const av = ANALYSIS?.avasthas?.[p.id];
     const fnObj = ANALYSIS?.functional_nature?.[p.id];
-    const fnText = fnObj ? `${fnObj.role || ""}${fnObj.maraka ? " · Maraka" : ""}${fnObj.badhaka ? " · Badhaka" : ""}` : "—";
+    const fnText = fnNature(fnObj);
     const avText = av ? [av.baladi, av.jagradadi, av.deeptadi].filter(Boolean).join(" · ") : "";
     const dispId = RASHI_LORDS[p.sign];
     const dispName = PLANET_NAMES[LANG][dispId] || dispId;
     bodyEl.innerHTML = `
       <div style="margin-bottom:10px;">
-        <span class="badge accent">${esc(p.id)}</span>
+        <span class="badge accent">${esc(PLANET_ABBR[LANG][p.id] || p.id)}</span>
         <strong>${esc(pName)}</strong>
-        ${p.retrograde ? '<span class="badge warn">Retrograde (R)</span>' : ''}
-        ${p.combust ? '<span class="badge err">Combust (C)</span>' : ''}
+        ${p.retrograde ? `<span class="badge warn">${T("Retrograde", "वक्री")} (R)</span>` : ""}
+        ${p.combust ? `<span class="badge err">${T("Combust", "अस्त")} (C)</span>` : ""}
       </div>
       <div class="kv-list">
-        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "राशि व अंश" : "Sign & Degree"}</span><span class="kv-v">${esc(p.sign_name)} · ${fmtDigits(p.degree)}°</span></div>
-        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "नक्षत्र / चरण" : "Nakshatra / Pada"}</span><span class="kv-v">${esc(p.nakshatra_name)} (${fmtDigits(p.pada)})</span></div>
-        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "भाव (राशि / चलित)" : "House (Rashi / Chalit)"}</span><span class="kv-v">H${fmtDigits(p.house_whole)} / C${fmtDigits(p.house_chalit)}</span></div>
-        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "अवस्था / बल" : "Dignity"}</span><span class="kv-v">${esc(p.dignity)}</span></div>
+        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "राशि व अंश" : "Sign & Degree"}</span><span class="kv-v">${esc(rashiName(p.sign))} · ${fmtDeg(p.degree)}</span></div>
+        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "नक्षत्र / चरण" : "Nakshatra / Pada"}</span><span class="kv-v">${esc(nakName(p.nakshatra, p.nakshatra_name))} (${fmtDigits(p.pada)})</span></div>
+        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "भाव (राशि / चलित)" : "House (Rashi / Chalit)"}</span><span class="kv-v">${houseTag("H", p.house_whole)} / ${houseTag("C", p.house_chalit)}</span></div>
+        <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "अवस्था / बल" : "Dignity"}</span><span class="kv-v">${esc(dignityName(p.dignity))}</span></div>
         <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "राशि स्वामी" : "Dispositor"}</span><span class="kv-v">${esc(dispName)}</span></div>
         <div class="kv-item"><span class="kv-k">${LANG === "hi" ? "कारकत्व" : "Functional Nature"}</span><span class="kv-v">${esc(fnText)}</span></div>
-        ${sb ? `<div class="kv-item"><span class="kv-k">Shadbala</span><span class="kv-v">${fmtDigits(Number(sb.rupas || 0).toFixed(2))} / ${fmtDigits(Number(sb.required_rupas || 0).toFixed(1))} Rupas</span></div>` : ""}
-        ${avText ? `<div class="kv-item"><span class="kv-k">Avastha</span><span class="kv-v">${esc(avText)}</span></div>` : ""}
+        ${sb ? `<div class="kv-item"><span class="kv-k">${T("Shadbala", "षड्बल")}</span><span class="kv-v">${fmtDigits(Number(sb.rupas || 0).toFixed(2))} / ${fmtDigits(Number(sb.required_rupas || 0).toFixed(1))} ${T("Rupas", "रूप")}</span></div>` : ""}
+        ${avText ? `<div class="kv-item"><span class="kv-k">${T("Avastha", "अवस्था")}</span><span class="kv-v">${esc(avText)}</span></div>` : ""}
       </div>
     `;
   }
@@ -1720,45 +2157,45 @@ function renderDasha() {
   const pds = ad ? periods.filter(r => r.level === 3 && r.lords[0] === ad.lords[0] && r.lords[1] === ad.lords[1] && r.start >= ad.start && r.end <= ad.end) : [];
 
   const mdRows = mds.map((r, i) =>
-    `<tr class="clickable ${i === SELECTED_MD ? "selected" : ""}" tabindex="0" onclick="SELECTED_MD=${i};SELECTED_AD=0;renderDasha()" onkeydown="if(event.key==='Enter'){SELECTED_MD=${i};SELECTED_AD=0;renderDasha()}"><td><b>${esc(PLANET_NAMES[LANG][r.lords[0]] || r.lords[0])}</b></td><td>${fmtDigits(r.start.slice(0, 10))}</td><td>${fmtDigits(r.end.slice(0, 10))}</td></tr>`
+    `<tr class="clickable ${i === SELECTED_MD ? "selected" : ""}" tabindex="0" onclick="SELECTED_MD=${i};SELECTED_AD=0;renderDasha()" onkeydown="if(event.key==='Enter'){SELECTED_MD=${i};SELECTED_AD=0;renderDasha()}"><td><b>${esc(planetName(r.lords[0]))}</b></td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td></tr>`
   ).join("");
   const adRows = ads.map((r, i) =>
-    `<tr class="clickable ${i === SELECTED_AD ? "selected" : ""}" tabindex="0" onclick="SELECTED_AD=${i};renderDasha()" onkeydown="if(event.key==='Enter'){SELECTED_AD=${i};renderDasha()}"><td>${esc(r.lords.join(" / "))}</td><td>${fmtDigits(r.start.slice(0, 10))}</td><td>${fmtDigits(r.end.slice(0, 10))}</td></tr>`
+    `<tr class="clickable ${i === SELECTED_AD ? "selected" : ""}" tabindex="0" onclick="SELECTED_AD=${i};renderDasha()" onkeydown="if(event.key==='Enter'){SELECTED_AD=${i};renderDasha()}"><td>${esc(r.lords.map(planetName).join(" / "))}</td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td></tr>`
   ).join("");
   const pdRows = pds.map(r =>
-    `<tr><td>${esc(r.lords.join(" / "))}</td><td>${fmtDigits(r.start.slice(0, 10))}</td><td>${fmtDigits(r.end.slice(0, 10))}</td></tr>`
+    `<tr><td>${esc(r.lords.map(planetName).join(" / "))}</td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td></tr>`
   ).join("");
 
   const ganttBars = mds.slice(0, 9).map((r, i) => {
     const activeCls = i === SELECTED_MD ? "background:var(--accent);color:#fff;" : "background:var(--panel-2,#f1f5f9);color:var(--ink);";
-    return `<button type="button" onclick="SELECTED_MD=${i};SELECTED_AD=0;renderDasha()" style="flex:1;min-width:68px;padding:6px 4px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:11px;${activeCls}"><b>${esc(PLANET_ABBR[LANG][r.lords[0]] || r.lords[0])}</b><br/>${fmtDigits(r.start.slice(0, 4))}–${fmtDigits(r.end.slice(0, 4))}</button>`;
+    return `<button type="button" aria-pressed="${i === SELECTED_MD}" aria-label="${esc(planetName(r.lords[0]))} ${fmtDigits(r.start.slice(0, 4))}–${fmtDigits(r.end.slice(0, 4))}" onclick="SELECTED_MD=${i};SELECTED_AD=0;renderDasha()" style="flex:1;min-width:68px;padding:6px 4px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:11px;${activeCls}"><b>${esc(PLANET_ABBR[LANG][r.lords[0]] || r.lords[0])}</b><br/>${fmtDigits(r.start.slice(0, 4))}–${fmtDigits(r.end.slice(0, 4))}</button>`;
   }).join("");
 
   document.getElementById("sub-dasha-vimshottari").innerHTML =
-    `<h3>Vimshottari Mahadasha (${esc(DATA.dasha.birth_lord)}, bal ${fmtDigits(DATA.dasha.balance_years)}y)</h3>` +
+    `<h3>${T("Vimshottari Mahadasha", "विंशोत्तरी महादशा")} (${esc(planetName(DATA.dasha.birth_lord))}, ${T("balance", "शेष")} ${fmtBalance(DATA.dasha.balance_years)})</h3>` +
     `<div style="display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 12px;">${ganttBars}</div>` +
-    `<p class="muted">Click any timeline bar or Mahadasha row to drill down.</p>` +
-    `<div class="table-wrap"><table><thead><tr><th>Lord</th><th>Start</th><th>End</th></tr></thead><tbody>${mdRows}</tbody></table></div>` +
-    (ads.length ? `<div class="dasha-sub"><h4>Antardasha (${esc(md.lords[0])})</h4><div class="table-wrap"><table><thead><tr><th>Lords</th><th>Start</th><th>End</th></tr></thead><tbody>${adRows}</tbody></table></div></div>` : "") +
-    (pds.length ? `<div class="dasha-sub"><h4>Pratyantardasha (${esc(ad.lords.join(" / "))})</h4><div class="table-wrap"><table><thead><tr><th>Lords</th><th>Start</th><th>End</th></tr></thead><tbody>${pdRows}</tbody></table></div></div>` : "");
+    `<p class="muted">${T("Click any timeline bar or Mahadasha row to drill down.", "विवरण के लिए किसी समय-पट्टी या महादशा पंक्ति पर क्लिक करें।")}</p>` +
+    `<div class="table-wrap"><table><thead><tr><th>${T("Lord", "स्वामी")}</th><th>${T("Start", "आरंभ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${mdRows}</tbody></table></div>` +
+    (ads.length ? `<div class="dasha-sub"><h4>${T("Antardasha", "अंतर्दशा")} <span lang="en" class="sr-only">Antardasha</span> (${esc(planetName(md.lords[0]))})</h4><div class="table-wrap"><table><thead><tr><th>${T("Lords", "स्वामी")}</th><th>${T("Start", "आरंभ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${adRows}</tbody></table></div></div>` : "") +
+    (pds.length ? `<div class="dasha-sub"><h4>${T("Pratyantardasha", "प्रत्यंतर्दशा")} <span lang="en" class="sr-only">Pratyantardasha</span> (${esc(ad.lords.map(planetName).join(" / "))})</h4><div class="table-wrap"><table><thead><tr><th>${T("Lords", "स्वामी")}</th><th>${T("Start", "आरंभ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${pdRows}</tbody></table></div></div>` : "");
 }
 
 function renderAnalysis() {
   if (!DATA) return;
   const nc = DATA.name_check
-    ? `<p><span class="badge ${DATA.name_check.matches ? "ok" : "warn"}">${DATA.name_check.matches ? "Name matches Naam-akshar" : "Name differs from Naam-akshar"}</span> (${esc(DATA.name_check.expected_syllable[LANG])})</p>`
+    ? `<p><span class="badge ${DATA.name_check.matches ? "ok" : "warn"}">${DATA.name_check.matches ? T("Name matches Naam-akshar", "नाम नामाक्षर से मेल खाता है") : T("Name differs from Naam-akshar", "नाम नामाक्षर से भिन्न है")}</span> (${esc(DATA.name_check.expected_syllable[LANG])})</p>`
     : "";
   const pRows = DATA.planets.map(p =>
-    `<tr class="clickable" onclick="inspectPlanet('${esc(p.id)}')"><td><b>${esc(PLANET_NAMES[LANG][p.id] || p.id)}</b></td><td>${esc(p.sign_name)}</td><td>${fmtDigits(p.degree)}°</td><td>${esc(p.nakshatra_name)} (${fmtDigits(p.pada)})</td><td>H${fmtDigits(p.house_whole)} / C${fmtDigits(p.house_chalit)}</td><td>${esc(p.dignity)}${p.retrograde ? " (R)" : ""}${p.combust ? " (C)" : ""}</td></tr>`
+    `<tr class="clickable" tabindex="0" onclick="inspectPlanet('${esc(p.id)}')" onkeydown="if(event.key==='Enter')inspectPlanet('${esc(p.id)}')"><td><b>${esc(planetName(p.id))}</b></td><td>${esc(rashiName(p.sign))}</td><td>${fmtDeg(p.degree)}</td><td>${esc(nakName(p.nakshatra, p.nakshatra_name))} (${fmtDigits(p.pada)})</td><td>${houseTag("H", p.house_whole)} / ${houseTag("C", p.house_chalit)}</td><td>${statusText(p)}</td></tr>`
   ).join("");
   document.getElementById("sub-analysis-graha").innerHTML =
-    nc + `<div class="table-wrap"><table><thead><tr><th>Body</th><th>Sign</th><th>Deg</th><th>Nakshatra</th><th>House</th><th>Status</th></tr></thead><tbody>${pRows}</tbody></table></div>`;
+    nc + `<div class="table-wrap"><table><thead><tr><th>${T("Body", "ग्रह")}</th><th>${T("Sign", "राशि")}</th><th>${T("Deg", "अंश")}</th><th>${T("Nakshatra", "नक्षत्र")}</th><th>${T("House", "भाव")}</th><th>${T("Status", "स्थिति")}</th></tr></thead><tbody>${pRows}</tbody></table></div>`;
 
   const bhavaRows = (DATA.charts.D1 || []).map(c =>
-    `<tr class="clickable" onclick="inspectHouse(${c.house})"><td>H${fmtDigits(c.house)} · ${esc(HOUSE_THEMES[LANG][c.house])}</td><td>${esc(RASHI_NAMES[LANG][c.rashi])}</td><td>${esc(PLANET_NAMES[LANG][RASHI_LORDS[c.rashi]])}</td><td>${esc(c.planets.join(", ") || "—")}</td></tr>`
+    `<tr class="clickable" tabindex="0" onclick="inspectHouse(${c.house})" onkeydown="if(event.key==='Enter')inspectHouse(${c.house})"><td>${houseTag("H", c.house)} · ${esc(HOUSE_THEMES[LANG][c.house])}</td><td>${esc(rashiName(c.rashi))}</td><td>${esc(planetName(RASHI_LORDS[c.rashi]))}</td><td>${esc(c.planets.map(planetName).join(", ") || "—")}</td></tr>`
   ).join("");
   document.getElementById("sub-analysis-bhava").innerHTML =
-    `<div class="table-wrap"><table><thead><tr><th>House</th><th>Sign</th><th>Lord</th><th>Occupants</th></tr></thead><tbody>${bhavaRows}</tbody></table></div>`;
+    `<div class="table-wrap"><table><thead><tr><th>${T("House", "भाव")}</th><th>${T("Sign", "राशि")}</th><th>${T("Lord", "स्वामी")}</th><th>${T("Occupants", "स्थित ग्रह")}</th></tr></thead><tbody>${bhavaRows}</tbody></table></div>`;
 
   const pan = DATA.panchang, av = DATA.avakhada;
   const ikTxt = pan.ishta_kala && pan.ishta_kala.status === "OK" ? pan.ishta_kala.formatted : (pan.ishta_kala?.reason || "—");
@@ -1772,18 +2209,18 @@ function renderAnalysis() {
   const titRem = pan.tithi?.remaining_gpv?.formatted || "—";
   const titPct = pan.tithi?.elapsed_pct ?? "—";
   document.getElementById("sub-analysis-panchang").innerHTML =
-    `<div class="rule-card"><b>Vara:</b> ${esc(pan.vara.name[LANG])} · <b>Tithi:</b> ${esc(pan.tithi.name[LANG])} · <b>Nakshatra:</b> ${esc(pan.nakshatra.name[LANG])} · <b>Yoga:</b> ${esc(pan.yoga.name[LANG])} · <b>Karana:</b> ${esc(pan.karana.name[LANG])} · <b>Naam Akshar:</b> ${esc(DATA.naam_akshar[LANG])}</div>` +
+    `<div class="rule-card"><b>${T("Vara", "वार")}:</b> ${esc(pan.vara.name[LANG])} · <b>${T("Tithi", "तिथि")}:</b> ${esc(pan.tithi.name[LANG])} · <b>${T("Nakshatra", "नक्षत्र")}:</b> ${esc(pan.nakshatra.name[LANG])} · <b>${T("Yoga", "योग")}:</b> ${esc(pan.yoga.name[LANG])} · <b>${T("Karana", "करण")}:</b> ${esc(pan.karana.name[LANG])} · <b>${T("Naam Akshar", "नामाक्षर")}:</b> ${esc(DATA.naam_akshar[LANG])}</div>` +
     `<div class="table-wrap" style="margin-bottom:12px;"><table><tbody>` +
     `<tr><th>${LANG === "hi" ? "इष्टकाल (घटी:पल:विघटी)" : "Ishta Kala (G:P:V)"}</th><td><code>${fmtDigits(ikTxt)}</code></td><th>${LANG === "hi" ? "भयात् (घटी:पल:विघटी)" : "Bhayat (G:P:V)"}</th><td><code>${fmtDigits(bhayatTxt)}</code></td></tr>` +
     `<tr><th>${LANG === "hi" ? "भभोग (घटी:पल:विघटी)" : "Bhabhog (G:P:V)"}</th><td><code>${fmtDigits(bhabhogTxt)}</code></td><th>${LANG === "hi" ? "भोग्य (घटी:पल:विघटी)" : "Bhogya (G:P:V)"}</th><td><code>${fmtDigits(bhogyaTxt)}</code></td></tr>` +
     `<tr><th>${LANG === "hi" ? "नक्षत्र भुक्त / शेष" : "Nakshatra Elapsed / Rem."}</th><td>${fmtDigits(nakEl)} (${fmtDigits(nakPct)}%) / ${fmtDigits(nakRem)}</td><th>${LANG === "hi" ? "तिथि भुक्त / शेष" : "Tithi Elapsed / Rem."}</th><td>${fmtDigits(titEl)} (${fmtDigits(titPct)}%) / ${fmtDigits(titRem)}</td></tr>` +
     `</tbody></table></div>` +
     `<div class="table-wrap"><table><tbody>` +
-    `<tr><th>Rashi</th><td>${esc(av.rashi[LANG])}</td><th>Lord</th><td>${esc(av.rashi_lord[LANG])}</td></tr>` +
-    `<tr><th>Varna</th><td>${esc(av.varna[LANG])}</td><th>Vashya</th><td>${esc(av.vashya[LANG])}</td></tr>` +
-    `<tr><th>Yoni</th><td>${esc(av.yoni[LANG])}</td><th>Gana</th><td>${esc(av.gana[LANG])}</td></tr>` +
-    `<tr><th>Nadi</th><td>${esc(av.nadi[LANG])}</td><th>Tatva</th><td>${esc(av.tatva[LANG])}</td></tr>` +
-    `<tr><th>Paya</th><td>${esc(av.paya[LANG])}</td><th>Yunja</th><td>${esc(av.yunja[LANG])}</td></tr>` +
+    `<tr><th>${T("Rashi", "राशि")}</th><td>${esc(av.rashi[LANG])}</td><th>${T("Lord", "स्वामी")}</th><td>${esc(av.rashi_lord[LANG])}</td></tr>` +
+    `<tr><th>${T("Varna", "वर्ण")}</th><td>${esc(av.varna[LANG])}</td><th>${T("Vashya", "वश्य")}</th><td>${esc(av.vashya[LANG])}</td></tr>` +
+    `<tr><th>${T("Yoni", "योनि")}</th><td>${esc(av.yoni[LANG])}</td><th>${T("Gana", "गण")}</th><td>${esc(av.gana[LANG])}</td></tr>` +
+    `<tr><th>${T("Nadi", "नाड़ी")}</th><td>${esc(av.nadi[LANG])}</td><th>${T("Tatva", "तत्व")}</th><td>${esc(av.tatva[LANG])}</td></tr>` +
+    `<tr><th>${T("Paya", "पाया")}</th><td>${esc(av.paya[LANG])}</td><th>${T("Yunja", "युंजा")}</th><td>${esc(av.yunja[LANG])}</td></tr>` +
     `</tbody></table></div>`;
 
   if (ANALYSIS) {
@@ -1797,15 +2234,15 @@ function renderAnalysis() {
     const yCards = yList.map(y => {
       const yName = typeof y.name === "object" ? (y.name?.[LANG] || y.name?.en || y.id) : (y.name || y.id || "");
       const yPls = Array.isArray(y.planets) ? y.planets.map(pid => PLANET_NAMES[LANG][pid] || pid).join(", ") : "";
-      return `<div class="rule-card"><span class="badge ok">Yoga</span> <strong>${esc(yName)}</strong>${yPls ? ` <span class="muted">(${esc(yPls)})</span>` : ""}</div>`;
+      return `<div class="rule-card"><span class="badge ok">${T("Yoga", "योग")}</span> <strong>${esc(yName)}</strong>${yPls ? ` <span class="muted">(${esc(yPls)})</span>` : ""}</div>`;
     }).join("") || `<p class="muted">No major classical yogas flagged.</p>`;
 
     const dObj = ANALYSIS.doshas || {};
     const m = dObj.manglik || {};
     const dCards = [
-      `<div class="rule-card"><span class="badge ${m.present ? "warn" : "ok"}">Manglik</span> ${m.present ? (m.cancelled ? "Present (Cancelled)" : "Present") : "Not Present"} <span class="muted">(Lagna: ${m.from_lagna ? "Yes" : "No"}, Moon: ${m.from_moon ? "Yes" : "No"})</span></div>`,
-      `<div class="rule-card"><span class="badge ${dObj.kaal_sarpa ? "warn" : "ok"}">Kaal Sarpa</span> ${dObj.kaal_sarpa ? "Present" : "Not Present"}</div>`,
-      `<div class="rule-card"><span class="badge ${(dObj.graha_yuddha || []).length ? "warn" : "ok"}">Graha Yuddha</span> ${(dObj.graha_yuddha || []).length ? esc(JSON.stringify(dObj.graha_yuddha)) : "None"}</div>`
+      `<div class="rule-card"><span class="badge ${m.present ? "warn" : "ok"}">${T("Manglik", "मांगलिक")}</span> ${m.present ? (m.cancelled ? T("Present (Cancelled)", "उपस्थित (निरस्त)") : T("Present", "उपस्थित")) : T("Not Present", "अनुपस्थित")} <span class="muted">(${T("Lagna", "लग्न")}: ${m.from_lagna ? T("Yes", "हाँ") : T("No", "नहीं")}, ${T("Moon", "चंद्र")}: ${m.from_moon ? T("Yes", "हाँ") : T("No", "नहीं")})</span></div>`,
+      `<div class="rule-card"><span class="badge ${dObj.kaal_sarpa ? "warn" : "ok"}">${T("Kaal Sarpa", "कालसर्प")}</span> ${dObj.kaal_sarpa ? T("Present", "उपस्थित") : T("Not Present", "अनुपस्थित")}</div>`,
+      `<div class="rule-card"><span class="badge ${(dObj.graha_yuddha || []).length ? "warn" : "ok"}">${T("Graha Yuddha", "ग्रह युद्ध")}</span> ${(dObj.graha_yuddha || []).length ? esc(JSON.stringify(dObj.graha_yuddha)) : T("None", "कोई नहीं")}</div>`
     ].join("");
     document.getElementById("sub-analysis-yogas").innerHTML = `<h3>Yogas</h3>${yCards}<h3>Doshas</h3>${dCards}`;
 
@@ -1819,11 +2256,11 @@ function renderAnalysis() {
 
     const j = ANALYSIS.jaimini || {};
     const ckRows = (j.chara_karakas || []).map(k =>
-      `<tr><td><b>${esc(k.karaka)}</b></td><td>${esc(PLANET_NAMES[LANG][k.planet] || k.planet)}</td><td>${fmtDigits(k.deg_in_sign ?? k.degree ?? "-")}°</td></tr>`
+      `<tr><td><b>${esc(k.karaka)}</b></td><td>${esc(PLANET_NAMES[LANG][k.planet] || k.planet)}</td><td>${fmtDeg(k.deg_in_sign ?? k.degree ?? "")}</td></tr>`
     ).join("");
     document.getElementById("sub-analysis-jaimini").innerHTML =
       `<h3>Chara Karakas</h3><div class="table-wrap"><table><thead><tr><th>Karaka</th><th>Planet</th><th>Deg</th></tr></thead><tbody>${ckRows}</tbody></table></div>` +
-      (j.arudha_lagna ? `<p class="muted" style="margin-top:8px;">Arudha Lagna: Rashi ${fmtDigits(j.arudha_lagna)} | Upapada: Rashi ${fmtDigits(j.upapada_lagna)}</p>` : "");
+      (j.arudha_lagna ? `<p class="muted" style="margin-top:8px;">${T("Arudha Lagna", "आरूढ़ लग्न")}: ${esc(rashiName(j.arudha_lagna))} | ${T("Upapada", "उपपद")}: ${esc(rashiName(j.upapada_lagna))}</p>` : "");
 
     const pm = ANALYSIS.panchadha_maitri || {};
     const g7 = ["SU", "MO", "MA", "ME", "JU", "VE", "SA"];
@@ -1831,7 +2268,7 @@ function renderAnalysis() {
       const pmHdr = g7.map(g => `<th>${esc(PLANET_ABBR[LANG][g] || g)}</th>`).join("");
       const pmRows = g7.map(g1 =>
         `<tr><td><b>${esc(PLANET_ABBR[LANG][g1] || g1)}</b></td>` +
-        g7.map(g2 => `<td>${g1 === g2 ? "—" : esc(String(pm[g1]?.[g2] || "—"))}</td>`).join("") +
+        g7.map(g2 => `<td>${g1 === g2 ? "—" : esc(relationName(pm[g1]?.[g2]) || "—")}</td>`).join("") +
         `</tr>`
       ).join("");
       const mEl = document.getElementById("sub-analysis-maitri");
@@ -1840,7 +2277,7 @@ function renderAnalysis() {
 
     const yog = ANALYSIS.yogini_dasha?.periods || ANALYSIS.yogini_dasha || [];
     const yogRows = (Array.isArray(yog) ? yog.slice(0, 16) : []).map(r =>
-      `<tr><td><b>${esc(r.yogini || r.lord || "")}</b></td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
+      `<tr><td><b>${esc(LANG === "hi" ? (YOGINI_HI[r.yogini] || r.yogini || planetName(r.lord) || "") : (r.yogini || r.lord || ""))}</b></td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-yogini").innerHTML =
       `<h3>Yogini Dasha</h3><div class="table-wrap"><table><thead><tr><th>Yogini</th><th>Start</th><th>End</th></tr></thead><tbody>${yogRows}</tbody></table></div>`;
@@ -1855,11 +2292,11 @@ function renderAnalysis() {
       `<h3>Jaimini Chara Dasha</h3><div class="table-wrap"><table><thead><tr><th>Rashi</th><th>Start</th><th>End</th></tr></thead><tbody>${chRows}</tbody></table></div>`;
     const ash = MASTER.ashtottari_dasha?.periods || MASTER.ashtottari_dasha || [];
     const ashRows = (Array.isArray(ash) ? ash.slice(0, 12) : []).map(r =>
-      `<tr><td><b>${esc(r.lord || "")}</b></td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
+      `<tr><td><b>${esc(planetName(r.lord || ""))}</b></td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
     ).join("");
     const trib = MASTER.tribhagi_dasha || [];
     const tribRows = (Array.isArray(trib) ? trib.slice(0, 9) : []).map(r =>
-      `<tr><td><b>${esc(PLANET_NAMES[LANG][r.lord] || r.lord)}</b></td><td>${fmtDigits(r.years)}y</td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
+      `<tr><td><b>${esc(PLANET_NAMES[LANG][r.lord] || r.lord)}</b></td><td>${fmtDigits(r.years)} ${T("y", "वर्ष")}</td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-ashtottari").innerHTML =
       `<h3>Ashtottari Dasha</h3><div class="table-wrap"><table><thead><tr><th>Lord</th><th>Start</th><th>End</th></tr></thead><tbody>${ashRows}</tbody></table></div>` +
@@ -1869,14 +2306,14 @@ function renderAnalysis() {
     const kpEl = document.getElementById("sub-analysis-kp");
     if (kpEl && (kp.planets || kp.cusps)) {
       const kpPRows = (kp.planets || []).map(r =>
-        `<tr><td><b>${esc(PLANET_NAMES[LANG][r.id] || r.id)}</b></td><td>${fmtDigits(r.longitude)}°</td><td>${esc(r.sign_lord)}</td><td>${esc(r.star_lord)}</td><td>${esc(r.sub_lord)}</td><td>${esc(r.sub_sub_lord)}</td></tr>`
+        `<tr><td><b>${esc(PLANET_NAMES[LANG][r.id] || r.id)}</b></td><td>${fmtDeg(r.longitude)}</td><td>${esc(planetName(r.sign_lord))}</td><td>${esc(planetName(r.star_lord))}</td><td>${esc(planetName(r.sub_lord))}</td><td>${esc(planetName(r.sub_sub_lord))}</td></tr>`
       ).join("");
       const kpCRows = (kp.cusps || []).map(r =>
-        `<tr><td><b>H${fmtDigits(r.house)}</b></td><td>${esc(r.sign_lord)} / ${esc(r.star_lord)} / ${esc(r.sub_lord)}</td><td>${esc((kp.significators?.[r.house] || []).join(", "))}</td></tr>`
+        `<tr><td><b>${houseTag("H", r.house)}</b></td><td>${esc(planetName(r.sign_lord))} / ${esc(planetName(r.star_lord))} / ${esc(planetName(r.sub_lord))}</td><td>${esc((kp.significators?.[r.house] || []).map(planetName).join(", "))}</td></tr>`
       ).join("");
       kpEl.innerHTML =
-        `<h3>KP Planetary Star / Sub / Sub-Sub Lords (KPLONG)</h3><div class="table-wrap"><table><thead><tr><th>Body</th><th>Lon</th><th>SL</th><th>NL</th><th>Sub</th><th>SS</th></tr></thead><tbody>${kpPRows}</tbody></table></div>` +
-        `<h3 style="margin-top:14px;">KP Cuspal Sub-Lords &amp; 4-Step Significators (KPSIGN)</h3><div class="table-wrap"><table><thead><tr><th>Cusp</th><th>SL / NL / Sub</th><th>Significators</th></tr></thead><tbody>${kpCRows}</tbody></table></div>`;
+        `<h3>KP Planetary Star / Sub / Sub-Sub Lords (KPLONG)</h3><div class="table-wrap"><table><thead><tr><th>${T("Body", "ग्रह")}</th><th>${T("Lon", "भोगांश")}</th><th>${T("SL", "रा.स्वा.")}</th><th>${T("NL", "न.स्वा.")}</th><th>${T("Sub", "उप")}</th><th>${T("SS", "उप-उप")}</th></tr></thead><tbody>${kpPRows}</tbody></table></div>` +
+        `<h3 style="margin-top:14px;">KP Cuspal Sub-Lords &amp; 4-Step Significators (KPSIGN)</h3><div class="table-wrap"><table><thead><tr><th>Cusp</th><th>${T("SL / NL / Sub", "रा.स्वा. / न.स्वा. / उप")}</th><th>Significators</th></tr></thead><tbody>${kpCRows}</tbody></table></div>`;
     }
     const ex = MASTER.jaimini?.extended_special_lagnas || {};
     const avMap = MASTER.avasthas || {};
@@ -1888,7 +2325,7 @@ function renderAnalysis() {
     const jEl = document.getElementById("sub-analysis-jaimini");
     if (jEl && (Object.keys(ex).length || avRows)) {
       jEl.innerHTML +=
-        `<p class="muted" style="margin-top:8px;">Indu Lagna: ${esc(RASHI_NAMES[LANG][ex.indu_lagna_sign] || ex.indu_lagna_sign || "-")} · Bhava Lagna: ${esc(RASHI_NAMES[LANG][ex.bhava_lagna_sign] || ex.bhava_lagna_sign || "-")} · Sree Lagna: ${esc(RASHI_NAMES[LANG][ex.sree_lagna_sign] || ex.sree_lagna_sign || "-")}</p>` +
+        `<p class="muted" style="margin-top:8px;">${T("Indu Lagna", "इंदु लग्न")}: ${esc(RASHI_NAMES[LANG][ex.indu_lagna_sign] || ex.indu_lagna_sign || "-")} · ${T("Bhava Lagna", "भाव लग्न")}: ${esc(RASHI_NAMES[LANG][ex.bhava_lagna_sign] || ex.bhava_lagna_sign || "-")} · ${T("Sree Lagna", "श्री लग्न")}: ${esc(RASHI_NAMES[LANG][ex.sree_lagna_sign] || ex.sree_lagna_sign || "-")}</p>` +
         (avRows ? `<h4 style="margin-top:12px;">5-Fold Planetary Avasthas (Baladi / Jagradadi / Deeptadi / Lajjitadi / Shayanadi)</h4><div class="table-wrap"><table><thead><tr><th>Graha</th><th>Baladi</th><th>Jagradadi</th><th>Deeptadi</th><th>Lajjitadi</th><th>Shayanadi</th></tr></thead><tbody>${avRows}</tbody></table></div>` : "") +
         (upHtml ? `<h4 style="margin-top:12px;">17 Upagrahas</h4><div style="display:flex;flex-wrap:wrap;gap:6px;">${upHtml}</div>` : "");
     }
@@ -1902,25 +2339,25 @@ function renderDashboard() {
   const doms = (PRED?.domains || []).map(d => {
     const sc = Number(d.score || 50);
     return `<div class="rule-card" style="margin:0;">` +
-      `<div style="display:flex;justify-content:space-between;"><b>${esc(d.title?.[LANG] || d.domain)}</b><span><b>${fmtDigits(sc)}/100</b></span></div>` +
+      `<div style="display:flex;justify-content:space-between;"><b>${esc(d.title?.[LANG] || d.domain)}</b><span><b>${fmtDigits(sc)}/${fmtDigits(100)}</b></span></div>` +
       `<div style="height:8px;background:#e2e8f0;border-radius:4px;margin-top:6px;overflow:hidden;"><div style="width:${Math.min(100, sc)}%;height:100%;background:var(--accent);"></div></div>` +
       `<div class="muted" style="font-size:11px;margin-top:4px;">${esc(d.outlook?.[LANG] || "")}</div></div>`;
   }).join("");
   el.innerHTML =
     `<div class="card"><h3>${LANG === "hi" ? "कुंडली एवं भविष्यवाणी डैशबोर्ड" : "Executive Horoscope & Predictive Dashboard"}</h3>` +
     `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0;">` +
-    `<div class="rule-card" style="margin:0;"><span class="muted">Lagna</span><div><b>${esc(RASHI_NAMES[LANG][DATA.lagna.sign])}</b> (${fmtDigits(DATA.lagna.degree)}°)</div></div>` +
-    `<div class="rule-card" style="margin:0;"><span class="muted">Moon &amp; Nakshatra</span><div><b>${esc(mo.sign_name || "")}</b> · ${esc(mo.nakshatra_name || "")}</div></div>` +
-    `<div class="rule-card" style="margin:0;"><span class="muted">Birth Dasha</span><div><b>${esc(DATA.dasha.birth_lord)}</b> (${fmtDigits(DATA.dasha.balance_years)}y bal)</div></div>` +
-    `<div class="rule-card" style="margin:0;"><span class="muted">Engine</span><div><b>${esc(DATA.manifest?.config?.ayanamsa || "LAHIRI")}</b> · DE440s</div></div>` +
+    `<div class="rule-card" style="margin:0;"><span class="muted">${T("Lagna", "लग्न")}</span><div><b>${esc(rashiName(DATA.lagna.sign))}</b> (${fmtDeg(DATA.lagna.degree)})</div></div>` +
+    `<div class="rule-card" style="margin:0;"><span class="muted">${T("Moon &amp; Nakshatra", "चंद्र एवं नक्षत्र")}</span><div><b>${esc(rashiName(mo.sign))}</b> · ${esc(nakName(mo.nakshatra, mo.nakshatra_name))}</div></div>` +
+    `<div class="rule-card" style="margin:0;"><span class="muted">${T("Birth Dasha", "जन्म दशा")}</span><div><b>${esc(planetName(DATA.dasha.birth_lord))}</b> (${T("balance", "शेष")} ${fmtBalance(DATA.dasha.balance_years)})</div></div>` +
+    `<div class="rule-card" style="margin:0;"><span class="muted">${T("Engine", "गणना इंजन")}</span><div><b>${esc(DATA.manifest?.config?.ayanamsa || "LAHIRI")}</b> · DE440s</div></div>` +
     `</div>` +
     `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">` +
-    `<button type="button" style="width:auto;" onclick="document.getElementById('m-kundali').click(); selectChart('SUDARSHAN', document.getElementById('c-SUDARSHAN'))">Sudarshan Chakra</button>` +
-    `<button type="button" class="secondary" style="width:auto;" onclick="document.getElementById('m-predictions').click()">AI Astrologer &amp; Evidence</button>` +
-    `<button type="button" class="secondary" style="width:auto;" onclick="document.getElementById('m-tools').click()">Varshaphal &amp; 36 Sahams</button>` +
-    `<button type="button" class="secondary" style="width:auto;" onclick="document.getElementById('m-workspace').click()">Client CRM &amp; Research Lab</button>` +
+    `<button type="button" style="width:auto;" onclick="document.getElementById('m-kundali').click(); selectChart('SUDARSHAN', document.getElementById('c-SUDARSHAN'))">${T("Sudarshan Chakra", "सुदर्शन चक्र")}</button>` +
+    `<button type="button" class="secondary" style="width:auto;" onclick="document.getElementById('m-predictions').click()">${T("AI Astrologer &amp; Evidence", "AI ज्योतिषी एवं साक्ष्य")}</button>` +
+    `<button type="button" class="secondary" style="width:auto;" onclick="document.getElementById('m-tools').click()">${T("Varshaphal &amp; 36 Sahams", `वर्षफल एवं ${fmtDigits(36)} सहम`)}</button>` +
+    `<button type="button" class="secondary" style="width:auto;" onclick="document.getElementById('m-workspace').click()">${T("Client CRM &amp; Research Lab", "ग्राहक प्रबंधन एवं अनुसंधान प्रयोगशाला")}</button>` +
     `</div>` +
-    (doms ? `<h4 style="margin-top:12px;">Domain P/C/A/T Overview</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">${doms}</div>` : "") +
+    (doms ? `<h4 style="margin-top:12px;">${T("Domain P/C/A/T Overview", "जीवन क्षेत्र P/C/A/T सारांश")}</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">${doms}</div>` : "") +
     `</div>`;
 }
 
@@ -1938,7 +2375,7 @@ function renderAll() {
       return `<tr><td>${esc(k)}</td><td><span class="badge ${cls}">${esc(v.status)}</span></td><td>${esc(JSON.stringify(v.values || v.value || ""))}</td></tr>`;
     }).join("");
     document.getElementById("tab-uncertainty").innerHTML =
-      `<p class="muted">Mode: ${esc(UNCERTAINTY.mode)} | Window: ±${fmtDigits(UNCERTAINTY.window_minutes)} min</p>` +
+      `<p class="muted">${T("Mode", "मोड")}: ${esc(UNCERTAINTY.mode)} | ${T("Window", "सीमा")}: ±${fmtDigits(UNCERTAINTY.window_minutes)} ${T("min", "मिनट")}</p>` +
       `<div class="table-wrap"><table><thead><tr><th>Field</th><th>Status</th><th>Values</th></tr></thead><tbody>${items}</tbody></table></div>`;
   }
 
@@ -2022,18 +2459,18 @@ function renderAll() {
     ).join("");
     const mHeading = `<h3>${LANG === "hi" ? "१२-मासिक फलादेश (सरल ज्योतिषी शैली)" : "12-Month Phaladesh (Astrologer Summary)"}</h3>`;
     const evRows = FORECAST.events.slice(0, 40).map(e =>
-      `<tr><td>${fmtDigits(e.utc.slice(0, 16))}</td><td>${esc(e.body)}</td><td>${esc(e.type)}</td><td>${fmtDigits(e.sign || "")}</td><td>${fmtDigits(e.house_from_lagna || "")}</td></tr>`
+      `<tr><td>${fmtDigits(e.utc.slice(0, 16))}</td><td>${esc(planetName(e.body))}</td><td>${esc(LANG === "hi" ? (EVENT_HI[e.type] || e.type) : String(e.type || "").toLowerCase().replace(/_/g, " "))}</td><td>${fmtDigits(e.sign || "")}</td><td>${fmtDigits(e.house_from_lagna || "")}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-forecast").innerHTML =
       (mCards ? mHeading + mCards : "") +
-      `<p class="muted" style="margin-top:14px;">Events: ${fmtDigits(FORECAST.events.length)} | Sade Sati: ${fmtDigits(FORECAST.sade_sati_intervals.length)} | Double transit: ${fmtDigits(FORECAST.double_transit_windows.length)}</p>` +
+      `<p class="muted" style="margin-top:14px;">${T("Events", "घटनाएँ")}: ${fmtDigits(FORECAST.events.length)} | ${T("Sade Sati", "साढ़ेसाती")}: ${fmtDigits(FORECAST.sade_sati_intervals.length)} | ${T("Double transit", "दोहरा गोचर")}: ${fmtDigits(FORECAST.double_transit_windows.length)}</p>` +
       `<div class="table-wrap"><table><thead><tr><th>UTC</th><th>Body</th><th>Type</th><th>Sign</th><th>House</th></tr></thead><tbody>${evRows}</tbody></table></div>`;
   }
 
   if (PRED && PRED.yearly_outlook) {
     const yoRows = PRED.yearly_outlook.map(y => {
       const dashaTxt = `${PLANET_NAMES[LANG][y.md] || y.md} / ${PLANET_NAMES[LANG][y.ad] || y.ad} / ${PLANET_NAMES[LANG][y.pd] || y.pd}`;
-      return `<tr><td><b>${fmtDigits(y.year)}</b></td><td>${esc(dashaTxt)}</td><td>H${fmtDigits(y.ju_house)} (SAV ${fmtDigits(y.ju_sav)})</td><td>H${fmtDigits(y.sa_house)} (SAV ${fmtDigits(y.sa_sav)})</td><td>${esc((y.activated_domains || []).join(", "))}</td></tr>`;
+      return `<tr><td><b>${fmtDigits(y.year)}</b></td><td>${esc(dashaTxt)}</td><td>${houseTag("H", y.ju_house)} (SAV ${fmtDigits(y.ju_sav)})</td><td>${houseTag("H", y.sa_house)} (SAV ${fmtDigits(y.sa_sav)})</td><td>${esc((y.activated_domains || []).join(", "))}</td></tr>`;
     }).join("");
     document.getElementById("sub-dasha-timeline").innerHTML =
       `<h3>${LANG === "hi" ? "१०-वर्षीय व्यक्तिगत ज्योतिषीय समय-रेखा" : "10-Year Jyotish Outlook"}</h3>` +
@@ -2041,6 +2478,7 @@ function renderAll() {
   }
 
   initInteractiveTools();
+  localizeTree(document.getElementById("main"));
 }
 
 function initInteractiveTools() {
@@ -2064,15 +2502,15 @@ function initInteractiveTools() {
       <p class="muted">${LANG === "hi" ? "अपने जन्म-चक्र, वर्तमान दशा और गोचर के आधार पर प्रश्न पूछें।" : "Ask a life decision question grounded in your natal chart, active Dasha, and transits."}</p>
       <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">${chips}</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-        <input id="ask-input" type="text" style="flex:1; min-width:220px;" value="${esc(prevQ)}" placeholder="${LANG === "hi" ? "अपना प्रश्न लिखें..." : "Type your question..."}" />
-        <select id="ask-interval" style="width:auto;">
-          <option value="0">±0 min</option><option value="5">±5 min</option><option value="15" selected>±15 min</option><option value="30">±30 min</option>
+        <input id="ask-input" aria-label="${T("Your question", "आपका प्रश्न")}" type="text" style="flex:1; min-width:220px;" value="${esc(prevQ)}" placeholder="${LANG === "hi" ? "अपना प्रश्न लिखें..." : "Type your question..."}" />
+        <select id="ask-interval" aria-label="${T("Birth time window", "जन्म समय सीमा")}" style="width:auto;">
+          <option value="0">±${fmtDigits(0)} ${T("min", "मिनट")}</option><option value="5">±${fmtDigits(5)} ${T("min", "मिनट")}</option><option value="15" selected>±${fmtDigits(15)} ${T("min", "मिनट")}</option><option value="30">±${fmtDigits(30)} ${T("min", "मिनट")}</option>
         </select>
-        <select id="ask-lang" style="width:auto;">
-          <option value="en">EN</option><option value="hi">HI</option><option value="hinglish">Hinglish</option>
+        <select id="ask-lang" aria-label="${T("Answer language", "उत्तर की भाषा")}" style="width:auto;">
+          <option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option>
         </select>
         <button type="button" style="width:auto; margin:0;" onclick="askQuestion()">${LANG === "hi" ? "विश्लेषण करें" : "Analyze"}</button>
-        <button type="button" class="secondary" style="width:auto;" onclick="runWhatIfAsk()">${LANG === "hi" ? "समय-परिवर्तन (What-If)" : "What-If (±Δm)"}</button>
+        <button type="button" class="secondary" style="width:auto;" onclick="runWhatIfAsk()">${LANG === "hi" ? "समय-परिवर्तन विश्लेषण" : "What-If (±Δm)"}</button>
         <button type="button" class="secondary" style="width:auto;" onclick="saveAiCorrection()">${LANG === "hi" ? "सुधार सहेजें" : "Save Correction"}</button>
       </div>
       <div id="ask-result"></div>`;
@@ -2084,11 +2522,11 @@ function initInteractiveTools() {
     prEl.dataset.lang = LANG;
     prEl.innerHTML = `
       <div class="card">
-        <h3>${LANG === "hi" ? "प्रश्न कुंडली विश्लेषण (Prashna)" : "Prashna (Horary) Evaluation"}</h3>
+        <h3>${LANG === "hi" ? "प्रश्न कुंडली विश्लेषण" : "Prashna (Horary) Evaluation"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <input id="prasna-q" type="text" style="flex:1;" placeholder="${LANG === "hi" ? "प्रश्न लिखें..." : "Enter horary question..."}" />
-          <select id="prasna-cat" style="width:auto;">
-            <option value="general">General</option><option value="career">Career</option><option value="marriage">Marriage</option><option value="health">Health</option>
+          <input id="prasna-q" aria-label="${T("Horary question", "प्रश्न")}" type="text" style="flex:1;" placeholder="${LANG === "hi" ? "प्रश्न लिखें..." : "Enter horary question..."}" />
+          <select id="prasna-cat" aria-label="${T("Question category", "प्रश्न श्रेणी")}" style="width:auto;">
+            <option value="general">${T("General", "सामान्य")}</option><option value="career">${T("Career", "करियर")}</option><option value="marriage">${T("Marriage", "विवाह")}</option><option value="health">${T("Health", "स्वास्थ्य")}</option>
           </select>
           <button type="button" style="width:auto; margin:0;" onclick="runPrashna()">${LANG === "hi" ? "प्रश्न जाँचें" : "Evaluate"}</button>
         </div>
@@ -2103,19 +2541,19 @@ function initInteractiveTools() {
       <div class="card">
         <h3>${LANG === "hi" ? "व्यक्तिगत मुहूर्त निर्णय" : "Personalized Muhurta Decision"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <input id="muh-date" type="date" value="2026-12-15" style="width:auto;" />
-          <select id="muh-act" style="width:auto;">
-            <option value="general">General</option><option value="career">Career</option><option value="marriage">Marriage</option><option value="property">Property</option><option value="travel">Travel</option>
+          <input id="muh-date" aria-label="${T("Muhurta date", "मुहूर्त तिथि")}" type="date" value="2026-12-15" style="width:auto;" />
+          <select id="muh-act" aria-label="${T("Activity", "कार्य")}" style="width:auto;">
+            <option value="general">${T("General", "सामान्य")}</option><option value="career">${T("Career", "करियर")}</option><option value="marriage">${T("Marriage", "विवाह")}</option><option value="property">${T("Property", "संपत्ति")}</option><option value="travel">${T("Travel", "यात्रा")}</option>
           </select>
           <button type="button" style="width:auto; margin:0;" onclick="runMuhurtaDecision()">${LANG === "hi" ? "मुहूर्त जाँचें" : "Evaluate Muhurta"}</button>
         </div>
         <div id="muh-result" style="margin-top:10px;"></div>
       </div>
       <div class="card" style="margin-top:12px;">
-        <h3>${LANG === "hi" ? "118 मुहूर्त कार्यक्रम एवं स्कोरिंग" : "118-Event Electional Muhurta Scorer"}</h3>
+        <h3>${LANG === "hi" ? fmtDigits(118) + " मुहूर्त कार्यक्रम एवं स्कोरिंग" : "118-Event Electional Muhurta Scorer"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <select id="muh-ev-select" style="width:auto; max-width:320px;"></select>
-          <input id="muh-ev-elems" type="text" value="T,D,N,L,M12,TG" placeholder="Active elements (e.g. T,D,N,L)" style="width:220px;" />
+          <select id="muh-ev-select" aria-label="${T("Muhurta event", "मुहूर्त कार्यक्रम")}" style="width:auto; max-width:320px;"></select>
+          <input id="muh-ev-elems" aria-label="${T("Active elements", "सक्रिय तत्व")}" type="text" value="T,D,N,L,M12,TG" placeholder="${T("Active elements (e.g. T,D,N,L)", "सक्रिय तत्व (जैसे T,D,N,L)")}" style="width:220px;" />
           <button type="button" style="width:auto; margin:0;" onclick="scoreMuhurtaEvent()">${LANG === "hi" ? "स्कोर देखें" : "Score Event"}</button>
         </div>
         <div id="muh-ev-result"></div>
@@ -2128,9 +2566,9 @@ function initInteractiveTools() {
     vpEl.dataset.lang = LANG;
     vpEl.innerHTML = `
       <div class="card">
-        <h3>${LANG === "hi" ? "ताजिक वर्षफल (पंचवर्गीय बल, मुद्धा दशा एवं 36 सहम)" : "Tajika Varshaphal (Panchavargiya Bala, Mudda Dasha & 36 Sahams)"}</h3>
+        <h3>${LANG === "hi" ? `ताजिक वर्षफल (पंचवर्गीय बल, मुद्धा दशा एवं ${fmtDigits(36)} सहम)` : "Tajika Varshaphal (Panchavargiya Bala, Mudda Dasha & 36 Sahams)"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <input id="vp-year" type="number" value="2026" min="1900" max="2100" style="width:110px;" />
+          <input id="vp-year" aria-label="${T("Varshaphal year", "वर्षफल वर्ष")}" type="number" value="2026" min="1900" max="2100" style="width:110px;" />
           <button type="button" style="width:auto; margin:0;" onclick="runVarshaphalCard()">${LANG === "hi" ? "वर्षफल देखें" : "Evaluate Varshaphal"}</button>
         </div>
         <div id="vp-result"></div>
@@ -2142,7 +2580,7 @@ function initInteractiveTools() {
     ssEl.dataset.lang = LANG;
     ssEl.innerHTML = `
       <div class="card">
-        <h3>${LANG === "hi" ? "30-वर्षीय साढ़ेसाती एवं ढैय्या अवधि" : "30-Year Saturn Sade Sati & Dhaiyya Windows"}</h3>
+        <h3>${LANG === "hi" ? fmtDigits(30) + "-वर्षीय साढ़ेसाती एवं ढैय्या अवधि" : "30-Year Saturn Sade Sati & Dhaiyya Windows"}</h3>
         <button type="button" style="width:auto; margin:0;" onclick="runSadeSatiWindows()">${LANG === "hi" ? "साढ़ेसाती गणना करें" : "Compute Sade Sati Windows"}</button>
         <div id="sadesati-result" style="margin-top:10px;"></div>
       </div>`;
@@ -2155,8 +2593,8 @@ function initInteractiveTools() {
       <div class="card">
         <h3>${LANG === "hi" ? "क्रॉस-सिस्टम इंटेलिजेंस एवं साक्ष्य ट्री" : "Cross-System Intelligence & Prediction Evidence Explorer"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <select id="cs-domain" style="width:auto;">
-            <option value="career">Career</option><option value="marriage">Marriage</option><option value="wealth">Wealth</option><option value="education">Education</option><option value="family">Family</option>
+          <select id="cs-domain" aria-label="${T("Life domain", "जीवन क्षेत्र")}" style="width:auto;">
+            <option value="career">${T("Career", "करियर")}</option><option value="marriage">${T("Marriage", "विवाह")}</option><option value="wealth">${T("Wealth", "धन")}</option><option value="education">${T("Education", "शिक्षा")}</option><option value="family">${T("Family", "परिवार")}</option>
           </select>
           <button type="button" style="width:auto; margin:0;" onclick="runCrossSystem()">${LANG === "hi" ? "तुलनात्मक विश्लेषण" : "Explore Evidence Tree"}</button>
         </div>
@@ -2169,20 +2607,20 @@ function initInteractiveTools() {
     crmEl.dataset.lang = LANG;
     crmEl.innerHTML = `
       <div class="card">
-        <h3>${LANG === "hi" ? "ग्राहक एवं परामर्श प्रबंधन (Client CRM)" : "Client CRM & Consultation Copilot"}</h3>
+        <h3>${LANG === "hi" ? "ग्राहक एवं परामर्श प्रबंधन" : "Client CRM & Consultation Copilot"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <input id="crm-name" type="text" placeholder="Client Name" style="width:180px;" />
-          <input id="crm-phone" type="text" placeholder="Phone / Email" style="width:160px;" />
-          <button type="button" style="width:auto; margin:0;" onclick="createCrmClient()">Add Client</button>
-          <button type="button" class="secondary" style="width:auto;" onclick="loadCrmClients()">Refresh Clients</button>
+          <input id="crm-name" aria-label="${T("Client name", "ग्राहक का नाम")}" type="text" placeholder="${T("Client Name", "ग्राहक का नाम")}" style="width:180px;" />
+          <input id="crm-phone" aria-label="${T("Phone or email", "फ़ोन या ईमेल")}" type="text" placeholder="${T("Phone / Email", "फ़ोन / ईमेल")}" style="width:160px;" />
+          <button type="button" style="width:auto; margin:0;" onclick="createCrmClient()">${T("Add Client", "ग्राहक जोड़ें")}</button>
+          <button type="button" class="secondary" style="width:auto;" onclick="loadCrmClients()">${T("Refresh Clients", "ग्राहक सूची ताज़ा करें")}</button>
         </div>
         <div id="crm-clients-list"></div>
       </div>
       <div class="card" style="margin-top:12px;">
         <h3>${LANG === "hi" ? "परामर्श अपॉइंटमेंट कैलेंडर" : "Consultation Appointment Calendar"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <input id="appt-title" type="text" value="Kundali Consultation" style="width:180px;" />
-          <input id="appt-dt" type="datetime-local" value="2026-12-15T11:00" style="width:auto;" />
+          <input id="appt-title" aria-label="${T("Appointment title", "अपॉइंटमेंट शीर्षक")}" type="text" value="Kundali Consultation" style="width:180px;" />
+          <input id="appt-dt" aria-label="${T("Appointment date and time", "अपॉइंटमेंट तिथि व समय")}" type="datetime-local" value="2026-12-15T11:00" style="width:auto;" />
           <button type="button" style="width:auto; margin:0;" onclick="scheduleAppt()">${LANG === "hi" ? "अपॉइंटमेंट जोड़ें" : "Schedule"}</button>
           <button type="button" class="secondary" style="width:auto;" onclick="loadAppts()">${LANG === "hi" ? "सूची देखें" : "Refresh"}</button>
         </div>
@@ -2195,19 +2633,19 @@ function initInteractiveTools() {
     chkEl.dataset.lang = LANG;
     chkEl.innerHTML = `
       <div class="card">
-        <h3>Traditional Chakras, KP 1–249 Horary, BNN &amp; Lal Kitab</h3>
+        <h3>${T("Traditional Chakras, KP 1–249 Horary, BNN &amp; Lal Kitab", `पारंपरिक चक्र, केपी ${fmtDigits(1)}–${fmtDigits(249)} प्रश्न, BNN एवं लाल किताब`)}</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <button type="button" style="width:auto;margin:0;" onclick="runTraditionalChakras()">Compute Chakras &amp; BNN</button>
-          <input id="kp-num" type="number" min="1" max="249" value="108" style="width:90px;" />
-          <button type="button" class="secondary" style="width:auto;" onclick="runKpHorary()">KP 1–249 Horary</button>
+          <button type="button" style="width:auto;margin:0;" onclick="runTraditionalChakras()">${T("Compute Chakras &amp; BNN", "चक्र एवं BNN गणना")}</button>
+          <input id="kp-num" aria-label="${T("KP horary number (1 to 249)", "केपी प्रश्न संख्या (१ से २४९)")}" type="number" min="1" max="249" value="108" style="width:90px;" />
+          <button type="button" class="secondary" style="width:auto;" onclick="runKpHorary()">${T("KP 1–249 Horary", `केपी ${fmtDigits(1)}–${fmtDigits(249)} प्रश्न`)}</button>
         </div>
         <div id="chakras-result"></div>
       </div>
       <div class="card" style="margin-top:12px;">
-        <h3>Numerology (Lo Shu Grid) &amp; Vastu (Kua)</h3>
+        <h3>${T("Numerology (Lo Shu Grid) &amp; Vastu (Kua)", "अंक ज्योतिष (लो शू ग्रिड) एवं वास्तु (कुआ)")}</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-          <select id="vastu-facing" style="width:auto;"><option value="North">North</option><option value="East">East</option><option value="South">South</option><option value="West">West</option></select>
-          <button type="button" style="width:auto;margin:0;" onclick="runNumVastu()">Evaluate Numerology &amp; Vastu</button>
+          <select id="vastu-facing" aria-label="${T("Building facing direction", "भवन की दिशा")}" style="width:auto;"><option value="North">${T("North", "उत्तर")}</option><option value="East">${T("East", "पूर्व")}</option><option value="South">${T("South", "दक्षिण")}</option><option value="West">${T("West", "पश्चिम")}</option></select>
+          <button type="button" style="width:auto;margin:0;" onclick="runNumVastu()">${T("Evaluate Numerology &amp; Vastu", "अंक ज्योतिष एवं वास्तु देखें")}</button>
         </div>
         <div id="num-vastu-result"></div>
       </div>`;
@@ -2218,21 +2656,21 @@ function initInteractiveTools() {
     labEl.dataset.lang = LANG;
     labEl.innerHTML = `
       <div class="card">
-        <h3>${LANG === "hi" ? "ज्योतिष अनुसंधान प्रयोगशाला (Research Lab)" : "Astrology Research Laboratory"}</h3>
+        <h3>${LANG === "hi" ? "ज्योतिष अनुसंधान प्रयोगशाला" : "Astrology Research Laboratory"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <input id="res-ev-dom" type="text" value="career" placeholder="Event domain" style="width:120px;" />
+          <input id="res-ev-dom" aria-label="${T("Event domain", "घटना क्षेत्र")}" type="text" value="career" placeholder="${T("Event domain", "घटना क्षेत्र")}" style="width:120px;" />
           <button type="button" style="width:auto; margin:0;" onclick="importResearchChart()">${LANG === "hi" ? "वर्तमान कुंडली जोड़ें" : "Import Current Chart"}</button>
-          <input id="res-q-pih" type="text" placeholder="Planet:House (e.g. JU:10)" style="width:165px;" />
-          <input id="res-q-deg" type="text" placeholder="Deg (e.g. SU:0-360)" style="width:140px;" />
+          <input id="res-q-pih" aria-label="${T("Planet in house filter", "ग्रह-भाव फ़िल्टर")}" type="text" placeholder="${T("Planet:House (e.g. JU:10)", "ग्रह:भाव (जैसे JU:10)")}" style="width:165px;" />
+          <input id="res-q-deg" aria-label="${T("Degree range filter", "अंश सीमा फ़िल्टर")}" type="text" placeholder="${T("Deg (e.g. SU:0-360)", "अंश (जैसे SU:0-360)")}" style="width:140px;" />
           <button type="button" class="secondary" style="width:auto;" onclick="searchResearchCharts()">${LANG === "hi" ? "खोजें" : "Search Charts"}</button>
           <button type="button" class="secondary" style="width:auto;" onclick="runResearchExperiment()">${LANG === "hi" ? "नियम परीक्षण" : "Run Hypothesis"}</button>
           <button type="button" class="secondary" style="width:auto;" onclick="loadResearchDashboard()">${LANG === "hi" ? "डैशबोर्ड" : "Lab Dashboard"}</button>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
-          <input id="sme-case-id" type="text" placeholder="Case ID for SME Review" style="width:165px;" />
-          <input id="sme-rating" type="number" min="0" max="4" value="4" style="width:70px;" />
-          <input id="sme-notes" type="text" placeholder="SME annotation notes" style="width:220px;" />
-          <button type="button" class="secondary" style="width:auto;" onclick="submitSmeAnnotation()">Save SME Annotation</button>
+          <input id="sme-case-id" aria-label="${T("Case ID for expert review", "विशेषज्ञ समीक्षा केस ID")}" type="text" placeholder="${T("Case ID for SME Review", "विशेषज्ञ समीक्षा केस ID")}" style="width:165px;" />
+          <input id="sme-rating" aria-label="${T("Expert rating (0 to 4)", "विशेषज्ञ रेटिंग (० से ४)")}" type="number" min="0" max="4" value="4" style="width:70px;" />
+          <input id="sme-notes" aria-label="${T("Expert notes", "विशेषज्ञ टिप्पणी")}" type="text" placeholder="${T("SME annotation notes", "विशेषज्ञ टिप्पणी")}" style="width:220px;" />
+          <button type="button" class="secondary" style="width:auto;" onclick="submitSmeAnnotation()">${T("Save SME Annotation", "विशेषज्ञ टिप्पणी सहेजें")}</button>
         </div>
         <div id="res-result"></div>
       </div>`;
@@ -2245,11 +2683,11 @@ function initInteractiveTools() {
       <div class="card">
         <h3>${LANG === "hi" ? "जन्म-समय संशोधन (BTR) एवं परामर्श नोट्स" : "Birth-Time Rectification (BTR) & Notes"}</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-          <select id="btr-window" style="width:auto;"><option value="15">±15 min</option><option value="30" selected>±30 min</option><option value="60">±60 min</option></select>
-          <input id="btr-ev-date" type="date" value="2015-06-15" style="width:auto;" />
-          <select id="btr-ev-dom" style="width:auto;"><option value="career">Career</option><option value="marriage">Marriage</option><option value="education">Education</option><option value="progeny">Progeny</option></select>
+          <select id="btr-window" aria-label="${T("Rectification window", "संशोधन सीमा")}" style="width:auto;"><option value="15">±${fmtDigits(15)} ${T("min", "मिनट")}</option><option value="30" selected>±${fmtDigits(30)} ${T("min", "मिनट")}</option><option value="60">±${fmtDigits(60)} ${T("min", "मिनट")}</option></select>
+          <input id="btr-ev-date" aria-label="${T("Event date", "घटना तिथि")}" type="date" value="2015-06-15" style="width:auto;" />
+          <select id="btr-ev-dom" aria-label="${T("Event type", "घटना प्रकार")}" style="width:auto;"><option value="career">${T("Career", "करियर")}</option><option value="marriage">${T("Marriage", "विवाह")}</option><option value="education">${T("Education", "शिक्षा")}</option><option value="progeny">${T("Progeny", "संतान")}</option></select>
           <button type="button" style="width:auto; margin:0;" onclick="runBtr()">${LANG === "hi" ? "BTR जाँचें" : "Run Rectification"}</button>
-          <button type="button" class="secondary" style="width:auto;" onclick="exportNotes()">${LANG === "hi" ? "नोट्स (.md)" : "Export Notes (.md)"}</button>
+          <button type="button" class="secondary" style="width:auto;" onclick="exportNotes()">${LANG === "hi" ? "नोट्स निर्यात (.md)" : "Export Notes (.md)"}</button>
         </div>
         <div id="btr-result"></div>
       </div>`;
@@ -2262,10 +2700,10 @@ function initInteractiveTools() {
       <div class="card">
         <h3>${LANG === "hi" ? "कुंडली मिलान (अष्टकूट + D9 + जैमिनी)" : "Synastry & Compatibility"}</h3>
         <div class="row" style="margin-bottom:10px;">
-          <div><label>Partner Birth Time</label><input id="syn-local" type="datetime-local" value="1992-08-20T14:15" /></div>
-          <div><label>Timezone</label><input id="syn-zone" type="text" value="Asia/Kolkata" /></div>
-          <div><label>Lat</label><input id="syn-lat" type="number" step="0.0001" value="28.6139" /></div>
-          <div><label>Lon</label><input id="syn-lon" type="number" step="0.0001" value="77.2090" /></div>
+          <div><label for="syn-local">${T("Partner Birth Time", "साथी का जन्म समय")}</label><input id="syn-local" type="datetime-local" value="1992-08-20T14:15" /></div>
+          <div><label for="syn-zone">${T("Timezone", "समय क्षेत्र")}</label><input id="syn-zone" type="text" value="Asia/Kolkata" /></div>
+          <div><label for="syn-lat">${T("Lat", "अक्षांश")}</label><input id="syn-lat" type="number" step="0.0001" value="28.6139" /></div>
+          <div><label for="syn-lon">${T("Lon", "देशांतर")}</label><input id="syn-lon" type="number" step="0.0001" value="77.2090" /></div>
         </div>
         <button type="button" style="width:auto; margin:0;" onclick="runSynastry()">${LANG === "hi" ? "मिलान विश्लेषण करें" : "Analyze Synastry"}</button>
         <div id="syn-result" style="margin-top:10px;"></div>
@@ -2622,7 +3060,14 @@ async function computeAll() {
   const err = validateForm();
   const errBox = document.getElementById("error-box");
   const st = document.getElementById("status");
-  if (err) { errBox.textContent = err; errBox.style.display = "block"; updateCalcPill("err", "Validation error"); return; }
+  clearInvalid();
+  if (err) {
+    errBox.textContent = err.msg;
+    errBox.style.display = "block";
+    updateCalcPill("err", T("Validation error", "विवरण में त्रुटि"));
+    markInvalid(err.field);
+    return;
+  }
   errBox.style.display = "none";
   document.getElementById("dirty-banner").style.display = "none";
   IS_DIRTY = false;
@@ -2642,7 +3087,7 @@ async function computeAll() {
       errBox.textContent = await kRes.text();
       errBox.style.display = "block";
       st.textContent = "";
-      updateCalcPill("err", "Calculation failed");
+      updateCalcPill("err", T("Calculation failed", "गणना विफल"));
       return;
     }
     DATA = await kRes.json();
@@ -2650,7 +3095,10 @@ async function computeAll() {
     PRED = pRes.ok ? await pRes.json() : null;
     ANALYSIS = aRes.ok ? await aRes.json() : null;
     SVGS = {}; SELECTED_MD = 0; SELECTED_AD = 0;
-    await Promise.all(["D1", "CHANDRA", "D9", "CHALIT"].flatMap(ch => ["en", "hi"].map(l => ensureSvg(ch, l, DEV_DIGITS))));
+    // North style is drawn client-side (buildNorthSvg); server SVGs are only needed for South/East.
+    if ((document.getElementById("chart-style")?.value || "NORTH") !== "NORTH") {
+      await Promise.all(["D1", "CHANDRA", "D9", "CHALIT"].map(ch => ensureSvg(ch, LANG, DEV_DIGITS)));
+    }
     const cfg = DATA.manifest.config;
     st.textContent = I18N[LANG].ready;
     updateCalcPill("ok", `${I18N[LANG].ready} · ${cfg.ayanamsa} · ${cfg.bhava_system} · DE440s`);
@@ -2659,7 +3107,7 @@ async function computeAll() {
     st.textContent = "";
     errBox.textContent = String(e);
     errBox.style.display = "block";
-    updateCalcPill("err", "Error");
+    updateCalcPill("err", T("Error", "त्रुटि"));
   }
 }
 
@@ -2712,7 +3160,7 @@ async function refreshQuickSaved() {
   LIB_KUNDALIS = await res.json();
   const sel = document.getElementById("quick-saved-select");
   if (sel) {
-    sel.innerHTML = `<option value="">-- Current / New Entry --</option>` +
+    sel.innerHTML = `<option value="">${T("-- Current / New Entry --", "-- वर्तमान / नई प्रविष्टि --")}</option>` +
       LIB_KUNDALIS.map(k => `<option value="${esc(k.id)}">${esc(k.name)} (${esc(k.dob)})</option>`).join("");
   }
 }
@@ -2744,6 +3192,8 @@ let LIB_SUB = "kundalis", LIB_PRESETS = [], LIB_KUNDALIS = [], LIB_REPORTS = [];
 
 function showLibSub(sub) {
   LIB_SUB = sub;
+  const lt = [...document.querySelectorAll("#tab-library [role=tab]")].find(t => (t.getAttribute("onclick") || "").includes(`'${sub}'`));
+  if (lt) markTabActive(lt);
   for (const s of ["kundalis", "reports", "settings"]) {
     const el = document.getElementById("lib-sub-" + s);
     if (el) el.style.display = s === sub ? "block" : "none";
@@ -2755,31 +3205,31 @@ function initLibraryShell() {
   if (!host || host.dataset.lang === LANG) return;
   host.dataset.lang = LANG;
   const secBoxes = LIB_SECTIONS.map(([k, en, hi]) =>
-    `<label style="display:flex; gap:6px; align-items:center; font-size:12px;"><input type="checkbox" class="lib-sec-cb" value="${k}" checked /> ${esc(LANG === "hi" ? hi : en)}</label>`
+    `<label style="display:flex; gap:6px; align-items:center; font-size:12px;"><input type="checkbox" class="lib-sec-cb" value="${k}" checked aria-label="${esc(LANG === "hi" ? hi : en)}" /> ${esc(LANG === "hi" ? hi : en)}</label>`
   ).join("");
   host.innerHTML = `
-    <div class="subtabs">
-      <button type="button" class="tab active" onclick="showLibSub('kundalis')">${LANG === "hi" ? "सहेजी गई कुंडलियाँ" : "Saved Kundalis"}</button>
-      <button type="button" class="tab" onclick="showLibSub('reports')">${LANG === "hi" ? "बनाई गई रिपोर्ट" : "Generated Reports"}</button>
-      <button type="button" class="tab" onclick="showLibSub('settings')">${LANG === "hi" ? "टेम्पलेट व PDF सेटिंग्स" : "Templates & Settings"}</button>
+    <div class="subtabs" role="tablist" aria-label="${T("Reports and library", "रिपोर्ट व संग्रह")}">
+      <button type="button" class="tab active" role="tab" onclick="showLibSub('kundalis')">${LANG === "hi" ? "सहेजी गई कुंडलियाँ" : "Saved Kundalis"}</button>
+      <button type="button" class="tab" role="tab" onclick="showLibSub('reports')">${LANG === "hi" ? "बनाई गई रिपोर्ट" : "Generated Reports"}</button>
+      <button type="button" class="tab" role="tab" onclick="showLibSub('settings')">${LANG === "hi" ? "टेम्पलेट व PDF सेटिंग्स" : "Templates & Settings"}</button>
     </div>
     <div id="lib-sub-kundalis">
       <div class="card" style="margin-bottom:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <input id="lib-save-name" type="text" placeholder="Profile Name" style="flex:1; min-width:160px;" />
-        <input id="lib-save-mobile" type="text" placeholder="Mobile (optional)" style="width:140px;" />
-        <select id="lib-save-tag" style="width:auto;"><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option><option value="Research">Research</option></select>
+        <input id="lib-save-name" aria-label="${T("Profile name", "प्रोफ़ाइल नाम")}" type="text" placeholder="Profile Name" style="flex:1; min-width:160px;" />
+        <input id="lib-save-mobile" aria-label="${T("Mobile number (optional)", "मोबाइल नंबर (वैकल्पिक)")}" type="text" placeholder="Mobile (optional)" style="width:140px;" />
+        <select id="lib-save-tag" aria-label="${T("Tag", "टैग")}" style="width:auto;"><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option><option value="Research">Research</option></select>
         <button type="button" style="width:auto; margin:0;" onclick="saveCurrentKundali()">Save Current</button>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-        <input id="lib-search-q" type="text" placeholder="Search name, mobile, DOB..." oninput="loadLibrary()" style="flex:1;" />
-        <select id="lib-filter-tag" onchange="loadLibrary()" style="width:auto;"><option value="">All Tags</option><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option></select>
-        <label style="font-size:12px;"><input id="lib-show-arch" type="checkbox" onchange="loadLibrary()" /> Archived</label>
+        <input id="lib-search-q" aria-label="${T("Search saved Kundalis", "सहेजी कुंडलियाँ खोजें")}" type="text" placeholder="Search name, mobile, DOB..." oninput="loadLibrary()" style="flex:1;" />
+        <select id="lib-filter-tag" aria-label="${T("Filter by tag", "टैग से छाँटें")}" onchange="loadLibrary()" style="width:auto;"><option value="">All Tags</option><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option></select>
+        <label style="font-size:12px;"><input id="lib-show-arch" type="checkbox" aria-label="${T("Show archived", "संग्रहीत दिखाएँ")}" onchange="loadLibrary()" /> ${T("Archived", "संग्रहीत")}</label>
       </div>
       <div id="lib-kundali-list"></div>
       <div class="card" style="margin-top:10px;">
         <b>Compare Two Saved Kundalis</b>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-          <select id="cmp-a" style="width:auto;"></select><select id="cmp-b" style="width:auto;"></select>
+          <select id="cmp-a" aria-label="${T("First Kundali", "पहली कुंडली")}" style="width:auto;"></select><select id="cmp-b" aria-label="${T("Second Kundali", "दूसरी कुंडली")}" style="width:auto;"></select>
           <button type="button" class="secondary" style="width:auto;" onclick="compareKundalis()">Compare</button>
         </div>
         <div id="cmp-result" style="margin-top:8px;"></div>
@@ -2790,28 +3240,29 @@ function initLibraryShell() {
       <div class="card" style="margin-bottom:10px;">
         <b>PDF Presets</b>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
-          <select id="lib-preset-sel" style="width:auto;" onchange="applyPreset(this.value)"></select>
-          <input id="lib-preset-name" type="text" style="width:auto;" placeholder="New preset name" />
+          <select id="lib-preset-sel" aria-label="${T("PDF preset", "PDF प्रीसेट")}" style="width:auto;" onchange="applyPreset(this.value)"></select>
+          <input id="lib-preset-name" aria-label="${T("New preset name", "नए प्रीसेट का नाम")}" type="text" style="width:auto;" placeholder="New preset name" />
           <button type="button" class="secondary" style="width:auto;" onclick="saveCustomPreset()">Save Preset</button>
         </div>
       </div>
       <div class="card" style="margin-bottom:10px;">
-        <b>Report Identity & Attribution</b>
+        <b>Report Identity &amp; Attribution</b>
         <div class="row" style="margin-top:6px;">
-          <input id="cfg-title" type="text" value="Comprehensive Vedic Birth Horoscope" placeholder="Report Title" />
-          <select id="cfg-type"><option>Complete Birth Horoscope</option><option>Quick Kundali</option><option>Professional Astrologer Report</option></select>
-          <input id="cfg-prep" type="text" value="Astrologer" placeholder="Prepared By" />
-          <input id="cfg-rev" type="text" value="" placeholder="Reviewed By" />
-          <input id="cfg-org" type="text" value="ParasharChakshu Practice" placeholder="Organization" />
-          <input id="cfg-wm" type="text" value="" placeholder="Watermark" />
+          <input id="cfg-title" aria-label="${T("Report title", "रिपोर्ट शीर्षक")}" type="text" value="Comprehensive Vedic Birth Horoscope" placeholder="Report Title" />
+          <select id="cfg-type" aria-label="${T("Report type", "रिपोर्ट प्रकार")}"><option>Complete Birth Horoscope</option><option>Quick Kundali</option><option>Professional Astrologer Report</option></select>
+          <input id="cfg-prep" aria-label="${T("Prepared by", "तैयारकर्ता")}" type="text" value="Astrologer" placeholder="Prepared By" />
+          <input id="cfg-rev" aria-label="${T("Reviewed by", "समीक्षक")}" type="text" value="" placeholder="Reviewed By" />
+          <input id="cfg-org" aria-label="${T("Organization", "संस्था")}" type="text" value="ParasharChakshu Practice" placeholder="Organization" />
+          <input id="cfg-wm" aria-label="${T("Watermark", "वॉटरमार्क")}" type="text" value="" placeholder="Watermark" />
         </div>
-        <label class="chk-row"><input id="cfg-print" type="checkbox" /> Print-friendly (Reduced ink)</label>
+        <label class="chk-row"><input id="cfg-print" type="checkbox" aria-label="${T("Print-friendly (reduced ink)", "प्रिंट-अनुकूल (कम स्याही)")}" /> ${T("Print-friendly (Reduced ink)", "प्रिंट-अनुकूल (कम स्याही)")}</label>
       </div>
       <div class="card">
         <b>Select Report Sections</b>
         <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:6px; margin-top:8px;">${secBoxes}</div>
       </div>
     </div>`;
+  initTabs(host);
 }
 
 function getSelectedConfig() {
@@ -2857,6 +3308,7 @@ async function loadLibrary() {
         </div>
       </div>`).join("") : `<p class="muted">No generated reports yet.</p>`;
   }
+  localizeTree(document.getElementById("tab-library"));
 }
 
 async function saveCurrentKundali() {
@@ -2919,10 +3371,11 @@ async function saveCustomPreset() {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closePdfModal();
-    document.getElementById("place-list").style.display = "none";
+    closePlaces();
   }
 });
 
+initTabs();
 applyLabels();
 updateCoordHint();
 refreshQuickSaved();

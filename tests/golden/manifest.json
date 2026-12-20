@@ -28,6 +28,12 @@
     "ranking_limit": 10,
     "random_seed": 20261207
   },
+  "fixture_policy": {
+    "missing_fixture_status": "MISSING",
+    "missing_counts_as_pass": false,
+    "audited_by": "parashar.validation.harness.audit_manifest",
+    "note": "chart_fixtures/*.json and expert_labels/GC*.json are not yet committed. Every chart slot without both files is reported MISSING and is not scorable."
+  },
   "charts": [
     {
       "chart_id": "GC001",

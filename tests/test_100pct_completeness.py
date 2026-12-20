@@ -111,11 +111,11 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     assert conn_pub.status_code == 200
     pub_rules = conn_pub.json()["rules"]
     assert all(not r["draft"] for r in pub_rules)
-    assert len(pub_rules) == 2169
+    assert len(pub_rules) == 1879
 
     conn_all = client.get("/v1/knowledge/connective?include_drafts=true")
     assert conn_all.status_code == 200
-    assert conn_all.json()["count"] == 2213
+    assert conn_all.json()["count"] == 1923
 
     conn_taj = client.get("/v1/knowledge/connective?bank=tajika&include_drafts=true")
     assert conn_taj.status_code == 200
@@ -139,8 +139,8 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     val = client.get("/v1/knowledge/connective/validate")
     assert val.status_code == 200
     vd = val.json()
-    assert vd["acyclic"] is True and vd["total_rules"] == 2213 and vd["draft_rules"] == 44
-    assert vd["aspect_system_counts"] == {"parashari": 2083, "tajika": 122, "jaimini": 8}
+    assert vd["acyclic"] is True and vd["total_rules"] == 1923 and vd["draft_rules"] == 44
+    assert vd["aspect_system_counts"] == {"parashari": 1793, "tajika": 122, "jaimini": 8}
 
     assert client.get("/v1/knowledge/guard?topic=lifespan").json()["allowed"] is False
     assert client.get("/v1/knowledge/guard?topic=pregnancy").json()["allowed"] is False

@@ -159,3 +159,36 @@ Verification run in this workspace: `ruff check src tests` (**0 errors**), `ruff
 | K-1 | High | **PARTIAL** | Removed all 11 astronomically impossible rules (`9` self-conjunctions + `2` Rahu-Ketu conjunctions: `ASP-001, 011, 021, 031, 041, 051, 061, 071, 072, 080, 081`) from `src/parashar/knowledge/connective_rules_batch5_rich.json` (`1,540 → 1,529` rules). | Audit remaining generated batch-5 Hindi text and require verse-level locators before Tier A promotion (P2). |
 | U-1 | High | **FIXED (code)** | `src/parashar/api/ui.py`: debounced `searchPlaces` (250 ms), sets `_PLACE_UNCONFIRMED = true` on typing, clears it in `pickPlace()`, and blocks form submission with a bilingual error message if the typed place wasn't picked from the dropdown. | Verify in browser / Playwright after redeploy. |
 | U-2 | High | **FIXED (tokens/layout)** | `src/parashar/api/ui.py`: darkened `--accent` from `#C58B28` (2.96:1) to `#8F5D0A` (5.39:1 WCAG AA) and `--accent-hover` to `#734A08`; added `overflow-x: clip` on `html, body`; on mobile (`≤860px`) moved `.left-pane` (birth form) to `order: 0` above `.center-pane` (`order: 1`). | Re-run Playwright/axe audit on live site to verify remaining minor ARIA/label items. |
+
+---
+
+## 10. Second Pass & Lossless KB Compilation (updated 20 Dec 2026)
+
+### Newly completed & verified
+- **Oracle test suite (`tests/oracle/`):** added `charts50.py`, `test_oracle_dasha_jaimini.py`, `test_oracle_shadbala.py`, `test_oracle_varga_matching.py`, and `test_polar_ascendant.py`.
+- **Missing classical modules:**
+  - `narayana_dasha()` in `src/parashar/astrocore/jaimini.py`
+  - `vara_weekday_mon0()` sunrise-based Vara in `src/parashar/astrocore/panchang.py`
+  - `ekadhipatya_pair()`, `_saptavargaja()`, and `nathonnatha` / `tribhaga` / `abda` / `masa` Kala Bala in `src/parashar/astrocore/strength.py`
+- **Knowledge bank integrity & lossless compilation:**
+  - `src/parashar/knowledge/kb_integrity.py` + `docs/review/KB_AUDIT_2026-12-20.json`: cleaned `batch4` (576 citation labels, 381 grammar defects, 38 repeats) and `batch5` (`1,529 → 1,250` rules; removed 279 invalid/duplicate rules; relabelled 1,250 citation statuses).
+  - `src/parashar/knowledge/legacy_extractor.py` + `src/parashar/knowledge/compiler.py` → `src/parashar/knowledge/compiled_kb_bundle.json.gz`: compiles **7,263 rules + 47 sources** (**0 duplicate IDs**, 513 classical + 1,923 connective + 4,819 owner legacy astrological + 6 specialist + 2 experimental) into **1.00 MB gzipped** (`6.67 MB` raw JSON; `3.20 µs` avg indexed lookup). Wired into `app.py` at startup and exposed at `GET /v1/knowledge/compiled`.
+  - 471 Kundli-Pro Hindi rows flagged `hi_encoding: "KRUTIDEV_LEGACY"` (pending KrutiDev → Unicode conversion before UI/PDF display).
+- **Prediction explanations & validation harness:**
+  - `src/parashar/astrocore/explanation.py` + `tests/test_prediction_explanation.py`
+  - `src/parashar/validation/` (`cases.py`, `harness.py`, `metrics.py`), `docs/validation/GOLDEN_HARNESS.md`, `tests/golden/scripts/make_synthetic_cases.py`, and `tests/test_golden_harness.py`.
+- **UI & accessibility:** skip link, bilingual `aria-label` / `data-hi-aria`, `role="combobox"` / `listbox` / `tablist` / `tabpanel`, keyboard navigation in `src/parashar/api/ui.py` and `src/parashar/api/render.py`.
+
+### Quality gates (measured)
+- `ruff check src tests`: **All checks passed**
+- `ruff format --check src tests`: **154 files already formatted**
+- `mypy src`: **Success: no issues found in 96 source files**
+- `lint-imports`: **1 kept, 0 broken** (96 files, 255 dependencies)
+- `pytest -q tests/test_kb_compiler.py tests/test_kb_integrity.py`: **60 passed in 1.55s**
+- `tests/test_golden_harness.py` / `tests/test_prediction_explanation.py` require `numpy` (not installed in this shell; run inside project venv/Docker).
+
+### Still open (external / data / follow-up)
+- Rebuild `parashar-api` container to deploy the second pass + `compiled_kb_bundle.json.gz`.
+- Populate `tests/golden/historical_jyotish_v1/cases/` with 100+ real Rodden AA/A charts & 3 SME labels (`Q-2`).
+- Convert the 471 `KRUTIDEV_LEGACY` Kundli-Pro Hindi rows to Unicode Devanagari before exposing them in HI UI/PDF.
+- Verse-by-verse BPHS encoding (currently ~10–15% interpretive coverage; calculation core is much further along).

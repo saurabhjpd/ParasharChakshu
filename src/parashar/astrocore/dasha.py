@@ -12,6 +12,7 @@ from fractions import Fraction
 from typing import Literal
 
 from parashar.astrocore.positions import normalize
+from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.zodiac import (
     DASHA_ORDER,
     DASHA_TOTAL_YEARS,
@@ -207,9 +208,13 @@ _ASHTOTTARI_NAK_MAP = (
     0,
     0,  # Ashwini..Rohini -> SU(6) wait: Ardra(5)..Ashlesha(8)=SU, Magha..Hasta=MO, etc.
 )
+# Classical Ashtottari groups (BPHS): from Ardra, Sun 4 naks, Moon 3, Mars 4, Mercury 3, Saturn 4
+# (P.Ashadha, U.Ashadha, Abhijit, Shravana), Jupiter 3, Rahu 4 (U.Bhadrapada..Bharani), Venus 3
+# (Krittika..Mrigashira). Abhijit lies inside U.Ashadha/Shravana, so in the 27-star map Saturn
+# keeps 3 stars and its degree span (253d20m-293d20m) is unchanged. Matches PyJHora seed_star=6.
 _ASHTOTTARI_LORDS_27 = (
     "RA",  # 0: Ashwini
-    "VE",  # 1: Bharani
+    "RA",  # 1: Bharani
     "VE",  # 2: Krittika
     "VE",  # 3: Rohini
     "VE",  # 4: Mrigashira
@@ -243,7 +248,12 @@ def build_ashtottari_dasha(
     birth_utc: datetime,
     year_days: Fraction = YEAR_DAYS_365_25,
 ) -> list[dict[str, object]]:
-    """Compute one 108-year Ashtottari Dasha cycle using whole-lord-group balance (FR-1002)."""
+    """Compute one 108-year Ashtottari Dasha cycle using whole-lord-group balance (FR-1002).
+
+    The balance is the unelapsed share of the Moon's arc through its lord's whole nakshatra
+    group (e.g. Ardra..Ashlesha for the Sun), as in BPHS and PyJHora. Use
+    `ashtottari_applicability` to see whether the chart qualifies for this dasha.
+    """
     lon = normalize(moon_longitude)
     nak_idx = int(lon // NAKSHATRA_SPAN)
     lord0 = _ASHTOTTARI_LORDS_27[nak_idx]
@@ -272,6 +282,47 @@ def build_ashtottari_dasha(
         )
         cursor += length
     return out
+
+
+def ashtottari_applicability(
+    planet_signs: dict[str, int],
+    asc_sign: int,
+    *,
+    sun_longitude: float | None = None,
+    moon_longitude: float | None = None,
+    is_day_birth: bool | None = None,
+) -> dict[str, object]:
+    """Report which classical Ashtottari applicability rules the chart meets.
+
+    - ``rahu_rule``: Rahu is in a kendra (1, 4, 7, 10) or trikona (1, 5, 9) counted from the
+      Lagna lord's sign, and Rahu is not in the Lagna (as in PyJHora `applicability_check`).
+    - ``paksha_rule``: day birth in Krishna paksha, or night birth in Shukla paksha. It is
+      ``None`` when Sun/Moon longitudes or ``is_day_birth`` are not given.
+    The dasha itself is still computed for every chart; this only reports the rules.
+    """
+    lagna_lord = SIGN_LORD[asc_sign - 1]
+    ll_sign = planet_signs[lagna_lord]
+    ra_sign = planet_signs["RA"]
+    house_from_ll = (ra_sign - ll_sign) % 12 + 1
+    rahu_rule = house_from_ll in (1, 4, 5, 7, 9, 10) and ra_sign != asc_sign
+    paksha: str | None = None
+    paksha_rule: bool | None = None
+    if sun_longitude is not None and moon_longitude is not None:
+        paksha = "SHUKLA" if (moon_longitude - sun_longitude) % 360.0 < 180.0 else "KRISHNA"
+        if is_day_birth is not None:
+            paksha_rule = (is_day_birth and paksha == "KRISHNA") or (
+                not is_day_birth and paksha == "SHUKLA"
+            )
+    passed = [name for name, ok in (("rahu_rule", rahu_rule), ("paksha_rule", paksha_rule)) if ok]
+    return {
+        "lagna_lord": lagna_lord,
+        "rahu_house_from_lagna_lord": house_from_ll,
+        "rahu_rule": rahu_rule,
+        "paksha": paksha,
+        "paksha_rule": paksha_rule,
+        "rules_passed": passed,
+        "applicable": bool(passed),
+    }
 
 
 _KCD_SIGN_YEARS = {
@@ -317,31 +368,72 @@ _KCD_APASAVYA_EVEN: tuple[tuple[int, ...], ...] = (
 )
 
 
+def _kcd_next_row(group: int, pada: int) -> tuple[int, int]:
+    """Next Kalachakra pada row in the same chakra (pada 4 -> pada 1 of the paired table)."""
+    if pada < 3:
+        return group, pada + 1
+    return group ^ 1, 0
+
+
 def build_kalachakra_dasha(
     moon_longitude: float,
     birth_utc: datetime,
     year_days: Fraction = YEAR_DAYS_365_25,
+    *,
+    method: Literal["bv_raman", "santhanam"] = "bv_raman",
 ) -> dict[str, object]:
-    """Compute Kalachakra Dasha from BPHS Savya/Apasavya pada tables (FR-1002)."""
+    """Compute Kalachakra Dasha from BPHS Savya/Apasavya pada tables (FR-1002).
+
+    Tables: Savya stars are Ashwini-Krittika, Punarvasu-Ashlesha, Hasta-Swati, Mula-U.Ashadha and
+    P.Bhadrapada-Revati; the rest are Apasavya. The first and third star of each three-star block
+    use one table set and the middle star the other. Every one of the 108 rows equals the
+    Kalachakra navamsa signs of the nine padas that make up the navamsa of the birth pada
+    (P.V.R. Narasimha Rao's reading of BPHS), forward in Savya and backward in Apasavya.
+    PyJHora (5.0.8) instead files Ardra, U.Phalguni, Jyeshtha, Shatabhisha and Revati with the
+    middle stars, which breaks that structure, so those 20 padas differ from it.
+
+    Balance (``method``):
+    - ``"bv_raman"`` (default): the first sign's years times the unelapsed part of the pada;
+      nine periods from the deha sign (PyJHora ``KALACHAKRA_TYPE.BV_RAMAN``).
+    - ``"santhanam"``: elapsed part of the pada times the pada's full span (paramayush) is
+      consumed through the nine signs; the running sign is listed first and the list continues
+      into the next pada's row to give nine periods (PyJHora ``KALACHAKRA_TYPE.SANTHANAM``).
+    """
     lon = normalize(moon_longitude)
     nak_idx = int(lon // NAKSHATRA_SPAN)
     pada = min(3, int((lon - nak_idx * NAKSHATRA_SPAN) // (NAKSHATRA_SPAN / 4)))
     # Savya nakshatras: groups of 3 alternating (1-3, 7-9, 13-15, 19-21, 25-27)
     savya = (nak_idx // 3) % 2 == 0
     is_middle = nak_idx % 3 == 1
-    if savya:
-        table = _KCD_SAVYA_EVEN if is_middle else _KCD_SAVYA_ODD
-    else:
-        table = _KCD_APASAVYA_EVEN if is_middle else _KCD_APASAVYA_ODD
-    rotated = list(table[pada])
-    deha = rotated[0]
-    jeeva = rotated[-1]
+    tables = (_KCD_SAVYA_ODD, _KCD_SAVYA_EVEN) if savya else (_KCD_APASAVYA_ODD, _KCD_APASAVYA_EVEN)
+    group = 1 if is_middle else 0
+    row = list(tables[group][pada])
+    deha = row[0]
+    jeeva = row[-1]
     pada_span = NAKSHATRA_SPAN / 4
-    elapsed_in_pada = ((lon - nak_idx * NAKSHATRA_SPAN) - pada * pada_span) / pada_span
-    first_yrs = Fraction(_KCD_SIGN_YEARS[rotated[0]])
-    cursor = -_years_to_seconds(first_yrs * elapsed_in_pada, year_days)
+    elapsed_in_pada = Fraction(((lon - nak_idx * NAKSHATRA_SPAN) - pada * pada_span) / pada_span)
+    paramayush = sum(_KCD_SIGN_YEARS[s] for s in row)
+    if method == "santhanam":
+        elapsed = elapsed_in_pada * paramayush
+        idx = 0
+        while idx < 8 and elapsed >= _KCD_SIGN_YEARS[row[idx]]:
+            elapsed -= _KCD_SIGN_YEARS[row[idx]]
+            idx += 1
+        signs = row[idx:]
+        g, p = group, pada
+        while len(signs) < 9:
+            g, p = _kcd_next_row(g, p)
+            signs += list(tables[g][p])
+        signs = signs[:9]
+        elapsed_first = elapsed
+    elif method == "bv_raman":
+        signs = row
+        elapsed_first = Fraction(_KCD_SIGN_YEARS[row[0]]) * elapsed_in_pada
+    else:
+        raise ValueError(f"unknown Kalachakra method: {method}")
+    cursor = -_years_to_seconds(Fraction(elapsed_first), year_days)
     periods: list[dict[str, object]] = []
-    for s in rotated:
+    for s in signs:
         yrs = _KCD_SIGN_YEARS[s]
         length = _years_to_seconds(Fraction(yrs), year_days)
         periods.append(
@@ -357,6 +449,8 @@ def build_kalachakra_dasha(
         "savya": savya,
         "deha_sign": deha,
         "jeeva_sign": jeeva,
+        "paramayush_years": paramayush,
+        "method": method,
         "periods": periods,
         "table_source": "BPHS_SAVYA_APASAVYA",
     }

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from parashar.astrocore.source2_tables import AVASTHA_SHAYANADI_12
 from parashar.contracts.panchang import SIGN_LORD
+from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 
 GRAHAS_7 = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
 
@@ -229,139 +231,396 @@ _EXALT_DEG = {
     "SA": 200.0,  # Libra 20
 }
 
+# Saptavargaja (BPHS Ch. 27): the seven vargas and the virupas per compound relationship.
+_SAPTAVARGA = (1, 2, 3, 7, 9, 12, 30)
+_SAPTAVARGAJA_VIRUPAS = {
+    "ADHI_MITRA": 22.5,
+    "MITRA": 15.0,
+    "SAMA": 7.5,
+    "SHATRU": 3.75,
+    "ADHI_SHATRU": 1.875,
+}
+# Drekkana Bala (BPHS Ch. 27): male planets in the 1st, female in the 2nd, neuter in the 3rd.
+_DREKKANA_PART = {"SU": 0, "MA": 0, "JU": 0, "MO": 1, "VE": 1, "ME": 2, "SA": 2}
+# Planetary disc diameters used by Yuddha Bala (BPHS Ch. 27; same table as PyJHora).
+_DISC_DIAMETER = {"MA": 9.4, "ME": 6.6, "JU": 190.4, "VE": 16.6, "SA": 158.0}
+# Weekday index 0 = Sunday .. 6 = Saturday -> lord.
+_WEEKDAY_LORD = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
+# Ahargana epoch used for Abda and Masa lords: B.V. Raman's Table I base as used by PyJHora
+# 5.0.8 (`_days_elapsed_since_base(…, 1951, 174)`), expressed as a fixed Julian Day Number so
+# that dates before 1951 use the same epoch (PyJHora's leap-year count drifts there).
+_RAMAN_AHARGANA_JDN = 2433838
+# Mean heliocentric longitudes, mean equinox of date (Meeus, Astronomical Algorithms, Table
+# 31.A): (L0, rate per Julian century). Used for Cheshta Kendra (BPHS Ch. 27).
+_MEAN_LONGITUDE = {
+    "ME": (252.250906, 149474.0722491),
+    "VE": (181.979801, 58519.2130302),
+    "EARTH": (100.466457, 36000.7698278),
+    "MA": (355.433000, 19141.6964471),
+    "JU": (34.351519, 3036.3027748),
+    "SA": (50.077444, 1223.5110686),
+}
+_BPHS_OBLIQUITY = 24.0  # BPHS uses 24 deg as the greatest declination (Kranti)
+
+
+def _angdist(a: float, b: float) -> float:
+    """Shortest arc between two longitudes, 0..180."""
+    return abs(((a - b + 180.0) % 360.0) - 180.0)
+
 
 def _drik_aspect_virupas(aspecting: str, angle: float) -> float:
-    """Classical Parashari Drishti (BPHS Ch. 26) in Virupas (0..60) for angular separation 0..360."""
+    """Sphuta Drishti (BPHS Ch. 26) in Virupas for the arc aspecting -> aspected (0..360).
+
+    Base curve for all planets plus the special additions: Saturn +45 in 60-90 and 270-300,
+    Jupiter +30 in 120-150 and 240-270, Mars +15 in 90-120 and 210-240.
+    """
     a = angle % 360.0
-    if a < 30.0 or a > 300.0:
-        return 0.0
-    if a < 60.0:
+    if a < 30.0:
+        val = 0.0
+    elif a < 60.0:
         val = (a - 30.0) / 2.0
     elif a < 90.0:
-        val = 15.0 + (a - 60.0)
+        val = (a - 60.0) + 15.0
     elif a < 120.0:
-        val = 45.0 - (a - 90.0) / 2.0
+        val = (120.0 - a) / 2.0 + 30.0
     elif a < 150.0:
-        val = 30.0 - (a - 120.0)
+        val = 150.0 - a
     elif a < 180.0:
         val = (a - 150.0) * 2.0
-    else:
+    elif a < 300.0:
         val = (300.0 - a) / 2.0
-    # Special full aspects (60 virupas)
-    if aspecting == "MA" and (90.0 <= a <= 120.0 or 210.0 <= a <= 240.0):
-        val = max(val, 45.0 if (a < 100.0 or a > 230.0) else 60.0)
-    elif aspecting == "JU" and (120.0 <= a <= 150.0 or 240.0 <= a <= 270.0):
-        val = max(val, 45.0 if (a < 130.0 or a > 260.0) else 60.0)
-    elif aspecting == "SA" and (60.0 <= a <= 90.0 or 270.0 <= a <= 300.0):
-        val = max(val, 45.0 if (a < 70.0 or a > 290.0) else 60.0)
-    return max(0.0, min(60.0, val))
+    else:
+        val = 0.0
+    if aspecting == "SA" and (60.0 <= a < 90.0 or 270.0 <= a < 300.0):
+        val += 45.0
+    elif aspecting == "JU" and (120.0 <= a < 150.0 or 240.0 <= a < 270.0):
+        val += 30.0
+    elif aspecting == "MA" and (90.0 <= a < 120.0 or 210.0 <= a < 240.0):
+        val += 15.0
+    return max(0.0, val)
+
+
+def _shadbala_benefics(lons: dict[str, float]) -> set[str]:
+    """Benefics for Paksha and Drik Bala: Jupiter, Venus, waxing Moon, well-associated Mercury.
+
+    Mercury is benefic when alone or with more benefics than malefics in its sign, malefic with
+    more malefics; on a tie the nearest co-tenant decides (same rule as PyJHora method 2).
+    """
+    waxing = (lons["MO"] - lons["SU"]) % 360.0 < 180.0
+    ben = {"JU", "VE"} | ({"MO"} if waxing else set())
+    me_sign = int(lons["ME"] // 30.0)
+    mates = [g for g in GRAHAS_7 if g != "ME" and int(lons[g] // 30.0) == me_sign]
+    b = sum(1 for g in mates if g in ben)
+    m = len(mates) - b
+    if b > m or (b == 0 and m == 0):
+        ben.add("ME")
+    elif b == m:
+        nearest = min(mates, key=lambda g: _angdist(lons[g], lons["ME"]))
+        if nearest in ben:
+            ben.add("ME")
+    return ben
+
+
+def _saptavargaja(
+    pid: str, lon: float, maitri: dict[str, dict[str, str]]
+) -> tuple[float, dict[str, float]]:
+    """Saptavargaja Bala (BPHS Ch. 27) with the compound (Panchadha) relationship."""
+    from parashar.astrocore.vargas import varga_sign
+    from parashar.contracts.dignity import MOOLATRIKONA
+
+    parts: dict[str, float] = {}
+    for d in _SAPTAVARGA:
+        vs = int(lon // 30.0) + 1 if d == 1 else varga_sign(lon, d)
+        lord = SIGN_LORD[vs - 1]
+        mt = MOOLATRIKONA[pid]
+        if d == 1 and vs == mt[0] and mt[1] <= lon % 30.0 < mt[2]:
+            v = 45.0
+        elif lord == pid:
+            v = 30.0
+        else:
+            v = _SAPTAVARGAJA_VIRUPAS[maitri[pid][lord]]
+        parts[f"D{d}"] = v
+    return sum(parts.values()), parts
+
+
+def _mean_longitudes_sidereal(jd_ut: float, ayanamsa: float) -> dict[str, float]:
+    t = (jd_ut - 2451545.0) / 36525.0
+    out = {k: (l0 + rate * t - ayanamsa) % 360.0 for k, (l0, rate) in _MEAN_LONGITUDE.items()}
+    out["SU"] = (out.pop("EARTH") + 180.0) % 360.0
+    return out
+
+
+def _cheshta_tara(pid: str, true_lon: float, mean: dict[str, float]) -> float:
+    """Cheshta Bala of Mars..Saturn: Cheshta Kendra = Seeghrochcha - (mean + true) / 2, /3."""
+    if pid in ("ME", "VE"):
+        seeghrochcha, madhya = mean[pid], mean["SU"]
+    else:
+        seeghrochcha, madhya = mean["SU"], mean[pid]
+    avg = (madhya + true_lon) / 2.0
+    if abs(madhya - true_lon) > 180.0:  # average across 0 deg Aries
+        avg = (avg + 180.0) % 360.0
+    return _angdist(seeghrochcha, avg) / 3.0
+
+
+def _time_frame(events: list[tuple[float, str]], jd: float, lon_east: float) -> dict[str, Any]:
+    """Sunrise before birth, day/night segment and nearest midnight from rise/set events."""
+    ev = sorted(events)
+    lmt_frac = (jd + 0.5 + lon_east / 360.0) % 1.0  # local mean time as fraction of day
+    rises = [t for t, k in ev if k == "rise" and t <= jd]
+    before = [(t, k) for t, k in ev if t <= jd]
+    after = [(t, k) for t, k in ev if t > jd]
+    frame: dict[str, Any] = {"polar_fallback": False}
+    if rises and before and after:
+        frame["sunrise"] = max(rises)
+        start, kind = before[-1]
+        end = after[0][0]
+        frame["is_day"] = kind == "rise"
+        frame["seg_start"], frame["seg_end"] = start, end
+    else:  # no rise/set nearby (polar day/night): use 06:00-18:00 local mean time
+        frame["polar_fallback"] = True
+        frame["sunrise"] = jd - ((lmt_frac - 0.25) % 1.0)
+        frame["is_day"] = 0.25 <= lmt_frac < 0.75
+        frame["seg_start"] = jd - ((lmt_frac - (0.25 if frame["is_day"] else 0.75)) % 1.0)
+        frame["seg_end"] = frame["seg_start"] + 0.5
+    mids = [
+        (t + ev[i + 1][0]) / 2.0
+        for i, (t, k) in enumerate(ev[:-1])
+        if k == "set" and ev[i + 1][1] == "rise"
+    ]
+    if mids:
+        frame["hours_from_midnight"] = min(12.0, min(abs(jd - m) for m in mids) * 24.0)
+    else:
+        frame["hours_from_midnight"] = min(lmt_frac, 1.0 - lmt_frac) * 24.0
+    return frame
+
+
+def _kala_and_cheshta(
+    lons: dict[str, float],
+    benefics: set[str],
+    jd_ut: float,
+    lon_east: float,
+    ayanamsa: float,
+    events: list[tuple[float, str]],
+) -> tuple[dict[str, dict[str, float]], dict[str, float], dict[str, Any]]:
+    """Kala Bala sub-components (without Yuddha) and Cheshta Bala, BPHS Ch. 27."""
+    frame = _time_frame(events, jd_ut, lon_east)
+    elong = _angdist(lons["MO"], lons["SU"])
+    sunrise = float(frame["sunrise"])
+    # Vara day = local (mean-time) civil date of the sunrise before birth (day starts at sunrise).
+    jdn = int((sunrise + 0.5 + lon_east / 360.0) // 1)
+    weekday = (jdn + 1) % 7
+    ah = jdn - _RAMAN_AHARGANA_JDN
+    abda_lord = _WEEKDAY_LORD[(3 * (ah // 360) + 3) % 7]
+    masa_lord = _WEEKDAY_LORD[(2 * (ah // 30) + 3) % 7]
+    vara_lord = _WEEKDAY_LORD[weekday]
+    hora_n = int(((jd_ut - sunrise) * 24.0) // 1)
+    hora_lord = _WEEKDAY_LORD[(weekday + 5 * hora_n) % 7]
+    seg_len = float(frame["seg_end"]) - float(frame["seg_start"])
+    third = min(2, int(3.0 * (jd_ut - float(frame["seg_start"])) / seg_len)) if seg_len else 0
+    tri_lord = (("ME", "SU", "SA") if frame["is_day"] else ("MO", "VE", "MA"))[third]
+    diva = min(60.0, float(frame["hours_from_midnight"]) * 5.0)
+    mean = _mean_longitudes_sidereal(jd_ut, ayanamsa)
+
+    kala: dict[str, dict[str, float]] = {}
+    cheshta: dict[str, float] = {}
+    for pid in GRAHAS_7:
+        if pid == "ME":
+            nath = 60.0
+        elif pid in ("SU", "JU", "VE"):
+            nath = diva
+        else:
+            nath = 60.0 - diva
+        paksha = elong / 3.0 if pid in benefics else 60.0 - elong / 3.0
+        trop = math.radians((lons[pid] + ayanamsa) % 360.0)
+        kranti = math.degrees(math.asin(math.sin(math.radians(_BPHS_OBLIQUITY)) * math.sin(trop)))
+        if pid == "ME":
+            ayana = (24.0 + abs(kranti)) * 1.25
+        elif pid in ("MO", "SA"):
+            ayana = (24.0 - kranti) * 1.25
+        else:
+            ayana = (24.0 + kranti) * 1.25
+        kala[pid] = {
+            "nathonnatha": round(nath, 2),
+            "paksha": round(paksha, 2),
+            "tribhaga": 60.0 if pid in ("JU", tri_lord) else 0.0,
+            "abda": 15.0 if pid == abda_lord else 0.0,
+            "masa": 30.0 if pid == masa_lord else 0.0,
+            "vara": 45.0 if pid == vara_lord else 0.0,
+            "hora": 60.0 if pid == hora_lord else 0.0,
+            "ayana": round(ayana, 2),
+            "yuddha": 0.0,
+        }
+        # BPHS: the Sun's Cheshta Bala is its Ayana Bala and the Moon's is its Paksha Bala.
+        if pid == "SU":
+            cheshta[pid] = round(ayana, 2)
+        elif pid == "MO":
+            cheshta[pid] = round(paksha, 2)
+        else:
+            cheshta[pid] = round(_cheshta_tara(pid, lons[pid], mean), 2)
+    meta = {
+        "vara_lord": vara_lord,
+        "hora_lord": hora_lord,
+        "abda_lord": abda_lord,
+        "masa_lord": masa_lord,
+        "tribhaga_lord": tri_lord,
+        "is_day_birth": bool(frame["is_day"]),
+        "sunrise_fallback_lmt": bool(frame["polar_fallback"]),
+    }
+    return kala, cheshta, meta
+
+
+def _birth_context(
+    kundali: Any, eph: EphemerisPort, config: EphemerisConfig | None
+) -> tuple[float, float, float, float, float, list[tuple[float, str]]]:
+    man = kundali.manifest
+    jd_ut = float(man["time"]["jd_ut"])
+    lat = float(man["input"]["latitude"])
+    lon_east = float(man["input"]["longitude"])
+    cfg = config or EphemerisConfig(
+        ayanamsa=str(man["config"].get("ayanamsa", "LAHIRI")),
+        node=str(man["config"].get("node", "MEAN")),
+    )
+    ayanamsa = eph.ayanamsa_value(jd_ut, cfg)
+    asc_lon = float(kundali.lagna["longitude"])
+    mc_lon = float(eph.midheaven(jd_ut, lon_east, cfg))
+    events = eph.sun_rise_set(jd_ut - 1.5, jd_ut + 1.5, lat, lon_east)
+    return jd_ut, lon_east, ayanamsa, asc_lon, mc_lon, events
 
 
 def shadbala_summary(
     planets: list[dict[str, Any]],
     asc_sign: int,
+    *,
+    kundali: Any = None,
+    eph: EphemerisPort | None = None,
+    config: EphemerisConfig | None = None,
 ) -> dict[str, dict[str, Any]]:
-    """Compute classical 6-fold Shadbala (BPHS Ch. 27) in Virupas and Rupas (FR-906)."""
+    """Classical 6-fold Shadbala (BPHS Ch. 27) in Virupas and Rupas (FR-906).
+
+    Sthana (Uchcha, exact Saptavargaja, Ojhayugma, Kendradi, Drekkana), Naisargika and Drik
+    Bala need only the planets. Dig, Kala (Nathonnatha, Paksha, Tribhaga, Abda, Masa, Vara,
+    Hora, Ayana, Yuddha) and Cheshta Bala need the birth moment: pass ``kundali`` (from
+    ``compute_kundali``) and ``eph``. Without them the earlier approximations are used for
+    Dig, Kala and Cheshta and ``validation_status`` says so.
+    """
     pmap = {p["id"]: p for p in planets if p["id"] in GRAHAS_7}
-    sun_lon = float(pmap["SU"]["longitude"]) if "SU" in pmap else 0.0
-    moon_lon = float(pmap["MO"]["longitude"]) if "MO" in pmap else 0.0
-    paksha_deg = abs(((moon_lon - sun_lon + 180.0) % 360.0) - 180.0)
-    benefics = {"JU", "VE", "MO"} if paksha_deg > 72.0 else {"JU", "VE"}
+    lons = {pid: float(pmap[pid]["longitude"]) % 360.0 for pid in GRAHAS_7}
+    signs = {pid: int(lons[pid] // 30.0) + 1 for pid in GRAHAS_7}
+    maitri = panchadha_maitri(signs)
+    benefics = _shadbala_benefics(lons)
+    elong = _angdist(lons["MO"], lons["SU"])
+
+    full = kundali is not None and eph is not None
+    kala_parts: dict[str, dict[str, float]] = {}
+    cheshta_full: dict[str, float] = {}
+    meta: dict[str, Any] = {}
+    asc_lon = mc_lon = 0.0
+    if kundali is not None and eph is not None:
+        jd_ut, lon_east, ayanamsa, asc_lon, mc_lon, events = _birth_context(kundali, eph, config)
+        kala_parts, cheshta_full, meta = _kala_and_cheshta(
+            lons, benefics, jd_ut, lon_east, ayanamsa, events
+        )
+
+    sthana_c: dict[str, dict[str, float]] = {}
+    svb_parts: dict[str, dict[str, float]] = {}
+    dig_v: dict[str, float] = {}
+    for pid in GRAHAS_7:
+        lon = lons[pid]
+        sign = signs[pid]
+        uchcha = round(_angdist(lon, (_EXALT_DEG[pid] + 180.0) % 360.0) / 3.0, 2)
+        svb, svb_parts[pid] = _saptavargaja(pid, lon, maitri)
+        nav_sign = int((lon * 9.0) // 30.0) % 12 + 1  # BPHS Navamsa: continuous from Aries
+        female = pid in ("MO", "VE")
+        ojha = sum(15.0 for s in (sign, nav_sign) if (s % 2 == 0) == female)
+        h = (sign - asc_sign) % 12 + 1
+        kendradi = 60.0 if h in (1, 4, 7, 10) else (30.0 if h in (2, 5, 8, 11) else 15.0)
+        drekkana = 15.0 if int((lon % 30.0) // 10.0) == _DREKKANA_PART[pid] else 0.0
+        sthana_c[pid] = {
+            "uchcha": uchcha,
+            "saptavargaja": round(svb, 3),
+            "ojayugma": ojha,
+            "kendradi": kendradi,
+            "drekkana": drekkana,
+        }
+        if full:
+            weak = {
+                "SU": mc_lon + 180.0,
+                "MA": mc_lon + 180.0,
+                "MO": mc_lon,
+                "VE": mc_lon,
+                "ME": asc_lon + 180.0,
+                "JU": asc_lon + 180.0,
+                "SA": asc_lon,
+            }[pid] % 360.0
+            dig_v[pid] = round(_angdist(lon, weak) / 3.0, 2)
+        else:
+            best_h = _DIG_BEST_HOUSE[pid]
+            weakest_h = ((best_h + 5) % 12) + 1
+            hw = int(pmap[pid].get("house_whole") or h)
+            dig_v[pid] = round(min((hw - weakest_h) % 12, (weakest_h - hw) % 12) * 10.0, 2)
+
+    if full:  # Yuddha Bala: Mars..Saturn within 1 deg (BPHS Ch. 27)
+        tara = ("MA", "ME", "JU", "VE", "SA")
+        pre = {
+            g: sum(sthana_c[g].values())
+            + dig_v[g]
+            + sum(v for k, v in kala_parts[g].items() if k not in ("ayana", "yuddha"))
+            for g in tara
+        }
+        for i, a in enumerate(tara):
+            for b in tara[i + 1 :]:
+                if _angdist(lons[a], lons[b]) > 1.0:
+                    continue
+                y = abs(pre[a] - pre[b]) / abs(_DISC_DIAMETER[a] - _DISC_DIAMETER[b])
+                win, lose = (a, b) if pre[a] >= pre[b] else (b, a)
+                kala_parts[win]["yuddha"] = round(kala_parts[win]["yuddha"] + y, 2)
+                kala_parts[lose]["yuddha"] = round(kala_parts[lose]["yuddha"] - y, 2)
 
     out: dict[str, dict[str, Any]] = {}
     for pid in GRAHAS_7:
         p = pmap[pid]
-        lon = float(p["longitude"])
-        sign = int(p["sign"])
-        deg = lon % 30.0
+        sc = sthana_c[pid]
+        uchcha = sc["uchcha"]
+        sthana = round(sum(sc.values()), 2)
+        dig = dig_v[pid]
 
-        # 1. Sthana Bala = Uchcha + Saptavargaja (dignity proxy) + Ojayugma + Kendradi + Drekkana
-        debil_deg = (_EXALT_DEG[pid] + 180.0) % 360.0
-        arc_from_debil = abs(((lon - debil_deg + 180.0) % 360.0) - 180.0)
-        uchcha = round(arc_from_debil / 3.0, 2)  # 0..60 virupas
+        if full:
+            kala = round(sum(kala_parts[pid].values()), 2)
+            cheshta = cheshta_full[pid]
+        else:  # legacy approximation (no birth moment): Paksha + fixed diurnal bonus
+            paksha_raw = elong / 3.0
+            paksha_bala = paksha_raw if pid in ("JU", "VE", "MO", "ME") else 60.0 - paksha_raw
+            diurnal_bonus = 30.0 if pid in ("SU", "JU", "VE", "ME") else 15.0
+            kala = round(paksha_bala + diurnal_bonus, 2)
+            if pid == "SU":
+                cheshta = uchcha
+            elif pid == "MO":
+                cheshta = round(paksha_raw, 2)
+            else:
+                cheshta = 60.0 if p.get("retrograde") else 30.0
 
-        dig_v = {
-            "EXALTED": 45.0,
-            "MOOLATRIKONA": 45.0,
-            "OWN": 30.0,
-            "DEBILITATED": 2.0,
-        }.get(p["dignity"] or "", 15.0)
-        saptavargaja = dig_v * 2.5 + (30.0 if p.get("vargottama") else 0.0)
-        is_odd_sign = sign % 2 == 1
-        ojayugma = (
-            15.0
-            if (pid in ("MO", "VE") and not is_odd_sign)
-            or (pid not in ("MO", "VE") and is_odd_sign)
-            else 0.0
-        )
-        h = int(p["house_whole"])
-        kendradi = 60.0 if h in (1, 4, 7, 10) else (30.0 if h in (2, 5, 8, 11) else 15.0)
-        drek_part = int(deg // 10.0)
-        drekkana = (
-            15.0
-            if (
-                (pid in ("SU", "MA", "JU") and drek_part == 0)
-                or (pid in ("MO", "VE") and drek_part == 1)
-                or (pid in ("ME", "SA") and drek_part == 2)
-            )
-            else 0.0
-        )
-        sthana = round(uchcha + saptavargaja + ojayugma + kendradi + drekkana, 2)
-
-        # 2. Dig Bala: continuous house arc from weakest house (0..60 virupas)
-        best_h = _DIG_BEST_HOUSE[pid]
-        weakest_h = ((best_h + 5) % 12) + 1
-        dist_from_weak = min((h - weakest_h) % 12, (weakest_h - h) % 12)
-        dig = round(dist_from_weak * 10.0, 2)
-
-        # 3. Kala Bala: Paksha Bala + diurnal/nocturnal bonus (BPHS Ch. 27)
-        paksha_raw = paksha_deg / 3.0  # 0..60 virupas
-        if pid in ("JU", "VE", "MO"):
-            paksha_bala = paksha_raw
-        elif pid == "ME":
-            paksha_bala = paksha_raw
-        else:
-            paksha_bala = 60.0 - paksha_raw
-        diurnal_bonus = 30.0 if pid in ("SU", "JU", "VE") else (30.0 if pid == "ME" else 15.0)
-        kala = round(paksha_bala + diurnal_bonus, 2)
-
-        # 4. Chesta Bala: luminaries use Ayana/Paksha; tara-grahas use motion state
-        if pid == "SU":
-            cheshta = uchcha
-        elif pid == "MO":
-            cheshta = round(paksha_raw, 2)
-        else:
-            cheshta = 60.0 if p.get("retrograde") else 30.0
-
-        # 5. Naisargika Bala (exact BPHS constant)
         naisargika = _NAISARGIKA_BALA[pid]
 
-        # 6. Drik Bala: net benefic minus malefic Parashari Drishti / 4
+        # Drik Bala: (sum of benefic aspects - sum of malefic aspects) / 4
         drik_sum = 0.0
         for other_id in GRAHAS_7:
             if other_id == pid:
                 continue
-            other_lon = float(pmap[other_id]["longitude"])
-            sep = (lon - other_lon) % 360.0
-            asp = _drik_aspect_virupas(other_id, sep)
-            drik_sum += (asp / 4.0) if other_id in benefics else -(asp / 4.0)
-        drik = round(drik_sum, 2)
+            asp = _drik_aspect_virupas(other_id, (lons[pid] - lons[other_id]) % 360.0)
+            drik_sum += asp if other_id in benefics else -asp
+        drik = round(drik_sum / 4.0, 2)
 
         total_virupas = round(sthana + dig + kala + cheshta + naisargika + drik, 2)
         rupas = round(total_virupas / 60.0, 2)
         req = _REQUIRED_SHADBALA_RUPAS[pid]
-        # Classical Ishta / Kashta Phala = sqrt(Uchcha * Chesta) and sqrt((60-Uchcha) * (60-Chesta))
-        ishta = round((max(0.0, uchcha) * max(0.0, cheshta)) ** 0.5, 2)
-        kashta = round((max(0.0, 60.0 - uchcha) * max(0.0, 60.0 - cheshta)) ** 0.5, 2)
-        out[pid] = {
+        # Ishta / Kashta Phala (BPHS Ch. 30): sqrt(Uchcha * Cheshta), sqrt of the complements
+        ch_c = max(0.0, min(60.0, cheshta))
+        ishta = round((max(0.0, uchcha) * ch_c) ** 0.5, 2)
+        kashta = round((max(0.0, 60.0 - uchcha) * (60.0 - ch_c)) ** 0.5, 2)
+        row: dict[str, Any] = {
             "sthana": sthana,
-            "sthana_components": {
-                "uchcha": uchcha,
-                "saptavargaja": round(saptavargaja, 2),
-                "ojayugma": ojayugma,
-                "kendradi": kendradi,
-                "drekkana": drekkana,
-            },
+            "sthana_components": sc,
+            "saptavargaja_by_varga": svb_parts[pid],
             "dig": dig,
             "kala": kala,
             "cheshta": cheshta,
@@ -373,14 +632,44 @@ def shadbala_summary(
             "strong": rupas >= req,
             "ishta_phala": ishta,
             "kashta_phala": kashta,
-            "validation_status": "CLASSICAL_PARTIAL_PENDING_PYJHORA_ORACLE",
+            "benefic_for_bala": pid in benefics,
+            "validation_status": (
+                "BPHS_CH27_FULL_PYJHORA_CROSSCHECKED"
+                if full
+                else "PARTIAL_NO_BIRTH_MOMENT_DIG_KALA_CHESHTA_APPROX"
+            ),
         }
+        if full:
+            row["kala_components"] = kala_parts[pid]
+            row["kala_lords"] = meta
+        out[pid] = row
     return out
 
 
 _RASHI_MULTIPLIERS = (7, 10, 8, 4, 10, 5, 7, 8, 9, 5, 11, 12)
 _GRAHA_MULTIPLIERS = {"SU": 5, "MO": 5, "MA": 8, "ME": 5, "JU": 10, "VE": 7, "SA": 5}
 _KAKSHYA_LORDS = ("SA", "JU", "MA", "SU", "VE", "ME", "MO", "AS")
+
+
+def ekadhipatya_pair(a: int, b: int, occ_a: bool, occ_b: bool) -> tuple[int, int]:
+    """Ekadhipatya Shodhana for one pair of signs owned by the same planet (Santhanam rules).
+
+    Applied after Trikona Shodhana to the pairs owned by Mars, Venus, Mercury, Jupiter and
+    Saturn (Cancer and Leo are excluded). Both occupied: no change. Both unoccupied: equal ->
+    both 0, unequal -> both become the smaller. One occupied: if the values are equal or the
+    occupied sign has more, the unoccupied sign becomes 0; if the occupied sign has fewer, the
+    unoccupied sign is reduced to the occupied sign's value.
+    """
+    if occ_a and occ_b:
+        return a, b
+    if not occ_a and not occ_b:
+        if a == b:
+            return 0, 0
+        mn = min(a, b)
+        return mn, mn
+    occ, free = (a, b) if occ_a else (b, a)
+    free = 0 if occ >= free else occ
+    return (occ, free) if occ_a else (free, occ)
 
 
 def shodhana_and_pinda(
@@ -402,21 +691,9 @@ def shodhana_and_pinda(
 
         # 2. Ekadhipatya Shodhana: dual-owned signs
         for s1, s2 in dual_sign_pairs:
-            i1, i2 = s1 - 1, s2 - 1
-            o1, o2 = s1 in occupied, s2 in occupied
-            if not o1 and not o2:
-                mn = min(arr[i1], arr[i2])
-                arr[i1], arr[i2] = mn, mn
-            elif o1 and not o2:
-                if arr[i2] < arr[i1]:
-                    arr[i2] = 0
-                else:
-                    arr[i2] = arr[i1]
-            elif o2 and not o1:
-                if arr[i1] < arr[i2]:
-                    arr[i1] = 0
-                else:
-                    arr[i1] = arr[i2]
+            arr[s1 - 1], arr[s2 - 1] = ekadhipatya_pair(
+                arr[s1 - 1], arr[s2 - 1], s1 in occupied, s2 in occupied
+            )
 
         rashi_pinda = sum(arr[i] * _RASHI_MULTIPLIERS[i] for i in range(12))
         graha_pinda = sum(arr[planet_signs[p] - 1] * _GRAHA_MULTIPLIERS[p] for p in GRAHAS_7)

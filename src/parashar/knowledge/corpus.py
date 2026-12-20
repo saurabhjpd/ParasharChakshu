@@ -12,7 +12,9 @@ from parashar.knowledge.schema import (
     FactRegistry,
     FactSpec,
     Rule,
+    apply_tier_gate,
     load_rules,
+    tier_demotions,
 )
 
 SCHOOL_PRECEDENCE: tuple[str, ...] = (
@@ -263,8 +265,47 @@ def load_corpus(
     raw_bytes = target.read_bytes()
     release_hash = hashlib.sha256(raw_bytes).hexdigest()
     data = json.loads(raw_bytes.decode("utf-8"))
-    rules = load_rules(data, registry)
+    rules = apply_tier_gate(load_rules(data, registry))
     return rules, release_hash
+
+
+KB_RULE_DIR = Path(__file__).parent
+
+RULE_FILES: tuple[str, ...] = (
+    "rules_bphs.json",
+    "rules_patrika.json",
+    "rules_synthesis.json",
+    "rules_bhavesh.json",
+    "rules_graha_bhava.json",
+    "rules_yogas.json",
+    "rules_timing.json",
+    "rules_jaimini.json",
+    "rules_varga.json",
+    "rules_brihat_jataka.json",
+    "rules_jataka_parijata.json",
+    "rules_sarvartha_chintamani.json",
+    "rules_hora_sara.json",
+    "rules_subjects.json",
+)
+
+
+def tier_gate_report(registry: FactRegistry = DEFAULT_REGISTRY) -> dict[str, Any]:
+    """Per-file Tier-A gate result: declared A, kept A, demoted to B (with rule ids)."""
+    files: dict[str, Any] = {}
+    for fname in RULE_FILES:
+        rules, _ = load_corpus(Path(__file__).parent / fname, registry)
+        dem = tier_demotions(rules)
+        files[fname] = {
+            "declared_a": sum(1 for r in rules if r.tier_declared == "A"),
+            "kept_a": sum(1 for r in rules if r.tier == "A"),
+            "demoted": len(dem),
+            "demoted_ids": [d["rule_id"] for d in dem],
+        }
+    return {
+        "files": files,
+        "total_demoted": sum(int(v["demoted"]) for v in files.values()),
+        "total_kept_a": sum(int(v["kept_a"]) for v in files.values()),
+    }
 
 
 def load_patrika_corpus(

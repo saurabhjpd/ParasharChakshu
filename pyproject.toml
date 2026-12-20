@@ -43,7 +43,7 @@ root_package = "parashar"
 name = "Layered architecture (NFR-601, NFR-602)"
 type = "layers"
 layers = [
-    "parashar.api",
+    "parashar.api | parashar.validation",
     "parashar.knowledge | parashar.astrocore",
     "parashar.timeephem",
     "parashar.contracts",

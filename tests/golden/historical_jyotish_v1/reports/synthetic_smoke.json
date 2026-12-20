@@ -1,0 +1,1369 @@
+{
+  "harness_version": "1.0",
+  "generated_utc": "2026-12-20T11:31:11+00:00",
+  "method": {
+    "window_unit": "VIMSHOTTARI_ANTARDASHA",
+    "confidence_source": "predict_comprehensive.domains[].activation_score at window midpoint",
+    "flag_threshold": 0.5,
+    "seed": 20261207,
+    "random_baseline_draws": 200,
+    "min_cases_to_publish": 30,
+    "engine_domain_map": {
+      "career": "career",
+      "finance": "wealth",
+      "marriage": "relationships",
+      "education": "education",
+      "health": "health",
+      "children": null,
+      "relocation": null,
+      "longevity": null,
+      "legal": null
+    },
+    "ayanamsa": "LAHIRI",
+    "node": "MEAN"
+  },
+  "rejected": [],
+  "tracks": {
+    "PUBLISHED": {
+      "track": "PUBLISHED",
+      "n_cases": 0,
+      "domains": {
+        "career": {
+          "status": "INSUFFICIENT_DATA",
+          "engine_domain": "career",
+          "n_cases": 0,
+          "n_events": 0,
+          "published_hit_rate": "INSUFFICIENT_DATA",
+          "hit_rate": null,
+          "hit_rate_wilson95": [
+            null,
+            null
+          ],
+          "baseline_random_uniform": null,
+          "baseline_age_shuffle": null,
+          "baseline_used": "random_uniform",
+          "lift": null,
+          "flagged_time_fraction": null,
+          "n_windows": 0,
+          "brier": null,
+          "ece": null,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "marriage": {
+          "status": "INSUFFICIENT_DATA",
+          "engine_domain": "relationships",
+          "n_cases": 0,
+          "n_events": 0,
+          "published_hit_rate": "INSUFFICIENT_DATA",
+          "hit_rate": null,
+          "hit_rate_wilson95": [
+            null,
+            null
+          ],
+          "baseline_random_uniform": null,
+          "baseline_age_shuffle": null,
+          "baseline_used": "random_uniform",
+          "lift": null,
+          "flagged_time_fraction": null,
+          "n_windows": 0,
+          "brier": null,
+          "ece": null,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "children": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 0,
+          "n_events": 0
+        },
+        "health": {
+          "status": "INSUFFICIENT_DATA",
+          "engine_domain": "health",
+          "n_cases": 0,
+          "n_events": 0,
+          "published_hit_rate": "INSUFFICIENT_DATA",
+          "hit_rate": null,
+          "hit_rate_wilson95": [
+            null,
+            null
+          ],
+          "baseline_random_uniform": null,
+          "baseline_age_shuffle": null,
+          "baseline_used": "random_uniform",
+          "lift": null,
+          "flagged_time_fraction": null,
+          "n_windows": 0,
+          "brier": null,
+          "ece": null,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "education": {
+          "status": "INSUFFICIENT_DATA",
+          "engine_domain": "education",
+          "n_cases": 0,
+          "n_events": 0,
+          "published_hit_rate": "INSUFFICIENT_DATA",
+          "hit_rate": null,
+          "hit_rate_wilson95": [
+            null,
+            null
+          ],
+          "baseline_random_uniform": null,
+          "baseline_age_shuffle": null,
+          "baseline_used": "random_uniform",
+          "lift": null,
+          "flagged_time_fraction": null,
+          "n_windows": 0,
+          "brier": null,
+          "ece": null,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "finance": {
+          "status": "INSUFFICIENT_DATA",
+          "engine_domain": "wealth",
+          "n_cases": 0,
+          "n_events": 0,
+          "published_hit_rate": "INSUFFICIENT_DATA",
+          "hit_rate": null,
+          "hit_rate_wilson95": [
+            null,
+            null
+          ],
+          "baseline_random_uniform": null,
+          "baseline_age_shuffle": null,
+          "baseline_used": "random_uniform",
+          "lift": null,
+          "flagged_time_fraction": null,
+          "n_windows": 0,
+          "brier": null,
+          "ece": null,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "relocation": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 0,
+          "n_events": 0
+        },
+        "longevity": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 0,
+          "n_events": 0
+        },
+        "legal": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 0,
+          "n_events": 0
+        }
+      },
+      "overall": {
+        "status": "INSUFFICIENT_DATA",
+        "engine_domain": null,
+        "n_cases": 0,
+        "n_events": 0,
+        "published_hit_rate": "INSUFFICIENT_DATA",
+        "hit_rate": null,
+        "hit_rate_wilson95": [
+          null,
+          null
+        ],
+        "baseline_random_uniform": null,
+        "baseline_age_shuffle": null,
+        "baseline_used": "random_uniform",
+        "lift": null,
+        "flagged_time_fraction": null,
+        "n_windows": 0,
+        "brier": null,
+        "ece": null,
+        "reliability": [
+          {
+            "bin": "[0.0,0.1)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.1,0.2)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.2,0.3)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.3,0.4)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.4,0.5)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.5,0.6)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.6,0.7)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.7,0.8)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.8,0.9)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          }
+        ]
+      },
+      "case_ids": []
+    },
+    "SYNTHETIC_SMOKE": {
+      "track": "SYNTHETIC_SMOKE",
+      "n_cases": 6,
+      "domains": {
+        "career": {
+          "status": "NOT_PUBLISHED_SYNTHETIC",
+          "engine_domain": "career",
+          "n_cases": 6,
+          "n_events": 6,
+          "published_hit_rate": "NOT_PUBLISHED_SYNTHETIC",
+          "hit_rate": 0.9639451367749028,
+          "hit_rate_wilson95": [
+            0.5675354899432228,
+            0.998167394429174
+          ],
+          "baseline_random_uniform": 0.6887911066385956,
+          "baseline_age_shuffle": 0.8747339615740342,
+          "baseline_used": "age_shuffle",
+          "lift": 1.1019866372174898,
+          "flagged_time_fraction": 0.6677287188344997,
+          "n_windows": 209,
+          "brier": 0.30186477211347157,
+          "ece": 0.518555023923445,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 13,
+              "mean_confidence": 0.3833846153846154,
+              "observed_rate": 0.016640706103891036
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 50,
+              "mean_confidence": 0.4584,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 83,
+              "mean_confidence": 0.5455542168674699,
+              "observed_rate": 0.05763458820059538
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 55,
+              "mean_confidence": 0.6431454545454545,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 8,
+              "mean_confidence": 0.7275,
+              "observed_rate": 0.125
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "marriage": {
+          "status": "NOT_PUBLISHED_SYNTHETIC",
+          "engine_domain": "relationships",
+          "n_cases": 6,
+          "n_events": 6,
+          "published_hit_rate": "NOT_PUBLISHED_SYNTHETIC",
+          "hit_rate": 0.4789912480974125,
+          "hit_rate_wilson95": [
+            0.17497615266704702,
+            0.7994072159549975
+          ],
+          "baseline_random_uniform": 0.6361810688044786,
+          "baseline_age_shuffle": 0.5171393930745815,
+          "baseline_used": "age_shuffle",
+          "lift": 0.9262323746981169,
+          "flagged_time_fraction": 0.6394074127788818,
+          "n_windows": 209,
+          "brier": 0.27131568449908816,
+          "ece": 0.4777511961722488,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 1,
+              "mean_confidence": 0.193,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 15,
+              "mean_confidence": 0.2479333333333333,
+              "observed_rate": 0.06666666666666667
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 18,
+              "mean_confidence": 0.3511666666666666,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 57,
+              "mean_confidence": 0.45836842105263154,
+              "observed_rate": 0.037299166866939036
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 68,
+              "mean_confidence": 0.5425441176470588,
+              "observed_rate": 0.027558051302712865
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 44,
+              "mean_confidence": 0.6404090909090909,
+              "observed_rate": 0.022727272727272728
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 6,
+              "mean_confidence": 0.7364999999999999,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "children": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 6,
+          "n_events": 6
+        },
+        "health": {
+          "status": "NOT_PUBLISHED_SYNTHETIC",
+          "engine_domain": "health",
+          "n_cases": 6,
+          "n_events": 6,
+          "published_hit_rate": "NOT_PUBLISHED_SYNTHETIC",
+          "hit_rate": 0.7219535240148826,
+          "hit_rate_wilson95": [
+            0.3422983420837117,
+            0.9283365644586029
+          ],
+          "baseline_random_uniform": 0.7360262447834615,
+          "baseline_age_shuffle": 0.8333333333333334,
+          "baseline_used": "age_shuffle",
+          "lift": 0.866344228817859,
+          "flagged_time_fraction": 0.7323159251042489,
+          "n_windows": 209,
+          "brier": 0.32230725984018455,
+          "ece": 0.5366076555023923,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 3,
+              "mean_confidence": 0.369,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 45,
+              "mean_confidence": 0.4653111111111111,
+              "observed_rate": 0.03707286346468234
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 88,
+              "mean_confidence": 0.5461136363636364,
+              "observed_rate": 0.04922410391010563
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 62,
+              "mean_confidence": 0.643483870967742,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 10,
+              "mean_confidence": 0.7325999999999999,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 1,
+              "mean_confidence": 0.825,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "education": {
+          "status": "NOT_PUBLISHED_SYNTHETIC",
+          "engine_domain": "education",
+          "n_cases": 6,
+          "n_events": 6,
+          "published_hit_rate": "NOT_PUBLISHED_SYNTHETIC",
+          "hit_rate": 0.6864156413833925,
+          "hit_rate_wilson95": [
+            0.314797068167167,
+            0.912505381333194
+          ],
+          "baseline_random_uniform": 0.7092812447081461,
+          "baseline_age_shuffle": 0.8333333333333334,
+          "baseline_used": "age_shuffle",
+          "lift": 0.8236987696600709,
+          "flagged_time_fraction": 0.709239705551278,
+          "n_windows": 209,
+          "brier": 0.2792211114525432,
+          "ece": 0.4977942583732058,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 12,
+              "mean_confidence": 0.3745,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 61,
+              "mean_confidence": 0.4644262295081967,
+              "observed_rate": 0.030844363142617126
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 108,
+              "mean_confidence": 0.5472222222222223,
+              "observed_rate": 0.028874943039818104
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 26,
+              "mean_confidence": 0.6391538461538461,
+              "observed_rate": 0.038461538461538464
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 2,
+              "mean_confidence": 0.7484999999999999,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "finance": {
+          "status": "NOT_PUBLISHED_SYNTHETIC",
+          "engine_domain": "wealth",
+          "n_cases": 6,
+          "n_events": 6,
+          "published_hit_rate": "NOT_PUBLISHED_SYNTHETIC",
+          "hit_rate": 0.6666666666666666,
+          "hit_rate_wilson95": [
+            0.299993315138392,
+            0.9032285888942195
+          ],
+          "baseline_random_uniform": 0.5393792929454855,
+          "baseline_age_shuffle": 0.6611743806078392,
+          "baseline_used": "age_shuffle",
+          "lift": 1.0083068646032205,
+          "flagged_time_fraction": 0.5352942432231367,
+          "n_windows": 209,
+          "brier": 0.2530666554970587,
+          "ece": 0.4733205741626794,
+          "reliability": [
+            {
+              "bin": "[0.0,0.1)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.1,0.2)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.2,0.3)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.3,0.4)",
+              "n": 21,
+              "mean_confidence": 0.3578095238095238,
+              "observed_rate": 0.019912626733551143
+            },
+            {
+              "bin": "[0.4,0.5)",
+              "n": 88,
+              "mean_confidence": 0.4568409090909091,
+              "observed_rate": 0.01797539589312984
+            },
+            {
+              "bin": "[0.5,0.6)",
+              "n": 71,
+              "mean_confidence": 0.5410845070422535,
+              "observed_rate": 0.056338028169014086
+            },
+            {
+              "bin": "[0.6,0.7)",
+              "n": 26,
+              "mean_confidence": 0.6394230769230769,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.7,0.8)",
+              "n": 3,
+              "mean_confidence": 0.722,
+              "observed_rate": 0.0
+            },
+            {
+              "bin": "[0.8,0.9)",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            },
+            {
+              "bin": "[0.9,1.0]",
+              "n": 0,
+              "mean_confidence": null,
+              "observed_rate": null
+            }
+          ]
+        },
+        "relocation": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 6,
+          "n_events": 6
+        },
+        "longevity": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 0,
+          "n_events": 0
+        },
+        "legal": {
+          "status": "NO_ENGINE_DOMAIN",
+          "engine_domain": null,
+          "n_cases": 0,
+          "n_events": 0
+        }
+      },
+      "overall": {
+        "status": "NOT_PUBLISHED_SYNTHETIC",
+        "engine_domain": null,
+        "n_cases": 6,
+        "n_events": 30,
+        "published_hit_rate": "NOT_PUBLISHED_SYNTHETIC",
+        "hit_rate": 0.7035944433874514,
+        "hit_rate_wilson95": [
+          0.5248969764520587,
+          0.8360705181222939
+        ],
+        "baseline_random_uniform": 0.6619317915760335,
+        "baseline_age_shuffle": 0.7439428803846243,
+        "baseline_used": "age_shuffle",
+        "lift": 0.9457640659504497,
+        "flagged_time_fraction": null,
+        "n_windows": 1045,
+        "brier": 0.28555509668046924,
+        "ece": 0.5008057416267943,
+        "reliability": [
+          {
+            "bin": "[0.0,0.1)",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          },
+          {
+            "bin": "[0.1,0.2)",
+            "n": 1,
+            "mean_confidence": 0.193,
+            "observed_rate": 0.0
+          },
+          {
+            "bin": "[0.2,0.3)",
+            "n": 15,
+            "mean_confidence": 0.2479333333333333,
+            "observed_rate": 0.06666666666666667
+          },
+          {
+            "bin": "[0.3,0.4)",
+            "n": 67,
+            "mean_confidence": 0.36447761194029854,
+            "observed_rate": 0.00947006478739041
+          },
+          {
+            "bin": "[0.4,0.5)",
+            "n": 301,
+            "mean_confidence": 0.46019269102990035,
+            "observed_rate": 0.024111868297745184
+          },
+          {
+            "bin": "[0.5,0.6)",
+            "n": 418,
+            "mean_confidence": 0.5448540669856459,
+            "observed_rate": 0.04332017536273574
+          },
+          {
+            "bin": "[0.6,0.7)",
+            "n": 213,
+            "mean_confidence": 0.6417370892018779,
+            "observed_rate": 0.009389671361502348
+          },
+          {
+            "bin": "[0.7,0.8)",
+            "n": 29,
+            "mean_confidence": 0.732,
+            "observed_rate": 0.034482758620689655
+          },
+          {
+            "bin": "[0.8,0.9)",
+            "n": 1,
+            "mean_confidence": 0.825,
+            "observed_rate": 0.0
+          },
+          {
+            "bin": "[0.9,1.0]",
+            "n": 0,
+            "mean_confidence": null,
+            "observed_rate": null
+          }
+        ]
+      },
+      "case_ids": [
+        "SYN-001",
+        "SYN-002",
+        "SYN-003",
+        "SYN-004",
+        "SYN-005",
+        "SYN-006"
+      ],
+      "birth_time_sensitivity": {
+        "career": {
+          "n_events": 6,
+          "hit_rate_minus_u": 0.9519817298748521,
+          "hit_rate_nominal": 0.9639451367749028,
+          "hit_rate_plus_u": 0.9759108954845256,
+          "event_flip_rate": 0.0
+        },
+        "marriage": {
+          "n_events": 6,
+          "hit_rate_minus_u": 0.2872841831557585,
+          "hit_rate_nominal": 0.4789912480974125,
+          "hit_rate_plus_u": 0.5,
+          "event_flip_rate": 0.16666666666666666
+        },
+        "health": {
+          "n_events": 6,
+          "hit_rate_minus_u": 0.7147137081430746,
+          "hit_rate_nominal": 0.7219535240148826,
+          "hit_rate_plus_u": 0.56252613415356,
+          "event_flip_rate": 0.16666666666666666
+        },
+        "education": {
+          "n_events": 6,
+          "hit_rate_minus_u": 0.6776602612886858,
+          "hit_rate_nominal": 0.6864156413833925,
+          "hit_rate_plus_u": 0.7437330829964593,
+          "event_flip_rate": 0.0
+        },
+        "finance": {
+          "n_events": 6,
+          "hit_rate_minus_u": 0.6238648760110685,
+          "hit_rate_nominal": 0.6666666666666666,
+          "hit_rate_plus_u": 0.6666666666666666,
+          "event_flip_rate": 0.0
+        }
+      }
+    }
+  },
+  "published_hit_rate": "INSUFFICIENT_DATA",
+  "manifest_audit": {
+    "manifest": "tests/golden/manifest.json",
+    "status": "INCOMPLETE",
+    "charts_total": 30,
+    "fixtures_missing": 30,
+    "expert_labels_missing": 30,
+    "charts_scorable": 0,
+    "charts": [
+      {
+        "chart_id": "GC001",
+        "fixture_ref": "chart_fixtures/GC001.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC001.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC002",
+        "fixture_ref": "chart_fixtures/GC002.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC002.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC003",
+        "fixture_ref": "chart_fixtures/GC003.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC003.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC004",
+        "fixture_ref": "chart_fixtures/GC004.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC004.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC005",
+        "fixture_ref": "chart_fixtures/GC005.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC005.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC006",
+        "fixture_ref": "chart_fixtures/GC006.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC006.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC007",
+        "fixture_ref": "chart_fixtures/GC007.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC007.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC008",
+        "fixture_ref": "chart_fixtures/GC008.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC008.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC009",
+        "fixture_ref": "chart_fixtures/GC009.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC009.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC010",
+        "fixture_ref": "chart_fixtures/GC010.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC010.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC011",
+        "fixture_ref": "chart_fixtures/GC011.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC011.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC012",
+        "fixture_ref": "chart_fixtures/GC012.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC012.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC013",
+        "fixture_ref": "chart_fixtures/GC013.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC013.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC014",
+        "fixture_ref": "chart_fixtures/GC014.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC014.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC015",
+        "fixture_ref": "chart_fixtures/GC015.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC015.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC016",
+        "fixture_ref": "chart_fixtures/GC016.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC016.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC017",
+        "fixture_ref": "chart_fixtures/GC017.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC017.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC018",
+        "fixture_ref": "chart_fixtures/GC018.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC018.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC019",
+        "fixture_ref": "chart_fixtures/GC019.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC019.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC020",
+        "fixture_ref": "chart_fixtures/GC020.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC020.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC021",
+        "fixture_ref": "chart_fixtures/GC021.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC021.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC022",
+        "fixture_ref": "chart_fixtures/GC022.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC022.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC023",
+        "fixture_ref": "chart_fixtures/GC023.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC023.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC024",
+        "fixture_ref": "chart_fixtures/GC024.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC024.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC025",
+        "fixture_ref": "chart_fixtures/GC025.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC025.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC026",
+        "fixture_ref": "chart_fixtures/GC026.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC026.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC027",
+        "fixture_ref": "chart_fixtures/GC027.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC027.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC028",
+        "fixture_ref": "chart_fixtures/GC028.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC028.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC029",
+        "fixture_ref": "chart_fixtures/GC029.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC029.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      },
+      {
+        "chart_id": "GC030",
+        "fixture_ref": "chart_fixtures/GC030.json",
+        "fixture_status": "MISSING",
+        "expert_label_ref": "expert_labels/GC030.json",
+        "expert_label_status": "MISSING",
+        "scorable": false
+      }
+    ]
+  }
+}

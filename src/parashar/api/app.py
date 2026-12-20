@@ -42,6 +42,7 @@ from parashar.astrocore.complementary import (
 from parashar.astrocore.cross_system import evaluate_cross_system
 from parashar.astrocore.dasha import (
     YEAR_DAYS_365_25,
+    ashtottari_applicability,
     build_ashtottari_dasha,
     build_kalachakra_dasha,
     build_tribhagi_dasha,
@@ -59,6 +60,7 @@ from parashar.astrocore.jaimini import (
     compute_17_upagrahas,
     devata_and_chhayagraha,
     extended_special_lagnas,
+    narayana_dasha,
     rashi_drishti,
     shoola_dasha,
     special_lagnas,
@@ -80,7 +82,7 @@ from parashar.astrocore.muhurta import (
     vrat_calendar,
 )
 from parashar.astrocore.naamakshar import name_matches
-from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa
+from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa, vara_weekday_mon0
 from parashar.astrocore.prasna import evaluate_prasna
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
 from parashar.astrocore.safety import detect_distress, safety_brief
@@ -130,6 +132,7 @@ from parashar.services.platform import (
     ShareExpiredOrRevokedError,
 )
 from parashar.services.research_lab import ResearchLabStore
+from parashar.knowledge.compiler import load_compiled_kb
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
     SCHOOL_PRECEDENCE,
@@ -348,6 +351,15 @@ def _serialize_kundali(k: Kundali, req_name: str | None = None) -> dict[str, Any
     }
 
 
+def _is_day_birth(sunrise: Any, sunset: Any, birth_utc: datetime) -> bool | None:
+    """True when the birth falls between the Vara's sunrise and sunset (None if undefined)."""
+    if not sunrise or not sunset:
+        return None
+    rise = datetime.fromisoformat(str(sunrise))
+    set_ = datetime.fromisoformat(str(sunset))
+    return rise <= birth_utc < set_
+
+
 def create_app(
     eph: EphemerisPort | None = None,
     rate_limit_rpm: int = 600,
@@ -359,6 +371,7 @@ def create_app(
     conv_mgr = ConversationManager()
     holder: dict[str, EphemerisPort] = {}
     kb_rules, kb_hash = load_corpus()
+    compiled_kb = load_compiled_kb()
     jobs: dict[str, dict[str, Any]] = {}
     hits: dict[str, deque[float]] = defaultdict(deque)
     kundali_cache: dict[tuple[Any, ...], Kundali] = {}
@@ -637,7 +650,13 @@ def create_app(
         ext: dict[str, Any] | None = None
         if extended:
             plons = {p["id"]: float(p["longitude"]) for p in k.planets}
-            sb = shadbala_summary(k.planets, asc_sign)
+            sb = shadbala_summary(
+                k.planets,
+                asc_sign,
+                kundali=k,
+                eph=engine(),
+                config=EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node),
+            )
             doshas = detect_doshas(k.planets, asc_sign)
             dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
             ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
@@ -734,7 +753,9 @@ def create_app(
                     req.local.year,
                 ),
                 "yogini_all": build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
-                "chara_all": chara_dasha(psigns_all, asc_sign, k.birth_utc),
+                "chara_all": chara_dasha(
+                    psigns_all, asc_sign, k.birth_utc, planet_longitudes=plons
+                ),
                 "yearly_outlook": compute_10yr_outlook(
                     k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year, years=10
                 ),
@@ -826,7 +847,13 @@ def create_app(
             "panchadha_maitri": panchadha_maitri(psigns7),
             "functional_nature": functional_nature(asc_sign),
             "avasthas": av_map,
-            "shadbala": shadbala_summary(k.planets, asc_sign),
+            "shadbala": shadbala_summary(
+                k.planets,
+                asc_sign,
+                kundali=k,
+                eph=engine(),
+                config=EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node),
+            ),
             "yogas": detect_yogas(k.planets, asc_sign),
             "doshas": detect_doshas(k.planets, asc_sign),
             "jaimini": jaimini_summary(k.planets, asc_sign),
@@ -835,7 +862,7 @@ def create_app(
             "muhurta": daily_muhurta(
                 k.panchang["vara"].get("sunrise_utc"),
                 k.panchang.get("sunset_utc"),
-                req.local.weekday(),
+                vara_weekday_mon0(k.panchang, req.local.weekday()),
             ),
         }
 
@@ -852,16 +879,25 @@ def create_app(
         ss = k.panchang.get("sunset_utc")
 
         ak = ashtakavarga(asc_sign, psigns7)
-        sb = shadbala_summary(k.planets, asc_sign)
+        sb = shadbala_summary(
+            k.planets,
+            asc_sign,
+            kundali=k,
+            eph=engine(),
+            config=EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node),
+        )
         fn = functional_nature(asc_sign)
         yogas = detect_yogas(k.planets, asc_sign)
         doshas = detect_doshas(k.planets, asc_sign)
         dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
-        up = upagrahas(sr, ss, req.local.weekday(), asc_lon, plons["SU"])
+        vara_mon0 = vara_weekday_mon0(k.panchang, req.local.weekday())
+        up = upagrahas(sr, ss, vara_mon0, asc_lon, plons["SU"])
         ks = karma_synthesis(sb, ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
         return {
             "jaimini": {
-                "chara_dasha": chara_dasha(psigns_all, asc_sign, k.birth_utc),
+                "chara_dasha": chara_dasha(
+                    psigns_all, asc_sign, k.birth_utc, planet_longitudes=plons
+                ),
                 "rashi_drishti_lagna": rashi_drishti(asc_sign),
                 "argala_lagna": argala_analysis(psigns_all, asc_sign),
                 "special_lagnas": special_lagnas(asc_lon, plons["SU"], k.birth_utc, sr),
@@ -877,6 +913,16 @@ def create_app(
                 **dev_ch,
             },
             "ashtottari_dasha": build_ashtottari_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
+            "ashtottari_applicability": ashtottari_applicability(
+                psigns_all,
+                asc_sign,
+                sun_longitude=plons["SU"],
+                moon_longitude=plons["MO"],
+                is_day_birth=_is_day_birth(sr, ss, k.birth_utc),
+            ),
+            "narayana_dasha": narayana_dasha(
+                psigns_all, asc_sign, k.birth_utc, cycles=2, planet_longitudes=plons
+            ),
             "kalachakra_dasha": build_kalachakra_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
             "shodhana_pinda": shodhana_and_pinda(ak["bav"], psigns7),
             "kakshya": {pid: kakshya_for(plons[pid]) for pid in GRAHAS_7},
@@ -901,7 +947,7 @@ def create_app(
             "full_muhurta": full_muhurta(
                 sr,
                 ss,
-                req.local.weekday(),
+                vara_weekday_mon0(k.panchang, req.local.weekday()),
                 int(moon["nakshatra"]),
                 int(moon["sign"]),
                 int(k.panchang["tithi"]["number"]),
@@ -1175,7 +1221,7 @@ def create_app(
             "ruling_planets": kp_ruling_planets(
                 float(mo["longitude"]),
                 float(k.lagna["longitude"]),
-                day_lords[req.local.weekday()],
+                day_lords[vara_weekday_mon0(k.panchang, req.local.weekday())],
             ),
         }
 
@@ -1476,6 +1522,42 @@ def create_app(
             raise HTTPException(404, {"code": "UNKNOWN_SYSTEM", "message": system})
         rules = load_specialist_bank(sys_u)  # type: ignore[arg-type]
         return {"system": sys_u, "count": len(rules), "rules": rules}
+
+    @app.get("/v1/knowledge/compiled")
+    def compiled_knowledge(
+        rule_id: str | None = Query(default=None, alias="id"),
+        bank: str | None = Query(default=None),
+        group: str | None = Query(default=None),
+        legacy_key: str | None = Query(default=None),
+        include_drafts: bool = Query(default=False),
+        limit: int = Query(default=50, ge=1, le=200),
+    ) -> dict[str, Any]:
+        """O(1) indexed lookup over the lossless compiled knowledge bank bundle."""
+        if rule_id:
+            found = compiled_kb.lookup_by_id(rule_id)
+            if not found:
+                raise HTTPException(404, {"code": "RULE_NOT_FOUND", "message": rule_id})
+            return {"count": 1, "rules": [found]}
+        if legacy_key:
+            matches = compiled_kb.lookup_by_legacy_key(legacy_key)
+            return {"count": len(matches), "rules": matches[:limit]}
+        if bank:
+            matches = compiled_kb.lookup_by_bank(bank, include_drafts=include_drafts)
+            return {"count": len(matches), "rules": matches[:limit]}
+        if group:
+            matches = compiled_kb.lookup_by_group(group, include_drafts=include_drafts)
+            return {"count": len(matches), "rules": matches[:limit]}
+        return {
+            "meta": {
+                "schema_version": compiled_kb.meta["schema_version"],
+                "total_rules": compiled_kb.meta["total_rules"],
+                "unique_ids": compiled_kb.meta["unique_ids"],
+                "source_count": compiled_kb.meta["source_count"],
+                "group_counts": compiled_kb.meta["group_counts"],
+                "bank_counts": compiled_kb.meta["bank_counts"],
+                "integrity_ok": compiled_kb.verify_integrity(),
+            }
+        }
 
     @app.get("/v1/knowledge/connective")
     def connective_knowledge(

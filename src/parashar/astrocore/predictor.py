@@ -23,6 +23,7 @@ from parashar.astrocore.evidence import (
     neecha_bhanga_status,
     node_support,
 )
+from parashar.astrocore.explanation import build_domain_explanation
 from parashar.astrocore.gochara import chandrabala, saturn_phase, tara_bala, vedha_check
 from parashar.astrocore.jaimini import chara_dasha, devata_and_chhayagraha
 from parashar.astrocore.jaimini_facts import extract_jaimini_facts
@@ -112,7 +113,7 @@ def predict_comprehensive(
     psigns7 = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
     pmap = {p["id"]: p for p in k.planets}
 
-    sb = shadbala_summary(k.planets, asc_sign)
+    sb = shadbala_summary(k.planets, asc_sign, kundali=k, eph=eph, config=cfg)
     fn = functional_nature(asc_sign)
     ak = ashtakavarga(asc_sign, psigns7)
     sens = sensitive_points(k.planets, asc_lon)
@@ -146,7 +147,12 @@ def predict_comprehensive(
         (y for y in yogini if str(y["start"]) <= target_utc.isoformat() < str(y["end"])),
         yogini[0],
     )
-    chara = chara_dasha(psigns_all, asc_sign, k.birth_utc)
+    chara = chara_dasha(
+        psigns_all,
+        asc_sign,
+        k.birth_utc,
+        planet_longitudes={p["id"]: float(p["longitude"]) for p in k.planets},
+    )
     active_chara = next(
         (c for c in chara if c["start"] <= target_utc.isoformat() < c["end"]),
         chara[0],
@@ -263,6 +269,27 @@ def predict_comprehensive(
         varga_sign_hi = SIGNS[varga_lord_sign - 1][1]
         varga_sign_en = SIGNS[varga_lord_sign - 1][0]
 
+        explanation = build_domain_explanation(
+            domain=key,
+            title={"en": en_name, "hi": hi_name},
+            score=score,
+            houses=houses,
+            asc_sign=asc_sign,
+            natal_moon_sign=natal_mo_sign,
+            vec=vec,
+            d_act=d_act,
+            t_act=t_act,
+            transit_quality=transit_quality,
+            vim_lords=list(vim_lords),
+            active_chara_sign=int(active_chara["sign"]),
+            fn=fn,
+            sb=sb,
+            yogas=yogas,
+            pmap=pmap,
+            varga_div=varga_div,
+            varga_house=varga_house,
+        )
+
         domains.append(
             {
                 "domain": key,
@@ -282,6 +309,7 @@ def predict_comprehensive(
                 "varga_division": f"D{varga_div}",
                 "varga_lord_house": varga_house,
                 "dasha_convergence": d_act["convergence"] in ("HIGH", "MODERATE"),
+                "explanation": explanation,
                 "summary": {
                     "en": (
                         f"House {primary_h} lord {lord_en} (effective {lord_score}/100, "
@@ -370,6 +398,7 @@ def predict_comprehensive(
         "gender": gender,
         "patrika_facts": extract_patrika_facts(k, eff_scores, doshas, dev_ch, gender=gender),
         "normalized_facts": normalized_facts,
+        "shadbala": sb,
         "kartari": kartari_map,
         "neecha_bhanga": nb_map,
         "gajakesari": gk_status,
@@ -390,7 +419,12 @@ def compute_10yr_outlook(
 ) -> list[dict[str, Any]]:
     """Compute real Dasha + Jupiter/Saturn Gochara + AV outlook for the next N calendar years."""
     psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
-    chara = chara_dasha(psigns_all, asc_sign, k.birth_utc)
+    chara = chara_dasha(
+        psigns_all,
+        asc_sign,
+        k.birth_utc,
+        planet_longitudes={p["id"]: float(p["longitude"]) for p in k.planets},
+    )
     domain_map = {
         1: "health",
         2: "wealth",

@@ -14,6 +14,7 @@ from parashar.astrocore.sensitivity import calculate_stability
 from parashar.contracts.ports import EphemerisConfig
 from parashar.knowledge.corpus import evaluate_ranked_knowledge_bank
 from parashar.timeephem.ephemeris import SkyfieldEphemeris
+from parashar.validation.harness import audit_manifest
 
 _ADVERSARIAL_CHARTS: tuple[tuple[str, str, float, float, str], ...] = (
     ("C1_Sample_Delhi_1990", "1990-05-15T10:30:00", 28.6139, 77.2090, "Asia/Kolkata"),
@@ -89,6 +90,12 @@ def run_expert_validation_v1(eph: SkyfieldEphemeris | None = None) -> dict[str, 
     return {
         "benchmark_id": manifest["benchmark_id"],
         "manifest_chart_slots": len(manifest.get("charts", [])),
+        # Missing chart fixtures / labels are reported MISSING and never counted as passes.
+        "manifest_fixture_audit": {
+            k: v
+            for k, v in audit_manifest(Path("tests/golden/manifest.json")).items()
+            if k != "charts"
+        },
         "human_expert_labels_present": len(label_files),
         "human_validation_status": (
             "COMPLETE" if len(label_files) >= 30 else "PENDING_HUMAN_EXPERT_LABELS"
