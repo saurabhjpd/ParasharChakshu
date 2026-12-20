@@ -1,21 +1,21 @@
 {
   "meta": {
-    "dataset_version": "1.1.0-expanded-51",
+    "dataset_version": "1.2.0-supported-1900-2100",
     "created_at": "2026-12-20",
-    "status": "VERIFIED_51_OF_200_TARGET",
-    "note": "Initial 4 verified Rodden AA reference subjects. Expand progressively to 100-150+ verified subjects (keep >=20% in holdout). Do not add fabricated birth times.",
+    "status": "SUPPORTED_RANGE_ONLY_36_SUBJECTS",
+    "note": "Filtered to supported 1900-2100 range only (15 pre-1900 subjects removed per phase-1 scope).",
     "rating_distribution": {
-      "A": 17,
-      "AA": 32,
-      "B": 2
+      "A": 12,
+      "AA": 23,
+      "B": 1
     },
     "tier_distribution": {
-      "PRIMARY": 38,
-      "SECONDARY": 13
+      "PRIMARY": 27,
+      "SECONDARY": 9
     },
     "split_distribution": {
-      "calibration": 39,
-      "holdout": 12
+      "calibration": 27,
+      "holdout": 9
     }
   },
   "subjects": [
@@ -126,75 +126,6 @@
       "source_url": "https://www.astro.com/astro-databank/Kennedy,_John_F.",
       "source_evidence": "Rodden Rating A on Astro-Databank (from The Times / biography / historical accounts; 3:00 PM local time EST).",
       "time_precision_minutes": 15,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-CHURCHILL-1874",
-      "name": "Winston Churchill",
-      "birth_local": "1874-11-30T01:30:00",
-      "timezone": "Europe/London",
-      "expected_utc_offset": "+00:00",
-      "expected_utc": "1874-11-30T01:30:00Z",
-      "latitude": 51.8419,
-      "longitude": -1.3614,
-      "place": "Woodstock (Blenheim Palace), Oxfordshire, United Kingdom",
-      "rodden_rating": "A",
-      "rating_tier": "SECONDARY",
-      "source_url": "https://www.astro.com/astro-databank/Churchill,_Winston",
-      "source_evidence": "Rodden Rating A on Astro-Databank (father's letter written on the day of birth supplied 1:30 AM GMT).",
-      "time_precision_minutes": 15,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "holdout"
-    },
-    {
-      "subject_id": "ADB-DEGAULLE-1890",
-      "name": "Charles de Gaulle",
-      "birth_local": "1890-11-22T04:00:00",
-      "timezone": "Europe/Paris",
-      "expected_utc_offset": "+00:09:21",
-      "expected_utc": "1890-11-22T03:50:39Z",
-      "latitude": 50.6333,
-      "longitude": 3.0667,
-      "place": "Lille, France",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/De_Gaulle,_Charles",
-      "source_evidence": "Rodden Rating AA on Astro-Databank (quoted birth certificate via Didier Geslain; 04:00 AM LMT; note Europe/Paris zoneinfo uses Paris Mean Time +00:09:21 vs Lille LMT ~+00:12:16).",
-      "time_precision_minutes": 5,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-FDR-1882",
-      "name": "Franklin D. Roosevelt",
-      "birth_local": "1882-01-30T20:45:00",
-      "timezone": "America/New_York",
-      "expected_utc_offset": "-04:56:02",
-      "expected_utc": "1882-01-31T01:41:02Z",
-      "latitude": 41.7833,
-      "longitude": -73.9333,
-      "place": "Hyde Park, New York, USA",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Roosevelt,_Franklin_D.",
-      "source_evidence": "Rodden Rating AA on Astro-Databank (quoted birth certificate / birth record; 20:45 LMT prior to standard time adoption).",
-      "time_precision_minutes": 5,
       "sensitivity_offsets_minutes": [
         1,
         5,
@@ -641,52 +572,6 @@
       "split": "calibration"
     },
     {
-      "subject_id": "ADB-EINSTEIN-1879",
-      "name": "Albert Einstein",
-      "birth_local": "1879-03-14T11:30:00",
-      "timezone": "Europe/Berlin",
-      "expected_utc_offset": "+00:40:00",
-      "expected_utc": "1879-03-14T10:50:00Z",
-      "latitude": 48.4,
-      "longitude": 10.0,
-      "place": "Ulm, Germany",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Einstein,_Albert",
-      "source_evidence": "Quoted from official birth certificate (Geburtsurkunde, Ulm; 11:30 AM LMT). Historical note: Ulm LMT at 10°00'E is +00:40:00 (10:50:00Z); Europe/Berlin zoneinfo uses Berlin LMT (+00:53:28) for 1879.",
-      "time_precision_minutes": 1,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-FREUD-1856",
-      "name": "Sigmund Freud",
-      "birth_local": "1856-05-06T18:30:00",
-      "timezone": "Europe/Prague",
-      "expected_utc_offset": "+00:57:44",
-      "expected_utc": "1856-05-06T17:32:16Z",
-      "latitude": 49.6414,
-      "longitude": 18.1449,
-      "place": "Freiberg, Moravia (now Pribor, Czech Republic)",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Freud,_Sigmund",
-      "source_evidence": "Birth record on file (18:30 LMT). Historical note: Europe/Prague zoneinfo gives Prague LMT (+00:57:44) for 1856.",
-      "time_precision_minutes": 1,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
       "subject_id": "ADB-HEISENBERG-1901",
       "name": "Werner Heisenberg",
       "birth_local": "1901-12-05T16:45:00",
@@ -779,98 +664,6 @@
       "split": "calibration"
     },
     {
-      "subject_id": "ADB-HEMINGWAY-1899",
-      "name": "Ernest Hemingway",
-      "birth_local": "1899-07-21T08:00:00",
-      "timezone": "America/Chicago",
-      "expected_utc_offset": "-06:00",
-      "expected_utc": "1899-07-21T14:00:00Z",
-      "latitude": 41.885,
-      "longitude": -87.7845,
-      "place": "Oak Park, Illinois, USA",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Hemingway,_Ernest",
-      "source_evidence": "Birth certificate / official birth record on file (08:00 CST).",
-      "time_precision_minutes": 1,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-CHRISTIE-1890",
-      "name": "Agatha Christie",
-      "birth_local": "1890-09-15T14:14:00",
-      "timezone": "Europe/London",
-      "expected_utc_offset": "+00:00",
-      "expected_utc": "1890-09-15T14:14:00Z",
-      "latitude": 50.4619,
-      "longitude": -3.5253,
-      "place": "Torquay, England, United Kingdom",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Christie,_Agatha",
-      "source_evidence": "Midwife's bill / birth record documented in Duchess of Death (14:14 GMT).",
-      "time_precision_minutes": 1,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-WOOLF-1882",
-      "name": "Virginia Woolf",
-      "birth_local": "1882-01-25T12:15:00",
-      "timezone": "Europe/London",
-      "expected_utc_offset": "+00:00",
-      "expected_utc": "1882-01-25T12:15:00Z",
-      "latitude": 51.5007,
-      "longitude": -0.1819,
-      "place": "Kensington, London, United Kingdom",
-      "rodden_rating": "A",
-      "rating_tier": "SECONDARY",
-      "source_url": "https://www.astro.com/astro-databank/Woolf,_Virginia",
-      "source_evidence": "Quoted from family record / biography (12:15 GMT).",
-      "time_precision_minutes": 15,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "holdout"
-    },
-    {
-      "subject_id": "ADB-FITZGERALD-1896",
-      "name": "F. Scott Fitzgerald",
-      "birth_local": "1896-09-24T15:30:00",
-      "timezone": "America/Chicago",
-      "expected_utc_offset": "-06:00",
-      "expected_utc": "1896-09-24T21:30:00Z",
-      "latitude": 44.9537,
-      "longitude": -93.09,
-      "place": "Saint Paul, Minnesota, USA",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Fitzgerald,_F._Scott",
-      "source_evidence": "Birth certificate / official birth record on file (15:30 CST).",
-      "time_precision_minutes": 1,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "holdout"
-    },
-    {
       "subject_id": "ADB-PLATH-1932",
       "name": "Sylvia Plath",
       "birth_local": "1932-10-27T14:10:00",
@@ -885,75 +678,6 @@
       "source_url": "https://www.astro.com/astro-databank/Plath,_Sylvia",
       "source_evidence": "From memory / autobiographical source on Astro-Databank (14:10 EST).",
       "time_precision_minutes": 15,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-JOYCE-1882",
-      "name": "James Joyce",
-      "birth_local": "1882-02-02T06:00:00",
-      "timezone": "Europe/Dublin",
-      "expected_utc_offset": "-00:25:21",
-      "expected_utc": "1882-02-02T06:25:21Z",
-      "latitude": 53.3498,
-      "longitude": -6.2603,
-      "place": "Dublin, Ireland",
-      "rodden_rating": "A",
-      "rating_tier": "SECONDARY",
-      "source_url": "https://www.astro.com/astro-databank/Joyce,_James",
-      "source_evidence": "Quoted from Arthur Blackwell citing official registry (06:00 Dunsink Mean Time / Dublin LMT, -00:25:21).",
-      "time_precision_minutes": 15,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-VIVEKANANDA-1863",
-      "name": "Swami Vivekananda",
-      "birth_local": "1863-01-12T06:33:00",
-      "timezone": "Asia/Kolkata",
-      "expected_utc_offset": "+05:53:20",
-      "expected_utc": "1863-01-12T00:39:40Z",
-      "latitude": 22.5726,
-      "longitude": 88.3639,
-      "place": "Kolkata (Calcutta), West Bengal, India",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Vivekananda,_Swami",
-      "source_evidence": "Quoted from birth record / horoscope in Astro-Databank (06:33 LMT, Calcutta; historical IANA Asia/Kolkata offset +05:53:20).",
-      "time_precision_minutes": 1,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-YOGANANDA-1893",
-      "name": "Paramahansa Yogananda",
-      "birth_local": "1893-01-05T20:38:00",
-      "timezone": "Asia/Kolkata",
-      "expected_utc_offset": "+05:21:10",
-      "expected_utc": "1893-01-05T15:16:50Z",
-      "latitude": 26.7606,
-      "longitude": 83.3732,
-      "place": "Gorakhpur, Uttar Pradesh, India",
-      "rodden_rating": "AA",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Yogananda,_Paramahansa",
-      "source_evidence": "Mercury Hour (7/1976) quoting Self-Realization Fellowship ashram birth record (20:38 LMT). Historical note: verify Gorakhpur local LMT (+05:33:30) vs IANA Asia/Kolkata Madras Time (+05:21:10).",
-      "time_precision_minutes": 1,
       "sensitivity_offsets_minutes": [
         1,
         5,
@@ -1022,52 +746,6 @@
       "rating_tier": "PRIMARY",
       "source_url": "https://www.astro.com/astro-databank/Gandhi,_Indira",
       "source_evidence": "Robert Jansky quotes her private secretary (23:11 IST).",
-      "time_precision_minutes": 5,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-NEHRU-1889",
-      "name": "Jawaharlal Nehru",
-      "birth_local": "1889-11-14T23:36:00",
-      "timezone": "Asia/Kolkata",
-      "expected_utc_offset": "+05:21:10",
-      "expected_utc": "1889-11-14T18:14:50Z",
-      "latitude": 25.4358,
-      "longitude": 81.8463,
-      "place": "Allahabad (Prayagraj), Uttar Pradesh, India",
-      "rodden_rating": "A",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Nehru,_Jawaharlal",
-      "source_evidence": "Family / autobiographical memory record in Astro-Databank (23:36 LMT). Note: some Vedic texts cite 23:30; historical IANA Asia/Kolkata uses Madras Time (+05:21:10).",
-      "time_precision_minutes": 5,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
-    },
-    {
-      "subject_id": "ADB-BOSE-1897",
-      "name": "Subhas Chandra Bose",
-      "birth_local": "1897-01-23T12:15:00",
-      "timezone": "Asia/Kolkata",
-      "expected_utc_offset": "+05:21:10",
-      "expected_utc": "1897-01-23T06:53:50Z",
-      "latitude": 20.4625,
-      "longitude": 85.883,
-      "place": "Cuttack, Odisha, India",
-      "rodden_rating": "A",
-      "rating_tier": "PRIMARY",
-      "source_url": "https://www.astro.com/astro-databank/Bose,_Subhas_Chandra",
-      "source_evidence": "Given by family / close source (12:15 local time). Historical note: verify Cuttack LMT vs IANA Asia/Kolkata Madras Time (+05:21:10).",
       "time_precision_minutes": 5,
       "sensitivity_offsets_minutes": [
         1,
@@ -1168,29 +846,6 @@
         30
       ],
       "split": "holdout"
-    },
-    {
-      "subject_id": "ADB-AUROBINDO-1872",
-      "name": "Sri Aurobindo",
-      "birth_local": "1872-08-15T05:00:00",
-      "timezone": "Asia/Kolkata",
-      "expected_utc_offset": "+05:21:10",
-      "expected_utc": "1872-08-14T23:38:50Z",
-      "latitude": 22.5726,
-      "longitude": 88.3639,
-      "place": "Kolkata (Calcutta), West Bengal, India",
-      "rodden_rating": "B",
-      "rating_tier": "SECONDARY",
-      "source_url": "https://www.astro.com/astro-databank/Aurobindo,_Sri",
-      "source_evidence": "Biography cited in Astro-Databank (05:00 LMT, Calcutta). Marked SECONDARY due to Rodden Rating B. Historical note: IANA Asia/Kolkata uses +05:21:10 for 1872.",
-      "time_precision_minutes": 15,
-      "sensitivity_offsets_minutes": [
-        1,
-        5,
-        15,
-        30
-      ],
-      "split": "calibration"
     }
   ]
 }

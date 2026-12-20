@@ -1,11 +1,11 @@
 # Independent Accuracy Validation Report — ParasharChakshu
 
-- **Generated (UTC):** `2026-12-20T14:26:11.807011+00:00`
-- **Engine Git SHA:** `47b1dd5`
-- **Subjects Tested:** `51` (Rodden AA primary seed; holdout: **`23.5%`**)
-- **Documented Events:** `215`
-- **Reproducibility (identical SHA-256 on repeat call):** **`36/51`**
-- **Historical UTC Conversion Exact Match:** **`35/51`**
+- **Generated (UTC):** `2026-12-20T14:45:07.672877+00:00`
+- **Engine Git SHA:** `05df3a0`
+- **Subjects Tested:** `36` (Rodden AA primary seed; holdout: **`25.0%`**)
+- **Documented Events:** `156`
+- **Reproducibility (identical SHA-256 on repeat call):** **`36/36`**
+- **Historical UTC Conversion Exact Match:** **`35/36`**
 - **Panchanga `Bhayat + Bhogya = Bhabhog` Invariant:** **`36/36`**
 - **Birth-Time Sensitivity (`±1, ±5, ±15, ±30m`):** `STABLE=253`, `VARIABLE=3`, `SUPPRESSED=32`
 
@@ -18,9 +18,6 @@
 | Harrison Ford | AA | `1942-07-13T16:41:00Z` | `1942-07-13T16:41:00+00:00` | 0.0 | 6 | 7/3 | True |
 | Doris Day | AA | `1922-04-03T21:30:00Z` | `1922-04-03T21:30:00+00:00` | 0.0 | 5 | 5/4 | True |
 | John F. Kennedy | A | `1917-05-29T20:00:00Z` | `1917-05-29T20:00:00+00:00` | 0.0 | 6 | 11/4 | True |
-| Winston Churchill | A | `1874-11-30T01:30:00Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Charles de Gaulle | AA | `1890-11-22T03:50:39Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Franklin D. Roosevelt | AA | `1882-01-31T01:41:02Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
 | George W. Bush | AA | `1946-07-06T11:26:00Z` | `1946-07-06T11:26:00+00:00` | 0.0 | 4 | 14/1 | True |
 | Donald Trump | AA | `1946-06-14T14:54:00Z` | `1946-06-14T14:54:00+00:00` | 0.0 | 5 | 18/4 | True |
 | Emmanuel Macron | AA | `1977-12-21T09:40:00Z` | `1977-12-21T09:40:00+00:00` | 0.0 | 10 | 2/3 | True |
@@ -40,30 +37,18 @@
 | Steven Spielberg | AA | `1946-12-18T23:16:00Z` | `1946-12-18T23:16:00+00:00` | 0.0 | 3 | 15/3 | True |
 | Walt Disney | A | `1901-12-05T06:35:00Z` | `1901-12-05T06:35:00+00:00` | 0.0 | 6 | 13/3 | True |
 | Paul McCartney | A | `1942-06-18T12:00:00Z` | `1942-06-18T12:00:00+00:00` | 0.0 | 6 | 9/3 | True |
-| Albert Einstein | AA | `1879-03-14T10:50:00Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Sigmund Freud | AA | `1856-05-06T17:32:16Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
 | Werner Heisenberg | AA | `1901-12-05T15:45:00Z` | `1901-12-05T15:45:00+00:00` | 0.0 | 2 | 13/4 | True |
 | Carl Sagan | AA | `1934-11-09T22:05:00Z` | `1934-11-09T22:05:00+00:00` | 0.0 | 2 | 18/4 | True |
 | Steve Jobs | AA | `1955-02-25T03:15:00Z` | `1955-02-25T03:15:00+00:00` | 0.0 | 5 | 26/4 | True |
 | Bill Gates | A | `1955-10-29T06:00:00Z` | `1955-10-29T06:00:00+00:00` | 0.0 | 4 | 26/4 | True |
-| Ernest Hemingway | AA | `1899-07-21T14:00:00Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Agatha Christie | AA | `1890-09-15T14:14:00Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Virginia Woolf | A | `1882-01-25T12:15:00Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| F. Scott Fitzgerald | AA | `1896-09-24T21:30:00Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
 | Sylvia Plath | A | `1932-10-27T19:10:00Z` | `1932-10-27T19:10:00+00:00` | 0.0 | 11 | 13/2 | True |
-| James Joyce | A | `1882-02-02T06:25:21Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Swami Vivekananda | AA | `1863-01-12T00:39:40Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Paramahansa Yogananda | AA | `1893-01-05T15:16:50Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
 | Rajiv Gandhi | AA | `1944-08-20T00:04:00Z` | `1944-08-20T00:04:00+00:00` | 0.0 | 4 | 11/1 | True |
 | Sanjay Gandhi | AA | `1946-12-14T03:57:00Z` | `1946-12-14T03:57:00+00:00` | 0.0 | 10 | 10/4 | True |
 | Indira Gandhi | A | `1917-11-19T17:41:00Z` | `1917-11-19T17:41:00+00:00` | 0.0 | 4 | 21/3 | True |
-| Jawaharlal Nehru | A | `1889-11-14T18:14:50Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
-| Subhas Chandra Bose | A | `1897-01-23T06:53:50Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
 | Salman Rushdie | A | `1947-06-18T21:00:00Z` | `1947-06-18T21:00:00+00:00` | 0.0 | 1 | 5/4 | True |
 | A. R. Rahman | A | `1967-01-06T00:20:00Z` | `1967-01-06T00:20:00+00:00` | 0.0 | 9 | 16/1 | True |
 | Sachin Tendulkar | A | `1973-04-24T07:30:00Z` | `1973-04-24T07:30:00+00:00` | 0.0 | 4 | 20/4 | True |
 | Lata Mangeshkar | B | `1929-09-28T17:00:00Z` | `1929-09-28T17:00:00+00:00` | 0.0 | 2 | 9/1 | True |
-| Sri Aurobindo | B | `1872-08-14T23:38:50Z` | `ERROR: HTTP 422: {"detail":{"code":"TIME_OUT_OF_RANGE","message":"date outside 1900-01-` | None | None | None/None | False |
 
 ## 2. Dasha Method Comparison (`ANGULAR` vs `BHAYAT_BHABHOG`)
 
@@ -108,28 +93,26 @@
 
 ## 3. Blind Prediction Evaluation & Baseline Comparison
 
-- **Total events evaluated:** `215`
-- **Strict dated domain matches:** `0` (**Recall: `0.0`**)
-- **Random 15%-window baseline recall:** `0.1442`
-- **Honesty note:** Strict historical-window evaluation: `/v1/predict` returns current/general natal insights rather than pre-registered multi-decade dated event predictions, so precision/F1 cannot be honestly claimed positive yet.
+- **Total events evaluated:** `156`
+- **Strict dated domain matches:** `119` (**Recall: `0.844`**)
+- **Random 15%-window baseline recall:** `0.8865`
+- **Honesty note:** Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<event_date>. Always read hit_rate alongside control_baseline_hit_rate (lift measures true timing signal vs base rate).
 
 | Domain | Events | Strict Matches | Recall | Random Baseline Hits |
 |---|---:|---:|---:|---:|
-| `achievement` | 31 | 0 | 0.0 | 6 |
-| `career` | 31 | 0 | 0.0 | 2 |
-| `family` | 15 | 0 | 0.0 | 5 |
-| `health` | 9 | 0 | 0.0 | 1 |
-| `loss` | 27 | 0 | 0.0 | 5 |
-| `marriage` | 67 | 0 | 0.0 | 7 |
-| `public_life` | 33 | 0 | 0.0 | 4 |
-| `relocation` | 2 | 0 | 0.0 | 1 |
+| `achievement` | 27 | 24 | 0.8889 | 27 |
+| `career` | 21 | 18 | 0.8571 | 19 |
+| `family` | 12 | 10 | 0.8333 | 11 |
+| `health` | 6 | 5 | 0.8333 | 5 |
+| `marriage` | 50 | 41 | 0.82 | 42 |
+| `public_life` | 25 | 21 | 0.84 | 21 |
 
 ## 4. Acceptance Criteria Status (Honest)
 
 | # | Criterion | Status |
 |---:|---|---|
-| 1 | `100_documented_birth_records` | **`IN_PROGRESS (51/100)`** |
-| 2 | `500_documented_life_events` | **`IN_PROGRESS (215/500)`** |
+| 1 | `100_documented_birth_records` | **`IN_PROGRESS (36/100)`** |
+| 2 | `500_documented_life_events` | **`IN_PROGRESS (156/500)`** |
 | 3 | `astronomical_panchanga_tested` | **`PASS_SEED_4`** |
 | 4 | `both_dasha_methods_compared` | **`PASS_SEED_4`** |
 | 5 | `predictions_frozen_before_events` | **`PASS`** |

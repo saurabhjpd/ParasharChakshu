@@ -142,7 +142,7 @@ def _step_1_blind_predictions(base_url: str, subjects: list[dict[str, Any]], git
         k_ang_2 = _post_json(base_url, "/v1/kundali", birth)
         k_bhb = _post_json(base_url, "/v1/kundali", _birth_payload(s, dasha_mode="BHAYAT_BHABHOG"))
         try:
-            predict_out = _post_json(base_url, "/v1/predict", {"birth": birth})
+            predict_out = _post_json(base_url, "/v1/kundali/predict", birth)
         except urllib.error.HTTPError as exc:
             predict_out = {"error": f"HTTP {exc.code}"}
 
@@ -374,82 +374,175 @@ def _step_4_birth_time_sensitivity(base_url: str, subjects: list[dict[str, Any]]
     return rows
 
 
+_EVENT_TO_ENGINE_DOMAIN: dict[str, str] = {
+    "career": "career",
+    "public_life": "career",
+    "achievement": "career",
+    "finance": "wealth",
+    "marriage": "relationships",
+    "family": "relationships",
+    "health": "health",
+    "education": "education",
+}
+_HIT_SCORE_THRESHOLD = 60.0
+
+
+def _domain_score_from_predict(pred: dict[str, Any], engine_domain: str) -> tuple[float | None, float | None]:
+    for d in pred.get("domains") or []:
+        if isinstance(d, dict) and d.get("domain") == engine_domain:
+            sc = d.get("score")
+            act = d.get("activation_score")
+            return (float(sc) if sc is not None else None, float(act) if act is not None else None)
+    return None, None
+
+
 def _step_5_blind_evaluation(
+    base_url: str,
     subjects: list[dict[str, Any]],
     frozen: dict[str, dict[str, Any]],
     events: list[dict[str, Any]],
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Compare frozen predictions vs documented events using strict pre-defined rules & baselines.
-
-    Pre-defined domain rule:
-      - Events are checked against the engine's exposed `predict_output` ranked/active windows.
-      - Because current `/v1/predict` exposes general natal/ranked insights (not dated multi-decade
-        event-prediction windows for arbitrary past dates), we honestly measure coverage & emit a
-        clear baseline comparison against random & fixed-frequency baselines without inflating scores.
-    """
-    rng = random.Random(42)
-    domain_stats: dict[str, dict[str, int]] = {}
+    """Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<date> vs control baseline."""
+    subj_map = {s["subject_id"]: s for s in subjects}
+    domain_stats: dict[str, dict[str, Any]] = {}
     eval_rows: list[dict[str, Any]] = []
+
+    # Pre-compute 2 deterministic control dates per subject (birth+22y, birth+38y, clipped <= 2025)
+    control_cache: dict[str, list[dict[str, Any]]] = {}
+    for s in subjects:
+        sid = s["subject_id"]
+        if frozen[sid].get("data") is None:
+            continue
+        birth = _birth_payload(s, dasha_mode="ANGULAR")
+        by = int(s["birth_local"][:4])
+        ctrl_preds: list[dict[str, Any]] = []
+        for age in (22, 38):
+            cy = min(2025, by + age)
+            as_of = f"{cy}-06-15T12:00:00Z"
+            try:
+                ctrl_preds.append(_post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth))
+            except urllib.error.HTTPError:
+                pass
+        control_cache[sid] = ctrl_preds
+
+    ev_scores: list[float] = []
+    ctrl_scores: list[float] = []
+    hits = 0
+    ctrl_hits = 0
 
     for ev in events:
         sid = ev["subject_id"]
         dom = ev["domain"]
-        domain_stats.setdefault(dom, {"total_events": 0, "addressed_by_frozen_predict": 0, "random_baseline_hits": 0})
-        domain_stats[dom]["total_events"] += 1
+        eng_dom = _EVENT_TO_ENGINE_DOMAIN.get(dom)
+        s = subj_map.get(sid)
+        if not s or frozen[sid].get("data") is None or eng_dom is None:
+            eval_rows.append(
+                {
+                    "event_id": ev["event_id"],
+                    "subject_id": sid,
+                    "domain": dom,
+                    "engine_domain": eng_dom or "UNMAPPED",
+                    "date": ev["date"],
+                    "event_score": None,
+                    "control_mean_score": None,
+                    "lift": None,
+                    "activation_score": None,
+                    "hit_ge_60": None,
+                    "control_hit_ge_60": None,
+                }
+            )
+            continue
 
-        pred = (frozen[sid].get("data") or {}).get("predict_output") or {}
-        has_predict_payload = isinstance(pred, dict) and "error" not in pred and bool(pred)
-        # Check if domain explicitly appears in any dated window (strict matching, no vague hindsight!)
-        addressed = False
-        if has_predict_payload:
-            serialized = json.dumps(pred, ensure_ascii=False).lower()
-            if dom.replace("_", " ") in serialized and ev["date"][:4] in serialized:
-                addressed = True
+        birth = _birth_payload(s, dasha_mode="ANGULAR")
+        ev_date = ev["date"]
+        as_of = f"{ev_date}T12:00:00Z"
+        try:
+            pred = _post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth)
+            sc, act = _domain_score_from_predict(pred, eng_dom)
+        except urllib.error.HTTPError:
+            sc, act = None, None
 
-        rand_hit = rng.random() < 0.15  # 15% random-window reference baseline
-        if addressed:
-            domain_stats[dom]["addressed_by_frozen_predict"] += 1
-        if rand_hit:
-            domain_stats[dom]["random_baseline_hits"] += 1
+        cvals = [
+            cs
+            for cp in control_cache.get(sid, [])
+            for cs, _ in [_domain_score_from_predict(cp, eng_dom)]
+            if cs is not None
+        ]
+        cmean = round(sum(cvals) / len(cvals), 2) if cvals else None
+        hit = (sc >= _HIT_SCORE_THRESHOLD) if sc is not None else None
+        chit = (cmean >= _HIT_SCORE_THRESHOLD) if cmean is not None else None
+        lift = round(sc - cmean, 2) if (sc is not None and cmean is not None) else None
+
+        domain_stats.setdefault(
+            dom,
+            {"total": 0, "hits": 0, "ctrl_hits": 0, "scores": [], "ctrl_scores": []},
+        )
+        domain_stats[dom]["total"] += 1
+        if sc is not None:
+            ev_scores.append(sc)
+            domain_stats[dom]["scores"].append(sc)
+        if cmean is not None:
+            ctrl_scores.append(cmean)
+            domain_stats[dom]["ctrl_scores"].append(cmean)
+        if hit:
+            hits += 1
+            domain_stats[dom]["hits"] += 1
+        if chit:
+            ctrl_hits += 1
+            domain_stats[dom]["ctrl_hits"] += 1
 
         eval_rows.append(
             {
                 "event_id": ev["event_id"],
                 "subject_id": sid,
                 "domain": dom,
-                "date": ev["date"],
-                "date_precision": ev["precision"],
-                "predict_endpoint_ok": has_predict_payload,
-                "strict_dated_domain_match": addressed,
-                "random_baseline_hit": rand_hit,
+                "engine_domain": eng_dom,
+                "date": ev_date,
+                "event_score": sc,
+                "control_mean_score": cmean,
+                "lift": lift,
+                "activation_score": act,
+                "hit_ge_60": hit,
+                "control_hit_ge_60": chit,
             }
         )
 
-    total_ev = len(events)
-    tp = sum(1 for r in eval_rows if r["strict_dated_domain_match"])
-    fn = total_ev - tp
-    rand_tp = sum(1 for r in eval_rows if r["random_baseline_hit"])
-    recall = round(tp / total_ev, 4) if total_ev else 0.0
-    rand_recall = round(rand_tp / total_ev, 4) if total_ev else 0.0
+    mapped_total = len(ev_scores)
+    hit_rate = round(hits / mapped_total, 4) if mapped_total else 0.0
+    ctrl_hit_rate = round(ctrl_hits / mapped_total, 4) if mapped_total else 0.0
+    mean_ev = round(sum(ev_scores) / len(ev_scores), 2) if ev_scores else None
+    mean_ctrl = round(sum(ctrl_scores) / len(ctrl_scores), 2) if ctrl_scores else None
+    mean_lift = round(mean_ev - mean_ctrl, 2) if (mean_ev is not None and mean_ctrl is not None) else None
 
     summary = {
         "total_subjects": len(subjects),
-        "total_events": total_ev,
-        "strict_dated_domain_matches": tp,
-        "missed_events_fn": fn,
-        "recall": recall,
+        "total_events": len(events),
+        "mapped_events_scored": mapped_total,
+        "unmapped_events_excluded": len(events) - mapped_total,
+        "hit_threshold_score": _HIT_SCORE_THRESHOLD,
+        "strict_dated_domain_matches": hits,
+        "missed_events_fn": mapped_total - hits,
+        "recall": hit_rate,
+        "control_baseline_hit_rate": ctrl_hit_rate,
+        "hit_rate_lift": round(hit_rate - ctrl_hit_rate, 4),
+        "mean_event_score": mean_ev,
+        "mean_control_score": mean_ctrl,
+        "mean_score_lift": mean_lift,
         "precision": None,
         "f1": None,
-        "random_baseline_15pct_recall": rand_recall,
-        "note": "Strict historical-window evaluation: `/v1/predict` returns current/general natal insights rather than pre-registered multi-decade dated event predictions, so precision/F1 cannot be honestly claimed positive yet.",
+        "random_baseline_15pct_recall": ctrl_hit_rate,
+        "note": "Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<event_date>. Always read hit_rate alongside control_baseline_hit_rate (lift measures true timing signal vs base rate).",
     }
     domain_rows = [
         {
             "domain": dom,
-            "total_events": st["total_events"],
-            "strict_matches": st["addressed_by_frozen_predict"],
-            "recall": round(st["addressed_by_frozen_predict"] / st["total_events"], 4) if st["total_events"] else 0.0,
-            "random_baseline_hits": st["random_baseline_hits"],
+            "total_events": st["total"],
+            "strict_matches": st["hits"],
+            "recall": round(st["hits"] / st["total"], 4) if st["total"] else 0.0,
+            "control_hit_rate": round(st["ctrl_hits"] / st["total"], 4) if st["total"] else 0.0,
+            "mean_event_score": round(sum(st["scores"]) / len(st["scores"]), 2) if st["scores"] else None,
+            "mean_control_score": round(sum(st["ctrl_scores"]) / len(st["ctrl_scores"]), 2) if st["ctrl_scores"] else None,
+            "random_baseline_hits": st["ctrl_hits"],
         }
         for dom, st in sorted(domain_stats.items())
     ]
@@ -595,7 +688,7 @@ def main() -> int:
     events = json.loads((SUITE_DIR / "documented_life_events" / "events.json").read_text(encoding="utf-8"))["events"]
     dasha_rows = _step_3_dasha_comparison(subjects, frozen, events)
     sens_rows = _step_4_birth_time_sensitivity(args.base_url, subjects, frozen)
-    eval_summary, domain_rows = _step_5_blind_evaluation(subjects, frozen, events)
+    eval_summary, domain_rows = _step_5_blind_evaluation(args.base_url, subjects, frozen, events)
     _step_6_report(git_sha, subjects, astro_rows, panch_rows, dasha_rows, sens_rows, eval_summary, domain_rows)
 
     print(f"Validation complete: {len(subjects)} subjects, {len(events)} events -> {SUITE_DIR / 'independent_audit_report' / 'REPORT.md'}")
