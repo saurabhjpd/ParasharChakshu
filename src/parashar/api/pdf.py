@@ -182,6 +182,14 @@ def _build_html(
     pak_raw = str(pan["tithi"]["paksha"]).upper()
     pak = _PAKSHA_HI.get(pak_raw, pan["tithi"]["paksha"]) if hi else pan["tithi"]["paksha"].title()
     conf = ext.get("confidence") or {}
+    ik_obj = pan.get("ishta_kala") or {}
+    ik_str = ik_obj.get("formatted", "—") if ik_obj.get("status") == "OK" else "—"
+    bhayat_str = (pan.get("bhayat") or {}).get("formatted", "—")
+    bhabhog_str = (pan.get("bhabhog") or {}).get("formatted", "—")
+    bhogya_str = (pan.get("bhogya") or {}).get("formatted", "—")
+    nak_el_pct = (pan.get("nakshatra") or {}).get("elapsed_pct", "—")
+    tit_el_pct = (pan.get("tithi") or {}).get("elapsed_pct", "—")
+    d_mode = data["dasha"].get("balance_mode", "ANGULAR")
 
     # ── SECTION 1: BIRTH INFORMATION, PANCHANGA & CALCULATION SUMMARY ──
     s1_html = f"""
@@ -211,7 +219,10 @@ def _build_html(
       <div class="kv-cell"><span class="kv-lbl">{"अवकहड़ा (गण/नाड़ी/पाया)" if hi else "Avakhada (Gana/Nadi/Paya)"}</span><span class="kv-val">{escape(ava["gana"][lang])} · {escape(ava["nadi"][lang])} · {escape(ava["paya"][lang])}</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"अयनांश" if hi else "Ayanamsa"}</span><span class="kv-val">{escape(ay_lbl)} ({fmt_digits(f"{ay_deg:.4f}°", dev)})</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"भाव प्रणाली / गणना" if hi else "Bhava / Engine"}</span><span class="kv-val">{escape(bh_lbl)} · {"आधुनिक खगोल गणना" if hi else "Skyfield DE440s"}</span></div>
-      <div class="kv-cell"><span class="kv-lbl">{"जन्म दशा शेष" if hi else "Birth Dasha Balance"}</span><span class="kv-val">{escape(planet_full(data["dasha"]["birth_lord"], lang))} ({fmt_digits(round(float(data["dasha"]["balance_years"]), 2), dev)} {"वर्ष" if hi else "y"})</span></div>
+      <div class="kv-cell"><span class="kv-lbl">{"जन्म दशा शेष" if hi else "Birth Dasha Balance"}</span><span class="kv-val">{escape(planet_full(data["dasha"]["birth_lord"], lang))} ({fmt_digits(round(float(data["dasha"]["balance_years"]), 2), dev)} {"वर्ष" if hi else "y"} · {escape(d_mode)})</span></div>
+      <div class="kv-cell"><span class="kv-lbl">{"इष्टकाल (घटी:पल:विघटी)" if hi else "Ishta Kala (G:P:V)"}</span><span class="kv-val">{fmt_digits(ik_str, dev)}</span></div>
+      <div class="kv-cell"><span class="kv-lbl">{"भयात् / भभोग / भोग्य" if hi else "Bhayat / Bhabhog / Bhogya"}</span><span class="kv-val">{fmt_digits(bhayat_str, dev)} / {fmt_digits(bhabhog_str, dev)} / {fmt_digits(bhogya_str, dev)}</span></div>
+      <div class="kv-cell"><span class="kv-lbl">{"नक्षत्र / तिथि भुक्त %" if hi else "Nakshatra / Tithi Elapsed"}</span><span class="kv-val">{fmt_digits(nak_el_pct, dev)}% / {fmt_digits(tit_el_pct, dev)}%</span></div>
       <div class="kv-cell"><span class="kv-lbl">{"समय स्थिरता (लग्न/नवांश/षष्ट्यांश)" if hi else "Stability (D1/D9/D60)"}</span><span class="kv-val">{fmt_digits(round(float(conf.get("lagna", 1.0)) * 100), dev)}% / {fmt_digits(round(float(conf.get("d9", 1.0)) * 100), dev)}% / {fmt_digits(round(float(conf.get("d60", 1.0)) * 100), dev)}%</span></div>
     </div>
     """

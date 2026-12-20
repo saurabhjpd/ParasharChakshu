@@ -24,6 +24,7 @@ from parashar.astrocore.dasha import (
     YEAR_DAYS_360,
     YEAR_DAYS_365_25,
     YEAR_DAYS_365_2425,
+    DashaBalanceMode,
     DashaResult,
     Period,
     build_dasha,
@@ -65,6 +66,7 @@ class BirthInput:
     use_lmt: bool = False
     year_length: str = "365.25"  # decision D-04
     bhava_system: BhavaSystem = "SRIPATI"  # decision D-03 / FR-308
+    dasha_balance_mode: DashaBalanceMode = "ANGULAR"
 
 
 @dataclass(frozen=True)
@@ -168,7 +170,18 @@ def compute_kundali(
         "D9": build_d9(asc_lon, lons),
         "CHALIT": build_chalit_from_starts(madhyas, starts, {**lons, "AS": asc_lon}),
     }
-    dasha = build_dasha(lons["MO"], YEAR_LENGTHS[inp.year_length])
+    panchang = (
+        compute_panchang(eph, cfg, jd_ut, inp.latitude, inp.longitude, int(resolved.offset_seconds))
+        if include_panchang
+        else {}
+    )
+    dasha = build_dasha(
+        lons["MO"],
+        YEAR_LENGTHS[inp.year_length],
+        balance_mode=inp.dasha_balance_mode,
+        bhayat_seconds=float(panchang["bhayat"]["seconds"]) if "bhayat" in panchang else None,
+        bhabhog_seconds=float(panchang["bhabhog"]["seconds"]) if "bhabhog" in panchang else None,
+    )
 
     manifest_core = {
         "input": {
@@ -199,6 +212,7 @@ def compute_kundali(
             "bhava_system": inp.bhava_system,
             "bhava_fallback": bhava_fallback,
             "dasha_year_days": inp.year_length,
+            "dasha_balance_mode": dasha.balance_mode,
         },
         "versions": {
             "engine": ENGINE_VERSION,
@@ -209,11 +223,6 @@ def compute_kundali(
     manifest = {**manifest_core, "fingerprint": fingerprint(manifest_core)}
     moon = classify(lons["MO"])
     en, hi = syllable_for(moon.nakshatra, moon.pada)
-    panchang = (
-        compute_panchang(eph, cfg, jd_ut, inp.latitude, inp.longitude, int(resolved.offset_seconds))
-        if include_panchang
-        else {}
-    )
     return Kundali(
         manifest,
         planets,

@@ -174,6 +174,7 @@ class BirthRequest(BaseModel):
     use_lmt: bool = False
     year_length: Literal["365.25", "365.2425", "360"] = "365.25"
     bhava_system: Literal["SRIPATI", "EQUAL", "PLACIDUS"] = "SRIPATI"
+    dasha_balance_mode: Literal["ANGULAR", "BHAYAT_BHABHOG"] = "ANGULAR"
     ayanamsa: str = "LAHIRI"
     node: Literal["MEAN", "TRUE"] = "MEAN"
     name: str | None = Field(
@@ -341,6 +342,7 @@ def _serialize_kundali(k: Kundali, req_name: str | None = None) -> dict[str, Any
         "dasha": {
             "birth_lord": k.dasha.birth_lord,
             "balance_years": f"{float(k.dasha.balance_years):.6f}",
+            "balance_mode": k.dasha.balance_mode,
             "periods": dasha_rows(k),
         },
     }
@@ -413,6 +415,7 @@ def create_app(
             use_lmt=req.use_lmt,
             year_length=req.year_length,
             bhava_system=req.bhava_system,
+            dasha_balance_mode=req.dasha_balance_mode,
         )
 
     def run(req: BirthRequest) -> Kundali:
@@ -428,6 +431,7 @@ def create_app(
             inp.use_lmt,
             inp.year_length,
             inp.bhava_system,
+            inp.dasha_balance_mode,
             cfg.ayanamsa,
             cfg.node,
             cfg.ayanamsa_includes_nutation,

@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from fractions import Fraction
+from typing import Literal
 
 from parashar.astrocore.positions import normalize
 from parashar.contracts.zodiac import (
@@ -44,6 +45,7 @@ class DashaResult:
     balance_years: Fraction
     year_days: Fraction
     maha: tuple[Period, ...]
+    balance_mode: str = "ANGULAR"
 
 
 def _years_to_seconds(years: Fraction, year_days: Fraction) -> Fraction:
@@ -67,17 +69,35 @@ def _children(parent: Period, level: int, max_level: int) -> tuple[Period, ...]:
     return tuple(out)
 
 
+DashaBalanceMode = Literal["ANGULAR", "BHAYAT_BHABHOG"]
+
+
 def build_dasha(
     moon_longitude: float,
     year_days: Fraction = YEAR_DAYS_365_25,
     levels: int = 3,
+    *,
+    balance_mode: DashaBalanceMode = "ANGULAR",
+    bhayat_seconds: float | None = None,
+    bhabhog_seconds: float | None = None,
 ) -> DashaResult:
     """One 120-year cycle starting with the Mahadasha running at birth (full length)."""
     if not 1 <= levels <= 3:
         raise ValueError("levels must be 1..3 (levels 4-5 are phase 2, FR-410)")
     lon = normalize(moon_longitude)
     nak_idx = int(lon // NAKSHATRA_SPAN)
-    elapsed_fraction = (lon - nak_idx * NAKSHATRA_SPAN) / NAKSHATRA_SPAN
+    if (
+        balance_mode == "BHAYAT_BHABHOG"
+        and bhayat_seconds is not None
+        and bhabhog_seconds is not None
+        and bhabhog_seconds > 0
+    ):
+        clamped = max(0.0, min(float(bhayat_seconds), float(bhabhog_seconds)))
+        elapsed_fraction = Fraction(round(clamped * 100), round(float(bhabhog_seconds) * 100))
+        used_mode = "BHAYAT_BHABHOG"
+    else:
+        elapsed_fraction = (lon - nak_idx * NAKSHATRA_SPAN) / NAKSHATRA_SPAN
+        used_mode = "ANGULAR"
     birth_lord = DASHA_ORDER[nak_idx % 9]
     first_years = Fraction(DASHA_YEARS[birth_lord])
     balance_years = first_years * (1 - elapsed_fraction)
@@ -93,7 +113,7 @@ def build_dasha(
             p = Period(1, (lord,), p.start, p.end, _children(p, 2, levels))
         mahas.append(p)
         cursor += length
-    return DashaResult(birth_lord, balance_years, year_days, tuple(mahas))
+    return DashaResult(birth_lord, balance_years, year_days, tuple(mahas), used_mode)
 
 
 def to_datetime(birth_utc: datetime, seconds: Fraction) -> datetime:

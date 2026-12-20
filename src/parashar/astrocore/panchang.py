@@ -27,6 +27,28 @@ _STEP = 1.0 / 24.0  # 1 hour: shortest running element (Karana about 9.5 h) is f
 _TOL = 0.01 / 86400.0
 
 
+def seconds_to_gpv(seconds: float, ahoratra_seconds: float = 86400.0) -> dict[str, Any]:
+    """Convert elapsed/remaining seconds to traditional Ghati-Pala-Vighati (60 Ghatis/day).
+
+    Standard convention: 1 solar day (86400 s) = 60 Ghatis, 1 Ghati = 60 Palas (24 s),
+    1 Pala = 60 Vighatis/Vipalas (0.4 s). Rounds to nearest Vighati with carry.
+    """
+    sec = max(0.0, float(seconds))
+    day_sec = ahoratra_seconds if ahoratra_seconds > 0 else 86400.0
+    total_ghatis = (sec / day_sec) * 60.0
+    total_vighatis = round(total_ghatis * 3600.0)
+    total_palas, vighati = divmod(total_vighatis, 60)
+    ghati, pala = divmod(total_palas, 60)
+    return {
+        "ghati": int(ghati),
+        "pala": int(pala),
+        "vighati": int(vighati),
+        "total_ghatis": round(total_ghatis, 4),
+        "formatted": f"{int(ghati):02d}:{int(pala):02d}:{int(vighati):02d}",
+        "seconds": round(sec, 2),
+    }
+
+
 def tithi_number(moon: float, sun: float) -> int:
     return int(((Fraction(moon) - Fraction(sun)) % 360) // TITHI_SPAN) + 1
 
@@ -66,14 +88,34 @@ class Element:
     name_hi: str
     start_jd: float
     end_jd: float
+    birth_jd: float | None = None
 
     def as_dict(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "number": self.number,
             "name": {"en": self.name_en, "hi": self.name_hi},
             "start_utc": jd_to_utc(self.start_jd).isoformat(timespec="seconds"),
             "end_utc": jd_to_utc(self.end_jd).isoformat(timespec="seconds"),
         }
+        if self.birth_jd is not None:
+            total_s = max(0.0, (self.end_jd - self.start_jd) * 86400.0)
+            elapsed_s = max(0.0, min(total_s, (self.birth_jd - self.start_jd) * 86400.0))
+            remaining_s = max(0.0, total_s - elapsed_s)
+            el_pct = round((elapsed_s / total_s) * 100.0, 2) if total_s > 0 else 0.0
+            rem_pct = round(100.0 - el_pct, 2)
+            out.update(
+                {
+                    "total_seconds": round(total_s, 2),
+                    "elapsed_seconds": round(elapsed_s, 2),
+                    "remaining_seconds": round(remaining_s, 2),
+                    "elapsed_pct": el_pct,
+                    "remaining_pct": rem_pct,
+                    "total_gpv": seconds_to_gpv(total_s),
+                    "elapsed_gpv": seconds_to_gpv(elapsed_s),
+                    "remaining_gpv": seconds_to_gpv(remaining_s),
+                }
+            )
+        return out
 
 
 def _wrap(x: float) -> float:
@@ -183,15 +225,37 @@ def compute_panchang(
             if kind == "set"
         ]
         sunset = jd_to_utc(min(later)).isoformat(timespec="seconds") if later else None
+
+    bhabhog_s = max(0.0, (n_e - n_s) * 86400.0)
+    bhayat_s = max(0.0, min(bhabhog_s, (jd_ut - n_s) * 86400.0))
+    bhogya_s = max(0.0, bhabhog_s - bhayat_s)
+    ishta_kala: dict[str, Any]
+    if prior:
+        ishta_s = max(0.0, (jd_ut - max(prior)) * 86400.0)
+        ishta_kala = {
+            **seconds_to_gpv(ishta_s),
+            "status": "OK",
+            "sunrise_utc": vara["sunrise_utc"],
+        }
+    else:
+        ishta_kala = {"status": "NOT_DEFINED", "reason": "SUNRISE_UNDEFINED"}
+
     return {
         "vara": vara,
         "sunset_utc": sunset,
-        "tithi": {**Element(t_n, t_en, t_hi, t_s, t_e).as_dict(), "paksha": PAKSHA[paksha][0]},
+        "ishta_kala": ishta_kala,
+        "bhayat": seconds_to_gpv(bhayat_s),
+        "bhabhog": seconds_to_gpv(bhabhog_s),
+        "bhogya": seconds_to_gpv(bhogya_s),
+        "tithi": {
+            **Element(t_n, t_en, t_hi, t_s, t_e, jd_ut).as_dict(),
+            "paksha": PAKSHA[paksha][0],
+        },
         "nakshatra": Element(
-            n_n, NAKSHATRAS[n_n - 1][0], NAKSHATRAS[n_n - 1][1], n_s, n_e
+            n_n, NAKSHATRAS[n_n - 1][0], NAKSHATRAS[n_n - 1][1], n_s, n_e, jd_ut
         ).as_dict(),
-        "yoga": Element(y_n, *YOGA_NAMES[y_n - 1], y_s, y_e).as_dict(),
-        "karana": Element(k_i + 1, k_en, k_hi, k_s, k_e).as_dict(),
+        "yoga": Element(y_n, *YOGA_NAMES[y_n - 1], y_s, y_e, jd_ut).as_dict(),
+        "karana": Element(k_i + 1, k_en, k_hi, k_s, k_e, jd_ut).as_dict(),
     }
 
 

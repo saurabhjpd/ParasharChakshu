@@ -1752,8 +1752,23 @@ function renderAnalysis() {
     `<div class="table-wrap"><table><thead><tr><th>House</th><th>Sign</th><th>Lord</th><th>Occupants</th></tr></thead><tbody>${bhavaRows}</tbody></table></div>`;
 
   const pan = DATA.panchang, av = DATA.avakhada;
+  const ikTxt = pan.ishta_kala && pan.ishta_kala.status === "OK" ? pan.ishta_kala.formatted : (pan.ishta_kala?.reason || "—");
+  const bhayatTxt = pan.bhayat ? pan.bhayat.formatted : "—";
+  const bhabhogTxt = pan.bhabhog ? pan.bhabhog.formatted : "—";
+  const bhogyaTxt = pan.bhogya ? pan.bhogya.formatted : "—";
+  const nakEl = pan.nakshatra?.elapsed_gpv?.formatted || "—";
+  const nakRem = pan.nakshatra?.remaining_gpv?.formatted || "—";
+  const nakPct = pan.nakshatra?.elapsed_pct ?? "—";
+  const titEl = pan.tithi?.elapsed_gpv?.formatted || "—";
+  const titRem = pan.tithi?.remaining_gpv?.formatted || "—";
+  const titPct = pan.tithi?.elapsed_pct ?? "—";
   document.getElementById("sub-analysis-panchang").innerHTML =
     `<div class="rule-card"><b>Vara:</b> ${esc(pan.vara.name[LANG])} · <b>Tithi:</b> ${esc(pan.tithi.name[LANG])} · <b>Nakshatra:</b> ${esc(pan.nakshatra.name[LANG])} · <b>Yoga:</b> ${esc(pan.yoga.name[LANG])} · <b>Karana:</b> ${esc(pan.karana.name[LANG])} · <b>Naam Akshar:</b> ${esc(DATA.naam_akshar[LANG])}</div>` +
+    `<div class="table-wrap" style="margin-bottom:12px;"><table><tbody>` +
+    `<tr><th>${LANG === "hi" ? "इष्टकाल (घटी:पल:विघटी)" : "Ishta Kala (G:P:V)"}</th><td><code>${fmtDigits(ikTxt)}</code></td><th>${LANG === "hi" ? "भयात् (घटी:पल:विघटी)" : "Bhayat (G:P:V)"}</th><td><code>${fmtDigits(bhayatTxt)}</code></td></tr>` +
+    `<tr><th>${LANG === "hi" ? "भभोग (घटी:पल:विघटी)" : "Bhabhog (G:P:V)"}</th><td><code>${fmtDigits(bhabhogTxt)}</code></td><th>${LANG === "hi" ? "भोग्य (घटी:पल:विघटी)" : "Bhogya (G:P:V)"}</th><td><code>${fmtDigits(bhogyaTxt)}</code></td></tr>` +
+    `<tr><th>${LANG === "hi" ? "नक्षत्र भुक्त / शेष" : "Nakshatra Elapsed / Rem."}</th><td>${fmtDigits(nakEl)} (${fmtDigits(nakPct)}%) / ${fmtDigits(nakRem)}</td><th>${LANG === "hi" ? "तिथि भुक्त / शेष" : "Tithi Elapsed / Rem."}</th><td>${fmtDigits(titEl)} (${fmtDigits(titPct)}%) / ${fmtDigits(titRem)}</td></tr>` +
+    `</tbody></table></div>` +
     `<div class="table-wrap"><table><tbody>` +
     `<tr><th>Rashi</th><td>${esc(av.rashi[LANG])}</td><th>Lord</th><td>${esc(av.rashi_lord[LANG])}</td></tr>` +
     `<tr><th>Varna</th><td>${esc(av.varna[LANG])}</td><th>Vashya</th><td>${esc(av.vashya[LANG])}</td></tr>` +
