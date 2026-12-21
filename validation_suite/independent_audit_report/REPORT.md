@@ -1,7 +1,10 @@
 # Independent Accuracy Validation Report — ParasharChakshu
 
-- **Generated (UTC):** `2026-12-21T15:16:38.173693+00:00`
-- **Engine Git SHA:** `bf119f4`
+- **Generated (UTC):** `2026-12-21T15:39:56.826417+00:00`
+- **Engine Git SHA:** `f94e916127b789b6e9a34b4126979fcd1a718d18`
+- **Container Source SHA:** `f94e916127b789b6e9a34b4126979fcd1a718d18`
+- **Container Image ID:** `sha256:76613c37af1c95104cb14c3ce26eb3a91ecdf7f5aad87e159c8077d41a825942`
+- **Dataset SHA-256:** `subjects=f32b4f247e488ba0...`, `events=680c998120772882...`
 - **Subjects Tested:** `36` (Rodden AA primary seed; holdout: **`25.0%`**)
 - **Documented Events:** `156`
 - **Reproducibility (identical SHA-256 on repeat call):** **`36/36`**
@@ -95,26 +98,26 @@
 
 - **Total events evaluated:** `156` (mapped: `141`, unmapped excluded: `15`)
 - **Hit threshold score:** `>= 60.0`
-- **Pooled (diagnostic only):** hit rate **`0.6879`** vs control **`0.6454`** (lift `0.0425`, mean score `62.3` vs `62.31`, mean lift `-0.01`)
+- **Pooled (diagnostic only):** hit rate **`0.6312`** vs control **`0.5887`** (lift `0.0425`, mean score `61.38` vs `61.38`, mean lift `0.0`)
 - **Honesty note:** Calibration and holdout splits are reported separately (never tune on holdout). Comparison dates are UNVERIFIED_NEGATIVE (not proven event-free) with same-year/near-event and cross-event overlaps excluded.
 
 ### Split-Isolated Results (Never Tune on Holdout; 5,000-Resample Subject-Clustered Bootstrap)
 
 | Split | Subjs | Events | Pairs M1/M2 | Hit (>=60) | Ctrl Hit | Lift | EW Pct M1/M2 | Macro Pct M1/M2 | AUC M1 (95% CI) | AUC M2 Timing (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `calibration` | 27 | 108 | 108/108 | 0.7037 | 0.7037 | -0.25 | 47.1/48.75 | 46.59/48.25 | 0.5044 (0.4801–0.5318) | 0.5207 (0.4523–0.58) |
-| `holdout` | 9 | 33 | 33/33 | 0.6364 | 0.4545 | 0.79 | 61.8/69.96 | 59.51/66.92 | 0.579 (0.5434–0.6606) | 0.7126 (0.6088–0.8144) |
+| `calibration` | 27 | 108 | 108/108 | 0.6481 | 0.6296 | -0.24 | 47.23/48.75 | 46.46/48.25 | 0.5024 (0.4778–0.5299) | 0.5207 (0.4523–0.58) |
+| `holdout` | 9 | 33 | 33/33 | 0.5758 | 0.4545 | 0.81 | 62.09/69.96 | 59.89/66.92 | 0.5817 (0.5427–0.6713) | 0.7126 (0.6088–0.8144) |
 
 ### Domain-Wise Breakdown (Pooled Diagnostic)
 
 | Domain | Events | Strict Matches | Recall | Control Hit Rate | Mean Event | Mean Control |
 |---|---:|---:|---:|---:|---:|---:|
-| `achievement` | 27 | 21 | 0.7778 | 0.6667 | 63.56 | 63.82 |
-| `career` | 21 | 13 | 0.619 | 0.7143 | 61.05 | 61.74 |
-| `family` | 12 | 8 | 0.6667 | 0.5833 | 62.0 | 61.25 |
-| `health` | 6 | 5 | 0.8333 | 0.8333 | 64.17 | 63.5 |
-| `marriage` | 50 | 31 | 0.62 | 0.62 | 61.7 | 61.62 |
-| `public_life` | 25 | 19 | 0.76 | 0.6 | 62.92 | 62.75 |
+| `achievement` | 27 | 18 | 0.6667 | 0.5926 | 62.0 | 62.2 |
+| `career` | 21 | 11 | 0.5238 | 0.5238 | 59.81 | 60.45 |
+| `family` | 12 | 7 | 0.5833 | 0.5 | 61.5 | 60.66 |
+| `health` | 6 | 5 | 0.8333 | 0.8333 | 64.0 | 63.3 |
+| `marriage` | 50 | 29 | 0.58 | 0.6 | 61.16 | 61.1 |
+| `public_life` | 25 | 19 | 0.76 | 0.6 | 61.8 | 61.71 |
 
 ## 4. Acceptance Criteria Status (Honest)
 
