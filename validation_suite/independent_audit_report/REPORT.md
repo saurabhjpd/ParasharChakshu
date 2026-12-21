@@ -1,7 +1,7 @@
 # Independent Accuracy Validation Report — ParasharChakshu
 
-- **Generated (UTC):** `2026-12-20T14:45:07.672877+00:00`
-- **Engine Git SHA:** `05df3a0`
+- **Generated (UTC):** `2026-12-21T14:52:07.543603+00:00`
+- **Engine Git SHA:** `d9973f0`
 - **Subjects Tested:** `36` (Rodden AA primary seed; holdout: **`25.0%`**)
 - **Documented Events:** `156`
 - **Reproducibility (identical SHA-256 on repeat call):** **`36/36`**
@@ -93,19 +93,28 @@
 
 ## 3. Blind Prediction Evaluation & Baseline Comparison
 
-- **Total events evaluated:** `156`
-- **Strict dated domain matches:** `119` (**Recall: `0.844`**)
-- **Random 15%-window baseline recall:** `0.8865`
-- **Honesty note:** Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<event_date>. Always read hit_rate alongside control_baseline_hit_rate (lift measures true timing signal vs base rate).
+- **Total events evaluated:** `156` (mapped: `141`, unmapped excluded: `15`)
+- **Hit threshold score:** `>= 60.0`
+- **Pooled (diagnostic only):** hit rate **`0.8085`** vs control **`0.8014`** (lift `0.0071`, mean score `65.36` vs `65.34`, mean lift `0.02`)
+- **Honesty note:** Calibration and holdout splits are reported separately above (never tune on holdout). Always compare hit_rate against control_baseline_hit_rate.
 
-| Domain | Events | Strict Matches | Recall | Random Baseline Hits |
-|---|---:|---:|---:|---:|
-| `achievement` | 27 | 24 | 0.8889 | 27 |
-| `career` | 21 | 18 | 0.8571 | 19 |
-| `family` | 12 | 10 | 0.8333 | 11 |
-| `health` | 6 | 5 | 0.8333 | 5 |
-| `marriage` | 50 | 41 | 0.82 | 42 |
-| `public_life` | 25 | 21 | 0.84 | 21 |
+### Split-Isolated Results (Never Tune on Holdout)
+
+| Split | Events | Hit Rate (>=60) | Ctrl Hit | Mean Event | Mean Ctrl | Score Lift | Pct Rank M1 | Pct Rank M2 (Timing) | AUC M1 (95% CI) | AUC M2 Timing (95% CI) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| `calibration` | 108 | 0.8056 | 0.8333 | 65.66 | 65.88 | -0.22 | 47.96 | 46.92 | 0.4938 (0.4712–0.5187) | 0.4875 (0.4321–0.5436) |
+| `holdout` | 33 | 0.8182 | 0.697 | 64.39 | 63.6 | 0.79 | 62.46 | 64.06 | 0.5767 (0.5396–0.6907) | 0.674 (0.5605–0.7781) |
+
+### Domain-Wise Breakdown (Pooled Diagnostic)
+
+| Domain | Events | Strict Matches | Recall | Control Hit Rate | Mean Event | Mean Control |
+|---|---:|---:|---:|---:|---:|---:|
+| `achievement` | 27 | 24 | 0.8889 | 0.8889 | 66.26 | 66.41 |
+| `career` | 21 | 16 | 0.7619 | 0.7619 | 63.33 | 64.04 |
+| `family` | 12 | 9 | 0.75 | 0.8333 | 65.58 | 64.92 |
+| `health` | 6 | 5 | 0.8333 | 0.8333 | 67.17 | 66.39 |
+| `marriage` | 50 | 40 | 0.8 | 0.78 | 65.32 | 65.23 |
+| `public_life` | 25 | 20 | 0.8 | 0.76 | 65.64 | 65.47 |
 
 ## 4. Acceptance Criteria Status (Honest)
 
@@ -122,6 +131,6 @@
 | 9 | `reproducible_test_cases_for_failures` | **`PASS_RE_RUNNABLE_SUITE`** |
 
 ## 5. Limitations & Next Steps
-- Dataset currently has **4/100** required verified subjects and **30/500** required documented events.
-- Expand `reference_birth_dataset/subjects.json` and `documented_life_events/events.json` progressively (keeping ≥20% untouched holdout).
-- Add an explicit dated historical event-window prediction endpoint so Precision, Recall, and F1 can be rigorously scored without hindsight.
+- Dataset currently has **36/100** required verified subjects and **156/500** required documented events.
+- Expand `reference_birth_dataset/subjects.json` and `documented_life_events/events.json` progressively (keeping >=20% untouched holdout).
+- Add within-subject percentile rank, age-matched controls, and subject-clustered bootstrap ROC-AUC before promoting any timing rule weights.

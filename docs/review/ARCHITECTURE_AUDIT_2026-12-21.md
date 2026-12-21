@@ -13,11 +13,11 @@
 | Chara Dasha fallback | `chara_dasha()` generated 1 cycle and lookup silently fell back to `chara[0]` if out of range. | **P0** | Done (Phase 1) |
 | Holdout isolation | `validation_suite/run_validation.py` defined `calibration` (27) and `holdout` (9) but pooled them together when reporting performance. Year-only events used `T12:00:00Z` on Jan 1. | **P0** | Done (Phase 1) |
 | Match-All 8,082 rules | **REJECTED.** Unique ID != unique astrological principle. 60% of bundle is legacy prose, 1,826 connective rules are `GENERATED_UNCITED`, 819 BPHS wave rules are prose-only. Double-counting, correlation bias, and source-volume bias would corrupt scoring. | **Decision** | Accepted |
-| Natal vs Timing formula | `S = N * (0.75 + 0.25 * T)` compresses timing into `[0.75N, 1.00N]`, explaining why mean event (`66.41`) ≈ mean control (`66.50`). Global `yoga_bonus` lifts every domain. `_lord_rel()` measures relevance, not support vs caution. | **P1** | Phase 2 |
-| Tier-A gate mismatch | `schema.apply_tier_gate()` vs `bphs_gate.py` (0/268 compliant with strict `chapter:verse` + `sme_reviewed=true`). Must unify before using tier as numerical weight. | **P1** | Phase 2 |
-| `evaluate_synthesis_rules` | Runs without birth-time confidence map (`STABLE` default). | **P1** | Phase 2 |
-| Benchmark metrics | Add within-subject percentile rank, age-matched comparisons, subject-clustered bootstrap ROC-AUC, and ablation `M0..M4`. | **P1** | Phase 1–2 |
-| Evidence → Narrative | Connect validated, deduplicated, confidence-qualified evidence to `yearly_narrative.py`. | **P2** | Phase 3 |
+| Natal vs Timing formula | `S = N * (0.75 + 0.25 * T)` compresses timing into `[0.75N, 1.00N]`, explaining why mean event (`66.41`) ≈ mean control (`66.50`). Global `yoga_bonus` lifts every domain. `_lord_rel()` measures relevance, not support vs caution. | **P1** | Done (Phase 2) |
+| Tier-A gate mismatch | `schema.apply_tier_gate()` vs `bphs_gate.py` (0/268 compliant with strict `chapter:verse` + `sme_reviewed=true`). Must unify before using tier as numerical weight. | **P1** | Done (Phase 2) |
+| `evaluate_synthesis_rules` | Runs without birth-time confidence map (`STABLE` default). | **P1** | Done (Phase 2) |
+| Benchmark metrics | Add within-subject percentile rank, age-matched comparisons, subject-clustered bootstrap ROC-AUC, and ablation `M0..M4`. | **P1** | Done (Phase 2) |
+| Evidence → Narrative | Connect validated, deduplicated, confidence-qualified evidence to `yearly_narrative.py`. | **P2** | Done (Phase 3) |
 
 ## Phased Implementation Plan
 

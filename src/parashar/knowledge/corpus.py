@@ -447,11 +447,35 @@ def _evaluate_rule_list(
 
 def evaluate_synthesis_rules(
     normalized_facts: dict[str, Any],
+    *,
+    confidence_map: dict[str, float] | None = None,
     registry: FactRegistry = DEFAULT_REGISTRY,
 ) -> list[dict[str, Any]]:
-    """Evaluate synthesis rules against normalized facts and attach evidence traces."""
+    """Evaluate synthesis rules with birth-time confidence gating and evidence traces."""
+    from parashar.knowledge.ranker import rank_statements
+
     rules, _ = load_synthesis_corpus(registry)
-    return _evaluate_rule_list(rules, normalized_facts, registry)
+    raw = _evaluate_rule_list(rules, normalized_facts, registry)
+    if confidence_map is None:
+        conf: dict[str, float] = {}
+        for ck in (
+            "confidence.lagna",
+            "confidence.bhava_chalit",
+            "confidence.d9",
+            "confidence.d10",
+            "confidence.d60",
+        ):
+            if ck in normalized_facts:
+                conf[ck] = float(normalized_facts[ck])
+        confidence_map = conf
+    if not confidence_map:
+        return raw
+    return rank_statements(
+        raw,
+        confidence_map=confidence_map,
+        limit=len(raw) or 1,
+        max_per_domain=max(10, len(raw)),
+    )
 
 
 def evaluate_knowledge_bank(

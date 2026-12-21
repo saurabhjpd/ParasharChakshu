@@ -133,6 +133,8 @@ class Rule:
     evidence_families: tuple[str, ...] = ()
     tier_declared: str = ""  # tier as written in the JSON (set by apply_tier_gate)
     tier_demotion_reason: str = ""  # non-empty when the Tier-A gate demoted the rule
+    sme_reviewed: bool = False  # explicit SME approval required by strict Tier-A gate
+    review_status: str = ""  # e.g. SME_APPROVED | PENDING_SME
 
     @property
     def school(self) -> str:
@@ -243,6 +245,8 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
         rule_role=rrole,
         conflict_resolution=str(data.get("conflict_resolution", "RESOLVE")),
         evidence_families=tuple(str(x) for x in data.get("evidence_families", ())),
+        sme_reviewed=bool(data.get("sme_reviewed", False)),
+        review_status=str(data.get("review_status", prov.get("review_status", ""))).strip(),
     )
 
 
@@ -256,6 +260,8 @@ _VERSE_RE = re.compile(
 )
 _DOTTED_RE = re.compile(r"(?<![\d.])\d{1,3}\.\d{1,3}(?:\.\d{1,3})?(?![\d.])")
 TIER_DEMOTION_NO_VERSE = "TIER_A_REQUIRES_VERSE_LOCATOR"
+TIER_DEMOTION_NO_SME = "TIER_A_REQUIRES_SME_REVIEW"
+_SME_APPROVED_STATUSES = frozenset({"SME_APPROVED", "APPROVED", "REVIEWED"})
 
 
 def has_verse_locator(reference: str) -> bool:
@@ -266,28 +272,51 @@ def has_verse_locator(reference: str) -> bool:
     return bool(_CHAPTER_RE.search(ref) and _VERSE_RE.search(ref))
 
 
-def apply_tier_gate(rules: list[Rule]) -> list[Rule]:
-    """Demote Tier-A rules without a verse-level locator to Tier B and record why.
+def is_rule_sme_approved(rule: Rule) -> bool:
+    """True iff the rule carries an explicit SME review approval flag."""
+    if rule.sme_reviewed:
+        return True
+    if rule.review_status.upper() in _SME_APPROVED_STATUSES:
+        return True
+    return str(rule.provenance.get("sme_reviewed", "")).lower() == "true"
+
+
+def apply_tier_gate(rules: list[Rule], *, require_sme: bool = False) -> list[Rule]:
+    """Demote Tier-A rules without a verse locator (and optionally SME approval) to Tier B.
 
     JSON is not rewritten; the declared tier and the reason travel on the Rule.
+    Passing ``require_sme=True`` aligns this gate with ``bphs_gate.validate_tier_a_promotion``.
     """
     out: list[Rule] = []
     for r in rules:
-        if r.tier == "A" and not has_verse_locator(r.provenance.get("reference", "")):
-            out.append(
-                replace(
-                    r,
-                    tier="B",
-                    tier_declared="A",
-                    tier_demotion_reason=(
-                        f"{TIER_DEMOTION_NO_VERSE}: reference "
-                        f"{r.provenance.get('reference', '')!r} has no chapter+verse locator"
-                    ),
+        if r.tier == "A":
+            reasons: list[str] = []
+            if not has_verse_locator(r.provenance.get("reference", "")):
+                reasons.append(
+                    f"{TIER_DEMOTION_NO_VERSE}: reference "
+                    f"{r.provenance.get('reference', '')!r} has no chapter+verse locator"
                 )
-            )
-        else:
-            out.append(replace(r, tier_declared=r.tier))
+            if require_sme and not is_rule_sme_approved(r):
+                reasons.append(f"{TIER_DEMOTION_NO_SME}: rule is not marked sme_reviewed=true")
+            if reasons:
+                out.append(
+                    replace(
+                        r,
+                        tier="B",
+                        tier_declared="A",
+                        tier_demotion_reason="; ".join(reasons),
+                    )
+                )
+                continue
+        out.append(replace(r, tier_declared=r.tier))
     return out
+
+
+def is_scoring_eligible(rule: Rule) -> bool:
+    """Strict eligibility check for numerical scoring (matches bphs_gate policy)."""
+    if rule.tier != "A":
+        return False
+    return has_verse_locator(rule.provenance.get("reference", "")) and is_rule_sme_approved(rule)
 
 
 def tier_demotions(rules: list[Rule]) -> list[dict[str, str]]:

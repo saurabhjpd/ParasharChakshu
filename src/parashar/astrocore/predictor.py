@@ -255,6 +255,9 @@ def predict_comprehensive(
             active_yogini_lord=active_yogini_lord,
             active_chara_sign=active_chara_sign,
             relevant_planets=list(vec["relevant_planets"]),
+            fn=fn,
+            combust_map=combust_map,
+            nb_map=nb_map,
         )
         t_act = compute_transit_activation(
             houses=houses,
@@ -268,6 +271,13 @@ def predict_comprehensive(
             ),
             3,
         )
+        # Standalone timing score (0..100) — completely free of static natal compression.
+        timing_activation_score = round(
+            100.0
+            * clip(0.65 * activation_score + 0.35 * ((float(d_act["net_polarity"]) + 1.0) / 2.0)),
+            1,
+        )
+        natal_score = round(float(vec["natal_index"]))
         effective_index = round(float(vec["natal_index"]) * (0.75 + 0.25 * activation_score), 1)
         score = max(10, min(98, round(effective_index)))
 
@@ -312,6 +322,12 @@ def predict_comprehensive(
                 "domain": key,
                 "title": {"en": en_name, "hi": hi_name},
                 "score": score,
+                "natal_score": natal_score,
+                "timing_activation_score": timing_activation_score,
+                "support_evidence": d_act["support_evidence"],
+                "caution_evidence": d_act["caution_evidence"],
+                "cancellation_evidence": d_act["cancellation_evidence"],
+                "timing_polarity": d_act["polarity"],
                 "natal_promise_score": vec["natal_promise_score"],
                 "delivery_capacity_score": vec["delivery_capacity_score"],
                 "affliction_load": vec["affliction_load"],

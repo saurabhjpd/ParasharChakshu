@@ -244,6 +244,7 @@ def build_yearly_narrative(
     prev_entry: dict[str, Any] | None = None,
     asc_sign: int = 1,
     planet_map: dict[str, dict[str, Any]] | None = None,
+    evidence_summary: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Compose a dynamic, chart-specific ~150–210 word reading & targeted remedies."""
     yr = int(entry["year"])
@@ -386,15 +387,34 @@ def build_yearly_narrative(
         f"क्या करें: {sols_hi[0]} {sols_hi[1]}"
     ).strip()
 
-    return {
+    if evidence_summary:
+        sup_list = [str(x) for x in evidence_summary.get("supporting_domains", ())]
+        cau_list = [str(x) for x in evidence_summary.get("caution_domains", ())]
+        if sup_list or cau_list:
+            ev_en_parts: list[str] = []
+            ev_hi_parts: list[str] = []
+            if sup_list:
+                ev_en_parts.append(f"strongest timing support in {', '.join(sup_list)}")
+                ev_hi_parts.append(f"सबसे प्रबल समय समर्थन: {', '.join(sup_list)}")
+            if cau_list:
+                ev_en_parts.append(f"extra patience advised for {', '.join(cau_list)}")
+                ev_hi_parts.append(f"अतिरिक्त धैर्य अपेक्षित: {', '.join(cau_list)}")
+            en_text = f"{en_text}\n\nEvidence balance: {'; '.join(ev_en_parts)}."
+            hi_text = f"{hi_text}\n\nसाक्ष्य संतुलन: {'; '.join(ev_hi_parts)}।"
+
+    result: dict[str, Any] = {
         "phase": phase,
         "double_transit_houses": top_dt,
         "md_ad_axis": axis_num,
+        "snapshot_type": "MIDPOINT_JULY_1",
         "narrative": {"en": en_text, "hi": hi_text},
         "solutions": {"en": sols_en, "hi": sols_hi},
         "word_count_en": len(en_text.split()),
         "word_count_hi": len(hi_text.split()),
     }
+    if evidence_summary:
+        result["evidence_trace"] = evidence_summary
+    return result
 
 
 def enrich_yearly_outlook_with_narratives(
@@ -403,13 +423,23 @@ def enrich_yearly_outlook_with_narratives(
     current_year: int,
     asc_sign: int = 1,
     planets: list[dict[str, Any]] | None = None,
+    current_year_evidence: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Attach dynamic, calculation-specific EN/HI readings & targeted solutions to every year."""
+    """Attach dynamic, calculation-specific EN/HI readings & targeted solutions to every year.
+
+    ``current_year_evidence`` is attached only to ``current_year`` so current-date domain
+    polarity and ranked rule IDs never leak onto historical or future annual snapshots.
+    """
     pmap = {str(p["id"]): p for p in (planets or []) if isinstance(p, dict) and "id" in p}
     enriched: list[dict[str, Any]] = []
     prev: dict[str, Any] | None = None
     for entry in yearly_outlook:
         copy = dict(entry)
+        yr_ev = (
+            current_year_evidence
+            if int(entry.get("year", 0)) == current_year and current_year_evidence
+            else None
+        )
         copy.update(
             build_yearly_narrative(
                 entry,
@@ -417,6 +447,7 @@ def enrich_yearly_outlook_with_narratives(
                 prev_entry=prev,
                 asc_sign=asc_sign,
                 planet_map=pmap,
+                evidence_summary=yr_ev,
             )
         )
         enriched.append(copy)

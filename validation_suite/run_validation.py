@@ -19,6 +19,7 @@ import argparse
 import csv
 import hashlib
 import json
+import random
 import subprocess
 import urllib.error
 import urllib.request
@@ -420,13 +421,81 @@ _HIT_SCORE_THRESHOLD = 60.0
 
 def _domain_score_from_predict(
     pred: dict[str, Any], engine_domain: str
-) -> tuple[float | None, float | None]:
+) -> tuple[float | None, float | None, float | None, float | None]:
+    """Return (score[M1], activation_score, timing_activation_score[M2], natal_score[M0])."""
     for d in pred.get("domains") or []:
         if isinstance(d, dict) and d.get("domain") == engine_domain:
             sc = d.get("score")
             act = d.get("activation_score")
-            return (float(sc) if sc is not None else None, float(act) if act is not None else None)
-    return None, None
+            t_sc = d.get("timing_activation_score")
+            n_sc = d.get("natal_score")
+            return (
+                float(sc) if sc is not None else None,
+                float(act) if act is not None else None,
+                float(t_sc) if t_sc is not None else None,
+                float(n_sc) if n_sc is not None else None,
+            )
+    return None, None, None, None
+
+
+def _percentile_rank(value: float, dist: list[float]) -> float | None:
+    if not dist:
+        return None
+    below = sum(1 for x in dist if x < value)
+    equal = sum(1 for x in dist if x == value)
+    return round(100.0 * (below + 0.5 * equal) / len(dist), 2)
+
+
+def _roc_auc(pos: list[float], neg: list[float]) -> float | None:
+    if not pos or not neg:
+        return None
+    wins = 0.0
+    total = len(pos) * len(neg)
+    for p in pos:
+        for n in neg:
+            if p > n:
+                wins += 1.0
+            elif p == n:
+                wins += 0.5
+    return round(wins / total, 4)
+
+
+def _clustered_bootstrap_auc(
+    rows: list[dict[str, Any]],
+    score_key: str,
+    ctrl_key: str,
+    *,
+    n_boot: int = 500,
+    seed: int = 42,
+) -> dict[str, float | None]:
+    """Compute ROC-AUC with subject-clustered bootstrap 95% CI (resamples subjects, not events)."""
+    by_sid: dict[str, list[dict[str, Any]]] = {}
+    for r in rows:
+        if r.get(score_key) is not None and r.get(ctrl_key) is not None:
+            by_sid.setdefault(str(r["subject_id"]), []).append(r)
+    sids = sorted(by_sid.keys())
+    if not sids:
+        return {"auc": None, "ci_low": None, "ci_high": None}
+    pos_all = [float(r[score_key]) for s in sids for r in by_sid[s]]
+    neg_all = [float(r[ctrl_key]) for s in sids for r in by_sid[s]]
+    point = _roc_auc(pos_all, neg_all)
+    if len(sids) < 2:
+        return {"auc": point, "ci_low": None, "ci_high": None}
+    rng = random.Random(seed)
+    boots: list[float] = []
+    for _ in range(n_boot):
+        picked = rng.choices(sids, k=len(sids))
+        p_b = [float(r[score_key]) for s in picked for r in by_sid[s]]
+        n_b = [float(r[ctrl_key]) for s in picked for r in by_sid[s]]
+        a = _roc_auc(p_b, n_b)
+        if a is not None:
+            boots.append(a)
+    if not boots:
+        return {"auc": point, "ci_low": None, "ci_high": None}
+    boots.sort()
+    lo = boots[max(0, int(0.025 * len(boots)))]
+    hi = boots[min(len(boots) - 1, int(0.975 * len(boots)))]
+    return {"auc": point, "ci_low": lo, "ci_high": hi}
 
 
 def _step_5_blind_evaluation(
@@ -435,26 +504,32 @@ def _step_5_blind_evaluation(
     frozen: dict[str, dict[str, Any]],
     events: list[dict[str, Any]],
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<date> vs control baseline."""
+    """Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<date> vs matched timeline."""
     subj_map = {s["subject_id"]: s for s in subjects}
     domain_stats: dict[str, dict[str, Any]] = {}
     eval_rows: list[dict[str, Any]] = []
 
-    # Pre-compute 2 deterministic control dates per subject (birth+22y, birth+38y, clipped <= 2025)
-    control_cache: dict[str, list[dict[str, Any]]] = {}
+    # Pre-compute a deterministic life timeline per subject (ages 18..62 step 4, capped <= 2025)
+    # used for within-subject percentile rank AND age-matched comparison windows.
+    timeline_ages = (18, 22, 26, 30, 34, 38, 42, 46, 50, 54, 58, 62)
+    control_cache: dict[str, list[tuple[int, dict[str, Any]]]] = {}
     for s in subjects:
         sid = s["subject_id"]
         if frozen[sid].get("data") is None:
             continue
         birth = _birth_payload(s, dasha_mode="ANGULAR")
         by = int(s["birth_local"][:4])
-        ctrl_preds: list[dict[str, Any]] = []
-        for age in (22, 38):
+        ctrl_preds: list[tuple[int, dict[str, Any]]] = []
+        seen_yrs: set[int] = set()
+        for age in timeline_ages:
             cy = min(2025, by + age)
+            if cy in seen_yrs or cy <= by:
+                continue
+            seen_yrs.add(cy)
             as_of = f"{cy}-06-15T12:00:00Z"
             try:
                 ctrl_preds.append(
-                    _post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth)
+                    (cy, _post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth))
                 )
             except urllib.error.HTTPError:
                 pass
@@ -475,11 +550,19 @@ def _step_5_blind_evaluation(
                 {
                     "event_id": ev["event_id"],
                     "subject_id": sid,
+                    "split": s["split"] if s else None,
                     "domain": dom,
                     "engine_domain": eng_dom or "UNMAPPED",
                     "date": ev["date"],
+                    "precision": str(ev.get("precision") or "day").lower(),
                     "event_score": None,
+                    "natal_score": None,
+                    "timing_score": None,
                     "control_mean_score": None,
+                    "matched_ctrl_score": None,
+                    "matched_ctrl_timing": None,
+                    "pct_rank_m1": None,
+                    "pct_rank_m2": None,
                     "lift": None,
                     "activation_score": None,
                     "hit_ge_60": None,
@@ -498,20 +581,36 @@ def _step_5_blind_evaluation(
             eval_date = f"{ev_date[:7]}-15"
         else:
             eval_date = ev_date
+        ev_yr = int(eval_date[:4])
         as_of = f"{eval_date}T12:00:00Z"
         try:
             pred = _post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth)
-            sc, act = _domain_score_from_predict(pred, eng_dom)
+            sc, act, t_sc, n_sc = _domain_score_from_predict(pred, eng_dom)
         except urllib.error.HTTPError:
-            sc, act = None, None
+            sc, act, t_sc, n_sc = None, None, None, None
 
-        cvals = [
-            cs
-            for cp in control_cache.get(sid, [])
-            for cs, _ in [_domain_score_from_predict(cp, eng_dom)]
-            if cs is not None
-        ]
-        cmean = round(sum(cvals) / len(cvals), 2) if cvals else None
+        timeline = control_cache.get(sid, [])
+        cvals_m1: list[float] = []
+        cvals_m2: list[float] = []
+        nearest_m1: float | None = None
+        nearest_m2: float | None = None
+        nearest_gap = 9999
+        for cy, cp in timeline:
+            c_sc, _, c_t, _ = _domain_score_from_predict(cp, eng_dom)
+            if c_sc is not None:
+                cvals_m1.append(c_sc)
+            if c_t is not None:
+                cvals_m2.append(c_t)
+            gap = abs(cy - ev_yr)
+            # Pick the nearest timeline year at least 2 years away so we don't compare an event to itself.
+            if gap >= 2 and gap < nearest_gap and c_sc is not None:
+                nearest_gap = gap
+                nearest_m1 = c_sc
+                nearest_m2 = c_t
+
+        cmean = round(sum(cvals_m1) / len(cvals_m1), 2) if cvals_m1 else None
+        pct_m1 = _percentile_rank(sc, cvals_m1) if sc is not None else None
+        pct_m2 = _percentile_rank(t_sc, cvals_m2) if t_sc is not None else None
         hit = (sc >= _HIT_SCORE_THRESHOLD) if sc is not None else None
         chit = (cmean >= _HIT_SCORE_THRESHOLD) if cmean is not None else None
         lift = round(sc - cmean, 2) if (sc is not None and cmean is not None) else None
@@ -544,7 +643,13 @@ def _step_5_blind_evaluation(
                 "date": ev_date,
                 "precision": prec,
                 "event_score": sc,
+                "natal_score": n_sc,
+                "timing_score": t_sc,
                 "control_mean_score": cmean,
+                "matched_ctrl_score": nearest_m1,
+                "matched_ctrl_timing": nearest_m2,
+                "pct_rank_m1": pct_m1,
+                "pct_rank_m2": pct_m2,
                 "lift": lift,
                 "activation_score": act,
                 "hit_ge_60": hit,
@@ -572,6 +677,8 @@ def _step_5_blind_evaluation(
         ch = sum(1 for r in sub if r["control_hit_ge_60"])
         es = [float(r["event_score"]) for r in sub]
         cs = [float(r["control_mean_score"]) for r in sub if r["control_mean_score"] is not None]
+        p1 = [float(r["pct_rank_m1"]) for r in sub if r["pct_rank_m1"] is not None]
+        p2 = [float(r["pct_rank_m2"]) for r in sub if r["pct_rank_m2"] is not None]
         me = round(sum(es) / len(es), 2) if es else None
         mc = round(sum(cs) / len(cs), 2) if cs else None
         return {
@@ -583,6 +690,14 @@ def _step_5_blind_evaluation(
             "mean_event_score": me,
             "mean_control_score": mc,
             "mean_score_lift": round(me - mc, 2) if (me is not None and mc is not None) else None,
+            "mean_pct_rank_m1": round(sum(p1) / len(p1), 2) if p1 else None,
+            "mean_pct_rank_m2": round(sum(p2) / len(p2), 2) if p2 else None,
+            "roc_auc_m1_natal_plus_timing": _clustered_bootstrap_auc(
+                sub, "event_score", "matched_ctrl_score"
+            ),
+            "roc_auc_m2_timing_only": _clustered_bootstrap_auc(
+                sub, "timing_score", "matched_ctrl_timing"
+            ),
         }
 
     summary = {
@@ -730,10 +845,10 @@ def _step_6_report(
         "",
         "### Split-Isolated Results (Never Tune on Holdout)",
         "",
-        "| Split | Mapped Events | Hits (>=60) | Hit Rate | Control Hit Rate | Hit Lift | Mean Event | Mean Control | Score Lift |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
-        f"| `calibration` | {cal.get('mapped_events', 0)} | {cal.get('hits_ge_60', 0)} | {cal.get('hit_rate', 0.0)} | {cal.get('control_hit_rate', 0.0)} | {cal.get('hit_rate_lift', 0.0)} | {cal.get('mean_event_score')} | {cal.get('mean_control_score')} | {cal.get('mean_score_lift')} |",
-        f"| `holdout` | {hld.get('mapped_events', 0)} | {hld.get('hits_ge_60', 0)} | {hld.get('hit_rate', 0.0)} | {hld.get('control_hit_rate', 0.0)} | {hld.get('hit_rate_lift', 0.0)} | {hld.get('mean_event_score')} | {hld.get('mean_control_score')} | {hld.get('mean_score_lift')} |",
+        "| Split | Events | Hit Rate (>=60) | Ctrl Hit | Mean Event | Mean Ctrl | Score Lift | Pct Rank M1 | Pct Rank M2 (Timing) | AUC M1 (95% CI) | AUC M2 Timing (95% CI) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
+        f"| `calibration` | {cal.get('mapped_events', 0)} | {cal.get('hit_rate', 0.0)} | {cal.get('control_hit_rate', 0.0)} | {cal.get('mean_event_score')} | {cal.get('mean_control_score')} | {cal.get('mean_score_lift')} | {cal.get('mean_pct_rank_m1')} | {cal.get('mean_pct_rank_m2')} | {(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('auc')} ({(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_low')}–{(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_high')}) | {(cal.get('roc_auc_m2_timing_only') or {}).get('auc')} ({(cal.get('roc_auc_m2_timing_only') or {}).get('ci_low')}–{(cal.get('roc_auc_m2_timing_only') or {}).get('ci_high')}) |",
+        f"| `holdout` | {hld.get('mapped_events', 0)} | {hld.get('hit_rate', 0.0)} | {hld.get('control_hit_rate', 0.0)} | {hld.get('mean_event_score')} | {hld.get('mean_control_score')} | {hld.get('mean_score_lift')} | {hld.get('mean_pct_rank_m1')} | {hld.get('mean_pct_rank_m2')} | {(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('auc')} ({(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_low')}–{(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_high')}) | {(hld.get('roc_auc_m2_timing_only') or {}).get('auc')} ({(hld.get('roc_auc_m2_timing_only') or {}).get('ci_low')}–{(hld.get('roc_auc_m2_timing_only') or {}).get('ci_high')}) |",
         "",
         "### Domain-Wise Breakdown (Pooled Diagnostic)",
         "",

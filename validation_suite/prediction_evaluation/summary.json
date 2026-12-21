@@ -4,16 +4,59 @@
   "mapped_events_scored": 141,
   "unmapped_events_excluded": 15,
   "hit_threshold_score": 60.0,
-  "strict_dated_domain_matches": 119,
-  "missed_events_fn": 22,
-  "recall": 0.844,
-  "control_baseline_hit_rate": 0.8865,
-  "hit_rate_lift": -0.0425,
-  "mean_event_score": 66.41,
-  "mean_control_score": 66.5,
-  "mean_score_lift": -0.09,
+  "calibration_split": {
+    "mapped_events": 108,
+    "hits_ge_60": 87,
+    "hit_rate": 0.8056,
+    "control_hit_rate": 0.8333,
+    "hit_rate_lift": -0.0278,
+    "mean_event_score": 65.66,
+    "mean_control_score": 65.88,
+    "mean_score_lift": -0.22,
+    "mean_pct_rank_m1": 47.96,
+    "mean_pct_rank_m2": 46.92,
+    "roc_auc_m1_natal_plus_timing": {
+      "auc": 0.4938,
+      "ci_low": 0.4712,
+      "ci_high": 0.5187
+    },
+    "roc_auc_m2_timing_only": {
+      "auc": 0.4875,
+      "ci_low": 0.4321,
+      "ci_high": 0.5436
+    }
+  },
+  "holdout_split": {
+    "mapped_events": 33,
+    "hits_ge_60": 27,
+    "hit_rate": 0.8182,
+    "control_hit_rate": 0.697,
+    "hit_rate_lift": 0.1212,
+    "mean_event_score": 64.39,
+    "mean_control_score": 63.6,
+    "mean_score_lift": 0.79,
+    "mean_pct_rank_m1": 62.46,
+    "mean_pct_rank_m2": 64.06,
+    "roc_auc_m1_natal_plus_timing": {
+      "auc": 0.5767,
+      "ci_low": 0.5396,
+      "ci_high": 0.6907
+    },
+    "roc_auc_m2_timing_only": {
+      "auc": 0.674,
+      "ci_low": 0.5605,
+      "ci_high": 0.7781
+    }
+  },
+  "strict_dated_domain_matches": 114,
+  "missed_events_fn": 27,
+  "recall": 0.8085,
+  "control_baseline_hit_rate": 0.8014,
+  "hit_rate_lift": 0.0071,
+  "mean_event_score": 65.36,
+  "mean_control_score": 65.34,
+  "mean_score_lift": 0.02,
   "precision": null,
   "f1": null,
-  "random_baseline_15pct_recall": 0.8865,
-  "note": "Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<event_date>. Always read hit_rate alongside control_baseline_hit_rate (lift measures true timing signal vs base rate)."
+  "note": "Calibration and holdout splits are reported separately above (never tune on holdout). Always compare hit_rate against control_baseline_hit_rate."
 }

@@ -446,7 +446,46 @@ def compute_domain_vectors(
     ]
     karaka_conn = sum(karaka_scores) / len(karaka_scores)
 
-    yoga_bonus = clip(0.40 + 0.15 * min(4, len(yogas)))
+    # Domain-relevant yoga bonus (avoids global yoga count inflating every domain uniformly)
+    domain_yoga_tokens: dict[str, tuple[str, ...]] = {
+        "career": (
+            "RAJA",
+            "AMALA",
+            "HAMSA",
+            "BHADRA",
+            "MALAVYA",
+            "RUCHAKA",
+            "SHASHA",
+            "SUNAPHA",
+            "KAHALA",
+            "KARMA",
+        ),
+        "wealth": (
+            "DHANA",
+            "LAKSHMI",
+            "GAJAKESARI",
+            "BUDHADITYA",
+            "CHANDRA_MANGALA",
+            "VASUMATI",
+            "ADH",
+        ),
+        "relationships": ("MALAVYA", "GAJAKESARI", "HAMSA", "PARIVARTANA", "SHUBHA"),
+        "education": ("BUDHADITYA", "SARASWATI", "BHADRA", "HAMSA", "GAJAKESARI"),
+        "health": ("VIPARITA", "HAMSA", "RUCHAKA", "SHASHA", "HARSHA"),
+    }
+    dom_tokens = domain_yoga_tokens.get(domain_key, ())
+    relevant_yogas = 0
+    for y in yogas:
+        yid = str(y.get("id") or y.get("name") or "").upper()
+        y_planets = {str(p) for p in (y.get("planets") or ())}
+        y_houses = {int(h) for h in (y.get("houses") or ()) if str(h).isdigit()}
+        if (
+            any(tok in yid for tok in dom_tokens)
+            or (y_houses and any(h in houses for h in y_houses))
+            or (y_planets and (lord in y_planets or any(k in y_planets for k in karakas)))
+        ):
+            relevant_yogas += 1
+    yoga_bonus = clip(0.35 + 0.15 * min(4, relevant_yogas))
     jaimini_conn = 0.65 if fn[lord]["role"] in ("YOGAKARAKA", "BENEFIC") else 0.48
     promise = round(
         clip(0.45 * house_structure + 0.20 * karaka_conn + 0.20 * yoga_bonus + 0.15 * jaimini_conn),
@@ -532,40 +571,113 @@ def compute_tri_dasha_activation(
     active_yogini_lord: str,
     active_chara_sign: int,
     relevant_planets: list[str],
+    fn: dict[str, dict[str, Any]] | None = None,
+    combust_map: dict[str, dict[str, Any]] | None = None,
+    nb_map: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Hierarchical Tri-Dasha activation: 0.70 Vimshottari + 0.15 Yogini + 0.15 Chara."""
+    """Hierarchical Tri-Dasha activation with explicit availability and polarity.
+
+    Renormalizes weights over available dasha systems (never treats an out-of-range
+    Yogini/Chara cycle as an unrelated planet with score 0.25) and separates pure
+    relevance from functional support vs caution vs cancellation.
+    """
 
     def _lord_rel(p: str) -> float:
+        if not p:
+            return 0.0
         if p == lord:
             return 1.0
         if p in relevant_planets:
             return 0.75
         return 0.25
 
-    md = _lord_rel(vim_lords[0]) if len(vim_lords) > 0 else 0.25
-    ad = _lord_rel(vim_lords[1]) if len(vim_lords) > 1 else 0.25
-    pd = _lord_rel(vim_lords[2]) if len(vim_lords) > 2 else 0.25
+    def _lord_polarity(p: str) -> tuple[float, float, float]:
+        """Return (support, caution, cancellation) in [0, 1] for an active planet."""
+        if not p or fn is None:
+            return (0.5, 0.2, 0.0)
+        role = str((fn.get(p) or {}).get("role", "NEUTRAL")).upper()
+        if role in ("YOGAKARAKA", "BENEFIC"):
+            sup, cau = 0.85, 0.10
+        elif role == "MALEFIC":
+            sup, cau = 0.20, 0.75
+        else:
+            sup, cau = 0.50, 0.30
+        can = 0.0
+        if combust_map and float((combust_map.get(p) or {}).get("severity", 0.0)) > 0.35:
+            cau = clip(cau + 0.20)
+            sup = clip(sup - 0.15)
+        if nb_map and (nb_map.get(p) or {}).get("is_debilitated"):
+            if (nb_map.get(p) or {}).get("has_neecha_bhanga"):
+                can = 0.55
+            else:
+                cau = clip(cau + 0.25)
+                sup = clip(sup - 0.20)
+        return (round(sup, 3), round(cau, 3), round(can, 3))
+
+    md_p = vim_lords[0] if len(vim_lords) > 0 else ""
+    ad_p = vim_lords[1] if len(vim_lords) > 1 else ""
+    pd_p = vim_lords[2] if len(vim_lords) > 2 else ""
+
+    md = _lord_rel(md_p) if md_p else 0.25
+    ad = _lord_rel(ad_p) if ad_p else 0.25
+    pd = _lord_rel(pd_p) if pd_p else 0.25
     vim_score = round(0.50 * md + 0.30 * ad + 0.20 * pd, 3)
 
-    yog_score = round(_lord_rel(active_yogini_lord), 3)
+    yog_available = bool(active_yogini_lord)
+    yog_score = round(_lord_rel(active_yogini_lord), 3) if yog_available else None
 
     target_sign = (asc_sign + primary_h - 2) % 12 + 1
-    if active_chara_sign == target_sign:
+    chara_available = active_chara_sign > 0
+    if not chara_available:
+        chara_score: float | None = None
+    elif active_chara_sign == target_sign:
         chara_score = 1.0
     elif active_chara_sign in rashi_drishti(target_sign):
         chara_score = 0.75
     else:
         chara_score = 0.25
 
-    weighted = round(0.70 * vim_score + 0.15 * yog_score + 0.15 * chara_score, 3)
-    supportive_count = sum(1 for s in (vim_score, yog_score, chara_score) if s >= 0.60)
+    w_sum = 0.70
+    acc = 0.70 * vim_score
+    avail_scores: list[float] = [vim_score]
+    if yog_score is not None:
+        w_sum += 0.15
+        acc += 0.15 * yog_score
+        avail_scores.append(yog_score)
+    if chara_score is not None:
+        w_sum += 0.15
+        acc += 0.15 * chara_score
+        avail_scores.append(chara_score)
+    weighted = round(acc / w_sum, 3)
+
+    # Polarity aggregated from active Vimshottari MD/AD/PD + Yogini (if available)
+    md_sup, md_cau, md_can = _lord_polarity(md_p)
+    ad_sup, ad_cau, ad_can = _lord_polarity(ad_p)
+    pd_sup, pd_cau, pd_can = _lord_polarity(pd_p)
+    support_evidence = round(clip(0.50 * md_sup + 0.30 * ad_sup + 0.20 * pd_sup), 3)
+    caution_evidence = round(clip(0.50 * md_cau + 0.30 * ad_cau + 0.20 * pd_cau), 3)
+    cancellation_evidence = round(clip(max(md_can, ad_can, pd_can)), 3)
+    effective_caution = clip(caution_evidence * (1.0 - 0.50 * cancellation_evidence))
+    net_polarity = round(support_evidence - effective_caution, 3)
+    polarity_label = (
+        "SUPPORTIVE" if net_polarity >= 0.20 else ("CAUTIOUS" if net_polarity <= -0.15 else "MIXED")
+    )
+
+    supportive_count = sum(1 for s in avail_scores if s >= 0.60)
     conv = "HIGH" if supportive_count >= 2 else ("MODERATE" if supportive_count == 1 else "LOW")
     return {
         "vimshottari": vim_score,
         "yogini": yog_score,
         "chara": chara_score,
+        "yogini_available": yog_available,
+        "chara_available": chara_available,
         "weighted_activation": weighted,
         "convergence": conv,
+        "support_evidence": support_evidence,
+        "caution_evidence": caution_evidence,
+        "cancellation_evidence": cancellation_evidence,
+        "net_polarity": net_polarity,
+        "polarity": polarity_label,
     }
 
 
