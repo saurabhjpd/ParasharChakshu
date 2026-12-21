@@ -325,10 +325,10 @@ def build_yearly_narrative(
     sa_sign = int(entry["sa_sign"])
     ju_h = ((ju_sign - asc_sign) % 12) + 1
     sa_h = ((sa_sign - asc_sign) % 12) + 1
-    ju_bav = int(entry["ju_bav"])
-    sa_bav = int(entry["sa_bav"])
-    sav_ju = int(entry["sav_ju"])
-    sav_sa = int(entry["sav_sa"])
+    ju_bav = int(entry.get("ju_bav", 4))
+    sa_bav = int(entry.get("sa_bav", 4))
+    sav_ju = int(entry.get("ju_sav", entry.get("sav_ju", 28)))
+    sav_sa = int(entry.get("sa_sav", entry.get("sav_sa", 28)))
 
     ju_hits = {(ju_h + off - 1) % 12 + 1 for off in (1, 5, 7, 9)}
     sa_hits = {(sa_h + off - 1) % 12 + 1 for off in (1, 3, 7, 10)}
