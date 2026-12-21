@@ -20,89 +20,161 @@ def _rule(
     reference: str = "Ch. 24, v. 12",
     sme_reviewed: bool = False,
     review_status: str = "",
-    curator: str = "Dr. Sharma (Jyotish SME)",
+    curator: str = "Curation Staff",
     review_date: str = "2026-12-21",
+    sme_reviewer: str = "",
+    sme_qualification: str = "",
+    sme_review_date: str = "",
+    sme_reviewed_version: str = "",
+    rule_version: str = "1",
 ) -> Rule:
+    prov: dict[str, str] = {
+        "source_text": "BPHS",
+        "reference": reference,
+        "edition": "Santhanam",
+        "school": "BPHS",
+        "curator": curator,
+        "review_date": review_date,
+        "rule_version": rule_version,
+    }
+    if sme_reviewer:
+        prov["sme_reviewer"] = sme_reviewer
+    if sme_qualification:
+        prov["sme_qualification"] = sme_qualification
+    if sme_review_date:
+        prov["sme_review_date"] = sme_review_date
+    if sme_reviewed_version:
+        prov["sme_reviewed_version"] = sme_reviewed_version
     return Rule(
         id=rid,
         condition={"key": "lagna.sign", "op": "eq", "value": 1},
         slots=(),
         templates={"en": "Grounded rule.", "hi": "नियम।"},
         language_class="TENDENCY",
-        provenance={
-            "source_text": "BPHS",
-            "reference": reference,
-            "edition": "Santhanam",
-            "school": "BPHS",
-            "curator": curator,
-            "review_date": review_date,
-            "rule_version": "1",
-        },
+        provenance=prov,
         tier=tier,
         sme_reviewed=sme_reviewed,
         review_status=review_status,
     )
 
 
-def test_strict_eligibility_rejects_generic_status_and_placeholder_reviewer() -> None:
-    r_generic_approved = _rule("R-TEST-0001", review_status="APPROVED")
-    r_generic_reviewed = _rule("R-TEST-0002", review_status="REVIEWED")
-    r_placeholder = _rule("R-TEST-0003", sme_reviewed=True, curator="test")
-    r_no_date = _rule("R-TEST-0004", sme_reviewed=True, review_date="")
-    r_verse_no_sme = _rule("R-TEST-0005", reference="Ch. 24, v. 12", sme_reviewed=False)
-    r_valid = _rule(
-        "R-TEST-0006",
-        reference="Ch. 24, v. 12",
+def _valid_sme_kwargs() -> dict[str, object]:
+    return {
+        "sme_reviewed": True,
+        "review_status": "SME_APPROVED",
+        "sme_reviewer": "Acharya V. Rao",
+        "sme_qualification": "Jyotish Acharya, PhD",
+        "sme_review_date": "2026-12-21",
+        "sme_reviewed_version": "1",
+        "rule_version": "1",
+    }
+
+
+def test_strict_eligibility_rejects_curator_generic_status_and_incomplete_provenance() -> None:
+    # 1. Curator alone must NEVER substitute for sme_reviewer
+    r_curator_only = _rule(
+        "R-TEST-0001",
         sme_reviewed=True,
         review_status="SME_APPROVED",
         curator="Acharya V. Rao",
-        review_date="2026-12-21",
+        sme_qualification="Jyotish Acharya",
+        sme_review_date="2026-12-21",
+        sme_reviewed_version="1",
     )
+    # 2. Generic status APPROVED / REVIEWED without SME_APPROVED must fail
+    r_generic_approved = _rule(
+        "R-TEST-0002", **{**_valid_sme_kwargs(), "review_status": "APPROVED"}
+    )  # type: ignore[arg-type]
+    r_generic_reviewed = _rule(
+        "R-TEST-0003", **{**_valid_sme_kwargs(), "review_status": "REVIEWED"}
+    )  # type: ignore[arg-type]
+    # 3. Missing sme_reviewed=True even with SME_APPROVED status must fail
+    r_no_flag = _rule("R-TEST-0004", **{**_valid_sme_kwargs(), "sme_reviewed": False})  # type: ignore[arg-type]
+    # 4. Placeholder reviewer or missing qualification must fail
+    r_placeholder = _rule("R-TEST-0005", **{**_valid_sme_kwargs(), "sme_reviewer": "test"})  # type: ignore[arg-type]
+    r_no_qual = _rule("R-TEST-0006", **{**_valid_sme_kwargs(), "sme_qualification": ""})  # type: ignore[arg-type]
+    # 5. Missing or invalid ISO sme_review_date must fail (even if curator review_date is valid)
+    r_no_date = _rule("R-TEST-0007", **{**_valid_sme_kwargs(), "sme_review_date": ""})  # type: ignore[arg-type]
+    r_bad_date = _rule("R-TEST-0008", **{**_valid_sme_kwargs(), "sme_review_date": "21-12-2026"})  # type: ignore[arg-type]
+    # 6. Missing or mismatched sme_reviewed_version must fail
+    r_no_ver = _rule("R-TEST-0009", **{**_valid_sme_kwargs(), "sme_reviewed_version": ""})  # type: ignore[arg-type]
+    r_mismatch_ver = _rule(
+        "R-TEST-0010", **{**_valid_sme_kwargs(), "sme_reviewed_version": "2", "rule_version": "1"}
+    )  # type: ignore[arg-type]
+    # 7. Verse-cited without SME approval must fail
+    r_verse_no_sme = _rule("R-TEST-0011", reference="Ch. 24, v. 12", sme_reviewed=False)
 
-    for bad in (r_generic_approved, r_generic_reviewed, r_placeholder, r_no_date, r_verse_no_sme):
-        assert not is_rule_sme_approved(bad)
+    for bad in (
+        r_curator_only,
+        r_generic_approved,
+        r_generic_reviewed,
+        r_no_flag,
+        r_placeholder,
+        r_no_qual,
+        r_no_date,
+        r_bad_date,
+        r_no_ver,
+        r_mismatch_ver,
+        r_verse_no_sme,
+    ):
+        assert not is_rule_sme_approved(bad), f"Expected reject for {bad.id}"
         gated = apply_tier_gate([bad], require_sme=True)[0]
-        assert not is_scoring_eligible(gated)
+        assert not is_scoring_eligible(gated), f"Expected ineligible for {bad.id}"
 
+    # Positive: complete SME provenance + verse locator passes
+    r_valid = _rule("R-TEST-0012", reference="Ch. 24, v. 12", **_valid_sme_kwargs())  # type: ignore[arg-type]
     assert is_rule_sme_approved(r_valid)
     assert is_scoring_eligible(apply_tier_gate([r_valid], require_sme=True)[0])
 
-    # bphs_gate parity
+    # bphs_gate parity (positive & negative)
     assert not is_sme_reviewed(
         {
-            "review_status": "APPROVED",
-            "provenance": {"curator": "Dr. Sharma", "review_date": "2026-12-21"},
+            "sme_reviewed": True,
+            "review_status": "SME_APPROVED",
+            "provenance": {
+                "curator": "Acharya V. Rao",
+                "sme_qualification": "Jyotish Acharya",
+                "sme_review_date": "2026-12-21",
+                "sme_reviewed_version": "1",
+            },
         }
-    )
-    assert not is_sme_reviewed(
-        {"sme_reviewed": True, "provenance": {"curator": "auto", "review_date": "2026-12-21"}}
     )
     assert is_sme_reviewed(
         {
             "sme_reviewed": True,
-            "provenance": {"sme_reviewer": "Acharya V. Rao", "review_date": "2026-12-21"},
+            "review_status": "SME_APPROVED",
+            "provenance": {
+                "sme_reviewer": "Acharya V. Rao",
+                "sme_qualification": "Jyotish Acharya",
+                "sme_review_date": "2026-12-21",
+                "sme_reviewed_version": "1",
+                "rule_version": "1",
+            },
         }
     )
 
 
 def test_production_scoring_path_fails_closed_for_non_sme_rules() -> None:
     facts = {"lagna.sign": 1}
-    non_sme = _rule("R-TEST-0010", reference="Ch. 24, v. 12", sme_reviewed=False)
-    assert evaluate_scoring_eligible_rules(facts, rules_override=[non_sme]) == []
+    non_sme = _rule("R-TEST-0020", reference="Ch. 24, v. 12", sme_reviewed=False)
+    curator_only = _rule(
+        "R-TEST-0021",
+        sme_reviewed=True,
+        review_status="SME_APPROVED",
+        curator="Acharya V. Rao",
+        sme_qualification="Jyotish Acharya",
+        sme_review_date="2026-12-21",
+        sme_reviewed_version="1",
+    )
+    assert evaluate_scoring_eligible_rules(facts, rules_override=[non_sme, curator_only]) == []
 
     # Real curated corpus currently has 0 SME-approved Tier-A rules -> must fail closed to []
     assert evaluate_scoring_eligible_rules(facts) == []
 
-    # Only an explicitly SME-approved rule with non-placeholder reviewer passes
-    valid = _rule(
-        "R-TEST-0011",
-        reference="Ch. 24, v. 12",
-        sme_reviewed=True,
-        curator="Acharya V. Rao",
-        review_date="2026-12-21",
-    )
-    res = evaluate_scoring_eligible_rules(facts, rules_override=[non_sme, valid])
-    assert [r["rule_id"] for r in res] == ["R-TEST-0011"]
+    # Only an explicitly SME-approved rule with complete provenance passes
+    valid = _rule("R-TEST-0022", reference="Ch. 24, v. 12", **_valid_sme_kwargs())  # type: ignore[arg-type]
+    res = evaluate_scoring_eligible_rules(facts, rules_override=[non_sme, curator_only, valid])
+    assert [r["rule_id"] for r in res] == ["R-TEST-0022"]
 
 
 def test_polarity_yogini_weight_chara_excluded_and_scoped_neecha_bhanga() -> None:
@@ -277,6 +349,8 @@ def test_domain_yoga_matching_rejects_overlap_and_unformed() -> None:
     yogas = [
         {"id": "UNRELATED_TEST_YOGA", "houses": [10], "planets": ["SA", "SU"], "formed": True},
         {"id": "RAJA_YOGA_UNFORMED", "houses": [10], "planets": ["MA"], "formed": False},
+        {"id": "RAJA_YOGA_MISSING_FORMED", "houses": [10], "planets": ["MA"]},
+        {"id": "RAJA_YOGA_NONE_FORMED", "houses": [10], "planets": ["MA"], "formed": None},
         {"id": "AMALA_YOGA", "houses": [10], "planets": ["JU"], "formed": True},
         {"id": "DHANA_YOGA", "houses": [2], "planets": ["JU"], "formed": True},
         {"id": "MALAVYA_YOGA", "houses": [7], "planets": ["VE"], "formed": True},
@@ -311,3 +385,45 @@ def test_domain_yoga_matching_rejects_overlap_and_unformed() -> None:
         )
         assert vec["matched_yoga_ids"] == exp_ids, f"{dom}: {vec['matched_yoga_ids']}"
         assert vec["yoga_relevance_model"] == "EXACT_DOMAIN_TOKEN_ALLOWLIST_V1"
+
+    # Unverified yogas (False, missing, None) must NOT increase any domain's numerical score
+    base_career = compute_domain_vectors(
+        domain_key="career",
+        houses=(10, 9, 11),
+        varga_div=10,
+        k_planets=planets,
+        asc_lon=1.0,
+        asc_sign=1,
+        sb=sb,
+        fn=fn,
+        ak=ak,
+        sens=sens,
+        combust_map=combust,
+        kartari_map=kartari,
+        nb_map=nb,
+        yogas=[],
+        gender="M",
+    )
+    unverified_career = compute_domain_vectors(
+        domain_key="career",
+        houses=(10, 9, 11),
+        varga_div=10,
+        k_planets=planets,
+        asc_lon=1.0,
+        asc_sign=1,
+        sb=sb,
+        fn=fn,
+        ak=ak,
+        sens=sens,
+        combust_map=combust,
+        kartari_map=kartari,
+        nb_map=nb,
+        yogas=[
+            {"id": "RAJA_YOGA_FALSE", "formed": False},
+            {"id": "RAJA_YOGA_MISSING"},
+            {"id": "RAJA_YOGA_NONE", "formed": None},
+        ],
+        gender="M",
+    )
+    assert unverified_career["matched_yoga_ids"] == []
+    assert unverified_career["natal_index"] == base_career["natal_index"]

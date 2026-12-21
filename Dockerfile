@@ -1,8 +1,12 @@
 FROM python:3.12-slim
 
+ARG SOURCE_GIT_SHA=unknown
+LABEL org.opencontainers.image.revision="${SOURCE_GIT_SHA}"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app/src
+    PYTHONPATH=/app/src \
+    PARASHAR_SOURCE_GIT_SHA=${SOURCE_GIT_SHA}
 
 WORKDIR /app
 

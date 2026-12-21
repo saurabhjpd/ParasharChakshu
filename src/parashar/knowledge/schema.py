@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, replace
+from datetime import date
 from typing import Any
 
 SLOT_RE = re.compile(r"\{([a-z0-9_.]+)\}")
@@ -273,26 +274,48 @@ def has_verse_locator(reference: str) -> bool:
 
 
 def has_reviewer_provenance(rule: Rule) -> bool:
-    """True iff the rule records a non-placeholder explicit SME reviewer and date."""
+    """True iff the rule records complete, non-placeholder SME reviewer provenance.
+
+    Keeps generic curation metadata (``curator``, ``review_date``) strictly separate:
+    requires ``sme_reviewer``, ``sme_qualification``, valid ISO ``sme_review_date``,
+    and ``sme_reviewed_version`` (matching ``rule_version`` when present).
+    """
     prov = rule.provenance
-    reviewer = str(
-        prov.get("sme_reviewer") or prov.get("reviewer") or prov.get("curator") or ""
-    ).strip()
-    review_date = str(prov.get("review_date") or "").strip()
-    return reviewer.lower() not in _PLACEHOLDER_REVIEWERS and bool(review_date)
+    reviewer = str(prov.get("sme_reviewer") or "").strip()
+    qualification = str(prov.get("sme_qualification") or "").strip()
+    sme_date = str(prov.get("sme_review_date") or "").strip()
+    reviewed_ver = str(prov.get("sme_reviewed_version") or "").strip()
+    rule_ver = str(prov.get("rule_version") or "").strip()
+
+    if reviewer.lower() in _PLACEHOLDER_REVIEWERS:
+        return False
+    if qualification.lower() in _PLACEHOLDER_REVIEWERS:
+        return False
+    if not sme_date:
+        return False
+    try:
+        date.fromisoformat(sme_date)
+    except ValueError:
+        return False
+    if not reviewed_ver:
+        return False
+    if rule_ver and reviewed_ver != rule_ver:
+        return False
+    return True
 
 
 def is_rule_sme_approved(rule: Rule) -> bool:
-    """Strict SME approval check (fail-closed).
+    """Strict fail-closed SME approval check.
 
-    Rejects generic ``APPROVED`` / ``REVIEWED`` strings without explicit ``SME_APPROVED``
-    status or ``sme_reviewed=True`` AND explicit reviewer provenance (reviewer + review_date).
+    Requires BOTH explicit ``sme_reviewed=True`` AND ``review_status == 'SME_APPROVED'``
+    together with complete SME reviewer provenance (``has_reviewer_provenance``).
+    Generic ``curator``, ``APPROVED``, and ``REVIEWED`` values are rejected.
     """
     explicit_flag = (
         rule.sme_reviewed or str(rule.provenance.get("sme_reviewed", "")).strip().lower() == "true"
     )
     explicit_status = rule.review_status.strip().upper() == "SME_APPROVED"
-    if not (explicit_flag or explicit_status):
+    if not (explicit_flag and explicit_status):
         return False
     return has_reviewer_provenance(rule)
 

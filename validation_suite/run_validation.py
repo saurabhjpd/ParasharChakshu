@@ -48,7 +48,7 @@ def _post_json(
 def _git_sha() -> str:
     try:
         return subprocess.check_output(
-            ["git", "rev-parse", "--short", "HEAD"], cwd=SUITE_DIR.parent, text=True
+            ["git", "rev-parse", "HEAD"], cwd=SUITE_DIR.parent, text=True
         ).strip()
     except Exception:
         return "UNKNOWN"
@@ -835,8 +835,20 @@ def _step_6_report(
             text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
+        container_src_sha = subprocess.check_output(
+            [
+                "docker",
+                "inspect",
+                "--format",
+                '{{index .Config.Labels "org.opencontainers.image.revision"}}',
+                "parashar-api",
+            ],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
     except Exception:
         container_img = "UNKNOWN"
+        container_src_sha = "UNKNOWN"
     subjects_sha = hashlib.sha256(
         (SUITE_DIR / "reference_birth_dataset" / "subjects.json").read_bytes()
     ).hexdigest()
@@ -847,6 +859,7 @@ def _step_6_report(
     report_json = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "engine_git_sha": git_sha,
+        "container_source_sha": container_src_sha,
         "container_image_id": container_img,
         "dataset_version": {
             "subjects_sha256": subjects_sha,
@@ -888,6 +901,9 @@ def _step_6_report(
         "",
         f"- **Generated (UTC):** `{report_json['generated_at_utc']}`",
         f"- **Engine Git SHA:** `{git_sha}`",
+        f"- **Container Source SHA:** `{container_src_sha}`",
+        f"- **Container Image ID:** `{container_img}`",
+        f"- **Dataset SHA-256:** `subjects={subjects_sha[:16]}...`, `events={events_sha[:16]}...`",
         f"- **Subjects Tested:** `{len(subjects)}` (Rodden AA primary seed; holdout: **`{holdout_pct}%`**)",
         f"- **Documented Events:** `{eval_summary['total_events']}`",
         f"- **Reproducibility (identical SHA-256 on repeat call):** **`{repro_ok}/{len(astro_rows)}`**",

@@ -47,28 +47,39 @@ def test_strict_tier_a_gate_enforces_verse_locator_and_sme_flag() -> None:
     v2 = validate_tier_a_promotion({"id": "R2", "tier": "A", "locator": "BPHS 24:12"})
     assert v2 == ["MISSING_SME_REVIEW_FLAG"]
 
-    # Has SME flag + reviewer provenance, missing chapter:verse locator
+    # Has SME flag + full reviewer provenance, missing chapter:verse locator
     v3 = validate_tier_a_promotion(
         {
             "id": "R3",
             "tier": "A",
             "sme_reviewed": True,
-            "provenance": {"sme_reviewer": "Acharya V. Rao", "review_date": "2026-12-21"},
+            "review_status": "SME_APPROVED",
+            "provenance": {
+                "sme_reviewer": "Acharya V. Rao",
+                "sme_qualification": "Jyotish Acharya",
+                "sme_review_date": "2026-12-21",
+                "sme_reviewed_version": "1",
+                "rule_version": "1",
+            },
         }
     )
     assert v3 == ["MISSING_CHAPTER_VERSE_LOCATOR"]
 
-    # Passes when both present (with reviewer provenance)
+    # Passes when both locator and full SME reviewer provenance are present
     v4 = validate_tier_a_promotion(
         {
             "id": "R4",
             "tier": "A",
+            "sme_reviewed": True,
+            "review_status": "SME_APPROVED",
             "provenance": {
                 "chapter": 24,
                 "verse": "12",
-                "sme_reviewed": True,
                 "sme_reviewer": "Acharya V. Rao",
-                "review_date": "2026-12-21",
+                "sme_qualification": "Jyotish Acharya",
+                "sme_review_date": "2026-12-21",
+                "sme_reviewed_version": "1",
+                "rule_version": "1",
             },
         }
     )

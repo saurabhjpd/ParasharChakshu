@@ -19,22 +19,35 @@ def _dummy_rule(
     reference: str = "Ch. 24, v. 12",
     sme_reviewed: bool = False,
     review_status: str = "",
+    sme_reviewer: str = "",
+    sme_qualification: str = "",
+    sme_review_date: str = "",
+    sme_reviewed_version: str = "",
 ) -> Rule:
+    prov: dict[str, str] = {
+        "source_text": "BPHS",
+        "reference": reference,
+        "edition": "Santhanam",
+        "school": "BPHS",
+        "curator": "Curation Bot",
+        "review_date": "2026-12-21",
+        "rule_version": "1",
+    }
+    if sme_reviewer:
+        prov["sme_reviewer"] = sme_reviewer
+    if sme_qualification:
+        prov["sme_qualification"] = sme_qualification
+    if sme_review_date:
+        prov["sme_review_date"] = sme_review_date
+    if sme_reviewed_version:
+        prov["sme_reviewed_version"] = sme_reviewed_version
     return Rule(
         id=rid,
         condition={"key": "lagna.sign", "op": "eq", "value": 1},
         slots=(),
         templates={"en": "Test rule.", "hi": "परीक्षण नियम।"},
         language_class="TENDENCY",
-        provenance={
-            "source_text": "BPHS",
-            "reference": reference,
-            "edition": "Santhanam",
-            "school": "BPHS",
-            "curator": "Acharya V. Rao",
-            "review_date": "2026-12-21",
-            "rule_version": "1",
-        },
+        provenance=prov,
         tier=tier,
         sme_reviewed=sme_reviewed,
         review_status=review_status,
@@ -43,7 +56,16 @@ def _dummy_rule(
 
 def test_strict_tier_a_gate_requires_verse_and_sme() -> None:
     r_no_sme = _dummy_rule("R-TEST-0001", reference="Ch. 24, v. 12", sme_reviewed=False)
-    r_ok = _dummy_rule("R-TEST-0002", reference="Ch. 24, v. 12", sme_reviewed=True)
+    r_ok = _dummy_rule(
+        "R-TEST-0002",
+        reference="Ch. 24, v. 12",
+        sme_reviewed=True,
+        review_status="SME_APPROVED",
+        sme_reviewer="Acharya V. Rao",
+        sme_qualification="Jyotish Acharya",
+        sme_review_date="2026-12-21",
+        sme_reviewed_version="1",
+    )
 
     # Default (require_sme=False) keeps verse-cited A for legacy loader compatibility
     default_gated = apply_tier_gate([r_no_sme, r_ok])

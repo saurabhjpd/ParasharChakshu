@@ -1,6 +1,9 @@
 services:
   parashar-api:
-    build: .
+    build:
+      context: .
+      args:
+        SOURCE_GIT_SHA: ${SOURCE_GIT_SHA:-unknown}
     container_name: parashar-api
     ports:
       - "127.0.0.1:8020:8000"

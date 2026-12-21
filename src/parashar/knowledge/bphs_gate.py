@@ -15,6 +15,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 import re
 import sys
@@ -56,9 +57,10 @@ _PLACEHOLDER_REVIEWERS = frozenset({"", "n/a", "none", "tbd", "unknown", "test",
 def is_sme_reviewed(rule: dict[str, Any]) -> bool:
     """Fail-closed SME approval check matching ``schema.is_rule_sme_approved``.
 
-    Requires explicit ``sme_reviewed=True`` or ``review_status == 'SME_APPROVED'`` AND
-    non-placeholder reviewer provenance (``sme_reviewer``/``reviewer``/``curator`` + ``review_date``).
-    Generic ``APPROVED`` / ``REVIEWED`` strings alone are NOT accepted.
+    Requires explicit ``sme_reviewed=True`` AND ``review_status == 'SME_APPROVED'`` AND
+    explicit SME reviewer provenance (``sme_reviewer``, ``sme_qualification``, valid ISO
+    ``sme_review_date``, ``sme_reviewed_version`` matching ``rule_version`` if present).
+    ``curator``, ``APPROVED``, and ``REVIEWED`` are NOT accepted.
     """
     raw_prov = rule.get("provenance")
     prov: dict[str, Any] = raw_prov if isinstance(raw_prov, dict) else {}
@@ -66,17 +68,34 @@ def is_sme_reviewed(rule: dict[str, Any]) -> bool:
     status = str(rule.get("review_status") or "").strip().upper()
     pstatus = str(prov.get("review_status") or "").strip().upper()
     explicit_status = status == "SME_APPROVED" or pstatus == "SME_APPROVED"
-    if not (explicit_flag or explicit_status):
+    if not (explicit_flag and explicit_status):
         return False
-    reviewer = str(
-        rule.get("sme_reviewer")
-        or prov.get("sme_reviewer")
-        or prov.get("reviewer")
-        or prov.get("curator")
-        or ""
+
+    reviewer = str(rule.get("sme_reviewer") or prov.get("sme_reviewer") or "").strip()
+    qualification = str(
+        rule.get("sme_qualification") or prov.get("sme_qualification") or ""
     ).strip()
-    review_date = str(rule.get("review_date") or prov.get("review_date") or "").strip()
-    return reviewer.lower() not in _PLACEHOLDER_REVIEWERS and bool(review_date)
+    sme_date = str(rule.get("sme_review_date") or prov.get("sme_review_date") or "").strip()
+    reviewed_ver = str(
+        rule.get("sme_reviewed_version") or prov.get("sme_reviewed_version") or ""
+    ).strip()
+    rule_ver = str(rule.get("rule_version") or prov.get("rule_version") or "").strip()
+
+    if reviewer.lower() in _PLACEHOLDER_REVIEWERS:
+        return False
+    if qualification.lower() in _PLACEHOLDER_REVIEWERS:
+        return False
+    if not sme_date:
+        return False
+    try:
+        date.fromisoformat(sme_date)
+    except ValueError:
+        return False
+    if not reviewed_ver:
+        return False
+    if rule_ver and reviewed_ver != rule_ver:
+        return False
+    return True
 
 
 def validate_tier_a_promotion(rule: dict[str, Any]) -> list[str]:

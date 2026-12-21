@@ -446,9 +446,9 @@ def compute_domain_vectors(
     ]
     karaka_conn = sum(karaka_scores) / len(karaka_scores)
 
-    # Domain-relevant yoga bonus (strict allowlist + formed flag; never counts unrelated planet/house overlap).
+    # Domain-relevant yoga bonus (strict allowlist + explicit formed is True; missing/None/False excluded).
     # Limitation: heuristic matches yoga IDs against domain token sets rather than full classical
-    # fruit (phala) annotations per yoga; unannotated yogas are excluded conservatively.
+    # fruit (phala) annotations per yoga; unannotated or unverified yogas are excluded conservatively.
     domain_yoga_tokens: dict[str, tuple[str, ...]] = {
         "career": ("RAJA", "AMALA", "BHADRA", "RUCHAKA", "SHASHA", "KAHALA", "KARMA"),
         "wealth": ("DHANA", "LAKSHMI", "CHANDRA_MANGALA", "VASUMATI", "ADH"),
@@ -460,7 +460,7 @@ def compute_domain_vectors(
     relevant_yogas = 0
     matched_yoga_ids: list[str] = []
     for y in yogas:
-        if y.get("formed") is False:
+        if y.get("formed") is not True:
             continue
         yid = str(y.get("id") or y.get("name") or "").upper()
         if yid and any(tok in yid for tok in dom_tokens):
