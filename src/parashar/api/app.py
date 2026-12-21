@@ -766,6 +766,7 @@ def create_app(
                     current_year=datetime.now(UTC).year,
                     asc_sign=asc_sign,
                     planets=k.planets,
+                    birth_year=k.birth_utc.year,
                 ),
                 "confidence": stab_pdf,
                 "subject_meta": {
@@ -1436,6 +1437,7 @@ def create_app(
                 asc_sign=asc_sign,
                 planets=k.planets,
                 current_year_evidence=cur_year_ev,
+                birth_year=req.local.year,
             )
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
@@ -1508,6 +1510,7 @@ def create_app(
                 current_year=datetime.now(UTC).year,
                 asc_sign=asc_sign,
                 planets=k.planets,
+                birth_year=k.birth_utc.year,
             )
             return build_decision_brief(
                 question=req.question,
@@ -1969,6 +1972,7 @@ def create_app(
             current_year=datetime.now(UTC).year,
             asc_sign=asc_sign,
             planets=k.planets,
+            birth_year=k.birth_utc.year,
         )
         return k, pred, stab, yearly, ranked
 

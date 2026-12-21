@@ -164,3 +164,54 @@ def test_yearly_narrative_attaches_evidence_only_to_current_year() -> None:
     assert enriched[1]["evidence_trace"] == ev
     assert "Evidence balance:" in enriched[1]["narrative"]["en"]
     assert "साक्ष्य संतुलन:" in enriched[1]["narrative"]["hi"]
+
+
+def test_yearly_narrative_age_aware_and_no_duplicate_remedies() -> None:
+    entry = {
+        "year": 2027,
+        "md": "JU",
+        "ad": "ME",
+        "pd": "SA",
+        "ju_sign": 5,
+        "sa_sign": 1,
+        "ju_bav": 4,
+        "sa_bav": 4,
+        "sav_ju": 27,
+        "sav_sa": 31,
+    }
+    planets = [
+        {"id": "JU", "house_whole": 6, "dignity": "DEBILITATED", "retrograde": True},
+        {"id": "ME", "house_whole": 12, "dignity": "", "retrograde": False},
+    ]
+
+    # Youth (age 17) activating Leo Lagna + H5/H8/H9 -> must talk about OWN studies, NOT children
+    youth = enrich_yearly_outlook_with_narratives(
+        [entry], current_year=2027, asc_sign=5, planets=planets, birth_year=2010
+    )[0]
+    assert youth["life_stage"] == "youth"
+    assert youth["age_at_year"] == 17
+    assert "children" not in youth["narrative"]["en"].lower()
+    assert "बच्चों" not in youth["narrative"]["hi"]
+    assert (
+        "studies" in youth["narrative"]["en"].lower() or "study" in youth["narrative"]["en"].lower()
+    )
+
+    # Midlife (age 42) -> children's education, no nested parentheses, no duplicate remedies in narrative
+    midlife = enrich_yearly_outlook_with_narratives(
+        [entry], current_year=2027, asc_sign=5, planets=planets, birth_year=1985
+    )[0]
+    assert midlife["life_stage"] == "midlife"
+    assert midlife["age_at_year"] == 42
+    assert "((" not in midlife["narrative"]["hi"]
+    assert "))" not in midlife["narrative"]["hi"]
+    for sol in midlife["solutions"]["en"]:
+        assert sol not in midlife["narrative"]["en"]
+    for sol in midlife["solutions"]["hi"]:
+        assert sol not in midlife["narrative"]["hi"]
+
+    # Senior (age 67) -> no school/college exams
+    senior = enrich_yearly_outlook_with_narratives(
+        [entry], current_year=2027, asc_sign=5, planets=planets, birth_year=1960
+    )[0]
+    assert senior["life_stage"] == "senior"
+    assert "checkup" in senior["narrative"]["en"].lower()
