@@ -261,7 +261,7 @@ _VERSE_RE = re.compile(
 _DOTTED_RE = re.compile(r"(?<![\d.])\d{1,3}\.\d{1,3}(?:\.\d{1,3})?(?![\d.])")
 TIER_DEMOTION_NO_VERSE = "TIER_A_REQUIRES_VERSE_LOCATOR"
 TIER_DEMOTION_NO_SME = "TIER_A_REQUIRES_SME_REVIEW"
-_SME_APPROVED_STATUSES = frozenset({"SME_APPROVED", "APPROVED", "REVIEWED"})
+_PLACEHOLDER_REVIEWERS = frozenset({"", "n/a", "none", "tbd", "unknown", "test", "auto", "system"})
 
 
 def has_verse_locator(reference: str) -> bool:
@@ -272,13 +272,29 @@ def has_verse_locator(reference: str) -> bool:
     return bool(_CHAPTER_RE.search(ref) and _VERSE_RE.search(ref))
 
 
+def has_reviewer_provenance(rule: Rule) -> bool:
+    """True iff the rule records a non-placeholder explicit SME reviewer and date."""
+    prov = rule.provenance
+    reviewer = str(
+        prov.get("sme_reviewer") or prov.get("reviewer") or prov.get("curator") or ""
+    ).strip()
+    review_date = str(prov.get("review_date") or "").strip()
+    return reviewer.lower() not in _PLACEHOLDER_REVIEWERS and bool(review_date)
+
+
 def is_rule_sme_approved(rule: Rule) -> bool:
-    """True iff the rule carries an explicit SME review approval flag."""
-    if rule.sme_reviewed:
-        return True
-    if rule.review_status.upper() in _SME_APPROVED_STATUSES:
-        return True
-    return str(rule.provenance.get("sme_reviewed", "")).lower() == "true"
+    """Strict SME approval check (fail-closed).
+
+    Rejects generic ``APPROVED`` / ``REVIEWED`` strings without explicit ``SME_APPROVED``
+    status or ``sme_reviewed=True`` AND explicit reviewer provenance (reviewer + review_date).
+    """
+    explicit_flag = (
+        rule.sme_reviewed or str(rule.provenance.get("sme_reviewed", "")).strip().lower() == "true"
+    )
+    explicit_status = rule.review_status.strip().upper() == "SME_APPROVED"
+    if not (explicit_flag or explicit_status):
+        return False
+    return has_reviewer_provenance(rule)
 
 
 def apply_tier_gate(rules: list[Rule], *, require_sme: bool = False) -> list[Rule]:

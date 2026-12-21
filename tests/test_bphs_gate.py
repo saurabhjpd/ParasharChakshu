@@ -47,16 +47,29 @@ def test_strict_tier_a_gate_enforces_verse_locator_and_sme_flag() -> None:
     v2 = validate_tier_a_promotion({"id": "R2", "tier": "A", "locator": "BPHS 24:12"})
     assert v2 == ["MISSING_SME_REVIEW_FLAG"]
 
-    # Has SME flag, missing chapter:verse locator
-    v3 = validate_tier_a_promotion({"id": "R3", "tier": "A", "sme_reviewed": True})
+    # Has SME flag + reviewer provenance, missing chapter:verse locator
+    v3 = validate_tier_a_promotion(
+        {
+            "id": "R3",
+            "tier": "A",
+            "sme_reviewed": True,
+            "provenance": {"sme_reviewer": "Acharya V. Rao", "review_date": "2026-12-21"},
+        }
+    )
     assert v3 == ["MISSING_CHAPTER_VERSE_LOCATOR"]
 
-    # Passes when both present
+    # Passes when both present (with reviewer provenance)
     v4 = validate_tier_a_promotion(
         {
             "id": "R4",
             "tier": "A",
-            "provenance": {"chapter": 24, "verse": "12", "sme_reviewed": True},
+            "provenance": {
+                "chapter": 24,
+                "verse": "12",
+                "sme_reviewed": True,
+                "sme_reviewer": "Acharya V. Rao",
+                "review_date": "2026-12-21",
+            },
         }
     )
     assert v4 == []

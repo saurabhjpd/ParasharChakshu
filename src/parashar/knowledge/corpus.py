@@ -538,6 +538,66 @@ def evaluate_ranked_knowledge_bank(
     )
 
 
+def evaluate_scoring_eligible_rules(
+    normalized_facts: dict[str, Any],
+    *,
+    confidence_map: dict[str, float] | None = None,
+    rules_override: list[Rule] | None = None,
+    registry: FactRegistry = DEFAULT_REGISTRY,
+) -> list[dict[str, Any]]:
+    """Fail-closed evaluation of ONLY strict Tier-A SME-approved rules for scoring/narratives.
+
+    Any rule lacking a chapter+verse locator, explicit SME approval flag/status, or
+    non-placeholder reviewer provenance is strictly excluded before evaluation.
+    """
+    from parashar.knowledge.ranker import rank_statements
+    from parashar.knowledge.schema import is_scoring_eligible
+
+    if rules_override is not None:
+        candidates = apply_tier_gate(rules_override, require_sme=True)
+    else:
+        candidates = []
+        for loader in (
+            load_bhavesh_corpus,
+            load_graha_bhava_corpus,
+            load_yogas_corpus,
+            load_timing_corpus,
+            load_jaimini_corpus,
+            load_varga_corpus,
+            load_brihat_jataka_corpus,
+            load_jataka_parijata_corpus,
+            load_sarvartha_chintamani_corpus,
+            load_hora_sara_corpus,
+            load_subjects_corpus,
+            load_synthesis_corpus,
+        ):
+            loaded, _ = loader(registry)
+            candidates.extend(apply_tier_gate(loaded, require_sme=True))
+
+    eligible = [r for r in candidates if is_scoring_eligible(r)]
+    if not eligible:
+        return []
+    raw = _evaluate_rule_list(eligible, normalized_facts, registry)
+    conf = dict(confidence_map or {})
+    for ck in (
+        "confidence.lagna",
+        "confidence.bhava_chalit",
+        "confidence.d9",
+        "confidence.d10",
+        "confidence.d60",
+    ):
+        if ck not in conf and ck in normalized_facts:
+            conf[ck] = float(normalized_facts[ck])
+    if not conf:
+        return raw
+    return rank_statements(
+        raw,
+        confidence_map=conf,
+        limit=len(raw),
+        max_per_domain=max(10, len(raw)),
+    )
+
+
 def evaluate_patrika_profile(
     patrika_facts: dict[str, int | str | bool],
     registry: FactRegistry = DEFAULT_REGISTRY,

@@ -31,7 +31,7 @@ def _dummy_rule(
             "reference": reference,
             "edition": "Santhanam",
             "school": "BPHS",
-            "curator": "test",
+            "curator": "Acharya V. Rao",
             "review_date": "2026-12-21",
             "rule_version": "1",
         },

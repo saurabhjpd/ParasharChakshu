@@ -50,21 +50,33 @@ def has_chapter_verse_locator(rule: dict[str, Any]) -> bool:
     return bool(_CH_VERSE_RE.search(loc))
 
 
+_PLACEHOLDER_REVIEWERS = frozenset({"", "n/a", "none", "tbd", "unknown", "test", "auto", "system"})
+
+
 def is_sme_reviewed(rule: dict[str, Any]) -> bool:
-    """Return True iff an explicit SME approval flag is recorded on the rule."""
-    if rule.get("sme_reviewed") is True:
-        return True
+    """Fail-closed SME approval check matching ``schema.is_rule_sme_approved``.
+
+    Requires explicit ``sme_reviewed=True`` or ``review_status == 'SME_APPROVED'`` AND
+    non-placeholder reviewer provenance (``sme_reviewer``/``reviewer``/``curator`` + ``review_date``).
+    Generic ``APPROVED`` / ``REVIEWED`` strings alone are NOT accepted.
+    """
+    raw_prov = rule.get("provenance")
+    prov: dict[str, Any] = raw_prov if isinstance(raw_prov, dict) else {}
+    explicit_flag = rule.get("sme_reviewed") is True or prov.get("sme_reviewed") is True
     status = str(rule.get("review_status") or "").strip().upper()
-    if status in ("SME_APPROVED", "APPROVED", "REVIEWED"):
-        return True
-    prov = rule.get("provenance")
-    if isinstance(prov, dict):
-        if prov.get("sme_reviewed") is True:
-            return True
-        pstatus = str(prov.get("review_status") or "").strip().upper()
-        if pstatus in ("SME_APPROVED", "APPROVED", "REVIEWED"):
-            return True
-    return False
+    pstatus = str(prov.get("review_status") or "").strip().upper()
+    explicit_status = status == "SME_APPROVED" or pstatus == "SME_APPROVED"
+    if not (explicit_flag or explicit_status):
+        return False
+    reviewer = str(
+        rule.get("sme_reviewer")
+        or prov.get("sme_reviewer")
+        or prov.get("reviewer")
+        or prov.get("curator")
+        or ""
+    ).strip()
+    review_date = str(rule.get("review_date") or prov.get("review_date") or "").strip()
+    return reviewer.lower() not in _PLACEHOLDER_REVIEWERS and bool(review_date)
 
 
 def validate_tier_a_promotion(rule: dict[str, Any]) -> list[str]:

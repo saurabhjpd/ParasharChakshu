@@ -140,6 +140,7 @@ from parashar.knowledge.corpus import (
     SCHOOL_PRECEDENCE,
     evaluate_patrika_profile,
     evaluate_ranked_knowledge_bank,
+    evaluate_scoring_eligible_rules,
     evaluate_synthesis_rules,
     facts_from_chart_data,
     load_corpus,
@@ -1400,8 +1401,13 @@ def create_app(
             asc_sign = int(k.lagna["sign"])
             psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
             ak = ashtakavarga(asc_sign, psigns)
+            strict_ev_rules = evaluate_scoring_eligible_rules(
+                pred["normalized_facts"],
+                confidence_map=conf_map,
+            )
             dom_list = pred.get("domains") or []
             cur_year_ev: dict[str, Any] = {
+                "eligibility_policy": "STRICT_TIER_A_SME_FAIL_CLOSED",
                 "supporting_domains": [
                     str(d["domain"])
                     for d in dom_list
@@ -1413,6 +1419,11 @@ def create_app(
                     if isinstance(d, dict) and d.get("timing_polarity") == "CAUTIOUS"
                 ],
                 "ranked_rule_ids": [
+                    str(r["rule_id"])
+                    for r in strict_ev_rules
+                    if isinstance(r, dict) and r.get("rule_id")
+                ],
+                "display_insight_rule_ids": [
                     str(r["rule_id"])
                     for r in (pred.get("ranked_insights") or [])
                     if isinstance(r, dict) and r.get("rule_id")

@@ -446,45 +446,26 @@ def compute_domain_vectors(
     ]
     karaka_conn = sum(karaka_scores) / len(karaka_scores)
 
-    # Domain-relevant yoga bonus (avoids global yoga count inflating every domain uniformly)
+    # Domain-relevant yoga bonus (strict allowlist + formed flag; never counts unrelated planet/house overlap).
+    # Limitation: heuristic matches yoga IDs against domain token sets rather than full classical
+    # fruit (phala) annotations per yoga; unannotated yogas are excluded conservatively.
     domain_yoga_tokens: dict[str, tuple[str, ...]] = {
-        "career": (
-            "RAJA",
-            "AMALA",
-            "HAMSA",
-            "BHADRA",
-            "MALAVYA",
-            "RUCHAKA",
-            "SHASHA",
-            "SUNAPHA",
-            "KAHALA",
-            "KARMA",
-        ),
-        "wealth": (
-            "DHANA",
-            "LAKSHMI",
-            "GAJAKESARI",
-            "BUDHADITYA",
-            "CHANDRA_MANGALA",
-            "VASUMATI",
-            "ADH",
-        ),
-        "relationships": ("MALAVYA", "GAJAKESARI", "HAMSA", "PARIVARTANA", "SHUBHA"),
-        "education": ("BUDHADITYA", "SARASWATI", "BHADRA", "HAMSA", "GAJAKESARI"),
-        "health": ("VIPARITA", "HAMSA", "RUCHAKA", "SHASHA", "HARSHA"),
+        "career": ("RAJA", "AMALA", "BHADRA", "RUCHAKA", "SHASHA", "KAHALA", "KARMA"),
+        "wealth": ("DHANA", "LAKSHMI", "CHANDRA_MANGALA", "VASUMATI", "ADH"),
+        "relationships": ("MALAVYA", "PARIVARTANA"),
+        "education": ("BUDHADITYA", "SARASWATI", "BHADRA"),
+        "health": ("VIPARITA", "HARSHA", "SARALA", "VIMALA"),
     }
     dom_tokens = domain_yoga_tokens.get(domain_key, ())
     relevant_yogas = 0
+    matched_yoga_ids: list[str] = []
     for y in yogas:
+        if y.get("formed") is False:
+            continue
         yid = str(y.get("id") or y.get("name") or "").upper()
-        y_planets = {str(p) for p in (y.get("planets") or ())}
-        y_houses = {int(h) for h in (y.get("houses") or ()) if str(h).isdigit()}
-        if (
-            any(tok in yid for tok in dom_tokens)
-            or (y_houses and any(h in houses for h in y_houses))
-            or (y_planets and (lord in y_planets or any(k in y_planets for k in karakas)))
-        ):
+        if yid and any(tok in yid for tok in dom_tokens):
             relevant_yogas += 1
+            matched_yoga_ids.append(yid)
     yoga_bonus = clip(0.35 + 0.15 * min(4, relevant_yogas))
     jaimini_conn = 0.65 if fn[lord]["role"] in ("YOGAKARAKA", "BENEFIC") else 0.48
     promise = round(
@@ -559,6 +540,8 @@ def compute_domain_vectors(
         "afflictions": afflictions,
         "natal_index": natal_index,
         "sav_avg": round(sav_avg, 1),
+        "matched_yoga_ids": matched_yoga_ids,
+        "yoga_relevance_model": "EXACT_DOMAIN_TOKEN_ALLOWLIST_V1",
     }
 
 
@@ -591,28 +574,36 @@ def compute_tri_dasha_activation(
             return 0.75
         return 0.25
 
-    def _lord_polarity(p: str) -> tuple[float, float, float]:
-        """Return (support, caution, cancellation) in [0, 1] for an active planet."""
+    def _lord_polarity(p: str) -> tuple[float, float, float, float, str]:
+        """Return (support, malefic_or_combust_caution, debility_caution, debility_cancellation, source).
+
+        Neecha Bhanga cancels ONLY its own debility caution on the debilitated planet itself —
+        never combustion or unrelated malefic lordship.
+        """
         if not p or fn is None:
-            return (0.5, 0.2, 0.0)
+            return (0.5, 0.2, 0.0, 0.0, "DEFAULT_NO_FN")
         role = str((fn.get(p) or {}).get("role", "NEUTRAL")).upper()
         if role in ("YOGAKARAKA", "BENEFIC"):
-            sup, cau = 0.85, 0.10
+            sup, base_cau = 0.85, 0.10
         elif role == "MALEFIC":
-            sup, cau = 0.20, 0.75
+            sup, base_cau = 0.20, 0.75
         else:
-            sup, cau = 0.50, 0.30
-        can = 0.0
+            sup, base_cau = 0.50, 0.30
+        deb_cau = 0.0
+        deb_can = 0.0
+        cancel_src = "NONE"
         if combust_map and float((combust_map.get(p) or {}).get("severity", 0.0)) > 0.35:
-            cau = clip(cau + 0.20)
+            base_cau = clip(base_cau + 0.20)
             sup = clip(sup - 0.15)
         if nb_map and (nb_map.get(p) or {}).get("is_debilitated"):
             if (nb_map.get(p) or {}).get("has_neecha_bhanga"):
-                can = 0.55
+                deb_cau = 0.25
+                deb_can = 0.55
+                cancel_src = f"NEECHA_BHANGA_{p}"
             else:
-                cau = clip(cau + 0.25)
+                deb_cau = 0.25
                 sup = clip(sup - 0.20)
-        return (round(sup, 3), round(cau, 3), round(can, 3))
+        return (round(sup, 3), round(base_cau, 3), round(deb_cau, 3), round(deb_can, 3), cancel_src)
 
     md_p = vim_lords[0] if len(vim_lords) > 0 else ""
     ad_p = vim_lords[1] if len(vim_lords) > 1 else ""
@@ -650,14 +641,47 @@ def compute_tri_dasha_activation(
         avail_scores.append(chara_score)
     weighted = round(acc / w_sum, 3)
 
-    # Polarity aggregated from active Vimshottari MD/AD/PD + Yogini (if available)
-    md_sup, md_cau, md_can = _lord_polarity(md_p)
-    ad_sup, ad_cau, ad_can = _lord_polarity(ad_p)
-    pd_sup, pd_cau, pd_can = _lord_polarity(pd_p)
-    support_evidence = round(clip(0.50 * md_sup + 0.30 * ad_sup + 0.20 * pd_sup), 3)
-    caution_evidence = round(clip(0.50 * md_cau + 0.30 * ad_cau + 0.20 * pd_cau), 3)
+    # Polarity design (explicit):
+    # - Vimshottari (MD 0.50, AD 0.30, PD 0.20) carries weight 0.85 when Yogini is available, else 1.00.
+    # - Yogini lord carries weight 0.15 when available (in-range recurring cycle).
+    # - Chara sign does NOT contribute to planet functional polarity (sign-based rashi activation only).
+    md_sup, md_bc, md_dc, md_can, md_src = _lord_polarity(md_p)
+    ad_sup, ad_bc, ad_dc, ad_can, ad_src = _lord_polarity(ad_p)
+    pd_sup, pd_bc, pd_dc, pd_can, pd_src = _lord_polarity(pd_p)
+    vim_sup = 0.50 * md_sup + 0.30 * ad_sup + 0.20 * pd_sup
+    vim_cau_base = 0.50 * md_bc + 0.30 * ad_bc + 0.20 * pd_bc
+    vim_cau_deb_eff = (
+        0.50 * md_dc * (1.0 - 0.50 * md_can)
+        + 0.30 * ad_dc * (1.0 - 0.50 * ad_can)
+        + 0.20 * pd_dc * (1.0 - 0.50 * pd_can)
+    )
+    vim_cau_raw = clip(vim_cau_base + 0.50 * md_dc + 0.30 * ad_dc + 0.20 * pd_dc)
+    vim_cau_eff = clip(vim_cau_base + vim_cau_deb_eff)
+    cancel_sources = [s for s in (md_src, ad_src, pd_src) if s.startswith("NEECHA_BHANGA_")]
     cancellation_evidence = round(clip(max(md_can, ad_can, pd_can)), 3)
-    effective_caution = clip(caution_evidence * (1.0 - 0.50 * cancellation_evidence))
+
+    if yog_available:
+        yg_sup, yg_bc, yg_dc, yg_can, yg_src = _lord_polarity(active_yogini_lord)
+        yg_cau_raw = clip(yg_bc + yg_dc)
+        yg_cau_eff = clip(yg_bc + yg_dc * (1.0 - 0.50 * yg_can))
+        support_evidence = round(clip(0.85 * vim_sup + 0.15 * yg_sup), 3)
+        caution_evidence = round(clip(0.85 * vim_cau_raw + 0.15 * yg_cau_raw), 3)
+        effective_caution = clip(0.85 * vim_cau_eff + 0.15 * yg_cau_eff)
+        if yg_src.startswith("NEECHA_BHANGA_"):
+            cancel_sources.append(yg_src)
+        cancellation_evidence = round(clip(max(cancellation_evidence, yg_can)), 3)
+        yog_pol: dict[str, Any] | None = {
+            "lord": active_yogini_lord,
+            "weight": 0.15,
+            "support": yg_sup,
+            "caution": yg_cau_raw,
+        }
+    else:
+        support_evidence = round(clip(vim_sup), 3)
+        caution_evidence = round(clip(vim_cau_raw), 3)
+        effective_caution = vim_cau_eff
+        yog_pol = None
+
     net_polarity = round(support_evidence - effective_caution, 3)
     polarity_label = (
         "SUPPORTIVE" if net_polarity >= 0.20 else ("CAUTIOUS" if net_polarity <= -0.15 else "MIXED")
@@ -675,9 +699,19 @@ def compute_tri_dasha_activation(
         "convergence": conv,
         "support_evidence": support_evidence,
         "caution_evidence": caution_evidence,
+        "effective_caution": round(effective_caution, 3),
         "cancellation_evidence": cancellation_evidence,
         "net_polarity": net_polarity,
         "polarity": polarity_label,
+        "polarity_breakdown": {
+            "vimshottari_weight": 0.85 if yog_available else 1.0,
+            "vimshottari_support": round(vim_sup, 3),
+            "vimshottari_caution": round(vim_cau_raw, 3),
+            "yogini_polarity": yog_pol,
+            "chara_contributes_to_polarity": False,
+            "cancellation_sources": cancel_sources,
+            "cancellation_scope": "DEBILITY_ONLY_ON_SAME_PLANET",
+        },
     }
 
 

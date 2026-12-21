@@ -1,7 +1,7 @@
 # Independent Accuracy Validation Report — ParasharChakshu
 
-- **Generated (UTC):** `2026-12-21T14:52:07.543603+00:00`
-- **Engine Git SHA:** `d9973f0`
+- **Generated (UTC):** `2026-12-21T15:16:38.173693+00:00`
+- **Engine Git SHA:** `bf119f4`
 - **Subjects Tested:** `36` (Rodden AA primary seed; holdout: **`25.0%`**)
 - **Documented Events:** `156`
 - **Reproducibility (identical SHA-256 on repeat call):** **`36/36`**
@@ -95,26 +95,26 @@
 
 - **Total events evaluated:** `156` (mapped: `141`, unmapped excluded: `15`)
 - **Hit threshold score:** `>= 60.0`
-- **Pooled (diagnostic only):** hit rate **`0.8085`** vs control **`0.8014`** (lift `0.0071`, mean score `65.36` vs `65.34`, mean lift `0.02`)
-- **Honesty note:** Calibration and holdout splits are reported separately above (never tune on holdout). Always compare hit_rate against control_baseline_hit_rate.
+- **Pooled (diagnostic only):** hit rate **`0.6879`** vs control **`0.6454`** (lift `0.0425`, mean score `62.3` vs `62.31`, mean lift `-0.01`)
+- **Honesty note:** Calibration and holdout splits are reported separately (never tune on holdout). Comparison dates are UNVERIFIED_NEGATIVE (not proven event-free) with same-year/near-event and cross-event overlaps excluded.
 
-### Split-Isolated Results (Never Tune on Holdout)
+### Split-Isolated Results (Never Tune on Holdout; 5,000-Resample Subject-Clustered Bootstrap)
 
-| Split | Events | Hit Rate (>=60) | Ctrl Hit | Mean Event | Mean Ctrl | Score Lift | Pct Rank M1 | Pct Rank M2 (Timing) | AUC M1 (95% CI) | AUC M2 Timing (95% CI) |
+| Split | Subjs | Events | Pairs M1/M2 | Hit (>=60) | Ctrl Hit | Lift | EW Pct M1/M2 | Macro Pct M1/M2 | AUC M1 (95% CI) | AUC M2 Timing (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
-| `calibration` | 108 | 0.8056 | 0.8333 | 65.66 | 65.88 | -0.22 | 47.96 | 46.92 | 0.4938 (0.4712–0.5187) | 0.4875 (0.4321–0.5436) |
-| `holdout` | 33 | 0.8182 | 0.697 | 64.39 | 63.6 | 0.79 | 62.46 | 64.06 | 0.5767 (0.5396–0.6907) | 0.674 (0.5605–0.7781) |
+| `calibration` | 27 | 108 | 108/108 | 0.7037 | 0.7037 | -0.25 | 47.1/48.75 | 46.59/48.25 | 0.5044 (0.4801–0.5318) | 0.5207 (0.4523–0.58) |
+| `holdout` | 9 | 33 | 33/33 | 0.6364 | 0.4545 | 0.79 | 61.8/69.96 | 59.51/66.92 | 0.579 (0.5434–0.6606) | 0.7126 (0.6088–0.8144) |
 
 ### Domain-Wise Breakdown (Pooled Diagnostic)
 
 | Domain | Events | Strict Matches | Recall | Control Hit Rate | Mean Event | Mean Control |
 |---|---:|---:|---:|---:|---:|---:|
-| `achievement` | 27 | 24 | 0.8889 | 0.8889 | 66.26 | 66.41 |
-| `career` | 21 | 16 | 0.7619 | 0.7619 | 63.33 | 64.04 |
-| `family` | 12 | 9 | 0.75 | 0.8333 | 65.58 | 64.92 |
-| `health` | 6 | 5 | 0.8333 | 0.8333 | 67.17 | 66.39 |
-| `marriage` | 50 | 40 | 0.8 | 0.78 | 65.32 | 65.23 |
-| `public_life` | 25 | 20 | 0.8 | 0.76 | 65.64 | 65.47 |
+| `achievement` | 27 | 21 | 0.7778 | 0.6667 | 63.56 | 63.82 |
+| `career` | 21 | 13 | 0.619 | 0.7143 | 61.05 | 61.74 |
+| `family` | 12 | 8 | 0.6667 | 0.5833 | 62.0 | 61.25 |
+| `health` | 6 | 5 | 0.8333 | 0.8333 | 64.17 | 63.5 |
+| `marriage` | 50 | 31 | 0.62 | 0.62 | 61.7 | 61.62 |
+| `public_life` | 25 | 19 | 0.76 | 0.6 | 62.92 | 62.75 |
 
 ## 4. Acceptance Criteria Status (Honest)
 

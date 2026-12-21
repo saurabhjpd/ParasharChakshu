@@ -465,7 +465,7 @@ def _clustered_bootstrap_auc(
     score_key: str,
     ctrl_key: str,
     *,
-    n_boot: int = 500,
+    n_boot: int = 5000,
     seed: int = 42,
 ) -> dict[str, float | None]:
     """Compute ROC-AUC with subject-clustered bootstrap 95% CI (resamples subjects, not events)."""
@@ -535,10 +535,18 @@ def _step_5_blind_evaluation(
                 pass
         control_cache[sid] = ctrl_preds
 
+    # Index ALL known documented event years per subject so control snapshots overlapping
+    # any documented event (±1 year) are flagged and excluded from clean unverified negatives.
+    known_ev_years_by_sid: dict[str, set[int]] = {}
+    for ev in events:
+        if isinstance(ev.get("date"), str) and len(ev["date"]) >= 4 and ev["date"][:4].isdigit():
+            known_ev_years_by_sid.setdefault(str(ev["subject_id"]), set()).add(int(ev["date"][:4]))
+
     ev_scores: list[float] = []
     ctrl_scores: list[float] = []
     hits = 0
     ctrl_hits = 0
+    overlapping_ctrl_skipped = 0
 
     for ev in events:
         sid = ev["subject_id"]
@@ -590,20 +598,27 @@ def _step_5_blind_evaluation(
             sc, act, t_sc, n_sc = None, None, None, None
 
         timeline = control_cache.get(sid, [])
+        subj_known_yrs = known_ev_years_by_sid.get(sid, set())
         cvals_m1: list[float] = []
         cvals_m2: list[float] = []
         nearest_m1: float | None = None
         nearest_m2: float | None = None
         nearest_gap = 9999
         for cy, cp in timeline:
+            # Exclude same-year & near-event snapshots (±1 yr) from BOTH percentile distribution
+            # and matched-control selection; also exclude snapshots overlapping any other known event.
+            if abs(cy - ev_yr) < 2:
+                continue
+            if any(abs(cy - ky) <= 1 for ky in subj_known_yrs):
+                overlapping_ctrl_skipped += 1
+                continue
             c_sc, _, c_t, _ = _domain_score_from_predict(cp, eng_dom)
             if c_sc is not None:
                 cvals_m1.append(c_sc)
             if c_t is not None:
                 cvals_m2.append(c_t)
             gap = abs(cy - ev_yr)
-            # Pick the nearest timeline year at least 2 years away so we don't compare an event to itself.
-            if gap >= 2 and gap < nearest_gap and c_sc is not None:
+            if gap < nearest_gap and c_sc is not None:
                 nearest_gap = gap
                 nearest_m1 = c_sc
                 nearest_m2 = c_t
@@ -646,8 +661,10 @@ def _step_5_blind_evaluation(
                 "natal_score": n_sc,
                 "timing_score": t_sc,
                 "control_mean_score": cmean,
+                "control_label": "UNVERIFIED_NEGATIVE",
                 "matched_ctrl_score": nearest_m1,
                 "matched_ctrl_timing": nearest_m2,
+                "controls_used_n": len(cvals_m1),
                 "pct_rank_m1": pct_m1,
                 "pct_rank_m2": pct_m2,
                 "lift": lift,
@@ -673,6 +690,16 @@ def _step_5_blind_evaluation(
             if r.get("split") == target_split and r.get("event_score") is not None
         ]
         n = len(sub)
+        by_subj: dict[str, list[dict[str, Any]]] = {}
+        for r in sub:
+            by_subj.setdefault(str(r["subject_id"]), []).append(r)
+        unique_subjects = len(by_subj)
+        usable_pairs_m1 = sum(1 for r in sub if r.get("matched_ctrl_score") is not None)
+        usable_pairs_m2 = sum(
+            1
+            for r in sub
+            if r.get("timing_score") is not None and r.get("matched_ctrl_timing") is not None
+        )
         sh = sum(1 for r in sub if r["hit_ge_60"])
         ch = sum(1 for r in sub if r["control_hit_ge_60"])
         es = [float(r["event_score"]) for r in sub]
@@ -681,8 +708,25 @@ def _step_5_blind_evaluation(
         p2 = [float(r["pct_rank_m2"]) for r in sub if r["pct_rank_m2"] is not None]
         me = round(sum(es) / len(es), 2) if es else None
         mc = round(sum(cs) / len(cs), 2) if cs else None
+
+        # Subject-macro averages (equal weight per unique subject, not per event count)
+        macro_p1 = [
+            sum(float(r["pct_rank_m1"]) for r in srows if r["pct_rank_m1"] is not None)
+            / sum(1 for r in srows if r["pct_rank_m1"] is not None)
+            for srows in by_subj.values()
+            if any(r["pct_rank_m1"] is not None for r in srows)
+        ]
+        macro_p2 = [
+            sum(float(r["pct_rank_m2"]) for r in srows if r["pct_rank_m2"] is not None)
+            / sum(1 for r in srows if r["pct_rank_m2"] is not None)
+            for srows in by_subj.values()
+            if any(r["pct_rank_m2"] is not None for r in srows)
+        ]
         return {
+            "unique_subjects": unique_subjects,
             "mapped_events": n,
+            "usable_matched_pairs_m1": usable_pairs_m1,
+            "usable_matched_pairs_m2": usable_pairs_m2,
             "hits_ge_60": sh,
             "hit_rate": round(sh / n, 4) if n else 0.0,
             "control_hit_rate": round(ch / n, 4) if n else 0.0,
@@ -690,13 +734,19 @@ def _step_5_blind_evaluation(
             "mean_event_score": me,
             "mean_control_score": mc,
             "mean_score_lift": round(me - mc, 2) if (me is not None and mc is not None) else None,
-            "mean_pct_rank_m1": round(sum(p1) / len(p1), 2) if p1 else None,
-            "mean_pct_rank_m2": round(sum(p2) / len(p2), 2) if p2 else None,
+            "event_weighted_pct_rank_m1": round(sum(p1) / len(p1), 2) if p1 else None,
+            "event_weighted_pct_rank_m2": round(sum(p2) / len(p2), 2) if p2 else None,
+            "subject_macro_pct_rank_m1": round(sum(macro_p1) / len(macro_p1), 2)
+            if macro_p1
+            else None,
+            "subject_macro_pct_rank_m2": round(sum(macro_p2) / len(macro_p2), 2)
+            if macro_p2
+            else None,
             "roc_auc_m1_natal_plus_timing": _clustered_bootstrap_auc(
-                sub, "event_score", "matched_ctrl_score"
+                sub, "event_score", "matched_ctrl_score", n_boot=5000
             ),
             "roc_auc_m2_timing_only": _clustered_bootstrap_auc(
-                sub, "timing_score", "matched_ctrl_timing"
+                sub, "timing_score", "matched_ctrl_timing", n_boot=5000
             ),
         }
 
@@ -705,6 +755,12 @@ def _step_5_blind_evaluation(
         "total_events": len(events),
         "mapped_events_scored": mapped_total,
         "unmapped_events_excluded": len(events) - mapped_total,
+        "overlapping_control_snapshots_excluded": overlapping_ctrl_skipped,
+        "control_label": "UNVERIFIED_NEGATIVE",
+        "bootstrap_resamples": 5000,
+        "year_precision_policy": "MIDPOINT_JULY_1",
+        "month_precision_policy": "MIDPOINT_DAY_15",
+        "near_event_exclusion_years": 2,
         "hit_threshold_score": _HIT_SCORE_THRESHOLD,
         "calibration_split": _split_metrics("calibration"),
         "holdout_split": _split_metrics("holdout"),
@@ -718,7 +774,7 @@ def _step_5_blind_evaluation(
         "mean_score_lift": mean_lift,
         "precision": None,
         "f1": None,
-        "note": "Calibration and holdout splits are reported separately above (never tune on holdout). Always compare hit_rate against control_baseline_hit_rate.",
+        "note": "Calibration and holdout splits are reported separately (never tune on holdout). Comparison dates are UNVERIFIED_NEGATIVE (not proven event-free) with same-year/near-event and cross-event overlaps excluded.",
     }
     domain_rows = [
         {
@@ -773,9 +829,39 @@ def _step_6_report(
         else 0.0
     )
 
+    try:
+        container_img = subprocess.check_output(
+            ["docker", "inspect", "--format", "{{.Image}}", "parashar-api"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except Exception:
+        container_img = "UNKNOWN"
+    subjects_sha = hashlib.sha256(
+        (SUITE_DIR / "reference_birth_dataset" / "subjects.json").read_bytes()
+    ).hexdigest()
+    events_sha = hashlib.sha256(
+        (SUITE_DIR / "documented_life_events" / "events.json").read_bytes()
+    ).hexdigest()
+
     report_json = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
         "engine_git_sha": git_sha,
+        "container_image_id": container_img,
+        "dataset_version": {
+            "subjects_sha256": subjects_sha,
+            "events_sha256": events_sha,
+        },
+        "scoring_config": {
+            "dasha_balance_mode": "ANGULAR",
+            "hit_threshold_score": _HIT_SCORE_THRESHOLD,
+            "year_precision_policy": "MIDPOINT_JULY_1",
+            "month_precision_policy": "MIDPOINT_DAY_15",
+            "near_event_exclusion_years": 2,
+            "bootstrap_resamples": 5000,
+            "control_label": "UNVERIFIED_NEGATIVE",
+            "eligibility_policy": "STRICT_TIER_A_SME_FAIL_CLOSED",
+        },
         "subjects_tested": len(subjects),
         "holdout_pct": holdout_pct,
         "utc_exact_matches": f"{utc_ok}/{len(astro_rows)}",
@@ -843,12 +929,12 @@ def _step_6_report(
         f"- **Pooled (diagnostic only):** hit rate **`{eval_summary['recall']}`** vs control **`{eval_summary['control_baseline_hit_rate']}`** (lift `{eval_summary['hit_rate_lift']}`, mean score `{eval_summary['mean_event_score']}` vs `{eval_summary['mean_control_score']}`, mean lift `{eval_summary['mean_score_lift']}`)",
         f"- **Honesty note:** {eval_summary['note']}",
         "",
-        "### Split-Isolated Results (Never Tune on Holdout)",
+        "### Split-Isolated Results (Never Tune on Holdout; 5,000-Resample Subject-Clustered Bootstrap)",
         "",
-        "| Split | Events | Hit Rate (>=60) | Ctrl Hit | Mean Event | Mean Ctrl | Score Lift | Pct Rank M1 | Pct Rank M2 (Timing) | AUC M1 (95% CI) | AUC M2 Timing (95% CI) |",
+        "| Split | Subjs | Events | Pairs M1/M2 | Hit (>=60) | Ctrl Hit | Lift | EW Pct M1/M2 | Macro Pct M1/M2 | AUC M1 (95% CI) | AUC M2 Timing (95% CI) |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|",
-        f"| `calibration` | {cal.get('mapped_events', 0)} | {cal.get('hit_rate', 0.0)} | {cal.get('control_hit_rate', 0.0)} | {cal.get('mean_event_score')} | {cal.get('mean_control_score')} | {cal.get('mean_score_lift')} | {cal.get('mean_pct_rank_m1')} | {cal.get('mean_pct_rank_m2')} | {(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('auc')} ({(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_low')}–{(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_high')}) | {(cal.get('roc_auc_m2_timing_only') or {}).get('auc')} ({(cal.get('roc_auc_m2_timing_only') or {}).get('ci_low')}–{(cal.get('roc_auc_m2_timing_only') or {}).get('ci_high')}) |",
-        f"| `holdout` | {hld.get('mapped_events', 0)} | {hld.get('hit_rate', 0.0)} | {hld.get('control_hit_rate', 0.0)} | {hld.get('mean_event_score')} | {hld.get('mean_control_score')} | {hld.get('mean_score_lift')} | {hld.get('mean_pct_rank_m1')} | {hld.get('mean_pct_rank_m2')} | {(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('auc')} ({(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_low')}–{(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_high')}) | {(hld.get('roc_auc_m2_timing_only') or {}).get('auc')} ({(hld.get('roc_auc_m2_timing_only') or {}).get('ci_low')}–{(hld.get('roc_auc_m2_timing_only') or {}).get('ci_high')}) |",
+        f"| `calibration` | {cal.get('unique_subjects', 0)} | {cal.get('mapped_events', 0)} | {cal.get('usable_matched_pairs_m1', 0)}/{cal.get('usable_matched_pairs_m2', 0)} | {cal.get('hit_rate', 0.0)} | {cal.get('control_hit_rate', 0.0)} | {cal.get('mean_score_lift')} | {cal.get('event_weighted_pct_rank_m1')}/{cal.get('event_weighted_pct_rank_m2')} | {cal.get('subject_macro_pct_rank_m1')}/{cal.get('subject_macro_pct_rank_m2')} | {(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('auc')} ({(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_low')}–{(cal.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_high')}) | {(cal.get('roc_auc_m2_timing_only') or {}).get('auc')} ({(cal.get('roc_auc_m2_timing_only') or {}).get('ci_low')}–{(cal.get('roc_auc_m2_timing_only') or {}).get('ci_high')}) |",
+        f"| `holdout` | {hld.get('unique_subjects', 0)} | {hld.get('mapped_events', 0)} | {hld.get('usable_matched_pairs_m1', 0)}/{hld.get('usable_matched_pairs_m2', 0)} | {hld.get('hit_rate', 0.0)} | {hld.get('control_hit_rate', 0.0)} | {hld.get('mean_score_lift')} | {hld.get('event_weighted_pct_rank_m1')}/{hld.get('event_weighted_pct_rank_m2')} | {hld.get('subject_macro_pct_rank_m1')}/{hld.get('subject_macro_pct_rank_m2')} | {(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('auc')} ({(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_low')}–{(hld.get('roc_auc_m1_natal_plus_timing') or {}).get('ci_high')}) | {(hld.get('roc_auc_m2_timing_only') or {}).get('auc')} ({(hld.get('roc_auc_m2_timing_only') or {}).get('ci_low')}–{(hld.get('roc_auc_m2_timing_only') or {}).get('ci_high')}) |",
         "",
         "### Domain-Wise Breakdown (Pooled Diagnostic)",
         "",
