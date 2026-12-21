@@ -927,7 +927,7 @@ def _build_html(
       <th>{"गुरु गोचर" if hi else "Jupiter Transit"}</th><th>{"शनि गोचर" if hi else "Saturn Transit"}</th>
       <th>{"अष्टकवर्ग (गु/श)" if hi else "SAV (JU/SA)"}</th><th>{"सक्रिय क्षेत्र" if hi else "Activated Domains"}</th>
     </tr></thead><tbody>{"".join(y10_trs)}</tbody></table>
-    <h3 class="sub-head" style="margin-top:10px;">{"विस्तृत वार्षिक फलादेश एवं उपाय (प्रत्येक वर्ष ~५०० शब्द)" if hi else "Detailed Year-by-Year Astrologer Reading & Remedies (~500 words/year)"}</h3>
+    <h3 class="sub-head" style="margin-top:10px;">{"वार्षिक फलादेश एवं सरल उपाय (प्रत्येक वर्ष ~२०० शब्द)" if hi else "Year-by-Year Reading & Practical Solutions (~200 words/year)"}</h3>
     {"".join(y10_blocks)}
     """
 

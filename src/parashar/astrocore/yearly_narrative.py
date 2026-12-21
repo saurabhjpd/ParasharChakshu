@@ -1,13 +1,8 @@
-"""Professional astrologer-style year-on-year bilingual narrative generator (~450–550 words/year).
+"""Concise, plain-spoken, astrologer-style year-on-year readings (~170–220 words/year, EN & HI).
 
-Produces grounded, non-fatalistic English and Hindi annual readings for every year in the
-rolling -3y..+7y outlook (e.g. 2023–2033), directly driven by:
-  - Active Vimshottari Mahadasha / Antardasha / Pratyantardasha lords
-  - Mid-year Jupiter (Guru) and Saturn (Shani) transits (sign, house, BAV/SAV bindus)
-  - Activated life domains
-  - Ethical, optional Vedic & practical lifestyle remedies (Upaya) tailored to each year.
-
-Strictly excludes medical diagnoses, death/lifespan predictions, and guaranteed financial claims.
+Directly tied to each year's active Vimshottari MD/AD/PD, Jupiter/Saturn transits
+(sign, house, BAV/SAV), and activated domains. Short, concrete, human language —
+no filler, no fatalism, no medical/death/financial guarantees.
 """
 
 from __future__ import annotations
@@ -43,177 +38,127 @@ _SIGN_HI = (
     "मीन",
 )
 
-_PLANET_INFO: dict[str, dict[str, str]] = {
+_PLANET: dict[str, dict[str, str]] = {
     "SU": {
         "en": "Sun",
         "hi": "सूर्य",
-        "theme_en": "identity, authority, leadership, self-respect, visibility, and vitality",
-        "theme_hi": "आत्मविश्वास, नेतृत्व, मान-सम्मान, प्रशासनिक भूमिका, पिता से जुड़े विषय और ऊर्जा",
-        "caution_en": "avoid rigidity, ego clashes with seniors, or overexerting your energy reserves",
-        "caution_hi": "अहंकार, वरिष्ठों से टकराव और अत्यधिक भागदौड़ से बचना आवश्यक रहेगा",
-        "remedy_en": "Offer water (Arghya) to the rising Sun in a copper vessel, practice consistent sleep-wake discipline, and keep promises to elders and mentors.",
-        "remedy_hi": "प्रातः तांबे के लोटे से उगते सूर्य को अर्घ्य दें, नियमित दिनचर्या अपनाएँ और बड़ों व मार्गदर्शकों के प्रति सम्मान बनाए रखें।",
-        "mantra_en": "Chant the Gayatri Mantra or 'Om Suryaya Namah' 11 times each morning for clarity.",
-        "mantra_hi": "मानसिक स्पष्टता के लिए प्रतिदिन प्रातः ११ बार गायत्री मंत्र अथवा 'ॐ सूर्याय नमः' का शांत जाप करें।",
+        "focus_en": "career authority, seniors, father, and confidence",
+        "focus_hi": "नौकरी-प्रतिष्ठा, वरिष्ठों से संबंध, पिता और आत्मविश्वास",
+        "watch_en": "ego clashes with bosses or taking on too much alone",
+        "watch_hi": "वरिष्ठों से अहंकार का टकराव और हर काम अकेले करने का दबाव",
+        "fix_en": "Offer water to the rising Sun and keep a fixed sleep schedule.",
+        "fix_hi": "सुबह उगते सूर्य को जल चढ़ाएँ और सोने-जागने का समय तय रखें।",
     },
     "MO": {
         "en": "Moon",
         "hi": "चन्द्र",
-        "theme_en": "emotional balance, home, mother, inner peace, public rapport, and intuition",
-        "theme_hi": "मन की स्थिरता, पारिवारिक सुख, माता से संबंध, संवेदनशीलता, अंतर्ज्ञान और जनसंपर्क",
-        "caution_en": "guard against mood swings, overthinking, and making major commitments solely on momentary feelings",
-        "caution_hi": "अधिक भावुकता, अनावश्यक चिंता और केवल क्षणिक भावना के आधार पर बड़े निर्णय लेने से बचें",
-        "remedy_en": "Stay well hydrated, spend quiet time near water or nature, practice gentle pranayama in the evening, and support food or milk donation on Mondays.",
-        "remedy_hi": "पर्याप्त जल पिएँ, संध्या समय प्राणायाम व ध्यान का अभ्यास करें, प्रकृति के सानिध्य में समय बिताएँ और सोमवार को अन्न या दूध का स्वैच्छिक दान करें।",
-        "mantra_en": "Repeat 'Om Som Somaya Namah' 11 times calmly before sleep to steady the mind.",
-        "mantra_hi": "मन की शांति के लिए रात्रि में विश्राम से पूर्व ११ बार 'ॐ सों सोमाय नमः' का स्मरण करें।",
+        "focus_en": "peace of mind, home, mother, and close relationships",
+        "focus_hi": "मन की शांति, घर-परिवार, माता और करीबी रिश्ते",
+        "watch_en": "overthinking and deciding big matters while stressed or upset",
+        "watch_hi": "ज्यादा सोचना और तनाव या भावुकता में बड़े फैसले लेना",
+        "fix_en": "Walk quietly every evening, drink enough water, and donate food or milk on Mondays.",
+        "fix_hi": "शाम को शांत टहलें, पर्याप्त पानी पिएँ और सोमवार को भोजन या दूध का दान करें।",
     },
     "MA": {
         "en": "Mars",
         "hi": "मंगल",
-        "theme_en": "courage, initiative, technical skill, physical drive, property, and decisive execution",
-        "theme_hi": "साहस, पहल शक्ति, तकनीकी कौशल, कार्यक्षमता, भूमि-भवन से जुड़े प्रयास और निर्णायक क्रियान्वयन",
-        "caution_en": "temper impatience, sharp speech, and rushed decisions in partnerships or financial commitments",
-        "caution_hi": "जल्दबाजी, कठोर वाणी, क्रोध और बिना सोचे-समझे किए गए आर्थिक या साझेदारी निर्णयों पर नियंत्रण रखें",
-        "remedy_en": "Channel energy into structured physical exercise, practice a 24-hour pause before replying to disputes, and offer voluntary seva or red lentil charity on Tuesdays.",
-        "remedy_hi": "नियमित व्यायाम द्वारा ऊर्जा को सकारात्मक दिशा दें, विवादित संवाद में तुरंत प्रतिक्रिया देने से बचें और मंगलवार को मसूर की दाल अथवा सेवा कार्य का संकल्प लें।",
-        "mantra_en": "Recite Hanuman Chalisa or 'Om Angarakaya Namah' on Tuesdays for grounded focus.",
-        "mantra_hi": "स्थिर साहस और संयम के लिए मंगलवार को हनुमान चालीसा का पाठ या 'ॐ अङ्गारकाय नमः' का जाप करें।",
+        "focus_en": "action, courage, property, technical work, and bold moves",
+        "focus_hi": "साहस, नई पहल, प्रॉपर्टी, तकनीकी काम और ठोस फैसले",
+        "watch_en": "hasty reactions, sharp words, and rushing into risky deals",
+        "watch_hi": "जल्दबाजी, तीखे शब्द और जोखिम भरे सौदों में हड़बड़ी",
+        "fix_en": "Exercise daily to burn excess stress; wait 24 hours before answering arguments.",
+        "fix_hi": "तनाव घटाने के लिए रोज व्यायाम करें और बहस का जवाब २४ घंटे रुककर दें।",
     },
     "ME": {
         "en": "Mercury",
         "hi": "बुध",
-        "theme_en": "communication, writing, learning, analytics, trade, negotiations, and adaptability",
-        "theme_hi": "संवाद कौशल, लेखन, अध्ययन, विश्लेषण, व्यापार, समझौते, तकनीकी दक्षता और अनुकूलनशीलता",
-        "caution_en": "avoid scattered focus, verbal misunderstandings, and skipping fine-print review in contracts",
-        "caution_hi": "ध्यान भटकने, संवाद की गलतफहमी और महत्वपूर्ण दस्तावेजों को बिना जांचे स्वीकार करने से बचें",
-        "remedy_en": "Maintain a written weekly priority journal, double-check legal or business wording calmly, and support students with books or stationery on Wednesdays.",
-        "remedy_hi": "सप्ताह की प्राथमिकताओं की लिखित सूची रखें, महत्वपूर्ण दस्तावेजों की शांत समीक्षा करें और बुधवार को विद्यार्थियों को पुस्तक या लेखन सामग्री भेंट करें।",
-        "mantra_en": "Chant 'Om Budhaya Namah' 11 times on Wednesdays while focusing on clear, truthful speech.",
-        "mantra_hi": "स्पष्ट बुद्धि व संवाद के लिए बुधवार को ११ बार 'ॐ बुधाय नमः' का जाप करें।",
+        "focus_en": "work communication, learning, writing, business, and agreements",
+        "focus_hi": "कामकाज की बातचीत, पढ़ाई, लेखन, व्यापार और समझौते",
+        "watch_en": "misunderstandings, scattered focus, and signing without reading fine print",
+        "watch_hi": "गलतफहमी, ध्यान भटकना और बिना पढ़े कागजों पर हस्ताक्षर करना",
+        "fix_en": "Put key commitments in writing and help a student with books on Wednesdays.",
+        "fix_hi": "जरूरी बातें लिखकर तय करें और बुधवार को किसी विद्यार्थी को किताब या कॉपी दें।",
     },
     "JU": {
         "en": "Jupiter",
         "hi": "गुरु",
-        "theme_en": "wisdom, dharma, mentorship, higher learning, expansion, ethics, and long-term prosperity",
-        "theme_hi": "ज्ञान, धर्म, मार्गदर्शन, उच्च शिक्षा, सकारात्मक विस्तार, नैतिक निर्णय और दीर्घकालिक समृद्धि",
-        "caution_en": "avoid complacency, over-promising beyond realistic capacity, or neglecting practical details",
-        "caution_hi": "अति-आत्मविश्वास, क्षमता से अधिक वादे करने और व्यावहारिक विवरणों की अनदेखी से बचें",
-        "remedy_en": "Respect teachers and elders, read uplifting philosophical or skill-building texts weekly, and share knowledge or yellow food/dal charity on Thursdays.",
-        "remedy_hi": "गुरुजनों व अनुभवी लोगों का मार्गदर्शन लें, प्रति सप्ताह ज्ञानवर्धक स्वाध्याय करें और गुरुवार को चना दाल या ज्ञान-दान का अभ्यास करें।",
-        "mantra_en": "Chant 'Om Gurave Namah' 11 times on Thursdays to cultivate discernment and grace.",
-        "mantra_hi": "विवेक और शुभ दृष्टि के लिए गुरुवार को ११ बार 'ॐ गुरवे नमः' का जाप करें।",
+        "focus_en": "growth, learning, mentors, children, and long-term plans",
+        "focus_hi": "तरक्की, पढ़ाई, बड़ों की सलाह, संतान और लंबी योजनाएँ",
+        "watch_en": "overconfidence, promising more than you can deliver, or ignoring details",
+        "watch_hi": "अति-आत्मविश्वास, क्षमता से ज्यादा वादे और छोटे विवरण छोड़ देना",
+        "fix_en": "Take advice from a trusted elder and share yellow dal or help a teacher on Thursdays.",
+        "fix_hi": "अनुभवी बड़े की सलाह लें और गुरुवार को चना दाल का दान या किसी शिक्षक की मदद करें।",
     },
     "VE": {
         "en": "Venus",
         "hi": "शुक्र",
-        "theme_en": "relationships, harmony, aesthetics, creativity, comfort, diplomacy, and value creation",
-        "theme_hi": "दांपत्य व संबंध सामंजस्य, कला, रचनात्मकता, सुख-सुविधा, कूटनीति और जीवन की गुणवत्ता",
-        "caution_en": "steer clear of impulsive luxury spending, people-pleasing at your own cost, or avoidance of honest dialogue",
-        "caution_hi": "अनावश्यक विलासितापूर्ण व्यय, दिखावे और संबंधों में स्पष्ट संवाद टालने की प्रवृत्ति से बचें",
-        "remedy_en": "Keep living and working spaces clean and harmonious, budget discretionary spending thoughtfully, and cultivate gratitude and fairness toward loved ones on Fridays.",
-        "remedy_hi": "अपने निवास व कार्यस्थल को स्वच्छ व सुंदर रखें, खर्चों का संतुलित बजट बनाएँ और शुक्रवार को संबंधों में कृतज्ञता व सौहार्द को प्राथमिकता दें।",
-        "mantra_en": "Repeat 'Om Shukraya Namah' 11 times on Fridays for balanced refinement.",
-        "mantra_hi": "संतुलित सौहार्द के लिए शुक्रवार को ११ बार 'ॐ शुक्राय नमः' का शांत जाप करें।",
+        "focus_en": "marriage, partnerships, comfort, creativity, and money flow",
+        "focus_hi": "शादी-संबंध, साझेदारी, सुख-सुविधा, रचनात्मक काम और धन का प्रवाह",
+        "watch_en": "impulse spending and avoiding honest talks with loved ones",
+        "watch_hi": "बिना सोचे खर्च करना और अपनों से जरूरी बातचीत टालना",
+        "fix_en": "Set a monthly spending limit and keep home/desk neat; speak kindly on Fridays.",
+        "fix_hi": "मासिक खर्च की सीमा तय करें, घर-टेबल साफ रखें और शुक्रवार को मधुर व्यवहार रखें।",
     },
     "SA": {
         "en": "Saturn",
         "hi": "शनि",
-        "theme_en": "discipline, patience, responsibility, structural foundations, karma, and enduring achievement",
-        "theme_hi": "अनुशासन, धैर्य, उत्तरदायित्व, स्थायी आधार, कर्मनिष्ठा, परिश्रम और दीर्घकालिक सफलता",
-        "caution_en": "resist pessimism, isolation, or shortcuts; steady incremental effort outperforms haste here",
-        "caution_hi": "निराशा, एकाकीपन और शॉर्टकट की प्रवृत्ति से बचें; इस समय निरंतर व धैर्यपूर्ण प्रयास ही सर्वोत्तम फल देता है",
-        "remedy_en": "Build predictable routines, honor every commitment on time, show kindness to workers and elders, and contribute voluntary service or sesame/blanket charity on Saturdays.",
-        "remedy_hi": "समय की पाबंदी और नियमित कार्यशैली अपनाएँ, परिश्रमी लोगों व वृद्धों के प्रति सहानुभूति रखें और शनिवार को सेवा अथवा तिल-कंबल आदि का स्वैच्छिक दान करें।",
-        "mantra_en": "Chant 'Om Sham Shanicharaya Namah' 11 times on Saturdays to build calm endurance.",
-        "mantra_hi": "धैर्य और मानसिक दृढ़ता के लिए शनिवार को ११ बार 'ॐ शं शनैश्चराय नमः' का जाप करें।",
+        "focus_en": "hard work, patience, responsibility, and stable foundations",
+        "focus_hi": "मेहनत, धैर्य, जिम्मेदारी और मजबूत भविष्य की नींव",
+        "watch_en": "slow progress feeling discouraging, burnout, or cutting corners",
+        "watch_hi": "धीमी प्रगति से निराश होना, थकान और काम में शॉर्टकट लेना",
+        "fix_en": "Finish one priority task early each day and help elders or workers on Saturdays.",
+        "fix_hi": "रोज सुबह सबसे जरूरी काम पहले पूरा करें और शनिवार को बुजुर्गों या कामगारों की मदद करें।",
     },
     "RA": {
         "en": "Rahu",
         "hi": "राहु",
-        "theme_en": "ambition, innovation, foreign connections, unconventional paths, and rapid reinvention",
-        "theme_hi": "महत्वाकांक्षा, नवाचार, विदेश संपर्क, तकनीक, अपरंपरागत अवसर और जीवन में तेज़ बदलाव",
-        "caution_en": "guard against restless illusions, speculative overreach, and chasing hype over verifiable substance",
-        "caution_hi": "भ्रम, जल्दबाजी में अत्यधिक जोखिम, अफवाहों और केवल बाहरी चमक के पीछे भागने से बचें",
-        "remedy_en": "Verify every major fact with a trusted advisor before committing, reduce screen/information overload, and practice grounding service or cleanliness habits.",
-        "remedy_hi": "किसी भी बड़े निर्णय से पहले विश्वसनीय सलाहकार से तथ्यों की पुष्टि करें, अनावश्यक सूचना-प्रवाह कम करें और स्वच्छता व सेवा भाव को अपनाएँ।",
-        "mantra_en": "Meditate with slow breathing and repeat 'Om Rahave Namah' 11 times at dusk for discernment.",
-        "mantra_hi": "विवेक और मानसिक स्थिरता के लिए संध्या समय शांत श्वास के साथ ११ बार 'ॐ राहवे नमः' का जाप करें।",
+        "focus_en": "big ambition, new technology, foreign links, and sudden changes",
+        "focus_hi": "बड़ी महत्वाकांक्षा, नई तकनीक, विदेश से जुड़े काम और अचानक बदलाव",
+        "watch_en": "chasing hype, confusion, or trusting unverified offers",
+        "watch_hi": "देखा-देखी में फैसला, भ्रम और बिना जांच के प्रस्तावों पर भरोसा",
+        "fix_en": "Fact-check every big offer with two people you trust; cut late-night screen time.",
+        "fix_hi": "हर बड़े प्रस्ताव की दो भरोसेमंद लोगों से जांच करें और देर रात मोबाइल कम चलाएँ।",
     },
     "KE": {
         "en": "Ketu",
         "hi": "केतु",
-        "theme_en": "introspection, research, spiritual depth, simplification, detachment, and quiet mastery",
-        "theme_hi": "आत्मचिंतन, गहन शोध, आध्यात्मिक परिपक्वता, सरलता, वैराग्य और शांत विशेषज्ञता",
-        "caution_en": "avoid unnecessary withdrawal, vagueness in practical duties, or neglecting clear communication",
-        "caution_hi": "अत्यधिक अलगाव, व्यावहारिक दायित्वों की उपेक्षा और संवाद में अस्पष्टता से बचें",
-        "remedy_en": "Pair quiet reflection or journaling with concrete daily checklists, stay connected with caring mentors, and offer silent acts of compassion or animal care.",
-        "remedy_hi": "ध्यान व चिंतन के साथ दैनिक व्यावहारिक कार्यों की स्पष्ट सूची बनाएँ, शुभचिंतकों से जुड़े रहें और मूक जीवों की सेवा व करुणा का अभ्यास करें।",
-        "mantra_en": "Chant 'Om Ketave Namah' 11 times quietly on Tuesdays or Saturdays for inner clarity.",
-        "mantra_hi": "आंतरिक स्पष्टता के लिए मंगलवार या शनिवार को शांत मन से ११ बार 'ॐ केतवे नमः' का जाप करें।",
+        "focus_en": "quiet focus, research, inner clarity, and letting go of clutter",
+        "focus_hi": "शांत एकाग्रता, शोध, मन की स्पष्टता और फालतू उलझन छोड़ना",
+        "watch_en": "pulling away too much or leaving routine tasks unfinished",
+        "watch_hi": "लोगों से जरूरत से ज्यादा कटना और रोज के काम अधूरे छोड़ देना",
+        "fix_en": "Use a simple daily checklist and spend 10 quiet minutes breathing or praying.",
+        "fix_hi": "रोज ३ जरूरी कामों की छोटी सूची बनाएँ और १० मिनट शांत बैठकर ध्यान करें।",
     },
 }
 
-_HOUSE_THEME_EN: dict[int, str] = {
-    1: "personal direction, vitality, self-presentation, and new beginnings",
-    2: "family values, accumulated savings, voice, and material stability",
-    3: "initiative, short journeys, siblings, writing, and skillful effort",
-    4: "home environment, emotional peace, property, and foundational security",
-    5: "creative expression, education, strategic judgment, and children",
-    6: "daily routines, problem-solving, service, resilience, and workplace discipline",
-    7: "marriage, committed partnerships, public dealings, and mutual balance",
-    8: "deep transformation, research, shared finances, and inner resilience",
-    9: "higher wisdom, mentors, dharma, long journeys, and fortunate guidance",
-    10: "career stature, professional visibility, leadership, and civic duty",
-    11: "gains, long-term aspirations, networks, friendships, and collective growth",
-    12: "reflection, retreats, foreign links, letting go, and spiritual renewal",
+_HOUSE_EN: dict[int, str] = {
+    1: "your energy, image, and personal decisions",
+    2: "family, savings, and income",
+    3: "effort, siblings, short trips, and skills",
+    4: "home, mother, property, and peace of mind",
+    5: "children, studies, creativity, and smart planning",
+    6: "job routine, debts, and daily health habits",
+    7: "marriage, spouse, and business partnerships",
+    8: "sudden changes, joint finances, and research",
+    9: "luck, travel, mentors, and higher learning",
+    10: "career status, promotions, and public work",
+    11: "gains, friends, networks, and goals",
+    12: "expenses, rest, foreign links, and letting go",
 }
-
-_HOUSE_THEME_HI: dict[int, str] = {
-    1: "व्यक्तिगत दिशा, ऊर्जा, आत्म-छवि और नई शुरुआत",
-    2: "पारिवारिक मूल्य, संचित धन, वाणी और आर्थिक स्थिरता",
-    3: "साहसिक पहल, छोटी यात्राएँ, भाई-बहन, लेखन और कौशल विकास",
-    4: "गृह-सुख, मानसिक शांति, संपत्ति और जीवन की मूलभूत सुरक्षा",
-    5: "रचनात्मकता, शिक्षा, विवेकपूर्ण निर्णय और संतान से जुड़े विषय",
-    6: "दैनिक दिनचर्या, समाधान-कौशल, सेवा, प्रतिरोधक क्षमता और कार्यस्थल अनुशासन",
-    7: "दांपत्य, साझेदारी, सार्वजनिक व्यवहार और पारस्परिक संतुलन",
-    8: "गहन रूपांतरण, शोध, साझा संसाधन और आंतरिक धैर्य",
-    9: "उच्च ज्ञान, गुरुजन, धर्म, लंबी यात्राएँ और शुभ मार्गदर्शन",
-    10: "करियर की प्रतिष्ठा, कार्यक्षेत्र में दृश्यता, नेतृत्व और उत्तरदायित्व",
-    11: "लाभ, दीर्घकालिक लक्ष्य, संपर्क सूत्र, मित्रता और सामूहिक प्रगति",
-    12: "आत्ममंथन, विश्राम, विदेश संपर्क, अनावश्यक भार त्यागना और आध्यात्मिक नवजागरण",
+_HOUSE_HI: dict[int, str] = {
+    1: "आपकी ऊर्जा, छवि और निजी फैसले",
+    2: "परिवार, बचत और आमदनी",
+    3: "मेहनत, भाई-बहन, छोटी यात्राएँ और कौशल",
+    4: "घर, माता, प्रॉपर्टी और मन की शांति",
+    5: "संतान, पढ़ाई, रचनात्मकता और सही योजना",
+    6: "नौकरी की दिनचर्या, कर्ज और स्वास्थ्य की आदतें",
+    7: "शादी, जीवनसाथी और साझेदारी",
+    8: "अचानक बदलाव, साझा पैसा और शोध",
+    9: "भाग्य, यात्रा, बड़ों का साथ और उच्च शिक्षा",
+    10: "करियर की तरक्की, पद और नाम",
+    11: "लाभ, दोस्त, संपर्क और बड़े लक्ष्य",
+    12: "खर्च, आराम, विदेश से जुड़े काम और अनावश्यक बोझ छोड़ना",
 }
-
-_DOM_EN = {
-    "career": "career and public responsibility",
-    "wealth": "financial stewardship and wealth",
-    "relationships": "relationships and family harmony",
-    "education": "learning, research, and mental growth",
-    "health": "energy balance and lifestyle care",
-}
-_DOM_HI = {
-    "career": "करियर और सार्वजनिक उत्तरदायित्व",
-    "wealth": "आर्थिक प्रबंधन और धन-संपदा",
-    "relationships": "संबंध और पारिवारिक सामंजस्य",
-    "education": "शिक्षा, शोध और बौद्धिक विकास",
-    "health": "ऊर्जा संतुलन और दिनचर्या देखभाल",
-}
-
-
-def _bav_tone_en(bav: int) -> str:
-    if bav >= 5:
-        return f"strong Ashtakavarga support ({bav} bindus), enabling smoother results"
-    if bav == 4:
-        return f"balanced Ashtakavarga support ({bav} bindus), rewarding consistent effort"
-    return f"modest Ashtakavarga support ({bav} bindus), asking for patience and careful pacing"
-
-
-def _bav_tone_hi(bav: int) -> str:
-    if bav >= 5:
-        return f"उत्तम अष्टकवर्ग बल ({bav} बिंदु), जिससे सकारात्मक परिणाम सहजता से मिलते हैं"
-    if bav == 4:
-        return f"संतुलित अष्टकवर्ग बल ({bav} बिंदु), जो निरंतर प्रयास से शुभ फल देता है"
-    return f"सामान्य से कम अष्टकवर्ग बल ({bav} बिंदु), जहाँ धैर्य और योजनाबद्ध गति आवश्यक है"
 
 
 def build_yearly_narrative(
@@ -221,7 +166,7 @@ def build_yearly_narrative(
     *,
     current_year: int,
 ) -> dict[str, Any]:
-    """Build ~450–550 word professional EN & HI annual reading + actionable Upaya solutions."""
+    """Build a crisp, concrete ~170–220 word EN & HI reading + 2–3 practical solutions."""
     yr = int(entry["year"])
     md = str(entry.get("md", "JU"))
     ad = str(entry.get("ad", "ME"))
@@ -229,107 +174,90 @@ def build_yearly_narrative(
     ju_s = int(entry.get("ju_sign", 1))
     ju_h = int(entry.get("ju_house", 1))
     ju_bav = int(entry.get("ju_bav", 4))
-    ju_sav = int(entry.get("ju_sav", 28))
     sa_s = int(entry.get("sa_sign", 1))
     sa_h = int(entry.get("sa_house", 1))
     sa_bav = int(entry.get("sa_bav", 4))
-    sa_sav = int(entry.get("sa_sav", 28))
-    doms = [str(d) for d in (entry.get("activated_domains") or ["career"])]
 
-    pi_md = _PLANET_INFO.get(md, _PLANET_INFO["JU"])
-    pi_ad = _PLANET_INFO.get(ad, _PLANET_INFO["ME"])
-    pi_pd = _PLANET_INFO.get(pd, _PLANET_INFO["SU"])
+    p_md = _PLANET.get(md, _PLANET["JU"])
+    p_ad = _PLANET.get(ad, _PLANET["ME"])
+    p_pd = _PLANET.get(pd, _PLANET["SU"])
 
     if yr == current_year:
-        phase_en, phase_hi = "Current Focus Year", "वर्तमान मुख्य वर्ष"
+        tag_en, tag_hi = "this year", "इस साल"
+        phase = "current"
     elif yr < current_year:
-        phase_en, phase_hi = "Retrospective Year (Review)", "गत वर्ष (समीक्षा)"
+        tag_en, tag_hi = f"in {yr} (past review)", f"{yr} (बीता हुआ साल)"
+        phase = "past"
     else:
-        phase_en, phase_hi = "Upcoming Year (Planning)", "आगामी वर्ष (योजना)"
+        tag_en, tag_hi = f"in {yr}", f"{yr} में"
+        phase = "upcoming"
 
-    dom_list_en = ", ".join(_DOM_EN.get(d, d) for d in doms)
-    dom_list_hi = ", ".join(_DOM_HI.get(d, d) for d in doms)
+    ju_tone_en = (
+        "strong support" if ju_bav >= 5 else ("steady help" if ju_bav == 4 else "slow results")
+    )
+    ju_tone_hi = "अच्छा सहयोग" if ju_bav >= 5 else ("सामान्य सहयोग" if ju_bav == 4 else "धीमा परिणाम")
+    sa_tone_en = (
+        "rewarding steady work"
+        if sa_bav >= 5
+        else ("asking for patience" if sa_bav == 4 else "testing your discipline")
+    )
+    sa_tone_hi = (
+        "लगातार मेहनत का अच्छा फल"
+        if sa_bav >= 5
+        else ("धैर्य की जरूरत" if sa_bav == 4 else "कड़े अनुशासन की परीक्षा")
+    )
+
+    if pd == md:
+        pd_line_en = f"Because {p_pd['en']} repeats as your sub-period, those same {p_md['en']} priorities feel doubly clear."
+        pd_line_hi = f"चूंकि {p_pd['hi']} ही प्रत्यंतर में भी है, इसलिए {p_md['hi']} से जुड़े विषय और स्पष्ट होकर सामने आएंगे।"
+    elif pd == ad:
+        pd_line_en = f"Because {p_pd['en']} repeats in the sub-period, {p_ad['en']} themes dominate day-to-day choices."
+        pd_line_hi = f"चूंकि {p_pd['hi']} ही प्रत्यंतर में भी है, इसलिए रोजमर्रा के निर्णयों में {p_ad['hi']} का प्रभाव सबसे ज्यादा रहेगा।"
+    else:
+        pd_line_en = f"Expect the clearest movement around decisions tied to {p_pd['focus_en']}."
+        pd_line_hi = f"साल के बीच के फैसलों में {p_pd['focus_hi']} की झलक साफ दिखेगी।"
 
     en_text = (
-        f"Overview for {yr} ({phase_en}): From a classical Parashari viewpoint, {yr} is shaped by the "
-        f"combined unfolding of the {pi_md['en']} Mahadasha, {pi_ad['en']} Antardasha, and {pi_pd['en']} "
-        f"Pratyantardasha, framed by Jupiter transiting {_SIGN_EN[ju_s - 1]} (House {ju_h}) and Saturn "
-        f"transiting {_SIGN_EN[sa_s - 1]} (House {sa_h}). Taken together, these influences form a clear "
-        f"directional theme rather than fixed destiny, highlighting {dom_list_en}. Read past years as "
-        f"reflective milestones showing how your chart responded to these lords, and future years as "
-        f"practical planning windows where conscious choices amplify strengths and cushion challenges.\n\n"
-        f"Dasha Influence ({pi_md['en']} / {pi_ad['en']} / {pi_pd['en']}): The Mahadasha lord {pi_md['en']} "
-        f"sets the broader multi-year backdrop around {pi_md['theme_en']}. Within that canvas, the "
-        f"Antardasha lord {pi_ad['en']} directly activates {pi_ad['theme_en']}, giving {yr} its distinct "
-        f"flavour and day-to-day priorities. Around the midpoint of the year, the finer Pratyantardasha "
-        f"of {pi_pd['en']} colours decision timing through {pi_pd['theme_en']}. When you align your "
-        f"schedules, skill investments, and key conversations with these three planetary themes, progress "
-        f"tends to feel natural and well supported. Conversely, pushing against the grain by neglecting "
-        f"balance can trigger friction: specifically, {pi_md['caution_en']}, and {pi_ad['caution_en']}.\n\n"
-        f"Jupiter Transit — Opportunity & Growth ({_SIGN_EN[ju_s - 1]}, House {ju_h}): Mid-year Jupiter "
-        f"moves through your House {ju_h}, shedding protective light upon {_HOUSE_THEME_EN[ju_h]}. With "
-        f"{_bav_tone_en(ju_bav)} and a Sarvashtakavarga total of {ju_sav} bindus in that sign, this "
-        f"transit acts as your primary window for constructive expansion, wise counsel, and timely "
-        f"encouragement. Focus your proactive initiatives—learning, mentorship, long-term commitments, or "
-        f"strategic collaborations—on the themes of House {ju_h}. Keep expectations realistic and grounded "
-        f"in documented preparation so opportunities translate into durable value rather than temporary "
-        f"enthusiasm.\n\n"
-        f"Saturn Transit — Structure & Discipline ({_SIGN_EN[sa_s - 1]}, House {sa_h}): Simultaneously, "
-        f"Saturn travels through your House {sa_h}, asking for maturity, patience, and solid foundations "
-        f"in {_HOUSE_THEME_EN[sa_h]}. It carries {_bav_tone_en(sa_bav)} (sign SAV {sa_sav} bindus). "
-        f"Saturn never denies honest, sustained effort; it simply trims away shortcuts and encourages "
-        f"cleaner systems. Review your obligations in House {sa_h} quarterly, pace your workload carefully, "
-        f"and treat any temporary delay as an invitation to strengthen quality and reliability.\n\n"
-        f"Recommended Solutions & Practical Upaya for {yr}: (1) Primary {pi_md['en']} alignment: "
-        f"{pi_md['remedy_en']} {pi_md['mantra_en']} (2) Supporting {pi_ad['en']} balance: "
-        f"{pi_ad['remedy_en']} (3) Saturn discipline habit: {pi_ad['mantra_en']} Keep all traditional "
-        f"remedies optional, calm, and service-oriented. Paired with clear planning, ethical conduct, and "
-        f"steady self-care, {yr} offers meaningful room for grounded growth and lasting composure. "
-        f"(Interpretive guidance based on Parashari principles; not a medical, legal, or financial guarantee.)"
+        f"Main theme for {tag_en} ({p_md['en']}–{p_ad['en']}–{p_pd['en']}): "
+        f"Your energy centres on {p_ad['focus_en']}, inside a bigger {p_md['en']} phase about {p_md['focus_en']}. "
+        f"{pd_line_en}\n\n"
+        f"What helps: Jupiter in {_SIGN_EN[ju_s - 1]} (House {ju_h}, BAV {ju_bav}) brings {ju_tone_en} to "
+        f"{_HOUSE_EN[ju_h]}. Use this window for practical steps—learning, good advice, and planned moves "
+        f"in that area will pay off better than chasing quick wins.\n\n"
+        f"What to watch: Saturn in {_SIGN_EN[sa_s - 1]} (House {sa_h}, BAV {sa_bav}) is {sa_tone_en} in "
+        f"{_HOUSE_EN[sa_h]}. Stay alert for {p_ad['watch_en']}. Do not rush commitments or let pressure build silently.\n\n"
+        f"What to do: {p_md['fix_en']} {p_ad['fix_en']} Review your main goal every three months and drop "
+        f"one distraction that drains time or money."
     )
 
     hi_text = (
-        f"वर्ष {yr} का समग्र दृष्टिकोण ({phase_hi}): पारंपरिक पाराशरी ज्योतिष के अनुसार यह वर्ष "
-        f"{pi_md['hi']} की महादशा, {pi_ad['hi']} की अंतर्दशा तथा {pi_pd['hi']} की प्रत्यंतर्दशा के "
-        f"संयुक्त प्रभाव में गतिमान रहेगा। इसके साथ ही गुरु का {_SIGN_HI[ju_s - 1]} राशि (भाव {ju_h}) में "
-        f"तथा शनि का {_SIGN_HI[sa_s - 1]} राशि (भाव {sa_h}) में गोचर इस वर्ष की प्रमुख दिशा तय करता है। "
-        f"ये योग किसी अटल भाग्य का नहीं, बल्कि संभावित प्रवृत्तियों का संकेत देते हैं, जिनमें विशेष रूप से "
-        f"{dom_list_hi} सक्रिय रहेंगे। गत वर्षों को आत्मनिरीक्षण और अनुभव की समीक्षा के रूप में देखें, तथा "
-        f"आगामी वर्षों को सुनियोजित कर्म और समझदारी भरे निर्णयों के अवसर के रूप में अपनाएँ।\n\n"
-        f"दशा प्रभाव ({pi_md['hi']} / {pi_ad['hi']} / {pi_pd['hi']}): महादशा स्वामी {pi_md['hi']} "
-        f"दीर्घकालिक पृष्ठभूमि के रूप में {pi_md['theme_hi']} को प्रमुखता देते हैं। इसके भीतर अंतर्दशा स्वामी "
-        f"{pi_ad['hi']} सीधे तौर पर {pi_ad['theme_hi']} को सक्रिय करते हुए इस वर्ष की वास्तविक प्राथमिकताएँ "
-        f"तय करते हैं। वर्ष के मध्य भाग में प्रत्यंतर्दशा स्वामी {pi_pd['hi']} आपके निर्णयों व संवाद में "
-        f"{pi_pd['theme_hi']} का रंग जोड़ते हैं। जब आप अपनी ऊर्जा और समय को इन विषयों के अनुरूप ढालते हैं, "
-        f"तो कार्य सहजता से आगे बढ़ते हैं। इसके विपरीत सावधानी के रूप में {pi_md['caution_hi']}, और साथ ही "
-        f"{pi_ad['caution_hi']}।\n\n"
-        f"गुरु गोचर — अवसर व विस्तार ({_SIGN_HI[ju_s - 1]} राशि, भाव {ju_h}): वर्ष के मध्य में देवगुरु "
-        f"बृहस्पति आपके भाव {ju_h} से गोचर कर {_HOUSE_THEME_HI[ju_h]} पर शुभ दृष्टि व संरक्षण प्रदान करते हैं। "
-        f"यहाँ {_bav_tone_hi(ju_bav)} तथा इस राशि का सर्वाष्टकवर्ग बल {ju_sav} बिंदु है। यह भाव शिक्षा, "
-        f"सकारात्मक विस्तार, वरिष्ठों के मार्गदर्शन और नई संभावनाओं के लिए वर्ष की मुख्य खिड़की बनता है। "
-        f"अपनी रचनात्मक पहल, अध्ययन व दीर्घकालिक योजनाओं को इन्हीं विषयों पर केंद्रित रखें ताकि अवसर स्थायी "
-        f"उपलब्धि में परिवर्तित हो सकें।\n\n"
-        f"शनि गोचर — अनुशासन व स्थायित्व ({_SIGN_HI[sa_s - 1]} राशि, भाव {sa_h}): इसी समय शनिदेव आपके "
-        f"भाव {sa_h} में संचरण करते हुए {_HOUSE_THEME_HI[sa_h]} में परिपक्वता, धैर्य और मजबूत आधार बनाने "
-        f"की अपेक्षा रखते हैं। यहाँ {_bav_tone_hi(sa_bav)} (सर्वाष्टकवर्ग {sa_sav} बिंदु) है। शनि ईमानदार "
-        f"परिश्रम का फल कभी नहीं रोकते; वे केवल शॉर्टकट हटाकर कार्यप्रणाली को सुदृढ़ बनाते हैं। प्रत्येक तिमाही "
-        f"में इस भाव से जुड़े दायित्वों की शांति से समीक्षा करें और किसी भी विलंब को अपनी गुणवत्ता सुधारने के "
-        f"अवसर के रूप में लें।\n\n"
-        f"वर्ष {yr} के लिए व्यावहारिक समाधान एवं उपाय (उपाय पूर्णतः स्वैच्छिक व सेवा-भाव आधारित हैं): "
-        f"(१) प्रमुख {pi_md['hi']} संतुलन: {pi_md['remedy_hi']} {pi_md['mantra_hi']} "
-        f"(२) सहायक {pi_ad['hi']} सामंजस्य: {pi_ad['remedy_hi']} "
-        f"(३) संयम व स्पष्टता अभ्यास: {pi_ad['mantra_hi']} भय या महंगे रत्नों के दबाव के बिना, नियमित "
-        f"दिनचर्या, नैतिक आचरण और शांत सेवा के साथ यह वर्ष सार्थक प्रगति और आंतरिक संतुलन दे सकता है। "
-        f"(यह पाराशरी सिद्धांतों पर आधारित व्याख्यात्मक मार्गदर्शन है; चिकित्सा, कानूनी या वित्तीय गारंटी नहीं।)"
+        f"{tag_hi} का मुख्य हाल ({p_md['hi']}–{p_ad['hi']}–{p_pd['hi']}): "
+        f"इस समय आपका पूरा ध्यान {p_ad['focus_hi']} पर रहेगा, जबकि बड़ी पृष्ठभूमि {p_md['hi']} की "
+        f"({p_md['focus_hi']}) है। {pd_line_hi}\n\n"
+        f"कहाँ से मदद मिलेगी: {_SIGN_HI[ju_s - 1]} राशि (भाव {ju_h}, BAV {ju_bav}) में गुरु "
+        f"{_HOUSE_HI[ju_h]} में {ju_tone_hi} दे रहे हैं। इस विषय में पढ़ाई, सही सलाह और सोच-समझकर "
+        f"उठाए गए कदम जल्दबाजी के मुकाबले बेहतर नतीजे देंगे।\n\n"
+        f"किस बात से सावधान रहें: {_SIGN_HI[sa_s - 1]} राशि (भाव {sa_h}, BAV {sa_bav}) में शनि "
+        f"{_HOUSE_HI[sa_h]} में {sa_tone_hi} दे रहे हैं। खासतौर पर {p_ad['watch_hi']} से बचें। "
+        f"किसी दबाव या गुस्से में बड़ा फैसला न लें।\n\n"
+        f"क्या करें: {p_md['fix_hi']} {p_ad['fix_hi']} हर तीन महीने में अपने एक मुख्य लक्ष्य की जांच "
+        f"करें और एक ऐसा खर्च या आदत बंद करें जो समय बर्बाद कर रही है।"
     )
 
+    sol_en = [
+        p_md["fix_en"],
+        p_ad["fix_en"],
+        f"Pause before big choices in {_HOUSE_EN[sa_h]}; review progress quarterly.",
+    ]
+    sol_hi = [
+        p_md["fix_hi"],
+        p_ad["fix_hi"],
+        f"{_HOUSE_HI[sa_h]} से जुड़े बड़े फैसले जल्दबाजी में न लें; हर ३ महीने में काम की समीक्षा करें।",
+    ]
     return {
-        "phase": "current" if yr == current_year else ("past" if yr < current_year else "upcoming"),
+        "phase": phase,
         "narrative": {"en": en_text, "hi": hi_text},
-        "solutions": {
-            "en": [pi_md["remedy_en"], pi_md["mantra_en"], pi_ad["remedy_en"]],
-            "hi": [pi_md["remedy_hi"], pi_md["mantra_hi"], pi_ad["remedy_hi"]],
-        },
+        "solutions": {"en": sol_en, "hi": sol_hi},
         "word_count_en": len(en_text.split()),
         "word_count_hi": len(hi_text.split()),
     }
@@ -340,7 +268,7 @@ def enrich_yearly_outlook_with_narratives(
     *,
     current_year: int,
 ) -> list[dict[str, Any]]:
-    """Attach ~500-word EN/HI narrative and tailored Upaya solutions to every annual entry."""
+    """Attach concise ~200-word EN/HI narrative and 3 practical solutions to every annual entry."""
     enriched: list[dict[str, Any]] = []
     for entry in yearly_outlook:
         copy = dict(entry)
