@@ -1361,6 +1361,13 @@ def create_app(
     ) -> dict[str, Any]:
         k = run(req)
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        # Single normalized UTC instant used consistently across predictor, outlook, age, Muntha, and connective rules.
+        prediction_instant = as_of_utc if as_of_utc is not None else datetime.now(UTC)
+        if prediction_instant.tzinfo is None:
+            prediction_instant = prediction_instant.replace(tzinfo=UTC)
+        else:
+            prediction_instant = prediction_instant.astimezone(UTC)
+        cur_yr = prediction_instant.year
         try:
             pred = predict_comprehensive(
                 k,
@@ -1368,7 +1375,7 @@ def create_app(
                 cfg,
                 req.latitude,
                 req.longitude,
-                as_of_utc=as_of_utc,
+                as_of_utc=prediction_instant,
                 gender=req.gender,
             )
             stab = calculate_stability(
@@ -1390,7 +1397,6 @@ def create_app(
             asc_sign = int(k.lagna["sign"])
             psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
             ak = ashtakavarga(asc_sign, psigns)
-            cur_yr = datetime.now(UTC).year
             pred["yearly_outlook"] = enrich_yearly_outlook_with_narratives(
                 compute_10yr_outlook(k, engine(), cfg, ak, asc_sign, cur_yr - 3, years=11),
                 current_year=cur_yr,
@@ -1399,22 +1405,25 @@ def create_app(
             )
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
-            yo0 = next(
-                (y for y in pred["yearly_outlook"] if int(y.get("year", 0)) == cur_yr),
-                pred["yearly_outlook"][0] if pred["yearly_outlook"] else {},
+            tg_planets = (pred.get("transit_gate") or {}).get("planets") or {}
+            ju_mh = int((tg_planets.get("JU") or {}).get("house_from_moon", 1))
+            sa_mh = int((tg_planets.get("SA") or {}).get("house_from_moon", 1))
+            vim_active = (pred.get("dasha_convergence") or {}).get("vimshottari") or []
+            md_active = str(vim_active[0]) if len(vim_active) > 0 else k.dasha.birth_lord
+            ad_active = str(vim_active[1]) if len(vim_active) > 1 else md_active
+            vp_sum = pred.get("varshaphal_summary") or {}
+            age_yrs = max(0, cur_yr - req.local.year)
+            muntha_h = int(
+                vp_sum.get("muntha_house")
+                or (((((asc_sign - 1 + age_yrs) % 12) + 1) - asc_sign) % 12) + 1
             )
-            ju_mh = ((int(yo0.get("ju_sign", moon_sign)) - moon_sign) % 12) + 1
-            sa_mh = ((int(yo0.get("sa_sign", moon_sign)) - moon_sign) % 12) + 1
-            age_yrs = max(0, datetime.now(UTC).year - req.local.year)
-            muntha_s = ((asc_sign - 1 + age_yrs) % 12) + 1
-            muntha_h = ((muntha_s - asc_sign) % 12) + 1
             pred["connective_insights"] = evaluate_connective_for_chart(
                 asc_sign=asc_sign,
                 moon_nakshatra_idx=int(moon_p.get("nakshatra", 1)),
                 moon_pada=int(moon_p.get("pada", 1)),
                 moon_sign=moon_sign,
-                md_lord=str(yo0.get("md", k.dasha.birth_lord)),
-                ad_lord=str(yo0.get("ad", k.dasha.birth_lord)),
+                md_lord=md_active,
+                ad_lord=ad_active,
                 ju_moon_house=ju_mh,
                 sa_moon_house=sa_mh,
                 muntha_house=muntha_h,

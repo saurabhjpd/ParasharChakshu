@@ -19,7 +19,6 @@ import argparse
 import csv
 import hashlib
 import json
-import random
 import subprocess
 import urllib.error
 import urllib.request
@@ -30,7 +29,9 @@ from typing import Any
 SUITE_DIR = Path(__file__).resolve().parent
 
 
-def _post_json(base_url: str, path: str, payload: dict[str, Any], timeout: int = 30) -> dict[str, Any]:
+def _post_json(
+    base_url: str, path: str, payload: dict[str, Any], timeout: int = 30
+) -> dict[str, Any]:
     url = base_url.rstrip("/") + path
     body = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(
@@ -65,7 +66,9 @@ def _parse_iso_date(s: str) -> datetime:
     return dt
 
 
-def _birth_payload(subject: dict[str, Any], *, local_override: str | None = None, dasha_mode: str = "ANGULAR") -> dict[str, Any]:
+def _birth_payload(
+    subject: dict[str, Any], *, local_override: str | None = None, dasha_mode: str = "ANGULAR"
+) -> dict[str, Any]:
     return {
         "local": local_override or subject["birth_local"],
         "latitude": float(subject["latitude"]),
@@ -75,7 +78,9 @@ def _birth_payload(subject: dict[str, Any], *, local_override: str | None = None
     }
 
 
-def _find_active_md_ad(dasha_obj: dict[str, Any], target_dt: datetime) -> tuple[str | None, str | None]:
+def _find_active_md_ad(
+    dasha_obj: dict[str, Any], target_dt: datetime
+) -> tuple[str | None, str | None]:
     periods = dasha_obj.get("mahadashas") or dasha_obj.get("periods") or []
     for md in periods:
         s = _parse_iso_date(md["start"])
@@ -110,7 +115,9 @@ def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         w.writerows(rows)
 
 
-def _step_1_blind_predictions(base_url: str, subjects: list[dict[str, Any]], git_sha: str, refreeze: bool) -> dict[str, dict[str, Any]]:
+def _step_1_blind_predictions(
+    base_url: str, subjects: list[dict[str, Any]], git_sha: str, refreeze: bool
+) -> dict[str, dict[str, Any]]:
     """Generate and freeze blind predictions from birth details ONLY (events NOT loaded yet)."""
     frozen_dir = SUITE_DIR / "prediction_outputs_frozen"
     frozen_dir.mkdir(parents=True, exist_ok=True)
@@ -167,7 +174,9 @@ def _step_1_blind_predictions(base_url: str, subjects: list[dict[str, Any]], git
     return out
 
 
-def _step_2_astro_and_panchanga(subjects: list[dict[str, Any]], frozen: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def _step_2_astro_and_panchanga(
+    subjects: list[dict[str, Any]], frozen: dict[str, dict[str, Any]]
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     astro_rows: list[dict[str, Any]] = []
     panch_rows: list[dict[str, Any]] = []
 
@@ -200,11 +209,15 @@ def _step_2_astro_and_panchanga(subjects: list[dict[str, Any]], frozen: dict[str
             continue
         k = frozen[sid]["data"]["kundali_angular"]
         repro = bool(frozen[sid]["data"]["reproducible_identical"])
-        computed_utc = str(((k.get("manifest") or {}).get("time") or {}).get("utc") or k.get("birth_utc") or "")
+        computed_utc = str(
+            ((k.get("manifest") or {}).get("time") or {}).get("utc") or k.get("birth_utc") or ""
+        )
         expected_utc = str(s.get("expected_utc") or "")
         utc_diff_sec = None
         if computed_utc and expected_utc:
-            utc_diff_sec = round((_parse_iso_date(computed_utc) - _parse_iso_date(expected_utc)).total_seconds(), 2)
+            utc_diff_sec = round(
+                (_parse_iso_date(computed_utc) - _parse_iso_date(expected_utc)).total_seconds(), 2
+            )
 
         lagna = k.get("lagna") or {}
         planets = {p["id"]: p for p in k.get("planets") or []}
@@ -229,9 +242,15 @@ def _step_2_astro_and_panchanga(subjects: list[dict[str, Any]], frozen: dict[str
                 "retrograde_planets": ",".join(
                     p["id"] for p in (k.get("planets") or []) if p.get("retrograde")
                 ),
-                "tithi": (panch.get("tithi") or {}).get("name") if isinstance(panch.get("tithi"), dict) else panch.get("tithi"),
-                "yoga": (panch.get("yoga") or {}).get("name") if isinstance(panch.get("yoga"), dict) else panch.get("yoga"),
-                "karana": (panch.get("karana") or {}).get("name") if isinstance(panch.get("karana"), dict) else panch.get("karana"),
+                "tithi": (panch.get("tithi") or {}).get("name")
+                if isinstance(panch.get("tithi"), dict)
+                else panch.get("tithi"),
+                "yoga": (panch.get("yoga") or {}).get("name")
+                if isinstance(panch.get("yoga"), dict)
+                else panch.get("yoga"),
+                "karana": (panch.get("karana") or {}).get("name")
+                if isinstance(panch.get("karana"), dict)
+                else panch.get("karana"),
                 "sunrise_utc": panch.get("sunrise_utc"),
                 "sunset_utc": panch.get("sunset_utc"),
                 "reproducible": repro,
@@ -333,7 +352,9 @@ def _step_3_dasha_comparison(
     return rows
 
 
-def _step_4_birth_time_sensitivity(base_url: str, subjects: list[dict[str, Any]], frozen: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+def _step_4_birth_time_sensitivity(
+    base_url: str, subjects: list[dict[str, Any]], frozen: dict[str, dict[str, Any]]
+) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for s in subjects:
         sid = s["subject_id"]
@@ -342,20 +363,30 @@ def _step_4_birth_time_sensitivity(base_url: str, subjects: list[dict[str, Any]]
         base_k = frozen[sid]["data"]["kundali_angular"]
         base_dt = datetime.fromisoformat(s["birth_local"])
         base_lagna = (base_k.get("lagna") or {}).get("sign")
-        base_moon_nak = next((p.get("nakshatra") for p in base_k.get("planets") or [] if p["id"] == "MO"), None)
+        base_moon_nak = next(
+            (p.get("nakshatra") for p in base_k.get("planets") or [] if p["id"] == "MO"), None
+        )
         base_dasha_lord = (base_k.get("dasha") or {}).get("birth_lord")
 
         for offset_m in s.get("sensitivity_offsets_minutes", [1, 5, 15, 30]):
             for sign_dir in (-1, 1):
-                shifted = (base_dt + timedelta(minutes=sign_dir * offset_m)).strftime("%Y-%m-%dT%H:%M:%S")
+                shifted = (base_dt + timedelta(minutes=sign_dir * offset_m)).strftime(
+                    "%Y-%m-%dT%H:%M:%S"
+                )
                 k_s = _post_json(base_url, "/v1/kundali", _birth_payload(s, local_override=shifted))
                 s_lagna = (k_s.get("lagna") or {}).get("sign")
-                s_nak = next((p.get("nakshatra") for p in k_s.get("planets") or [] if p["id"] == "MO"), None)
+                s_nak = next(
+                    (p.get("nakshatra") for p in k_s.get("planets") or [] if p["id"] == "MO"), None
+                )
                 s_lord = (k_s.get("dasha") or {}).get("birth_lord")
                 lagna_same = s_lagna == base_lagna
                 nak_same = s_nak == base_moon_nak
                 lord_same = s_lord == base_dasha_lord
-                status = "STABLE" if (lagna_same and nak_same and lord_same) else ("VARIABLE" if lagna_same else "SUPPRESSED")
+                status = (
+                    "STABLE"
+                    if (lagna_same and nak_same and lord_same)
+                    else ("VARIABLE" if lagna_same else "SUPPRESSED")
+                )
                 rows.append(
                     {
                         "subject_id": sid,
@@ -387,7 +418,9 @@ _EVENT_TO_ENGINE_DOMAIN: dict[str, str] = {
 _HIT_SCORE_THRESHOLD = 60.0
 
 
-def _domain_score_from_predict(pred: dict[str, Any], engine_domain: str) -> tuple[float | None, float | None]:
+def _domain_score_from_predict(
+    pred: dict[str, Any], engine_domain: str
+) -> tuple[float | None, float | None]:
     for d in pred.get("domains") or []:
         if isinstance(d, dict) and d.get("domain") == engine_domain:
             sc = d.get("score")
@@ -420,7 +453,9 @@ def _step_5_blind_evaluation(
             cy = min(2025, by + age)
             as_of = f"{cy}-06-15T12:00:00Z"
             try:
-                ctrl_preds.append(_post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth))
+                ctrl_preds.append(
+                    _post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth)
+                )
             except urllib.error.HTTPError:
                 pass
         control_cache[sid] = ctrl_preds
@@ -455,7 +490,15 @@ def _step_5_blind_evaluation(
 
         birth = _birth_payload(s, dasha_mode="ANGULAR")
         ev_date = ev["date"]
-        as_of = f"{ev_date}T12:00:00Z"
+        prec = str(ev.get("precision") or "day").lower()
+        # Use mid-year for year-only events, mid-month for month-only, instead of Jan 1 noon.
+        if prec == "year":
+            eval_date = f"{ev_date[:4]}-07-01"
+        elif prec == "month":
+            eval_date = f"{ev_date[:7]}-15"
+        else:
+            eval_date = ev_date
+        as_of = f"{eval_date}T12:00:00Z"
         try:
             pred = _post_json(base_url, f"/v1/kundali/predict?as_of_utc={as_of}", birth)
             sc, act = _domain_score_from_predict(pred, eng_dom)
@@ -495,9 +538,11 @@ def _step_5_blind_evaluation(
             {
                 "event_id": ev["event_id"],
                 "subject_id": sid,
+                "split": s["split"],
                 "domain": dom,
                 "engine_domain": eng_dom,
                 "date": ev_date,
+                "precision": prec,
                 "event_score": sc,
                 "control_mean_score": cmean,
                 "lift": lift,
@@ -512,7 +557,33 @@ def _step_5_blind_evaluation(
     ctrl_hit_rate = round(ctrl_hits / mapped_total, 4) if mapped_total else 0.0
     mean_ev = round(sum(ev_scores) / len(ev_scores), 2) if ev_scores else None
     mean_ctrl = round(sum(ctrl_scores) / len(ctrl_scores), 2) if ctrl_scores else None
-    mean_lift = round(mean_ev - mean_ctrl, 2) if (mean_ev is not None and mean_ctrl is not None) else None
+    mean_lift = (
+        round(mean_ev - mean_ctrl, 2) if (mean_ev is not None and mean_ctrl is not None) else None
+    )
+
+    def _split_metrics(target_split: str) -> dict[str, Any]:
+        sub = [
+            r
+            for r in eval_rows
+            if r.get("split") == target_split and r.get("event_score") is not None
+        ]
+        n = len(sub)
+        sh = sum(1 for r in sub if r["hit_ge_60"])
+        ch = sum(1 for r in sub if r["control_hit_ge_60"])
+        es = [float(r["event_score"]) for r in sub]
+        cs = [float(r["control_mean_score"]) for r in sub if r["control_mean_score"] is not None]
+        me = round(sum(es) / len(es), 2) if es else None
+        mc = round(sum(cs) / len(cs), 2) if cs else None
+        return {
+            "mapped_events": n,
+            "hits_ge_60": sh,
+            "hit_rate": round(sh / n, 4) if n else 0.0,
+            "control_hit_rate": round(ch / n, 4) if n else 0.0,
+            "hit_rate_lift": round((sh - ch) / n, 4) if n else 0.0,
+            "mean_event_score": me,
+            "mean_control_score": mc,
+            "mean_score_lift": round(me - mc, 2) if (me is not None and mc is not None) else None,
+        }
 
     summary = {
         "total_subjects": len(subjects),
@@ -520,6 +591,8 @@ def _step_5_blind_evaluation(
         "mapped_events_scored": mapped_total,
         "unmapped_events_excluded": len(events) - mapped_total,
         "hit_threshold_score": _HIT_SCORE_THRESHOLD,
+        "calibration_split": _split_metrics("calibration"),
+        "holdout_split": _split_metrics("holdout"),
         "strict_dated_domain_matches": hits,
         "missed_events_fn": mapped_total - hits,
         "recall": hit_rate,
@@ -530,8 +603,7 @@ def _step_5_blind_evaluation(
         "mean_score_lift": mean_lift,
         "precision": None,
         "f1": None,
-        "random_baseline_15pct_recall": ctrl_hit_rate,
-        "note": "Point-in-time blind scoring via POST /v1/kundali/predict?as_of_utc=<event_date>. Always read hit_rate alongside control_baseline_hit_rate (lift measures true timing signal vs base rate).",
+        "note": "Calibration and holdout splits are reported separately above (never tune on holdout). Always compare hit_rate against control_baseline_hit_rate.",
     }
     domain_rows = [
         {
@@ -540,8 +612,12 @@ def _step_5_blind_evaluation(
             "strict_matches": st["hits"],
             "recall": round(st["hits"] / st["total"], 4) if st["total"] else 0.0,
             "control_hit_rate": round(st["ctrl_hits"] / st["total"], 4) if st["total"] else 0.0,
-            "mean_event_score": round(sum(st["scores"]) / len(st["scores"]), 2) if st["scores"] else None,
-            "mean_control_score": round(sum(st["ctrl_scores"]) / len(st["ctrl_scores"]), 2) if st["ctrl_scores"] else None,
+            "mean_event_score": round(sum(st["scores"]) / len(st["scores"]), 2)
+            if st["scores"]
+            else None,
+            "mean_control_score": round(sum(st["ctrl_scores"]) / len(st["ctrl_scores"]), 2)
+            if st["ctrl_scores"]
+            else None,
             "random_baseline_hits": st["ctrl_hits"],
         }
         for dom, st in sorted(domain_stats.items())
@@ -567,12 +643,20 @@ def _step_6_report(
 ) -> None:
     utc_ok = sum(1 for r in astro_rows if r["utc_diff_sec"] == 0.0)
     repro_ok = sum(1 for r in astro_rows if r["reproducible"])
-    panch_inv_ok = sum(1 for r in panch_rows if r["invariant_bhayat_plus_bhogya_eq_bhabhog"] is True)
-    panch_inv_checked = sum(1 for r in panch_rows if r["invariant_bhayat_plus_bhogya_eq_bhabhog"] is not None)
+    panch_inv_ok = sum(
+        1 for r in panch_rows if r["invariant_bhayat_plus_bhogya_eq_bhabhog"] is True
+    )
+    panch_inv_checked = sum(
+        1 for r in panch_rows if r["invariant_bhayat_plus_bhogya_eq_bhabhog"] is not None
+    )
     stable_cnt = sum(1 for r in sens_rows if r["stability_class"] == "STABLE")
     var_cnt = sum(1 for r in sens_rows if r["stability_class"] == "VARIABLE")
     sup_cnt = sum(1 for r in sens_rows if r["stability_class"] == "SUPPRESSED")
-    holdout_pct = round(100.0 * sum(1 for s in subjects if s["split"] == "holdout") / len(subjects), 1) if subjects else 0.0
+    holdout_pct = (
+        round(100.0 * sum(1 for s in subjects if s["split"] == "holdout") / len(subjects), 1)
+        if subjects
+        else 0.0
+    )
 
     report_json = {
         "generated_at_utc": datetime.now(UTC).isoformat(),
@@ -633,21 +717,32 @@ def _step_6_report(
             f"{r['balance_years_angular']} | {r['balance_years_bhb']} | {r['balance_diff_days']} | "
             f"{r['events_same_md']}/{r['events_checked']} | {r['events_same_ad']}/{r['events_checked']} |"
         )
+    cal = eval_summary.get("calibration_split") or {}
+    hld = eval_summary.get("holdout_split") or {}
     lines += [
         "",
         "## 3. Blind Prediction Evaluation & Baseline Comparison",
         "",
-        f"- **Total events evaluated:** `{eval_summary['total_events']}`",
-        f"- **Strict dated domain matches:** `{eval_summary['strict_dated_domain_matches']}` (**Recall: `{eval_summary['recall']}`**)",
-        f"- **Random 15%-window baseline recall:** `{eval_summary['random_baseline_15pct_recall']}`",
+        f"- **Total events evaluated:** `{eval_summary['total_events']}` (mapped: `{eval_summary['mapped_events_scored']}`, unmapped excluded: `{eval_summary['unmapped_events_excluded']}`)",
+        f"- **Hit threshold score:** `>= {eval_summary['hit_threshold_score']}`",
+        f"- **Pooled (diagnostic only):** hit rate **`{eval_summary['recall']}`** vs control **`{eval_summary['control_baseline_hit_rate']}`** (lift `{eval_summary['hit_rate_lift']}`, mean score `{eval_summary['mean_event_score']}` vs `{eval_summary['mean_control_score']}`, mean lift `{eval_summary['mean_score_lift']}`)",
         f"- **Honesty note:** {eval_summary['note']}",
         "",
-        "| Domain | Events | Strict Matches | Recall | Random Baseline Hits |",
-        "|---|---:|---:|---:|---:|",
+        "### Split-Isolated Results (Never Tune on Holdout)",
+        "",
+        "| Split | Mapped Events | Hits (>=60) | Hit Rate | Control Hit Rate | Hit Lift | Mean Event | Mean Control | Score Lift |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        f"| `calibration` | {cal.get('mapped_events', 0)} | {cal.get('hits_ge_60', 0)} | {cal.get('hit_rate', 0.0)} | {cal.get('control_hit_rate', 0.0)} | {cal.get('hit_rate_lift', 0.0)} | {cal.get('mean_event_score')} | {cal.get('mean_control_score')} | {cal.get('mean_score_lift')} |",
+        f"| `holdout` | {hld.get('mapped_events', 0)} | {hld.get('hits_ge_60', 0)} | {hld.get('hit_rate', 0.0)} | {hld.get('control_hit_rate', 0.0)} | {hld.get('hit_rate_lift', 0.0)} | {hld.get('mean_event_score')} | {hld.get('mean_control_score')} | {hld.get('mean_score_lift')} |",
+        "",
+        "### Domain-Wise Breakdown (Pooled Diagnostic)",
+        "",
+        "| Domain | Events | Strict Matches | Recall | Control Hit Rate | Mean Event | Mean Control |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for d in domain_rows:
         lines.append(
-            f"| `{d['domain']}` | {d['total_events']} | {d['strict_matches']} | {d['recall']} | {d['random_baseline_hits']} |"
+            f"| `{d['domain']}` | {d['total_events']} | {d['strict_matches']} | {d['recall']} | {d['control_hit_rate']} | {d['mean_event_score']} | {d['mean_control_score']} |"
         )
     lines += [
         "",
@@ -661,9 +756,9 @@ def _step_6_report(
     lines += [
         "",
         "## 5. Limitations & Next Steps",
-        "- Dataset currently has **4/100** required verified subjects and **30/500** required documented events.",
-        "- Expand `reference_birth_dataset/subjects.json` and `documented_life_events/events.json` progressively (keeping ≥20% untouched holdout).",
-        "- Add an explicit dated historical event-window prediction endpoint so Precision, Recall, and F1 can be rigorously scored without hindsight.",
+        f"- Dataset currently has **{len(subjects)}/100** required verified subjects and **{eval_summary['total_events']}/500** required documented events.",
+        "- Expand `reference_birth_dataset/subjects.json` and `documented_life_events/events.json` progressively (keeping >=20% untouched holdout).",
+        "- Add within-subject percentile rank, age-matched controls, and subject-clustered bootstrap ROC-AUC before promoting any timing rule weights.",
         "",
     ]
     out_md = SUITE_DIR / "independent_audit_report" / "REPORT.md"
@@ -672,12 +767,20 @@ def _step_6_report(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="ParasharChakshu independent accuracy validation suite")
-    parser.add_argument("--base-url", default="http://127.0.0.1:8020", help="Running ParasharChakshu API URL")
-    parser.add_argument("--refreeze", action="store_true", help="Re-generate blind frozen prediction snapshots")
+    parser = argparse.ArgumentParser(
+        description="ParasharChakshu independent accuracy validation suite"
+    )
+    parser.add_argument(
+        "--base-url", default="http://127.0.0.1:8020", help="Running ParasharChakshu API URL"
+    )
+    parser.add_argument(
+        "--refreeze", action="store_true", help="Re-generate blind frozen prediction snapshots"
+    )
     args = parser.parse_args()
 
-    subjects = json.loads((SUITE_DIR / "reference_birth_dataset" / "subjects.json").read_text(encoding="utf-8"))["subjects"]
+    subjects = json.loads(
+        (SUITE_DIR / "reference_birth_dataset" / "subjects.json").read_text(encoding="utf-8")
+    )["subjects"]
     git_sha = _git_sha()
 
     # Phase A: Blind prediction generation (events NOT loaded yet!)
@@ -685,13 +788,19 @@ def main() -> int:
     # Phase B: Calculation & Panchanga audits
     astro_rows, panch_rows = _step_2_astro_and_panchanga(subjects, frozen)
     # Phase C: Load documented life events ONLY AFTER predictions are frozen
-    events = json.loads((SUITE_DIR / "documented_life_events" / "events.json").read_text(encoding="utf-8"))["events"]
+    events = json.loads(
+        (SUITE_DIR / "documented_life_events" / "events.json").read_text(encoding="utf-8")
+    )["events"]
     dasha_rows = _step_3_dasha_comparison(subjects, frozen, events)
     sens_rows = _step_4_birth_time_sensitivity(args.base_url, subjects, frozen)
     eval_summary, domain_rows = _step_5_blind_evaluation(args.base_url, subjects, frozen, events)
-    _step_6_report(git_sha, subjects, astro_rows, panch_rows, dasha_rows, sens_rows, eval_summary, domain_rows)
+    _step_6_report(
+        git_sha, subjects, astro_rows, panch_rows, dasha_rows, sens_rows, eval_summary, domain_rows
+    )
 
-    print(f"Validation complete: {len(subjects)} subjects, {len(events)} events -> {SUITE_DIR / 'independent_audit_report' / 'REPORT.md'}")
+    print(
+        f"Validation complete: {len(subjects)} subjects, {len(events)} events -> {SUITE_DIR / 'independent_audit_report' / 'REPORT.md'}"
+    )
     return 0
 
 

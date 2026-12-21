@@ -166,8 +166,10 @@ def build_yogini_dasha(
     moon_longitude: float,
     birth_utc: datetime,
     year_days: Fraction = YEAR_DAYS_365_25,
+    *,
+    cycles: int = 1,
 ) -> list[dict[str, object]]:
-    """Compute one 36-year Yogini Dasha cycle from birth Moon longitude (FR-909)."""
+    """Compute one or more 36-year Yogini Dasha cycles from birth Moon longitude (FR-909)."""
     lon = normalize(moon_longitude)
     nak_idx = int(lon // NAKSHATRA_SPAN)
     elapsed_fraction = (lon - nak_idx * NAKSHATRA_SPAN) / NAKSHATRA_SPAN
@@ -175,7 +177,8 @@ def build_yogini_dasha(
     first_years = Fraction(YOGINI_ORDER[start_pos][2])
     cursor = -_years_to_seconds(first_years * elapsed_fraction, year_days)
     out: list[dict[str, object]] = []
-    for k in range(8):
+    n_cycles = max(1, cycles)
+    for k in range(8 * n_cycles):
         name, lord, yrs = YOGINI_ORDER[(start_pos + k) % 8]
         length = _years_to_seconds(Fraction(yrs), year_days)
         out.append(
@@ -183,6 +186,7 @@ def build_yogini_dasha(
                 "yogini": name,
                 "lord": lord,
                 "years": yrs,
+                "cycle": (k // 8) + 1,
                 "start": to_datetime(birth_utc, cursor).isoformat(),
                 "end": to_datetime(birth_utc, cursor + length).isoformat(),
             }

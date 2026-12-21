@@ -102,9 +102,11 @@ def predict_comprehensive(
     gender: str = "O",
 ) -> dict[str, Any]:
     """Synthesize multi-pillar high-precision predictions as of a target UTC instant."""
-    target_utc = as_of_utc or k.birth_utc
+    target_utc = as_of_utc if as_of_utc is not None else datetime.now(UTC)
     if target_utc.tzinfo is None:
         target_utc = target_utc.replace(tzinfo=UTC)
+    else:
+        target_utc = target_utc.astimezone(UTC)
 
     asc_lon = float(k.lagna["longitude"])
     asc_sign = int(k.lagna["sign"])
@@ -138,25 +140,40 @@ def predict_comprehensive(
         for p in k.planets
     }
 
-    # 2. Multi-Dasha active lords as of target_utc
+    # 2. Multi-Dasha active lords as of target_utc (recurring cycles — no silent fallback to period 0)
     sec = Fraction(max(0, int((target_utc - k.birth_utc).total_seconds())))
     vim_path = running_at(k.dasha, sec)
     vim_lords = [p.lords[0 if i == 0 else i] for i, p in enumerate(vim_path)]
-    yogini = build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25)
-    active_yogini = next(
-        (y for y in yogini if str(y["start"]) <= target_utc.isoformat() < str(y["end"])),
-        yogini[0],
+    yogini = build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25, cycles=4)
+    active_yogini: dict[str, Any] | None = next(
+        (
+            y
+            for y in yogini
+            if datetime.fromisoformat(str(y["start"]))
+            <= target_utc
+            < datetime.fromisoformat(str(y["end"]))
+        ),
+        None,
     )
     chara = chara_dasha(
         psigns_all,
         asc_sign,
         k.birth_utc,
         planet_longitudes={p["id"]: float(p["longitude"]) for p in k.planets},
+        cycles=2,
     )
-    active_chara = next(
-        (c for c in chara if c["start"] <= target_utc.isoformat() < c["end"]),
-        chara[0],
+    active_chara: dict[str, Any] | None = next(
+        (
+            c
+            for c in chara
+            if datetime.fromisoformat(str(c["start"]))
+            <= target_utc
+            < datetime.fromisoformat(str(c["end"]))
+        ),
+        None,
     )
+    active_yogini_lord = str(active_yogini["lord"]) if active_yogini else ""
+    active_chara_sign = int(active_chara["sign"]) if active_chara else 0
 
     # 3. Transit snapshot + Ashtakavarga + Vedha + Kakshya gate as of target_utc
     jd_target = float(julian_day_ut(target_utc))
@@ -235,8 +252,8 @@ def predict_comprehensive(
             primary_h=primary_h,
             asc_sign=asc_sign,
             vim_lords=list(vim_lords),
-            active_yogini_lord=str(active_yogini["lord"]),
-            active_chara_sign=int(active_chara["sign"]),
+            active_yogini_lord=active_yogini_lord,
+            active_chara_sign=active_chara_sign,
             relevant_planets=list(vec["relevant_planets"]),
         )
         t_act = compute_transit_activation(
@@ -281,7 +298,7 @@ def predict_comprehensive(
             t_act=t_act,
             transit_quality=transit_quality,
             vim_lords=list(vim_lords),
-            active_chara_sign=int(active_chara["sign"]),
+            active_chara_sign=active_chara_sign,
             fn=fn,
             sb=sb,
             yogas=yogas,
@@ -356,7 +373,7 @@ def predict_comprehensive(
         planets=k.planets,
         asc_sign=asc_sign,
         eff_scores=eff_scores,
-        active_chara_sign=int(active_chara["sign"]),
+        active_chara_sign=active_chara_sign,
     )
     normalized_facts.update(j_facts)
     normalized_facts.update(
