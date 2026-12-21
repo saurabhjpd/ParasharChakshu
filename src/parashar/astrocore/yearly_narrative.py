@@ -1,8 +1,14 @@
-"""Concise, plain-spoken, astrologer-style year-on-year readings (~170–220 words/year, EN & HI).
+"""Dynamic, calculation-driven bilingual year-on-year astrologer readings (~160–220 words/year).
 
-Directly tied to each year's active Vimshottari MD/AD/PD, Jupiter/Saturn transits
-(sign, house, BAV/SAV), and activated domains. Short, concrete, human language —
-no filler, no fatalism, no medical/death/financial guarantees.
+Composes every sentence directly from actual natal and transit calculations—NOT a single
+static template paragraph:
+  1. Lagna-specific functional lordships of active MD & AD planets (e.g. Leo Lagna: ME = H2, H11)
+  2. Natal placement, dignity, retrograde, and combustion state of MD & AD lords
+  3. Actual MD ↔ AD angular relationship (1/1, 2/12, 3/11, 4/10, 5/9, 6/8, 7/7)
+  4. Year-over-year delta vs the previous year (new MD, new AD, Jupiter/Saturn sign shift)
+  5. Real Double Transit house convergence (Jupiter 1/5/7/9 ∩ Saturn 1/3/7/10)
+  6. Ashtakavarga contrast (strong ≥5 vs modest ≤3 BAV; SAV ≥30 vs <25)
+  7. Targeted, optional solutions tied to the actual friction/weakness of that specific year.
 """
 
 from __future__ import annotations
@@ -37,227 +43,355 @@ _SIGN_HI = (
     "कुंभ",
     "मीन",
 )
-
-_PLANET: dict[str, dict[str, str]] = {
-    "SU": {
-        "en": "Sun",
-        "hi": "सूर्य",
-        "focus_en": "career authority, seniors, father, and confidence",
-        "focus_hi": "नौकरी-प्रतिष्ठा, वरिष्ठों से संबंध, पिता और आत्मविश्वास",
-        "watch_en": "ego clashes with bosses or taking on too much alone",
-        "watch_hi": "वरिष्ठों से अहंकार का टकराव और हर काम अकेले करने का दबाव",
-        "fix_en": "Offer water to the rising Sun and keep a fixed sleep schedule.",
-        "fix_hi": "सुबह उगते सूर्य को जल चढ़ाएँ और सोने-जागने का समय तय रखें।",
-    },
-    "MO": {
-        "en": "Moon",
-        "hi": "चन्द्र",
-        "focus_en": "peace of mind, home, mother, and close relationships",
-        "focus_hi": "मन की शांति, घर-परिवार, माता और करीबी रिश्ते",
-        "watch_en": "overthinking and deciding big matters while stressed or upset",
-        "watch_hi": "ज्यादा सोचना और तनाव या भावुकता में बड़े फैसले लेना",
-        "fix_en": "Walk quietly every evening, drink enough water, and donate food or milk on Mondays.",
-        "fix_hi": "शाम को शांत टहलें, पर्याप्त पानी पिएँ और सोमवार को भोजन या दूध का दान करें।",
-    },
-    "MA": {
-        "en": "Mars",
-        "hi": "मंगल",
-        "focus_en": "action, courage, property, technical work, and bold moves",
-        "focus_hi": "साहस, नई पहल, प्रॉपर्टी, तकनीकी काम और ठोस फैसले",
-        "watch_en": "hasty reactions, sharp words, and rushing into risky deals",
-        "watch_hi": "जल्दबाजी, तीखे शब्द और जोखिम भरे सौदों में हड़बड़ी",
-        "fix_en": "Exercise daily to burn excess stress; wait 24 hours before answering arguments.",
-        "fix_hi": "तनाव घटाने के लिए रोज व्यायाम करें और बहस का जवाब २४ घंटे रुककर दें।",
-    },
-    "ME": {
-        "en": "Mercury",
-        "hi": "बुध",
-        "focus_en": "work communication, learning, writing, business, and agreements",
-        "focus_hi": "कामकाज की बातचीत, पढ़ाई, लेखन, व्यापार और समझौते",
-        "watch_en": "misunderstandings, scattered focus, and signing without reading fine print",
-        "watch_hi": "गलतफहमी, ध्यान भटकना और बिना पढ़े कागजों पर हस्ताक्षर करना",
-        "fix_en": "Put key commitments in writing and help a student with books on Wednesdays.",
-        "fix_hi": "जरूरी बातें लिखकर तय करें और बुधवार को किसी विद्यार्थी को किताब या कॉपी दें।",
-    },
-    "JU": {
-        "en": "Jupiter",
-        "hi": "गुरु",
-        "focus_en": "growth, learning, mentors, children, and long-term plans",
-        "focus_hi": "तरक्की, पढ़ाई, बड़ों की सलाह, संतान और लंबी योजनाएँ",
-        "watch_en": "overconfidence, promising more than you can deliver, or ignoring details",
-        "watch_hi": "अति-आत्मविश्वास, क्षमता से ज्यादा वादे और छोटे विवरण छोड़ देना",
-        "fix_en": "Take advice from a trusted elder and share yellow dal or help a teacher on Thursdays.",
-        "fix_hi": "अनुभवी बड़े की सलाह लें और गुरुवार को चना दाल का दान या किसी शिक्षक की मदद करें।",
-    },
-    "VE": {
-        "en": "Venus",
-        "hi": "शुक्र",
-        "focus_en": "marriage, partnerships, comfort, creativity, and money flow",
-        "focus_hi": "शादी-संबंध, साझेदारी, सुख-सुविधा, रचनात्मक काम और धन का प्रवाह",
-        "watch_en": "impulse spending and avoiding honest talks with loved ones",
-        "watch_hi": "बिना सोचे खर्च करना और अपनों से जरूरी बातचीत टालना",
-        "fix_en": "Set a monthly spending limit and keep home/desk neat; speak kindly on Fridays.",
-        "fix_hi": "मासिक खर्च की सीमा तय करें, घर-टेबल साफ रखें और शुक्रवार को मधुर व्यवहार रखें।",
-    },
-    "SA": {
-        "en": "Saturn",
-        "hi": "शनि",
-        "focus_en": "hard work, patience, responsibility, and stable foundations",
-        "focus_hi": "मेहनत, धैर्य, जिम्मेदारी और मजबूत भविष्य की नींव",
-        "watch_en": "slow progress feeling discouraging, burnout, or cutting corners",
-        "watch_hi": "धीमी प्रगति से निराश होना, थकान और काम में शॉर्टकट लेना",
-        "fix_en": "Finish one priority task early each day and help elders or workers on Saturdays.",
-        "fix_hi": "रोज सुबह सबसे जरूरी काम पहले पूरा करें और शनिवार को बुजुर्गों या कामगारों की मदद करें।",
-    },
-    "RA": {
-        "en": "Rahu",
-        "hi": "राहु",
-        "focus_en": "big ambition, new technology, foreign links, and sudden changes",
-        "focus_hi": "बड़ी महत्वाकांक्षा, नई तकनीक, विदेश से जुड़े काम और अचानक बदलाव",
-        "watch_en": "chasing hype, confusion, or trusting unverified offers",
-        "watch_hi": "देखा-देखी में फैसला, भ्रम और बिना जांच के प्रस्तावों पर भरोसा",
-        "fix_en": "Fact-check every big offer with two people you trust; cut late-night screen time.",
-        "fix_hi": "हर बड़े प्रस्ताव की दो भरोसेमंद लोगों से जांच करें और देर रात मोबाइल कम चलाएँ।",
-    },
-    "KE": {
-        "en": "Ketu",
-        "hi": "केतु",
-        "focus_en": "quiet focus, research, inner clarity, and letting go of clutter",
-        "focus_hi": "शांत एकाग्रता, शोध, मन की स्पष्टता और फालतू उलझन छोड़ना",
-        "watch_en": "pulling away too much or leaving routine tasks unfinished",
-        "watch_hi": "लोगों से जरूरत से ज्यादा कटना और रोज के काम अधूरे छोड़ देना",
-        "fix_en": "Use a simple daily checklist and spend 10 quiet minutes breathing or praying.",
-        "fix_hi": "रोज ३ जरूरी कामों की छोटी सूची बनाएँ और १० मिनट शांत बैठकर ध्यान करें।",
-    },
+_SIGN_LORD = ("MA", "VE", "ME", "MO", "SU", "ME", "VE", "MA", "JU", "SA", "SA", "JU")
+_P_EN = {
+    "SU": "Sun",
+    "MO": "Moon",
+    "MA": "Mars",
+    "ME": "Mercury",
+    "JU": "Jupiter",
+    "VE": "Venus",
+    "SA": "Saturn",
+    "RA": "Rahu",
+    "KE": "Ketu",
+}
+_P_HI = {
+    "SU": "सूर्य",
+    "MO": "चन्द्र",
+    "MA": "मंगल",
+    "ME": "बुध",
+    "JU": "गुरु",
+    "VE": "शुक्र",
+    "SA": "शनि",
+    "RA": "राहु",
+    "KE": "केतु",
 }
 
-_HOUSE_EN: dict[int, str] = {
-    1: "your energy, image, and personal decisions",
-    2: "family, savings, and income",
-    3: "effort, siblings, short trips, and skills",
-    4: "home, mother, property, and peace of mind",
-    5: "children, studies, creativity, and smart planning",
-    6: "job routine, debts, and daily health habits",
-    7: "marriage, spouse, and business partnerships",
-    8: "sudden changes, joint finances, and research",
-    9: "luck, travel, mentors, and higher learning",
-    10: "career status, promotions, and public work",
-    11: "gains, friends, networks, and goals",
-    12: "expenses, rest, foreign links, and letting go",
+_HOUSE_AREA_EN = {
+    1: "self & health",
+    2: "savings & family",
+    3: "effort & skills",
+    4: "home & peace",
+    5: "children & planning",
+    6: "job routine & debts",
+    7: "marriage & partners",
+    8: "sudden change & shared money",
+    9: "luck, travel & mentors",
+    10: "career & status",
+    11: "gains & networks",
+    12: "expenses & foreign links",
 }
-_HOUSE_HI: dict[int, str] = {
-    1: "आपकी ऊर्जा, छवि और निजी फैसले",
-    2: "परिवार, बचत और आमदनी",
-    3: "मेहनत, भाई-बहन, छोटी यात्राएँ और कौशल",
-    4: "घर, माता, प्रॉपर्टी और मन की शांति",
-    5: "संतान, पढ़ाई, रचनात्मकता और सही योजना",
-    6: "नौकरी की दिनचर्या, कर्ज और स्वास्थ्य की आदतें",
-    7: "शादी, जीवनसाथी और साझेदारी",
-    8: "अचानक बदलाव, साझा पैसा और शोध",
-    9: "भाग्य, यात्रा, बड़ों का साथ और उच्च शिक्षा",
-    10: "करियर की तरक्की, पद और नाम",
-    11: "लाभ, दोस्त, संपर्क और बड़े लक्ष्य",
-    12: "खर्च, आराम, विदेश से जुड़े काम और अनावश्यक बोझ छोड़ना",
+_HOUSE_AREA_HI = {
+    1: "स्वयं व स्वास्थ्य",
+    2: "बचत व परिवार",
+    3: "मेहनत व कौशल",
+    4: "घर व मानसिक शांति",
+    5: "संतान व योजना",
+    6: "नौकरी व कर्ज",
+    7: "शादी व साझेदारी",
+    8: "बदलाव व साझा धन",
+    9: "भाग्य, यात्रा व गुरुजन",
+    10: "करियर व पद",
+    11: "लाभ व संपर्क",
+    12: "खर्च व विदेश संपर्क",
 }
+
+_FIX_EN = {
+    "SU": "Offer morning water to the Sun and keep your sleep timing steady.",
+    "MO": "Walk calmly in the evening and share food or milk on Mondays.",
+    "MA": "Use daily exercise for stress and wait a day before answering heated arguments.",
+    "ME": "Put agreements in writing and donate books or notebooks on Wednesdays.",
+    "JU": "Check big plans with a trusted elder and share yellow dal on Thursdays.",
+    "VE": "Cap impulse spending and keep home/desk uncluttered on Fridays.",
+    "SA": "Finish one hard task early daily and help elders or workers on Saturdays.",
+    "RA": "Verify big offers with two trusted people and cut late-night screen time.",
+    "KE": "Keep a 3-item daily checklist and sit quietly for 10 minutes each morning.",
+}
+_FIX_HI = {
+    "SU": "सुबह सूर्य को जल अर्पित करें और सोने-जागने का समय स्थिर रखें।",
+    "MO": "शाम को शांत टहलें और सोमवार को भोजन या दूध का दान करें।",
+    "MA": "तनाव के लिए रोज व्यायाम करें और बहस का जवाब अगले दिन दें।",
+    "ME": "जरूरी समझौते लिखित रखें और बुधवार को विद्यार्थियों को किताब-कॉपी दें।",
+    "JU": "बड़ी योजना पर किसी अनुभवी बड़े की राय लें और गुरुवार को चना दाल दान करें।",
+    "VE": "बिना सोचे खर्च पर रोक लगाएँ और शुक्रवार को घर-कार्यस्थल साफ रखें।",
+    "SA": "रोज सुबह एक कठिन काम पहले निपटाएँ और शनिवार को बुजुर्गों या कामगारों की मदद करें।",
+    "RA": "हर बड़े प्रस्ताव की दो भरोसेमंद लोगों से जांच करें और देर रात मोबाइल कम करें।",
+    "KE": "रोज ३ जरूरी कामों की छोटी सूची बनाएँ और सुबह १० मिनट शांत ध्यान करें।",
+}
+
+
+def _houses_owned(planet_id: str, asc_sign: int) -> list[int]:
+    if planet_id in ("RA", "KE"):
+        return []
+    return [((s - asc_sign) % 12) + 1 for s in range(1, 13) if _SIGN_LORD[s - 1] == planet_id]
+
+
+def _planet_state_clauses(p: dict[str, Any] | None, pid: str, lang: str) -> str:
+    if not p:
+        return ""
+    h = int(p.get("house_whole", 0) or 0)
+    dig = str(p.get("dignity") or "").upper()
+    retro = bool(p.get("retrograde"))
+    combust = bool(p.get("combust"))
+    if lang == "hi":
+        dig_map = {
+            "EXALTED": "उच्च",
+            "OWN": "स्वग्रही",
+            "MOOLATRIKONA": "मूलत्रिकोण",
+            "DEBILITATED": "नीच",
+        }
+        tags = []
+        if dig in dig_map:
+            tags.append(dig_map[dig])
+        if retro and pid not in ("RA", "KE"):
+            tags.append("वक्री")
+        if combust:
+            tags.append("अस्त")
+        state = f" ({', '.join(tags)})" if tags else ""
+        return f"भाव {h} में{state}"
+    dig_map_en = {
+        "EXALTED": "exalted",
+        "OWN": "in own sign",
+        "MOOLATRIKONA": "in Moolatrikona",
+        "DEBILITATED": "debilitated",
+    }
+    tags = []
+    if dig in dig_map_en:
+        tags.append(dig_map_en[dig])
+    if retro and pid not in ("RA", "KE"):
+        tags.append("retrograde")
+    if combust:
+        tags.append("combust")
+    state = f" ({', '.join(tags)})" if tags else ""
+    return f"in House {h}{state}"
+
+
+def _md_ad_axis(md_p: dict[str, Any] | None, ad_p: dict[str, Any] | None) -> tuple[int, str, str]:
+    if not md_p or not ad_p:
+        return 0, "", ""
+    s1, s2 = int(md_p.get("sign", 1)), int(ad_p.get("sign", 1))
+    dist = ((s2 - s1) % 12) + 1
+    pair = min(dist, 14 - dist) if dist > 1 else 1
+    if pair == 1:
+        return (
+            1,
+            "Both lords sit together, so results hit directly and strongly.",
+            "दोनों दशा स्वामी एक ही भाव में हैं, इसलिए नतीजे सीधे और साफ दिखते हैं।",
+        )
+    if pair == 2:
+        return (
+            2,
+            "Their 2/12 link signals transition, expenses, or adjusting old habits.",
+            "इनका २/१२ संबंध बदलाव, खर्च और पुरानी आदतें बदलने का संकेत देता है।",
+        )
+    if pair == 3:
+        return (
+            3,
+            "Their 3/11 angle helps teamwork, communication, and steady gains.",
+            "इनका ३/११ संबंध सहयोग, बातचीत और धीरे-धीरे लाभ बढ़ाने में मदद करता है।",
+        )
+    if pair == 4:
+        return (
+            4,
+            "Their 4/10 angle brings visible action and heavy work responsibility.",
+            "इनका ४/१० संबंध सक्रिय मेहनत और काम की बड़ी जिम्मेदारी लाता है।",
+        )
+    if pair == 5:
+        return (
+            5,
+            "Their 5/9 trine creates smooth flow, learning, and timely support.",
+            "इनका ५/९ संबंध शुभ प्रवाह, सीखने के अवसर और सही समय पर मदद देता है।",
+        )
+    if pair == 6:
+        return (
+            6,
+            "Their 6/8 angle brings sudden friction—slow down before big changes.",
+            "इनका ६/८ संबंध अचानक अड़चन या उलटफेर ला सकता है; बड़े बदलाव में जल्दबाजी न करें।",
+        )
+    return (
+        7,
+        "Their 7/7 opposition creates a push–pull between personal goals and others.",
+        "इनका ७/७ आमने-सामने का संबंध निजी इच्छाओं और दूसरों की अपेक्षाओं में खींचतान दिखाता है।",
+    )
+
+
+def _double_transit_houses(ju_h: int, sa_h: int) -> list[int]:
+    ju_hits = {((ju_h - 1 + off) % 12) + 1 for off in (0, 4, 6, 8)}
+    sa_hits = {((sa_h - 1 + off) % 12) + 1 for off in (0, 2, 6, 9)}
+    return sorted(ju_hits & sa_hits)
+
+
+def _lord_role_en(pid: str, owned: list[int]) -> str:
+    if not owned:
+        return "a karmic amplifier"
+    if len(owned) == 1:
+        return f"lord of House {owned[0]} ({_HOUSE_AREA_EN[owned[0]]})"
+    return f"lord of Houses {owned[0]} & {owned[1]} ({_HOUSE_AREA_EN[owned[0]]}, {_HOUSE_AREA_EN[owned[1]]})"
+
+
+def _lord_role_hi(pid: str, owned: list[int]) -> str:
+    if not owned:
+        return "कर्मिक प्रभाव देने वाले ग्रह"
+    if len(owned) == 1:
+        return f"भाव {owned[0]} ({_HOUSE_AREA_HI[owned[0]]}) के स्वामी"
+    return f"भाव {owned[0]} व {owned[1]} ({_HOUSE_AREA_HI[owned[0]]}, {_HOUSE_AREA_HI[owned[1]]}) के स्वामी"
 
 
 def build_yearly_narrative(
     entry: dict[str, Any],
     *,
     current_year: int,
+    prev_entry: dict[str, Any] | None = None,
+    asc_sign: int = 1,
+    planet_map: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Build a crisp, concrete ~170–220 word EN & HI reading + 2–3 practical solutions."""
+    """Compose a dynamic, chart-specific ~150–210 word reading & targeted remedies."""
     yr = int(entry["year"])
-    md = str(entry.get("md", "JU"))
-    ad = str(entry.get("ad", "ME"))
-    pd = str(entry.get("pd", "JU"))
-    ju_s = int(entry.get("ju_sign", 1))
-    ju_h = int(entry.get("ju_house", 1))
-    ju_bav = int(entry.get("ju_bav", 4))
-    sa_s = int(entry.get("sa_sign", 1))
-    sa_h = int(entry.get("sa_house", 1))
-    sa_bav = int(entry.get("sa_bav", 4))
+    md, ad, pd = (
+        str(entry.get("md", "JU")),
+        str(entry.get("ad", "ME")),
+        str(entry.get("pd", "SU")),
+    )
+    ju_s, ju_h = int(entry.get("ju_sign", 1)), int(entry.get("ju_house", 1))
+    ju_bav, ju_sav = int(entry.get("ju_bav", 4)), int(entry.get("ju_sav", 28))
+    sa_s, sa_h = int(entry.get("sa_sign", 1)), int(entry.get("sa_house", 1))
+    sa_bav, sa_sav = int(entry.get("sa_bav", 4)), int(entry.get("sa_sav", 28))
+    pmap = planet_map or {}
+    md_p, ad_p = pmap.get(md), pmap.get(ad)
 
-    p_md = _PLANET.get(md, _PLANET["JU"])
-    p_ad = _PLANET.get(ad, _PLANET["ME"])
-    p_pd = _PLANET.get(pd, _PLANET["SU"])
+    phase = "current" if yr == current_year else ("past" if yr < current_year else "upcoming")
+    hdr_en = (
+        f"{yr} (Now)" if phase == "current" else (f"{yr} (Past)" if phase == "past" else f"{yr}")
+    )
+    hdr_hi = (
+        f"{yr} (वर्तमान)"
+        if phase == "current"
+        else (f"{yr} (गत वर्ष)" if phase == "past" else f"{yr}")
+    )
 
-    if yr == current_year:
-        tag_en, tag_hi = "this year", "इस साल"
-        phase = "current"
-    elif yr < current_year:
-        tag_en, tag_hi = f"in {yr} (past review)", f"{yr} (बीता हुआ साल)"
-        phase = "past"
+    # 1. Dynamic shift vs previous year
+    shifts_en: list[str] = []
+    shifts_hi: list[str] = []
+    if prev_entry:
+        if prev_entry.get("md") != md:
+            shifts_en.append(f"New {_P_EN[md]} Mahadasha starts.")
+            shifts_hi.append(f"नई {_P_HI[md]} महादशा शुरू होती है।")
+        elif prev_entry.get("ad") != ad:
+            shifts_en.append(
+                f"{_P_EN[ad]} replaces {_P_EN.get(str(prev_entry.get('ad')), '')} as sub-lord."
+            )
+            shifts_hi.append(
+                f"अंतर्दशा बदलकर {_P_HI.get(str(prev_entry.get('ad')), '')} से {_P_HI[ad]} पर आती है।"
+            )
+        if int(prev_entry.get("ju_sign", 0)) != ju_s:
+            shifts_en.append(f"Jupiter enters {_SIGN_EN[ju_s - 1]} (H{ju_h}).")
+            shifts_hi.append(f"गुरु {_SIGN_HI[ju_s - 1]} (भाव {ju_h}) में आते हैं।")
+        if int(prev_entry.get("sa_sign", 0)) != sa_s:
+            shifts_en.append(f"Saturn enters {_SIGN_EN[sa_s - 1]} (H{sa_h}).")
+            shifts_hi.append(f"शनि {_SIGN_HI[sa_s - 1]} (भाव {sa_h}) में आते हैं।")
+    shift_str_en = (
+        " ".join(shifts_en)
+        if shifts_en
+        else "Same core dasha continues; timing refines through sub-transits."
+    )
+    shift_str_hi = (
+        " ".join(shifts_hi) if shifts_hi else "वही मुख्य दशा आगे बढ़ रही है; बदलाव गोचर के जरिए दिखेगा।"
+    )
+
+    # 2. Lagna-specific functional lordships & natal condition
+    md_own, ad_own = _houses_owned(md, asc_sign), _houses_owned(ad, asc_sign)
+    md_st_en, ad_st_en = (
+        _planet_state_clauses(md_p, md, "en"),
+        _planet_state_clauses(ad_p, ad, "en"),
+    )
+    md_st_hi, ad_st_hi = (
+        _planet_state_clauses(md_p, md, "hi"),
+        _planet_state_clauses(ad_p, ad, "hi"),
+    )
+    axis_num, axis_en, axis_hi = _md_ad_axis(md_p, ad_p)
+
+    # 3. Double Transit convergence
+    dt_houses = _double_transit_houses(ju_h, sa_h)
+    top_dt = dt_houses[:2]
+    dt_en = (
+        f"Double transit activates {', '.join(f'H{h} ({_HOUSE_AREA_EN[h]})' for h in top_dt)}—expect real events there."
+        if top_dt
+        else ""
+    )
+    dt_hi = (
+        f"गुरु-शनि का दोहरा गोचर {', '.join(f'भाव {h} ({_HOUSE_AREA_HI[h]})' for h in top_dt)} को सक्रिय करता है—मुख्य घटनाएँ यहीं से जुड़ेंगी।"
+        if top_dt
+        else ""
+    )
+
+    # 4. Strength-aware Ashtakavarga assessment (conditional, never boilerplate!)
+    if ju_bav >= 5 and ju_sav >= 30:
+        ju_line_en = f"Jupiter in H{ju_h} is strong (BAV {ju_bav}, SAV {ju_sav}), favouring growth in {_HOUSE_AREA_EN[ju_h]}."
+        ju_line_hi = f"भाव {ju_h} में गुरु मजबूत हैं (BAV {ju_bav}, SAV {ju_sav}), जिससे {_HOUSE_AREA_HI[ju_h]} में लाभ आसान रहेगा।"
+    elif ju_bav <= 3 or ju_sav < 25:
+        ju_line_en = f"Jupiter in H{ju_h} has modest support (BAV {ju_bav}, SAV {ju_sav}); keep {_HOUSE_AREA_EN[ju_h]} plans realistic."
+        ju_line_hi = f"भाव {ju_h} में गुरु का बल कम है (BAV {ju_bav}, SAV {ju_sav}); {_HOUSE_AREA_HI[ju_h]} के फैसले सोच-समझकर लें।"
     else:
-        tag_en, tag_hi = f"in {yr}", f"{yr} में"
-        phase = "upcoming"
+        ju_line_en = f"Jupiter in H{ju_h} gives balanced help (BAV {ju_bav}, SAV {ju_sav}) for {_HOUSE_AREA_EN[ju_h]}."
+        ju_line_hi = f"भाव {ju_h} में गुरु संतुलित मदद दे रहे हैं (BAV {ju_bav}, SAV {ju_sav}), {_HOUSE_AREA_HI[ju_h]} में मेहनत काम आएगी।"
 
-    ju_tone_en = (
-        "strong support" if ju_bav >= 5 else ("steady help" if ju_bav == 4 else "slow results")
-    )
-    ju_tone_hi = "अच्छा सहयोग" if ju_bav >= 5 else ("सामान्य सहयोग" if ju_bav == 4 else "धीमा परिणाम")
-    sa_tone_en = (
-        "rewarding steady work"
-        if sa_bav >= 5
-        else ("asking for patience" if sa_bav == 4 else "testing your discipline")
-    )
-    sa_tone_hi = (
-        "लगातार मेहनत का अच्छा फल"
-        if sa_bav >= 5
-        else ("धैर्य की जरूरत" if sa_bav == 4 else "कड़े अनुशासन की परीक्षा")
-    )
-
-    if pd == md:
-        pd_line_en = f"Because {p_pd['en']} repeats as your sub-period, those same {p_md['en']} priorities feel doubly clear."
-        pd_line_hi = f"चूंकि {p_pd['hi']} ही प्रत्यंतर में भी है, इसलिए {p_md['hi']} से जुड़े विषय और स्पष्ट होकर सामने आएंगे।"
-    elif pd == ad:
-        pd_line_en = f"Because {p_pd['en']} repeats in the sub-period, {p_ad['en']} themes dominate day-to-day choices."
-        pd_line_hi = f"चूंकि {p_pd['hi']} ही प्रत्यंतर में भी है, इसलिए रोजमर्रा के निर्णयों में {p_ad['hi']} का प्रभाव सबसे ज्यादा रहेगा।"
+    if sa_bav <= 3 or sa_sav < 25:
+        sa_line_en = f"Saturn in H{sa_h} feels heavier (BAV {sa_bav}, SAV {sa_sav}), testing patience around {_HOUSE_AREA_EN[sa_h]}."
+        sa_line_hi = f"भाव {sa_h} में शनि दबाव दे रहे हैं (BAV {sa_bav}, SAV {sa_sav}), {_HOUSE_AREA_HI[sa_h]} में धैर्य रखें।"
     else:
-        pd_line_en = f"Expect the clearest movement around decisions tied to {p_pd['focus_en']}."
-        pd_line_hi = f"साल के बीच के फैसलों में {p_pd['focus_hi']} की झलक साफ दिखेगी।"
+        sa_line_en = f"Saturn in H{sa_h} stays constructive (BAV {sa_bav}, SAV {sa_sav}), rewarding steady effort in {_HOUSE_AREA_EN[sa_h]}."
+        sa_line_hi = f"भाव {sa_h} में शनि स्थिर हैं (BAV {sa_bav}, SAV {sa_sav}), {_HOUSE_AREA_HI[sa_h]} में लगातार मेहनत से फल मिलेगा।"
+
+    # 5. Dynamic targeted solutions based on ACTUAL weakest active factor
+    sols_en: list[str] = []
+    sols_hi: list[str] = []
+    ad_weak = bool(
+        ad_p
+        and (
+            str(ad_p.get("dignity") or "").upper() == "DEBILITATED"
+            or bool(ad_p.get("combust"))
+            or bool(ad_p.get("retrograde"))
+        )
+    )
+    if ad_weak or axis_num in (2, 6):
+        sols_en.append(_FIX_EN[ad])
+        sols_hi.append(_FIX_HI[ad])
+    else:
+        sols_en.append(_FIX_EN[md])
+        sols_hi.append(_FIX_HI[md])
+    if sa_bav <= 3:
+        sols_en.append(_FIX_EN["SA"])
+        sols_hi.append(_FIX_HI["SA"])
+    elif top_dt:
+        sols_en.append(
+            f"Prioritise {_HOUSE_AREA_EN[top_dt[0]]} this year; keep written checkpoints."
+        )
+        sols_hi.append(f"इस साल {_HOUSE_AREA_HI[top_dt[0]]} को प्राथमिकता दें और मुख्य लक्ष्य लिखकर रखें।")
+    sols_en.append(f"PD focus ({_P_EN[pd]}): {_FIX_EN[pd]}")
+    sols_hi.append(f"प्रत्यंतर ({_P_HI[pd]}): {_FIX_HI[pd]}")
 
     en_text = (
-        f"Main theme for {tag_en} ({p_md['en']}–{p_ad['en']}–{p_pd['en']}): "
-        f"Your energy centres on {p_ad['focus_en']}, inside a bigger {p_md['en']} phase about {p_md['focus_en']}. "
-        f"{pd_line_en}\n\n"
-        f"What helps: Jupiter in {_SIGN_EN[ju_s - 1]} (House {ju_h}, BAV {ju_bav}) brings {ju_tone_en} to "
-        f"{_HOUSE_EN[ju_h]}. Use this window for practical steps—learning, good advice, and planned moves "
-        f"in that area will pay off better than chasing quick wins.\n\n"
-        f"What to watch: Saturn in {_SIGN_EN[sa_s - 1]} (House {sa_h}, BAV {sa_bav}) is {sa_tone_en} in "
-        f"{_HOUSE_EN[sa_h]}. Stay alert for {p_ad['watch_en']}. Do not rush commitments or let pressure build silently.\n\n"
-        f"What to do: {p_md['fix_en']} {p_ad['fix_en']} Review your main goal every three months and drop "
-        f"one distraction that drains time or money."
-    )
+        f"{hdr_en} — {_P_EN[md]}/{_P_EN[ad]}/{_P_EN[pd]}: {shift_str_en}\n\n"
+        f"For your {_SIGN_EN[asc_sign - 1]} rising chart, {_P_EN[md]} is {_lord_role_en(md, md_own)} {md_st_en}, "
+        f"while {_P_EN[ad]} is {_lord_role_en(ad, ad_own)} {ad_st_en}. {axis_en}\n\n"
+        f"{ju_line_en} {sa_line_en} {dt_en}\n\n"
+        f"Practical step: {sols_en[0]} {sols_en[1]}"
+    ).strip()
 
     hi_text = (
-        f"{tag_hi} का मुख्य हाल ({p_md['hi']}–{p_ad['hi']}–{p_pd['hi']}): "
-        f"इस समय आपका पूरा ध्यान {p_ad['focus_hi']} पर रहेगा, जबकि बड़ी पृष्ठभूमि {p_md['hi']} की "
-        f"({p_md['focus_hi']}) है। {pd_line_hi}\n\n"
-        f"कहाँ से मदद मिलेगी: {_SIGN_HI[ju_s - 1]} राशि (भाव {ju_h}, BAV {ju_bav}) में गुरु "
-        f"{_HOUSE_HI[ju_h]} में {ju_tone_hi} दे रहे हैं। इस विषय में पढ़ाई, सही सलाह और सोच-समझकर "
-        f"उठाए गए कदम जल्दबाजी के मुकाबले बेहतर नतीजे देंगे।\n\n"
-        f"किस बात से सावधान रहें: {_SIGN_HI[sa_s - 1]} राशि (भाव {sa_h}, BAV {sa_bav}) में शनि "
-        f"{_HOUSE_HI[sa_h]} में {sa_tone_hi} दे रहे हैं। खासतौर पर {p_ad['watch_hi']} से बचें। "
-        f"किसी दबाव या गुस्से में बड़ा फैसला न लें।\n\n"
-        f"क्या करें: {p_md['fix_hi']} {p_ad['fix_hi']} हर तीन महीने में अपने एक मुख्य लक्ष्य की जांच "
-        f"करें और एक ऐसा खर्च या आदत बंद करें जो समय बर्बाद कर रही है।"
-    )
+        f"{hdr_hi} — {_P_HI[md]}/{_P_HI[ad]}/{_P_HI[pd]}: {shift_str_hi}\n\n"
+        f"आपकी {_SIGN_HI[asc_sign - 1]} लग्न कुंडली में {_P_HI[md]} {_lord_role_hi(md, md_own)} ({md_st_hi}) हैं, "
+        f"और {_P_HI[ad]} {_lord_role_hi(ad, ad_own)} ({ad_st_hi}) हैं। {axis_hi}\n\n"
+        f"{ju_line_hi} {sa_line_hi} {dt_hi}\n\n"
+        f"क्या करें: {sols_hi[0]} {sols_hi[1]}"
+    ).strip()
 
-    sol_en = [
-        p_md["fix_en"],
-        p_ad["fix_en"],
-        f"Pause before big choices in {_HOUSE_EN[sa_h]}; review progress quarterly.",
-    ]
-    sol_hi = [
-        p_md["fix_hi"],
-        p_ad["fix_hi"],
-        f"{_HOUSE_HI[sa_h]} से जुड़े बड़े फैसले जल्दबाजी में न लें; हर ३ महीने में काम की समीक्षा करें।",
-    ]
     return {
         "phase": phase,
+        "double_transit_houses": top_dt,
+        "md_ad_axis": axis_num,
         "narrative": {"en": en_text, "hi": hi_text},
-        "solutions": {"en": sol_en, "hi": sol_hi},
+        "solutions": {"en": sols_en, "hi": sols_hi},
         "word_count_en": len(en_text.split()),
         "word_count_hi": len(hi_text.split()),
     }
@@ -267,11 +401,24 @@ def enrich_yearly_outlook_with_narratives(
     yearly_outlook: list[dict[str, Any]],
     *,
     current_year: int,
+    asc_sign: int = 1,
+    planets: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
-    """Attach concise ~200-word EN/HI narrative and 3 practical solutions to every annual entry."""
+    """Attach dynamic, calculation-specific EN/HI readings & targeted solutions to every year."""
+    pmap = {str(p["id"]): p for p in (planets or []) if isinstance(p, dict) and "id" in p}
     enriched: list[dict[str, Any]] = []
+    prev: dict[str, Any] | None = None
     for entry in yearly_outlook:
         copy = dict(entry)
-        copy.update(build_yearly_narrative(entry, current_year=current_year))
+        copy.update(
+            build_yearly_narrative(
+                entry,
+                current_year=current_year,
+                prev_entry=prev,
+                asc_sign=asc_sign,
+                planet_map=pmap,
+            )
+        )
         enriched.append(copy)
+        prev = entry
     return enriched

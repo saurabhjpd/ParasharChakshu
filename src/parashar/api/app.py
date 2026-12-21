@@ -763,6 +763,8 @@ def create_app(
                         k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year - 3, years=11
                     ),
                     current_year=datetime.now(UTC).year,
+                    asc_sign=asc_sign,
+                    planets=k.planets,
                 ),
                 "confidence": stab_pdf,
                 "subject_meta": {
@@ -1392,6 +1394,8 @@ def create_app(
             pred["yearly_outlook"] = enrich_yearly_outlook_with_narratives(
                 compute_10yr_outlook(k, engine(), cfg, ak, asc_sign, cur_yr - 3, years=11),
                 current_year=cur_yr,
+                asc_sign=asc_sign,
+                planets=k.planets,
             )
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
@@ -1459,6 +1463,8 @@ def create_app(
                     k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
                 ),
                 current_year=datetime.now(UTC).year,
+                asc_sign=asc_sign,
+                planets=k.planets,
             )
             return build_decision_brief(
                 question=req.question,
@@ -1918,6 +1924,8 @@ def create_app(
                 k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
             ),
             current_year=datetime.now(UTC).year,
+            asc_sign=asc_sign,
+            planets=k.planets,
         )
         return k, pred, stab, yearly, ranked
 
