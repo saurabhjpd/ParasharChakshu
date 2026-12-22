@@ -226,9 +226,9 @@ def test_parse_rule_rejects_malformed_boolean_sme_reviewed() -> None:
     }
     good_parsed = parse_rule(good_raw, DEFAULT_REGISTRY)
     assert good_parsed.sme_reviewed is True
-    assert [
-        r["rule_id"] for r in evaluate_scoring_eligible_rules(facts, rules_override=[good_parsed])
-    ] == ["R-TEST-0100"]
+    assert [r["rule_id"] for r in evaluate_scoring_eligible_rules(facts, rules_override=[good_parsed])] == [
+        "R-TEST-0100"
+    ]
 
 
 def test_dasha_parser_reads_frozen_flattened_periods() -> None:

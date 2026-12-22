@@ -245,6 +245,7 @@ def _build_html(
     ay_deg = float(ay_raw)
 
     css = build_css(
+        hi=hi,
         header_left="पराशर चक्षु · वैदिक कुंडली शोध प्रतिवेदन"
         if hi
         else "PARASHARCHAKSHU · Vedic Horoscope Dossier",
@@ -1046,11 +1047,17 @@ def _build_html(
             ]
         ]
         if prov_rows:
+            prov_hdr = (
+                "<th>नियम आईडी</th><th>स्तर</th><th>स्रोत</th>"
+                if hi
+                else "<th>Rule ID</th><th>Tier</th><th>Source</th>"
+            )
             s13_html = (
                 section_header(
-                    "APPENDIX · PROVENANCE", "शास्त्र संदर्भ" if hi else "Scholarly Provenance"
+                    "परिशिष्ट · संदर्भ" if hi else "APPENDIX · PROVENANCE",
+                    "शास्त्र संदर्भ" if hi else "Scholarly Provenance",
                 )
-                + f"<table><thead><tr><th>Rule ID</th><th>Tier</th><th>Source</th></tr></thead><tbody>{''.join(prov_rows)}</tbody></table>"
+                + f"<table><thead><tr>{prov_hdr}</tr></thead><tbody>{''.join(prov_rows)}</tbody></table>"
             )
 
     rmeta = ext.get("report_meta") or {}
@@ -1065,7 +1072,9 @@ def _build_html(
         rep_id = escape(str(rmeta.get("report_id", "")))
         rep_ver = escape(str(rmeta.get("version", "1.0")))
         rep_title = escape(str(rmeta.get("title", "")))
-        prep_by = escape(str(cb.get("name") or "ParasharChakshu Engine"))
+        prep_by = escape(
+            str(cb.get("name") or ("पराशर चक्षु इंजन" if hi else "ParasharChakshu Engine"))
+        )
         rev_by = escape(str(rb.get("name") or "—"))
         org_name = escape(str(org.get("name") or "ParasharChakshu"))
         attr_html = (

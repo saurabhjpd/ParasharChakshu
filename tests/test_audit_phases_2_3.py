@@ -198,7 +198,7 @@ def test_yearly_narrative_age_aware_and_no_duplicate_remedies() -> None:
         "studies" in youth["narrative"]["en"].lower() or "study" in youth["narrative"]["en"].lower()
     )
     # Health prediction must be omitted when health_domain_evidence is not supplied
-    assert "Health tendency" not in youth["narrative"]["en"]
+    assert "Health-domain timing" not in youth["narrative"]["en"]
 
     # Exact birth_date boundary on July 1: born Oct 15, 1992 -> on 2027-07-01 age is 34 (early_adult), not 35
     boundary = enrich_yearly_outlook_with_narratives(
@@ -237,7 +237,7 @@ def test_yearly_narrative_age_aware_and_no_duplicate_remedies() -> None:
     )[0]
     assert midlife["life_stage"] == "midlife"
     assert midlife["age_at_year"] == 41
-    assert "Health tendency" in midlife["narrative"]["en"]
+    assert "Health-domain timing" in midlife["narrative"]["en"]
     assert "((" not in midlife["narrative"]["hi"]
     assert "))" not in midlife["narrative"]["hi"]
     for sol in midlife["solutions"]["en"]:
@@ -250,4 +250,5 @@ def test_yearly_narrative_age_aware_and_no_duplicate_remedies() -> None:
         [entry], current_year=2027, asc_sign=5, planets=planets, birth_date=date(1960, 1, 1)
     )[0]
     assert senior["life_stage"] == "senior"
-    assert "settlement" in senior["narrative"]["en"].lower()
+    assert "retirement" in senior["narrative"]["en"].lower()
+    assert "))" not in senior["narrative"]["en"]

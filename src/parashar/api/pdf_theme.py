@@ -23,9 +23,16 @@ def build_css(
     header_right: str,
     footer_left: str,
     page_word: str,
+    hi: bool = False,
 ) -> str:
     """Return high-density A4 research-dossier CSS with embedded Noto Latin + Devanagari fonts."""
     c = PALETTE
+    sans_stack = (
+        '"NotoDev", "NotoLatin", sans-serif' if hi else '"NotoLatin", "NotoDev", sans-serif'
+    )
+    serif_stack = (
+        '"NotoDevSerif", "NotoSerif", serif' if hi else '"NotoSerif", "NotoDevSerif", serif'
+    )
     return f"""
   @font-face {{
     font-family: "NotoLatin";
@@ -75,7 +82,7 @@ def build_css(
     margin: 12mm 9mm 11mm 9mm;
     @top-left {{
       content: "{header_left}";
-      font-family: "NotoLatin", "NotoDev", sans-serif;
+      font-family: {sans_stack};
       font-size: 7.2pt;
       color: {c["muted"]};
       border-bottom: 0.5pt solid {c["border"]};
@@ -84,7 +91,7 @@ def build_css(
     }}
     @top-right {{
       content: "{header_right}";
-      font-family: "NotoLatin", "NotoDev", sans-serif;
+      font-family: {sans_stack};
       font-size: 7.2pt;
       color: {c["muted"]};
       border-bottom: 0.5pt solid {c["border"]};
@@ -93,7 +100,7 @@ def build_css(
     }}
     @bottom-left {{
       content: "{footer_left}";
-      font-family: "NotoLatin", "NotoDev", sans-serif;
+      font-family: {sans_stack};
       font-size: 7pt;
       color: {c["muted"]};
       border-top: 0.5pt solid {c["border"]};
@@ -101,7 +108,7 @@ def build_css(
     }}
     @bottom-right {{
       content: "{page_word}" counter(page) " / " counter(pages);
-      font-family: "NotoLatin", "NotoDev", sans-serif;
+      font-family: {sans_stack};
       font-size: 7pt;
       color: {c["navy"]};
       font-weight: 700;
@@ -117,14 +124,14 @@ def build_css(
 
   * {{ box-sizing: border-box; }}
   body {{
-    font-family: "NotoLatin", "NotoDev", sans-serif;
+    font-family: {sans_stack};
     font-size: 8.8pt;
-    line-height: 1.38;
+    line-height: 1.42;
     color: {c["charcoal"]};
     margin: 0;
   }}
   h1, h2, h3 {{
-    font-family: "NotoSerif", "NotoDevSerif", serif;
+    font-family: {serif_stack};
     color: {c["navy"]};
     margin: 0;
   }}

@@ -14,12 +14,13 @@ UI_HTML = """<!doctype html>
   <style>
     :root {
       --surface: #FFFFFF;
-      --workspace: #F5F7FA;
-      --surface-subtle: #F8FAFC;
+      --workspace: #F7F6F2;
+      --surface-subtle: #F3F2EE;
       --ink: #172033;
-      --muted: #5B6779; /* 5.3:1 on --workspace (was #64748B, 4.4:1) */
-      --border: #E2E8F0;
+      --muted: #526075; /* >= 5.5:1 on --workspace */
+      --border: #E2E5EC;
       --border-strong: #CBD5E1;
+      --primary: #1E3A5F;
       --accent: #8F5D0A;
       --accent-hover: #734A08;
       --accent-soft: rgba(143, 93, 10, 0.10);
@@ -31,12 +32,38 @@ UI_HTML = """<!doctype html>
       --err: #B91C1C;
       --err-bg: #FEE2E2;
       --focus: #1D4ED8;
-      --radius-sm: 8px;
-      --radius-md: 10px;
-      --radius-lg: 12px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
       --space-1: 8px;
-      --space-2: 16px;
-      --space-3: 24px;
+      --space-2: 14px;
+      --space-3: 20px;
+    }
+
+    [data-theme="dark"] {
+      --surface: #182234;
+      --workspace: #0F172A;
+      --surface-subtle: #1E293B;
+      --ink: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #2D3B52;
+      --border-strong: #475569;
+      --primary: #60A5FA;
+      --accent: #D4A24C;
+      --accent-hover: #E0B566;
+      --accent-soft: rgba(212, 162, 76, 0.14);
+      --accent-border: rgba(212, 162, 76, 0.45);
+      --ok: #4ADE80;
+      --ok-bg: rgba(21, 128, 61, 0.25);
+      --warn: #FBBF24;
+      --warn-bg: rgba(180, 83, 9, 0.25);
+      --err: #F87171;
+      --err-bg: rgba(185, 28, 28, 0.25);
+      --focus: #60A5FA;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 
     * { box-sizing: border-box; }
@@ -58,19 +85,47 @@ UI_HTML = """<!doctype html>
       z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
+    .ctx-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .form-sec-hdr {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin: 14px 0 6px;
+    }
+    .form-sec-hdr:first-of-type { margin-top: 8px; }
+    .badge.info { background: var(--surface-subtle); color: var(--muted); border: 1px solid var(--border); }
     .brand-mark {
       width: 32px;
       height: 32px;
@@ -115,10 +170,10 @@ UI_HTML = """<!doctype html>
       background: transparent;
       color: var(--muted);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 7px;
+      padding: 5px 9px;
+      border-radius: 5px;
       cursor: pointer;
       transition: background 0.15s, color 0.15s, border-color 0.15s;
       white-space: nowrap;
@@ -752,6 +807,7 @@ UI_HTML = """<!doctype html>
       <h1 id="app-title">Parashar Chakshu</h1>
       <span id="app-subtitle" class="brand-sub">Jyotish Intelligence Workspace</span>
     </div>
+    <span id="active-ctx-pill" class="ctx-pill" style="display:none;" aria-live="polite"></span>
   </div>
 
   <nav class="primary-nav" aria-label="Workspace Modules" data-hi-aria="कार्य मॉड्यूल"><div role="tablist" aria-label="Workspace Modules" data-hi-aria="कार्य मॉड्यूल" style="display:contents;">
@@ -780,6 +836,7 @@ UI_HTML = """<!doctype html>
       <option value="LOCAL" data-hi="जन्म समय क्षेत्र">Birth Zone</option>
     </select>
     <button id="digit-btn" class="hdr-btn" type="button" onclick="toggleDigits()" aria-pressed="true">अंक: ०-९</button>
+    <button id="theme-btn" class="hdr-btn" type="button" onclick="toggleTheme()" aria-pressed="false" aria-label="Toggle theme">Dark</button>
     <button id="lang-btn" class="hdr-btn active" type="button" onclick="toggleLang()" aria-pressed="true" aria-label="भाषा बदलें: English / हिन्दी" lang="hi">EN / हिन्दी</button>
   </div>
 </header>
@@ -799,6 +856,7 @@ UI_HTML = """<!doctype html>
       </select>
     </div>
 
+    <div id="lbl-sec-personal" class="form-sec-hdr">Personal Information</div>
     <div class="row">
       <div>
         <label id="lbl-name" for="name">Subject Name</label>
@@ -813,6 +871,8 @@ UI_HTML = """<!doctype html>
         </select>
       </div>
     </div>
+
+    <div id="lbl-sec-birth" class="form-sec-hdr">Birth Information</div>
 
     <div>
       <label id="lbl-local" class="req" for="local">Birth Date &amp; Time (Local)</label>
@@ -1165,13 +1225,15 @@ const I18N = {
     title: "Parashar Chakshu",
     subtitle: "Jyotish Intelligence Workspace",
     birthHdr: "Birth Details",
+    secPersonal: "Personal Information",
+    secBirth: "Birth Information",
     savedQuick: "Saved Kundali",
     place: "Birth Location",
     local: "Birth Date & Time (Local)",
     lat: "Latitude", lon: "Longitude", zone: "Timezone (IANA)",
     ay: "Ayanamsa", bhava: "Bhava System", node: "Node", year: "Dasha Year",
     fold: "DST Fold", lmt: "Use LMT", name: "Subject Name", gender: "Profile",
-    advSettings: "Advanced Calculation Settings",
+    advSettings: "Location & Calculation Settings",
     idSettings: "Family & Identity Details",
     gen: "Generate Kundali", saveQuick: "Save", pdf: "PDF", print: "Print",
     mKundali: "Kundali", mAnalysis: "Analysis", mDasha: "Dasha & Timing",
@@ -1182,19 +1244,41 @@ const I18N = {
     computing: "Calculating...", ready: "Calculated",
     legend: "<span><strong>As</strong> Lagna</span> <span><strong>(R)</strong> Retrograde</span> <span><strong>(C)</strong> Combust</span> <span><strong>0°23′</strong> Degree in sign</span> <span><strong>H</strong> Whole-sign house</span> <span><strong>C</strong> Chalit house</span> <span><strong>1–12</strong> Rashi number</span>",
     digitsOn: "Digits: ०-९", digitsOff: "Digits: 0-9", readyPill: "Ready",
-    langAria: "Switch language: English / हिन्दी"
+    themeLight: "Light", themeDark: "Dark",
+    langAria: "Switch language: English / हिन्दी",
+    shadbalaTitle: "Shadbala Strength (Rupas)",
+    thGraha: "Graha", thTotalRupas: "Total Rupas", thSthana: "Sthana", thDig: "Dig", thKala: "Kala", thCheshta: "Cheshta",
+    yogasTitle: "Classical Yogas", doshasTitle: "Doshas", noYogasMsg: "No major classical yogas flagged.",
+    savTitle: "Sarvashtakavarga (SAV)",
+    charaKarakasTitle: "Chara Karakas", thKaraka: "Karaka", thPlanet: "Planet", thDeg: "Deg",
+    maitriTitle: "Panchadha Maitri (7×7 Planetary Friendship)",
+    yoginiTitle: "Yogini Dasha", thYogini: "Yogini", thStart: "Start", thEnd: "End",
+    charaDashaTitle: "Jaimini Chara Dasha", thRashi: "Rashi",
+    ashtottariTitle: "Ashtottari Dasha", thLord: "Lord", tribhagiTitle: "Tribhagi Dasha (80-Yr)", thYears: "Years",
+    evidenceTitle: "Evidence Trace Registry",
+    exploratoryBadge: "Exploratory · Non-SME",
+    strictVerifiedBadge: "Strict Tier-A SME",
+    limitationsNote: "Exploratory insights are rule-based classical tendencies, not SME-approved scoring weights.",
+    forecastTitle: "12-Month Phaladesh (Astrologer Summary)",
+    thUtc: "UTC", thBody: "Body", thType: "Type", thSign: "Sign", thHouse: "House",
+    yearlyTitle: "Year-on-Year Jyotish Outlook",
+    thYear: "Year", thDasha: "Dasha (MD/AD/PD)", thJupiter: "Jupiter", thSaturn: "Saturn", thFocusAreas: "Focus Areas",
+    domainTableTitle: "Life Domain Breakdown (Natal vs Timing)",
+    thDomain: "Domain", thNatal: "Natal", thTiming: "Timing", thPolarity: "Polarity", thScore: "Combined", thOutlook: "Outlook"
   },
   hi: {
     title: "पराशर चक्षु — Parashar Chakshu",
     subtitle: "ज्योतिष विश्लेषण कार्यक्षेत्र",
     birthHdr: "जन्म विवरण",
+    secPersonal: "व्यक्तिगत विवरण",
+    secBirth: "जन्म विवरण व स्थान",
     savedQuick: "सहेजी गई कुंडली",
     place: "जन्म स्थान",
     local: "जन्म तिथि और समय (स्थानीय)",
     lat: "अक्षांश", lon: "देशांतर", zone: "समय क्षेत्र (IANA)",
     ay: "अयनांश", bhava: "भाव प्रणाली", node: "राहु/केतु", year: "दशा वर्ष",
     fold: "DST (ग्रीष्मकालीन समय) विकल्प", lmt: "स्थानीय माध्य समय (LMT)", name: "नाम", gender: "प्रोफ़ाइल",
-    advSettings: "उन्नत गणना सेटिंग्स",
+    advSettings: "स्थान एवं गणना सेटिंग्स",
     idSettings: "पारिवारिक व अतिरिक्त विवरण",
     gen: "कुंडली बनाएँ", saveQuick: "सहेजें", pdf: "PDF", print: "प्रिंट",
     mKundali: "कुंडली", mAnalysis: "विश्लेषण", mDasha: "दशा एवं गोचर",
@@ -1205,9 +1289,33 @@ const I18N = {
     computing: "गणना हो रही है...", ready: "गणना पूर्ण",
     legend: "<span><strong>ल</strong> लग्न</span> <span><strong>(R)</strong> वक्री</span> <span><strong>(C)</strong> अस्त</span> <span><strong>०°२३′</strong> राशि में अंश</span> <span><strong>भा</strong> राशि भाव</span> <span><strong>च</strong> चलित भाव</span> <span><strong>१–१२</strong> राशि क्रमांक</span>",
     digitsOn: "अंक: ०-९", digitsOff: "अंक: 0-9", readyPill: "तैयार",
-    langAria: "भाषा बदलें: English / हिन्दी"
+    themeLight: "हल्का", themeDark: "डार्क",
+    langAria: "भाषा बदलें: English / हिन्दी",
+    shadbalaTitle: "षड्बल शक्ति (रूप में)",
+    thGraha: "ग्रह", thTotalRupas: "कुल रूप", thSthana: "स्थान", thDig: "दिग्", thKala: "काल", thCheshta: "चेष्टा",
+    yogasTitle: "प्रमुख योग", doshasTitle: "दोष विश्लेषण", noYogasMsg: "कोई प्रमुख शास्त्रीय योग चिह्नित नहीं।",
+    savTitle: "सर्वाष्टकवर्ग (SAV)",
+    charaKarakasTitle: "चर कारक", thKaraka: "कारक", thPlanet: "ग्रह", thDeg: "अंश",
+    maitriTitle: "पंचधा मैत्री (७×७ ग्रह मैत्री चक्र)",
+    yoginiTitle: "योगिनी दशा", thYogini: "योगिनी", thStart: "प्रारंभ", thEnd: "समाप्ति",
+    charaDashaTitle: "जैमिनी चर दशा", thRashi: "राशि",
+    ashtottariTitle: "अष्टोत्तरी दशा", thLord: "स्वामी", tribhagiTitle: "त्रिभागी दशा (८०-वर्षीय)", thYears: "वर्ष",
+    evidenceTitle: "साक्ष्य ट्रेस रजिस्ट्री",
+    exploratoryBadge: "अन्वेषणात्मक · गैर-SME",
+    strictVerifiedBadge: "कठोर Tier-A SME",
+    limitationsNote: "अन्वेषणात्मक संकेत नियम-आधारित झुकाव हैं, SME-प्रमाणित अंक भार नहीं।",
+    forecastTitle: "१२-मासिक फलादेश (सरल ज्योतिषी शैली)",
+    thUtc: "UTC", thBody: "ग्रह", thType: "घटना प्रकार", thSign: "राशि", thHouse: "भाव",
+    yearlyTitle: "वार्षिक ज्योतिषीय विश्लेषण",
+    thYear: "वर्ष", thDasha: "दशा (महा/अंत/प्र)", thJupiter: "गुरु", thSaturn: "शनि", thFocusAreas: "मुख्य विषय",
+    domainTableTitle: "जीवन क्षेत्र विश्लेषण (मूल बनाम समय)",
+    thDomain: "क्षेत्र", thNatal: "मूल (N)", thTiming: "समय (T)", thPolarity: "दिशा", thScore: "संयुक्त", thOutlook: "स्थिति"
   }
 };
+
+function t(key) {
+  return (I18N[LANG] && I18N[LANG][key]) || (I18N.en && I18N.en[key]) || key;
+}
 
 const RASHI_NAMES = {
   en: ["", "Mesha", "Vrishabha", "Mithuna", "Karka", "Simha", "Kanya", "Tula", "Vrischika", "Dhanu", "Makara", "Kumbha", "Meena"],
@@ -1243,7 +1351,10 @@ const HOUSE_POLYGONS = {
   12: [[400, 0], [300, 100], [200, 0]]
 };
 
-let LANG = "hi", DEV_DIGITS = true, CHART = "D1", MODE = "standard";
+let LANG = (localStorage.getItem("parashar_lang") === "en" ? "en" : "hi");
+let DEV_DIGITS = LANG === "hi", CHART = "D1", MODE = "standard";
+let THEME = (localStorage.getItem("parashar_theme") === "dark" ? "dark" : "light");
+if (THEME === "dark") document.documentElement.setAttribute("data-theme", "dark");
 let ACTIVE_MOD = "kundali";
 let DATA = null, KB = null, PRED = null, ANALYSIS = null, MASTER = null, FORECAST = null, UNCERTAINTY = null;
 let SVGS = {}, PLACES_CACHE = [];
@@ -1772,49 +1883,70 @@ function pickPlace(idx) {
 }
 
 function applyLabels() {
-  const t = I18N[LANG];
+  const tr = I18N[LANG];
   document.documentElement.lang = LANG;
   document.title = LANG === "hi" ? "पराशर चक्षु — Parashar Chakshu" : "Parashar Chakshu";
-  document.getElementById("app-title").textContent = t.title;
-  document.getElementById("app-subtitle").textContent = t.subtitle;
-  document.getElementById("lbl-birth-hdr").textContent = t.birthHdr;
-  document.getElementById("lbl-saved-quick").textContent = t.savedQuick;
-  document.getElementById("lbl-place").textContent = t.place;
-  document.getElementById("lbl-local").textContent = t.local;
-  document.getElementById("lbl-lat").textContent = t.lat;
-  document.getElementById("lbl-lon").textContent = t.lon;
-  document.getElementById("lbl-zone").textContent = t.zone;
-  document.getElementById("lbl-ay").textContent = t.ay;
-  document.getElementById("lbl-bhava").textContent = t.bhava;
-  document.getElementById("lbl-node").textContent = t.node;
-  document.getElementById("lbl-year").textContent = t.year;
-  document.getElementById("lbl-fold").textContent = t.fold;
-  document.getElementById("lbl-lmt").textContent = t.lmt;
-  document.getElementById("lbl-name").textContent = t.name;
-  document.getElementById("lbl-gender").textContent = t.gender;
-  document.getElementById("lbl-adv-settings").textContent = t.advSettings;
-  document.getElementById("lbl-id-settings").textContent = t.idSettings;
-  document.getElementById("btn-gen").textContent = t.gen;
-  document.getElementById("btn-save-quick").textContent = t.saveQuick;
-  document.getElementById("btn-pdf").textContent = t.pdf;
-  document.getElementById("btn-print").textContent = t.print;
-  document.getElementById("lbl-inspector-hdr").textContent = t.inspectorHdr;
-  document.getElementById("lbl-chart-table").textContent = t.chartTable;
-  document.getElementById("lbl-planet-summary").textContent = t.planetSummary;
-  document.getElementById("chart-legend").innerHTML = t.legend;
+  document.getElementById("app-title").textContent = tr.title;
+  document.getElementById("app-subtitle").textContent = tr.subtitle;
+  document.getElementById("lbl-birth-hdr").textContent = tr.birthHdr;
+  const secP = document.getElementById("lbl-sec-personal");
+  if (secP) secP.textContent = tr.secPersonal;
+  const secB = document.getElementById("lbl-sec-birth");
+  if (secB) secB.textContent = tr.secBirth;
+  document.getElementById("lbl-saved-quick").textContent = tr.savedQuick;
+  document.getElementById("lbl-place").textContent = tr.place;
+  document.getElementById("lbl-local").textContent = tr.local;
+  document.getElementById("lbl-lat").textContent = tr.lat;
+  document.getElementById("lbl-lon").textContent = tr.lon;
+  document.getElementById("lbl-zone").textContent = tr.zone;
+  document.getElementById("lbl-ay").textContent = tr.ay;
+  document.getElementById("lbl-bhava").textContent = tr.bhava;
+  document.getElementById("lbl-node").textContent = tr.node;
+  document.getElementById("lbl-year").textContent = tr.year;
+  document.getElementById("lbl-fold").textContent = tr.fold;
+  document.getElementById("lbl-lmt").textContent = tr.lmt;
+  document.getElementById("lbl-name").textContent = tr.name;
+  document.getElementById("lbl-gender").textContent = tr.gender;
+  document.getElementById("lbl-adv-settings").textContent = tr.advSettings;
+  document.getElementById("lbl-id-settings").textContent = tr.idSettings;
+  document.getElementById("btn-gen").textContent = tr.gen;
+  document.getElementById("btn-save-quick").textContent = tr.saveQuick;
+  document.getElementById("btn-pdf").textContent = tr.pdf;
+  document.getElementById("btn-print").textContent = tr.print;
+  document.getElementById("lbl-inspector-hdr").textContent = tr.inspectorHdr;
+  document.getElementById("lbl-chart-table").textContent = tr.chartTable;
+  document.getElementById("lbl-planet-summary").textContent = tr.planetSummary;
+  document.getElementById("chart-legend").innerHTML = tr.legend;
   const dBtn = document.getElementById("digit-btn");
-  dBtn.textContent = DEV_DIGITS ? t.digitsOn : t.digitsOff;
+  dBtn.textContent = DEV_DIGITS ? tr.digitsOn : tr.digitsOff;
   dBtn.setAttribute("aria-pressed", String(DEV_DIGITS));
+  const thBtn = document.getElementById("theme-btn");
+  if (thBtn) {
+    thBtn.textContent = THEME === "dark" ? tr.themeLight : tr.themeDark;
+    thBtn.setAttribute("aria-pressed", String(THEME === "dark"));
+  }
   document.getElementById("lang-btn").setAttribute("aria-pressed", String(LANG === "hi"));
-  document.getElementById("lang-btn").setAttribute("aria-label", t.langAria);
-  if (!DATA) document.getElementById("calc-pill-text").textContent = t.readyPill;
+  document.getElementById("lang-btn").setAttribute("aria-label", tr.langAria);
+  if (!DATA) document.getElementById("calc-pill-text").textContent = tr.readyPill;
   document.getElementById("zoom-lbl").textContent = fmtDigits(Math.round(CHART_ZOOM * 100)) + "%";
   applyStaticI18n();
   updateCoordHint();
 }
 
+function toggleTheme() {
+  THEME = THEME === "dark" ? "light" : "dark";
+  if (THEME === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+  }
+  localStorage.setItem("parashar_theme", THEME);
+  applyLabels();
+}
+
 function toggleLang() {
   LANG = LANG === "en" ? "hi" : "en";
+  localStorage.setItem("parashar_lang", LANG);
   // Digit style follows the language; the digit button can still override it afterwards.
   DEV_DIGITS = LANG === "hi";
   applyLabels();
@@ -2228,14 +2360,14 @@ function renderAnalysis() {
       `<tr><td><b>${esc(PLANET_NAMES[LANG][pid] || pid)}</b></td><td>${fmtDigits(Number(s.total_rupas || s.rupas || 0).toFixed(2))}</td><td>${fmtDigits(Number(s.sthana || 0).toFixed(1))}</td><td>${fmtDigits(Number(s.dig || 0).toFixed(1))}</td><td>${fmtDigits(Number(s.kala || 0).toFixed(1))}</td><td>${fmtDigits(Number(s.cheshta || 0).toFixed(1))}</td></tr>`
     ).join("");
     document.getElementById("sub-analysis-shadbala").innerHTML =
-      `<h3>Shadbala Strength (Rupas)</h3><div class="table-wrap"><table><thead><tr><th>Graha</th><th>Total Rupas</th><th>Sthana</th><th>Dig</th><th>Kala</th><th>Cheshta</th></tr></thead><tbody>${sbRows}</tbody></table></div>`;
+      `<h3>${esc(t("shadbalaTitle"))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t("thGraha"))}</th><th>${esc(t("thTotalRupas"))}</th><th>${esc(t("thSthana"))}</th><th>${esc(t("thDig"))}</th><th>${esc(t("thKala"))}</th><th>${esc(t("thCheshta"))}</th></tr></thead><tbody>${sbRows}</tbody></table></div>`;
 
     const yList = Array.isArray(ANALYSIS.yogas) ? ANALYSIS.yogas : [];
     const yCards = yList.map(y => {
       const yName = typeof y.name === "object" ? (y.name?.[LANG] || y.name?.en || y.id) : (y.name || y.id || "");
       const yPls = Array.isArray(y.planets) ? y.planets.map(pid => PLANET_NAMES[LANG][pid] || pid).join(", ") : "";
       return `<div class="rule-card"><span class="badge ok">${T("Yoga", "योग")}</span> <strong>${esc(yName)}</strong>${yPls ? ` <span class="muted">(${esc(yPls)})</span>` : ""}</div>`;
-    }).join("") || `<p class="muted">No major classical yogas flagged.</p>`;
+    }).join("") || `<p class="muted">${esc(t("noYogasMsg"))}</p>`;
 
     const dObj = ANALYSIS.doshas || {};
     const m = dObj.manglik || {};
@@ -2244,12 +2376,12 @@ function renderAnalysis() {
       `<div class="rule-card"><span class="badge ${dObj.kaal_sarpa ? "warn" : "ok"}">${T("Kaal Sarpa", "कालसर्प")}</span> ${dObj.kaal_sarpa ? T("Present", "उपस्थित") : T("Not Present", "अनुपस्थित")}</div>`,
       `<div class="rule-card"><span class="badge ${(dObj.graha_yuddha || []).length ? "warn" : "ok"}">${T("Graha Yuddha", "ग्रह युद्ध")}</span> ${(dObj.graha_yuddha || []).length ? esc(JSON.stringify(dObj.graha_yuddha)) : T("None", "कोई नहीं")}</div>`
     ].join("");
-    document.getElementById("sub-analysis-yogas").innerHTML = `<h3>Yogas</h3>${yCards}<h3>Doshas</h3>${dCards}`;
+    document.getElementById("sub-analysis-yogas").innerHTML = `<h3>${esc(t("yogasTitle"))}</h3>${yCards}<h3>${esc(t("doshasTitle"))}</h3>${dCards}`;
 
     const sav = ANALYSIS.ashtakavarga?.sav || [];
     const savRow = sav.map((v, i) => `<td><b>${fmtDigits(i + 1)}</b> (${esc(RASHI_NAMES[LANG][i + 1])}): ${fmtDigits(v)}</td>`).join("");
     document.getElementById("sub-analysis-ashtakavarga").innerHTML =
-      `<h3>Sarvashtakavarga (SAV)</h3><div class="table-wrap"><table><tbody><tr>${savRow.slice(0, savRow.length / 2)}</tr></tbody></table></div>` +
+      `<h3>${esc(t("savTitle"))}</h3><div class="table-wrap"><table><tbody><tr>${savRow.slice(0, savRow.length / 2)}</tr></tbody></table></div>` +
       `<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px;">` +
       sav.map((v, i) => `<div class="rule-card" style="margin:0;"><b>${esc(RASHI_NAMES[LANG][i + 1])}</b><div style="font-size:18px;font-weight:700;color:var(--accent);">${fmtDigits(v)}</div></div>`).join("") +
       `</div>`;
@@ -2259,7 +2391,7 @@ function renderAnalysis() {
       `<tr><td><b>${esc(k.karaka)}</b></td><td>${esc(PLANET_NAMES[LANG][k.planet] || k.planet)}</td><td>${fmtDeg(k.deg_in_sign ?? k.degree ?? "")}</td></tr>`
     ).join("");
     document.getElementById("sub-analysis-jaimini").innerHTML =
-      `<h3>Chara Karakas</h3><div class="table-wrap"><table><thead><tr><th>Karaka</th><th>Planet</th><th>Deg</th></tr></thead><tbody>${ckRows}</tbody></table></div>` +
+      `<h3>${esc(t("charaKarakasTitle"))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t("thKaraka"))}</th><th>${esc(t("thPlanet"))}</th><th>${esc(t("thDeg"))}</th></tr></thead><tbody>${ckRows}</tbody></table></div>` +
       (j.arudha_lagna ? `<p class="muted" style="margin-top:8px;">${T("Arudha Lagna", "आरूढ़ लग्न")}: ${esc(rashiName(j.arudha_lagna))} | ${T("Upapada", "उपपद")}: ${esc(rashiName(j.upapada_lagna))}</p>` : "");
 
     const pm = ANALYSIS.panchadha_maitri || {};
@@ -2272,7 +2404,7 @@ function renderAnalysis() {
         `</tr>`
       ).join("");
       const mEl = document.getElementById("sub-analysis-maitri");
-      if (mEl) mEl.innerHTML = `<h3>Panchadha Maitri (7×7 Planetary Friendship)</h3><div class="table-wrap"><table><thead><tr><th></th>${pmHdr}</tr></thead><tbody>${pmRows}</tbody></table></div>`;
+      if (mEl) mEl.innerHTML = `<h3>${esc(t("maitriTitle"))}</h3><div class="table-wrap"><table><thead><tr><th></th>${pmHdr}</tr></thead><tbody>${pmRows}</tbody></table></div>`;
     }
 
     const yog = ANALYSIS.yogini_dasha?.periods || ANALYSIS.yogini_dasha || [];
@@ -2280,7 +2412,7 @@ function renderAnalysis() {
       `<tr><td><b>${esc(LANG === "hi" ? (YOGINI_HI[r.yogini] || r.yogini || planetName(r.lord) || "") : (r.yogini || r.lord || ""))}</b></td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-yogini").innerHTML =
-      `<h3>Yogini Dasha</h3><div class="table-wrap"><table><thead><tr><th>Yogini</th><th>Start</th><th>End</th></tr></thead><tbody>${yogRows}</tbody></table></div>`;
+      `<h3>${esc(t("yoginiTitle"))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t("thYogini"))}</th><th>${esc(t("thStart"))}</th><th>${esc(t("thEnd"))}</th></tr></thead><tbody>${yogRows}</tbody></table></div>`;
   }
 
   if (MASTER) {
@@ -2289,7 +2421,7 @@ function renderAnalysis() {
       `<tr><td><b>${esc(RASHI_NAMES[LANG][r.sign] || r.sign)}</b></td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-chara").innerHTML =
-      `<h3>Jaimini Chara Dasha</h3><div class="table-wrap"><table><thead><tr><th>Rashi</th><th>Start</th><th>End</th></tr></thead><tbody>${chRows}</tbody></table></div>`;
+      `<h3>${esc(t("charaDashaTitle"))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t("thRashi"))}</th><th>${esc(t("thStart"))}</th><th>${esc(t("thEnd"))}</th></tr></thead><tbody>${chRows}</tbody></table></div>`;
     const ash = MASTER.ashtottari_dasha?.periods || MASTER.ashtottari_dasha || [];
     const ashRows = (Array.isArray(ash) ? ash.slice(0, 12) : []).map(r =>
       `<tr><td><b>${esc(planetName(r.lord || ""))}</b></td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
@@ -2299,8 +2431,8 @@ function renderAnalysis() {
       `<tr><td><b>${esc(PLANET_NAMES[LANG][r.lord] || r.lord)}</b></td><td>${fmtDigits(r.years)} ${T("y", "वर्ष")}</td><td>${fmtDigits(String(r.start || "").slice(0, 10))}</td><td>${fmtDigits(String(r.end || "").slice(0, 10))}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-ashtottari").innerHTML =
-      `<h3>Ashtottari Dasha</h3><div class="table-wrap"><table><thead><tr><th>Lord</th><th>Start</th><th>End</th></tr></thead><tbody>${ashRows}</tbody></table></div>` +
-      (tribRows ? `<h3 style="margin-top:14px;">Tribhagi Dasha (80-Yr)</h3><div class="table-wrap"><table><thead><tr><th>Lord</th><th>Years</th><th>Start</th><th>End</th></tr></thead><tbody>${tribRows}</tbody></table></div>` : "");
+      `<h3>${esc(t("ashtottariTitle"))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t("thLord"))}</th><th>${esc(t("thStart"))}</th><th>${esc(t("thEnd"))}</th></tr></thead><tbody>${ashRows}</tbody></table></div>` +
+      (tribRows ? `<h3 style="margin-top:14px;">${esc(t("tribhagiTitle"))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t("thLord"))}</th><th>${esc(t("thYears"))}</th><th>${esc(t("thStart"))}</th><th>${esc(t("thEnd"))}</th></tr></thead><tbody>${tribRows}</tbody></table></div>` : "");
 
     const kp = MASTER.kp || {};
     const kpEl = document.getElementById("sub-analysis-kp");
@@ -2402,14 +2534,14 @@ function renderAll() {
       ).join("")
     ).join("");
     const domHtml = (PRED.domains || []).length
-      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "जीवन के मुख्य क्षेत्रों का विश्लेषण" : "Life Domain Breakdown"}</h3>` +
-        `<div class="table-wrap"><table><thead><tr><th>${LANG === "hi" ? "क्षेत्र" : "Domain"}</th><th>P</th><th>C</th><th>A</th><th>T</th><th>${LANG === "hi" ? "अंक" : "Index"}</th><th>${LANG === "hi" ? "स्थिति" : "Outlook"}</th></tr></thead><tbody>` +
+      ? `<h3 style="margin-top:16px;">${esc(t("domainTableTitle"))}</h3>` +
+        `<div class="table-wrap"><table><thead><tr><th>${esc(t("thDomain"))}</th><th>${esc(t("thNatal"))}</th><th>${esc(t("thTiming"))}</th><th>${esc(t("thPolarity"))}</th><th>${esc(t("thScore"))}</th><th>${esc(t("thOutlook"))}</th></tr></thead><tbody>` +
         PRED.domains.map(d =>
-          `<tr><td>${esc(d.title[LANG])}</td><td>${d.natal_promise_score != null ? Math.round(d.natal_promise_score * 100) + "%" : "—"}</td><td>${d.delivery_capacity_score != null ? Math.round(d.delivery_capacity_score * 100) + "%" : "—"}</td><td>${d.affliction_load != null ? Math.round(d.affliction_load * 100) + "%" : "—"}</td><td>${d.activation_score != null ? Math.round(d.activation_score * 100) + "%" : "—"}</td><td><strong>${fmtDigits(d.score)}/${fmtDigits(100)}</strong></td><td>${esc(d.outlook[LANG])}</td></tr>`
+          `<tr><td>${esc(d.title[LANG])}</td><td>${fmtDigits(d.natal_score ?? Math.round((d.natal_index || 0)))}</td><td>${fmtDigits(d.timing_activation_score != null ? d.timing_activation_score : "—")}</td><td><span class="badge ${d.timing_polarity === "SUPPORTIVE" ? "ok" : (d.timing_polarity === "CAUTIOUS" ? "warn" : "info")}">${esc(d.timing_polarity || "—")}</span></td><td><strong>${fmtDigits(d.score)}/${fmtDigits(100)}</strong></td><td>${esc(d.outlook[LANG])}</td></tr>`
         ).join("") + `</tbody></table></div>`
       : "";
     const synHtml = (PRED.synthesis_statements || []).length
-      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "विशेष बहु-स्तरीय समन्वय" : "Multi-Pillar Synthesis"}</h3>` +
+      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "विशेष बहु-स्तरीय समन्वय" : "Multi-Pillar Synthesis"} <span class="badge info">${esc(t("exploratoryBadge"))}</span></h3>` +
         PRED.synthesis_statements.map(st => {
           const tr = st.evidence_trace || {};
           const fams = (tr.independent_evidence_families || []).join(", ");
@@ -2424,7 +2556,8 @@ function renderAll() {
     ];
     const rankedList = PRED.ranked_insights || [];
     const rankedHtml = rankedList.length
-      ? buckets.map(b => {
+      ? `<p class="muted" style="font-size:12px;"><span class="badge info">${esc(t("exploratoryBadge"))}</span> ${esc(t("limitationsNote"))}</p>` +
+        buckets.map(b => {
           const items = rankedList.filter(x => x.presentation_category === b.key);
           if (!items.length) return "";
           return `<h3 style="margin-top:16px;">${b[LANG]}</h3>` + items.map(st => {
@@ -2435,14 +2568,15 @@ function renderAll() {
       : "";
     const connList = PRED.connective_insights || [];
     const connHtml = connList.length
-      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "नक्षत्र, पद, गोचर व दशा समन्वय (विस्तारित ज्ञान कोष)" : "Nakshatra, Pada, Gochara & Connective Insights"}</h3>` +
+      ? `<h3 style="margin-top:16px;">${LANG === "hi" ? "नक्षत्र, पद, गोचर व दशा समन्वय (विस्तारित ज्ञान कोष)" : "Nakshatra, Pada, Gochara & Connective Insights"} <span class="badge info">${esc(t("exploratoryBadge"))}</span></h3>` +
         connList.map(c =>
           `<div class="rule-card">${esc(c[LANG] || c.hi)}<details class="pro-only muted"><summary style="cursor:pointer;">${LANG === "hi" ? "स्रोत व नियम विवरण" : "Source & Locator"}</summary><div><strong>${esc(c.id)}</strong> · ${esc(c.bank)} · ${esc(c.aspect_system)} · ${esc(c.source)} (${esc(c.locator)})</div></details></div>`
         ).join("")
       : "";
     document.getElementById("sub-predictions-profile").innerHTML = rankedHtml + profHtml + synHtml + connHtml + domHtml;
     document.getElementById("sub-predictions-evidence").innerHTML =
-      `<h3>Evidence Trace Registry</h3>` +
+      `<h3>${esc(t("evidenceTitle"))} <span class="badge info">${esc(t("exploratoryBadge"))}</span></h3>` +
+      `<p class="muted" style="font-size:12px;">${esc(t("limitationsNote"))}</p>` +
       rankedList.map(st => {
         const tr = st.evidence_trace || {};
         return `<div class="rule-card"><b>${esc(st.rule_id)}</b> · Tier ${esc(st.tier)} · Confidence ${fmtDigits(Math.round((tr.confidence || 1) * 100))}%<div>${esc(st.text[LANG])}</div><div class="muted">Families: <code>${esc((tr.independent_evidence_families || []).join(", "))}</code> · Facts: <code>${esc((tr.matched_facts || []).join(", "))}</code></div></div>`;
@@ -2457,14 +2591,14 @@ function renderAll() {
         <div style="line-height:1.6;">${esc(m.text[LANG] || m.text.hi)}</div>
       </div>`
     ).join("");
-    const mHeading = `<h3>${LANG === "hi" ? "१२-मासिक फलादेश (सरल ज्योतिषी शैली)" : "12-Month Phaladesh (Astrologer Summary)"}</h3>`;
+    const mHeading = `<h3>${esc(t("forecastTitle"))}</h3>`;
     const evRows = FORECAST.events.slice(0, 40).map(e =>
       `<tr><td>${fmtDigits(e.utc.slice(0, 16))}</td><td>${esc(planetName(e.body))}</td><td>${esc(LANG === "hi" ? (EVENT_HI[e.type] || e.type) : String(e.type || "").toLowerCase().replace(/_/g, " "))}</td><td>${fmtDigits(e.sign || "")}</td><td>${fmtDigits(e.house_from_lagna || "")}</td></tr>`
     ).join("");
     document.getElementById("sub-dasha-forecast").innerHTML =
       (mCards ? mHeading + mCards : "") +
       `<p class="muted" style="margin-top:14px;">${T("Events", "घटनाएँ")}: ${fmtDigits(FORECAST.events.length)} | ${T("Sade Sati", "साढ़ेसाती")}: ${fmtDigits(FORECAST.sade_sati_intervals.length)} | ${T("Double transit", "दोहरा गोचर")}: ${fmtDigits(FORECAST.double_transit_windows.length)}</p>` +
-      `<div class="table-wrap"><table><thead><tr><th>UTC</th><th>Body</th><th>Type</th><th>Sign</th><th>House</th></tr></thead><tbody>${evRows}</tbody></table></div>`;
+      `<div class="table-wrap"><table><thead><tr><th>${esc(t("thUtc"))}</th><th>${esc(t("thBody"))}</th><th>${esc(t("thType"))}</th><th>${esc(t("thSign"))}</th><th>${esc(t("thHouse"))}</th></tr></thead><tbody>${evRows}</tbody></table></div>`;
   }
 
   if (PRED && PRED.yearly_outlook) {
@@ -2473,8 +2607,17 @@ function renderAll() {
       return `<tr><td><b>${fmtDigits(y.year)}</b></td><td>${esc(dashaTxt)}</td><td>${houseTag("H", y.ju_house)} (SAV ${fmtDigits(y.ju_sav)})</td><td>${houseTag("H", y.sa_house)} (SAV ${fmtDigits(y.sa_sav)})</td><td>${esc((y.activated_domains || []).join(", "))}</td></tr>`;
     }).join("");
     document.getElementById("sub-dasha-timeline").innerHTML =
-      `<h3>${LANG === "hi" ? "१०-वर्षीय व्यक्तिगत ज्योतिषीय समय-रेखा" : "10-Year Jyotish Outlook"}</h3>` +
-      `<div class="table-wrap"><table><thead><tr><th>Year</th><th>Dasha (MD/AD/PD)</th><th>Jupiter</th><th>Saturn</th><th>Focus Areas</th></tr></thead><tbody>${yoRows}</tbody></table></div>`;
+      `<h3>${esc(t("yearlyTitle"))}</h3>` +
+      `<div class="table-wrap"><table><thead><tr><th>${esc(t("thYear"))}</th><th>${esc(t("thDasha"))}</th><th>${esc(t("thJupiter"))}</th><th>${esc(t("thSaturn"))}</th><th>${esc(t("thFocusAreas"))}</th></tr></thead><tbody>${yoRows}</tbody></table></div>`;
+  }
+
+  const ctxPill = document.getElementById("active-ctx-pill");
+  if (ctxPill && DATA) {
+    const subjName = document.getElementById("name")?.value?.trim() || (LANG === "hi" ? "कुंडली" : "Chart");
+    const lagnaR = rashiName(DATA.lagna?.sign || 1);
+    const bDate = String(document.getElementById("local")?.value || "").slice(0, 10);
+    ctxPill.textContent = `${subjName} · ${fmtDigits(bDate)} · ${lagnaR}`;
+    ctxPill.style.display = "inline-flex";
   }
 
   initInteractiveTools();
