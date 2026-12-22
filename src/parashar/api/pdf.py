@@ -24,6 +24,9 @@ from parashar.api.render import (
     render_sudarshan_chakra_svg,
 )
 from parashar.astrocore.charts import Chart
+from parashar.astrocore.narrative_lexicon import DOMAINS as ANNUAL_DOMAINS
+from parashar.astrocore.narrative_lexicon import PLANETS as ANNUAL_PLANETS
+from parashar.astrocore.narrative_lexicon import SIGNS as ANNUAL_SIGNS
 from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.zodiac import NAKSHATRAS
 
@@ -844,26 +847,39 @@ def _build_html(
 
     # ── SECTION 11: YEAR-ON-YEAR DASHA & GOCHARA OUTLOOK (-3y .. +7y) ──
     yr_rows = ext.get("yearly_outlook") or []
-    cur_yr_pdf = datetime.now(UTC).year
-    yr_span = (
-        f"{yr_rows[0]['year']}–{yr_rows[-1]['year']}"
-        if yr_rows
-        else f"{cur_yr_pdf - 3}–{cur_yr_pdf + 7}"
+    cur_yr_pdf = next(
+        (int(y["year"]) for y in yr_rows if y.get("phase") == "PRESENT"),
+        datetime.now(UTC).year,
     )
-    cur_yr_pdf = datetime.now(UTC).year
     yr_span = (
         f"{yr_rows[0]['year']}–{yr_rows[-1]['year']}"
         if yr_rows
-        else f"{cur_yr_pdf - 3}–{cur_yr_pdf + 7}"
+        else "—"
     )
     y10_trs = []
+    label_index = 1 if hi else 0
+
+    def annual_planet(value: Any) -> str:
+        return escape(ANNUAL_PLANETS.get(str(value), ("—", "—"))[label_index])
+
+    def annual_sign(value: Any) -> str:
+        if not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 12:
+            return "—"
+        return escape(ANNUAL_SIGNS[value - 1][label_index])
+
+    def annual_value(value: Any) -> str:
+        return escape(fmt_digits(value, dev)) if value is not None else "—"
+
     for y in yr_rows:
-        act = ", ".join(_DOM_HI.get(d, d) if hi else d.title() for d in y["activated_domains"])
+        act = ", ".join(
+            ANNUAL_DOMAINS.get(str(d), ("Other", "अन्य"))[label_index]
+            for d in (y.get("activated_domains") or [])
+        ) or "—"
         h_lbl = "भाव " if hi else "H"
         bav_lbl = "बिंदु " if hi else "BAV "
         y_num = int(y["year"])
         if y_num == cur_yr_pdf:
-            phase = " (वर्तमान)" if hi else " (Current)"
+            phase = " (संदर्भ)" if hi else " (Reference)"
             tr_style = ' style="background:#fef3c7;"'
         elif y_num < cur_yr_pdf:
             phase = " (गत)" if hi else " (Past)"
@@ -871,64 +887,104 @@ def _build_html(
         else:
             phase = " (आगामी)" if hi else " (Upcoming)"
             tr_style = ""
+        basis_meta = y.get("narrative_basis") or {}
+        if basis_meta.get("prebirth"):
+            no_birth = "जन्म से पूर्व — लागू नहीं" if hi else "Before birth — not applicable"
+            y10_trs.append(
+                f"<tr><td>{fmt_digits(y_num, dev)}</td><td colspan='5'>{no_birth}</td></tr>"
+            )
+            continue
+        house_available = basis_meta.get("house_interpretations_available") is not False
+        if not house_available:
+            act = "—"
+        ju_detail = (
+            f" ({h_lbl}{annual_value(y.get('ju_house'))}, {bav_lbl}{annual_value(y.get('ju_bav'))})"
+            if house_available else ""
+        )
+        sa_detail = (
+            f" ({h_lbl}{annual_value(y.get('sa_house'))}, {bav_lbl}{annual_value(y.get('sa_bav'))})"
+            if house_available else ""
+        )
+        sav_detail = (
+            f"{annual_value(y.get('ju_sav'))} / {annual_value(y.get('sa_sav'))}"
+            if house_available else "—"
+        )
         y10_trs.append(
             f"<tr{tr_style}><td><strong>{fmt_digits(y_num, dev)}</strong><span style='font-size:6.8pt;color:#64748b;'>{phase}</span></td>"
-            f"<td>{escape(planet_abbr(y['md'], lang))} / {escape(planet_abbr(y['ad'], lang))} / {escape(planet_abbr(y['pd'], lang))}</td>"
-            f"<td>{escape(sign_name(y['ju_sign'], lang))} ({h_lbl}{fmt_digits(y['ju_house'], dev)}, {bav_lbl}{fmt_digits(y['ju_bav'], dev)})</td>"
-            f"<td>{escape(sign_name(y['sa_sign'], lang))} ({h_lbl}{fmt_digits(y['sa_house'], dev)}, {bav_lbl}{fmt_digits(y['sa_bav'], dev)})</td>"
-            f"<td>{fmt_digits(y['ju_sav'], dev)} / {fmt_digits(y['sa_sav'], dev)}</td>"
+            f"<td>{annual_planet(y.get('md'))} / {annual_planet(y.get('ad'))} / {annual_planet(y.get('pd'))}</td>"
+            f"<td>{annual_sign(y.get('ju_sign'))}{ju_detail}</td>"
+            f"<td>{annual_sign(y.get('sa_sign'))}{sa_detail}</td>"
+            f"<td>{sav_detail}</td>"
             f"<td>{escape(act)}</td></tr>"
         )
     y10_blocks: list[str] = []
     for y in yr_rows:
         y_num = int(y["year"])
         narr = ((y.get("narrative") or {}).get(lang) or "").strip()
-        sols = (y.get("solutions") or {}).get(lang) or []
+        guidance = (y.get("practical_guidance") or {}).get(lang)
+        if guidance is None:
+            guidance = (y.get("solutions") or {}).get(lang) or []
+        upaya = (y.get("traditional_upaya") or {}).get(lang) or []
         if not narr:
             continue
         if y_num == cur_yr_pdf:
-            phase_b = "वर्तमान मुख्य वर्ष" if hi else "Current Focus Year"
+            phase_b = "संदर्भ वर्ष" if hi else "Reference Year"
             border_c = "#8F5D0A"
         elif y_num < cur_yr_pdf:
-            phase_b = "गत वर्ष समीक्षा" if hi else "Retrospective Year"
+            phase_b = "गत वर्ष की स्थिति" if hi else "Past Snapshot"
             border_c = "#64748B"
         else:
-            phase_b = "आगामी वर्ष योजना" if hi else "Upcoming Year"
+            phase_b = "आगामी वर्ष की स्थिति" if hi else "Future Snapshot"
             border_c = "#1D4ED8"
         paras = "".join(
-            f"<p style='margin:3px 0;font-size:8.4pt;line-height:1.48;text-align:justify;'>{escape(p)}</p>"
+            f"<p style='margin:3px 0;font-size:8.4pt;line-height:1.48;text-align:justify;'>{escape(fmt_digits(p, dev))}</p>"
             for p in narr.split("\n\n")
             if p.strip()
         )
-        sol_lis = "".join(
-            f"<li style='margin:2px 0;font-size:8.2pt;'>{escape(s)}</li>" for s in sols
+        sol_groups = (
+            ("व्यावहारिक विचार" if hi else "Practical considerations", guidance),
+            (
+                "वैकल्पिक पारंपरिक आचरण (फल की गारंटी नहीं)"
+                if hi
+                else "Optional traditional observances (no promised effect)",
+                upaya,
+            ),
         )
-        sol_hdr = "इस वर्ष के प्रमुख उपाय एवं समाधान:" if hi else "Key Solutions & Upaya for this Year:"
-        sol_html = (
-            f"<div style='margin-top:4px;padding:5px 8px;background:#f8fafc;border-radius:4px;'>"
-            f"<strong style='font-size:8.2pt;'>{sol_hdr}</strong>"
-            f"<ul style='margin:2px 0 0 16px;padding:0;'>{sol_lis}</ul></div>"
-            if sol_lis
-            else ""
-        )
+        sol_html = ""
+        for sol_hdr, items in sol_groups:
+            if not items:
+                continue
+            sol_lis = "".join(
+                f"<li style='margin:2px 0;font-size:8.2pt;'>{escape(fmt_digits(item, dev))}</li>"
+                for item in items
+            )
+            sol_html += (
+                "<div style='margin-top:4px;padding:5px 8px;background:#f8fafc;'>"
+                f"<strong style='font-size:8.2pt;'>{sol_hdr}</strong>"
+                f"<ul style='margin:2px 0 0 16px;padding:0;'>{sol_lis}</ul></div>"
+            )
+        dasha_title = ""
+        if not (y.get("narrative_basis") or {}).get("prebirth"):
+            dasha_title = " · " + " / ".join(
+                annual_planet(y.get(key)) for key in ("md", "ad", "pd")
+            )
         y10_blocks.append(
             f"<div style='margin:8px 0;padding:8px 10px;border-left:3px solid {border_c};"
             f"background:#fff;border-top:1px solid #e2e8f0;border-right:1px solid #e2e8f0;"
-            f"border-bottom:1px solid #e2e8f0;page-break-inside:avoid;'>"
+            f"border-bottom:1px solid #e2e8f0;page-break-inside:auto;'>"
             f"<div style='font-size:9.8pt;font-weight:700;color:#172033;margin-bottom:4px;'>"
-            f"{'वर्ष ' if hi else 'Year '}{fmt_digits(y_num, dev)} · {phase_b} · "
-            f"{escape(planet_abbr(y['md'], lang))} / {escape(planet_abbr(y['ad'], lang))} / {escape(planet_abbr(y['pd'], lang))}"
+            f"{'वर्ष ' if hi else 'Year '}{fmt_digits(y_num, dev)} · {phase_b}{dasha_title}"
             f"</div>{paras}{sol_html}</div>"
         )
     s11_html = f"""
-    {section_header(f"खण्ड ११ · वार्षिक फल ({fmt_digits(yr_span, dev)})" if hi else f"SECTION 11 · YEAR-ON-YEAR ({yr_span})", f"गत ३ वर्ष + आगामी ७ वर्ष वार्षिक विश्लेषण ({fmt_digits(yr_span, dev)})" if hi else f"Year-on-Year Dasha & Gochara Outlook: 3 Yrs Past + 7 Yrs Upcoming ({yr_span})")}
-    <div class="note">{"टिप्पणी: यह वार्षिक सारणी वास्तविक विंशोत्तरी दशा, गुरु-शनि गोचर तथा अष्टकवर्ग बिंदु पर आधारित है।" if hi else "Note: Annual table reflects real Vimshottari Dasha, mid-year Jupiter/Saturn Gochara transits, and Ashtakavarga (BAV/SAV) support — not event probabilities."}</div>
+    {section_header(f"खण्ड ११ · वार्षिक फल ({fmt_digits(yr_span, dev)})" if hi else f"SECTION 11 · YEAR-ON-YEAR ({yr_span})", f"वर्षवार दशा एवं गोचर विश्लेषण ({fmt_digits(yr_span, dev)})" if hi else f"Year-on-Year Dasha & Gochara Outlook ({yr_span})")}
+    <div class="note">{"प्रत्येक पंक्ति १ जुलाई की विंशोत्तरी दशा, गुरु-शनि गोचर एवं अष्टकवर्ग स्थिति दर्शाती है। ये अंक घटना की प्रमाणित संभावना नहीं हैं।" if hi else "Each row represents July 1 Vimshottari Dasha, Jupiter/Saturn transits and Ashtakavarga values, not a full-year forecast or validated event probability."}</div>
     <table><thead><tr>
       <th>{"वर्ष" if hi else "Year"}</th><th>{"महा / अंत / प्रत्य" if hi else "MD / AD / PD"}</th>
       <th>{"गुरु गोचर" if hi else "Jupiter Transit"}</th><th>{"शनि गोचर" if hi else "Saturn Transit"}</th>
       <th>{"अष्टकवर्ग (गु/श)" if hi else "SAV (JU/SA)"}</th><th>{"सक्रिय क्षेत्र" if hi else "Activated Domains"}</th>
     </tr></thead><tbody>{"".join(y10_trs)}</tbody></table>
-    <h3 class="sub-head" style="margin-top:10px;">{"वार्षिक फलादेश एवं सरल उपाय (प्रत्येक वर्ष ~२०० शब्द)" if hi else "Year-by-Year Reading & Practical Solutions (~200 words/year)"}</h3>
+    <h3 class="sub-head" style="margin-top:10px;">{"वर्षवार फल-विचार एवं व्यावहारिक मार्गदर्शन" if hi else "Year-by-Year Interpretation & Practical Considerations"}</h3>
     {"".join(y10_blocks)}
     """
 

@@ -664,13 +664,14 @@ def create_app(
             dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
             ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
             cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+            report_instant = datetime.now(UTC)
             pred = predict_comprehensive(
                 k,
                 engine(),
                 cfg,
                 req.latitude,
                 req.longitude,
-                as_of_utc=datetime.now(UTC),
+                as_of_utc=report_instant,
                 gender=req.gender,
             )
             sm = samvat_and_masa(
@@ -695,6 +696,22 @@ def create_app(
                 f"confidence.{ck}": float(stab_pdf[ck])
                 for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
             }
+            pdf_domains = pred.get("domains") or []
+            pdf_year_evidence: dict[str, Any] = {
+                "supporting_domains": [
+                    str(d["domain"]) for d in pdf_domains
+                    if isinstance(d, dict) and d.get("timing_polarity") == "SUPPORTIVE"
+                ],
+                "caution_domains": [
+                    str(d["domain"]) for d in pdf_domains
+                    if isinstance(d, dict) and d.get("timing_polarity") == "CAUTIOUS"
+                ],
+                "birth_time_confidence": conf_pdf,
+            }
+            pdf_health = next(
+                (d for d in pdf_domains if isinstance(d, dict) and d.get("domain") == "health"),
+                None,
+            )
             ext = {
                 "d10": build_varga(10, asc_lon, plons),
                 "vargas": {
@@ -761,12 +778,15 @@ def create_app(
                 ),
                 "yearly_outlook": enrich_yearly_outlook_with_narratives(
                     compute_10yr_outlook(
-                        k, engine(), cfg, av_ak, asc_sign, datetime.now(UTC).year - 3, years=11
+                        k, engine(), cfg, av_ak, asc_sign, report_instant.year - 3, years=11
                     ),
-                    current_year=datetime.now(UTC).year,
+                    current_year=report_instant.year,
                     asc_sign=asc_sign,
                     planets=k.planets,
                     birth_date=req.local.date(),
+                    current_year_evidence=pdf_year_evidence,
+                    health_domain_evidence=pdf_health,
+                    birth_time_confidence=conf_pdf,
                 ),
                 "confidence": stab_pdf,
                 "subject_meta": {
@@ -1449,6 +1469,7 @@ def create_app(
                 current_year_evidence=cur_year_ev,
                 birth_date=req.local.date(),
                 health_domain_evidence=health_dom,
+                birth_time_confidence=conf_map,
             )
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
@@ -1487,13 +1508,14 @@ def create_app(
         k = run(req)
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
         try:
+            decision_instant = datetime.now(UTC)
             pred = predict_comprehensive(
                 k,
                 engine(),
                 cfg,
                 req.latitude,
                 req.longitude,
-                as_of_utc=datetime.now(UTC),
+                as_of_utc=decision_instant,
                 gender=req.gender,
             )
             stab = calculate_stability(
@@ -1516,12 +1538,13 @@ def create_app(
             ak = ashtakavarga(asc_sign, psigns)
             yearly = enrich_yearly_outlook_with_narratives(
                 compute_10yr_outlook(
-                    k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
+                    k, engine(), cfg, ak, asc_sign, decision_instant.year - 3, years=11
                 ),
-                current_year=datetime.now(UTC).year,
+                current_year=decision_instant.year,
                 asc_sign=asc_sign,
                 planets=k.planets,
                 birth_date=req.local.date(),
+                birth_time_confidence=conf_map,
             )
             return build_decision_brief(
                 question=req.question,
@@ -1954,13 +1977,14 @@ def create_app(
 
         k = run(breq)
         cfg = EphemerisConfig(ayanamsa=breq.ayanamsa, node=breq.node)
+        decision_instant = datetime.now(UTC)
         pred = predict_comprehensive(
             k,
             engine(),
             cfg,
             breq.latitude,
             breq.longitude,
-            as_of_utc=datetime.now(UTC),
+            as_of_utc=decision_instant,
             gender=breq.gender,
         )
         stab = calculate_stability(_to_birth_input(breq), engine(), cfg, iv_min)
@@ -1978,12 +2002,13 @@ def create_app(
         ak = ashtakavarga(asc_sign, psigns)
         yearly = enrich_yearly_outlook_with_narratives(
             compute_10yr_outlook(
-                k, engine(), cfg, ak, asc_sign, datetime.now(UTC).year - 3, years=11
+                k, engine(), cfg, ak, asc_sign, decision_instant.year - 3, years=11
             ),
-            current_year=datetime.now(UTC).year,
+            current_year=decision_instant.year,
             asc_sign=asc_sign,
             planets=k.planets,
             birth_date=breq.local.date(),
+            birth_time_confidence=conf_map,
         )
         return k, pred, stab, yearly, ranked
 

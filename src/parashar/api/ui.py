@@ -1108,7 +1108,7 @@ UI_HTML = """<!doctype html>
         <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'ashtottari', this)" data-hi="अष्टोत्तरी एवं त्रिभागी">Ashtottari &amp; Tribhagi</button>
         <button class="tab pro-only" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'chara', this)" data-hi="चर दशा">Chara Dasha</button>
         <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'forecast', this)" data-hi="गोचर (१ वर्ष)">Gochara (1-Yr)</button>
-        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'timeline', this)" data-hi="१० वर्ष समय-रेखा">10-Yr Timeline</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'timeline', this)" data-hi="वार्षिक फल-विचार">Annual Readings</button>
         <button class="tab" type="button" role="tab" aria-selected="false" tabindex="-1" onclick="showSub('dasha', 'sadesati', this)" data-hi="साढ़ेसाती (३० वर्ष)">Sade Sati (30-Yr)</button>
       </div>
       <div id="sub-dasha-vimshottari" role="tabpanel"None></div>
@@ -2602,13 +2602,61 @@ function renderAll() {
   }
 
   if (PRED && PRED.yearly_outlook) {
-    const yoRows = PRED.yearly_outlook.map(y => {
-      const dashaTxt = `${PLANET_NAMES[LANG][y.md] || y.md} / ${PLANET_NAMES[LANG][y.ad] || y.ad} / ${PLANET_NAMES[LANG][y.pd] || y.pd}`;
-      return `<tr><td><b>${fmtDigits(y.year)}</b></td><td>${esc(dashaTxt)}</td><td>${houseTag("H", y.ju_house)} (SAV ${fmtDigits(y.ju_sav)})</td><td>${houseTag("H", y.sa_house)} (SAV ${fmtDigits(y.sa_sav)})</td><td>${esc((y.activated_domains || []).join(", "))}</td></tr>`;
+    const yearRows = PRED.yearly_outlook;
+    const yDomains = {
+      career: ["Professional affairs", "कार्यक्षेत्र"],
+      wealth: ["Financial affairs", "आर्थिक स्थिति"],
+      relationships: ["Relationships", "संबंध"],
+      education: ["Education", "विद्या"],
+      health: ["Health-related indicators", "स्वास्थ्य संबंधी संकेत"],
+      siblings: ["Siblings and initiative", "सहोदर एवं पुरुषार्थ"],
+      general: ["General affairs", "सामान्य विषय"]
+    };
+    const localized = code => yDomains[code] ? T(...yDomains[code]) : T("Other", "अन्य");
+    const yPhase = y => ({
+      PAST: T("Past snapshot", "गत वर्ष की स्थिति"),
+      PRESENT: T("Reference year", "संदर्भ वर्ष"),
+      FUTURE: T("Future snapshot", "आगामी वर्ष की स्थिति")
+    }[y.phase] || "");
+    const yearPlanet = p => PLANET_NAMES[LANG][p] || "—";
+    const av = v => v == null ? "—" : fmtDigits(v);
+    const transit = (y, body) => {
+      const house = y[body + "_house"];
+      const sav = y[body + "_sav"] ?? y["sav_" + body];
+      return esc((house == null ? "—" : T("House ", "भाव ") + fmtDigits(house)) +
+        " · " + T("SAV ", "सर्वाष्टकवर्ग ") + av(sav));
+    };
+    const yoRows = yearRows.map(y => {
+      const dashaTxt = [y.md, y.ad, y.pd].map(yearPlanet).join(" / ");
+      const noReading = y.narrative_basis?.prebirth;
+      const unstable = y.narrative_basis?.house_interpretations_available === false;
+      return `<tr><td><b>${fmtDigits(y.year)}</b><div class="muted">${esc(yPhase(y))}</div></td>` +
+        (noReading ? `<td colspan="4">${T("Before birth — not applicable", "जन्म से पूर्व — लागू नहीं")}</td></tr>` :
+        `<td>${esc(dashaTxt)}</td><td>${unstable ? "—" : transit(y, "ju")}</td><td>${unstable ? "—" : transit(y, "sa")}</td><td>${unstable ? "—" : esc((y.activated_domains || []).map(localized).join(", "))}</td></tr>`);
+    }).join("");
+    const renderItems = (title, items) => Array.isArray(items) && items.length
+      ? `<div style="margin-top:10px;"><strong>${esc(title)}</strong><ul style="margin:6px 0;padding-inline-start:22px;">${items.map(item => `<li>${esc(fmtDigits(item))}</li>`).join("")}</ul></div>`
+      : "";
+    const readings = yearRows.map(y => {
+      const narrative = y.narrative?.[LANG];
+      if (!narrative) return "";
+      const paragraphs = String(narrative).split(String.fromCharCode(10, 10))
+        .filter(p => p.trim()).map(p => `<p style="margin:8px 0;line-height:1.65;">${esc(fmtDigits(p))}</p>`).join("");
+      const guidance = y.practical_guidance?.[LANG] ?? y.solutions?.[LANG] ?? [];
+      const upaya = y.traditional_upaya?.[LANG] ?? [];
+      return `<details class="rule-card" style="margin-bottom:10px;" ${y.phase === "PRESENT" ? "open" : ""}>` +
+        `<summary style="cursor:pointer;font-weight:700;">${fmtDigits(y.year)} · ${esc(yPhase(y))}${y.narrative_basis?.prebirth ? "" : " · " + esc([y.md,y.ad].map(yearPlanet).join(" / "))}</summary>` +
+        paragraphs +
+        renderItems(T("Practical considerations", "व्यावहारिक विचार"), guidance) +
+        renderItems(T("Optional traditional observances (no promised effect)", "वैकल्पिक पारंपरिक आचरण (फल की गारंटी नहीं)"), upaya) +
+        `</details>`;
     }).join("");
     document.getElementById("sub-dasha-timeline").innerHTML =
-      `<h3>${esc(t("yearlyTitle"))}</h3>` +
-      `<div class="table-wrap"><table><thead><tr><th>${esc(t("thYear"))}</th><th>${esc(t("thDasha"))}</th><th>${esc(t("thJupiter"))}</th><th>${esc(t("thSaturn"))}</th><th>${esc(t("thFocusAreas"))}</th></tr></thead><tbody>${yoRows}</tbody></table></div>`;
+      `<h3>${T("Yearly Jyotish Outlook", "वार्षिक ज्योतिषीय फल-विचार")}</h3>` +
+      `<p class="muted">${T("Each row represents July 1, not a full-year event forecast. Calculated indices are not event probabilities.", "प्रत्येक पंक्ति १ जुलाई की स्थिति दर्शाती है, पूरे वर्ष की घटना-भविष्यवाणी नहीं। गणितीय अंक घटना की संभावना नहीं हैं।")}</p>` +
+      `<div class="table-wrap"><table><thead><tr><th>${T("Year", "वर्ष")}</th><th>${T("Dasha (MD/AD/PD)", "महादशा / अंतर्दशा / प्रत्यंतरदशा")}</th><th>${T("Jupiter", "गुरु")}</th><th>${T("Saturn", "शनि")}</th><th>${T("Focus areas", "प्रमुख क्षेत्र")}</th></tr></thead><tbody>${yoRows}</tbody></table></div>` +
+      (readings ? `<h3 style="margin-top:16px;">${T("Interpretation by year", "वर्षवार व्याख्या")}</h3>${readings}` : "") +
+      `<p class="muted">${T("Traditional interpretation, not a validated prediction or a substitute for professional advice.", "पारंपरिक ज्योतिषीय व्याख्या, प्रमाणित भविष्यवाणी या विशेषज्ञ परामर्श का विकल्प नहीं।")}</p>`;
   }
 
   const ctxPill = document.getElementById("active-ctx-pill");
@@ -3325,7 +3373,7 @@ const LIB_SECTIONS = [
   ["dasha_md_ad", "Vimshottari MD / AD", "विंशोत्तरी महादशा व अंतर्दशा"],
   ["dasha_pd_sookshma", "Pratyantar & Sookshma", "प्रत्यंतर एवं सूक्ष्म दशा"],
   ["dasha_yogini_chara", "Yogini & Chara Dasha", "योगिनी एवं चर दशा"],
-  ["yearly_outlook", "Year-wise Predictions", "वार्षिक फलादेश (१० वर्ष)"],
+  ["yearly_outlook", "Annual Readings and Guidance", "वार्षिक फल-विचार एवं मार्गदर्शन"],
   ["life_profile", "Marriage, Career & Life Profile", "जीवन विवरण (विवाह, करियर)"],
   ["jaimini", "Jaimini Analysis", "जैमिनी विश्लेषण"],
   ["remedies", "Remedies & Traditional Upaya", "शास्त्रीय उपाय"],
