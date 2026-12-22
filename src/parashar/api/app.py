@@ -84,6 +84,8 @@ from parashar.astrocore.muhurta import (
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa, vara_weekday_mon0
 from parashar.astrocore.prasna import evaluate_prasna
+from parashar.astrocore.annual_timing import PredictionDateError
+from parashar.astrocore.evidence_graph import build_prediction_audit
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
 from parashar.astrocore.yearly_narrative import enrich_yearly_outlook_with_narratives
 from parashar.astrocore.safety import detect_distress, safety_brief
@@ -378,6 +380,13 @@ def create_app(
     jobs: dict[str, dict[str, Any]] = {}
     hits: dict[str, deque[float]] = defaultdict(deque)
     kundali_cache: dict[tuple[Any, ...], Kundali] = {}
+
+    @app.exception_handler(PredictionDateError)
+    async def prediction_date_error(request: Request, exc: PredictionDateError) -> JSONResponse:
+        return JSONResponse(
+            status_code=422,
+            content={"detail": {"code": "PREDICTION_DATE_OUT_OF_RANGE", "message": str(exc)}},
+        )
 
     @app.middleware("http")
     async def _rate_limit_and_log(
@@ -1379,6 +1388,7 @@ def create_app(
     def predict(
         req: BirthRequest,
         as_of_utc: datetime | None = Query(default=None),  # noqa: B008
+        include_evidence_audit: bool = Query(default=False),
         birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
     ) -> dict[str, Any]:
         k = run(req)
@@ -1497,6 +1507,8 @@ def create_app(
                 muntha_house=muntha_h,
                 limit=24,
             )
+            if include_evidence_audit:
+                pred["evidence_audit"] = build_prediction_audit(k, pred, stab)
             return pred
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from fractions import Fraction
 from typing import Any
 
+from parashar.astrocore.annual_timing import PredictionDateError, annual_periods, offset
 from parashar.astrocore.dasha import (
     YEAR_DAYS_365_25,
     build_yogini_dasha,
@@ -108,6 +108,12 @@ def predict_comprehensive(
     else:
         target_utc = target_utc.astimezone(UTC)
 
+    if target_utc < k.birth_utc:
+        raise PredictionDateError("The prediction instant precedes birth.")
+    vim_path = running_at(k.dasha, offset(target_utc, k.birth_utc))
+    if len(vim_path) < 3:
+        raise PredictionDateError("No complete Vimshottari period covers the prediction instant.")
+
     asc_lon = float(k.lagna["longitude"])
     asc_sign = int(k.lagna["sign"])
     plons = {p["id"]: float(p["longitude"]) for p in k.planets}
@@ -141,8 +147,6 @@ def predict_comprehensive(
     }
 
     # 2. Multi-Dasha active lords as of target_utc (recurring cycles — no silent fallback to period 0)
-    sec = Fraction(max(0, int((target_utc - k.birth_utc).total_seconds())))
-    vim_path = running_at(k.dasha, sec)
     vim_lords = [p.lords[0 if i == 0 else i] for i, p in enumerate(vim_path)]
     yogini = build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25, cycles=4)
     active_yogini: dict[str, Any] | None = next(
@@ -379,8 +383,8 @@ def predict_comprehensive(
         gender=gender,
     )
     role_vectors = functional_role_vectors(asc_sign, k.planets)
-    md_pid = vim_lords[0] if len(vim_lords) > 0 else k.dasha.birth_lord
-    ad_pid = vim_lords[1] if len(vim_lords) > 1 else md_pid
+    md_pid = vim_lords[0]
+    ad_pid = vim_lords[1]
     normalized_facts["dasha.maha_lord"] = md_pid
     normalized_facts["dasha.maha_lord.functional_nature"] = (
         fn[md_pid]["role"] if md_pid in fn else "NEUTRAL"
@@ -460,6 +464,7 @@ def compute_10yr_outlook(
         asc_sign,
         k.birth_utc,
         planet_longitudes={p["id"]: float(p["longitude"]) for p in k.planets},
+        cycles=2,
     )
     domain_map = {
         1: "health",
@@ -478,12 +483,24 @@ def compute_10yr_outlook(
     rows: list[dict[str, Any]] = []
     for yr in range(start_year, start_year + years):
         dt = datetime(yr, 7, 1, 12, 0, tzinfo=UTC)
-        sec = Fraction(max(0, int((dt - k.birth_utc).total_seconds())))
-        vpath = running_at(k.dasha, sec)
-        lords = [p.lords[0 if i == 0 else i] for i, p in enumerate(vpath)]
-        md = lords[0] if len(lords) > 0 else k.dasha.birth_lord
-        ad = lords[1] if len(lords) > 1 else md
-        pd = lords[2] if len(lords) > 2 else ad
+        timing = {
+            "snapshot_utc": dt.isoformat(),
+            "vimshottari_periods": annual_periods(k.dasha, k.birth_utc, yr),
+        }
+        if dt < k.birth_utc:
+            rows.append({
+                **timing, "year": yr, "snapshot_status": "PREBIRTH",
+                "md": None, "ad": None, "pd": None, "chara_sign": None,
+                "ju_sign": None, "ju_house": None, "ju_bav": None, "ju_sav": None,
+                "sa_sign": None, "sa_house": None, "sa_bav": None, "sa_sav": None,
+                "activated_domains": [],
+            })
+            continue
+        vpath = running_at(k.dasha, offset(dt, k.birth_utc))
+        lords = vpath[-1].lords if vpath else ()
+        md = lords[0] if lords else None
+        ad = lords[1] if len(lords) > 1 else None
+        pd = lords[2] if len(lords) > 2 else None
 
         jd = float(julian_day_ut(dt))
         t_pos = {p.body: p for p in eph.positions(jd, cfg)}
@@ -497,17 +514,20 @@ def compute_10yr_outlook(
         sa_sav = int(ak["sav"][sa_s - 1])
 
         ch_cur = next(
-            (c for c in chara if str(c["start"]) <= dt.isoformat() < str(c["end"])),
-            chara[0],
+            (c for c in chara if datetime.fromisoformat(str(c["start"])) <= dt
+             < datetime.fromisoformat(str(c["end"]))),
+            None,
         )
         act_doms = sorted({domain_map.get(ju_h, "general"), domain_map.get(sa_h, "general")})
         rows.append(
             {
+                **timing,
+                "snapshot_status": "AVAILABLE" if len(lords) == 3 else "INCOMPLETE_DASHA",
                 "year": yr,
                 "md": md,
                 "ad": ad,
                 "pd": pd,
-                "chara_sign": int(ch_cur["sign"]),
+                "chara_sign": int(ch_cur["sign"]) if ch_cur else None,
                 "ju_sign": ju_s,
                 "ju_house": ju_h,
                 "ju_bav": ju_bav,

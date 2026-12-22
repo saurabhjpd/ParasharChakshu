@@ -268,6 +268,9 @@ def build_decision_brief(
             "activated": domain in y["activated_domains"],
         }
         for y in yearly_outlook
+        if y.get("snapshot_status", "AVAILABLE") == "AVAILABLE"
+        if not (y.get("narrative_basis") or {}).get("prebirth")
+        if (y.get("narrative_basis") or {}).get("house_interpretations_available") is not False
         if domain in y["activated_domains"] or y["ju_bav"] >= 5
     ][:5]
 

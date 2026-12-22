@@ -25,14 +25,15 @@ def test_classify_question_en_and_hi() -> None:
     assert classify_question("How is my health and vitality?") == "health"
 
 
-def test_predict_includes_10yr_yearly_outlook() -> None:
+def test_predict_includes_three_previous_and_seven_following_years() -> None:
     client = TestClient(create_app())
     res = client.post("/v1/kundali/predict", json=_SAMPLE_BIRTH)
     assert res.status_code == 200
     data = res.json()
     yo = data.get("yearly_outlook")
     assert isinstance(yo, list)
-    assert len(yo) == 10
+    current, = [row["year"] for row in yo if row["phase"] == "PRESENT"]
+    assert [row["year"] for row in yo] == list(range(current - 3, current + 8))
     first = yo[0]
     for key in (
         "year",

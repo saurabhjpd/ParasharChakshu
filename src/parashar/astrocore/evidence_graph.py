@@ -53,3 +53,45 @@ def build_integrated_evidence_graph(
         "dasha_judgement": dasha_j,
         "domains": domains,
     }
+
+
+def build_prediction_audit(
+    k: Kundali, pred: dict[str, Any], stability: dict[str, Any]
+) -> dict[str, Any]:
+    """Reconcile the published scores with the independent judgement graph."""
+    graph = build_integrated_evidence_graph(k, pred, stability)
+    traces: dict[str, Any] = {}
+    for row in pred["domains"]:
+        domain = row["domain"]
+        dasha = row["dasha_activation"]
+        transit = row["transit_support"]
+        families: dict[str, float] = {}
+        for item in row["afflictions"]:
+            family = item["family"]
+            families[family] = max(families.get(family, 0.0), item["severity"])
+        raw_score = round(row["effective_index"])
+        traces[domain] = {
+            "natal_contributions": {
+                "promise": 45 * row["natal_promise_score"],
+                "capacity": 35 * row["delivery_capacity_score"],
+                "remaining_after_affliction": 20 * (1 - row["affliction_load"]),
+            },
+            "maximum_severity_by_family": families,
+            "activation_contributions": {
+                "dasha": 0.60 * dasha["weighted_activation"],
+                "transit": 0.40 * transit["gd"] * transit["vedha_factor"],
+            },
+            "natal_multiplier": 0.75 + 0.25 * row["activation_score"],
+            "unclamped_integer": raw_score,
+            "clamp_delta": row["score"] - raw_score,
+            "timing_polarity": row["timing_polarity"],
+            "net_polarity": dasha["net_polarity"],
+            "judgement_available": domain in graph["domains"],
+        }
+    return {
+        "model": "PCAT_LEGACY_V1",
+        "score_traces": traces,
+        "polarity_applies_to": ["timing_activation_score"],
+        "judgement_graph_used_in_score": False,
+        "judgement_graph": graph,
+    }

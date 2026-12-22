@@ -312,6 +312,10 @@ def build_yearly_narrative(
         if birth_date is not None
         else birth_year is not None and yr < birth_year
     )
+    if "snapshot_status" in entry:
+        prebirth = entry["snapshot_status"] == "PREBIRTH"
+    if prebirth:
+        age, stage = None, "unknown"
     if yr != current_year:
         evidence_summary = None
         health_domain_evidence = None
@@ -612,6 +616,19 @@ def enrich_yearly_outlook_with_narratives(
     for entry in yearly_outlook:
         item = dict(entry)
         item.pop("evidence_trace", None)
+        periods = entry.get("vimshottari_periods") or []
+        if periods:
+            # UTC start dates keep the display compact. API windows retain exact boundaries.
+            item["period_starts"] = {
+                lang: [
+                    str(period["start_utc"])[:10] + " · " + " / ".join(
+                        PLANETS.get(str(period.get(key)), ("—", "—"))[i]
+                        for key in ("md", "ad", "pd")
+                    )
+                    for period in periods
+                ]
+                for i, lang in enumerate(("en", "hi"))
+            }
         is_current = int(entry["year"]) == current_year
         item.update(build_yearly_narrative(
             entry,

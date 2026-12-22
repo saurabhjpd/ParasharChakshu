@@ -34,3 +34,22 @@ def test_predict_comprehensive_endpoint(eph):
     for dom in d["domains"]:
         assert 10 <= dom["score"] <= 98
         assert "en" in dom["summary"] and "hi" in dom["summary"]
+
+
+def test_optional_score_audit_reconciles_and_keeps_judgement_separate(eph):
+    client = TestClient(create_app(eph))
+    url = "/v1/kundali/predict?as_of_utc=2026-12-07T08:00:00Z"
+    default = client.post(url, json=BODY).json()
+    assert "evidence_audit" not in default
+    result = client.post(url + "&include_evidence_audit=true", json=BODY).json()
+    audit = result["evidence_audit"]
+    assert result["domains"] == default["domains"]
+    assert audit["judgement_graph_used_in_score"] is False
+    assert "career" in audit["judgement_graph"]["domains"]
+    for row in result["domains"]:
+        trace = audit["score_traces"][row["domain"]]
+        assert abs(sum(trace["natal_contributions"].values()) - row["natal_index"]) <= 0.050001
+        assert abs(sum(trace["activation_contributions"].values()) - row["activation_score"]) <= 0.000501
+        assert round(row["natal_index"] * trace["natal_multiplier"], 1) == row["effective_index"]
+        assert trace["unclamped_integer"] + trace["clamp_delta"] == row["score"]
+        assert trace["net_polarity"] == row["dasha_activation"]["net_polarity"]

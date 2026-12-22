@@ -281,7 +281,7 @@ def _build_html(
     <div class="dossier-head">
       <div>
         <div class="dossier-title">{"पराशर चक्षु — संपूर्ण वैदिक कुंडली प्रतिवेदन" if hi else "PARASHARCHAKSHU — Comprehensive Vedic Horoscope Dossier"}</div>
-        <div class="dossier-sub">{"निरयण ग्रह गणित · षोडश वर्ग · षड्बल · अष्टकवर्ग · पूर्ण विंशोत्तरी (१२० वर्ष) · जैमिनी · १०-वर्षीय फल" if hi else "Sidereal Ephemeris · Shodashavarga · Shadbala · Ashtakavarga · Full 120-Yr Vimshottari · Jaimini · 10-Yr Outlook"}</div>
+        <div class="dossier-sub">{"निरयण ग्रह गणित · षोडश वर्ग · षड्बल · अष्टकवर्ग · पूर्ण विंशोत्तरी (१२० वर्ष) · जैमिनी · वार्षिक फल-विचार" if hi else "Sidereal Ephemeris · Shodashavarga · Shadbala · Ashtakavarga · Full 120-Yr Vimshottari · Jaimini · Annual Readings"}</div>
       </div>
       <div style="text-align:right;font-size:7.6pt;color:#525866;">
         {"जारी तिथि:" if hi else "Generated:"} {fmt_digits(datetime.now(tz).strftime("%Y-%m-%d %H:%M"), dev)} ({escape(tz_lbl)})
@@ -942,6 +942,11 @@ def _build_html(
             if p.strip()
         )
         sol_groups = (
+            (
+                "दशा खंडों की आरंभ तिथियाँ (UTC) · महादशा / अंतर्दशा / प्रत्यंतरदशा"
+                if hi else "Period coverage from (UTC) · MD / AD / PD",
+                (y.get("period_starts") or {}).get(lang, []),
+            ),
             ("व्यावहारिक विचार" if hi else "Practical considerations", guidance),
             (
                 "वैकल्पिक पारंपरिक आचरण (फल की गारंटी नहीं)"

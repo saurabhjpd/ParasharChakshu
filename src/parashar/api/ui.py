@@ -2647,6 +2647,7 @@ function renderAll() {
       return `<details class="rule-card" style="margin-bottom:10px;" ${y.phase === "PRESENT" ? "open" : ""}>` +
         `<summary style="cursor:pointer;font-weight:700;">${fmtDigits(y.year)} · ${esc(yPhase(y))}${y.narrative_basis?.prebirth ? "" : " · " + esc([y.md,y.ad].map(yearPlanet).join(" / "))}</summary>` +
         paragraphs +
+        renderItems(T("Period coverage from (UTC) · MD / AD / PD", "दशा खंडों की आरंभ तिथियाँ (UTC) · महादशा / अंतर्दशा / प्रत्यंतरदशा"), y.period_starts?.[LANG]) +
         renderItems(T("Practical considerations", "व्यावहारिक विचार"), guidance) +
         renderItems(T("Optional traditional observances (no promised effect)", "वैकल्पिक पारंपरिक आचरण (फल की गारंटी नहीं)"), upaya) +
         `</details>`;

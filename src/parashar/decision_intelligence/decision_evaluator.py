@@ -69,6 +69,9 @@ def investigate_question(
     windows = [
         y
         for y in yearly_outlook
+        if y.get("snapshot_status", "AVAILABLE") == "AVAILABLE"
+        if not (y.get("narrative_basis") or {}).get("prebirth")
+        if (y.get("narrative_basis") or {}).get("house_interpretations_available") is not False
         if domain in y.get("activated_domains", []) or int(y.get("ju_bav", 0)) >= 5
     ][:5]
 
