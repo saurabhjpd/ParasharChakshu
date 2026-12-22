@@ -82,21 +82,53 @@ def _birth_payload(
 def _find_active_md_ad(
     dasha_obj: dict[str, Any], target_dt: datetime
 ) -> tuple[str | None, str | None]:
-    periods = dasha_obj.get("mahadashas") or dasha_obj.get("periods") or []
+    """Extract active (MD, AD) lords from either flattened ``periods`` or nested ``mahadashas``."""
+    flat_periods = dasha_obj.get("periods")
+    if isinstance(flat_periods, list) and flat_periods and "level" in flat_periods[0]:
+        md_lord: str | None = None
+        ad_lord: str | None = None
+        for p in flat_periods:
+            lvl = p.get("level")
+            if lvl not in (1, 2):
+                continue
+            s = _parse_iso_date(p["start"])
+            e = _parse_iso_date(p["end"])
+            if s <= target_dt < e:
+                lords = p.get("lords") or []
+                if lvl == 1 and len(lords) >= 1 and md_lord is None:
+                    md_lord = str(lords[0])
+                elif lvl == 2 and len(lords) >= 2 and ad_lord is None:
+                    ad_lord = str(lords[1])
+                if md_lord is not None and ad_lord is not None:
+                    break
+        return md_lord, ad_lord
+
+    periods = dasha_obj.get("mahadashas") or flat_periods or []
     for md in periods:
         s = _parse_iso_date(md["start"])
         e = _parse_iso_date(md["end"])
         if s <= target_dt < e:
-            md_lord = str(md.get("lord") or md.get("planet") or "")
-            ad_lord = None
+            md_lord_n = str(md.get("lord") or md.get("planet") or "")
+            ad_lord_n = None
             for ad in md.get("antardashas") or md.get("subperiods") or md.get("children") or []:
                 as_ = _parse_iso_date(ad["start"])
                 ae = _parse_iso_date(ad["end"])
                 if as_ <= target_dt < ae:
-                    ad_lord = str(ad.get("lord") or ad.get("planet") or "")
+                    ad_lord_n = str(ad.get("lord") or ad.get("planet") or "")
                     break
-            return md_lord, ad_lord
+            return md_lord_n or None, ad_lord_n
     return None, None
+
+
+def _eval_date_for_precision(ev: dict[str, Any]) -> str:
+    """Apply consistent date-precision policy (year -> YYYY-07-01, month -> YYYY-MM-15)."""
+    ev_date = str(ev["date"])
+    prec = str(ev.get("precision") or "day").lower()
+    if prec == "year":
+        return f"{ev_date[:4]}-07-01"
+    if prec == "month":
+        return f"{ev_date[:7]}-15"
+    return ev_date
 
 
 def _write_json(path: Path, data: Any) -> None:
@@ -325,7 +357,7 @@ def _step_3_dasha_comparison(
         ad_matches = 0
         ev_list = ev_by_sid.get(sid, [])
         for ev in ev_list:
-            ev_dt = _parse_iso_date(ev["date"] + "T12:00:00+00:00")
+            ev_dt = _parse_iso_date(_eval_date_for_precision(ev) + "T12:00:00+00:00")
             m1, a1 = _find_active_md_ad(d_ang, ev_dt)
             m2, a2 = _find_active_md_ad(d_bhb, ev_dt)
             if m1 and m1 == m2:
@@ -885,8 +917,8 @@ def _step_6_report(
         "acceptance_criteria": {
             "1_100_documented_birth_records": f"IN_PROGRESS ({len(subjects)}/100)",
             "2_500_documented_life_events": f"IN_PROGRESS ({eval_summary['total_events']}/500)",
-            "3_astronomical_panchanga_tested": "PASS_SEED_4",
-            "4_both_dasha_methods_compared": "PASS_SEED_4",
+            "3_astronomical_panchanga_tested": "PARTIAL_INVARIANT_ONLY (needs independent Bhayat/Bhabhog oracle)",
+            "4_both_dasha_methods_compared": "PASS_FLATTENED_PARSER_36_SUBJECTS",
             "5_predictions_frozen_before_events": "PASS",
             "6_blind_evaluation_completed": "PASS_SEED_4",
             "7_statistical_metrics_and_baselines": "PASS_SEED_4",

@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+import json
+from pathlib import Path
+
 from parashar.astrocore.evidence import compute_domain_vectors, compute_tri_dasha_activation
 from parashar.knowledge.bphs_gate import is_sme_reviewed
-from parashar.knowledge.corpus import evaluate_scoring_eligible_rules
+from parashar.knowledge.corpus import DEFAULT_REGISTRY, evaluate_scoring_eligible_rules
 from parashar.knowledge.schema import (
     Rule,
     apply_tier_gate,
     is_rule_sme_approved,
     is_scoring_eligible,
+    parse_rule,
 )
 
 
@@ -175,6 +180,74 @@ def test_production_scoring_path_fails_closed_for_non_sme_rules() -> None:
     valid = _rule("R-TEST-0022", reference="Ch. 24, v. 12", **_valid_sme_kwargs())  # type: ignore[arg-type]
     res = evaluate_scoring_eligible_rules(facts, rules_override=[non_sme, curator_only, valid])
     assert [r["rule_id"] for r in res] == ["R-TEST-0022"]
+
+
+def test_parse_rule_rejects_malformed_boolean_sme_reviewed() -> None:
+    facts = {"lagna.sign": 1}
+    base_prov = {
+        "source_text": "BPHS",
+        "reference": "Ch. 24, v. 12",
+        "edition": "Santhanam",
+        "school": "BPHS",
+        "curator": "Curation Staff",
+        "review_date": "2026-12-21",
+        "rule_version": "1",
+        "sme_reviewer": "Acharya V. Rao",
+        "sme_qualification": "Jyotish Acharya",
+        "sme_review_date": "2026-12-21",
+        "sme_reviewed_version": "1",
+    }
+    for bad_bool in ("false", "true", 1, 0, None):
+        raw = {
+            "id": "R-TEST-0099",
+            "condition": {"key": "lagna.sign", "op": "eq", "value": 1},
+            "slots": [],
+            "templates": {"en": "Test rule.", "hi": "नियम।"},
+            "language_class": "TENDENCY",
+            "provenance": dict(base_prov),
+            "tier": "A",
+            "sme_reviewed": bad_bool,
+            "review_status": "SME_APPROVED",
+        }
+        parsed = parse_rule(raw, DEFAULT_REGISTRY)
+        assert parsed.sme_reviewed is False
+        assert evaluate_scoring_eligible_rules(facts, rules_override=[parsed]) == []
+
+    good_raw = {
+        "id": "R-TEST-0100",
+        "condition": {"key": "lagna.sign", "op": "eq", "value": 1},
+        "slots": [],
+        "templates": {"en": "Test rule.", "hi": "नियम।"},
+        "language_class": "TENDENCY",
+        "provenance": dict(base_prov),
+        "tier": "A",
+        "sme_reviewed": True,
+        "review_status": "SME_APPROVED",
+    }
+    good_parsed = parse_rule(good_raw, DEFAULT_REGISTRY)
+    assert good_parsed.sme_reviewed is True
+    assert [
+        r["rule_id"] for r in evaluate_scoring_eligible_rules(facts, rules_override=[good_parsed])
+    ] == ["R-TEST-0100"]
+
+
+def test_dasha_parser_reads_frozen_flattened_periods() -> None:
+    from validation_suite.run_validation import _find_active_md_ad
+
+    frozen_path = (
+        Path(__file__).resolve().parents[1]
+        / "validation_suite"
+        / "prediction_outputs_frozen"
+        / "ADB-OBAMA-1961.json"
+    )
+    snap = json.loads(frozen_path.read_text(encoding="utf-8"))
+    d_ang = snap["data"]["kundali_angular"]["dasha"]
+    d_bhb = snap["data"]["kundali_bhayat_bhabhog"]["dasha"]
+    target = datetime(2009, 1, 20, 12, 0, tzinfo=UTC)
+    md1, ad1 = _find_active_md_ad(d_ang, target)
+    md2, ad2 = _find_active_md_ad(d_bhb, target)
+    assert md1 is not None and ad1 is not None
+    assert md2 is not None and ad2 is not None
 
 
 def test_polarity_yogini_weight_chara_excluded_and_scoped_neecha_bhanga() -> None:
@@ -348,22 +421,25 @@ def test_domain_yoga_matching_rejects_overlap_and_unformed() -> None:
 
     yogas = [
         {"id": "UNRELATED_TEST_YOGA", "houses": [10], "planets": ["SA", "SU"], "formed": True},
-        {"id": "RAJA_YOGA_UNFORMED", "houses": [10], "planets": ["MA"], "formed": False},
-        {"id": "RAJA_YOGA_MISSING_FORMED", "houses": [10], "planets": ["MA"]},
-        {"id": "RAJA_YOGA_NONE_FORMED", "houses": [10], "planets": ["MA"], "formed": None},
+        {"id": "BADHI", "houses": [2], "planets": ["JU"], "formed": True},
         {"id": "AMALA_YOGA", "houses": [10], "planets": ["JU"], "formed": True},
-        {"id": "DHANA_YOGA", "houses": [2], "planets": ["JU"], "formed": True},
-        {"id": "MALAVYA_YOGA", "houses": [7], "planets": ["VE"], "formed": True},
-        {"id": "SARASWATI_YOGA", "houses": [5], "planets": ["ME"], "formed": True},
-        {"id": "HARSHA_YOGA", "houses": [6], "planets": ["ME"], "formed": True},
+        {"id": "RAJA_FAKE", "houses": [10], "planets": ["MA"], "formed": True},
+        {"id": "RAJA_SU_MA_UNFORMED", "houses": [10], "planets": ["MA"], "formed": False},
+        {"id": "RAJA_SU_MA_MISSING", "houses": [10], "planets": ["MA"]},
+        {"id": "RAJA_SU_MA_NONE", "houses": [10], "planets": ["MA"], "formed": None},
+        {"id": "AMALA", "houses": [10], "planets": ["JU"], "formed": True},
+        {"id": "DHANA_SU_JU", "houses": [2], "planets": ["JU"], "formed": True},
+        {"id": "MAHAPURUSHA_VE", "houses": [7], "planets": ["VE"], "formed": True},
+        {"id": "BUDHADITYA", "houses": [5], "planets": ["ME"], "formed": True},
+        {"id": "VIPARITA_SA", "houses": [6], "planets": ["SA"], "formed": True},
     ]
 
     expected = {
-        "career": ((10, 9, 11), 10, ["AMALA_YOGA"]),
-        "wealth": ((2, 11, 5), 2, ["DHANA_YOGA"]),
-        "relationships": ((7, 5, 11), 9, ["MALAVYA_YOGA"]),
-        "education": ((5, 4, 9), 24, ["SARASWATI_YOGA"]),
-        "health": ((1, 6, 8), 30, ["HARSHA_YOGA"]),
+        "career": ((10, 9, 11), 10, ["AMALA"]),
+        "wealth": ((2, 11, 5), 2, ["DHANA_SU_JU"]),
+        "relationships": ((7, 5, 11), 9, ["MAHAPURUSHA_VE"]),
+        "education": ((5, 4, 9), 24, ["BUDHADITYA"]),
+        "health": ((1, 6, 8), 30, ["VIPARITA_SA"]),
     }
     for dom, (houses, div, exp_ids) in expected.items():
         vec = compute_domain_vectors(
@@ -419,9 +495,12 @@ def test_domain_yoga_matching_rejects_overlap_and_unformed() -> None:
         kartari_map=kartari,
         nb_map=nb,
         yogas=[
-            {"id": "RAJA_YOGA_FALSE", "formed": False},
-            {"id": "RAJA_YOGA_MISSING"},
-            {"id": "RAJA_YOGA_NONE", "formed": None},
+            {"id": "AMALA", "formed": False},
+            {"id": "AMALA"},
+            {"id": "AMALA", "formed": None},
+            {"id": "AMALA_YOGA", "formed": True},
+            {"id": "RAJA_FAKE", "formed": True},
+            {"id": "BADHI", "formed": True},
         ],
         gender="M",
     )

@@ -446,24 +446,33 @@ def compute_domain_vectors(
     ]
     karaka_conn = sum(karaka_scores) / len(karaka_scores)
 
-    # Domain-relevant yoga bonus (strict allowlist + explicit formed is True; missing/None/False excluded).
-    # Limitation: heuristic matches yoga IDs against domain token sets rather than full classical
-    # fruit (phala) annotations per yoga; unannotated or unverified yogas are excluded conservatively.
-    domain_yoga_tokens: dict[str, tuple[str, ...]] = {
-        "career": ("RAJA", "AMALA", "BHADRA", "RUCHAKA", "SHASHA", "KAHALA", "KARMA"),
-        "wealth": ("DHANA", "LAKSHMI", "CHANDRA_MANGALA", "VASUMATI", "ADH"),
-        "relationships": ("MALAVYA", "PARIVARTANA"),
-        "education": ("BUDHADITYA", "SARASWATI", "BHADRA"),
-        "health": ("VIPARITA", "HARSHA", "SARALA", "VIMALA"),
+    # Domain-relevant yoga bonus (exact canonical ID allowlist + explicit formed is True).
+    # Limitation: only canonical yoga IDs explicitly mapped to each domain are accepted; aliases
+    # or unmapped yogas are excluded conservatively rather than matched by substring.
+    _pairs = [(p1, p2) for p1 in GRAHAS_7 for p2 in GRAHAS_7 if p1 != p2]
+    yoga_domain_allowlist: dict[str, frozenset[str]] = {
+        "career": frozenset(
+            {"AMALA", "MAHAPURUSHA_ME", "MAHAPURUSHA_JU", "MAHAPURUSHA_MA", "MAHAPURUSHA_SA"}
+            | {f"RAJA_{p1}_{p2}" for p1, p2 in _pairs}
+        ),
+        "wealth": frozenset(
+            {"LAKSHMI", "VASUMATI", "ADHI", "CHANDRA_MANGALA"}
+            | {f"DHANA_{p1}_{p2}" for p1, p2 in _pairs}
+        ),
+        "relationships": frozenset(
+            {"MAHAPURUSHA_VE"} | {f"PARIVARTANA_{p1}_{p2}" for p1, p2 in _pairs}
+        ),
+        "education": frozenset({"BUDHADITYA", "SARASWATI", "MAHAPURUSHA_ME"}),
+        "health": frozenset({f"VIPARITA_{p}" for p in GRAHAS_7}),
     }
-    dom_tokens = domain_yoga_tokens.get(domain_key, ())
+    allowed_ids = yoga_domain_allowlist.get(domain_key, frozenset())
     relevant_yogas = 0
     matched_yoga_ids: list[str] = []
     for y in yogas:
         if y.get("formed") is not True:
             continue
-        yid = str(y.get("id") or y.get("name") or "").upper()
-        if yid and any(tok in yid for tok in dom_tokens):
+        yid = str(y.get("id") or "").strip().upper()
+        if yid in allowed_ids:
             relevant_yogas += 1
             matched_yoga_ids.append(yid)
     yoga_bonus = clip(0.35 + 0.15 * min(4, relevant_yogas))

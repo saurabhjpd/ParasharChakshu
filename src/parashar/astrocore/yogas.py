@@ -306,6 +306,8 @@ def detect_yogas(planets: list[dict[str, Any]], asc_sign: int) -> list[dict[str,
                 "planets": ["JU", "MA"],
             }
         )
+    for y in yogas:
+        y.setdefault("formed", True)
     return yogas
 
 

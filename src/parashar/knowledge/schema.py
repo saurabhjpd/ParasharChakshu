@@ -246,7 +246,7 @@ def parse_rule(data: dict[str, Any], registry: FactRegistry) -> Rule:
         rule_role=rrole,
         conflict_resolution=str(data.get("conflict_resolution", "RESOLVE")),
         evidence_families=tuple(str(x) for x in data.get("evidence_families", ())),
-        sme_reviewed=bool(data.get("sme_reviewed", False)),
+        sme_reviewed=data.get("sme_reviewed") is True,
         review_status=str(data.get("review_status", prov.get("review_status", ""))).strip(),
     )
 
@@ -311,9 +311,7 @@ def is_rule_sme_approved(rule: Rule) -> bool:
     together with complete SME reviewer provenance (``has_reviewer_provenance``).
     Generic ``curator``, ``APPROVED``, and ``REVIEWED`` values are rejected.
     """
-    explicit_flag = (
-        rule.sme_reviewed or str(rule.provenance.get("sme_reviewed", "")).strip().lower() == "true"
-    )
+    explicit_flag = rule.sme_reviewed is True
     explicit_status = rule.review_status.strip().upper() == "SME_APPROVED"
     if not (explicit_flag and explicit_status):
         return False

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import date
+
 from parashar.astrocore.evidence import compute_tri_dasha_activation
 from parashar.astrocore.yearly_narrative import enrich_yearly_outlook_with_narratives
 from parashar.knowledge.schema import (
@@ -186,7 +188,7 @@ def test_yearly_narrative_age_aware_and_no_duplicate_remedies() -> None:
 
     # Youth (age 17) activating Leo Lagna + H5/H8/H9 -> must talk about OWN studies, NOT children
     youth = enrich_yearly_outlook_with_narratives(
-        [entry], current_year=2027, asc_sign=5, planets=planets, birth_year=2010
+        [entry], current_year=2027, asc_sign=5, planets=planets, birth_date=date(2010, 3, 15)
     )[0]
     assert youth["life_stage"] == "youth"
     assert youth["age_at_year"] == 17
@@ -195,13 +197,47 @@ def test_yearly_narrative_age_aware_and_no_duplicate_remedies() -> None:
     assert (
         "studies" in youth["narrative"]["en"].lower() or "study" in youth["narrative"]["en"].lower()
     )
+    # Health prediction must be omitted when health_domain_evidence is not supplied
+    assert "Health tendency" not in youth["narrative"]["en"]
 
-    # Midlife (age 42) -> children's education, no nested parentheses, no duplicate remedies in narrative
+    # Exact birth_date boundary on July 1: born Oct 15, 1992 -> on 2027-07-01 age is 34 (early_adult), not 35
+    boundary = enrich_yearly_outlook_with_narratives(
+        [entry], current_year=2027, asc_sign=5, planets=planets, birth_date=date(1992, 10, 15)
+    )[0]
+    assert boundary["age_at_year"] == 34
+    assert boundary["life_stage"] == "early_adult"
+
+    # Unknown age must return "unknown", not "midlife"
+    unk = enrich_yearly_outlook_with_narratives([entry], current_year=2027, asc_sign=5)[0]
+    assert unk["life_stage"] == "unknown"
+
+    # Missing BAV/SAV must NOT fabricate defaults 4 / 28
+    no_av = enrich_yearly_outlook_with_narratives(
+        [{"year": 2027, "md": "JU", "ad": "ME", "pd": "SA", "ju_sign": 5, "sa_sign": 1}],
+        current_year=2027,
+        asc_sign=5,
+        planets=planets,
+        birth_date=date(1985, 7, 4),
+    )[0]
+    assert "BAV" not in no_av["narrative"]["en"]
+    assert "SAV" not in no_av["narrative"]["en"]
+
+    # Midlife (age 41 on July 1, 2027 for July 4, 1985 birth) + explicit health_domain_evidence
     midlife = enrich_yearly_outlook_with_narratives(
-        [entry], current_year=2027, asc_sign=5, planets=planets, birth_year=1985
+        [entry],
+        current_year=2027,
+        asc_sign=5,
+        planets=planets,
+        birth_date=date(1985, 7, 4),
+        health_domain_evidence={
+            "timing_polarity": "MIXED",
+            "support_evidence": 0.42,
+            "caution_evidence": 0.60,
+        },
     )[0]
     assert midlife["life_stage"] == "midlife"
-    assert midlife["age_at_year"] == 42
+    assert midlife["age_at_year"] == 41
+    assert "Health tendency" in midlife["narrative"]["en"]
     assert "((" not in midlife["narrative"]["hi"]
     assert "))" not in midlife["narrative"]["hi"]
     for sol in midlife["solutions"]["en"]:
@@ -211,7 +247,7 @@ def test_yearly_narrative_age_aware_and_no_duplicate_remedies() -> None:
 
     # Senior (age 67) -> no school/college exams
     senior = enrich_yearly_outlook_with_narratives(
-        [entry], current_year=2027, asc_sign=5, planets=planets, birth_year=1960
+        [entry], current_year=2027, asc_sign=5, planets=planets, birth_date=date(1960, 1, 1)
     )[0]
     assert senior["life_stage"] == "senior"
-    assert "checkup" in senior["narrative"]["en"].lower()
+    assert "settlement" in senior["narrative"]["en"].lower()

@@ -766,7 +766,7 @@ def create_app(
                     current_year=datetime.now(UTC).year,
                     asc_sign=asc_sign,
                     planets=k.planets,
-                    birth_year=k.birth_utc.year,
+                    birth_date=req.local.date(),
                 ),
                 "confidence": stab_pdf,
                 "subject_meta": {
@@ -1390,15 +1390,21 @@ def create_app(
             pred["confidence"] = stab
             pred["normalized_facts"].update(conf_map)
             pred["patrika_profile"] = evaluate_patrika_profile(pred.pop("patrika_facts"))
-            pred["synthesis_statements"] = evaluate_synthesis_rules(
-                pred["normalized_facts"],
-                confidence_map=conf_map,
-            )
-            pred["ranked_insights"] = evaluate_ranked_knowledge_bank(
-                pred["normalized_facts"],
-                confidence_map=conf_map,
-                limit=8,
-            )
+            pred["synthesis_statements"] = [
+                {**s, "evidence_grade": "EXPLORATORY_NON_SME"}
+                for s in evaluate_synthesis_rules(
+                    pred["normalized_facts"],
+                    confidence_map=conf_map,
+                )
+            ]
+            pred["ranked_insights"] = [
+                {**r, "evidence_grade": "EXPLORATORY_NON_SME"}
+                for r in evaluate_ranked_knowledge_bank(
+                    pred["normalized_facts"],
+                    confidence_map=conf_map,
+                    limit=8,
+                )
+            ]
             asc_sign = int(k.lagna["sign"])
             psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
             ak = ashtakavarga(asc_sign, psigns)
@@ -1431,13 +1437,18 @@ def create_app(
                 ],
                 "birth_time_confidence": conf_map,
             }
+            health_dom = next(
+                (d for d in dom_list if isinstance(d, dict) and d.get("domain") == "health"),
+                None,
+            )
             pred["yearly_outlook"] = enrich_yearly_outlook_with_narratives(
                 compute_10yr_outlook(k, engine(), cfg, ak, asc_sign, cur_yr - 3, years=11),
                 current_year=cur_yr,
                 asc_sign=asc_sign,
                 planets=k.planets,
                 current_year_evidence=cur_year_ev,
-                birth_year=req.local.year,
+                birth_date=req.local.date(),
+                health_domain_evidence=health_dom,
             )
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
@@ -1510,7 +1521,7 @@ def create_app(
                 current_year=datetime.now(UTC).year,
                 asc_sign=asc_sign,
                 planets=k.planets,
-                birth_year=k.birth_utc.year,
+                birth_date=req.local.date(),
             )
             return build_decision_brief(
                 question=req.question,
@@ -1972,7 +1983,7 @@ def create_app(
             current_year=datetime.now(UTC).year,
             asc_sign=asc_sign,
             planets=k.planets,
-            birth_year=k.birth_utc.year,
+            birth_date=breq.local.date(),
         )
         return k, pred, stab, yearly, ranked
 
