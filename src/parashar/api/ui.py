@@ -2279,6 +2279,60 @@ function renderInspector() {
 }
 
 /* RENDER MODULES */
+let computedBirthBody = null;
+
+function dashaReadingHtml(r) {
+  if (!r) return "";
+  const hits = r.groups.filter(g => g.status === "MATCH");
+  const rows = r.groups.flatMap(g => g.conditions.map(c => {
+    const label = c.matched === null ? T("Unknown","अज्ञात") : c.matched ? T("Yes","हाँ") : T("No","नहीं");
+    const value = Array.isArray(c.value) ? c.value.map(planetName).join(", ") :
+      typeof c.value === "number" ? fmtDigits(c.value) :
+      typeof c.value === "string" ? planetName(c.value) : "";
+    return `<tr><td>${esc(c[LANG])}</td><td>${esc(value || "—")}</td><td>${label}</td><td>${esc(g.id)}</td></tr>`;
+  })).join("");
+  const blocks = hits.map(g => {
+    const direction = g.direction === "SUPPORT" ? T("Favourable","अनुकूल") : T("Caution","सावधानी");
+    const reasons = g.conditions.filter(c => c.matched).map(c => c[LANG]).join(", ");
+    return `<p><b>${direction} · ${esc(reasons)}</b><br>${esc(g.reading[LANG])}</p>`;
+  }).join("");
+  const dates = r.periods.map((p,i) =>
+    `<div>${["MD","AD","PD"][i]} · ${esc(planetName(p.lord))} · ${fmtDate(p.start_utc)} – ${fmtDate(p.end_utc_exclusive)}</div>`
+  ).join("");
+  const rules = r.general_rules.map(g => `<p>${esc(g.text[LANG])} <small>${esc(g.id)}</small></p>`).join("");
+  return `<div class="rule-card">
+    <h3>${T("Dasha reading","दशा फल")} · ${esc(r.title[LANG])}</h3>
+    <div class="muted">${dates}</div>
+    <p>${esc(r.summary[LANG])}</p>${blocks}
+    ${rows ? `<details><summary>${T("Check every condition","सभी शर्तों का मिलान")}</summary>
+    <div class="table-wrap"><table><thead><tr><th>${T("Condition","शर्त")}</th><th>${T("Value","मान")}</th><th>${T("Match","मिलान")}</th><th>${T("Group","समूह")}</th></tr></thead><tbody>${rows}</tbody></table></div></details>` : ""}
+    ${r.source ? `<small>${esc(r.source.title)} · ${T("Unverified excerpt for MD and AD only","असत्यापित अंश, केवल महादशा और अन्तर्दशा के लिए")}</small>` : ""}
+    ${rules ? `<details><summary>${T("General timing rules","सामान्य दशा नियम")}</summary>${rules}</details>` : ""}
+    <p class="muted">${T("Traditional interpretation. No change to numerical scores.","पारम्परिक व्याख्या। इससे अंकों में बदलाव नहीं होता।")}</p>
+  </div>`;
+}
+
+async function readDashaPeriod(start, end) {
+  const output = document.getElementById("selected-period-reading");
+  if (!computedBirthBody || !output) return;
+  const from = Math.max(Date.parse(start), Date.parse(DATA.manifest.time.utc));
+  const until = Date.parse(end);
+  const instant = new Date((from + until) / 2).toISOString();
+  output.dataset.instant = instant;
+  output.textContent = I18N[LANG].computing;
+  try {
+    const response = await fetch("/v1/kundali/dasha-reading?as_of_utc=" + encodeURIComponent(instant),
+      {method:"POST",headers:{"Content-Type":"application/json"},body:computedBirthBody});
+    if (!response.ok) throw Error();
+    const reading = await response.json();
+    if (output.dataset.instant !== instant || !output.isConnected) return;
+    output.innerHTML = dashaReadingHtml(reading);
+    output.scrollIntoView({block:"nearest"});
+  } catch {
+    if (output.dataset.instant === instant) output.textContent = T("Reading unavailable for this period.","इस अवधि का फलादेश उपलब्ध नहीं है।");
+  }
+}
+
 function renderDasha() {
   if (!DATA) return;
   const periods = DATA.dasha.periods || [];
@@ -2295,7 +2349,7 @@ function renderDasha() {
     `<tr class="clickable ${i === SELECTED_AD ? "selected" : ""}" tabindex="0" onclick="SELECTED_AD=${i};renderDasha()" onkeydown="if(event.key==='Enter'){SELECTED_AD=${i};renderDasha()}"><td>${esc(r.lords.map(planetName).join(" / "))}</td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td></tr>`
   ).join("");
   const pdRows = pds.map(r =>
-    `<tr><td>${esc(r.lords.map(planetName).join(" / "))}</td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td></tr>`
+    `<tr><td>${esc(r.lords.map(planetName).join(" / "))}</td><td>${fmtDate(r.start)}</td><td>${fmtDate(r.end)}</td><td>${Date.parse(r.end) > Date.parse(DATA.manifest.time.utc) ? `<button class="tab" type="button" data-start="${esc(r.start)}" data-end="${esc(r.end)}" onclick="readDashaPeriod(this.dataset.start,this.dataset.end)">${T("Read","फल देखें")}</button>` : "—"}</td></tr>`
   ).join("");
 
   const ganttBars = mds.slice(0, 9).map((r, i) => {
@@ -2309,7 +2363,7 @@ function renderDasha() {
     `<p class="muted">${T("Click any timeline bar or Mahadasha row to drill down.", "विवरण के लिए किसी समय-पट्टी या महादशा पंक्ति पर क्लिक करें।")}</p>` +
     `<div class="table-wrap"><table><thead><tr><th>${T("Lord", "स्वामी")}</th><th>${T("Start", "आरंभ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${mdRows}</tbody></table></div>` +
     (ads.length ? `<div class="dasha-sub"><h4>${T("Antardasha", "अंतर्दशा")} <span lang="en" class="sr-only">Antardasha</span> (${esc(planetName(md.lords[0]))})</h4><div class="table-wrap"><table><thead><tr><th>${T("Lords", "स्वामी")}</th><th>${T("Start", "आरंभ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${adRows}</tbody></table></div></div>` : "") +
-    (pds.length ? `<div class="dasha-sub"><h4>${T("Pratyantardasha", "प्रत्यंतर्दशा")} <span lang="en" class="sr-only">Pratyantardasha</span> (${esc(ad.lords.map(planetName).join(" / "))})</h4><div class="table-wrap"><table><thead><tr><th>${T("Lords", "स्वामी")}</th><th>${T("Start", "आरंभ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${pdRows}</tbody></table></div></div>` : "");
+    (pds.length ? `<div class="dasha-sub"><h4>${T("Pratyantardasha", "प्रत्यंतर्दशा")} <span lang="en" class="sr-only">Pratyantardasha</span> (${esc(ad.lords.map(planetName).join(" / "))})</h4><div class="table-wrap"><table><thead><tr><th>${T("Lords", "स्वामी")}</th><th>${T("Start", "आरंभ")}</th><th>${T("End", "समाप्ति")}</th><th>${T("Reading","फलादेश")}</th></tr></thead><tbody>${pdRows}</tbody></table></div><div id="selected-period-reading" aria-live="polite"></div></div>` : "");
 }
 
 function renderAnalysis() {
@@ -2573,7 +2627,7 @@ function renderAll() {
           `<div class="rule-card">${esc(c[LANG] || c.hi)}<details class="pro-only muted"><summary style="cursor:pointer;">${LANG === "hi" ? "स्रोत व नियम विवरण" : "Source & Locator"}</summary><div><strong>${esc(c.id)}</strong> · ${esc(c.bank)} · ${esc(c.aspect_system)} · ${esc(c.source)} (${esc(c.locator)})</div></details></div>`
         ).join("")
       : "";
-    document.getElementById("sub-predictions-profile").innerHTML = rankedHtml + profHtml + synHtml + connHtml + domHtml;
+    document.getElementById("sub-predictions-profile").innerHTML = dashaReadingHtml(PRED.dasha_reading) + rankedHtml + profHtml + synHtml + connHtml + domHtml;
     document.getElementById("sub-predictions-evidence").innerHTML =
       `<h3>${esc(t("evidenceTitle"))} <span class="badge info">${esc(t("exploratoryBadge"))}</span></h3>` +
       `<p class="muted" style="font-size:12px;">${esc(t("limitationsNote"))}</p>` +
@@ -3283,6 +3337,7 @@ async function computeAll() {
       return;
     }
     DATA = await kRes.json();
+    computedBirthBody = body;
     KB = kbRes.ok ? await kbRes.json() : null;
     PRED = pRes.ok ? await pRes.json() : null;
     ANALYSIS = aRes.ok ? await aRes.json() : null;

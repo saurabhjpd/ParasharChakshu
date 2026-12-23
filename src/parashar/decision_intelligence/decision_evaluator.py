@@ -120,6 +120,7 @@ def investigate_question(
         "analysis_profile": "PARASHARI_JAIMINI",
         "evidence_plan": plan,
         "natal_promise": natal,
+        "dasha_reading": pred.get("dasha_reading"),
         "event_judgement": event,
         "contextual_interpretations": [r["text"][lang] for r in related],
         "supporting_evidence": supporting_ev,

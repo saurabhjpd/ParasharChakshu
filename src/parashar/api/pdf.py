@@ -190,6 +190,49 @@ def _varga_companion_table(
     )
 
 
+def _period_reading_html(
+    reading: dict[str, Any], lang: Literal["en", "hi"], tz: ZoneInfo, dev: bool
+) -> str:
+    if not reading:
+        return ""
+    hi = lang == "hi"
+    heading = "दशा फल" if hi else "Dasha reading"
+    periods = " · ".join(
+        f"{escape(planet_full(p['lord'], lang))} ({_fmt_date(p['start_utc'], tz, dev)} – {_fmt_date(p['end_utc_exclusive'], tz, dev)})"
+        for p in reading["periods"]
+    )
+    lines = [
+        f'<h3 class="sub-head">{heading}</h3>',
+        f"<p>{periods}</p>",
+        f"<p>{escape(reading['summary'][lang])}</p>",
+    ]
+    for group in reading["groups"]:
+        if group["status"] != "MATCH":
+            continue
+        label = (
+            ("अनुकूल" if hi else "Favourable")
+            if group["direction"] == "SUPPORT"
+            else ("सावधानी" if hi else "Caution")
+        )
+        triggers = ", ".join(c[lang] for c in group["conditions"] if c["matched"])
+        lines.append(
+            f"<p><strong>{label} · {escape(triggers)}</strong> — {escape(group['reading'][lang])}</p>"
+        )
+    if reading["source"]:
+        lines.append(
+            "<p>"
+            + (
+                "ज्योतिष दशा-फल का असत्यापित अंश। केवल महादशा और अन्तर्दशा के लिए।"
+                if hi
+                else "Unverified excerpt from Jyotish Dasha-Phal. Applies to MD and AD only."
+            )
+            + "</p>"
+        )
+    elif reading["general_rules"]:
+        lines.append("<p>" + escape(reading["general_rules"][0]["text"][lang]) + "</p>")
+    return "".join(lines)
+
+
 def _build_html(
     data: dict[str, Any],
     charts: dict[str, Chart],
@@ -851,11 +894,7 @@ def _build_html(
         (int(y["year"]) for y in yr_rows if y.get("phase") == "PRESENT"),
         datetime.now(UTC).year,
     )
-    yr_span = (
-        f"{yr_rows[0]['year']}–{yr_rows[-1]['year']}"
-        if yr_rows
-        else "—"
-    )
+    yr_span = f"{yr_rows[0]['year']}–{yr_rows[-1]['year']}" if yr_rows else "—"
     y10_trs = []
     label_index = 1 if hi else 0
 
@@ -871,10 +910,13 @@ def _build_html(
         return escape(fmt_digits(value, dev)) if value is not None else "—"
 
     for y in yr_rows:
-        act = ", ".join(
-            ANNUAL_DOMAINS.get(str(d), ("Other", "अन्य"))[label_index]
-            for d in (y.get("activated_domains") or [])
-        ) or "—"
+        act = (
+            ", ".join(
+                ANNUAL_DOMAINS.get(str(d), ("Other", "अन्य"))[label_index]
+                for d in (y.get("activated_domains") or [])
+            )
+            or "—"
+        )
         h_lbl = "भाव " if hi else "H"
         bav_lbl = "बिंदु " if hi else "BAV "
         y_num = int(y["year"])
@@ -899,15 +941,18 @@ def _build_html(
             act = "—"
         ju_detail = (
             f" ({h_lbl}{annual_value(y.get('ju_house'))}, {bav_lbl}{annual_value(y.get('ju_bav'))})"
-            if house_available else ""
+            if house_available
+            else ""
         )
         sa_detail = (
             f" ({h_lbl}{annual_value(y.get('sa_house'))}, {bav_lbl}{annual_value(y.get('sa_bav'))})"
-            if house_available else ""
+            if house_available
+            else ""
         )
         sav_detail = (
             f"{annual_value(y.get('ju_sav'))} / {annual_value(y.get('sa_sav'))}"
-            if house_available else "—"
+            if house_available
+            else "—"
         )
         y10_trs.append(
             f"<tr{tr_style}><td><strong>{fmt_digits(y_num, dev)}</strong><span style='font-size:6.8pt;color:#64748b;'>{phase}</span></td>"
@@ -944,7 +989,8 @@ def _build_html(
         sol_groups = (
             (
                 "दशा खंडों की आरंभ तिथियाँ (UTC) · महादशा / अंतर्दशा / प्रत्यंतरदशा"
-                if hi else "Period coverage from (UTC) · MD / AD / PD",
+                if hi
+                else "Period coverage from (UTC) · MD / AD / PD",
                 (y.get("period_starts") or {}).get(lang, []),
             ),
             ("व्यावहारिक विचार" if hi else "Practical considerations", guidance),
@@ -1018,6 +1064,7 @@ def _build_html(
 
     s12_html = f"""
     {section_header("खण्ड १२ · जीवन क्षेत्र व विवरण" if hi else "SECTION 12 · DOMAINS, INSIGHTS & LIFE PROFILE", "जीवन क्षेत्र सूचकांक, प्रमुख निष्कर्ष व जीवन विवरण" if hi else "Domain P/C/A/T Scores, Ranked Insights & Life Profile")}
+    {_period_reading_html(ext.get("dasha_reading") or {}, lang, tz, dev)}
     <table><thead><tr>
       <th>{"क्षेत्र" if hi else "Domain"}</th><th>{"मूल योग" if hi else "Promise (P)"}</th><th>{"क्षमता" if hi else "Capacity (C)"}</th>
       <th>{"पीड़ा भार" if hi else "Affliction (A)"}</th><th>{"सक्रियता" if hi else "Activation (T)"}</th><th>{"सूचकांक" if hi else "Index & Outlook"}</th>

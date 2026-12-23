@@ -131,6 +131,7 @@ from parashar.decision_intelligence import (
     classify_intent,
     investigate_question,
 )
+from parashar.decision_intelligence.dasha_phala import dasha_reading
 from parashar.decision_intelligence.event_judgement import (
     assess_events,
     intersection_windows,
@@ -161,6 +162,7 @@ from parashar.knowledge.corpus import (
 )
 from parashar.knowledge.engine import evaluate
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
+from parashar.knowledge.dasha_phala import coverage as dasha_coverage
 from parashar.knowledge.specialist_engine import (
     check_excluded_domain,
     evaluate_connective_for_chart,
@@ -822,6 +824,7 @@ def create_app(
                 "eff_scores": pred["effective_planet_scores"],
                 "func_nature": fn,
                 "dasha_conv": pred["dasha_convergence"],
+                "dasha_reading": dasha_reading(k, pred, stab_pdf),
                 "avayogi": sens["yogi"]["avayogi_lord"],
                 "upaya": upaya,
                 "report_meta": report_meta,
@@ -1396,6 +1399,39 @@ def create_app(
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
 
+    @app.get("/v1/knowledge/dasha-coverage")
+    def period_coverage() -> dict[str, Any]:
+        return dasha_coverage()
+
+    @app.post("/v1/kundali/dasha-reading")
+    def read_period(
+        req: BirthRequest,
+        as_of_utc: datetime,
+        birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
+    ) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        try:
+            pred = predict_comprehensive(
+                k,
+                engine(),
+                cfg,
+                req.latitude,
+                req.longitude,
+                as_of_utc=as_of_utc,
+                gender=req.gender,
+            )
+            stab = calculate_stability(
+                _to_birth_input(req),
+                engine(),
+                cfg,
+                birth_time_interval_minutes,
+                period_instant=datetime.fromisoformat(pred["as_of_utc"]),
+            )
+            return dasha_reading(k, pred, stab)
+        except EphemerisRangeError as exc:
+            raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc
+
     @app.post("/v1/kundali/predict")
     def predict(
         req: BirthRequest,
@@ -1426,8 +1462,13 @@ def create_app(
                 gender=req.gender,
             )
             stab = calculate_stability(
-                _to_birth_input(req), engine(), cfg, birth_time_interval_minutes
+                _to_birth_input(req),
+                engine(),
+                cfg,
+                birth_time_interval_minutes,
+                period_instant=prediction_instant,
             )
+            pred["dasha_reading"] = dasha_reading(k, pred, stab)
             conf_map = {f"confidence.{ck}": float(stab[ck]) for ck in STABILITY_KEYS}
             pred["confidence"] = stab
             pred["normalized_facts"].update(conf_map)
@@ -2089,7 +2130,10 @@ def create_app(
             as_of_utc=decision_instant,
             gender=breq.gender,
         )
-        stab = calculate_stability(_to_birth_input(breq), engine(), cfg, iv_min)
+        stab = calculate_stability(
+            _to_birth_input(breq), engine(), cfg, iv_min, period_instant=decision_instant
+        )
+        pred["dasha_reading"] = dasha_reading(k, pred, stab)
         conf_map = {f"confidence.{ck}": float(stab[ck]) for ck in STABILITY_KEYS}
         pred["normalized_facts"].update(conf_map)
         domain = domain_override or classify_intent(question)["domain"]

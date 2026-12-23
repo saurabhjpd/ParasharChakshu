@@ -206,7 +206,25 @@ def assess_events(
             if r.get("context_house") in houses
             or (r.get("context_kind") == "yoga" and r["domain"] == domain)
         ]
+        period = pred.get("dasha_reading", {})
+        topic = intent if intent in ("property", "travel") else domain
+        links = period.get("by_topic", {}).get(topic, {})
+        summary = _event_summary(intent, houses[0], natal, conflicts)
+        if links:
+            if links["SUPPORT"] and links["CAUTION"]:
+                conflicts.append("MIXED_DASHA_PASSAGES")
+            elif (links["CAUTION"] and support) or (links["SUPPORT"] and opposition):
+                conflicts.append("DASHA_VS_NATAL")
+            for lang in ("en", "hi"):
+                readings = [
+                    g["reading"][lang]
+                    for g in period["groups"]
+                    if g["status"] == "MATCH" and topic in g["topics"]
+                ]
+                intro = "Traditional period reading." if lang == "en" else "पारम्परिक दशा विचार।"
+                summary[lang] = " ".join([intro, *readings, summary[lang]])
         result[intent] = {
+            "dasha_evidence": links,
             "domain": domain,
             "intent": intent,
             "status": "ASSESSED",
@@ -215,7 +233,7 @@ def assess_events(
             "focal_house_evidence": groups,
             "natal_balance": natal,
             "focal_lord": graph["bhavas"][houses[0]]["lord"],
-            "summary": _event_summary(intent, houses[0], natal, conflicts),
+            "summary": summary,
             "karakas": actors,
             "domain_polarity": phase,
             "related_house_evidence": {

@@ -80,3 +80,22 @@ The signal appeared on 4 of 135 event dates and 9 paired comparison dates. It st
 ## First marriage year
 
 The [locked first marriage pilot](../validation_suite/first_marriage/README.md) evaluated a separate roster of public figures. Neither the relationship timing measure nor the experimental chart method beat the age baseline. The decision endpoints now withhold wedding years for recognized marriage-timing questions and keep the underlying relationship evidence available. This experiment does not establish accuracy for other events.
+
+## Conditional Dasha readings
+
+Use the Vimshottari timeline to select a Mahadasha and Antardasha, then choose
+**Read** beside a Pratyantardasha. The app samples the midpoint of that
+subperiod after clipping to birth. For an exact instant, POST a birth request
+to `/v1/kundali/dasha-reading?as_of_utc=2015-11-03T00:00:00Z`. Periods include
+their start and exclude their end. GET `/v1/knowledge/dasha-coverage` distinguishes
+general coverage from conditional passages across 81 pairs.
+
+Eight groups cover Rahu–Rahu and Rahu–Jupiter using a partial user transcription
+of ज्योतिष दशा-फल. Author, edition and page numbers remain unverified. The passages
+apply to MD and AD only. PD supplies timing context. One matched alternative is
+enough within a group, and additional matches do not multiply its effect.
+Rahu in house six retains both readings. Unknown conditions remain visible.
+The implementation uses whole-sign houses, natural planetary relationships,
+full aspects and D9 for amsha. Rahu dignity and yogakaraka conventions are
+unresolved. These readings supply traditional context. They have no measured
+predictive accuracy and do not change numerical scores.

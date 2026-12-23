@@ -315,6 +315,7 @@ def build_decision_brief(
         "domain_evidence": dom_evidence.get(
             "marriage" if domain == "relationships" else domain, {}
         ),
+        "dasha_reading": pred.get("dasha_reading"),
         "event_judgement": pred.get("event_judgement"),
         "natal_indications": {
             "context": context,

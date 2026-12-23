@@ -7,8 +7,9 @@ from dataclasses import replace
 from datetime import datetime, time, timedelta
 from typing import Any, Literal
 
+from parashar.astrocore.annual_timing import offset
 from parashar.astrocore.bhava import chalit_house, sripati_madhyas
-from parashar.astrocore.dasha import build_dasha, to_datetime
+from parashar.astrocore.dasha import build_dasha, running_at, to_datetime
 from parashar.astrocore.forecast import jd_to_utc
 from parashar.astrocore.kundali import (
     PLANET_ORDER,
@@ -319,6 +320,8 @@ def calculate_stability(
     eph: EphemerisPort,
     cfg: EphemerisConfig | None = None,
     interval_minutes: int = 0,
+    *,
+    period_instant: datetime | None = None,
 ) -> dict[str, Any]:
     """Perturbation-derived birth-time stability across [-interval_minutes, +interval_minutes]."""
     cfg = cfg or EphemerisConfig()
@@ -341,12 +344,25 @@ def calculate_stability(
     if interval_minutes * 60 not in offsets:
         offsets.append(interval_minutes * 60)
 
+    def active(k: Any) -> tuple[str, ...]:
+        if period_instant is None or period_instant < k.birth_utc:
+            return ()
+        path = running_at(k.dasha, offset(period_instant, k.birth_utc))
+        return path[-1].lords if len(path) == 3 else ()
+
+    nominal_period = active(nominal)
+    period_counts = [0, 0, 0]
     c_lagna = c_chalit = 0
     matches = dict.fromkeys(_DIVISIONS, 0)
     for sec in offsets:
         k_s = compute_kundali(
             replace(inp, local=inp.local + timedelta(seconds=sec)), eph, cfg, include_panchang=False
         )
+        if period_instant is not None:
+            current = active(k_s)
+            for i in range(3):
+                if current and current[: i + 1] == nominal_period[: i + 1]:
+                    period_counts[i] += 1
         lon_s = float(k_s.lagna["longitude"])
         if int(k_s.lagna["sign"]) == nom_lagna:
             c_lagna += 1
@@ -363,4 +379,14 @@ def calculate_stability(
         **{f"d{div}": round(count / n, 4) for div, count in matches.items()},
         "birth_time_interval_minutes": interval_minutes,
         "method": "TIME_PERTURBATION",
+        **(
+            {
+                "period_stability": {
+                    k: round(count / n, 4)
+                    for k, count in zip(("md", "ad", "pd"), period_counts, strict=True)
+                }
+            }
+            if period_instant is not None
+            else {}
+        ),
     }

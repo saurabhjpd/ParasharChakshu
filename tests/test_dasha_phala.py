@@ -1,0 +1,123 @@
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import pytest
+from fastapi.testclient import TestClient
+
+from parashar.api.app import create_app
+from parashar.api.pdf import _period_reading_html
+from parashar.decision_intelligence.dasha_phala import match_passages
+from parashar.knowledge.dasha_phala import coverage
+
+BIRTH = dict(local="1990-05-15T10:30:00", latitude=28.6139, longitude=77.2090, zone="Asia/Kolkata")
+
+
+@pytest.fixture(scope="module")
+def client(tmp_path_factory):
+    with TestClient(create_app(db_path=tmp_path_factory.mktemp("dasha") / "app.db")) as c:
+        yield c
+
+
+def test_pair_coverage(client):
+    data = client.get("/v1/knowledge/dasha-coverage").json()
+    assert data == coverage()
+    assert len({(r["md"], r["ad"]) for r in data["pairs"]}) == 81
+    assert data["with_reference"] == 81 and data["with_conditions"] == 2
+    assert sum(len(r["passage_ids"]) for r in data["pairs"]) == 8
+
+
+def test_jupiter_combined_triggers_count_once():
+    ju = dict(
+        id="JU",
+        sign=4,
+        longitude=91,
+        house_whole=10,
+        dignity="EXALTED",
+        combust=False,
+        retrograde=True,
+    )
+    result = match_passages("RA", "JU", [ju])
+    assert result["balance"] == "MIXED"
+    assert result["by_topic"]["career"] == {
+        "SUPPORT": ["JDF-RA-JU-01"],
+        "CAUTION": ["JDF-RA-JU-02"],
+    }
+    assert "career" in result["conflicts"]
+    assert {c["key"] for c in result["groups"][0]["conditions"] if c["matched"]} >= {
+        "exalted",
+        "kendra",
+        "exalted_d9",
+    }
+    assert match_passages("RA", "JU", [dict(ju, retrograde=False)])["balance"] == "SUPPORT"
+    assert not match_passages("JU", "RA", [ju])["groups"]
+
+
+def test_sixth_house_preserves_both_directions_and_unknowns():
+    rahu = dict(id="RA", sign=1, house_whole=6)
+    result = match_passages("RA", "RA", [rahu])
+    assert result["balance"] == "MIXED" and "family" in result["conflicts"]
+    assert [r["id"] for r in result["groups"] if r["status"] == "MATCH"] == [
+        "JDF-RA-RA-02",
+        "JDF-RA-RA-04",
+    ]
+    assert {
+        c["key"] for g in result["groups"] for c in g["conditions"] if c["matched"] is None
+    } == {"node_exalted", "node_debilitated", "yogakaraka"}
+    other = match_passages("RA", "RA", [dict(rahu, house_whole=7)])
+    assert other["balance"] == "INSUFFICIENT"
+    assert not any(g["reading"] for g in other["groups"])
+
+
+def test_rahu_conjunction_and_aspect():
+    result = match_passages(
+        "RA",
+        "RA",
+        [
+            dict(id="RA", sign=1, house_whole=1),
+            dict(id="VE", sign=1),
+            dict(id="SA", sign=11),
+            dict(id="KE", sign=7),
+        ],
+    )
+    triggers = {
+        c["key"]: c["value"] for g in result["groups"] for c in g["conditions"] if c["matched"]
+    }
+    assert triggers == {"benefic_join": ["VE"], "malefic_aspect": ["SA"]}
+
+
+def read(client, instant, minutes=0):
+    response = client.post(
+        "/v1/kundali/dasha-reading",
+        params={"as_of_utc": instant, "birth_time_interval_minutes": minutes},
+        json=BIRTH,
+    )
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_actual_period_boundaries_and_uncertainty(client):
+    first = read(client, "2013-04-16T00:00:00Z")
+    assert (first["md"], first["ad"]) == ("RA", "RA")
+    edge = datetime.fromisoformat(first["periods"][1]["end_utc_exclusive"])
+    assert read(client, (edge - timedelta(microseconds=1)).isoformat())["ad"] == "RA"
+    assert read(client, edge.isoformat())["ad"] == "JU"
+    uncertain = read(client, edge.isoformat(), 5)
+    assert uncertain["status"] == "UNSTABLE" and not uncertain["groups"]
+    assert not uncertain["general_rules"]
+
+
+def test_prediction_and_pdf_share_reading(client):
+    when = "2015-11-03T10:55:11Z"
+    reading = read(client, when)
+    assert [reading[key] for key in ("md", "ad", "pd")] == ["RA", "JU", "VE"]
+    assert reading["affects_score"] is False and reading["source"]["review"] == "UNVERIFIED"
+    pred = client.post("/v1/kundali/predict", json=BIRTH, params={"as_of_utc": when}).json()
+    assert pred["dasha_reading"] == reading
+    assert pred["event_judgements"]["promotion"]["dasha_evidence"] == reading["by_topic"]["career"]
+    for lang in ("en", "hi"):
+        html = _period_reading_html(reading, lang, ZoneInfo("Asia/Kolkata"), False)
+        assert reading["summary"][lang] in html
+        assert any(g["reading"][lang] in html for g in reading["groups"] if g["reading"])
+    other = read(client, "2018-06-19T00:00:00Z")
+    assert other["status"] == "GENERAL_ONLY" and other["general_rules"] and not other["groups"]
+    assert other["source"] is None
