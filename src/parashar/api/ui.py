@@ -2312,6 +2312,90 @@ function dashaReadingHtml(r) {
   </div>`;
 }
 
+let LAST_MATRIX = null;
+let LAST_DASHBOARD = null;
+
+function renderPredictiveMatrixRows() {
+  const tbody = document.getElementById("pm-tbody");
+  const filterEl = document.getElementById("pm-status-filter");
+  if (!tbody || !LAST_MATRIX) return;
+  const st = filterEl ? filterEl.value : "MATCH";
+  const rows = (LAST_MATRIX.rows || []).filter(r => st === "ALL" || r.status === st).slice(0, 120);
+  tbody.innerHTML = rows.map(r =>
+    `<tr><td><code>${esc(r.rule_id)}</code></td><td>${esc(r.group)}</td><td>${esc(r.status)}</td><td>${esc(r.direction)}</td><td>${esc((r.domains || []).join(", "))}</td><td>${esc((r[LANG] || r.en || "").slice(0, 180))}</td></tr>`
+  ).join("") || `<tr><td colspan="6" class="muted">${T("No matching rows for selected filter.","चयनित फ़िल्टर के लिए कोई पंक्ति नहीं।")}</td></tr>`;
+}
+
+async function downloadPredictiveMatrixCsv() {
+  if (!computedBirthBody) return;
+  const res = await fetch("/v1/kundali/predictive-matrix?format=csv", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: computedBirthBody,
+  });
+  if (!res.ok) return;
+  const blob = await res.blob();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "predictive-matrix.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function loadPredictiveMatrixPanel() {
+  const host = document.getElementById("predictive-matrix-panel");
+  if (!host || !computedBirthBody) return;
+  host.innerHTML = `<div class="muted">${T("Loading Predictive Intelligence Dashboard & Matrix...","भविष्यवाणी डैशबोर्ड व नियम मैट्रिक्स लोड हो रहा है...")}</div>`;
+  try {
+    const [mRes, dRes] = await Promise.all([
+      fetch("/v1/kundali/predictive-matrix", {method:"POST",headers:{"Content-Type":"application/json"},body:computedBirthBody}),
+      LAST_DASHBOARD ? Promise.resolve(null) : fetch("/v1/knowledge/predictive-dashboard"),
+    ]);
+    if (!mRes.ok) throw Error();
+    const payload = await mRes.json();
+    if (dRes && dRes.ok) LAST_DASHBOARD = await dRes.json();
+    LAST_MATRIX = payload.matrix;
+    const dj = payload.domain_judgements || {};
+    const sum = LAST_MATRIX.summary || {};
+    const dash = LAST_DASHBOARD || {};
+    const dc = dash.dasha_coverage || {};
+    const kb = dash.compiled_kb || {};
+    const ver = dash.verification || {};
+    const domCards = Object.values(dj.domains || {}).map(d =>
+      `<div class="rule-card"><b>${esc((d.label || {})[LANG] || d.domain)}</b> <span class="badge info">${esc(d.confidence)}</span><div>${esc((d.reading || {})[LANG] || "")}</div><div class="muted" style="font-size:12px;">+${(d.supporting_evidence||[]).length} / -${(d.opposing_evidence||[]).length} · ${esc(((d.remedy_advisory||{}).practical||{})[LANG] || "")}</div></div>`
+    ).join("");
+    host.innerHTML = `
+      <details open style="margin-bottom:14px;">
+        <summary style="cursor:pointer;font-weight:600;">${T("Predictive Intelligence Dashboard & 15-Domain Matrix","भविष्यवाणी बुद्धिमत्ता डैशबोर्ड एवं १५-विषय मैट्रिक्स")}</summary>
+        <div class="grid-3" style="margin:10px 0;">
+          <div class="rule-card"><b>${T("Knowledge Audited","ज्ञान कोष")}</b><div>${fmtDigits(kb.total_rules || 8082)} ${T("rules","सूत्र")} · ${fmtDigits(ver.sme_approved_scoring_rules || 0)} SME-verified</div></div>
+          <div class="rule-card"><b>${T("Dasha Coverage","दशा कवरेज")}</b><div>${fmtDigits(dc.md_ad_with_conditions || 81)}/81 MD–AD · ${fmtDigits(dc.md_ad_pd_combinations || 729)} PD</div></div>
+          <div class="rule-card"><b>${T("Live Chart Matrix","सक्रिय कुंडली मैट्रिक्स")}</b><div>${fmtDigits(sum.matched || 0)} ${T("matched","मिलान")} / ${fmtDigits(sum.total_evaluated || 0)} · ${fmtDigits((sum.conflicting_domains || []).length)} ${T("conflicts","विरोधाभास")}</div></div>
+        </div>
+        <details style="margin:10px 0;">
+          <summary style="cursor:pointer;">${T("15-Domain Bilingual Judgement","१५ जीवन विषयों का सप्रमाण फलादेश")} (${fmtDigits(dj.domain_count || 15)})</summary>
+          <div style="margin-top:8px;">${domCards}</div>
+        </details>
+        <div style="display:flex;gap:8px;align-items:center;margin:8px 0;">
+          <label for="pm-status-filter">${T("Matrix Filter:","फ़िल्टर:")}</label>
+          <select id="pm-status-filter" onchange="renderPredictiveMatrixRows()">
+            <option value="MATCH" selected>MATCH (${fmtDigits(sum.matched || 0)})</option>
+            <option value="UNKNOWN">UNKNOWN (${fmtDigits(sum.unknown || 0)})</option>
+            <option value="NO_MATCH">NO_MATCH (${fmtDigits(sum.no_match || 0)})</option>
+            <option value="ALL">ALL (${fmtDigits(sum.total_evaluated || 0)})</option>
+          </select>
+          <button class="tab" type="button" onclick="downloadPredictiveMatrixCsv()">${T("Export CSV","CSV डाउनलोड")}</button>
+        </div>
+        <div style="overflow:auto;max-height:320px;">
+          <table><thead><tr><th>Rule</th><th>Group</th><th>Status</th><th>Direction</th><th>Domains</th><th>Reading</th></tr></thead><tbody id="pm-tbody"></tbody></table>
+        </div>
+      </details>`;
+    renderPredictiveMatrixRows();
+  } catch {
+    host.innerHTML = "";
+  }
+}
+
 async function readDashaPeriod(start, end) {
   const output = document.getElementById("selected-period-reading");
   if (!computedBirthBody || !output) return;
@@ -2627,7 +2711,8 @@ function renderAll() {
           `<div class="rule-card">${esc(c[LANG] || c.hi)}<details class="pro-only muted"><summary style="cursor:pointer;">${LANG === "hi" ? "स्रोत व नियम विवरण" : "Source & Locator"}</summary><div><strong>${esc(c.id)}</strong> · ${esc(c.bank)} · ${esc(c.aspect_system)} · ${esc(c.source)} (${esc(c.locator)})</div></details></div>`
         ).join("")
       : "";
-    document.getElementById("sub-predictions-profile").innerHTML = dashaReadingHtml(PRED.dasha_reading) + rankedHtml + profHtml + synHtml + connHtml + domHtml;
+    document.getElementById("sub-predictions-profile").innerHTML = dashaReadingHtml(PRED.dasha_reading) + `<div id="predictive-matrix-panel" style="margin-top:16px;"></div>` + rankedHtml + profHtml + synHtml + connHtml + domHtml;
+    loadPredictiveMatrixPanel();
     document.getElementById("sub-predictions-evidence").innerHTML =
       `<h3>${esc(t("evidenceTitle"))} <span class="badge info">${esc(t("exploratoryBadge"))}</span></h3>` +
       `<p class="muted" style="font-size:12px;">${esc(t("limitationsNote"))}</p>` +

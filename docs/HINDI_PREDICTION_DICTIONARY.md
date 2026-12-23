@@ -23,3 +23,15 @@
 | `dashanath_sambandha` | Dasha lord relationship | दशानाथ संबंध | 1/1, 3/11, 4/10, 5/9 vs 6/8 or 2/12 axis |
 | `upaya_practical` | Practical guidance | व्यावहारिक मार्गदर्शन | Concrete real-world habits & planning |
 | `upaya_traditional` | Optional traditional upaya | ऐच्छिक पारंपरिक उपाय | Traditional remedies clearly separated |
+| `ashatit_unnati` | Exceptional advancement | आशातीत उन्नति | Strong support in career/fortune |
+| `shasanadhikar_prapti` | Attainment of administrative authority | शासनाधिकार की प्राप्ति | Sun/10th house authority |
+| `parakrama_vriddhi` | Increase in courage and initiative | पराक्रम वृद्धि | 3rd house / Mars vitality |
+| `abhishta_karya_siddhi` | Accomplishment of intended work | अभीष्ट कार्य सिद्धि | Trikona / 11th fulfilment |
+| `dhana_sangraha` | Accumulation of wealth | धन संग्रह | 2nd / 11th house strength |
+| `samajika_pratishtha` | Social recognition and prestige | सामाजिक प्रतिष्ठा | 1st / 9th / 10th support |
+| `shatru_paksha_vijaya` | Victory over opposition | शत्रु पक्ष पर विजय | 6th house Upachaya strength |
+| `bhagya_vriddhi` | Rise in fortune | भाग्य वृद्धि | 9th house / Jupiter support |
+| `bandhu_viyoga` | Distance or strain with relatives | बन्धु वियोग | 3rd/4th/6th/12th caution |
+| `swabhiman_kshati` | Injury to self-respect | स्वाभिमान की क्षति | Afflicted Sun/Lagna caution |
+| `karya_badha` | Obstacles in work | कार्य बाधा | 6/8/12 or Shadashtaka caution |
+| `manasika_chinta` | Mental worry and restlessness | मानसिक चिन्ता | Afflicted Moon/4th caution |

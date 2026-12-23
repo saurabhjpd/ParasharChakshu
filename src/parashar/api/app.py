@@ -827,6 +827,9 @@ def create_app(
                 "func_nature": fn,
                 "dasha_conv": pred["dasha_convergence"],
                 "dasha_reading": dasha_reading(k, pred, stab_pdf),
+                "domain_judgements_15": evaluate_15_domains(
+                    k, pred, matrix=build_predictive_matrix(k, pred, include_bphs_waves=True)
+                ),
                 "avayogi": sens["yogi"]["avayogi_lord"],
                 "upaya": upaya,
                 "report_meta": report_meta,
