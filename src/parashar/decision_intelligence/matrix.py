@@ -171,10 +171,17 @@ def build_predictive_matrix(
 
     # 3. BPHS Waves (819 rules)
     if include_bphs_waves:
+        wave_facts = {
+            **facts,
+            "lagna.sign": facts.get("lagna.sign", int(k.lagna["sign"])),
+            "dasha.vimshottari.md": md,
+            "dasha.vimshottari.ad": ad,
+            "dasha.vimshottari.pd": pd,
+        }
         for w in _load_bphs_wave_rules():
             cond = w.get("condition")
             if isinstance(cond, dict):
-                status_bool, keys = _eval_condition_node(cond, facts)
+                status_bool, keys = _eval_condition_node(cond, wave_facts)
                 status = (
                     "MATCH"
                     if status_bool is True
@@ -183,7 +190,7 @@ def build_predictive_matrix(
                     else "NO_MATCH"
                 )
             else:
-                status, keys = eval_bphs_wave_condition(w, facts, k.planets)
+                status, keys = eval_bphs_wave_condition(w, wave_facts, k.planets)
             rows.append(
                 {
                     "rule_id": w.get("id", ""),

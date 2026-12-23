@@ -68,6 +68,22 @@ def test_bphs_wave_condition_map_and_matrix_prose_separation():
         {"condition": "Overview of Shanti and Upaya as reflective balance"},
         {"lagna.sign": 2},
     ) == ("PROSE_ONLY", [])
+    assert eval_bphs_wave_condition(
+        {"condition": "mahadasha_rahu_18_years"},
+        {"dasha.vimshottari.md": "RA"},
+    ) == ("MATCH", ["dasha.vimshottari.md"])
+    assert eval_bphs_wave_condition(
+        {"condition": "mahadasha_saturn_19_years"},
+        {"dasha.vimshottari.md": "RA"},
+    ) == ("NO_MATCH", ["dasha.vimshottari.md"])
+    assert eval_bphs_wave_condition(
+        {"condition": "ad_rahu_jupiter"},
+        {"dasha.vimshottari.md": "RA", "dasha.vimshottari.ad": "JU"},
+    ) == ("MATCH", ["dasha.vimshottari.md", "dasha.vimshottari.ad"])
+    assert eval_bphs_wave_condition(
+        {"condition": "ad_saturn_venus"},
+        {"dasha.vimshottari.md": "RA", "dasha.vimshottari.ad": "JU"},
+    ) == ("NO_MATCH", ["dasha.vimshottari.md", "dasha.vimshottari.ad"])
 
     eng = SkyfieldEphemeris()
     cfg = EphemerisConfig()
@@ -90,5 +106,6 @@ def test_bphs_wave_condition_map_and_matrix_prose_separation():
         as_of_utc=datetime(2015, 11, 3, 10, 55, 11, tzinfo=timezone.utc),
     )
     mat = build_predictive_matrix(k, pred, include_bphs_waves=True)
-    assert mat["summary"]["prose_only"] > 700
+    assert mat["summary"]["prose_only"] < 700
+    assert mat["summary"]["no_match"] > 80
     assert mat["summary"]["unknown"] < 15
