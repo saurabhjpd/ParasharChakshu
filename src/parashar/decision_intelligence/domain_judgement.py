@@ -324,26 +324,15 @@ def evaluate_15_domains(
             f"{lid}(H{next((p.get('house_whole') for p in k.planets if p.get('id') == lid), '?')})"
             for lid in lord_ids
         ]
-        # True outcome-level cancellation: only applies when a specific cautionary rule
-        # stems from debilitation of a planet that carries valid Neecha Bhanga.
-        deb_cau_rows = [
-            r
-            for r in cau_rows
-            if any(
-                "debilitated" in str(c).lower() and "=T" in str(c)
-                for c in (r.get("conditions") or ())
-            )
-            or (r.get("evaluation_trace") or {}).get("reference_planet")
-        ]
+        # Strict structured cancellation (V5): zero string matching on condition text.
+        # Only applies when a cautionary rule explicitly tags adverse_condition == 'DEBILITATED'
+        # and the affected reference_planet has valid Neecha Bhanga.
         targeted_cancellations = []
-        for r in deb_cau_rows:
-            ref_pid = (r.get("evaluation_trace") or {}).get("reference_planet") or (
-                ad
-                if r.get("group") == "dasha_phala_md_ad"
-                else pd
-                if r.get("group") == "dasha_phala_pd"
-                else None
-            )
+        for r in cau_rows:
+            tr = r.get("evaluation_trace") or {}
+            if tr.get("adverse_condition") != "DEBILITATED":
+                continue
+            ref_pid = tr.get("reference_planet")
             if not ref_pid:
                 continue
             rp = next((p for p in k.planets if p.get("id") == ref_pid), None)

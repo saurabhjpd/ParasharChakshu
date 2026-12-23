@@ -477,3 +477,7 @@ BPHS_EXPLICIT_OUTCOMES: dict[str, tuple[dict[str, Any], ...]] = {
         ),
     ),
 }
+
+from parashar.knowledge.bphs_outcomes_v5 import BPHS_V5_OUTCOMES as _V5  # noqa: E402
+
+BPHS_EXPLICIT_OUTCOMES.update(_V5)

@@ -133,6 +133,7 @@ from parashar.decision_intelligence import (
 )
 from parashar.decision_intelligence.dasha_phala import dasha_reading
 from parashar.decision_intelligence.domain_judgement import evaluate_15_domains
+from parashar.decision_intelligence.event_models import evaluate_20_events
 from parashar.decision_intelligence.matrix import build_predictive_matrix, matrix_to_csv
 from parashar.decision_intelligence.event_judgement import (
     assess_events,
@@ -1461,9 +1462,11 @@ def create_app(
                     media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": 'attachment; filename="predictive-matrix.csv"'},
                 )
+            dj = evaluate_15_domains(k, pred, matrix=mat)
             return {
                 "matrix": mat,
-                "domain_judgements": evaluate_15_domains(k, pred, matrix=mat),
+                "domain_judgements": dj,
+                "event_judgements_20": evaluate_20_events(dj),
             }
         except EphemerisRangeError as exc:
             raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc
