@@ -108,19 +108,55 @@ def eval_bphs_wave_condition(
                 "dasha.vimshottari.ad",
             ]
 
-    # 3. Wave 4 Ch. 34: Specific Lagna-based functional role checks
-    if "aries lagna" in cl:
-        if lagna_sign is None:
-            return "UNKNOWN", ["lagna.sign"]
-        return ("MATCH" if int(lagna_sign) == 1 else "NO_MATCH"), ["lagna.sign"]
-    if "taurus lagna" in cl:
-        if lagna_sign is None:
-            return "UNKNOWN", ["lagna.sign"]
-        return ("MATCH" if int(lagna_sign) == 2 else "NO_MATCH"), ["lagna.sign"]
-    if "gemini lagna" in cl:
-        if lagna_sign is None:
-            return "UNKNOWN", ["lagna.sign"]
-        return ("MATCH" if int(lagna_sign) == 3 else "NO_MATCH"), ["lagna.sign"]
+    # 3. Wave 4 Ch. 34: All 12 Lagna-based functional role checks
+    _lagna_names = (
+        ("aries lagna", 1),
+        ("taurus lagna", 2),
+        ("gemini lagna", 3),
+        ("cancer lagna", 4),
+        ("leo lagna", 5),
+        ("virgo lagna", 6),
+        ("libra lagna", 7),
+        ("scorpio lagna", 8),
+        ("sagittarius lagna", 9),
+        ("capricorn lagna", 10),
+        ("aquarius lagna", 11),
+        ("pisces lagna", 12),
+    )
+    for lname, lsign in _lagna_names:
+        if lname in cl:
+            if lagna_sign is None:
+                return "UNKNOWN", ["lagna.sign"]
+            return ("MATCH" if int(lagna_sign) == lsign else "NO_MATCH"), ["lagna.sign"]
+
+    # Wave 3 Ch. 26: Mutual aspect (Paraspara Drishti) & own-house aspect
+    if "mutual aspect (paraspara drishti)" in cl:
+        if not planets:
+            return "UNKNOWN", ["planets.sign"]
+        bodies = [p for p in planets if p.get("id") not in ("RA", "KE") and p.get("sign")]
+        hit = any(
+            _aspects_sign(str(a["id"]), int(a["sign"]), int(b["sign"]))
+            and _aspects_sign(str(b["id"]), int(b["sign"]), int(a["sign"]))
+            for i, a in enumerate(bodies)
+            for b in bodies[i + 1 :]
+        )
+        return ("MATCH" if hit else "NO_MATCH"), ["planets.sign"]
+
+    if "house lord casting an aspect onto its own house" in cl:
+        if lagna_sign is None or not planets:
+            return "UNKNOWN", ["lagna.sign", "planets.sign"]
+        hit = any(
+            p.get("sign") is not None
+            and _aspects_sign(
+                str(p["id"]),
+                int(p["sign"]),
+                ((int(lagna_sign) - 1 + h - 1) % 12) + 1,
+            )
+            for p in planets
+            for h in (p.get("lordships") or ())
+            if p.get("id") not in ("RA", "KE")
+        )
+        return ("MATCH" if hit else "NO_MATCH"), ["lagna.sign", "planets.sign"]
 
     # Yogakaraka ownership check
     if "owns both a kendra" in cl and "trikona" in cl:
