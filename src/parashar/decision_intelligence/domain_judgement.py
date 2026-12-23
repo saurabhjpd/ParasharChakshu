@@ -324,20 +324,44 @@ def evaluate_15_domains(
             f"{lid}(H{next((p.get('house_whole') for p in k.planets if p.get('id') == lid), '?')})"
             for lid in lord_ids
         ]
-        relevant_pids = set(lord_ids) | set(karakas) | {md, ad, pd}
-        targeted_cancellations = [
-            {
-                "planet": p["id"],
-                "affected_house": p.get("house_whole"),
-                "affected_outcome": key,
-                "cancellation_type": "NEECHA_BHANGA",
-                "scope": "PARTIAL_MITIGATION",
-                "source_verified": False,
-            }
-            for p in k.planets
-            if p.get("id") in relevant_pids and p.get("neecha_bhanga") is True
+        # True outcome-level cancellation: only applies when a specific cautionary rule
+        # stems from debilitation of a planet that carries valid Neecha Bhanga.
+        deb_cau_rows = [
+            r
+            for r in cau_rows
+            if any(
+                "debilitated" in str(c).lower() and "=T" in str(c)
+                for c in (r.get("conditions") or ())
+            )
+            or (r.get("evaluation_trace") or {}).get("reference_planet")
         ]
-        cancellations = [c["planet"] for c in targeted_cancellations]
+        targeted_cancellations = []
+        for r in deb_cau_rows:
+            ref_pid = (r.get("evaluation_trace") or {}).get("reference_planet") or (
+                ad
+                if r.get("group") == "dasha_phala_md_ad"
+                else pd
+                if r.get("group") == "dasha_phala_pd"
+                else None
+            )
+            if not ref_pid:
+                continue
+            rp = next((p for p in k.planets if p.get("id") == ref_pid), None)
+            if rp and rp.get("dignity") == "DEBILITATED" and rp.get("neecha_bhanga") is True:
+                targeted_cancellations.append(
+                    {
+                        "cancellation_id": f"CANC-{r['rule_id']}-{ref_pid}",
+                        "original_rule_id": r["rule_id"],
+                        "affected_outcome": key,
+                        "planet": ref_pid,
+                        "affected_house": rp.get("house_whole"),
+                        "original_condition": "DEBILITATED",
+                        "cancellation_condition": "NEECHA_BHANGA",
+                        "scope": "PARTIAL_MITIGATION",
+                        "source_verified": False,
+                    }
+                )
+        cancellations = list(dict.fromkeys(c["planet"] for c in targeted_cancellations))
 
         if sup and cau:
             conflict_type = "SAME_DOMAIN_CONFLICT"

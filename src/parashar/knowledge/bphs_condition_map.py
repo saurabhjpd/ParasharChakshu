@@ -7,6 +7,7 @@ from typing import Any
 
 from parashar.contracts.panchang import SIGN_LORD
 from parashar.knowledge.bphs_outcomes import BPHS_EXPLICIT_OUTCOMES
+from parashar.knowledge.bphs_v4_predicates import eval_v4_priority_predicate
 
 _PLANET_NAME_TO_ID = {
     "sun": "SU",
@@ -664,6 +665,10 @@ def evaluate_bphs_wave_trace(
             reason=f"Sun dignity={su.get('dignity')}.",
             keys=["SU.dignity"],
         )
+
+    v4_hit = eval_v4_priority_predicate(rule, facts, planets)
+    if v4_hit is not None:
+        return v4_hit
 
     return _res(
         "PROSE_ONLY",
