@@ -1,0 +1,36 @@
+{
+  "eligible_births": 19,
+  "excluded_outcomes": {
+    "P10": "Outside forecast horizon",
+    "P18": "Conflicting first marriage years 1981 vs 1980 at https://parade.com/celebrities/demi-moore-husbands-relationships",
+    "P19": "Outside forecast horizon"
+  },
+  "scored": 16,
+  "methods": {
+    "age": {
+      "mean_percentile": 70.31,
+      "top_three_hits": 6.0
+    },
+    "existing": {
+      "mean_percentile": 43.18,
+      "top_three_hits": 2.0
+    },
+    "chart": {
+      "mean_percentile": 45.45,
+      "top_three_hits": 1.0
+    },
+    "combined": {
+      "mean_percentile": 67.76,
+      "top_three_hits": 4.0
+    }
+  },
+  "combined_minus_age_pp": -2.56,
+  "bootstrap_95_pp": [
+    -9.38,
+    4.55
+  ],
+  "better": 7,
+  "tied": 0,
+  "worse": 9,
+  "decision": "REJECT"
+}

@@ -76,3 +76,7 @@ The candidate requires simultaneous full Jupiter and Saturn contact with the foc
 The runner maps career, public life and achievement to the career house, marriage to the marriage house and family to the family house. It omits 21 events without an applicable mapping. It samples at noon UTC, using July 1 for year-only records and the 15th for month-only records. Each event is paired with the nearest eligible comparison year for the same person on a four-year age grid starting at 18 and capped at 2025. Comparison dates fall on June 15 and exclude documented event years and their adjacent years. They can repeat and may include undocumented events. The bootstrap resamples whole people 5,000 times.
 
 The signal appeared on 4 of 135 event dates and 9 paired comparison dates. It stays out of scores and recommendations. The small, previously examined holdout cannot establish predictive accuracy. A fresh test would need independently collected cases, predefined outcomes and dates, verified comparison periods, and frozen predictions before outcome disclosure.
+
+## First marriage year
+
+The [locked first marriage pilot](../validation_suite/first_marriage/README.md) evaluated a separate roster of public figures. Neither the relationship timing measure nor the experimental chart method beat the age baseline. The decision endpoints now withhold wedding years for recognized marriage-timing questions and keep the underlying relationship evidence available. This experiment does not establish accuracy for other events.

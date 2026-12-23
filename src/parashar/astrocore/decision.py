@@ -340,7 +340,9 @@ def build_decision_brief(
             "sambandha_present": bool(p_inter.get("sambandha_present")),
             "convergence": d_act.get("convergence", "MODERATE"),
         },
-        "timing_windows": timing_windows,
+        "timing_windows": []
+        if event.get("timing_assessment", {}).get("status") == "WITHHELD"
+        else timing_windows,
         "practical_considerations": {
             "en": cfg["checklist_en"],
             "hi": cfg["checklist_hi"],

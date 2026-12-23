@@ -30,7 +30,7 @@ _TOPICS = {
     "employment": ("employment", "नौकरी"),
     "business": ("a business", "व्यवसाय"),
     "promotion": ("a promotion", "पदोन्नति"),
-    "marriage_timing": ("marriage timing", "विवाह के समय"),
+    "marriage_timing": ("relationships", "रिश्तों"),
     "relationships": ("relationships", "रिश्तों"),
     "wealth": ("wealth", "धन"),
     "property": ("property", "संपत्ति"),
@@ -79,6 +79,26 @@ def _event_summary(intent: str, house: int, natal: str, conflicts: list[str]) ->
             reading["en"] += " " + caveats[flag][0]
             reading["hi"] += " " + caveats[flag][1]
     return reading
+
+
+def _marriage_timing(assessment: dict[str, Any]) -> None:
+    """Annual domain activations cannot identify a wedding year. See first_marriage/PROTOCOL.md."""
+    assessment["timing_assessment"] = {
+        "status": "WITHHELD",
+        "reason": "NO_VALIDATED_MARRIAGE_YEAR_FORECAST",
+        "calibrated": False,
+    }
+    messages = {
+        "en": "I can’t reliably predict a wedding year from this chart.",
+        "hi": "इस कुंडली से विवाह का वर्ष भरोसे से नहीं बताया जा सकता।",
+    }
+    if assessment["status"] == "LAGNA_UNSTABLE":
+        messages["en"] += " The rising sign also changes within the stated birth-time range."
+        messages["hi"] += " बताए गए जन्म समय की सीमा में लग्न भी बदलता है।"
+    else:
+        for lang in messages:
+            messages[lang] += " " + assessment["summary"][lang]
+    assessment["summary"] = messages
 
 
 def _contact(body: str, source: int, house: int) -> bool:
@@ -133,7 +153,7 @@ def assess_events(
         houses = plan["houses"]
         varga = plan["varga"]
         if stability.get("lagna") != 1.0:
-            result[intent] = {"status": "LAGNA_UNSTABLE", "domain": domain}
+            result[intent] = {"status": "LAGNA_UNSTABLE", "domain": domain, "intent": intent}
             continue
         groups = graph["bhavas"][houses[0]]["evidence_groups"]
         support = bool(groups["supporting"] or groups["protective"])
@@ -212,6 +232,7 @@ def assess_events(
                 facts.get("graha.mo.nakshatra"),
             ),
         }
+    _marriage_timing(result["marriage_timing"])
     return result
 
 

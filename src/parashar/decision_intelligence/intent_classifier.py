@@ -10,6 +10,16 @@ _R03_RESTRICTED_RE = re.compile(
     re.IGNORECASE,
 )
 
+_MARRIAGE = re.compile(
+    r"\b(?:marry|married|marriage|wedding|remarry|remarriage|shaadi|shadi|vivah)\b|विवाह|शादी"
+)
+_TIMING = re.compile(
+    r"\b(?:when|timing|windows?|age|dates?|soon|kab|20[0-9]{2})\b"
+    r"|\b(?:which|what|this|next|coming|best|likely) (?:year|month)\b"
+    r"|\b(?:year|month) (?:of|for) (?:my )?(?:marriage|wedding)\b"
+    r"|कब|समय|(?:किस|अगले|इस) (?:साल|वर्ष|महीने)|उम्र|तारीख"
+)
+
 _INTENT_RULES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
     (
         "career_change",
@@ -30,11 +40,6 @@ _INTENT_RULES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         "employment",
         "career",
         ("job", "salary", "office", "career", "नौकरी", "करियर"),
-    ),
-    (
-        "marriage_timing",
-        "relationships",
-        ("when will i marry", "when will i get married", "marriage timing", "विवाह कब", "शादी कब"),
     ),
     (
         "relationships",
@@ -89,6 +94,15 @@ def classify_intent(question: str) -> dict[str, Any]:
         if hits > best_hits:
             best_hits = hits
             intent, domain = it_name, dom
+
+    # A generic partnership keyword can otherwise outvote the explicit timing
+    # request, including in the two preset questions used by the app.
+    if (
+        _MARRIAGE.search(q_low)
+        and _TIMING.search(q_low)
+        and intent in ("relationships", "general_guidance", "family")
+    ):
+        intent, domain = "marriage_timing", "relationships"
 
     horizon_years = (
         10 if any(w in q_low for w in ("10 year", "long term", "decade", "१० साल")) else 2

@@ -127,7 +127,9 @@ def investigate_question(
         "opposing_evidence": opposing_ev,
         "varga_confirmation": {varga_key: varga_conf},
         "current_period": eg["dasha_judgement"] if stable else {"status": "UNSTABLE"},
-        "timing_windows": windows,
+        "timing_windows": []
+        if event.get("timing_assessment", {}).get("status") == "WITHHELD"
+        else windows,
         "alternative_interpretations": [
             f"Dasha tone is {eg['dasha_judgement']['overall_tone']}. Outcomes remain sensitive to effort and context.",
             f"{varga_key} evidence is {varga_conf['status']}.",
