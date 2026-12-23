@@ -456,6 +456,7 @@ def predict_comprehensive(
         "shadbala": sb,
         "kartari": kartari_map,
         "neecha_bhanga": nb_map,
+        "natal_bav": {pid: ak["bav"][pid][sign - 1] for pid, sign in psigns7.items()},
         "gajakesari": gk_status,
         "nodes": nodes,
         "period_interaction": period_inter,

@@ -78,53 +78,69 @@ TWENTY_EVENTS: tuple[tuple[str, str, str, str, tuple[str, ...], str], ...] = (
     ("relocation", "B", "Relocation", "स्थान परिवर्तन", ("property", "foreign_travel"), "D4"),
 )
 
-_CAUTION_EVENTS = frozenset(
-    {
-        "career_setbacks",
-        "financial_pressure",
-        "relationship_difficulties",
-        "family_responsibilities",
-    }
-)
+# The natal statements describe tendencies. Even when present they cannot
+# establish an occurrence during a specific period.
+_NATAL_EVENTS = {
+    "professional_recognition": {
+        "ethical_reputation_goodwill",
+        "principled_recognition",
+        "professional_credibility",
+        "applied_knowledge_reputation",
+    },
+    "financial_gain": {
+        "jupiter_wealth_support",
+        "fulfilment_of_long_range_gains",
+        "upachaya_gains_11th",
+        "jupiter_gain_expansion",
+        "wealth_to_gains_flow",
+        "career_yields_gains",
+    },
+    "financial_pressure": {"unplanned_financial_outflows", "gains_redirected_to_outflow"},
+    "relationship_difficulties": {"partnership_boundary_patience", "role_and_finance_clarity"},
+    "spiritual_development": {"contemplation_and_detachment", "ethical_conviction_mentorship"},
+}
 
 
 def evaluate_20_events(domain_judgements: dict[str, Any]) -> dict[str, Any]:
-    """Compute dedicated event-level states from 15-domain evidence graphs."""
+    """Separate event-specific period evidence from untimed natal context."""
     doms = domain_judgements.get("domains") or {}
     period = domain_judgements.get("active_period") or {}
     events: dict[str, dict[str, Any]] = {}
     for key, group, en_label, hi_label, src_domains, varga in TWENTY_EVENTS:
-        sup: list[str] = []
-        opp: list[str] = []
-        canc: list[str] = []
+        signals: dict[str, dict[str, Any]] = {}
+        natal: dict[str, dict[str, Any]] = {}
+        mitigations: dict[str, dict[str, Any]] = {}
         for dk in src_domains:
             d = doms.get(dk) or {}
-            sup.extend(d.get("supporting_evidence") or ())
-            opp.extend(d.get("opposing_evidence") or ())
-            canc.extend(d.get("cancellations") or ())
-        sup = list(dict.fromkeys(sup))
-        opp = list(dict.fromkeys(opp))
-        canc = list(dict.fromkeys(canc))
-
-        if key in _CAUTION_EVENTS:
-            if opp and sup:
-                state = "MIXED"
-            elif opp:
-                state = "CAUTIONARY"
-            else:
-                state = "INSUFFICIENT_EVIDENCE"
+            for row in d.get("evidence_graph", ()):
+                rid = row["rule_id"]
+                for outcome in row.get("outcomes", ()):
+                    if outcome["event"] in _NATAL_EVENTS.get(key, set()):
+                        natal[outcome["outcome_id"]] = outcome
+                if row["group"] != "dasha_phala_md_ad" or key not in row.get("event_keys", ()):
+                    continue
+                oid = f"{rid}:{key}"
+                signals[rid] = {
+                    "outcome_id": oid,
+                    "rule_id": rid,
+                    "direction": row["direction"],
+                    "source_type": row.get("source_type"),
+                    "source_verified": False,
+                    "trigger": row.get("evaluation_trace"),
+                }
+                for c in d.get("targeted_cancellations", ()):
+                    if c["original_rule_id"] == rid:
+                        mitigations[c["cancellation_id"]] = {**c, "affected_outcome": oid}
+        sup = [rid for rid, r in signals.items() if r["direction"] == "SUPPORT"]
+        opp = [rid for rid, r in signals.items() if r["direction"] == "CAUTION"]
+        if sup and opp:
+            state = "MIXED"
+        elif sup:
+            state = "SUPPORTED"
+        elif opp:
+            state = "CAUTIONARY"
         else:
-            if sup and opp:
-                state = "MIXED"
-            elif sup and canc:
-                state = "CONDITIONALLY_SUPPORTED"
-            elif sup:
-                state = "SUPPORTED"
-            elif opp:
-                state = "CAUTIONARY"
-            else:
-                state = "INSUFFICIENT_EVIDENCE"
-
+            state = "INSUFFICIENT_EVIDENCE"
         events[key] = {
             "event": key,
             "priority_group": group,
@@ -135,7 +151,11 @@ def evaluate_20_events(domain_judgements: dict[str, Any]) -> dict[str, Any]:
             "state": state,
             "supporting_evidence": sup,
             "opposing_evidence": opp,
-            "cancellations": canc,
+            "period_evidence": list(signals.values()),
+            "natal_context": list(natal.values()),
+            "evidence_scope": "MD_AD" if signals else "NO_EVENT_SPECIFIC_PERIOD_EVIDENCE",
+            "cancellations": list(dict.fromkeys(c["planet"] for c in mitigations.values())),
+            "targeted_cancellations": list(mitigations.values()),
             "affects_score": False,
         }
     return {"event_count": len(events), "events": events}

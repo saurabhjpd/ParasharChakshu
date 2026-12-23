@@ -228,6 +228,16 @@ def _period_reading_html(
             )
             + "</p>"
         )
+    elif reading.get("status") == "DERIVED_CLASSICAL":
+        lines.append(
+            "<p>"
+            + (
+                "सामान्य सिद्धान्तों से निकली व्याख्या।"
+                if hi
+                else "Interpretation derived from general principles."
+            )
+            + "</p>"
+        )
     elif reading["general_rules"]:
         lines.append("<p>" + escape(reading["general_rules"][0]["text"][lang]) + "</p>")
     return "".join(lines)

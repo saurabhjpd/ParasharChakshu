@@ -115,7 +115,7 @@ _NAISARGIKA_BALA = {
     "MA": 17.14,
     "SA": 8.57,
 }
-_REQUIRED_SHADBALA_RUPAS = {
+REQUIRED_SHADBALA_RUPAS = {
     "SU": 6.5,
     "MO": 6.0,
     "MA": 5.0,
@@ -612,7 +612,7 @@ def shadbala_summary(
 
         total_virupas = round(sthana + dig + kala + cheshta + naisargika + drik, 2)
         rupas = round(total_virupas / 60.0, 2)
-        req = _REQUIRED_SHADBALA_RUPAS[pid]
+        req = REQUIRED_SHADBALA_RUPAS[pid]
         # Ishta / Kashta Phala (BPHS Ch. 30): sqrt(Uchcha * Cheshta), sqrt of the complements
         ch_c = max(0.0, min(60.0, cheshta))
         ishta = round((max(0.0, uchcha) * ch_c) ** 0.5, 2)

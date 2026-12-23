@@ -67,7 +67,7 @@ def test_bphs_wave_condition_map_and_matrix_prose_separation():
     assert eval_bphs_wave_condition(
         {"condition": "Overview of Shanti and Upaya as reflective balance"},
         {"lagna.sign": 2},
-    ) == ("PROSE_ONLY", [])
+    ) == ("NOT_APPLICABLE", [])
     assert eval_bphs_wave_condition(
         {"condition": "mahadasha_rahu_18_years"},
         {"dasha.vimshottari.md": "RA"},

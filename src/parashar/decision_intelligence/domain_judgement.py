@@ -12,7 +12,7 @@ from typing import Any
 from parashar.astrocore.kundali import Kundali
 from parashar.astrocore.vargas import navamsa_sign
 from parashar.contracts.panchang import SIGN_LORD
-from parashar.decision_intelligence.dasha_phala import match_passages
+from parashar.decision_intelligence.dasha_phala import judgement_planets, match_passages
 from parashar.decision_intelligence.matrix import build_predictive_matrix
 
 FIFTEEN_DOMAINS: tuple[tuple[str, str, str, tuple[int, ...], tuple[str, ...], str], ...] = (
@@ -262,25 +262,26 @@ def evaluate_15_domains(
     """Compute evidence-graph judgement for all 15 life domains."""
     mat = matrix or build_predictive_matrix(k, pred, include_bphs_waves=True)
     md, ad, pd = mat["active_period"]["md"], mat["active_period"]["ad"], mat["active_period"]["pd"]
-    dasha_match = match_passages(md, ad, k.planets, pd=pd)
+    planets = judgement_planets(k, pred)
+    dasha_match = match_passages(md, ad, planets, pd=pd)
     matched_rows = [r for r in mat["rows"] if r["status"] == "MATCH"]
     unknown_rows = [r for r in mat["rows"] if r["status"] == "UNKNOWN"]
     remedy = _REMEDIES_BY_GRAHA.get(ad, _REMEDIES_BY_GRAHA["SA"])
 
     lagna_sign = int(k.lagna["sign"])
-    moon_p = next((x for x in k.planets if x.get("id") == "MO"), {})
-    md_p = next((x for x in k.planets if x.get("id") == md), {})
-    ad_p = next((x for x in k.planets if x.get("id") == ad), {})
+    moon_p = next((x for x in planets if x.get("id") == "MO"), {})
+    md_p = next((x for x in planets if x.get("id") == md), {})
+    ad_p = next((x for x in planets if x.get("id") == ad), {})
     moon_sign = int(moon_p["sign"]) if moon_p.get("sign") is not None else None
     md_sign = int(md_p["sign"]) if md_p.get("sign") is not None else None
     ad_sign = int(ad_p["sign"]) if ad_p.get("sign") is not None else None
-    pd_p = next((x for x in k.planets if x.get("id") == pd), {})
+    pd_p = next((x for x in planets if x.get("id") == pd), {})
     pd_sign = int(pd_p["sign"]) if pd_p.get("sign") is not None else None
 
     dasha_lords = {
-        "md": _lord_profile(md, k.planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
-        "ad": _lord_profile(ad, k.planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
-        "pd": _lord_profile(pd, k.planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
+        "md": _lord_profile(md, planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
+        "ad": _lord_profile(ad, planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
+        "pd": _lord_profile(pd, planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
         "axes": {
             "md_ad": _axis_label(_house_dist(md_sign, ad_sign)),
             "md_pd": _axis_label(_house_dist(md_sign, pd_sign)),
@@ -298,6 +299,8 @@ def evaluate_15_domains(
         aliases = {key}
         if key == "finance":
             aliases.add("wealth")
+        elif key == "foreign_travel":
+            aliases.add("travel")
         elif key == "public_status":
             aliases.add("reputation")
 
@@ -321,7 +324,7 @@ def evaluate_15_domains(
 
         lord_ids = list(dict.fromkeys(SIGN_LORD[((lagna_sign - 1 + h - 1) % 12)] for h in houses))
         lord_states = [
-            f"{lid}(H{next((p.get('house_whole') for p in k.planets if p.get('id') == lid), '?')})"
+            f"{lid}(H{next((p.get('house_whole') for p in planets if p.get('id') == lid), '?')})"
             for lid in lord_ids
         ]
         # Strict structured cancellation (V5): zero string matching on condition text.
@@ -335,13 +338,14 @@ def evaluate_15_domains(
             ref_pid = tr.get("reference_planet")
             if not ref_pid:
                 continue
-            rp = next((p for p in k.planets if p.get("id") == ref_pid), None)
+            rp = next((p for p in planets if p.get("id") == ref_pid), None)
             if rp and rp.get("dignity") == "DEBILITATED" and rp.get("neecha_bhanga") is True:
                 targeted_cancellations.append(
                     {
                         "cancellation_id": f"CANC-{r['rule_id']}-{ref_pid}",
                         "original_rule_id": r["rule_id"],
-                        "affected_outcome": key,
+                        "affected_domain": key,
+                        "remaining_causes": tr.get("remaining_causes", []),
                         "planet": ref_pid,
                         "affected_house": rp.get("house_whole"),
                         "original_condition": "DEBILITATED",
@@ -366,16 +370,21 @@ def evaluate_15_domains(
                 f"भाव {houses} (स्वामी {', '.join(lord_states)}; {varga} संदर्भ) में सहयोगी ({len(sup)}) "
                 f"और सतर्कता ({len(cau)}) दोनों प्रकार के सूत्र सक्रिय हैं। संतुलित निर्णय उचित रहेगा।"
             )
-        elif cau and cancellations:
+        elif (
+            cau
+            and cancellations
+            and set(cau)
+            == {c["original_rule_id"] for c in targeted_cancellations if not c["remaining_causes"]}
+        ):
             conflict_type = "CONDITIONAL_MITIGATION"
             conf = "CAUTIONARY_EVIDENCE"
             en = (
                 f"{label_en} ({md}/{ad}/{pd}): Cautionary clauses ({', '.join(cau[:3])}) apply to "
-                f"houses {houses}, partially moderated by cancellation/exchange on {', '.join(cancellations)}."
+                f"houses {houses}, partially moderated by Neecha Bhanga on {', '.join(cancellations)}."
             )
             hi = (
                 f"{label_hi} ({md}/{ad}/{pd}): भाव {houses} से जुड़े सतर्कता सूत्र सक्रिय हैं, "
-                f"जिन्हें {', '.join(cancellations)} की नीचभंग/परिवर्तन स्थिति आंशिक रूप से संतुलित करती है।"
+                f"जिन्हें {', '.join(cancellations)} की नीचभंग स्थिति आंशिक रूप से संतुलित करती है।"
             )
         elif sup:
             conflict_type = (
@@ -426,6 +435,10 @@ def evaluate_15_domains(
                 "group": r["group"],
                 "direction": r["direction"],
                 "conditions": r.get("conditions", []),
+                "event_keys": r.get("event_keys", []),
+                "outcomes": [o for o in r.get("outcomes", ()) if o["domain"] in aliases],
+                "source_type": r.get("source_type"),
+                "evaluation_trace": r.get("evaluation_trace"),
             }
             for r in (sup_rows + cau_rows)
         ]

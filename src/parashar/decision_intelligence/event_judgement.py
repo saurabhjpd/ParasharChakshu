@@ -25,6 +25,17 @@ EVENT_DOMAINS = {
 }
 
 
+# Broad topics remain available as context, but a specific event requires
+# a corresponding event clause in the active passage.
+_EVENT_KEYS = {
+    "promotion": "promotion",
+    "employment": "employment",
+    "career_change": "job_change",
+    "marriage_timing": "marriage_opportunity",
+    "property": "property_acquisition",
+    "travel": "foreign_travel",
+}
+
 _TOPICS = {
     "career_change": ("a career change", "करियर परिवर्तन"),
     "employment": ("employment", "नौकरी"),
@@ -208,7 +219,21 @@ def assess_events(
         ]
         period = pred.get("dasha_reading", {})
         topic = intent if intent in ("property", "travel") else domain
-        links = period.get("by_topic", {}).get(topic, {})
+        passages = [
+            g
+            for g in period.get("groups", ())
+            if g["status"] == "MATCH"
+            and (
+                _EVENT_KEYS[intent] in g.get("event_keys", ())
+                if intent in _EVENT_KEYS
+                else topic in g["topics"]
+            )
+        ]
+        links = (
+            {d: [g["id"] for g in passages if g["direction"] == d] for d in ("SUPPORT", "CAUTION")}
+            if passages
+            else {}
+        )
         summary = _event_summary(intent, houses[0], natal, conflicts)
         if links:
             if links["SUPPORT"] and links["CAUTION"]:
@@ -216,11 +241,7 @@ def assess_events(
             elif (links["CAUTION"] and support) or (links["SUPPORT"] and opposition):
                 conflicts.append("DASHA_VS_NATAL")
             for lang in ("en", "hi"):
-                readings = [
-                    g["reading"][lang]
-                    for g in period["groups"]
-                    if g["status"] == "MATCH" and topic in g["topics"]
-                ]
+                readings = [g["reading"][lang] for g in passages]
                 intro = "Traditional period reading." if lang == "en" else "पारम्परिक दशा विचार।"
                 summary[lang] = " ".join([intro, *readings, summary[lang]])
         result[intent] = {

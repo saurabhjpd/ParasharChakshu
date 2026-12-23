@@ -623,8 +623,9 @@ def evaluate_bphs_wave_trace(
                 reason="Lagna lord unavailable.",
                 keys=["planets.dignity"],
             )
-        hit = bool(lp.get("combust") or lp.get("dignity") == "DEBILITATED") and not lp.get(
-            "neecha_bhanga"
+        hit = bool(
+            lp.get("combust")
+            or (lp.get("dignity") == "DEBILITATED" and not lp.get("neecha_bhanga"))
         )
         return _res(
             "MATCH" if hit else "NO_MATCH",

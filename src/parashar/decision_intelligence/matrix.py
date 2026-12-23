@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from parashar.astrocore.kundali import Kundali
-from parashar.decision_intelligence.dasha_phala import match_passages
+from parashar.decision_intelligence.dasha_phala import judgement_planets, match_passages
 from parashar.knowledge.bphs_condition_map import (
     classify_bphs_rule,
     evaluate_bphs_wave_trace,
@@ -101,6 +101,19 @@ def _eval_condition_node(node: Any, facts: dict[str, Any]) -> tuple[bool | None,
     return None, [str(key)]
 
 
+def _period_trace(group: dict[str, Any], lord: str) -> dict[str, Any]:
+    """Preserve each independent trigger for an alternative-clause reading."""
+    hits = [c["key"] for c in group["conditions"] if c["matched"] is True]
+    return {
+        "reference_planet": lord,
+        "matched_keys": hits,
+        "adverse_condition": "DEBILITATED"
+        if group["direction"] == "CAUTION" and "debilitated" in hits
+        else None,
+        "remaining_causes": [k for k in hits if k != "debilitated"],
+    }
+
+
 def build_predictive_matrix(
     k: Kundali,
     pred: dict[str, Any],
@@ -110,7 +123,8 @@ def build_predictive_matrix(
     """Build the complete Predictive Matching Matrix for the active chart & instant."""
     md, ad, pd = pred["dasha_convergence"]["vimshottari"]
     facts: dict[str, Any] = dict(pred.get("normalized_facts") or {})
-    dasha_match = match_passages(md, ad, k.planets, pd=pd)
+    planets = judgement_planets(k, pred)
+    dasha_match = match_passages(md, ad, planets, pd=pd)
 
     rows: list[dict[str, Any]] = []
 
@@ -120,6 +134,8 @@ def build_predictive_matrix(
             {
                 "rule_id": g["id"],
                 "group": "dasha_phala_md_ad",
+                "event_keys": g["event_keys"],
+                "evaluation_trace": _period_trace(g, ad),
                 "source_type": g.get("source_type", "BOOK_PASSAGE_UNVERIFIED"),
                 "verification": "UNVERIFIED",
                 "affects_score": False,
@@ -139,6 +155,7 @@ def build_predictive_matrix(
             {
                 "rule_id": g["id"],
                 "group": "dasha_phala_pd",
+                "evaluation_trace": _period_trace(g, pd),
                 "source_type": g.get("source_type", "DERIVED_CLASSICAL"),
                 "verification": "UNVERIFIED",
                 "affects_score": False,
@@ -205,7 +222,7 @@ def build_predictive_matrix(
                     "reason": "Declarative condition tree.",
                 }
             else:
-                trace = evaluate_bphs_wave_trace(w, wave_facts, k.planets)
+                trace = evaluate_bphs_wave_trace(w, wave_facts, planets)
                 status = str(trace["result"])
                 keys = list(trace["matched_keys"] or ())
             rows.append(

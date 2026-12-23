@@ -104,7 +104,15 @@ def test_sixth_house_preserves_both_directions_and_unknowns():
     ]
     assert {
         c["key"] for g in result["groups"] for c in g["conditions"] if c["matched"] is None
-    } == {"node_exalted", "node_debilitated", "yogakaraka"}
+    } == {
+        "node_exalted",
+        "node_debilitated",
+        "yogakaraka",
+        "benefic_join",
+        "malefic_join",
+        "benefic_aspect",
+        "malefic_aspect",
+    }
     other = match_passages("RA", "RA", [dict(rahu, house_whole=7)])
     assert other["balance"] == "INSUFFICIENT"
     assert not any(g["reading"] for g in other["groups"])
@@ -155,11 +163,15 @@ def test_prediction_and_pdf_share_reading(client):
     assert reading["affects_score"] is False and reading["source"]["review"] == "UNVERIFIED"
     pred = client.post("/v1/kundali/predict", json=BIRTH, params={"as_of_utc": when}).json()
     assert pred["dasha_reading"] == reading
-    assert pred["event_judgements"]["promotion"]["dasha_evidence"] == reading["by_topic"]["career"]
+    assert reading["by_topic"]["career"]["CAUTION"] == ["JDF-RA-JU-02"]
+    assert pred["event_judgements"]["promotion"]["dasha_evidence"] == {}
     for lang in ("en", "hi"):
         html = _period_reading_html(reading, lang, ZoneInfo("Asia/Kolkata"), False)
         assert reading["summary"][lang] in html
         assert any(g["reading"][lang] in html for g in reading["groups"] if g["reading"])
     other = read(client, "2018-06-19T00:00:00Z")
-    assert other["status"] == "GENERAL_ONLY" and other["general_rules"] and not other["groups"]
+    assert other["status"] == "DERIVED_CLASSICAL" and other["groups"]
+    assert all(g["source_type"] == "DERIVED_CLASSICAL" for g in other["groups"])
+    html = _period_reading_html(other, "en", ZoneInfo("Asia/Kolkata"), False)
+    assert "derived from general principles" in html and "Jyotish Dasha-Phal" not in html
     assert other["source"] is None

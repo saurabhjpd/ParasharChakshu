@@ -13,6 +13,7 @@ from parashar.astrocore.evidence import (
 )
 from parashar.astrocore.kundali import Kundali
 from parashar.astrocore.markers import DEBILITATED, EXALTED
+from parashar.astrocore.strength import REQUIRED_SHADBALA_RUPAS
 from parashar.astrocore.vargas import navamsa_sign
 from parashar.contracts.dignity import NATURAL_ENEMIES, OWN_SIGNS
 from parashar.contracts.panchang import SIGN_LORD
@@ -188,7 +189,9 @@ def _checks(
         "shadbala_strong": (
             "Shadbala above required strength",
             "षड्बल पर्याप्त",
-            (float(p["shadbala_rupas"]) >= 5.0) if p.get("shadbala_rupas") is not None else None,
+            float(p["shadbala_rupas"]) >= REQUIRED_SHADBALA_RUPAS[ad]
+            if p.get("shadbala_rupas") is not None and ad in REQUIRED_SHADBALA_RUPAS
+            else None,
             p.get("shadbala_rupas"),
         ),
         "ashtakavarga_strong": (
@@ -330,6 +333,7 @@ def _evaluate_passage_list(
         evidence.append(
             {
                 "id": rule.id,
+                "event_keys": list(rule.event_keys),
                 "logic": "ANY",
                 "source_type": getattr(rule, "source_type", "BOOK_PASSAGE_UNVERIFIED"),
                 "conditions": conditions,
@@ -348,6 +352,27 @@ def _evaluate_passage_list(
     signs = {r["direction"] for r in evidence if r["status"] == "MATCH"}
     balance = "MIXED" if len(signs) > 1 else next(iter(signs), "INSUFFICIENT")
     return evidence, topics, conflicts, balance
+
+
+def judgement_planets(k: Kundali, pred: dict[str, Any]) -> list[dict[str, Any]]:
+    """Join calculated natal facts without mutating the shared Kundali."""
+    planets = []
+    asc = int(k.lagna["sign"])
+    for raw in k.planets:
+        p = dict(raw)
+        pid = p["id"]
+        if pid in SIGN_LORD:
+            p["lordships"] = [h for h in range(1, 13) if SIGN_LORD[(asc + h - 2) % 12] == pid]
+        nb = pred.get("neecha_bhanga", {}).get(pid, {})
+        if "has_neecha_bhanga" in nb:
+            p["neecha_bhanga"] = nb["has_neecha_bhanga"]
+        strength = pred.get("shadbala", {}).get(pid, {})
+        if "rupas" in strength:
+            p["shadbala_rupas"] = strength["rupas"]
+        if pid in pred.get("natal_bav", {}):
+            p["bav"] = pred["natal_bav"][pid]
+        planets.append(p)
+    return planets
 
 
 def match_passages(
@@ -404,18 +429,26 @@ def dasha_reading(k: Kundali, pred: dict[str, Any], stability: dict[str, Any]) -
     pair_ok = precise or stable.get("ad") == 1
     pd_ok = precise or stable.get("pd") == 1
     enabled = pair_ok and stability.get("lagna") == 1
-    covered = (md, ad) in PASSAGES
+    groups = PASSAGES.get((md, ad), ())
+    covered = bool(groups)
+    direct = any(g.source_type == "BOOK_PASSAGE_UNVERIFIED" for g in groups)
     result: dict[str, Any] = {
         "md": md,
         "ad": ad,
         "pd": pd,
         "periods": periods,
         "pd_stable": pd_ok,
-        "source": SOURCE if covered else None,
+        "source": SOURCE if direct else None,
         "scope": "MD_AD",
         "affects_score": False,
         "reference_id": ref["id"] if ref else None,
-        "status": "UNSTABLE" if not enabled else "PARTIAL_SOURCE" if covered else "GENERAL_ONLY",
+        "status": "UNSTABLE"
+        if not enabled
+        else "PARTIAL_SOURCE"
+        if direct
+        else "DERIVED_CLASSICAL"
+        if covered
+        else "GENERAL_ONLY",
         "general_rules": [],
         "groups": [],
         "balance": "INSUFFICIENT",
@@ -431,7 +464,7 @@ def dasha_reading(k: Kundali, pred: dict[str, Any], stability: dict[str, Any]) -
         result["general_rules"] = [
             {"id": s.rule_id, "text": s.text, "facts": s.facts} for s in ev.statements
         ]
-        result.update(match_passages(md, ad, k.planets, pd=pd if pd_ok else None))
+        result.update(match_passages(md, ad, judgement_planets(k, pred), pd=pd if pd_ok else None))
     actor = next(p for p in k.planets if p["id"] == ad)
     result["placement"] = {
         "sign": actor["sign"],

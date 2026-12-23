@@ -27,6 +27,7 @@ class Passage:
     en: str
     hi: str
     source_type: str = "BOOK_PASSAGE_UNVERIFIED"
+    event_keys: tuple[str, ...] = ()
 
 
 _PLANET_META: dict[str, dict[str, Any]] = {
@@ -215,6 +216,7 @@ PASSAGES = {
             ("career", "wealth", "reputation"),
             "The passage associates this sign with recognition, responsibility and possible business gains.",
             "इस राशि में राहु को मान-सम्मान, अधिकार और व्यापार में लाभ की संभावना से जोड़ा गया है।",
+            event_keys=("professional_recognition", "financial_gain"),
         ),
         Passage(
             "JDF-RA-RA-02",
@@ -223,6 +225,7 @@ PASSAGES = {
             ("career", "wealth", "family"),
             "Initiative may help with competition, work and family responsibilities.",
             "अपने प्रयासों से प्रतिस्पर्धा, कामकाज और पारिवारिक दायित्वों में प्रगति के संकेत हैं।",
+            event_keys=("financial_gain",),
         ),
         Passage(
             "JDF-RA-RA-03",
@@ -231,6 +234,7 @@ PASSAGES = {
             ("career", "wealth", "reputation", "relationships"),
             "The text links this placement with professional recognition, improved resources and partnership support.",
             "यह स्थिति कार्य में प्रतिष्ठा, संसाधनों में वृद्धि और जीवनसाथी के सहयोग से जुड़ी है।",
+            event_keys=("promotion", "professional_recognition", "financial_gain"),
         ),
         Passage(
             "JDF-RA-RA-04",
@@ -239,6 +243,7 @@ PASSAGES = {
             ("family", "reputation", "property"),
             "The passage cautions about household security, trust and reputation.",
             "घर की सुरक्षा, आपसी विश्वास और प्रतिष्ठा को लेकर सतर्कता का संकेत है।",
+            event_keys=("professional_recognition",),
         ),
         Passage(
             "JDF-RA-RA-05",
@@ -247,6 +252,7 @@ PASSAGES = {
             ("career", "wealth", "family"),
             "Work disruptions, business setbacks or tension with relatives may complicate progress.",
             "नौकरी में बदलाव, व्यापार में बाधा या परिजनों से मतभेद प्रगति को कठिन बना सकते हैं।",
+            event_keys=("career_setbacks", "job_change"),
         ),
         Passage(
             "JDF-RA-RA-06",
@@ -255,6 +261,7 @@ PASSAGES = {
             ("wealth",),
             "The text advises caution about depletion of savings.",
             "संचित धन में कमी की आशंका को देखते हुए खर्च में सावधानी का संकेत है।",
+            event_keys=("financial_pressure",),
         ),
     ),
     ("RA", "JU"): (
@@ -262,9 +269,17 @@ PASSAGES = {
             "JDF-RA-JU-01",
             ("own", "exalted", "kendra", "trikona", "own_d9", "exalted_d9", "moolatrikona"),
             "SUPPORT",
-            ("career", "wealth", "reputation", "family", "travel", "property"),
-            "The passage links Jupiter’s placement with advancement at work, recognition and a chance to rebuild savings. It also mentions family support, vehicles and travel.",
-            "गुरु की इस स्थिति को पदवृद्धि, प्रतिष्ठा और बचत में सुधार से जोड़ा गया है। परिवार का सहयोग, वाहन और यात्रा भी उल्लिखित हैं।",
+            ("career", "wealth", "reputation", "family", "travel", "property", "spiritual_growth"),
+            "The passage links Jupiter’s placement with advancement at work, recognition and a chance to rebuild savings. It also mentions family support, vehicles, foreign travel and spiritual practice.",
+            "गुरु की इस स्थिति को पदवृद्धि, प्रतिष्ठा और बचत में सुधार से जोड़ा गया है। परिवार का सहयोग, वाहन, विदेश यात्रा और पूजा-पाठ भी उल्लिखित हैं।",
+            event_keys=(
+                "promotion",
+                "professional_recognition",
+                "financial_gain",
+                "vehicle_acquisition",
+                "foreign_travel",
+                "spiritual_development",
+            ),
         ),
         Passage(
             "JDF-RA-JU-02",
@@ -273,6 +288,7 @@ PASSAGES = {
             ("career", "wealth", "reputation"),
             "Opposition at work, financial pressure and setbacks to recognition may qualify the reading.",
             "कामकाज में विरोध, धन पर दबाव और सम्मान में बाधा की आशंका भी ध्यान में रखें।",
+            event_keys=("career_setbacks", "financial_pressure", "professional_recognition"),
         ),
     ),
 }

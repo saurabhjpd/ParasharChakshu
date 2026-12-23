@@ -39,7 +39,11 @@ def test_v5_outcomes_events_and_strict_cancellation() -> None:
     dj = evaluate_15_domains(k, pred, matrix=mat)
     ev = evaluate_20_events(dj)
     assert ev["event_count"] == 20
-    assert sum(1 for e in ev["events"].values() if e["state"] != "INSUFFICIENT_EVIDENCE") >= 15
+    active = {name: e for name, e in ev["events"].items() if e["state"] != "INSUFFICIENT_EVIDENCE"}
+    assert set(active) == {"financial_pressure", "career_setbacks", "professional_recognition"}
+    assert all(e["opposing_evidence"] == ["JDF-RA-JU-02"] for e in active.values())
+    assert dj["dasha_lords"]["ad"]["lordships"] == [6, 9]
+    assert ev["events"]["debt_repayment"]["state"] == "INSUFFICIENT_EVIDENCE"
     # Strict cancellation: zero ungrounded string-matched cancellations
     for d in dj["domains"].values():
         assert all(c["original_condition"] == "DEBILITATED" for c in d["targeted_cancellations"])

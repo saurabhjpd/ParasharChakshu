@@ -2306,6 +2306,7 @@ function dashaReadingHtml(r) {
     <p>${esc(r.summary[LANG])}</p>${blocks}
     ${rows ? `<details><summary>${T("Check every condition","सभी शर्तों का मिलान")}</summary>
     <div class="table-wrap"><table><thead><tr><th>${T("Condition","शर्त")}</th><th>${T("Value","मान")}</th><th>${T("Match","मिलान")}</th><th>${T("Group","समूह")}</th></tr></thead><tbody>${rows}</tbody></table></div></details>` : ""}
+    ${r.status === "DERIVED_CLASSICAL" ? `<small>${T("Interpretation derived from general principles.","सामान्य सिद्धान्तों से निकली व्याख्या।")}</small>` : ""}
     ${r.source ? `<small>${esc(r.source.title)} · ${T("Unverified excerpt for MD and AD only","असत्यापित अंश, केवल महादशा और अन्तर्दशा के लिए")}</small>` : ""}
     ${rules ? `<details><summary>${T("General timing rules","सामान्य दशा नियम")}</summary>${rules}</details>` : ""}
     <p class="muted">${T("Traditional interpretation. No change to numerical scores.","पारम्परिक व्याख्या। इससे अंकों में बदलाव नहीं होता।")}</p>
