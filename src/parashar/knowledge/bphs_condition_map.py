@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from parashar.contracts.panchang import SIGN_LORD
+from parashar.knowledge.bphs_outcomes import BPHS_EXPLICIT_OUTCOMES
 
 _PLANET_NAME_TO_ID = {
     "sun": "SU",
@@ -168,56 +169,35 @@ def classify_bphs_rule(rule: dict[str, Any]) -> dict[str, Any]:
     else:
         rule_class = "REFERENCE_ONLY"
 
-    # Canonical 15-domain mapping (never map calculation/definition/remedial rules into life domains)
-    if rule_class in ("CALCULATION", "DEFINITION", "REMEDIAL", "EXCEPTION", "REFERENCE_ONLY"):
-        mapped_domains: tuple[str, ...] = ()
-    elif raw_dom in _RAW_DOMAIN_TO_15:
-        mapped_domains = _RAW_DOMAIN_TO_15[raw_dom]
-    elif raw_dom in ("bhava", "bhavesh") and ch in _BHAVA_CHAPTER_TO_DOMAINS:
-        mapped_domains = _BHAVA_CHAPTER_TO_DOMAINS[ch]
-    else:
-        mapped_domains = ()
-
-    # Honest direction: only assign SUPPORT/CAUTION when unambiguously indicated by explicit condition
-    explicit_dir = str(rule.get("polarity") or rule.get("direction") or "").strip().upper()
-    if explicit_dir in ("SUPPORT", "CAUTION", "MIXED"):
-        direction = explicit_dir
-    elif rule_class in (
-        "CALCULATION",
-        "DEFINITION",
-        "REMEDIAL",
-        "EXCEPTION",
-        "REFERENCE_ONLY",
-        "TIMING",
-    ):
-        direction = "NEUTRAL"
-    elif any(
-        k in cl
-        for k in ("_in_dusthana", "_in_twelfth_house", "combust_or_debilitated", "malefics_in_")
-    ):
-        direction = "CAUTION"
-    elif any(
-        k in cl
-        for k in (
-            "_lord_strong",
-            "_lord_well_placed",
-            "benefic_occupying",
-            "benefics_in_",
-            "well_dignified",
+    rid = str(rule.get("id") or "").strip()
+    explicit_outcomes = BPHS_EXPLICIT_OUTCOMES.get(rid, ())
+    if explicit_outcomes:
+        mapped_domains: tuple[str, ...] = tuple(
+            dict.fromkeys(o["domain"] for o in explicit_outcomes)
         )
-    ):
-        direction = "SUPPORT"
+        dirs = {
+            o["direction"] for o in explicit_outcomes if o["direction"] in ("SUPPORT", "CAUTION")
+        }
+        direction = "MIXED" if len(dirs) > 1 else next(iter(dirs), "NEUTRAL")
     else:
-        direction = "NEUTRAL"
+        if rule_class in ("CALCULATION", "DEFINITION", "REMEDIAL", "EXCEPTION", "REFERENCE_ONLY"):
+            mapped_domains = ()
+        elif raw_dom in _RAW_DOMAIN_TO_15:
+            mapped_domains = _RAW_DOMAIN_TO_15[raw_dom]
+        elif raw_dom in ("bhava", "bhavesh") and ch in _BHAVA_CHAPTER_TO_DOMAINS:
+            mapped_domains = _BHAVA_CHAPTER_TO_DOMAINS[ch]
+        else:
+            mapped_domains = ()
+        explicit_dir = str(rule.get("polarity") or rule.get("direction") or "").strip().upper()
+        direction = explicit_dir if explicit_dir in ("SUPPORT", "CAUTION", "MIXED") else "NEUTRAL"
 
     return {
         "rule_class": rule_class,
         "mapped_domains": mapped_domains,
         "direction": direction,
-        "descriptive_eligible": rule_class
-        in ("PREDICTIVE_OUTCOME", "CONDITION", "CANCELLATION", "MODIFIER")
-        and bool(mapped_domains)
-        and direction in ("SUPPORT", "CAUTION"),
+        "outcomes": list(explicit_outcomes),
+        "descriptive_eligible": bool(explicit_outcomes)
+        and direction in ("SUPPORT", "CAUTION", "MIXED"),
         "scoring_eligible": False,  # 0/819 SME+verse verified
     }
 
@@ -589,6 +569,38 @@ def evaluate_bphs_wave_trace(
                 reason=f"Malefics in H{h_num}: {hits or 'none'}.",
                 keys=["planets.house_whole"],
             )
+
+    if c == "jupiter_or_ketu_in_twelfth_house":
+        if lagna_sign is None or not planets:
+            return _res(
+                "UNKNOWN",
+                house=12,
+                missing=["lagna.sign", "planets.house_whole"],
+                reason="Lagna or planet positions unavailable.",
+                keys=["lagna.sign", "planets.house_whole"],
+            )
+        h12_sign = ((int(lagna_sign) - 1 + 11) % 12) + 1
+        hits = [
+            p["id"]
+            for p in planets
+            if p.get("id") in ("JU", "KE")
+            and (
+                int(p.get("house_whole") or 0) == 12
+                or (
+                    p.get("id") == "JU"
+                    and p.get("sign") is not None
+                    and _aspects_sign("JU", int(p["sign"]), h12_sign)
+                )
+            )
+        ]
+        return _res(
+            "MATCH" if hits else "NO_MATCH",
+            actual=hits,
+            op="IN_OR_ASPECT",
+            house=12,
+            reason=f"Jupiter/Ketu influencing H12: {hits or 'none'}.",
+            keys=["lagna.sign", "planets.house_whole"],
+        )
 
     if c == "lagna_lord_combust_or_debilitated_without_cancellation":
         if lagna_sign is None or not planets:

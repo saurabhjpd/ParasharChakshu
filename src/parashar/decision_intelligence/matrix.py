@@ -221,6 +221,7 @@ def build_predictive_matrix(
                     "direction": meta["direction"],
                     "raw_domain": w.get("domain") or "general",
                     "domains": list(meta["mapped_domains"] or ()) or [w.get("domain") or "general"],
+                    "outcomes": meta.get("outcomes", []),
                     "conditions": keys,
                     "evaluation_trace": trace,
                     "en": w.get("en", ""),

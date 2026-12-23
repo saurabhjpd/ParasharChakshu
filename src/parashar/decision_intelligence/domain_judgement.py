@@ -265,7 +265,6 @@ def evaluate_15_domains(
     dasha_match = match_passages(md, ad, k.planets, pd=pd)
     matched_rows = [r for r in mat["rows"] if r["status"] == "MATCH"]
     unknown_rows = [r for r in mat["rows"] if r["status"] == "UNKNOWN"]
-    cancellations = [p["id"] for p in k.planets if p.get("neecha_bhanga") or p.get("parivartana")]
     remedy = _REMEDIES_BY_GRAHA.get(ad, _REMEDIES_BY_GRAHA["SA"])
 
     lagna_sign = int(k.lagna["sign"])
@@ -325,6 +324,20 @@ def evaluate_15_domains(
             f"{lid}(H{next((p.get('house_whole') for p in k.planets if p.get('id') == lid), '?')})"
             for lid in lord_ids
         ]
+        relevant_pids = set(lord_ids) | set(karakas) | {md, ad, pd}
+        targeted_cancellations = [
+            {
+                "planet": p["id"],
+                "affected_house": p.get("house_whole"),
+                "affected_outcome": key,
+                "cancellation_type": "NEECHA_BHANGA",
+                "scope": "PARTIAL_MITIGATION",
+                "source_verified": False,
+            }
+            for p in k.planets
+            if p.get("id") in relevant_pids and p.get("neecha_bhanga") is True
+        ]
+        cancellations = [c["planet"] for c in targeted_cancellations]
 
         if sup and cau:
             conflict_type = "SAME_DOMAIN_CONFLICT"
@@ -416,6 +429,7 @@ def evaluate_15_domains(
             "supporting_evidence": sup,
             "opposing_evidence": cau,
             "cancellations": cancellations,
+            "targeted_cancellations": targeted_cancellations,
             "unknown_factors": unk,
             "evidence_graph": evidence_graph,
             "reading": {"en": en, "hi": hi},
