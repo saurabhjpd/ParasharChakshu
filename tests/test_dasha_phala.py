@@ -22,8 +22,10 @@ def test_pair_coverage(client):
     data = client.get("/v1/knowledge/dasha-coverage").json()
     assert data == coverage()
     assert len({(r["md"], r["ad"]) for r in data["pairs"]}) == 81
-    assert data["with_reference"] == 81 and data["with_conditions"] == 2
-    assert sum(len(r["passage_ids"]) for r in data["pairs"]) == 8
+    assert data["with_reference"] == 81 and data["with_conditions"] == 81
+    assert data["with_book_passages"] == 2 and data["with_derived_classical"] == 79
+    assert data["pd_combinations"] == 729
+    assert sum(len(r["passage_ids"]) for r in data["pairs"]) == 8 + 79 * 4
 
 
 def test_jupiter_combined_triggers_count_once():
@@ -49,7 +51,47 @@ def test_jupiter_combined_triggers_count_once():
         "exalted_d9",
     }
     assert match_passages("RA", "JU", [dict(ju, retrograde=False)])["balance"] == "SUPPORT"
-    assert not match_passages("JU", "RA", [ju])["groups"]
+    derived_ju_ra = match_passages("JU", "RA", [dict(id="RA", sign=2, house_whole=11)])
+    assert (
+        derived_ju_ra["groups"] and derived_ju_ra["groups"][0]["source_type"] == "DERIVED_CLASSICAL"
+    )
+
+
+def test_all_nine_planets_and_729_pd_paths():
+    planets = [
+        dict(id=pid, sign=((i * 2) % 12) + 1, house_whole=((i * 2) % 12) + 1, longitude=i * 30.0)
+        for i, pid in enumerate(("SU", "MO", "MA", "ME", "JU", "VE", "SA", "RA", "KE"))
+    ]
+    for md in ("SU", "MO", "MA", "ME", "JU", "VE", "SA", "RA", "KE"):
+        for ad in ("SU", "MO", "MA", "ME", "JU", "VE", "SA", "RA", "KE"):
+            res = match_passages(md, ad, planets, pd="VE")
+            assert res["groups"]
+            assert res["pratyantar"]["pd"] == "VE" and len(res["pratyantar"]["groups"]) == 2
+
+
+def test_predictive_dashboard_and_matrix_endpoints(client):
+    dash = client.get("/v1/knowledge/predictive-dashboard").json()
+    assert dash["compiled_kb"]["total_rules"] == 8082
+    assert dash["dasha_coverage"]["md_ad_with_conditions"] == 81
+    assert dash["verification"]["sme_approved_scoring_rules"] == 0
+
+    mat = client.post(
+        "/v1/kundali/predictive-matrix",
+        params={"as_of_utc": "2015-11-03T10:55:11Z"},
+        json=BIRTH,
+    )
+    assert mat.status_code == 200, mat.text
+    body = mat.json()
+    assert body["matrix"]["summary"]["total_evaluated"] > 800
+    assert body["domain_judgements"]["domain_count"] == 15
+
+    csv_resp = client.post(
+        "/v1/kundali/predictive-matrix",
+        params={"as_of_utc": "2015-11-03T10:55:11Z", "format": "csv"},
+        json=BIRTH,
+    )
+    assert csv_resp.status_code == 200
+    assert "rule_id,group,source_type" in csv_resp.text
 
 
 def test_sixth_house_preserves_both_directions_and_unknowns():

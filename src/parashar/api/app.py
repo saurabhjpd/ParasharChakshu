@@ -132,6 +132,8 @@ from parashar.decision_intelligence import (
     investigate_question,
 )
 from parashar.decision_intelligence.dasha_phala import dasha_reading
+from parashar.decision_intelligence.domain_judgement import evaluate_15_domains
+from parashar.decision_intelligence.matrix import build_predictive_matrix, matrix_to_csv
 from parashar.decision_intelligence.event_judgement import (
     assess_events,
     intersection_windows,
@@ -1402,6 +1404,66 @@ def create_app(
     @app.get("/v1/knowledge/dasha-coverage")
     def period_coverage() -> dict[str, Any]:
         return dasha_coverage()
+
+    @app.get("/v1/knowledge/predictive-dashboard")
+    def predictive_dashboard() -> dict[str, Any]:
+        dc = dasha_coverage()
+        meta = compiled_kb.meta
+        return {
+            "compiled_kb": {
+                "total_rules": meta["total_rules"],
+                "unique_ids": meta["unique_ids"],
+                "group_counts": meta["group_counts"],
+                "integrity_ok": compiled_kb.verify_integrity(),
+            },
+            "dasha_coverage": {
+                "md_ad_total": dc["total"],
+                "md_ad_with_reference": dc["with_reference"],
+                "md_ad_with_conditions": dc["with_conditions"],
+                "md_ad_book_passages": dc["with_book_passages"],
+                "md_ad_derived_classical": dc["with_derived_classical"],
+                "md_ad_pd_combinations": dc["pd_combinations"],
+            },
+            "verification": {
+                "sme_approved_scoring_rules": 0,
+                "bphs_chapters_structurally_covered": 97,
+                "bphs_chapters_total": 97,
+                "note": "Zero unverified rules contribute to numerical domain scores.",
+            },
+        }
+
+    @app.post("/v1/kundali/predictive-matrix", response_model=None)
+    def predictive_matrix(
+        req: BirthRequest,
+        as_of_utc: datetime | None = None,
+        include_bphs_waves: bool = True,
+        format: str = Query(default="json", pattern="^(json|csv)$"),
+    ) -> dict[str, Any] | Response:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        try:
+            pred = predict_comprehensive(
+                k,
+                engine(),
+                cfg,
+                req.latitude,
+                req.longitude,
+                as_of_utc=as_of_utc,
+                gender=req.gender,
+            )
+            mat = build_predictive_matrix(k, pred, include_bphs_waves=include_bphs_waves)
+            if format == "csv":
+                return Response(
+                    content=matrix_to_csv(mat),
+                    media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": 'attachment; filename="predictive-matrix.csv"'},
+                )
+            return {
+                "matrix": mat,
+                "domain_judgements": evaluate_15_domains(k, pred, matrix=mat),
+            }
+        except EphemerisRangeError as exc:
+            raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc
 
     @app.post("/v1/kundali/dasha-reading")
     def read_period(

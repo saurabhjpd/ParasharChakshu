@@ -18,90 +18,312 @@ from parashar.contracts.dignity import NATURAL_ENEMIES, OWN_SIGNS
 from parashar.contracts.panchang import SIGN_LORD
 from parashar.contracts.zodiac import PLANETS, SIGNS
 from parashar.knowledge.corpus import DEFAULT_REGISTRY, SCHOOL_PRECEDENCE, load_timing_corpus
-from parashar.knowledge.dasha_phala import PASSAGES, SOURCE, pair_index
+from parashar.knowledge.dasha_phala import (
+    PASSAGES,
+    SOURCE,
+    pair_index,
+    pratyantar_passages,
+)
 from parashar.knowledge.engine import Fact, evaluate
 
 Check = tuple[str, str, bool | None, Any]
 
 
-def _checks(ad: str, planets: list[dict[str, Any]]) -> dict[str, Check]:
-    p = next(x for x in planets if x["id"] == ad)
-    sign, house = int(p["sign"]), int(p["house_whole"])
-    if ad == "JU":
-        d9 = navamsa_sign(float(p["longitude"]))
-        lord = SIGN_LORD[sign - 1]
-        return {
-            "own": ("Own sign", "स्वराशि", sign in OWN_SIGNS[ad], sign),
-            "exalted": ("Exalted", "उच्च राशि", sign == EXALTED[ad], sign),
-            "kendra": ("Angular house", "केन्द्र", house in (1, 4, 7, 10), house),
-            "trikona": ("Trine", "त्रिकोण", house in (1, 5, 9), house),
-            "own_d9": ("Own sign in D9", "स्वांश (नवांश)", d9 in OWN_SIGNS[ad], d9),
-            "exalted_d9": ("Exalted in D9", "उच्चांश (नवांश)", d9 == EXALTED[ad], d9),
-            "moolatrikona": (
-                "Moolatrikona",
-                "मूलत्रिकोण",
-                p["dignity"] == "MOOLATRIKONA",
-                p["dignity"],
-            ),
-            "debilitated": ("Debilitated", "नीच राशि", sign == DEBILITATED[ad], sign),
-            "combust": ("Combust", "अस्त", p["combust"], p["combust"]),
-            "retrograde": ("Retrograde", "वक्री", p["retrograde"], p["retrograde"]),
-            "enemy_sign": (
-                "Natural enemy’s sign",
-                "नैसर्गिक शत्रु की राशि",
-                lord in NATURAL_ENEMIES[ad],
-                lord,
-            ),
-        }
-    if ad != "RA":
-        raise ValueError(f"No condition mapping for {ad}")
+def _sign_distance(from_sign: int, to_sign: int) -> int:
+    return ((to_sign - from_sign) % 12) + 1
+
+
+def _checks(
+    ad: str,
+    planets: list[dict[str, Any]],
+    *,
+    md: str | None = None,
+) -> dict[str, Check]:
+    p = next((x for x in planets if x["id"] == ad), None)
+    if p is None:
+        return {}
+    sign = int(p["sign"]) if p.get("sign") is not None else None
+    house = int(p["house_whole"]) if p.get("house_whole") is not None else None
+    lon = float(p["longitude"]) if p.get("longitude") is not None else None
+    d9 = navamsa_sign(lon) if lon is not None else None
+    lord = SIGN_LORD[sign - 1] if sign is not None else None
+    dignity = p.get("dignity")
+    lordships = [int(h) for h in (p.get("lordships") or ())]
+    has_lordships = "lordships" in p and p.get("lordships") is not None
+
+    exalted_sign = EXALTED.get(ad)
+    debilitated_sign = DEBILITATED.get(ad)
+    own_signs = OWN_SIGNS.get(ad, ())
+
     checks: dict[str, Check] = {
-        "listed_sign": (
-            "Cancer, Taurus, Virgo, Scorpio or Sagittarius",
-            "कर्क, वृष, कन्या, वृश्चिक या धनु",
-            sign in (4, 2, 6, 8, 9),
+        "own": (
+            "Own sign",
+            "स्वराशि",
+            (sign in own_signs) if (sign is not None and own_signs) else None,
             sign,
         ),
-        "growth_house": (
-            "House 3, 6, 10 or 11",
-            "भाव ३, ६, १० या ११",
-            house in (3, 6, 10, 11),
+        "exalted": (
+            "Exalted",
+            "उच्च राशि",
+            (sign == exalted_sign) if (sign is not None and exalted_sign is not None) else None,
+            sign,
+        ),
+        "debilitated": (
+            "Debilitated",
+            "नीच राशि",
+            (sign == debilitated_sign)
+            if (sign is not None and debilitated_sign is not None)
+            else None,
+            sign,
+        ),
+        "kendra": (
+            "Angular house",
+            "केन्द्र",
+            (house in (1, 4, 7, 10)) if house is not None else None,
             house,
         ),
-        "yogakaraka": ("Rahu as yogakaraka", "योगकारक राहु", None, None),
-        "node_exalted": ("Rahu exalted", "उच्च राहु", None, None),
-        "difficult_house": ("House 6, 8 or 12", "भाव ६, ८ या १२", house in (6, 8, 12), house),
-        "node_debilitated": ("Rahu debilitated", "नीच राहु", None, None),
-        "second_house": ("Second house", "द्वितीय भाव", house == 2, house),
+        "trikona": (
+            "Trine",
+            "त्रिकोण",
+            (house in (1, 5, 9)) if house is not None else None,
+            house,
+        ),
+        "upachaya": (
+            "Growth house (3/6/10/11)",
+            "उपचय भाव (३/६/१०/११)",
+            (house in (3, 6, 10, 11)) if house is not None else None,
+            house,
+        ),
+        "dusthana": (
+            "Difficult house (6/8/12)",
+            "त्रिक भाव (६/८/१२)",
+            (house in (6, 8, 12)) if house is not None else None,
+            house,
+        ),
+        "own_d9": (
+            "Own sign in D9",
+            "स्वांश (नवांश)",
+            (d9 in own_signs) if (d9 is not None and own_signs) else None,
+            d9,
+        ),
+        "exalted_d9": (
+            "Exalted in D9",
+            "उच्चांश (नवांश)",
+            (d9 == exalted_sign) if (d9 is not None and exalted_sign is not None) else None,
+            d9,
+        ),
+        "vargottama": (
+            "Vargottama (D1=D9)",
+            "वर्गोत्तम (D1=D9)",
+            (sign == d9) if (sign is not None and d9 is not None) else None,
+            (sign, d9),
+        ),
+        "moolatrikona": (
+            "Moolatrikona",
+            "मूलत्रिकोण",
+            (dignity == "MOOLATRIKONA") if dignity is not None else None,
+            dignity,
+        ),
+        "combust": (
+            "Combust",
+            "अस्त",
+            bool(p["combust"]) if p.get("combust") is not None else None,
+            p.get("combust"),
+        ),
+        "retrograde": (
+            "Retrograde",
+            "वक्री",
+            bool(p["retrograde"]) if p.get("retrograde") is not None else None,
+            p.get("retrograde"),
+        ),
+        "enemy_sign": (
+            "Natural enemy’s sign",
+            "नैसर्गिक शत्रु की राशि",
+            (lord in NATURAL_ENEMIES.get(ad, ()))
+            if (lord is not None and ad in NATURAL_ENEMIES)
+            else None,
+            lord,
+        ),
+        "kendra_lord": (
+            "Kendra lord",
+            "केन्द्रेश",
+            any(h in (1, 4, 7, 10) for h in lordships) if has_lordships else None,
+            lordships or None,
+        ),
+        "trikona_lord": (
+            "Trikona lord",
+            "त्रिकोणेश",
+            any(h in (1, 5, 9) for h in lordships) if has_lordships else None,
+            lordships or None,
+        ),
+        "dusthana_lord": (
+            "Dusthana lord (6/8/12)",
+            "त्रिक भावेश (६/८/१२)",
+            any(h in (6, 8, 12) for h in lordships) if has_lordships else None,
+            lordships or None,
+        ),
+        "maraka_lord": (
+            "Maraka lord (2/7)",
+            "मारक भावेश (२/७)",
+            any(h in (2, 7) for h in lordships) if has_lordships else None,
+            lordships or None,
+        ),
+        "yogakaraka": (
+            "Yogakaraka lordship",
+            "योगकारक भाव स्वामित्व",
+            (
+                bool(p["yogakaraka"])
+                if p.get("yogakaraka") is not None
+                else (
+                    (
+                        any(h in (4, 7, 10) for h in lordships)
+                        and any(h in (5, 9) for h in lordships)
+                    )
+                    if (has_lordships and ad not in ("RA", "KE"))
+                    else None
+                )
+            ),
+            p.get("yogakaraka") if p.get("yogakaraka") is not None else (lordships or None),
+        ),
+        "shadbala_strong": (
+            "Shadbala above required strength",
+            "षड्बल पर्याप्त",
+            (float(p["shadbala_rupas"]) >= 5.0) if p.get("shadbala_rupas") is not None else None,
+            p.get("shadbala_rupas"),
+        ),
+        "ashtakavarga_strong": (
+            "Ashtakavarga BAV >= 4",
+            "अष्टकवर्ग बिंदु >= ४",
+            (int(p["bav"]) >= 4) if p.get("bav") is not None else None,
+            p.get("bav"),
+        ),
+        "parivartana": (
+            "Sign exchange (Parivartana)",
+            "राशि परिवर्तन योग",
+            bool(p["parivartana"]) if p.get("parivartana") is not None else None,
+            p.get("parivartana"),
+        ),
+        "neecha_bhanga": (
+            "Neecha Bhanga cancellation",
+            "नीचभंग योग",
+            bool(p["neecha_bhanga"]) if p.get("neecha_bhanga") is not None else None,
+            p.get("neecha_bhanga"),
+        ),
     }
+
+    # Rahu book-specific condition keys (preserved exactly for JDF-RA-RA-01..06)
+    checks.update(
+        {
+            "listed_sign": (
+                "Cancer, Taurus, Virgo, Scorpio or Sagittarius",
+                "कर्क, वृष, कन्या, वृश्चिक या धनु",
+                (sign in (4, 2, 6, 8, 9)) if sign is not None else None,
+                sign,
+            ),
+            "growth_house": (
+                "House 3, 6, 10 or 11",
+                "भाव ३, ६, १० या ११",
+                (house in (3, 6, 10, 11)) if house is not None else None,
+                house,
+            ),
+            "node_exalted": ("Rahu exalted", "उच्च राहु", None, None),
+            "difficult_house": (
+                "House 6, 8 or 12",
+                "भाव ६, ८ या १२",
+                (house in (6, 8, 12)) if house is not None else None,
+                house,
+            ),
+            "node_debilitated": ("Rahu debilitated", "नीच राहु", None, None),
+            "second_house": (
+                "Second house",
+                "द्वितीय भाव",
+                (house == 2) if house is not None else None,
+                house,
+            ),
+        }
+    )
+
     for kind, ids, en, hi in (
         ("benefic", NATURAL_BENEFICS, "Benefic", "शुभ"),
         ("malefic", NATURAL_MALEFICS, "Malefic", "पाप"),
     ):
         bodies = [x for x in planets if x["id"] in ids and x["id"] not in ("RA", "KE")]
-        joined = sorted(x["id"] for x in bodies if x["sign"] == sign)
-        aspect = sorted(
-            x["id"] for x in bodies if parashari_aspect_strength(x["id"], x["sign"], sign) == 1
+        if sign is not None and any(x.get("sign") is not None for x in bodies):
+            joined = sorted(x["id"] for x in bodies if x.get("sign") == sign and x["id"] != ad)
+            aspect = sorted(
+                x["id"]
+                for x in bodies
+                if x.get("sign") is not None
+                and x["id"] != ad
+                and parashari_aspect_strength(x["id"], int(x["sign"]), sign) == 1
+            )
+            checks[kind + "_join"] = (
+                en + " conjunction",
+                hi + " ग्रह की युति",
+                bool(joined),
+                joined,
+            )
+            checks[kind + "_aspect"] = (
+                en + " full aspect",
+                hi + " ग्रह की पूर्ण दृष्टि",
+                bool(aspect),
+                aspect,
+            )
+        else:
+            checks[kind + "_join"] = (en + " conjunction", hi + " ग्रह की युति", None, None)
+            checks[kind + "_aspect"] = (en + " full aspect", hi + " ग्रह की पूर्ण दृष्टि", None, None)
+
+    # Dashanath Sambandha (MD-AD axis distance)
+    md_p = next((x for x in planets if x["id"] == md), None) if md else None
+    if md_p is not None and md_p.get("sign") is not None and sign is not None:
+        dist = _sign_distance(int(md_p["sign"]), sign)
+        checks["dashanath_friendly"] = (
+            "Supportive MD-AD axis (1/1, 3/11, 4/10, 5/9, 7/7)",
+            "दशानाथ-अन्तर्दशानाथ शुभ स्थिति (१/१, ३/११, ४/१०, ५/९, ७/७)",
+            dist in (1, 3, 4, 5, 7, 9, 10, 11),
+            dist,
         )
-        checks[kind + "_join"] = (en + " conjunction", hi + " ग्रह की युति", bool(joined), joined)
-        checks[kind + "_aspect"] = (
-            en + " full aspect",
-            hi + " ग्रह की पूर्ण दृष्टि",
-            bool(aspect),
-            aspect,
+        checks["dashanath_6_8"] = (
+            "Shadashtaka MD-AD axis (6/8)",
+            "षडाष्टक दशानाथ संबंध (६/८)",
+            dist in (6, 8),
+            dist,
+        )
+        checks["dashanath_2_12"] = (
+            "Dwirdwadasha MD-AD axis (2/12)",
+            "द्विर्द्वादश दशानाथ संबंध (२/१२)",
+            dist in (2, 12),
+            dist,
+        )
+    else:
+        checks["dashanath_friendly"] = (
+            "Supportive MD-AD axis (1/1, 3/11, 4/10, 5/9, 7/7)",
+            "दशानाथ-अन्तर्दशानाथ शुभ स्थिति",
+            None,
+            None,
+        )
+        checks["dashanath_6_8"] = ("Shadashtaka MD-AD axis (6/8)", "षडाष्टक संबंध (६/८)", None, None)
+        checks["dashanath_2_12"] = (
+            "Dwirdwadasha MD-AD axis (2/12)",
+            "द्विर्द्वादश संबंध (२/१२)",
+            None,
+            None,
         )
     return checks
 
 
-def match_passages(md: str, ad: str, planets: list[dict[str, Any]]) -> dict[str, Any]:
-    groups = PASSAGES.get((md, ad), ())
-    checks = _checks(ad, planets) if groups else {}
+def _evaluate_passage_list(
+    groups: tuple[Any, ...], checks: dict[str, Check]
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, list[str]]], list[str], str]:
     evidence: list[dict[str, Any]] = []
     topics: dict[str, dict[str, list[str]]] = {}
     for rule in groups:
         conditions = []
         for key in rule.any_of:
-            en, hi, matched, value = checks[key]
+            if key in checks:
+                en, hi, matched, value = checks[key]
+            else:
+                en, hi, matched, value = (key, key, None, None)
             conditions.append({"key": key, "en": en, "hi": hi, "matched": matched, "value": value})
         hit = any(c["matched"] is True for c in conditions)
         pending = any(c["matched"] is None for c in conditions)
@@ -109,6 +331,7 @@ def match_passages(md: str, ad: str, planets: list[dict[str, Any]]) -> dict[str,
             {
                 "id": rule.id,
                 "logic": "ANY",
+                "source_type": getattr(rule, "source_type", "BOOK_PASSAGE_UNVERIFIED"),
                 "conditions": conditions,
                 "status": "MATCH" if hit else "UNKNOWN" if pending else "NO_MATCH",
                 "direction": rule.direction,
@@ -124,7 +347,37 @@ def match_passages(md: str, ad: str, planets: list[dict[str, Any]]) -> dict[str,
     conflicts = sorted(t for t, d in topics.items() if d["SUPPORT"] and d["CAUTION"])
     signs = {r["direction"] for r in evidence if r["status"] == "MATCH"}
     balance = "MIXED" if len(signs) > 1 else next(iter(signs), "INSUFFICIENT")
-    return {"groups": evidence, "by_topic": topics, "conflicts": conflicts, "balance": balance}
+    return evidence, topics, conflicts, balance
+
+
+def match_passages(
+    md: str,
+    ad: str,
+    planets: list[dict[str, Any]],
+    *,
+    pd: str | None = None,
+) -> dict[str, Any]:
+    groups = PASSAGES.get((md, ad), ())
+    checks = _checks(ad, planets, md=md) if groups else {}
+    evidence, topics, conflicts, balance = _evaluate_passage_list(groups, checks)
+    out: dict[str, Any] = {
+        "groups": evidence,
+        "by_topic": topics,
+        "conflicts": conflicts,
+        "balance": balance,
+    }
+    if pd is not None:
+        pd_groups = pratyantar_passages(md, ad, pd)
+        pd_checks = _checks(pd, planets, md=ad)
+        pd_ev, pd_topics, pd_conflicts, pd_balance = _evaluate_passage_list(pd_groups, pd_checks)
+        out["pratyantar"] = {
+            "pd": pd,
+            "groups": pd_ev,
+            "by_topic": pd_topics,
+            "conflicts": pd_conflicts,
+            "balance": pd_balance,
+        }
+    return out
 
 
 def dasha_reading(k: Kundali, pred: dict[str, Any], stability: dict[str, Any]) -> dict[str, Any]:
@@ -178,7 +431,7 @@ def dasha_reading(k: Kundali, pred: dict[str, Any], stability: dict[str, Any]) -
         result["general_rules"] = [
             {"id": s.rule_id, "text": s.text, "facts": s.facts} for s in ev.statements
         ]
-        result.update(match_passages(md, ad, k.planets))
+        result.update(match_passages(md, ad, k.planets, pd=pd if pd_ok else None))
     actor = next(p for p in k.planets if p["id"] == ad)
     result["placement"] = {
         "sign": actor["sign"],

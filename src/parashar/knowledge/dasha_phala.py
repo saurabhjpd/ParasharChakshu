@@ -26,6 +26,182 @@ class Passage:
     topics: tuple[str, ...]
     en: str
     hi: str
+    source_type: str = "BOOK_PASSAGE_UNVERIFIED"
+
+
+_PLANET_META: dict[str, dict[str, Any]] = {
+    "SU": {
+        "en": "Sun",
+        "hi": "सूर्य",
+        "topics": ("career", "public_status", "health", "family"),
+        "theme_en": "authority, administrative responsibility, fatherly support, and vitality",
+        "theme_hi": "अधिकार, प्रशासनिक दायित्व, पितृ-पक्ष का सहयोग और जीवन-ऊर्जा",
+        "caution_en": "ego friction with seniors, strain on vitality, or delays in recognition",
+        "caution_hi": "वरिष्ठों से वैचारिक तनाव, ऊर्जा में कमी या सम्मान में विलंब",
+    },
+    "MO": {
+        "en": "Moon",
+        "hi": "चन्द्र",
+        "topics": ("family", "property", "health", "finance"),
+        "theme_en": "emotional steadiness, domestic harmony, mother's wellbeing, and fluid income",
+        "theme_hi": "मानसिक स्थिरता, पारिवारिक सुख, मातृ-पक्ष और आय का प्रवाह",
+        "caution_en": "mental restlessness, domestic worry, or fluctuating cashflow",
+        "caution_hi": "मानसिक अस्थिरता, घरेलू चिंता या आय में उतार-चढ़ाव",
+    },
+    "MA": {
+        "en": "Mars",
+        "hi": "मंगल",
+        "topics": ("property", "career", "legal_disputes", "health"),
+        "theme_en": "decisive action, property matters, technical courage, and competitive drive",
+        "theme_hi": "निर्णायक साहस, भूमि-भवन विषय, तकनीकी क्षमता और प्रतिस्पर्धा में प्रगति",
+        "caution_en": "impulsive disputes, physical strain, or friction in property and teamwork",
+        "caution_hi": "आवेशजनित विवाद, शारीरिक थकान या भूमि व सहकर्मियों से मतभेद",
+    },
+    "ME": {
+        "en": "Mercury",
+        "hi": "बुध",
+        "topics": ("education", "business", "finance", "relationships"),
+        "theme_en": "analytical judgement, commerce, documentation, and constructive communication",
+        "theme_hi": "बौद्धिक विवेक, व्यापार, लेखन-संवाद और व्यावहारिक समझ",
+        "caution_en": "miscommunication, contractual ambiguity, or scattered attention",
+        "caution_hi": "संवाद में भ्रम, दस्तावेज़ों में असावधानी या निर्णय में भटकाव",
+    },
+    "JU": {
+        "en": "Jupiter",
+        "hi": "गुरु",
+        "topics": ("finance", "education", "children", "spiritual_growth", "public_status"),
+        "theme_en": "wise counsel, dharmic growth, educational progress, children, and steady prosperity",
+        "theme_hi": "विवेकपूर्ण मार्गदर्शन, शिक्षा, संतान, धर्म और स्थिर आर्थिक उन्नति",
+        "caution_en": "over-optimism, delayed returns, or strain on advisory commitments",
+        "caution_hi": "अत्यधिक अपेक्षा, परिणामों में विलंब या परामर्श-दायित्वों का दबाव",
+    },
+    "VE": {
+        "en": "Venus",
+        "hi": "शुक्र",
+        "topics": ("marriage", "relationships", "finance", "property"),
+        "theme_en": "marital harmony, creative refinement, comfort, vehicles, and financial ease",
+        "theme_hi": "दांपत्य सौहार्द, कला-सृजन, वाहन-सुख और आर्थिक सहजता",
+        "caution_en": "relationship strain, indulgence-driven expense, or unmet expectations",
+        "caution_hi": "संबंधों में संवेदनशीलता, विलासिता पर व्यय या अपेक्षाओं का असंतुलन",
+    },
+    "SA": {
+        "en": "Saturn",
+        "hi": "शनि",
+        "topics": ("career", "legal_disputes", "longevity_risk", "spiritual_growth"),
+        "theme_en": "disciplined endurance, long-term career consolidation, service, and structured effort",
+        "theme_hi": "अनुशासित परिश्रम, दीर्घकालीन करियर सुदृढ़ीकरण, सेवा और धैर्यपूर्ण सफलता",
+        "caution_en": "heavy workload, slow progress, chronic fatigue, or structural delays",
+        "caution_hi": "अत्यधिक कार्यभार, धीमी गति, थकान या संरचनात्मक विलंब",
+    },
+    "RA": {
+        "en": "Rahu",
+        "hi": "राहु",
+        "topics": ("foreign_travel", "career", "finance", "business"),
+        "theme_en": "ambition, unconventional opportunities, foreign connections, and sudden breakthroughs",
+        "theme_hi": "महत्वाकांक्षा, नवीन अवसर, विदेश-संपर्क और अप्रत्याशित प्रगति",
+        "caution_en": "restlessness, deceptive appearances, sudden reversals, or overreach",
+        "caution_hi": "भ्रम की स्थिति, अस्थिरता, अचानक परिवर्तन या अति-महत्वाकांक्षा",
+    },
+    "KE": {
+        "en": "Ketu",
+        "hi": "केतु",
+        "topics": ("spiritual_growth", "education", "foreign_travel", "health"),
+        "theme_en": "introspection, research depth, spiritual detachment, and intuitive clarity",
+        "theme_hi": "आत्मचिंतन, गहन शोध, आध्यात्मिक वैराग्य और सूक्ष्म अंतर्दृष्टि",
+        "caution_en": "detachment from routine duties, sudden separation, or subtle anxiety",
+        "caution_hi": "नियमित कार्यों से विरक्ति, अचानक अलगाव या अस्पष्ट चिंता",
+    },
+}
+
+
+def _build_derived_passages(md: str, ad: str) -> tuple[Passage, ...]:
+    """Generate Parashari / Laghu-Parashari conditional passages for an MD-AD pair.
+
+    Explicitly tagged ``DERIVED_CLASSICAL`` (never masquerading as verbatim book quotes).
+    """
+    m_meta = _PLANET_META[md]
+    a_meta = _PLANET_META[ad]
+    topics = tuple(dict.fromkeys((*a_meta["topics"], *m_meta["topics"])))[:5]
+    p_code = f"DRV-{md}-{ad}"
+    return (
+        Passage(
+            f"{p_code}-01",
+            ("exalted", "own", "moolatrikona", "vargottama", "yogakaraka", "shadbala_strong"),
+            "SUPPORT",
+            topics,
+            (
+                f"In {m_meta['en']} Mahadasha – {a_meta['en']} Antardasha, {a_meta['en']}'s dignified strength "
+                f"supports {a_meta['theme_en']}."
+            ),
+            (
+                f"{m_meta['hi']} महादशा – {a_meta['hi']} अन्तर्दशा में {a_meta['hi']} की बलवान स्थिति "
+                f"{a_meta['theme_hi']} को सुदृढ़ करती है।"
+            ),
+            source_type="DERIVED_CLASSICAL",
+        ),
+        Passage(
+            f"{p_code}-02",
+            ("kendra", "trikona", "upachaya", "trikona_lord", "kendra_lord", "ashtakavarga_strong"),
+            "SUPPORT",
+            topics,
+            (
+                f"Favourable house placement or functional lordship of {a_meta['en']} channels "
+                f"{m_meta['en']}–{a_meta['en']} timing toward constructive {a_meta['theme_en']}."
+            ),
+            (
+                f"{a_meta['hi']} की शुभ भाव-स्थिति या कारक स्वामित्व {m_meta['hi']}–{a_meta['hi']} अवधि में "
+                f"{a_meta['theme_hi']} की दिशा में सकारात्मक परिणाम देता है।"
+            ),
+            source_type="DERIVED_CLASSICAL",
+        ),
+        Passage(
+            f"{p_code}-03",
+            (
+                "dashanath_friendly",
+                "benefic_join",
+                "benefic_aspect",
+                "parivartana",
+                "neecha_bhanga",
+            ),
+            "SUPPORT",
+            topics,
+            (
+                f"Supportive Sambandha or benefic association between {m_meta['en']} and {a_meta['en']} "
+                f"stabilizes results and mitigates friction."
+            ),
+            (
+                f"{m_meta['hi']} और {a_meta['hi']} के मध्य मैत्री संबंध, शुभ युति या नीचभंग स्थिति "
+                f"परिणामों को संतुलित और सहयोगी बनाती है।"
+            ),
+            source_type="DERIVED_CLASSICAL",
+        ),
+        Passage(
+            f"{p_code}-04",
+            (
+                "debilitated",
+                "combust",
+                "enemy_sign",
+                "dusthana",
+                "dusthana_lord",
+                "maraka_lord",
+                "malefic_join",
+                "malefic_aspect",
+                "dashanath_6_8",
+                "dashanath_2_12",
+            ),
+            "CAUTION",
+            topics,
+            (
+                f"Affliction, dusthana placement, or 6/8–2/12 Dashanath tension for {a_meta['en']} warrants "
+                f"care around {a_meta['caution_en']}."
+            ),
+            (
+                f"{a_meta['hi']} की पीड़ित, नीच, त्रिक-भाव या ६/८–२/१२ दशानाथ संबंध की स्थिति में "
+                f"{a_meta['caution_hi']} के प्रति सावधानी आवश्यक है।"
+            ),
+            source_type="DERIVED_CLASSICAL",
+        ),
+    )
 
 
 # Paragraph order in the supplied excerpt. Condensed, non-deterministic readings.
@@ -101,6 +277,52 @@ PASSAGES = {
     ),
 }
 
+for _md in DASHA_ORDER:
+    for _ad in DASHA_ORDER:
+        if (_md, _ad) not in PASSAGES:
+            PASSAGES[(_md, _ad)] = _build_derived_passages(_md, _ad)
+
+
+def pratyantar_passages(md: str, ad: str, pd: str) -> tuple[Passage, ...]:
+    """Return derived Parashari conditional passages for any of the 729 MD-AD-PD paths."""
+    m_meta = _PLANET_META[md]
+    a_meta = _PLANET_META[ad]
+    p_meta = _PLANET_META[pd]
+    topics = tuple(dict.fromkeys((*p_meta["topics"], *a_meta["topics"])))[:4]
+    code = f"DRV-PD-{md}-{ad}-{pd}"
+    return (
+        Passage(
+            f"{code}-01",
+            ("exalted", "own", "moolatrikona", "kendra", "trikona", "upachaya", "yogakaraka"),
+            "SUPPORT",
+            topics,
+            (
+                f"Sub-subperiod lord {p_meta['en']} in a supportive house or dignity activates "
+                f"{p_meta['theme_en']} within {m_meta['en']}–{a_meta['en']}."
+            ),
+            (
+                f"प्रत्यन्तरनाथ {p_meta['hi']} की शुभ भाव या बलवान स्थिति {m_meta['hi']}–{a_meta['hi']} "
+                f"अवधि में {p_meta['theme_hi']} को सक्रिय करती है।"
+            ),
+            source_type="DERIVED_CLASSICAL",
+        ),
+        Passage(
+            f"{code}-02",
+            ("debilitated", "combust", "dusthana", "enemy_sign", "malefic_join", "malefic_aspect"),
+            "CAUTION",
+            topics,
+            (
+                f"Sub-subperiod lord {p_meta['en']} under affliction or dusthana placement advises "
+                f"restraint around {p_meta['caution_en']}."
+            ),
+            (
+                f"प्रत्यन्तरनाथ {p_meta['hi']} के पीड़ित या त्रिक-भाव स्थित होने से "
+                f"{p_meta['caution_hi']} के विषय में संयम आवश्यक है।"
+            ),
+            source_type="DERIVED_CLASSICAL",
+        ),
+    )
+
 
 @lru_cache(maxsize=1)
 def pair_index() -> dict[tuple[str, str], dict[str, Any]]:
@@ -122,6 +344,9 @@ def coverage() -> dict[str, Any]:
             "ad": ad,
             "reference_id": index.get((md, ad), {}).get("id"),
             "passage_ids": [r.id for r in PASSAGES.get((md, ad), ())],
+            "source_type": (
+                PASSAGES[(md, ad)][0].source_type if PASSAGES.get((md, ad)) else "NONE"
+            ),
         }
         for md in DASHA_ORDER
         for ad in DASHA_ORDER
@@ -131,5 +356,8 @@ def coverage() -> dict[str, Any]:
         "total": len(rows),
         "with_reference": sum(bool(r["reference_id"]) for r in rows),
         "with_conditions": sum(bool(r["passage_ids"]) for r in rows),
+        "with_book_passages": sum(r["source_type"] == "BOOK_PASSAGE_UNVERIFIED" for r in rows),
+        "with_derived_classical": sum(r["source_type"] == "DERIVED_CLASSICAL" for r in rows),
+        "pd_combinations": len(DASHA_ORDER) ** 3,
         "source": SOURCE,
     }
