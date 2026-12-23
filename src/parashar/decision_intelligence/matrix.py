@@ -17,7 +17,10 @@ from typing import Any
 
 from parashar.astrocore.kundali import Kundali
 from parashar.decision_intelligence.dasha_phala import match_passages
-from parashar.knowledge.bphs_condition_map import eval_bphs_wave_condition
+from parashar.knowledge.bphs_condition_map import (
+    classify_bphs_rule,
+    evaluate_bphs_wave_trace,
+)
 from parashar.knowledge.corpus import evaluate_knowledge_bank
 
 _BPHS_WAVES_DIR = Path(__file__).resolve().parent.parent / "knowledge" / "bphs_waves"
@@ -179,6 +182,7 @@ def build_predictive_matrix(
             "dasha.vimshottari.pd": pd,
         }
         for w in _load_bphs_wave_rules():
+            meta = classify_bphs_rule(w)
             cond = w.get("condition")
             if isinstance(cond, dict):
                 status_bool, keys = _eval_condition_node(cond, wave_facts)
@@ -189,19 +193,36 @@ def build_predictive_matrix(
                     if status_bool is None
                     else "NO_MATCH"
                 )
+                trace = {
+                    "expected_condition": str(cond),
+                    "actual_value": {k: wave_facts.get(k) for k in keys},
+                    "operator": "TREE",
+                    "reference_planet": None,
+                    "reference_house": None,
+                    "reference_chart": "D1",
+                    "result": status,
+                    "missing_facts": [k for k in keys if wave_facts.get(k) is None],
+                    "reason": "Declarative condition tree.",
+                }
             else:
-                status, keys = eval_bphs_wave_condition(w, wave_facts, k.planets)
+                trace = evaluate_bphs_wave_trace(w, wave_facts, k.planets)
+                status = str(trace["result"])
+                keys = list(trace["matched_keys"] or ())
             rows.append(
                 {
                     "rule_id": w.get("id", ""),
                     "group": "bphs_waves",
+                    "rule_class": meta["rule_class"],
                     "source_type": w.get("citation_status", "EDITION_DEPENDENT_NEEDS_VERSE_CHECK"),
                     "verification": "UNVERIFIED",
                     "affects_score": False,
+                    "descriptive_eligible": meta["descriptive_eligible"],
                     "status": status,
-                    "direction": str(w.get("polarity") or w.get("direction") or "NEUTRAL").upper(),
-                    "domains": [w.get("domain") or "general"],
+                    "direction": meta["direction"],
+                    "raw_domain": w.get("domain") or "general",
+                    "domains": list(meta["mapped_domains"] or ()) or [w.get("domain") or "general"],
                     "conditions": keys,
+                    "evaluation_trace": trace,
                     "en": w.get("en", ""),
                     "hi": w.get("hi", ""),
                 }
@@ -210,7 +231,11 @@ def build_predictive_matrix(
     matched = [r for r in rows if r["status"] == "MATCH"]
     unknown = [r for r in rows if r["status"] == "UNKNOWN"]
     no_match = [r for r in rows if r["status"] == "NO_MATCH"]
+    partial = [r for r in rows if r["status"] == "PARTIAL"]
     prose_only = [r for r in rows if r["status"] == "PROSE_ONLY"]
+    not_applicable = [r for r in rows if r["status"] == "NOT_APPLICABLE"]
+    unsupported = [r for r in rows if r["status"] == "UNSUPPORTED"]
+    invalid = [r for r in rows if r["status"] == "INVALID"]
 
     by_domain: dict[str, dict[str, list[str]]] = {}
     for r in matched:
@@ -227,8 +252,12 @@ def build_predictive_matrix(
             "total_evaluated": len(rows),
             "matched": len(matched),
             "no_match": len(no_match),
+            "partial": len(partial),
             "unknown": len(unknown),
             "prose_only": len(prose_only),
+            "not_applicable": len(not_applicable),
+            "unsupported": len(unsupported),
+            "invalid": len(invalid),
             "conflicting_domains": conflicts,
             "sme_verified_scoring_rules": 0,
         },
