@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from parashar.knowledge.engine import STABLE, Fact
+from parashar.knowledge.rule_context import rule_context
 from parashar.knowledge.schema import (
     FactRegistry,
     FactSpec,
@@ -94,7 +95,10 @@ DEFAULT_REGISTRY = FactRegistry(
         FactSpec("confidence.birth_time", "float"),
         FactSpec("confidence.lagna", "float"),
         FactSpec("confidence.bhava_chalit", "float"),
+        FactSpec("confidence.d7", "float"),
         FactSpec("confidence.d9", "float"),
+        FactSpec("confidence.d24", "float"),
+        FactSpec("confidence.d30", "float"),
         FactSpec("confidence.d10", "float"),
         FactSpec("confidence.d60", "float"),
         FactSpec("period.md.planet", "planet"),
@@ -423,7 +427,8 @@ def _evaluate_rule_list(
         out.append(
             {
                 "rule_id": st.rule_id,
-                "domain": r.provenance.get("domain", "general"),
+                **rule_context(r),
+                "rule_role": r.rule_role,
                 "tier": st.tier,
                 "text": st.text,
                 "provenance": {
@@ -452,19 +457,13 @@ def evaluate_synthesis_rules(
     registry: FactRegistry = DEFAULT_REGISTRY,
 ) -> list[dict[str, Any]]:
     """Evaluate synthesis rules with birth-time confidence gating and evidence traces."""
-    from parashar.knowledge.ranker import rank_statements
+    from parashar.knowledge.ranker import CONFIDENCE_CUTOFFS, rank_statements
 
     rules, _ = load_synthesis_corpus(registry)
     raw = _evaluate_rule_list(rules, normalized_facts, registry)
     if confidence_map is None:
         conf: dict[str, float] = {}
-        for ck in (
-            "confidence.lagna",
-            "confidence.bhava_chalit",
-            "confidence.d9",
-            "confidence.d10",
-            "confidence.d60",
-        ):
+        for ck in CONFIDENCE_CUTOFFS:
             if ck in normalized_facts:
                 conf[ck] = float(normalized_facts[ck])
         confidence_map = conf
@@ -513,28 +512,45 @@ def evaluate_ranked_knowledge_bank(
     limit: int = 8,
     max_per_domain: int = 3,
     primary_domain: str | None = None,
+    decisions: dict[str, str] | None = None,
+    context: list[dict[str, Any]] | None = None,
     registry: FactRegistry = DEFAULT_REGISTRY,
 ) -> list[dict[str, Any]]:
     """Evaluate Bhavesh/Graha-Bhava/Yogas/Synthesis and rank via RULE_RANKER_V1."""
-    from parashar.knowledge.ranker import rank_statements
+    from parashar.knowledge.ranker import CONFIDENCE_CUTOFFS, apply_confidence_gate, rank_statements
 
     raw = evaluate_knowledge_bank(normalized_facts, registry=registry, include_synthesis=True)
     conf = dict(confidence_map or {})
-    for ck in (
-        "confidence.lagna",
-        "confidence.bhava_chalit",
-        "confidence.d9",
-        "confidence.d10",
-        "confidence.d60",
-    ):
+    for ck in CONFIDENCE_CUTOFFS:
         if ck not in conf and ck in normalized_facts:
             conf[ck] = float(normalized_facts[ck])
+    if context is not None and conf.get("confidence.lagna") == 1.0:
+        for item in raw:
+            if not item.get("context_kind") or item["rule_role"] in ("FACT", "EVIDENCE"):
+                continue
+            trace = item["evidence_trace"]
+            tier, _ = apply_confidence_gate(
+                item["tier"], trace["matched_facts"], conf, item["rule_id"]
+            )
+            if tier:
+                context.append(
+                    {
+                        "rule_id": item["rule_id"],
+                        "domain": item["domain"],
+                        "context_kind": item["context_kind"],
+                        "context_house": item.get("context_house"),
+                        "tier": tier,
+                        "facts": trace["fact_values"],
+                        "reference": item["provenance"]["reference"],
+                    }
+                )
     return rank_statements(
         raw,
         confidence_map=conf,
         limit=limit,
         max_per_domain=max_per_domain,
         primary_domain=primary_domain,
+        decisions=decisions,
     )
 
 
@@ -550,7 +566,7 @@ def evaluate_scoring_eligible_rules(
     Any rule lacking a chapter+verse locator, explicit SME approval flag/status, or
     non-placeholder reviewer provenance is strictly excluded before evaluation.
     """
-    from parashar.knowledge.ranker import rank_statements
+    from parashar.knowledge.ranker import CONFIDENCE_CUTOFFS, rank_statements
     from parashar.knowledge.schema import is_scoring_eligible
 
     if rules_override is not None:
@@ -579,13 +595,7 @@ def evaluate_scoring_eligible_rules(
         return []
     raw = _evaluate_rule_list(eligible, normalized_facts, registry)
     conf = dict(confidence_map or {})
-    for ck in (
-        "confidence.lagna",
-        "confidence.bhava_chalit",
-        "confidence.d9",
-        "confidence.d10",
-        "confidence.d60",
-    ):
+    for ck in CONFIDENCE_CUTOFFS:
         if ck not in conf and ck in normalized_facts:
             conf[ck] = float(normalized_facts[ck])
     if not conf:

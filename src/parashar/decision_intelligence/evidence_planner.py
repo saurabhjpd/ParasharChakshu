@@ -12,6 +12,13 @@ _EVIDENCE_PLANS: dict[str, dict[str, Any]] = {
         "dasha_systems": ["VIMSHOTTARI", "YOGINI", "CHARA"],
         "transits": ["JU", "SA"],
     },
+    "promotion": {
+        "houses": [10, 11, 6],
+        "karakas": ["SU", "SA", "AmK"],
+        "varga": "D10",
+        "dasha_systems": ["VIMSHOTTARI", "YOGINI", "CHARA"],
+        "transits": ["JU", "SA"],
+    },
     "employment": {
         "houses": [6, 10, 11, 2],
         "karakas": ["SA", "SU", "AmK"],
@@ -83,5 +90,9 @@ def plan_evidence(intent: str, domain: str) -> dict[str, Any]:
     return dict(
         _EVIDENCE_PLANS.get(intent)
         or _EVIDENCE_PLANS.get(domain)
-        or _EVIDENCE_PLANS["career_change"]
+        or (
+            _EVIDENCE_PLANS["career_change"]
+            if domain == "career"
+            else {"houses": [], "varga": None}
+        )
     )

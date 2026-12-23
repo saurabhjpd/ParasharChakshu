@@ -310,6 +310,10 @@ def analyze_uncertainty(
     }
 
 
+_DIVISIONS = (7, 9, 10, 24, 30, 60)
+STABILITY_KEYS = ("lagna", "bhava_chalit", *(f"d{d}" for d in _DIVISIONS))
+
+
 def calculate_stability(
     inp: BirthInput,
     eph: EphemerisPort,
@@ -320,11 +324,7 @@ def calculate_stability(
     cfg = cfg or EphemerisConfig()
     if interval_minutes <= 0:
         return {
-            "lagna": 1.0,
-            "bhava_chalit": 1.0,
-            "d9": 1.0,
-            "d10": 1.0,
-            "d60": 1.0,
+            **dict.fromkeys(STABILITY_KEYS, 1.0),
             "birth_time_interval_minutes": 0,
             "method": "EXACT",
         }
@@ -332,9 +332,7 @@ def calculate_stability(
     nominal = compute_kundali(inp, eph, cfg, include_panchang=False)
     nom_lagna = int(nominal.lagna["sign"])
     nom_chalit = tuple(int(p["house_chalit"]) for p in nominal.planets)
-    nom_d9 = varga_sign(float(nominal.lagna["longitude"]), 9)
-    nom_d10 = varga_sign(float(nominal.lagna["longitude"]), 10)
-    nom_d60 = varga_sign(float(nominal.lagna["longitude"]), 60)
+    nominal_signs = {d: varga_sign(float(nominal.lagna["longitude"]), d) for d in _DIVISIONS}
 
     # Sample at 30-second resolution (capped at 41 points for fast API latency, always including endpoints)
     total_sec = interval_minutes * 120
@@ -343,7 +341,8 @@ def calculate_stability(
     if interval_minutes * 60 not in offsets:
         offsets.append(interval_minutes * 60)
 
-    c_lagna = c_chalit = c_d9 = c_d10 = c_d60 = 0
+    c_lagna = c_chalit = 0
+    matches = dict.fromkeys(_DIVISIONS, 0)
     for sec in offsets:
         k_s = compute_kundali(
             replace(inp, local=inp.local + timedelta(seconds=sec)), eph, cfg, include_panchang=False
@@ -353,20 +352,15 @@ def calculate_stability(
             c_lagna += 1
         if tuple(int(p["house_chalit"]) for p in k_s.planets) == nom_chalit:
             c_chalit += 1
-        if varga_sign(lon_s, 9) == nom_d9:
-            c_d9 += 1
-        if varga_sign(lon_s, 10) == nom_d10:
-            c_d10 += 1
-        if varga_sign(lon_s, 60) == nom_d60:
-            c_d60 += 1
+        for div, nominal_sign in nominal_signs.items():
+            if varga_sign(lon_s, div) == nominal_sign:
+                matches[div] += 1
 
     n = len(offsets)
     return {
         "lagna": round(c_lagna / n, 4),
         "bhava_chalit": round(c_chalit / n, 4),
-        "d9": round(c_d9 / n, 4),
-        "d10": round(c_d10 / n, 4),
-        "d60": round(c_d60 / n, 4),
+        **{f"d{div}": round(count / n, 4) for div, count in matches.items()},
         "birth_time_interval_minutes": interval_minutes,
         "method": "TIME_PERTURBATION",
     }

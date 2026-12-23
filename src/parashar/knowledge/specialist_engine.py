@@ -8,6 +8,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
 
+from parashar.contracts.zodiac import NAKSHATRAS
+
 _SPECIALIST_FILES: dict[str, str] = {
     "PRASNA": "rules_prasna.json",
     "MUHURTA": "rules_muhurta.json",
@@ -238,6 +240,7 @@ def evaluate_connective_for_chart(
     ju_moon_house: int | None = None,
     sa_moon_house: int | None = None,
     muntha_house: int | None = None,
+    mudda_lord: str | None = None,
     limit: int = 24,
 ) -> list[dict[str, Any]]:
     """Deterministically match published (draft=false) connective/matrix rules for a chart."""
@@ -294,13 +297,87 @@ def evaluate_connective_for_chart(
         goch_sa = 6 * 12 + sa_moon_house
         _pick(f"GOCH-{goch_sa:03d}")
 
-    # 5. Varshaphal Muntha + Mudda (using active MD lord as annual proxy)
-    if muntha_house and 1 <= muntha_house <= 12 and md_lord in order_9:
-        vph_num = (muntha_house - 1) * 9 + order_9.index(md_lord) + 1
-        _pick(f"VPH-{vph_num:03d}")
+    # 5. The annual period must be observed independently of the natal MD.
+    if muntha_house and 1 <= muntha_house <= 12 and mudda_lord in order_9:
+        vph_num = (muntha_house - 1) * 9 + order_9.index(mudda_lord) + 1
+        rid = f"VPH-{vph_num:03d}"
+        row = by_id.get(rid, {})
+        if row.get("muntha_house") == muntha_house and row.get("mudda_lord") == mudda_lord:
+            _pick(rid)
 
     # 6. Core Published Connective Rules (Parashari/Timing + Jaimini)
     for rid in ("D-01", "D-02", "D-05", "N-02", "J-01", "J-02", "J-04", "J-06", "J-07"):
         _pick(rid)
 
     return matched[:limit]
+
+
+_SIGN_NAMES = (
+    "Aries",
+    "Taurus",
+    "Gemini",
+    "Cancer",
+    "Leo",
+    "Virgo",
+    "Libra",
+    "Scorpio",
+    "Sagittarius",
+    "Capricorn",
+    "Aquarius",
+    "Pisces",
+)
+
+
+@lru_cache(maxsize=1)
+def _event_reference_index() -> dict[tuple[str, Any, Any], str]:
+    """Use the published matrix fields, independent of rule ordering."""
+    index = {}
+    for rid, row in _published_connective_by_id().items():
+        if rid.startswith("BHAVS-"):
+            key = ("house", row["house"], row["sign"])
+        elif rid.startswith("GOCH-"):
+            key = ("transit", row["planet"], row["house_from_moon"])
+        elif rid.startswith("NKAT-"):
+            key = ("moon", row["nakshatra"], row["attribute"])
+        else:
+            continue
+        if key in index:
+            raise ValueError(f"Ambiguous published matrix entry {key}")
+        index[key] = rid
+    return index
+
+
+def event_reference_ids(
+    intent: str,
+    house_signs: dict[int, int],
+    transit_houses: dict[str, int | None],
+    moon_nakshatra: int | None,
+) -> list[str]:
+    """Match only the event's actual houses, significators and topical lunar attribute."""
+    index = _event_reference_index()
+    keys: list[tuple[str, Any, Any]] = [
+        ("house", h, _SIGN_NAMES[s - 1])
+        for h, s in house_signs.items()
+        if h in range(1, 13) and s in range(1, 13)
+    ]
+    keys.extend(("transit", p, h) for p, h in transit_houses.items() if h in range(1, 13))
+    attr = {"wealth": "Financial Habits", "education": "Learning & Skill"}.get(intent)
+    if attr and moon_nakshatra and 1 <= moon_nakshatra <= 27:
+        name = NAKSHATRAS[moon_nakshatra - 1][0]
+        keys.append(("moon", "Moola" if name == "Mula" else name, attr))
+    return sorted({index[key] for key in keys if key in index})
+
+
+def event_reference_sources(ids: set[str]) -> dict[str, dict[str, Any]]:
+    """Preserve conditions and caveats without presenting generated prose as evidence."""
+    rows = _published_connective_by_id()
+    fields = (
+        "source",
+        "locator",
+        "citation_status",
+        "condition",
+        "exception",
+        "requires",
+        "modulates",
+    )
+    return {rid: {k: rows[rid].get(k) for k in fields} for rid in sorted(ids) if rid in rows}

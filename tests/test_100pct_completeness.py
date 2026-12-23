@@ -149,14 +149,12 @@ def test_kp_horary_chakras_complementary_export_and_favicon() -> None:
     pl = client.get("/v1/places?q=Abhanpur").json()
     assert len(pl) >= 1 and pl[0]["zone"] == "Asia/Kolkata"
 
-    leg = client.get("/v1/knowledge/legacy?limit=10").json()
-    assert leg["meta"]["total_rows"] == 7744
-    assert leg["meta"]["horexpro_rows"] == 6690
-    assert leg["meta"]["kundli_pro_rows"] == 1054
-    assert leg["returned"] == 10
-
-    leg_kp = client.get("/v1/knowledge/legacy?source=KUNDLI_PRO_DEF&limit=5").json()
-    assert leg_kp["matched"] == 1054
+    # Legacy text is quarantined. Neither filters nor ordinary requests may expose it.
+    for query in ("limit=10", "source=KUNDLI_PRO_DEF&limit=5"):
+        legacy = client.get(f"/v1/knowledge/legacy?{query}")
+        assert legacy.status_code == 410
+        assert legacy.json()["detail"]["code"] == "LEGACY_CORPUS_DISABLED"
+        assert "rows" not in legacy.json()
 
     pr = client.post("/v1/kundali/predict", json=payload)
     assert pr.status_code == 200

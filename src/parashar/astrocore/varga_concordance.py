@@ -13,7 +13,9 @@ def evaluate_varga_concordance(
     stab = stability or {}
     d9_s = float(stab.get("d9", 1.0))
     d10_s = float(stab.get("d10", 1.0))
-    lagna_s = float(stab.get("lagna", 1.0))
+    d24_s = float(stab.get("d24", 0.0))
+    d7_s = float(stab.get("d7", 0.0))
+    d30_s = float(stab.get("d30", 0.0))
 
     def _classify(key: str, stable: bool, conf_val: float, d1_ok: bool) -> dict[str, Any]:
         if key not in nf:
@@ -46,20 +48,20 @@ def evaluate_varga_concordance(
         ),
         "D24": _classify(
             "varga.d24.study_houses_strong",
-            lagna_s >= 0.85,
-            lagna_s,
+            d24_s >= 0.85,
+            d24_s,
             str(nf.get("bhava.5.bala_tier", "MODERATE")) != "WEAK",
         ),
         "D7": _classify(
             "varga.d7.h5_lord_strong",
-            lagna_s >= 0.85,
-            lagna_s,
+            d7_s >= 0.85,
+            d7_s,
             str(nf.get("bhava.5.bala_tier", "MODERATE")) != "WEAK",
         ),
         "D30": _classify(
             "varga.d30.strength_vs_affliction",
-            lagna_s >= 0.85,
-            lagna_s,
+            d30_s >= 0.85,
+            d30_s,
             str(nf.get("bhava.1.bala_tier", "MODERATE")) != "WEAK",
         ),
     }

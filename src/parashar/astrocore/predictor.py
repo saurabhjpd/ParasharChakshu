@@ -46,7 +46,7 @@ from parashar.astrocore.timing_lp import (
 )
 from parashar.astrocore.varga_facts import extract_varga_facts
 from parashar.astrocore.vargas import varga_sign, whole_sign_house
-from parashar.astrocore.varshaphal import compute_varshaphal
+from parashar.astrocore.varshaphal import active_mudda_lord, compute_varshaphal
 from parashar.astrocore.yogas import detect_doshas, detect_yogas
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.contracts.zodiac import PLANETS, SIGNS
@@ -207,19 +207,31 @@ def predict_comprehensive(
             "favorable": favorable,
         }
 
-    # 4. Annual Varshaphal for target_utc.year
+    # 4. Use the latest solar return, even before this calendar year's anniversary.
     birth_jd = float(julian_day_ut(k.birth_utc))
-    vp = compute_varshaphal(
-        eph,
-        cfg,
-        plons["SU"],
-        asc_sign,
-        birth_jd,
-        lat,
-        lon_east,
-        target_utc.year,
-        k.birth_utc.year,
-    )
+
+    def annual(cycle: int) -> dict[str, Any]:
+        return compute_varshaphal(
+            eph,
+            cfg,
+            plons["SU"],
+            asc_sign,
+            birth_jd,
+            lat,
+            lon_east,
+            k.birth_utc.year + cycle,
+            k.birth_utc.year,
+        )
+
+    age = int((jd_target - birth_jd) / 365.25636)
+    vp = annual(age)
+    start = datetime.fromisoformat(vp["varsha_pravesh_utc"])
+    if age > 0 and start > target_utc:
+        vp = annual(age - 1)
+    elif (target_utc - start).days >= 365:
+        following = annual(age + 1)
+        if datetime.fromisoformat(following["varsha_pravesh_utc"]) <= target_utc:
+            vp = following
 
     # 5. Domain-by-domain separated promise/capacity/affliction + timing predictions
     cb_info = chandrabala(t_signs["MO"], natal_mo_sign)
@@ -427,6 +439,9 @@ def predict_comprehensive(
         },
         "varshaphal_summary": {
             "year": vp["year"],
+            "varsha_pravesh_utc": vp["varsha_pravesh_utc"],
+            "muntha_house": whole_sign_house(vp["muntha_sign"], vp["varsha_lagna_sign"]),
+            "active_mudda_lord": active_mudda_lord(vp["mudda_dasha"], target_utc),
             "muntha_sign": vp["muntha_sign"],
             "varshesh": vp["varshesh"],
             "varsha_lagna_sign": vp["varsha_lagna_sign"],
@@ -488,13 +503,26 @@ def compute_10yr_outlook(
             "vimshottari_periods": annual_periods(k.dasha, k.birth_utc, yr),
         }
         if dt < k.birth_utc:
-            rows.append({
-                **timing, "year": yr, "snapshot_status": "PREBIRTH",
-                "md": None, "ad": None, "pd": None, "chara_sign": None,
-                "ju_sign": None, "ju_house": None, "ju_bav": None, "ju_sav": None,
-                "sa_sign": None, "sa_house": None, "sa_bav": None, "sa_sav": None,
-                "activated_domains": [],
-            })
+            rows.append(
+                {
+                    **timing,
+                    "year": yr,
+                    "snapshot_status": "PREBIRTH",
+                    "md": None,
+                    "ad": None,
+                    "pd": None,
+                    "chara_sign": None,
+                    "ju_sign": None,
+                    "ju_house": None,
+                    "ju_bav": None,
+                    "ju_sav": None,
+                    "sa_sign": None,
+                    "sa_house": None,
+                    "sa_bav": None,
+                    "sa_sav": None,
+                    "activated_domains": [],
+                }
+            )
             continue
         vpath = running_at(k.dasha, offset(dt, k.birth_utc))
         lords = vpath[-1].lords if vpath else ()
@@ -514,8 +542,13 @@ def compute_10yr_outlook(
         sa_sav = int(ak["sav"][sa_s - 1])
 
         ch_cur = next(
-            (c for c in chara if datetime.fromisoformat(str(c["start"])) <= dt
-             < datetime.fromisoformat(str(c["end"]))),
+            (
+                c
+                for c in chara
+                if datetime.fromisoformat(str(c["start"]))
+                <= dt
+                < datetime.fromisoformat(str(c["end"]))
+            ),
             None,
         )
         act_doms = sorted({domain_map.get(ju_h, "general"), domain_map.get(sa_h, "general")})

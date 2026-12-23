@@ -25,20 +25,31 @@ _INTENT_RULES: tuple[tuple[str, str, tuple[str, ...]], ...] = (
         ),
     ),
     ("business", "career", ("business", "startup", "venture", "self-employed", "व्यापार", "व्यवसाय")),
+    ("promotion", "career", ("promotion", "promoted", "प्रमोशन", "पदोन्नति")),
     (
         "employment",
         "career",
-        ("job", "promotion", "salary", "office", "career", "नौकरी", "प्रमोशन", "करियर"),
+        ("job", "salary", "office", "career", "नौकरी", "करियर"),
     ),
     (
         "marriage_timing",
         "relationships",
-        ("when will i marry", "marriage timing", "विवाह कब", "शादी कब"),
+        ("when will i marry", "when will i get married", "marriage timing", "विवाह कब", "शादी कब"),
     ),
     (
         "relationships",
         "relationships",
-        ("marriage", "spouse", "partner", "relationship", "विवाह", "शादी", "रिश्ते"),
+        (
+            "marriage",
+            "marry",
+            "wedding",
+            "spouse",
+            "partner",
+            "relationship",
+            "विवाह",
+            "शादी",
+            "रिश्ते",
+        ),
     ),
     (
         "property",
@@ -71,7 +82,7 @@ def classify_intent(question: str) -> dict[str, Any]:
     q_low = q.lower()
     restricted = bool(_R03_RESTRICTED_RE.search(q_low))
 
-    intent, domain = "general_guidance", "career"
+    intent, domain = "general_guidance", "general"
     best_hits = 0
     for it_name, dom, kws in _INTENT_RULES:
         hits = sum(1 for kw in kws if kw in q_low)

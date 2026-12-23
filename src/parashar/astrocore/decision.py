@@ -172,7 +172,7 @@ _DOMAIN_CONFIG: dict[str, dict[str, Any]] = {
 def classify_question(question: str) -> str:
     """Deterministically classify a user question into one of the 5 core Jyotish domains."""
     q = question.strip().lower()
-    best_dom = "career"
+    best_dom = "general"
     best_hits = 0
     for dom, kws in _DOMAIN_KEYWORDS:
         hits = sum(1 for kw in kws if kw in q)
@@ -211,19 +211,26 @@ def build_decision_brief(
 ) -> dict[str, Any]:
     """Assemble a grounded, human-style reasoning brief following the P0 Decision contract."""
     domain = domain_override if domain_override in _DOMAIN_CONFIG else classify_question(question)
+    if domain not in _DOMAIN_CONFIG:
+        raise ValueError("A supported decision domain is required")
     cfg = _DOMAIN_CONFIG[domain]
-    dom_obj = next((d for d in pred["domains"] if d["domain"] == domain), pred["domains"][0])
+    event = pred.get("event_judgement") or {}
+    varga = event.get("varga", cfg["varga"])
+    dom_obj = next(d for d in pred["domains"] if d["domain"] == domain)
 
     min_bt = min(
         float(confidence.get("lagna", 1.0)),
         float(confidence.get("bhava_chalit", 1.0)),
-        float(confidence.get("d9", 1.0)),
+        float(confidence.get(varga.lower(), 1.0)),
     )
     bt_rel = "HIGH" if min_bt >= 0.95 else ("MODERATE" if min_bt >= 0.85 else "LOW")
 
     supporting: list[dict[str, Any]] = []
     qualifying: list[dict[str, Any]] = []
+    context: list[dict[str, Any]] = []
     for st in ranked_insights:
+        if st.get("domain") != domain or confidence.get("lagna") != 1.0:
+            continue
         cat = st.get("presentation_category")
         entry = {
             "rule_id": st["rule_id"],
@@ -235,7 +242,9 @@ def build_decision_brief(
         }
         if cat == "QUALIFICATION":
             qualifying.append(entry)
-        elif st.get("domain") == domain or cat in ("MAIN_INDICATION", "TIMING_INFLUENCE"):
+        elif st.get("context_kind") or cat == "TIMING_INFLUENCE":
+            context.append(entry)
+        else:
             supporting.append(entry)
 
     # Include separated P/C/A/T & afflictions from predictor
@@ -271,7 +280,7 @@ def build_decision_brief(
         if y.get("snapshot_status", "AVAILABLE") == "AVAILABLE"
         if not (y.get("narrative_basis") or {}).get("prebirth")
         if (y.get("narrative_basis") or {}).get("house_interpretations_available") is not False
-        if domain in y["activated_domains"] or y["ju_bav"] >= 5
+        if domain in y["activated_domains"] and y.get("phase") != "PAST"
     ][:5]
 
     p_score = float(dom_obj.get("natal_promise_score", 0.5))
@@ -294,21 +303,30 @@ def build_decision_brief(
         "निर्णय लेने से पहले सहायक संकेतों और व्यावहारिक बातों दोनों पर ध्यान दें।"
     )
 
+    if "summary" in event:
+        summary_en = event["summary"]["en"] + " " + summary_en
+        summary_hi = event["summary"]["hi"] + " " + summary_hi
+
     dom_evidence = evaluate_domain_evidence(pred.get("normalized_facts", {}), pred, confidence)
     return {
         "question": question,
         "domain": domain,
         "birth_time_reliability": bt_rel,
-        "domain_evidence": dom_evidence.get(domain, {}),
+        "domain_evidence": dom_evidence.get(
+            "marriage" if domain == "relationships" else domain, {}
+        ),
+        "event_judgement": pred.get("event_judgement"),
         "natal_indications": {
+            "context": context,
             "supporting": supporting[:5],
             "qualifying": qualifying[:4],
         },
         "relevant_chart_factors": {
-            "houses": cfg["houses"],
-            "primary_lord": dom_obj["primary_lord"],
-            "karakas": cfg["karakas"],
-            "varga": cfg["varga"],
+            "houses": event.get("houses", cfg["houses"]),
+            "primary_lord": event.get("focal_lord", dom_obj["primary_lord"]),
+            "karakas": list(event.get("karakas", cfg["karakas"])),
+            "varga": varga,
+            "score_scope": domain,
             "natal_promise_score": p_score,
             "delivery_capacity_score": c_score,
             "affliction_load": a_score,
@@ -328,16 +346,19 @@ def build_decision_brief(
             "hi": cfg["checklist_hi"],
         },
         "confidence": {
-            "calculation": 0.99,
+            "calculation": None,
             "birth_time": round(min_bt, 4),
-            "interpretation_evidence": round(min(0.95, 0.55 + 0.08 * len(supporting)), 2),
+            "interpretation_evidence": None,
+            "calibrated": False,
         },
         "judgement_framework": judgement_framework or {},
         "contradiction_resolution": contradiction_resolution
         or {
             "supporting_count": len(supporting),
             "qualifying_count": len(qualifying),
-            "balance": "BALANCED" if supporting and qualifying else "SUPPORTIVE",
+            "balance": ("BALANCED" if qualifying else "SUPPORTIVE")
+            if supporting
+            else ("CAUTIONARY" if qualifying else "INSUFFICIENT"),
         },
         "summary": {"en": summary_en, "hi": summary_hi},
     }

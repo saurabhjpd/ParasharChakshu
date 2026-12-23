@@ -16,6 +16,9 @@ SPECIFICITY_WEIGHT: dict[str, float] = {
 CONFIDENCE_CUTOFFS: dict[str, tuple[float, float, float]] = {
     "confidence.lagna": (0.98, 0.90, 0.80),
     "confidence.bhava_chalit": (0.98, 0.90, 0.80),
+    "confidence.d7": (0.98, 0.90, 0.85),
+    "confidence.d24": (0.98, 0.90, 0.85),
+    "confidence.d30": (0.98, 0.90, 0.85),
     "confidence.d9": (0.98, 0.90, 0.85),
     "confidence.d10": (0.98, 0.90, 0.85),
     "confidence.d60": (0.995, 0.98, 0.95),
@@ -28,13 +31,10 @@ def _required_confidence_keys(matched_facts: list[str], rule_id: str = "") -> li
     """Identify which confidence.* keys govern a statement's matched facts."""
     keys = {"confidence.lagna"}
     for fk in matched_facts:
-        if "d60" in fk:
-            keys.add("confidence.d60")
-        elif "d9" in fk:
-            keys.add("confidence.d9")
-        elif "d10" in fk:
-            keys.add("confidence.d10")
-        elif "chalit" in fk:
+        for part in fk.split("."):
+            if f"confidence.{part}" in CONFIDENCE_CUTOFFS:
+                keys.add(f"confidence.{part}")
+        if "chalit" in fk:
             keys.add("confidence.bhava_chalit")
     if rule_id.startswith("R-VAR-"):
         keys.add("confidence.d9")
@@ -135,13 +135,22 @@ def rank_statements(
     max_per_domain: int = 3,
     min_relevance: float = 35.0,
     primary_domain: str | None = None,
+    decisions: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     """Apply RULE_RANKER_V1: confidence gate, relevance scoring, and MMR diversity selection."""
     conf = confidence_map or {}
     candidates: list[dict[str, Any]] = []
 
+    def record(item: dict[str, Any], reason: str) -> None:
+        if decisions is not None:
+            decisions[item["rule_id"]] = reason
+
     for raw in statements:
+        if primary_domain and raw.get("domain") != primary_domain:
+            record(raw, "OTHER_DOMAIN")
+            continue
         if raw.get("rule_role") in ("FACT", "EVIDENCE"):
+            record(raw, "ROLE")
             continue
         item = dict(raw)
         trace = dict(item.get("evidence_trace", {}))
@@ -150,6 +159,10 @@ def rank_statements(
             str(item["tier"]), matched, conf, rule_id=str(item.get("rule_id", ""))
         )
         if eff_tier is None:
+            record(raw, "UNSTABLE")
+            continue
+        if raw.get("context_kind") and conf and conf.get("confidence.lagna") != 1.0:
+            record(raw, "UNSTABLE")
             continue
 
         fams = list(trace.get("independent_evidence_families") or [])
@@ -184,9 +197,18 @@ def rank_statements(
             2,
         )
         if score < min_relevance:
+            record(raw, "LOW_RELEVANCE")
             continue
 
         cat = _classify_presentation(item)
+        if item.get("context_kind"):
+            # Keep chart context separate from supporting conclusions.
+            group = str(trace.get("conflict_group", ""))
+            if group.endswith((".attenuation", ".mod", ".papa")) or item["rule_id"] in (
+                "R-YOGA-0042",
+                "R-YOGA-0064",
+            ):
+                cat = "QUALIFICATION"
         item["tier"] = eff_tier
         item["relevance_score"] = score
         item["presentation_category"] = cat
@@ -219,8 +241,11 @@ def rank_statements(
     seen_claims: set[str] = set()
     pool = list(candidates)
 
+    # Prefer a new source family over repeating one already represented.
+    # Retain relevance, confidence and conflict gates for every family.
     while pool and len(selected) < limit:
         best_idx = -1
+        best_key = (False, -1e9)
         best_mmr = -1e9
         for idx, cand in enumerate(pool):
             dom = str(cand.get("domain", "general"))
@@ -242,7 +267,9 @@ def rank_statements(
             cat = str(cand.get("presentation_category", "MAIN_INDICATION"))
             bucket_bonus = 0.12 if bucket_counts.get(cat, 0) < bucket_targets.get(cat, 2) else 0.0
             mmr = 0.75 * (float(cand["relevance_score"]) / 100.0) - 0.25 * max_sim + bucket_bonus
-            if mmr > best_mmr:
+            key = (pfx not in prefix_counts, mmr)
+            if key > best_key:
+                best_key = key
                 best_mmr = mmr
                 best_idx = idx
 
@@ -251,6 +278,7 @@ def rank_statements(
         chosen = pool.pop(best_idx)
         chosen["mmr_score"] = round(best_mmr, 4)
         selected.append(chosen)
+        record(chosen, "SELECTED")
         dom = str(chosen.get("domain", "general"))
         domain_counts[dom] = domain_counts.get(dom, 0) + 1
         pfx = "-".join(str(chosen.get("rule_id", "")).split("-")[:2])
@@ -262,4 +290,18 @@ def rank_statements(
         if claim:
             seen_claims.add(claim)
 
+    if decisions is not None:
+        for item in pool:
+            domain = str(item.get("domain", "general"))
+            prefix = "-".join(str(item["rule_id"]).split("-")[:2])
+            trace = item["evidence_trace"]
+            claim = str(trace.get("claim_key") or trace.get("conflict_group") or "")
+            reason = "RESULT_LIMIT"
+            if domain_counts.get(domain, 0) >= max_per_domain:
+                reason = "DOMAIN_LIMIT"
+            elif prefix in ("R-JAI", "R-SYN") and prefix_counts.get(prefix, 0) >= 2:
+                reason = "SOURCE_LIMIT"
+            elif claim in seen_claims and trace.get("conflict_resolution", "RESOLVE") == "RESOLVE":
+                reason = "DUPLICATE_CLAIM"
+            record(item, reason)
     return selected

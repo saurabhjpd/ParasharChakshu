@@ -1,0 +1,95 @@
+{
+  "subjects": 36,
+  "subject_dates": 578,
+  "requests": 594,
+  "historical_offset": {
+    "conflicting_subjects": 1,
+    "replayed_dates": 16,
+    "affected_paired_scores": 4,
+    "zone_only_max_solar_error_degrees": 0.0401175
+  },
+  "swiss_sign_checks": 3468,
+  "swiss_house_checks": 3468,
+  "house_mismatches": 0,
+  "solar_return_checks": 578,
+  "max_solar_error_degrees": 3.24e-05,
+  "connective_references": {
+    "general": 391,
+    "event_specific": 216,
+    "event_only_by_bank": {
+      "BHAVS": 80,
+      "GOCH": 48,
+      "NKAT": 44
+    },
+    "combined": 563
+  },
+  "sign_mismatches": 0,
+  "baseline_event_pairs": 141,
+  "changed_scores": [],
+  "ranking": {
+    "R-BHAV-": {
+      "distinct_matched": 139,
+      "distinct_returned": 24,
+      "occurrences": {
+        "RESULT_LIMIT": 6354,
+        "DOMAIN_LIMIT": 146,
+        "SELECTED": 436
+      }
+    },
+    "R-GRBH-": {
+      "distinct_matched": 107,
+      "distinct_returned": 15,
+      "occurrences": {
+        "RESULT_LIMIT": 4655,
+        "SELECTED": 327,
+        "DOMAIN_LIMIT": 220
+      }
+    },
+    "R-YOGA-": {
+      "distinct_matched": 57,
+      "distinct_returned": 10,
+      "occurrences": {
+        "SELECTED": 369,
+        "RESULT_LIMIT": 2941,
+        "DOMAIN_LIMIT": 111
+      }
+    },
+    "R-": {
+      "distinct_matched": 402,
+      "distinct_returned": 119,
+      "occurrences": {
+        "RESULT_LIMIT": 22488,
+        "SELECTED": 4624,
+        "LOW_RELEVANCE": 1162,
+        "DOMAIN_LIMIT": 1172
+      }
+    }
+  },
+  "exclusions": {
+    "unmapped": 21
+  },
+  "splits": {
+    "calibration": {
+      "subjects": 27,
+      "pairs": 104,
+      "event_contacts": 2,
+      "comparison_contacts": 8,
+      "subject_mean_difference_pp": -5.8,
+      "bootstrap_95_pp": [
+        -11.23,
+        -0.62
+      ]
+    },
+    "holdout": {
+      "subjects": 9,
+      "pairs": 31,
+      "event_contacts": 2,
+      "comparison_contacts": 1,
+      "subject_mean_difference_pp": 6.11,
+      "bootstrap_95_pp": [
+        -4.44,
+        19.44
+      ]
+    }
+  }
+}

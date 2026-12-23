@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from parashar.astrocore.forecast import jd_to_utc
@@ -186,6 +187,18 @@ def varsha_pravesh_jd(
     return 0.5 * (lo + hi)
 
 
+def active_mudda_lord(periods: list[dict[str, Any]], instant: datetime) -> str | None:
+    """Never extend a scaled Mudda period across a gap between solar returns."""
+    for period in periods:
+        if (
+            datetime.fromisoformat(period["start_utc"])
+            <= instant
+            < datetime.fromisoformat(period["end_utc"])
+        ):
+            return str(period["lord"])
+    return None
+
+
 def compute_varshaphal(
     eph: EphemerisPort,
     config: EphemerisConfig,
@@ -199,7 +212,7 @@ def compute_varshaphal(
 ) -> dict[str, Any]:
     """Compute annual Tajika Varshaphal: Varsha Pravesh, Muntha, Varshesh, Mudda Dasha, Tajika Yogas (FR-1007)."""
     age = max(0, target_year - birth_year)
-    vp_jd = varsha_pravesh_jd(eph, config, natal_sun_lon, birth_jd, age)
+    vp_jd = birth_jd if age == 0 else varsha_pravesh_jd(eph, config, natal_sun_lon, birth_jd, age)
     vp_utc = jd_to_utc(vp_jd)
     asc_lon = eph.ascendant(vp_jd, lat, lon_east, config)
     varsha_lagna = int(asc_lon // 30) + 1

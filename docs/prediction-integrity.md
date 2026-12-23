@@ -27,4 +27,52 @@ The transit score uses house contacts and aspects, BAV, SAV, Jupiter Kakshya, Ch
 
 At 2020-01-01 00:00 UTC, replaying only the birth inputs from the 36 frozen fixtures against the baseline and this branch yielded 34 comparable charts. Domain, score, effective index, timing score and polarity matched across all 170 comparable rows. The two 1901 charts for Disney and Heisenberg exceeded the supplied Vimshottari tables. This checks compatibility only. No event labels were used.
 
-Remaining work includes sampling transit changes within periods, defining event eligibility and contradictory evidence, and evaluating any alternative scoring on independent event data. Keep the existing holdout separate from model selection. The repository's frozen fixtures carry an older engine identifier and cannot stand in for a fresh baseline run.
+## Question-specific judgement
+
+The prediction API returns `event_judgements` for career change, employment, business, promotion, marriage timing, relationships, wealth, property, education, family and travel. Each assessment names its focal house, separates supporting and opposing indications, and lists related houses and planetary roles. The same planet can have several roles. It appears once in the assessment. The English and Hindi summaries describe the focal house and flag conflicts with the current period or divisional chart.
+
+A business question starts with house 7, employment with house 6 and promotion with house 10. Each may still display the broader career index. The index has no calibrated event probability. For a family question there is no numerical family model, so the decision API returns `UNAVAILABLE`. A changing ascendant suppresses house-based judgement. The stability calculation now tests D7, D24 and D30 directly. D2, D4 and D12 confirmations remain unavailable in this evidence graph.
+
+For the annual matrix, the engine selects the latest solar return at or before the requested instant. It measures Muntha from the annual ascendant and looks up the active Mudda period with an inclusive start and exclusive end. Where the scaled period table leaves a gap, the annual rule is omitted.
+
+## Knowledge coverage
+
+On the historical replay, 402 distinct interpretation IDs matched across 578 subject-date combinations. The top eight per request included 119 distinct IDs. Of 303 matched house-lord, planet-in-house and yoga rules, 49 reached those lists. With `include_evidence_audit=true`, use `ranking_decisions` to distinguish selection, relevance cutoffs, stability checks and output limits. The audit also exposes the contextual rule IDs, facts and references used in the assessments.
+
+Published reference lookups are counted separately. The selector coverage test varies house signs, transit houses, lunar positions and period lords independently. It measures which IDs the lookup can return. The replay measures which IDs appeared for the actual inputs.
+
+| Published references | Possible IDs | Observed IDs |
+| --- | ---: | ---: |
+| General chart output | 507 | 391 |
+| Additional house-in-sign rows | 96 | 80 |
+| Additional Moon-relative transit rows | 48 | 48 |
+| Additional lunar attributes | 54 | 44 |
+| Combined distinct IDs | 705 | 563 |
+
+Each assessment links to `event_references` by ID. Conditions, exceptions and citation status accompany the references. Generated or uncited rows remain exploratory. The general list includes background methods. None of these counts measures independent evidence, expert approval or successful forecasts.
+
+## Independent calculation checks and historical replay
+
+[Recorded aggregate results](../validation_suite/independent_audit_report/judgement_replay.json) accompany the [replay runner](../validation_suite/replay_judgement.py). To reproduce them from the repository root, use the dev and oracle extras, the default DE421 kernel and a fresh output directory.
+
+```sh
+PYTHONPATH=src python -m validation_suite.replay_judgement --workers 6 --output /tmp/pc-review
+cmp /tmp/pc-review/summary.json validation_suite/independent_audit_report/judgement_replay.json
+```
+
+The runner sends only birth inputs and dates to the prediction API. It checks the same 36 subjects used in previous evaluations. Across 594 API calls, the original timezone inputs reproduced all 141 stored pairs of domain and timing scores. The historical record for one subject gives a UTC offset one hour different from the timezone database. The runner retains the original comparison and separately repeats all 16 dates for that subject using the documented offset. Four stored event pairs change under the different input. The remaining figures use the documented times. Production timezone conversion is unchanged.
+
+Swiss Ephemeris with Moshier and Lahiri agreed on 3,468 transit signs and 3,468 houses measured from the natal Moon. The six planets checked were the Sun, Mars, Mercury, Jupiter, Venus and Saturn. Across 578 date checks, the largest absolute difference between the Sun's sidereal longitude at the computed return and its natal longitude was 0.0000324° with the documented offset and 0.0401175° with timezone data alone. Several dates can share a return. Swiss Ephemeris runs only in the validation process.
+
+### Timing experiment
+
+The candidate requires simultaneous full Jupiter and Saturn contact with the focal house and a link to its lord or occupants through the active Vimshottari MD, AD or PD. To inspect it, enable the evidence audit and read `research_contacts`. An optional `research_window_days` from 1 to 730 splits period intervals at direct and retrograde ingresses. The replay tests contact on individual dates. It does not evaluate future window accuracy.
+
+| Previously seen split | People | Pairs | Event contacts | Comparison contacts | Mean paired difference per person | 95% bootstrap interval |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Calibration | 27 | 104 | 2 | 8 | −5.80 pp | −11.23 to −0.62 pp |
+| Holdout | 9 | 31 | 2 | 1 | +6.11 pp | −4.44 to +19.44 pp |
+
+The runner maps career, public life and achievement to the career house, marriage to the marriage house and family to the family house. It omits 21 events without an applicable mapping. It samples at noon UTC, using July 1 for year-only records and the 15th for month-only records. Each event is paired with the nearest eligible comparison year for the same person on a four-year age grid starting at 18 and capped at 2025. Comparison dates fall on June 15 and exclude documented event years and their adjacent years. They can repeat and may include undocumented events. The bootstrap resamples whole people 5,000 times.
+
+The signal appeared on 4 of 135 event dates and 9 paired comparison dates. It stays out of scores and recommendations. The small, previously examined holdout cannot establish predictive accuracy. A fresh test would need independently collected cases, predefined outcomes and dates, verified comparison periods, and frozen predictions before outcome disclosure.

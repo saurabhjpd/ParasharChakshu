@@ -77,13 +77,19 @@ JUDGEMENT_FRAMEWORKS: dict[str, dict[str, Any]] = {
 
 def resolve_contradictions(statements: list[dict[str, Any]]) -> dict[str, Any]:
     """Summarize supporting vs qualifying/opposing indications across domains."""
-    supporting = [s for s in statements if s.get("presentation_category") != "QUALIFICATION"]
+    supporting = [
+        s
+        for s in statements
+        if not s.get("context_kind") and s.get("presentation_category") == "MAIN_INDICATION"
+    ]
     qualifying = [s for s in statements if s.get("presentation_category") == "QUALIFICATION"]
     return {
         "supporting_count": len(supporting),
         "qualifying_count": len(qualifying),
         "balance": (
-            "SUPPORTIVE"
+            "INSUFFICIENT"
+            if not supporting and not qualifying
+            else "SUPPORTIVE"
             if len(supporting) > len(qualifying) * 2
             else ("BALANCED" if supporting and qualifying else "CAUTIONARY")
         ),

@@ -49,7 +49,7 @@ from parashar.astrocore.dasha import (
     build_yogini_dasha,
 )
 from parashar.astrocore.decision import build_decision_brief, classify_question
-from parashar.astrocore.forecast import forecast_report
+from parashar.astrocore.forecast import forecast_report, scan_events
 from parashar.astrocore.gochara import compute_sadesati_windows
 from parashar.astrocore.monthly_phaladesh import generate_monthly_phaladesh
 from parashar.astrocore.jaimini import (
@@ -85,11 +85,14 @@ from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa, vara_weekday_mon0
 from parashar.astrocore.prasna import evaluate_prasna
 from parashar.astrocore.annual_timing import PredictionDateError
-from parashar.astrocore.evidence_graph import build_prediction_audit
+from parashar.astrocore.evidence_graph import (
+    build_prediction_audit,
+    build_integrated_evidence_graph,
+)
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
 from parashar.astrocore.yearly_narrative import enrich_yearly_outlook_with_narratives
 from parashar.astrocore.safety import detect_distress, safety_brief
-from parashar.astrocore.sensitivity import analyze_uncertainty, calculate_stability
+from parashar.astrocore.sensitivity import STABILITY_KEYS, analyze_uncertainty, calculate_stability
 from parashar.astrocore.source2_tables import AYANAMSA_MODES
 from parashar.astrocore.strength import (
     GRAHAS_7,
@@ -123,7 +126,16 @@ from parashar.astrocore.varshaphal import (
 )
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
-from parashar.decision_intelligence import ConversationManager, investigate_question
+from parashar.decision_intelligence import (
+    ConversationManager,
+    classify_intent,
+    investigate_question,
+)
+from parashar.decision_intelligence.event_judgement import (
+    assess_events,
+    intersection_windows,
+    timing_contacts,
+)
 from parashar.decision_intelligence.response_builder import (
     format_response_mode,
     retrieve_classical_citations,
@@ -152,6 +164,7 @@ from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradic
 from parashar.knowledge.specialist_engine import (
     check_excluded_domain,
     evaluate_connective_for_chart,
+    event_reference_sources,
     load_connective_rules,
     load_specialist_bank,
     validate_connective_graph,
@@ -701,18 +714,17 @@ def create_app(
             asc_lon = float(k.lagna["longitude"])
             psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
             stab_pdf = calculate_stability(_to_birth_input(req), engine(), cfg, 0)
-            conf_pdf = {
-                f"confidence.{ck}": float(stab_pdf[ck])
-                for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
-            }
+            conf_pdf = {f"confidence.{ck}": float(stab_pdf[ck]) for ck in STABILITY_KEYS}
             pdf_domains = pred.get("domains") or []
             pdf_year_evidence: dict[str, Any] = {
                 "supporting_domains": [
-                    str(d["domain"]) for d in pdf_domains
+                    str(d["domain"])
+                    for d in pdf_domains
                     if isinstance(d, dict) and d.get("timing_polarity") == "SUPPORTIVE"
                 ],
                 "caution_domains": [
-                    str(d["domain"]) for d in pdf_domains
+                    str(d["domain"])
+                    for d in pdf_domains
                     if isinstance(d, dict) and d.get("timing_polarity") == "CAUTIOUS"
                 ],
                 "birth_time_confidence": conf_pdf,
@@ -1389,10 +1401,13 @@ def create_app(
         req: BirthRequest,
         as_of_utc: datetime | None = Query(default=None),  # noqa: B008
         include_evidence_audit: bool = Query(default=False),
+        research_window_days: int = Query(default=0, ge=0, le=730),
         birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
     ) -> dict[str, Any]:
         k = run(req)
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        if research_window_days and not include_evidence_audit:
+            raise HTTPException(422, "research_window_days requires include_evidence_audit")
         # Single normalized UTC instant used consistently across predictor, outlook, age, Muntha, and connective rules.
         prediction_instant = as_of_utc if as_of_utc is not None else datetime.now(UTC)
         if prediction_instant.tzinfo is None:
@@ -1413,10 +1428,7 @@ def create_app(
             stab = calculate_stability(
                 _to_birth_input(req), engine(), cfg, birth_time_interval_minutes
             )
-            conf_map = {
-                f"confidence.{ck}": float(stab[ck])
-                for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
-            }
+            conf_map = {f"confidence.{ck}": float(stab[ck]) for ck in STABILITY_KEYS}
             pred["confidence"] = stab
             pred["normalized_facts"].update(conf_map)
             pred["patrika_profile"] = evaluate_patrika_profile(pred.pop("patrika_facts"))
@@ -1427,11 +1439,15 @@ def create_app(
                     confidence_map=conf_map,
                 )
             ]
+            decisions: dict[str, str] = {}
+            context: list[dict[str, Any]] = []
             pred["ranked_insights"] = [
                 {**r, "evidence_grade": "EXPLORATORY_NON_SME"}
                 for r in evaluate_ranked_knowledge_bank(
                     pred["normalized_facts"],
                     confidence_map=conf_map,
+                    decisions=decisions if include_evidence_audit else None,
+                    context=context,
                     limit=8,
                 )
             ]
@@ -1484,87 +1500,160 @@ def create_app(
             moon_p = next(p for p in k.planets if p["id"] == "MO")
             moon_sign = int(moon_p["sign"])
             tg_planets = (pred.get("transit_gate") or {}).get("planets") or {}
-            ju_mh = int((tg_planets.get("JU") or {}).get("house_from_moon", 1))
-            sa_mh = int((tg_planets.get("SA") or {}).get("house_from_moon", 1))
+            ju_mh = (tg_planets.get("JU") or {}).get("house_from_moon")
+            sa_mh = (tg_planets.get("SA") or {}).get("house_from_moon")
             vim_active = (pred.get("dasha_convergence") or {}).get("vimshottari") or []
-            md_active = str(vim_active[0]) if len(vim_active) > 0 else k.dasha.birth_lord
-            ad_active = str(vim_active[1]) if len(vim_active) > 1 else md_active
+            md_active = str(vim_active[0]) if vim_active else ""
+            ad_active = str(vim_active[1]) if len(vim_active) > 1 else ""
             vp_sum = pred.get("varshaphal_summary") or {}
-            age_yrs = max(0, cur_yr - req.local.year)
-            muntha_h = int(
-                vp_sum.get("muntha_house")
-                or (((((asc_sign - 1 + age_yrs) % 12) + 1) - asc_sign) % 12) + 1
-            )
             pred["connective_insights"] = evaluate_connective_for_chart(
-                asc_sign=asc_sign,
-                moon_nakshatra_idx=int(moon_p.get("nakshatra", 1)),
-                moon_pada=int(moon_p.get("pada", 1)),
+                asc_sign=asc_sign if stab["lagna"] == 1.0 else 0,
+                moon_nakshatra_idx=int(moon_p["nakshatra"]),
+                moon_pada=int(moon_p["pada"]),
                 moon_sign=moon_sign,
                 md_lord=md_active,
                 ad_lord=ad_active,
                 ju_moon_house=ju_mh,
                 sa_moon_house=sa_mh,
-                muntha_house=muntha_h,
+                muntha_house=vp_sum.get("muntha_house") if stab["lagna"] == 1.0 else None,
+                mudda_lord=vp_sum.get("active_mudda_lord"),
                 limit=24,
             )
             if include_evidence_audit:
-                pred["evidence_audit"] = build_prediction_audit(k, pred, stab)
+                audit = build_prediction_audit(k, pred, stab)
+                audit["ranking_decisions"] = decisions
+                audit["context_rules"] = context
+                pred["evidence_audit"] = audit
+                graph = audit["judgement_graph"]
+            else:
+                graph = build_integrated_evidence_graph(k, pred, stab)
+            events = assess_events(pred, graph, stab, context)
+            pred["event_judgements"] = events
+            pred["event_references"] = event_reference_sources(
+                {
+                    rid
+                    for event in events.values()
+                    for rid in event.get("connective_reference_ids", [])
+                }
+            )
+            if include_evidence_audit:
+                end = prediction_instant + timedelta(days=research_window_days)
+                contacts = audit["research_contacts"] = {}
+                if stab["lagna"] == 1.0:
+                    changes = (
+                        scan_events(
+                            engine(),
+                            cfg,
+                            float(julian_day_ut(prediction_instant)),
+                            float(julian_day_ut(end)),
+                            bodies=("JU", "SA"),
+                            natal_lagna_sign=asc_sign,
+                        )
+                        if research_window_days
+                        else []
+                    )
+                    for intent, event in events.items():
+                        house = event["houses"][0]
+                        contacts[intent] = timing_contacts(
+                            house,
+                            pred["normalized_facts"],
+                            vim_active,
+                            {p: tg_planets[p]["house_from_lagna"] for p in ("JU", "SA")},
+                        )
+                        if research_window_days:
+                            contacts[intent]["windows"] = intersection_windows(
+                                house,
+                                pred,
+                                pred["yearly_outlook"],
+                                changes,
+                                prediction_instant,
+                                end,
+                            )
+                audit["research_status"] = "UNVALIDATED_EXCLUDED_FROM_SCORES"
             return pred
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
+
+    def attach_judgement(
+        k: Kundali,
+        pred: dict[str, Any],
+        stab: dict[str, Any],
+        question: str,
+        context: list[dict[str, Any]],
+        domain: str,
+    ) -> None:
+        ic = classify_intent(question)
+        if ic["r03_restricted"] or domain != ic["domain"]:
+            return
+        graph = build_integrated_evidence_graph(k, pred, stab)
+        event = assess_events(pred, graph, stab, context).get(ic["intent"])
+        if event:
+            refs = set(event.get("context_rule_ids", []))
+            event["sources"] = [r for r in context if r["rule_id"] in refs]
+            event["connective_references"] = event_reference_sources(
+                set(event.get("connective_reference_ids", []))
+            )
+            pred["event_judgement"] = event
 
     @app.post("/v1/kundali/ask")
     def ask_question_endpoint(req: AskRequest) -> dict[str, Any]:
         if detect_distress(req.question):
             return safety_brief(req.lang)
-        k = run(req)
-        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        intent = classify_intent(req.question)
+        target_dom = req.domain or intent["domain"]
+        if target_dom == "general" and not req.domain:
+            # Keep the older classifier's explicit bilingual health/education keywords.
+            target_dom = classify_question(req.question)
+        if target_dom not in {
+            "career",
+            "relationships",
+            "family",
+            "education",
+            "wealth",
+            "health",
+            "general",
+        }:
+            raise HTTPException(422, "Unsupported decision domain")
         try:
-            decision_instant = datetime.now(UTC)
-            pred = predict_comprehensive(
-                k,
-                engine(),
-                cfg,
-                req.latitude,
-                req.longitude,
-                as_of_utc=decision_instant,
-                gender=req.gender,
+            k, pred, stab, yearly, ranked = _prepare_decision_inputs(
+                req, req.question, req.birth_time_interval_minutes, target_dom
             )
-            stab = calculate_stability(
-                _to_birth_input(req), engine(), cfg, req.birth_time_interval_minutes
-            )
-            conf_map = {
-                f"confidence.{ck}": float(stab[ck])
-                for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
-            }
-            pred["normalized_facts"].update(conf_map)
-            target_dom = req.domain or classify_question(req.question)
-            ranked = evaluate_ranked_knowledge_bank(
-                pred["normalized_facts"],
-                confidence_map=conf_map,
-                limit=8,
-                primary_domain=target_dom,
-            )
-            asc_sign = int(k.lagna["sign"])
-            psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
-            ak = ashtakavarga(asc_sign, psigns)
-            yearly = enrich_yearly_outlook_with_narratives(
-                compute_10yr_outlook(
-                    k, engine(), cfg, ak, asc_sign, decision_instant.year - 3, years=11
-                ),
-                current_year=decision_instant.year,
-                asc_sign=asc_sign,
-                planets=k.planets,
-                birth_date=req.local.date(),
-                birth_time_confidence=conf_map,
-            )
+            if (
+                target_dom in ("family", "general")
+                or stab["lagna"] != 1.0
+                or intent["r03_restricted"]
+            ):
+                brief = investigate_question(
+                    question=req.question,
+                    k=k,
+                    pred=pred,
+                    stability=stab,
+                    yearly_outlook=yearly,
+                    ranked_insights=ranked,
+                    mode=req.mode,
+                    lang=req.lang,
+                    domain_override=target_dom,
+                )
+                if brief.get("r03_blocked"):
+                    return brief
+                brief["natal_indications"] = {
+                    "supporting": [],
+                    "qualifying": [],
+                    "context": ranked if stab["lagna"] == 1.0 else [],
+                }
+                brief["birth_time_reliability"] = "HIGH" if stab["lagna"] == 1.0 else "LOW"
+                brief["practical_considerations"] = {
+                    "en": ["Check independent evidence before relying on an interpretation."],
+                    "hi": ["व्याख्या पर भरोसा करने से पहले स्वतंत्र साक्ष्यों की जाँच करें।"],
+                }
+                return brief
             return build_decision_brief(
                 question=req.question,
                 pred=pred,
                 confidence=stab,
                 yearly_outlook=yearly,
                 ranked_insights=ranked,
-                domain_override=req.domain,
+                domain_override=target_dom,
                 judgement_framework=JUDGEMENT_FRAMEWORKS.get(target_dom, {}),
                 contradiction_resolution=resolve_contradictions(ranked),
             )
@@ -1983,10 +2072,11 @@ def create_app(
         )
 
     def _prepare_decision_inputs(
-        breq: BirthRequest, question: str, iv_min: int
+        breq: BirthRequest,
+        question: str,
+        iv_min: int,
+        domain_override: str | None = None,
     ) -> tuple[Kundali, dict[str, Any], dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
-        from parashar.decision_intelligence import classify_intent
-
         k = run(breq)
         cfg = EphemerisConfig(ayanamsa=breq.ayanamsa, node=breq.node)
         decision_instant = datetime.now(UTC)
@@ -2000,14 +2090,16 @@ def create_app(
             gender=breq.gender,
         )
         stab = calculate_stability(_to_birth_input(breq), engine(), cfg, iv_min)
-        conf_map = {
-            f"confidence.{ck}": float(stab[ck])
-            for ck in ("lagna", "bhava_chalit", "d9", "d10", "d60")
-        }
+        conf_map = {f"confidence.{ck}": float(stab[ck]) for ck in STABILITY_KEYS}
         pred["normalized_facts"].update(conf_map)
-        ic = classify_intent(question)
+        domain = domain_override or classify_intent(question)["domain"]
+        context: list[dict[str, Any]] = []
         ranked = evaluate_ranked_knowledge_bank(
-            pred["normalized_facts"], confidence_map=conf_map, limit=8, primary_domain=ic["domain"]
+            pred["normalized_facts"],
+            confidence_map=conf_map,
+            limit=8,
+            primary_domain=domain,
+            context=context,
         )
         asc_sign = int(k.lagna["sign"])
         psigns = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in GRAHAS_7}
@@ -2022,6 +2114,7 @@ def create_app(
             birth_date=breq.local.date(),
             birth_time_confidence=conf_map,
         )
+        attach_judgement(k, pred, stab, question, context, domain)
         return k, pred, stab, yearly, ranked
 
     @app.post("/v1/decision/investigate")
