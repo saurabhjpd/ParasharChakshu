@@ -13,11 +13,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from parashar.decision_intelligence.domain_judgement import evaluate_15_domains
-from parashar.decision_intelligence.event_models import TWENTY_EVENTS, evaluate_20_events
-from parashar.knowledge.classical_v9_v11 import evaluate_v9_v11_natal
-from scripts.generate_v11_1_deliverables import write_xlsx
-from scripts.verify_v11_2_acceptance import V9_V11_GROUPS, audit_v11_2
+from parashar.decision_intelligence.domain_judgement import evaluate_15_domains  # noqa: E402
+from parashar.decision_intelligence.event_models import TWENTY_EVENTS, evaluate_20_events  # noqa: E402
+from parashar.knowledge.bphs_condition_map import evaluate_bphs_wave_trace  # noqa: E402
+from parashar.knowledge.classical_v9_v11 import evaluate_v9_v11_natal  # noqa: E402
+from parashar.knowledge.dasha_clause_evaluator import evaluate_clause  # noqa: E402
+from scripts.generate_v11_1_deliverables import write_xlsx  # noqa: E402
+from scripts.verify_v11_2_acceptance import V9_V11_GROUPS, audit_v11_2  # noqa: E402
 
 OUT = ROOT / "docs" / "v11_2" / "workbooks"
 CLASSICAL = ROOT / "src" / "parashar" / "knowledge" / "classical"
@@ -122,12 +124,119 @@ def _run_ablation() -> list[list[str]]:
     return rows
 
 
+def _run_clause_level_ablation(clauses: list[dict[str, Any]]) -> list[list[str]]:
+    """Genuine single-clause ablation across ALL executable V9-V11 clauses."""
+    planets = [
+        {
+            "id": g,
+            "sign": ((i * 2) % 12) + 1,
+            "house_whole": ((i * 2) % 12) + 1,
+            "longitude": float(((i * 2) % 12) * 30 + (i * 4 + 2)),
+            "dignity": "FRIEND",
+            "neecha_bhanga": False,
+            "combust": False,
+            "retrograde": False,
+            "shadbala_rupas": 6.6,
+        }
+        for i, g in enumerate((*GRAHAS_7, "RA", "KE"))
+    ]
+    rows: list[list[str]] = [
+        ["Clause_ID", "Group", "Status_Before", "Status_After", "Outcomes_Before", "Outcomes_After", "Ablated_Changed"]
+    ]
+    for cl in clauses:
+        if not (cl.get("conditions") or cl.get("unconditional")):
+            continue
+        src = cl.get("source") or {}
+        flat = {
+            **cl,
+            "chapter": src.get("chapter"),
+            "verse_start": src.get("verse_start"),
+            "verse_end": src.get("verse_end"),
+        }
+        before = evaluate_clause(flat, planets, lagna_sign=1)
+        after = evaluate_clause({**flat, "conditions": None, "unconditional": False}, planets, lagna_sign=1)
+        b_outs = len(before.get("activated_outcomes") or ())
+        a_outs = len(after.get("activated_outcomes") or ())
+        changed = (before["status"] != after["status"]) or (b_outs != a_outs)
+        rows.append([
+            str(cl["clause_id"]),
+            str(cl["_group"]),
+            str(before["status"]),
+            str(after["status"]),
+            str(b_outs),
+            str(a_outs),
+            "YES" if changed else "NO",
+        ])
+    return rows
+
+
+def _run_217_reconciliation() -> tuple[list[list[str]], list[list[str]], dict[str, int]]:
+    """Exact original 217-rule PROSE_ONLY backlog reconciliation (W2=63, W3=53, W4=101)."""
+    planets = [
+        {
+            "id": g,
+            "sign": ((i * 2) % 12) + 1,
+            "house_whole": ((i * 2) % 12) + 1,
+            "longitude": float(((i * 2) % 12) * 30 + 5),
+            "dignity": "FRIEND",
+            "combust": False,
+            "retrograde": False,
+        }
+        for i, g in enumerate((*GRAHAS_7, "RA", "KE"))
+    ]
+    facts = {"lagna.sign": 1}
+    backlog_217: list[list[str]] = [["Rule_ID", "Wave_File", "Chapter", "Domain", "Original_Status", "Reconciled_Target"]]
+    all_819: list[list[str]] = [["Rule_ID", "Wave_File", "Chapter", "Domain", "Trace_Result", "In_Original_217"]]
+    counts: dict[str, int] = {}
+    for p in sorted(WAVES.glob("*.json")):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        items = data.get("rules", data) if isinstance(data, dict) else data
+        if not isinstance(items, list):
+            continue
+        for r in items:
+            if not isinstance(r, dict):
+                continue
+            tr = evaluate_bphs_wave_trace(r, facts, planets)
+            res = str(tr.get("result") or "")
+            is_217 = p.name.startswith(("w2_", "w3_", "w4_")) and res == "PROSE_ONLY"
+            all_819.append([
+                str(r.get("id") or ""),
+                p.name,
+                str(r.get("chapter", "")),
+                str(r.get("domain", "")),
+                res,
+                "YES" if is_217 else "NO",
+            ])
+            if is_217:
+                counts[p.name] = counts.get(p.name, 0) + 1
+                target = (
+                    "src/parashar/knowledge/classical/bhavas/ + house_lords/"
+                    if p.name.startswith("w2_")
+                    else (
+                        "src/parashar/knowledge/classical/aspects/ + strength/ + relationships/"
+                        if p.name.startswith("w3_")
+                        else "src/parashar/knowledge/classical/yogas/ + cancellations/ + strength/avasthas.json"
+                    )
+                )
+                backlog_217.append([
+                    str(r.get("id") or ""),
+                    p.name,
+                    str(r.get("chapter", "")),
+                    str(r.get("domain", "")),
+                    res,
+                    target,
+                ])
+    return backlog_217, all_819, counts
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     clauses = _load_all_clauses()
     junit = _load_junit()
     guard, guard_code = audit_v11_2()
-    ablation_rows = _run_ablation()
+    ablation_rows = _run_clause_level_ablation(clauses)
+    dom_ev_ablation = _run_ablation()
+    backlog_217, wave_rows, counts_217 = _run_217_reconciliation()
 
     outcomes: list[list[str]] = [["Outcome_ID", "Clause_ID", "Group", "Domain", "Direction", "Event_Keys", "Scoring_Eligible", "SME_Status"]]
     for cl in clauses:
@@ -142,22 +251,6 @@ def main() -> int:
                 str(o.get("scoring_eligibility", False)),
                 str(o.get("expert_review_status", "NOT_REVIEWED")),
             ])
-
-    wave_rows: list[list[str]] = [["Rule_ID", "Wave_File", "Chapter", "Verse", "Category", "Reconciled_Status"]]
-    for p in sorted(WAVES.glob("*.json")):
-        data = json.loads(p.read_text(encoding="utf-8"))
-        items = data.get("rules", data) if isinstance(data, dict) else data
-        if isinstance(items, list):
-            for r in items:
-                if isinstance(r, dict):
-                    wave_rows.append([
-                        str(r.get("rule_id") or r.get("id") or ""),
-                        p.name,
-                        str(r.get("chapter", "")),
-                        str(r.get("verse", "")),
-                        str(r.get("category") or r.get("kind") or ""),
-                        "RECONCILED_INVENTORY",
-                    ])
 
     baladi_rows = [
         [str(cl["clause_id"]), str(cl.get("subject_planet", "")), str(cl.get("clause_role", "")), str(cl.get("scoring_eligibility", False)), str(cl.get("expert_review_status", "NOT_REVIEWED"))]
@@ -243,9 +336,9 @@ def main() -> int:
         ("09_VALID_EVENT_OUTCOMES.xlsx", "ValidEventOutcomes", [outcomes[0]] + [r for r in outcomes[1:] if r[5]]),
         ("10_TARGETED_CANCELLATION_RULES.xlsx", "Cancellations", canc_rows),
         ("11_CLASSICAL_YOGA_RULES.xlsx", "Yogas", yoga_rows),
-        ("12_ORIGINAL_217_BACKLOG_RECONCILIATION.xlsx", "Backlog217", [wave_rows[0]] + wave_rows[1:218]),
+        ("12_ORIGINAL_217_BACKLOG_RECONCILIATION.xlsx", "Backlog217", backlog_217),
         ("13_COMPLETE_819_BPHS_WAVE_INVENTORY.xlsx", "Waves819", wave_rows),
-        ("14_BALADI_FULL_PIPELINE_ABLATION.xlsx", "Ablation", ablation_rows),
+        ("14_BALADI_FULL_PIPELINE_ABLATION.xlsx", "ClauseAblation", ablation_rows),
         ("15_REGRESSION_JUNIT_RESULTS.xlsx", "Pytest", all_test_rows),
         ("16_20_MUTATION_TEST_RESULTS.xlsx", "Mutations", mut_rows),
         ("17_REAL_CHART_RUNTIME_SUMMARY.xlsx", "RuntimeCharts", [
@@ -305,7 +398,11 @@ def main() -> int:
             ["junit_tests_total", str(len(junit))],
             ["junit_tests_failed", str(sum(1 for t in junit if t["status"] != "PASSED"))],
             ["mutation_tests_total", str(len(mut_rows) - 1)],
-            ["ablation_rows_changed", str(sum(1 for r in ablation_rows[1:] if r[4] == "YES"))],
+            ["ablation_executable_clauses", str(len(ablation_rows) - 1)],
+            ["ablation_clauses_changed", str(sum(1 for r in ablation_rows[1:] if r[6] == "YES"))],
+            ["baladi_dom_ev_rows_changed", str(sum(1 for r in dom_ev_ablation[1:] if r[4] == "YES"))],
+            ["original_217_total", str(len(backlog_217) - 1)],
+            ["original_217_breakdown", json.dumps(counts_217, sort_keys=True)],
             ["dasha_files_preserved", str(guard["dasha_files_preserved"])],
         ]),
     ]
@@ -314,7 +411,11 @@ def main() -> int:
         write_xlsx(OUT / fname, sheet, rows)
 
     print(f"Generated {len(workbooks)} V11.2 workbooks in {OUT}")
-    print(f"Ablation changed rows: {sum(1 for r in ablation_rows[1:] if r[4] == 'YES')} / {len(ablation_rows) - 1}")
+    print(f"Original 217 backlog: {len(backlog_217) - 1} -> {counts_217}")
+    print(
+        f"Clause-level ablation: {sum(1 for r in ablation_rows[1:] if r[6] == 'YES')} / "
+        f"{len(ablation_rows) - 1} executable clauses changed when disabled"
+    )
     print(f"JUnit tests: {len(junit)}, Mutation tests: {len(mut_rows) - 1}")
     return 0
 

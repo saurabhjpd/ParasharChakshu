@@ -225,9 +225,12 @@ def test_event_models_require_explicit_event_keys() -> None:
     res = evaluate_20_events({"domains": {}, "active_period": {"md": "RA", "ad": "JU"}}, matrix=matrix)
     evs = res["events"]
 
-    # Explicitly mapped events receive evidence
+    # Explicitly mapped events receive evidence (classified as ACTIVE_DASHA for bphs_clause_v7)
     assert len(evs["professional_recognition"]["clause_event_evidence"]) == 1
-    assert evs["professional_recognition"]["evidence_scope"] == "V8_CLAUSE"
+    assert len(evs["professional_recognition"]["active_clause_evidence"]) == 1
+    assert evs["professional_recognition"]["evidence_scope"] == "ACTIVE_DASHA"
+    assert evs["professional_recognition"]["activation_state"] == "ACTIVE_PERIOD_EVIDENCE"
+    assert evs["professional_recognition"]["active_clause_evidence"][0]["evidence_layer"] == "ACTIVE_DASHA"
     assert len(evs["financial_gain"]["clause_event_evidence"]) == 1
 
     # General career/finance support MUST NOT spill into unrelated events

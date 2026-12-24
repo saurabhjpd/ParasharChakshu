@@ -100,7 +100,7 @@ def audit_v11_2(classical_root: Path = CLASSICAL) -> tuple[dict[str, Any], int]:
                         "verse_end": src.get("verse_end"),
                     }
                     res = evaluate_clause(flat, _SAMPLE_CHART, lagna_sign=1)
-                    if res["status"] == "INVALID":
+                    if res["status"] in ("INVALID", "UNSUPPORTED"):
                         invalid_evals.append(cid)
                     if (
                         res["status"] == "MATCH"

@@ -252,16 +252,53 @@ def test_targeted_cancellation_requires_debilitated_and_neecha_bhanga() -> None:
     pred: dict[str, Any] = {"dasha_convergence": {"vimshottari": ["JU", "JU", "JU"]}, "normalized_facts": {}}
     mat = {"active_period": {"md": "JU", "ad": "JU", "pd": "JU"}, "rows": [cau_row]}
 
-    # With Neecha Bhanga -> CONDITIONAL_MITIGATION
+    # 1. With Neecha Bhanga and no remaining causes -> CONDITIONAL_MITIGATION
     dom_nb = evaluate_15_domains(_mock_kundali(_base_planets({"JU": ("DEBILITATED", True)})), pred, matrix=mat)
     assert dom_nb["domains"]["finance"]["conflict_type"] == "CONDITIONAL_MITIGATION"
     assert dom_nb["domains"]["finance"]["cancellations"] == ["JU"]
     assert dom_nb["domains"]["finance"]["targeted_cancellations"][0]["scope"] == "PARTIAL_MITIGATION"
 
-    # Without Neecha Bhanga -> CLEAR_CAUTION
+    # 2. Without Neecha Bhanga -> CLEAR_CAUTION (no cancellation)
     dom_no = evaluate_15_domains(_mock_kundali(_base_planets({"JU": ("DEBILITATED", False)})), pred, matrix=mat)
     assert dom_no["domains"]["finance"]["conflict_type"] == "CLEAR_CAUTION"
     assert dom_no["domains"]["finance"]["cancellations"] == []
+
+    # 3. With Neecha Bhanga BUT non-empty remaining_causes -> records partial cancellation, does NOT downgrade to CONDITIONAL_MITIGATION
+    cau_multi = {
+        **cau_row,
+        "evaluation_trace": {
+            "reference_planet": "JU",
+            "adverse_condition": "DEBILITATED",
+            "remaining_causes": ["combust"],
+        },
+    }
+    dom_multi = evaluate_15_domains(
+        _mock_kundali(_base_planets({"JU": ("DEBILITATED", True)})),
+        pred,
+        matrix={"active_period": {"md": "JU", "ad": "JU", "pd": "JU"}, "rows": [cau_multi]},
+    )
+    assert dom_multi["domains"]["finance"]["conflict_type"] == "CLEAR_CAUTION"
+    assert dom_multi["domains"]["finance"]["targeted_cancellations"][0]["remaining_causes"] == ["combust"]
+
+    # 4. EXALTED + neecha_bhanga=True -> no cancellation applied
+    dom_ex = evaluate_15_domains(_mock_kundali(_base_planets({"JU": ("EXALTED", True)})), pred, matrix=mat)
+    assert dom_ex["domains"]["finance"]["cancellations"] == []
+
+    # 5. Non-debilitated adverse condition (COMBUST) + neecha_bhanga=True -> no cancellation applied
+    cau_comb = {
+        **cau_row,
+        "evaluation_trace": {
+            "reference_planet": "JU",
+            "adverse_condition": "COMBUST",
+            "remaining_causes": [],
+        },
+    }
+    dom_comb = evaluate_15_domains(
+        _mock_kundali(_base_planets({"JU": ("DEBILITATED", True)})),
+        pred,
+        matrix={"active_period": {"md": "JU", "ad": "JU", "pd": "JU"}, "rows": [cau_comb]},
+    )
+    assert dom_comb["domains"]["finance"]["cancellations"] == []
 
 
 def test_ui_hindi_avastha_localization_present() -> None:
@@ -273,60 +310,84 @@ def test_ui_hindi_avastha_localization_present() -> None:
     assert "avasthaName(av.baladi)" in ui_text
 
 
-# 20 independent mutations verifying verify_v11_2_acceptance catches every class of corruption.
+# 20 genuinely DISTINCT mutation tests covering structural, schema, semantic,
+# Baladi exclusivity, Dasha classification, cancellation, and governance invariants.
 _MUTATIONS = [
-    ("m01_remove_baladi_conditions", "strength/avasthas.json", "strip_baladi_conds", "baladi"),
-    ("m02_fake_scoring_bhava01", "bhavas/bhava_01.json", "scoring_true", "unapproved_scoring_eligible"),
-    ("m03_fake_scoring_bhava02", "bhavas/bhava_02.json", "scoring_true", "unapproved_scoring_eligible"),
-    ("m04_fake_scoring_bhava07", "bhavas/bhava_07.json", "scoring_true", "unapproved_scoring_eligible"),
-    ("m05_fake_scoring_bhava10", "bhavas/bhava_10.json", "scoring_true", "unapproved_scoring_eligible"),
-    ("m06_fake_scoring_yogas", "yogas/raja_yogas.json", "scoring_true", "unapproved_scoring_eligible"),
-    ("m07_fake_scoring_avasthas", "strength/avasthas.json", "scoring_true", "unapproved_scoring_eligible"),
-    ("m08_fake_green_bhava01", "bhavas/bhava_01.json", "status_green", "unapproved_green"),
-    ("m09_fake_green_bhava04", "bhavas/bhava_04.json", "status_green", "unapproved_green"),
-    ("m10_fake_green_bhava09", "bhavas/bhava_09.json", "status_green", "unapproved_green"),
-    ("m11_fake_green_shadbala", "strength/shadbala.json", "status_green", "unapproved_green"),
-    ("m12_fake_green_avasthas", "strength/avasthas.json", "status_green", "unapproved_green"),
-    ("m13_invalid_event_key_bhava01", "bhavas/bhava_01.json", "bad_event_key", "invalid_event_keys"),
-    ("m14_invalid_event_key_bhava02", "bhavas/bhava_02.json", "bad_event_key", "invalid_event_keys"),
-    ("m15_invalid_event_key_yogas", "yogas/raja_yogas.json", "bad_event_key", "invalid_event_keys"),
-    ("m16_missing_group_bhavas", "bhavas", "delete_dir", "missing_group_dir:bhavas"),
-    ("m17_missing_group_yogas", "yogas", "delete_dir", "missing_group_dir:yogas"),
-    ("m18_missing_group_strength", "strength", "delete_dir", "missing_group_dir:strength"),
-    ("m19_drop_one_baladi_clause", "strength/avasthas.json", "drop_one_baladi", "baladi"),
-    ("m20_delete_dasha_sun_file", "sun", "delete_first_json", "dasha_files"),
+    ("m01_strip_baladi_conditions", "strip_baladi_conds", "baladi"),
+    ("m02_drop_one_baladi_clause", "drop_one_baladi", "baladi"),
+    ("m03_duplicate_baladi_state_same_planet", "duplicate_baladi_match", "baladi_exclusivity_violation"),
+    ("m04_wrong_baladi_subject_planet", "wrong_baladi_subject", "baladi_exclusivity_violation"),
+    ("m05_unapproved_scoring_eligibility", "scoring_true", "unapproved_scoring_eligible"),
+    ("m06_unapproved_green_status", "status_green", "unapproved_green"),
+    ("m07_invalid_event_key", "bad_event_key", "invalid_event_keys"),
+    ("m08_missing_group_directory", "delete_bhavas_dir", "missing_group_dir:bhavas"),
+    ("m09_missing_dasha_json_file", "delete_dasha_file", "dasha_files"),
+    ("m10_corrupt_baladi_value_enum", "corrupt_baladi_value", "baladi_exclusivity_violation"),
+    ("m11_invalid_condition_operator", "bad_operator", "invalid_evaluations"),
+    ("m12_invalid_condition_attribute", "bad_attribute", "invalid_evaluations"),
+    ("m13_missing_baladi_op", "missing_op", "baladi_exclusivity_violation"),
+    ("m14_non_dict_clause_condition", "non_dict_condition", "invalid_evaluations"),
+    ("m15_empty_all_condition_on_baladi", "empty_all_baladi", "baladi"),
+    ("m16_swap_baladi_to_wrong_state_value", "swap_baladi_state", "baladi_exclusivity_violation"),
+    ("m17_event_key_typo_financial_gains", "typo_event_key", "invalid_event_keys"),
+    ("m18_scoring_true_on_outcome", "scoring_true_on_clause_yogas", "unapproved_scoring_eligible"),
+    ("m19_delete_strength_group", "delete_strength_dir", "missing_group_dir:strength"),
+    ("m20_delete_yogas_group", "delete_yogas_dir", "missing_group_dir:yogas"),
 ]
 
 
-@pytest.mark.parametrize("name,rel,kind,expected_err", _MUTATIONS)
-def test_20_independent_mutations(tmp_path: Path, name: str, rel: str, kind: str, expected_err: str) -> None:
+@pytest.mark.parametrize("name,kind,expected_err", _MUTATIONS)
+def test_20_independent_mutations(tmp_path: Path, name: str, kind: str, expected_err: str) -> None:
     src = Path("src/parashar/knowledge/classical")
     dst = tmp_path / name / "classical"
     shutil.copytree(src, dst)
-    target = dst / rel
 
-    if kind == "delete_dir":
-        shutil.rmtree(target)
-    elif kind == "delete_first_json":
-        next(target.glob("*.json")).unlink()
-    else:
-        data = json.loads(target.read_text(encoding="utf-8"))
-        if kind == "strip_baladi_conds":
-            for c in data["clauses"]:
-                if c["clause_id"].startswith("V11B-AVASTHA-BALADI-"):
-                    c["conditions"] = None
-        elif kind == "drop_one_baladi":
-            for i, c in enumerate(data["clauses"]):
-                if c["clause_id"].startswith("V11B-AVASTHA-BALADI-"):
-                    del data["clauses"][i]
-                    break
-        elif kind == "scoring_true":
-            data["clauses"][0]["scoring_eligibility"] = True
-        elif kind == "status_green":
-            data["clauses"][0]["status"] = "GREEN"
-        elif kind == "bad_event_key":
-            data["clauses"][0]["outcomes"][0]["event_keys"] = ["invented_event_xyz"]
-        target.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    def _mutate(rel: str, fn: Any) -> None:
+        p = dst / rel
+        d = json.loads(p.read_text(encoding="utf-8"))
+        fn(d)
+        p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    if kind == "delete_bhavas_dir":
+        shutil.rmtree(dst / "bhavas")
+    elif kind == "delete_strength_dir":
+        shutil.rmtree(dst / "strength")
+    elif kind == "delete_yogas_dir":
+        shutil.rmtree(dst / "yogas")
+    elif kind == "delete_dasha_file":
+        next((dst / "sun").glob("*.json")).unlink()
+    elif kind == "strip_baladi_conds":
+        _mutate("strength/avasthas.json", lambda d: [c.update({"conditions": None}) for c in d["clauses"] if c["clause_id"].startswith("V11B-AVASTHA-BALADI-")])
+    elif kind == "drop_one_baladi":
+        _mutate("strength/avasthas.json", lambda d: d["clauses"].remove(next(c for c in d["clauses"] if c["clause_id"].startswith("V11B-AVASTHA-BALADI-"))))
+    elif kind == "duplicate_baladi_match":
+        _mutate("strength/avasthas.json", lambda d: [c.update({"conditions": {"planet": "SU", "attribute": "BALADI_AVASTHA", "op": "IN", "value": ["BALA", "KUMARA", "YUVA", "VRIDDHA", "MRITA"]}}) for c in d["clauses"] if c["clause_id"] == "V11B-AVASTHA-BALADI-SU-BALA"])
+    elif kind == "wrong_baladi_subject":
+        _mutate("strength/avasthas.json", lambda d: [c.update({"subject_planet": "MO"}) for c in d["clauses"] if c["clause_id"].startswith("V11B-AVASTHA-BALADI-SU-")])
+    elif kind == "scoring_true":
+        _mutate("bhavas/bhava_01.json", lambda d: d["clauses"][0].update({"scoring_eligibility": True}))
+    elif kind == "scoring_true_on_clause_yogas":
+        _mutate("yogas/raja_yogas.json", lambda d: d["clauses"][0].update({"scoring_eligibility": True}))
+    elif kind == "status_green":
+        _mutate("bhavas/bhava_01.json", lambda d: d["clauses"][0].update({"status": "GREEN"}))
+    elif kind == "bad_event_key":
+        _mutate("bhavas/bhava_01.json", lambda d: d["clauses"][0]["outcomes"][0].update({"event_keys": ["invented_event_xyz"]}))
+    elif kind == "typo_event_key":
+        _mutate("yogas/raja_yogas.json", lambda d: d["clauses"][0]["outcomes"][0].update({"event_keys": ["financial_gains"]}))
+    elif kind == "corrupt_baladi_value":
+        _mutate("strength/avasthas.json", lambda d: [c.update({"conditions": {"planet": "SU", "attribute": "BALADI_AVASTHA", "op": "EQ", "value": "NONEXISTENT"}}) for c in d["clauses"] if c["clause_id"].startswith("V11B-AVASTHA-BALADI-SU-")])
+    elif kind == "bad_operator":
+        _mutate("bhavas/bhava_01.json", lambda d: d["clauses"][0].update({"conditions": {"planet": "SU", "attribute": "HOUSE_FROM_LAGNA", "op": "BOGUS_OP", "value": 1}}))
+    elif kind == "bad_attribute":
+        _mutate("bhavas/bhava_01.json", lambda d: d["clauses"][0].update({"conditions": {"planet": "SU", "attribute": "BOGUS_ATTR", "op": "EQ", "value": 1}}))
+    elif kind == "missing_op":
+        _mutate("strength/avasthas.json", lambda d: [c.update({"conditions": {"planet": "SU", "attribute": "BALADI_AVASTHA", "value": "BALA"}}) for c in d["clauses"] if c["clause_id"].startswith("V11B-AVASTHA-BALADI-SU-")])
+    elif kind == "non_dict_condition":
+        _mutate("bhavas/bhava_01.json", lambda d: d["clauses"][0].update({"conditions": "INVALID_STR_COND"}))
+    elif kind == "empty_all_baladi":
+        _mutate("strength/avasthas.json", lambda d: [c.update({"conditions": {"all": []}}) for c in d["clauses"] if c["clause_id"].startswith("V11B-AVASTHA-BALADI-")])
+    elif kind == "swap_baladi_state":
+        _mutate("strength/avasthas.json", lambda d: [c.update({"conditions": {"planet": "JU", "attribute": "BALADI_AVASTHA", "op": "EQ", "value": "UNKNOWN_STATE"}}) for c in d["clauses"] if c["clause_id"].startswith("V11B-AVASTHA-BALADI-JU-")])
 
     rep, code = audit_v11_2(dst)
     assert code == 1, f"Mutation {name} escaped guard!"
