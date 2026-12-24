@@ -44,7 +44,11 @@ def _classify_varga(
     stability: dict[str, Any] | None,
     stability_threshold: float,
 ) -> dict[str, Any]:
-    if fact_key not in nf or nf[fact_key] is None:
+    tiers = ("STRONG", "MODERATE", "WEAK")
+    value = nf.get(fact_key)
+    if (d1_tier_key is None and str(value).upper() not in tiers) or (
+        d1_tier_key is not None and not isinstance(value, bool)
+    ):
         return {
             "varga": varga_code,
             "status": "UNAVAILABLE",
@@ -53,18 +57,22 @@ def _classify_varga(
             "fact": fact_key,
             "reason": f"Missing divisional fact {fact_key}.",
         }
+    support = str(nf[fact_key]).upper() != "WEAK" if d1_tier_key is None else bool(nf[fact_key])
     stab = stability or {}
-    if stab_key not in stab or stab[stab_key] is None:
+    try:
+        conf_val = float(stab.get(stab_key, -1))
+    except (TypeError, ValueError):
+        conf_val = -1.0
+    if not 0 <= conf_val <= 1:
         return {
             "varga": varga_code,
             "status": "STABILITY_UNAVAILABLE",
             "confidence": None,
             "stability_known": False,
             "fact": fact_key,
-            "varga_support": bool(nf[fact_key]),
+            "varga_support": support,
             "reason": f"Birth-time stability for {varga_code} was not supplied; refusing to assume stable.",
         }
-    conf_val = float(stab[stab_key])
     if conf_val < stability_threshold:
         return {
             "varga": varga_code,
@@ -72,31 +80,31 @@ def _classify_varga(
             "confidence": round(conf_val, 3),
             "stability_known": True,
             "fact": fact_key,
-            "varga_support": bool(nf[fact_key]),
+            "varga_support": support,
             "reason": f"{varga_code} stability {conf_val:.3f} below threshold {stability_threshold:.2f}.",
         }
     if d1_tier_key is None:
         return {
             "varga": varga_code,
-            "status": "CONFIRMS" if bool(nf[fact_key]) else "QUALIFIES",
+            "status": "CONFIRMS" if support else "QUALIFIES",
             "confidence": round(conf_val, 3),
             "stability_known": True,
             "fact": fact_key,
-            "varga_support": bool(nf[fact_key]),
+            "varga_support": support,
             "reason": f"{varga_code} primary reference evaluated.",
         }
-    if d1_tier_key not in nf or nf[d1_tier_key] is None:
+    if str(nf.get(d1_tier_key)).upper() not in tiers:
         return {
             "varga": varga_code,
             "status": "D1_UNAVAILABLE",
             "confidence": round(conf_val, 3),
             "stability_known": True,
             "fact": fact_key,
-            "varga_support": bool(nf[fact_key]),
+            "varga_support": support,
             "reason": f"D1 promise fact {d1_tier_key} missing; refusing to default to MODERATE.",
         }
     d1_ok = str(nf[d1_tier_key]).upper() != "WEAK"
-    v_ok = bool(nf[fact_key])
+    v_ok = support
     if d1_ok and v_ok:
         st = "CONFIRMS"
         reason = f"Both D1 ({d1_tier_key}) and {varga_code} ({fact_key}) support."

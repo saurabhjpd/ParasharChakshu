@@ -72,3 +72,18 @@ def test_predict_includes_varga_facts(eph: SkyfieldEphemeris) -> None:
     assert "varga.d9.h7_lord_strong" in d["normalized_facts"]
     assert "varga.d10.h10_lord_strong" in d["normalized_facts"]
     assert "varga.d24.me_ju_connected" in d["normalized_facts"]
+
+
+def test_matrix_calculates_divisional_stability(tmp_path):
+    with TestClient(create_app(db_path=tmp_path / "test.db")) as client:
+        for minutes in (0, 5):
+            response = client.post(
+                "/v1/kundali/predictive-matrix",
+                params={"as_of_utc": "2015-11-03T00:00:00Z", "birth_time_interval_minutes": minutes},
+                json=BODY,
+            )
+            response.raise_for_status()
+            results = response.json()["domain_judgements"]["varga_concordance"]
+            assert len(results) == 16
+            assert all(r["stability_known"] and "UNAVAILABLE" not in r["status"] for r in results.values())
+            assert (results["D60"]["status"] == "UNSTABLE") == bool(minutes)

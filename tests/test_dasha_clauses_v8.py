@@ -72,6 +72,8 @@ def test_staging_quarantine_and_event_evidence_integration() -> None:
     rec = ev["events"]["professional_recognition"]
     assert rec["clause_event_evidence"]
     assert rec["clause_event_evidence"][0]["clause_id"] == "BPHS-055-008-012-C01"
-    assert rec["evidence_scope"] == "V8_CLAUSE"
+    assert rec["evidence_scope"] == "ACTIVE_DASHA"
+    assert rec["active_clause_evidence"] == rec["clause_event_evidence"]
+    assert rec["natal_clause_evidence"] == []
     assert rec["affects_score"] is False
     assert ev["events"]["employment"]["clause_event_evidence"] == []

@@ -2,7 +2,7 @@
 
 - **Branch:** `feature/v12-varga-predictive-integration`
 - **Base commit (`origin/develop`):** `c2a1fa73269fe0884303c832ad3551c383d9e168`
-- **Status:** `PARTIALLY_COMPLETE` (core V12 Shodashvarga knowledge, zero-silent-default concordance engine, pipeline wiring, `EXCHANGE`/`FUNCTIONAL_NATURE` evaluator fixes, tests, and all 3 acceptance guards are complete and green; `69` unmatched V11.2 fixtures, numpy-venv `test_varga_intelligence.py`, latest-build UI/PDF verification, SME review `0`, and empirical validation remain open)
+- **Engineering status** — Ready for independent review. No expert approvals or measured predictive lift.
 
 ## Delivered in V12
 
@@ -18,9 +18,21 @@
 4. **Root-cause evaluator fixes** (`src/parashar/knowledge/dasha_clause_evaluator.py`)
    - Fixed `EXCHANGE` (Parivartana Yoga) to resolve `LORD_XX` placeholders in `reference` against `lagna_sign`.
    - Added classical Lagna-based functional lordship fallback to `FUNCTIONAL_NATURE`.
-   - Positive-fixture ablation improved from **`402 / 487` → `418 / 487`** (**+16 clauses**, `69` remaining).
+   - Positive-fixture ablation improved from **`402 / 487` → `418 / 487`** → **487 / 487** after adding targeted probes and correcting conjunction, relative-house, sign and Navamsha comparisons.
 
-## Verification Results
+## Runtime verification
+
+Run `PYTHONPATH=.:src python3 scripts/audit_v12_fixtures.py` to regenerate the CSV and workbook. Each synthetic fixture tests logical reachability. Some sign combinations cannot occur astronomically. The 487 matrix matches are engineering checks only.
+
+With one positive fixture per clause and a fixed Sun–Mars–Sun period, removing each matched clause individually changed at least one measured judgement for 34 distinct clauses. Domain confidence changed for 24, domain capacity for 6, final event state for 4 and event capacity for 9. These counts overlap. The remaining 453 removed evidence without changing those fields in the selected case.
+
+The matrix and PDF judgement paths now receive stability data. Zero minutes assumes an exact birth time. Positive intervals sample divisional Ascendant stability. Ten supplementary divisions use the existing house-lord strength heuristic on the corresponding mapped house. This is descriptive context, pending review. The 72 source records are a reference corpus and do not establish 72 validated predictions.
+
+The previous V8 scope test expected an obsolete label. It now checks that active Dasha evidence is separate from natal evidence. The NumPy API suite passed for both exact and sampled birth times. Production deployment and visual UI/PDF checks are outside this merge.
+
+Latest check — 1,304 tests passed in the final sharded run plus both workstream tests passed in the preceding run. All three acceptance guards, Ruff, mypy on src/parashar and import contracts passed.
+
+## Original feature verification
 
 - **Pytest (host venv, JUnit XML):** **`201 passed in 2.82s`** → `docs/v12/evidence/pytest-results.xml`
 - **`scripts/verify_v9_v11_completion.py`:** `READY_FOR_INDEPENDENT_REVIEW`, `failures: []` (`40` files, `583` clauses, `487` executable, `657` outcomes, `90` Dasha files)
@@ -30,7 +42,5 @@
 
 ## Honest Open Items
 
-- `tests/test_varga_intelligence.py` requires `numpy` (API venv/container).
-- `69 / 487` V9–V11 clauses still need targeted positive fixtures.
 - Human SME approvals: **0** (`NOT_REVIEWED`).
 - Empirical predictive accuracy: **`NOT MEASURED`** on unseen Rodden AA/A historical data.

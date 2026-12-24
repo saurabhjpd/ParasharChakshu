@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from parashar.astrocore.evidence import NATURAL_BENEFICS
+from parashar.astrocore.varga_concordance import VARGA_CONCORDANCE_MAP
 from parashar.astrocore.vargas import varga_sign, whole_sign_house
 from parashar.contracts.panchang import SIGN_LORD
 
@@ -101,7 +102,18 @@ def extract_varga_facts(
     ) or _varga_house(float(pmap["MA"]["longitude"]), asc_lon, 30) in (6, 8, 12)
     d30_mixed = d30_diff and eff_scores.get(SIGN_LORD[asc_sign - 1], 50.0) >= 60.0
 
+    # Supplementary context only. Apply the existing lord-strength heuristic
+    # to the mapped house, without inferring an event or changing a score.
+    supplementary = {}
+    for code, (key, tier, _) in VARGA_CONCORDANCE_MAP.items():
+        if tier and code not in {"D7", "D9", "D10", "D24", "D30"}:
+            div = int(code[1:])
+            house = int(tier.split(".")[1])
+            lord = SIGN_LORD[(varga_sign(asc_lon, div) + house - 2) % 12]
+            if lord in eff_scores and lord in pmap:
+                supplementary[key] = _varga_lord_strong(house, asc_lon, pmap, eff_scores, div)
     return {
+        **supplementary,
         "varga.d9.h7_lord_strong": d9_h7_ok,
         "varga.d9.yoga_planet_strong": d9_yoga_ok,
         "varga.d9.vargottama_benefic": d9_vargottama_ben,

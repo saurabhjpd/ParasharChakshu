@@ -181,6 +181,17 @@ def _build_diverse_fixtures() -> list[tuple[str, int, list[dict[str, Any]]]]:
     # 5. Swept single-house rotation for lord placements (1..12)
     for shift in range(12):
         fixtures.append(_make(f"rotate_{shift:02d}", 1, {g: ((i + shift) % 12) + 1 for i, g in enumerate(all_g)}, deg=15.0, dig="OWN", sb=7.0))
+    # Synthetic predicate probes only. Entries are [ascendant, sign overrides, strength overrides].
+    probes = json.loads((ROOT / "scripts/v12_synthetic_signs.json").read_text())
+    for index, (lagna, overrides, strengths) in enumerate(probes):
+        signs = {**own, **overrides}
+        signs["KE"] = (signs["RA"] + 5) % 12 + 1
+        name, _, planets = _make(f"target_{index}", lagna, signs)
+        for planet in planets:
+            del planet["dignity"]  # derive dignity from the supplied sign
+            if planet["id"] in strengths:
+                planet["shadbala_rupas"] = strengths[planet["id"]]
+        fixtures.append((name, lagna, planets))
     return fixtures
 
 

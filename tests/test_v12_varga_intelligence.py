@@ -153,3 +153,48 @@ def test_v12_acceptance_guard_and_mutations(tmp_path: Path) -> None:
     p.write_text(json.dumps(d, indent=2, ensure_ascii=False), encoding="utf-8")
     rep_m, code_m = audit_v12(vargas_dir=dst)
     assert code_m == 1 and any("unapproved_scoring" in f for f in rep_m["failures"])
+
+
+def test_corpus_rebuild(tmp_path, monkeypatch):
+    from scripts import build_v12_vargas as builder
+
+    monkeypatch.setattr(builder, "OUT", tmp_path)
+    assert builder.main() == 0
+    assert {p.name: p.read_bytes() for p in tmp_path.glob("*.json")} == {
+        p.name: p.read_bytes() for p in _V12_DIR.glob("*.json")
+    }
+
+
+def test_fixture_coverage():
+    import csv
+
+    from scripts import generate_v11_2_deliverables as audit
+
+    rows, counts = audit._run_clause_level_ablation(audit._load_all_clauses())
+    assert counts == {"GENUINE_POSITIVE_ABLATION": 487, "NO_POSITIVE_FIXTURE_FOUND": 0}
+    assert len({row[0] for row in rows[1:]}) == 487
+    with Path("docs/v12/fixture_audit.csv").open(encoding="utf-8") as f:
+        assert list(csv.reader(f)) == rows
+
+
+def test_dynamic_targets_and_missing_data():
+    from parashar.knowledge.dasha_clause_evaluator import evaluate_condition
+
+    sun = {"id": "SU", "sign": 1, "longitude": 2}
+    moon = {"id": "MO", "sign": 1, "longitude": 1}
+    for attr, value in [("NAVAMSHA_SIGN", "MO"), ("CONJUNCTION", "LORD_04"),
+                        ("CONJUNCTION", ["LORD_04"]), ("CONJUNCTION", "MO")]:
+        leaf = {"planet": "SU", "attribute": attr, "value": value,
+                "operator": "IN" if isinstance(value, list) else "EQ"}
+        assert evaluate_condition(leaf, [sun, moon], lagna_sign=1)["result"] == "MATCH"
+        moved = {**moon, "sign": 2, "longitude": 32}
+        assert evaluate_condition(leaf, [sun, moved], lagna_sign=1)["result"] == "NO_MATCH"
+        assert evaluate_condition(leaf, [sun], lagna_sign=1)["result"] == "UNKNOWN"
+
+
+def test_weak_d1_and_invalid_stability():
+    facts = {"bhava.1.bala_tier": "WEAK"}
+    assert evaluate_varga_concordance(facts, {"d1": 1}, include_all_16=True)["D1"]["varga_support"] is False
+    for value in [float("nan"), -1, 1.1, "unknown"]:
+        result = evaluate_varga_concordance(facts, {"d1": value}, include_all_16=True)
+        assert result["D1"]["status"] == "STABILITY_UNAVAILABLE"

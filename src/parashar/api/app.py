@@ -724,6 +724,7 @@ def create_app(
             asc_lon = float(k.lagna["longitude"])
             psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
             stab_pdf = calculate_stability(_to_birth_input(req), engine(), cfg, 0)
+            pred["varga_stability"] = stab_pdf
             conf_pdf = {f"confidence.{ck}": float(stab_pdf[ck]) for ck in STABILITY_KEYS}
             pdf_domains = pred.get("domains") or []
             pdf_year_evidence: dict[str, Any] = {
@@ -1519,6 +1520,7 @@ def create_app(
         req: BirthRequest,
         as_of_utc: datetime | None = None,
         include_bphs_waves: bool = True,
+        birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
         format: str = Query(default="json", pattern="^(json|csv)$"),
     ) -> dict[str, Any] | Response:
         k = run(req)
@@ -1532,6 +1534,9 @@ def create_app(
                 req.longitude,
                 as_of_utc=as_of_utc,
                 gender=req.gender,
+            )
+            pred["varga_stability"] = calculate_stability(
+                _to_birth_input(req), engine(), cfg, birth_time_interval_minutes
             )
             mat = build_predictive_matrix(k, pred, include_bphs_waves=include_bphs_waves)
             if format == "csv":

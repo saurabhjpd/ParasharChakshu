@@ -490,6 +490,25 @@ def evaluate_condition(
     attr = str(cond.get("attribute") or "").upper()
     op = str(cond.get("operator") or "EQ").upper()
     expected = cond.get("value")
+
+    def resolve_target(target: str) -> str:
+        if lagna_sign and target.startswith("LORD_") and target[5:].isdigit():
+            house = int(target[5:])
+            if 1 <= house <= 12:
+                return SIGN_LORD[(lagna_sign + house - 2) % 12]
+        return target
+
+    if attr == "RELATIVE_HOUSE":
+        ref = resolve_target(ref)
+    if attr == "SIGN" and isinstance(expected, list):
+        zodiac = "ARIES TAURUS GEMINI CANCER LEO VIRGO LIBRA SCORPIO SAGITTARIUS CAPRICORN AQUARIUS PISCES".split()
+        expected = [zodiac.index(v) + 1 if v in zodiac else v for v in expected]
+    if attr == "CONJUNCTION":
+        if isinstance(expected, str) and op == "EQ":
+            op = "IN"
+            expected = sorted(_NATURAL_MALEFICS) if expected == "MALEFIC" else [expected]
+        if isinstance(expected, list):
+            expected = [resolve_target(v) for v in expected]
     pmap = _planet_map(planets)
     p = pmap.get(pid)
     if p is None:
@@ -534,6 +553,9 @@ def evaluate_condition(
         rp = pmap.get(ad or "")
         if rp and rp.get("sign") is not None and p.get("sign") is not None:
             actual = _sign_dist(int(rp["sign"]), int(p["sign"]))
+    elif attr == "RELATIVE_HOUSE" and ref == "LAGNA":
+        if lagna_sign and p.get("sign") is not None:
+            actual = _sign_dist(lagna_sign, int(p["sign"]))
     elif attr == "RELATIVE_HOUSE":
         rp = pmap.get(ref)
         if rp and rp.get("sign") is not None and p.get("sign") is not None:
@@ -735,6 +757,13 @@ def evaluate_condition(
             actual = int(p["d9_sign"])
         elif p.get("longitude") is not None:
             actual = _d9_from_lon(float(p["longitude"]))
+        if expected == "MO":
+            moon = pmap.get("MO", {})
+            expected = moon.get("d9_sign")
+            if expected is None and moon.get("longitude") is not None:
+                expected = _d9_from_lon(float(moon["longitude"]))
+            if expected is None:
+                actual = None
     elif attr == "ASHTAKAVARGA":
         calc_source = "ASHTAKAVARGA"
         bav_val = p.get("bav_points") if p.get("bav_points") is not None else p.get("bav")
