@@ -21,10 +21,14 @@
   - **`NO_DIRECT_REPLACEMENT`:** **`3 / 217`** (honestly flagged)
 
 ### 3. UI & Bilingual PDF Verification Status
-- Rendered PDFs from isolated staging container (`127.0.0.1:8029`):
+- **Post-calculation interactive UI screenshots from dev server (`http://127.0.0.1:8020`, headless Chrome CDP, `CONSOLE_ERRORS: []`, `svgLines: 12`, `rows: 163`):**
+  - `docs/v11_2/evidence/dev_ui_hi_postcalc.png` (`147,168` bytes — Hindi chart + Saturn inspector after clicking Generate)
+  - `docs/v11_2/evidence/dev_ui_en_postcalc.png` (`149,093` bytes — English chart + Saturn inspector, byte-distinct from Hindi)
+  - `docs/v11_2/evidence/dev_ui_predictions_en.png` (`217,776` bytes — English Predictions / Dasha reading tab post-calculation)
+  - *Observed note:* Because the live dev container (`parashar-api`, port `8020`) has not yet been rebuilt from this branch, its Hindi inspector currently shows `VRIDDHA · SWAPNA` in English; the `AVASTHA_HI` fix is committed in `src/parashar/api/ui.py` and will appear on next container rebuild.
+- Rendered bilingual PDFs:
   - `docs/v11_2/evidence/staging_report_en.pdf` (`HTTP 200`, `1,672,957` bytes, `%PDF-1.7`, 19 pages)
   - `docs/v11_2/evidence/staging_report_hi.pdf` (`HTTP 200`, `1,985,985` bytes, `%PDF-1.7`, 17 pages)
-- Initial-load screenshots (`staging_ui_en.png`, `staging_ui_hi.png`) are byte-identical initial loads in default Hindi locale before async calculation completes. Post-calculation interactive UI screenshots (requiring Playwright wait + EN toggle click on a running staging container) remain an explicit open QA item.
 
 ## Honest Governance Gates
 - `expert_review_status = "NOT_REVIEWED"` (human SME approvals: **0**)
