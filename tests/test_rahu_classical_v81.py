@@ -1,6 +1,6 @@
 """V8.1 Independent Semantic & Counterfactual Tests for all 10 Rahu Period Groups.
 
-Tests every one of the 44 classical Rahu clauses against independently authored
+Tests every one of the 46 classical Rahu clauses against independently authored
 Kundali facts (positive, negative, missing-fact, wrong-period, exception, and
 end-to-end event contribution checks). Zero calls to evaluator to compute expected values.
 """
@@ -28,7 +28,7 @@ def _p(pid: str, sign: int, **kw) -> dict:
 
 def test_rahu_classical_overrides_generic_templates() -> None:
     loaded = load_rahu_classical_clauses()
-    assert len(loaded) == 44
+    assert len(loaded) == 46
     # Runtime loader serves V8.1 RA-* clauses and suppresses old generic BPHS-047/055 templates
     active_ids = {c["clause_id"] for c in load_applicable_clauses("RA", "JU", None)}
     assert "RA-MD-C01" in active_ids
@@ -75,6 +75,8 @@ _FIXTURES: list[tuple[str, int, list[dict], list[dict], list[dict]]] = [
     ("RA-ME-C04", 5, [_p("ME", 1)], [_p("ME", 1)], []),  # Leo lagna: ME owns 2,11
     # 06. Rahu-Ketu (Ch. 55 v. 40-45)
     ("RA-KE-C02", 1, [_p("KE", 5), _p("JU", 5)], [_p("KE", 5)], []),
+    ("RA-KE-C05", 2, [_p("KE",5), _p("JU",5)], [_p("KE",5), _p("JU",4)], [_p("KE",5)]),
+    ("RA-KE-C06", 2, [_p("KE",5), _p("VE",5)], [_p("KE",5), _p("VE",4)], [_p("KE",5)]),
     ("RA-KE-C03", 1, [_p("KE", 9)], [_p("KE", 8)], []),
     ("RA-KE-C04", 1, [_p("KE", 12, shadbala_rupas=3.2)], [_p("KE", 12, shadbala_rupas=6.2)], [_p("KE", 12)]),
     # 07. Rahu-Venus (Ch. 55 v. 46-59)
@@ -107,6 +109,15 @@ def test_rahu_clause_pos_neg_missing(
     cid: str, lagna: int, pos: list[dict], neg: list[dict], miss: list[dict]
 ) -> None:
     cl = _by_id(cid)
+    # Explicitly rule out every missing influencer in the negative chart.
+    # The previous sign gives neither conjunction nor full aspect.
+    if cid in {"RA-MD-C04","RA-RA-C02","RA-RA-C03","RA-JU-C03","RA-JU-C05",
+               "RA-ME-C03","RA-KE-C02","RA-VE-C03","RA-VE-C05","RA-MA-C01","RA-MA-C03"}:
+        assert evaluate_clause(cl, neg, lagna_sign=lagna)["status"] == "UNKNOWN"
+        target = "RA" if cid.startswith("RA-MD") else cid.split("-")[1]
+        sign = next(p["sign"] for p in neg if p["id"] == target)
+        missing = set("SU MO MA ME JU VE SA RA KE".split()) - {p["id"] for p in neg}
+        neg = neg + [_p(pid, (sign - 2) % 12 + 1) for pid in sorted(missing)]
     # Override negative case for single-lagna ownership clauses cleanly
     if cid == "RA-RA-C01":
         # Positive: Scorpio (8) in Gemini lagna -> H6 MATCH
@@ -184,3 +195,14 @@ def test_ra_ju_end_to_end_event_contribution() -> None:
     assert any(x["clause_id"] == "RA-JU-C04" for x in ev["events"]["property_acquisition"]["clause_event_evidence"])
     assert ev["events"]["debt_repayment"]["clause_event_evidence"] == []
     assert all(e["affects_score"] is False for e in ev["events"].values())
+
+
+@pytest.mark.parametrize("lagna", range(1, 13))
+def test_ketu_house_lords(lagna):
+    owners = ("MA","VE","ME","MO","SU","ME","VE","MA","JU","SA","SA","JU")
+    for cid, offset in (("RA-KE-C05",7), ("RA-KE-C06",0)):
+        clause = _by_id(cid)
+        facts = [_p("KE",5), _p(owners[(lagna-1+offset)%12],5)]
+        assert evaluate_clause(clause, facts, lagna_sign=lagna)["status"] == "MATCH"
+        assert evaluate_clause(clause, facts, lagna_sign=None)["status"] == "UNKNOWN"
+        assert cid not in {c["clause_id"] for c in load_applicable_clauses("RA","JU")}

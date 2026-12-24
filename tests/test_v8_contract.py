@@ -151,15 +151,19 @@ def test_ra_ju_counterfactuals() -> None:
     # 5. Relative house from Rahu + STRONG -> MATCH
     r_rs = evaluate_clause(
         c_rel,
-        [_planet("RA", 1), _planet("JU", 5, shadbala_rupas=6.0)],
+        [_planet("RA", 1), _planet("JU", 5, shadbala_rupas=6.5)],
         lagna_sign=1,
     )
     assert r_rs["status"] == "MATCH"
 
+    assert evaluate_clause(
+        c_rel, [_planet("RA", 1), _planet("JU", 5, shadbala_rupas=6.0)], lagna_sign=1
+    )["status"] == "NO_MATCH"
+
     # 6. Favourable from Lagna (5th) but adverse from Rahu (8th) -> NO_MATCH
     r_adv_ra = evaluate_clause(
         c_rel,
-        [_planet("RA", 10), _planet("JU", 5, shadbala_rupas=6.0)],
+        [_planet("RA", 10), _planet("JU", 5, shadbala_rupas=6.5)],
         lagna_sign=1,
     )
     assert r_adv_ra["status"] == "NO_MATCH"
@@ -268,7 +272,9 @@ def test_ch61_v2_exception_and_v13_mo_ra_conditional() -> None:
     assert not r_hit["exception_applied"]
 
     r_miss = evaluate_clause(c_mora, [_planet("RA", 2), _planet("MA", 8)], lagna_sign=1)
-    assert r_miss["status"] == "NO_MATCH"
+    assert r_miss["status"] == "UNKNOWN"
+    complete = [_planet("RA", 2)] + [_planet(pid, 8) for pid in ("MA","SU","SA","KE")]
+    assert evaluate_clause(c_mora, complete, lagna_sign=1)["status"] == "NO_MATCH"
 
     # BPHS Ch. 61 v. 2 mitigation suppresses cautionary PD when PD lord is in Trikona [1,5,9]
     r_mit = evaluate_clause(c_mora, [_planet("RA", 1), _planet("MA", 1)], lagna_sign=1)

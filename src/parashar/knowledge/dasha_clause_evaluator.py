@@ -510,64 +510,76 @@ def evaluate_condition(
     elif attr == "OWNS_HOUSE":
         calc_source = "OWNERSHIP_TABLE"
         actual = _owned_houses(pid, lagna_sign)
+    elif attr == "CONJUNCT_HOUSE_LORD":
+        calc_source = "WHOLE_SIGN_LORDSHIP_AND_CONJUNCTION"
+        house = cond.get("house")
+        if type(house) is not int or not 1 <= house <= 12:
+            return _trace(
+                condition_id=cid,
+                expected=expected,
+                actual=None,
+                reference=ref,
+                calculation_source=calc_source,
+                operator=op,
+                result="INVALID",
+                missing_calculation=None,
+                explanation="House must be an integer between 1 and 12.",
+            )
+        if lagna_sign is not None and p.get("sign") is not None:
+            lord = SIGN_LORD[(lagna_sign + house - 2) % 12]
+            ref = f"LAGNA.H{house}.{lord}"
+            lord_sign = pmap.get(lord, {}).get("sign")
+            if lord_sign is not None:
+                actual = lord != pid and int(lord_sign) == int(p["sign"])
     elif attr == "CONJUNCTION":
         calc_source = "WHOLE_SIGN_CONJUNCTION"
         if p.get("sign") is not None:
-            ps = int(p["sign"])
-            actual = sorted(
-                oid for oid, op_data in pmap.items() if oid != pid and op_data.get("sign") == ps
+            joined = sorted(
+                oid for oid, body in pmap.items() if oid != pid and body.get("sign") == p["sign"]
             )
-    elif attr == "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA":
-        calc_source = "FUNCTIONAL_NATURE_CONJUNCTION"
-        if lagna_sign is not None and p.get("sign") is not None:
+            # For IN/NOT_IN, one known conjunction settles the question.
+            # A negative answer requires positions for every candidate.
+            candidates = set(expected or ()) - {pid} if op in ("IN", "NOT_IN") else set()
+            if candidates.intersection(joined) or all(
+                pmap.get(oid, {}).get("sign") is not None for oid in candidates
+            ):
+                actual = joined
+    elif attr in (
+        "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+        "ASPECTED_BY_BENEFIC",
+        "ASPECTED_BY_MALEFIC",
+        "BENEFIC_INFLUENCE",
+    ):
+        yoga = attr == "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA"
+        calc_source = {
+            "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA": "FUNCTIONAL_NATURE_CONJUNCTION",
+            "BENEFIC_INFLUENCE": "CONJUNCTION_OR_PARASHARI_FULL_ASPECT",
+        }.get(attr, "PARASHARI_FULL_ASPECT")
+        if p.get("sign") is not None and (not yoga or lagna_sign is not None):
             ps = int(p["sign"])
-            conj = [
-                (oid, op_data)
-                for oid, op_data in pmap.items()
-                if oid != pid and op_data.get("sign") == ps
-            ]
-            actual = any(_is_yogakaraka(oid, op_data, lagna_sign) is True for oid, op_data in conj)
-    elif attr == "ASPECTED_BY_BENEFIC":
-        calc_source = "PARASHARI_FULL_ASPECT"
-        if p.get("sign") is not None:
-            ps = int(p["sign"])
-            actual = any(
-                oid in _NATURAL_BENEFICS
-                and oid != pid
-                and op_data.get("sign") is not None
-                and int(op_data["sign"]) != ps
-                and _parashari_full_aspect(oid, int(op_data["sign"]), ps)
-                for oid, op_data in pmap.items()
-            )
-    elif attr == "ASPECTED_BY_MALEFIC":
-        calc_source = "PARASHARI_FULL_ASPECT"
-        if p.get("sign") is not None:
-            ps = int(p["sign"])
-            actual = any(
-                oid in ("SU", "MA", "SA")
-                and oid != pid
-                and op_data.get("sign") is not None
-                and int(op_data["sign"]) != ps
-                and _parashari_full_aspect(oid, int(op_data["sign"]), ps)
-                for oid, op_data in pmap.items()
-            )
-    elif attr == "BENEFIC_INFLUENCE":
-        calc_source = "CONJUNCTION_OR_PARASHARI_FULL_ASPECT"
-        if p.get("sign") is not None:
-            ps = int(p["sign"])
-            has_conj = any(
-                oid in _NATURAL_BENEFICS and oid != pid and op_data.get("sign") == ps
-                for oid, op_data in pmap.items()
-            )
-            has_asp = any(
-                oid in _NATURAL_BENEFICS
-                and oid != pid
-                and op_data.get("sign") is not None
-                and int(op_data["sign"]) != ps
-                and _parashari_full_aspect(oid, int(op_data["sign"]), ps)
-                for oid, op_data in pmap.items()
-            )
-            actual = has_conj or has_asp
+            if yoga:
+                eligible = {
+                    oid
+                    for oid in set(SIGN_LORD)
+                    if _is_yogakaraka(oid, pmap.get(oid, {}), lagna_sign)
+                }
+            elif attr == "ASPECTED_BY_MALEFIC":
+                eligible = {"SU", "MA", "SA"}
+            else:
+                eligible = _NATURAL_BENEFICS
+            complete = True
+            for oid in eligible - {pid}:
+                position = pmap.get(oid, {}).get("sign")
+                if position is None:
+                    complete = False
+                    continue
+                joined_here = int(position) == ps and (yoga or attr == "BENEFIC_INFLUENCE")
+                aspected = not yoga and _parashari_full_aspect(oid, int(position), ps)
+                if joined_here or aspected:
+                    actual = True
+                    break
+            else:
+                actual = False if complete else None
     elif attr == "EXCHANGE":
         calc_source = "PARIVARTANA_CHECK"
         rp = pmap.get(ref)
@@ -771,7 +783,9 @@ def evaluate_clause(
     if trace["result"] == "MATCH" and clause.get("exceptions"):
         for exc in clause["exceptions"]:
             if isinstance(exc, dict) and exc.get("condition"):
-                et = evaluate_condition(exc["condition"], planets, lagna_sign=lagna_sign, md=md, ad=ad)
+                et = evaluate_condition(
+                    exc["condition"], planets, lagna_sign=lagna_sign, md=md, ad=ad
+                )
                 exception_traces.append(et)
                 if et["result"] == "MATCH":
                     exception_applied = True

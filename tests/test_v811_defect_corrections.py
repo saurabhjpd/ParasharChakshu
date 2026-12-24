@@ -36,9 +36,7 @@ def test_defect1_jupiter_12deg_aries_d9_cancer_matches_ra_ju_c01() -> None:
         == "NO_MATCH"
     )
     # Missing longitude and d9_sign -> UNKNOWN
-    assert (
-        evaluate_clause(cl, [_p("JU", 1, dignity="FRIEND")], lagna_sign=1)["status"] == "UNKNOWN"
-    )
+    assert evaluate_clause(cl, [_p("JU", 1, dignity="FRIEND")], lagna_sign=1)["status"] == "UNKNOWN"
     # Navamsha boundary: 3.33° Aries = Aries (1), 3.34° Aries = Taurus (2)
     b1 = evaluate_condition(
         {"planet": "JU", "attribute": "NAVAMSHA_SIGN", "operator": "EQ", "value": 1},
@@ -66,9 +64,7 @@ def test_defect1_jupiter_12deg_aries_d9_cancer_matches_ra_ju_c01() -> None:
         (None, "UNKNOWN"),
     ],
 )
-def test_defect2_jupiter_canonical_shadbala_threshold(
-    rupas: float | None, expected: str
-) -> None:
+def test_defect2_jupiter_canonical_shadbala_threshold(rupas: float | None, expected: str) -> None:
     cl = _by_id("RA-JU-C04")
     ju = _p("JU", 5) if rupas is None else _p("JU", 5, shadbala_rupas=rupas)
     assert evaluate_clause(cl, [_p("RA", 1), ju], lagna_sign=1)["status"] == expected
@@ -106,9 +102,11 @@ def test_defect3_yogakaraka_all_12_lagnas() -> None:
             )
         # Non-yogakaraka planet must NOT match
         assert (
-            evaluate_clause(cl, [_p("RA", 2), _p(non_yogas[0], 2)], lagna_sign=lagna_sign)[
-                "status"
-            ]
+            evaluate_clause(
+                cl,
+                [_p("RA", 2), _p(non_yogas[0], 2), *[_p(y, 3) for y in yogas]],
+                lagna_sign=lagna_sign,
+            )["status"]
             == "NO_MATCH"
         )
 
@@ -128,9 +126,12 @@ def test_defect4_ra_ke_benefic_aspect_and_conjunction() -> None:
         == "MATCH"
     )
     # Neither present
-    assert evaluate_clause(cl, [_p("JU", 2), _p("KE", 7)], lagna_sign=1)["status"] == "NO_MATCH"
+    assert evaluate_clause(cl, [_p("KE", 7)], lagna_sign=1)["status"] == "UNKNOWN"
+    complete = [_p("KE", 7), _p("SA", 1), *[_p(y, 2) for y in ("JU", "VE", "ME", "MO")]]
+    assert evaluate_clause(cl, complete, lagna_sign=1)["status"] == "NO_MATCH"
+    assert evaluate_clause(cl, [_p("JU", 2), _p("KE", 7)], lagna_sign=1)["status"] == "UNKNOWN"
     # Malefic aspect only (Saturn in Aries -> 7th aspect on Libra) -> NO_MATCH
-    assert evaluate_clause(cl, [_p("SA", 1), _p("KE", 7)], lagna_sign=1)["status"] == "NO_MATCH"
+    assert evaluate_clause(cl, [_p("SA", 1), _p("KE", 7)], lagna_sign=1)["status"] == "UNKNOWN"
     # Missing Ketu -> UNKNOWN
     assert evaluate_clause(cl, [_p("JU", 1)], lagna_sign=1)["status"] == "UNKNOWN"
 
@@ -151,7 +152,12 @@ def test_defect5_unknown_exception_stays_unknown() -> None:
             {
                 "exception_id": "E1",
                 "reason": "Test combustion exception",
-                "condition": {"planet": "JU", "attribute": "COMBUST", "operator": "IS", "value": True},
+                "condition": {
+                    "planet": "JU",
+                    "attribute": "COMBUST",
+                    "operator": "IS",
+                    "value": True,
+                },
             }
         ],
         "outcomes": [],
@@ -183,7 +189,12 @@ def test_wiring_bav_and_enemy_sign() -> None:
     # Production dignity does not emit ENEMY; Jupiter in Gemini (ME is natural enemy of JU)
     assert (
         evaluate_condition(
-            {"planet": "JU", "attribute": "DIGNITY", "operator": "IN", "value": ["DEBILITATED", "ENEMY"]},
+            {
+                "planet": "JU",
+                "attribute": "DIGNITY",
+                "operator": "IN",
+                "value": ["DEBILITATED", "ENEMY"],
+            },
             [_p("JU", 3, dignity="NEUTRAL")],
         )["result"]
         == "MATCH"
@@ -193,30 +204,45 @@ def test_wiring_bav_and_enemy_sign() -> None:
 # --- TRUE End-to-End integration test (no manually constructed matrix rows!) ---
 
 
-def test_true_e2e_singapore_and_london_pipeline() -> None:
-    pytest.importorskip("numpy")
+def test_true_e2e_singapore_and_london_pipeline(tmp_path) -> None:
     from fastapi.testclient import TestClient
 
-    from parashar.api.app import app
+    from parashar.api.app import create_app
 
-    client = TestClient(app)
-    for local_iso, lat, lon, zone in (
-        ("1990-05-15T13:00:00", 1.35, 103.82, "Asia/Singapore"),
-        ("1990-05-15T06:00:00", 51.5, -0.12, "Europe/London"),
-    ):
-        resp = client.post(
-            "/v1/kundali/predictive-matrix?as_of_utc=2015-11-03T00:00:00Z",
-            json={"local": local_iso, "latitude": lat, "longitude": lon, "zone": zone},
-        )
-        assert resp.status_code == 200, resp.text
-        data = resp.json()
-        mat = data["matrix"]
-        ej = data["event_judgements_20"]
-        assert mat["active_period"]["md"] == "RA"
-        assert mat["active_period"]["ad"] == "JU"
-        assert mat["active_period"]["pd"] == "VE"
-        # V8.1 classical Rahu clauses flow live through the real production API!
-        ra_rows = [r for r in mat["rows"] if str(r.get("clause_id") or "").startswith("RA-")]
-        assert len(ra_rows) > 0
-        assert not any(str(r.get("clause_id") or "").startswith("BPHS-055-") for r in mat["rows"])
-        assert all(e["affects_score"] is False for e in ej["events"].values())
+    with TestClient(create_app(db_path=tmp_path / "test.db")) as client:
+        for local_iso, lat, lon, zone in (
+            ("1990-05-15T13:00:00", 1.35, 103.82, "Asia/Singapore"),
+            ("1990-05-15T06:00:00", 51.5, -0.12, "Europe/London"),
+        ):
+            resp = client.post(
+                "/v1/kundali/predictive-matrix?as_of_utc=2015-11-03T00:00:00Z",
+                json={"local": local_iso, "latitude": lat, "longitude": lon, "zone": zone},
+            )
+            assert resp.status_code == 200, resp.text
+            data = resp.json()
+            mat = data["matrix"]
+            ej = data["event_judgements_20"]
+            assert mat["active_period"]["md"] == "RA"
+            assert mat["active_period"]["ad"] == "JU"
+            assert mat["active_period"]["pd"] == "VE"
+            # V8.1 classical Rahu clauses flow live through the real production API!
+            ra_rows = [r for r in mat["rows"] if str(r.get("clause_id") or "").startswith("RA-")]
+            assert len(ra_rows) > 0
+            assert not any(
+                str(r.get("clause_id") or "").startswith("BPHS-055-") for r in mat["rows"]
+            )
+            assert all(e["affects_score"] is False for e in ej["events"].values())
+            evidence = ej["events"]["financial_pressure"]["clause_event_evidence"]
+            assert "RA-JU-C03" in {item["clause_id"] for item in evidence}
+
+
+@pytest.mark.parametrize("house", [None, 0, 13, True])
+def test_invalid_lord_reference(house):
+    cond = {
+        "planet": "KE",
+        "attribute": "CONJUNCT_HOUSE_LORD",
+        "house": house,
+        "operator": "IS",
+        "value": True,
+    }
+    assert evaluate_condition(cond, [_p("KE", 5)], lagna_sign=1)["result"] == "INVALID"

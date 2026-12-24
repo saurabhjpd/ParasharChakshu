@@ -854,7 +854,30 @@ def build_all() -> dict[str, dict[str, Any]]:
                     )
                 ],
                 source_notes="Evaluates benefic conjunction OR full Parashari Graha Drishti (7th all, 5/9 JU).",
-                ambiguities=["8th-lord conjunction sub-clause requires dynamic 8th-lord ID predicate."],
+            ),
+            _clause(
+                clause_id="RA-KE-C05", parent_passage="BPHS-055-RA-KE",
+                chapter=55,verse_start=40,verse_end=41,md="RA",ad="KE",
+                conditions={**_leaf("RA-KE-C05-L1","KE","CONJUNCT_HOUSE_LORD","IS",True),"house":8},
+                outcomes=[_out("RA-KE-C05-O1","RA-KE-C05","health","strain_and_tension","CAUTION",
+                    "The passage associates Ketu joining the eighth lord with strain and mental tension.",
+                    "अष्टमेश से केतु की युति को ग्रन्थ में थकान और मानसिक तनाव से जोड़ा गया है।")],
+                source_notes="The edition groups verses 40–41. Use the eighth lord from Lagna.",
+            ),
+            _clause(
+                clause_id="RA-KE-C06", parent_passage="BPHS-055-RA-KE",
+                chapter=55,verse_start=42,verse_end=42,md="RA",ad="KE",
+                conditions={**_leaf("RA-KE-C06-L1","KE","CONJUNCT_HOUSE_LORD","IS",True),"house":1},
+                outcomes=[
+                    _out("RA-KE-C06-O1","RA-KE-C06","finance","wealth_gain","SUPPORT",
+                         "Ketu joining the Ascendant lord is traditionally associated with financial gain.",
+                         "लग्नेश से केतु की युति को धन लाभ का संकेत माना गया है।",["financial_gain"]),
+                    _out("RA-KE-C06-O2","RA-KE-C06","general","goal_fulfilment","SUPPORT",
+                         "A conjunction with the Ascendant lord may favour a desired undertaking.",
+                         "लग्नेश से केतु की युति अभीष्ट कार्य की सिद्धि में सहायक मानी गई है।"),
+                ],
+                source_notes="Only whole-sign conjunction is implemented as an association.",
+                ambiguities=["Review whether other relationships with the Lagna lord qualify for goal fulfilment."],
             ),
             _clause(
                 clause_id="RA-KE-C03",
