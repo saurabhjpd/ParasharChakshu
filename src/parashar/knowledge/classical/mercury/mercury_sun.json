@@ -1,0 +1,465 @@
+{
+  "meta": {
+    "period_group": "ME_SU",
+    "passage_id": "BPHS-058-ME-SU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 58,
+      "verse_start": 20,
+      "verse_end": 25
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "ME-SU-C01",
+      "parent_passage": "BPHS-058-ME-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 20,
+        "verse_end": 22
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "ME-SU-C01-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "ME-SU-C01-L2",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "ME-SU-C01-L3",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "IN",
+            "value": [
+              1,
+              5
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SU-C01-O1",
+          "clause_id": "ME-SU-C01",
+          "domain": "public_status",
+          "event": "fortune_govt_beneficence",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Dawn of fortune by beneficence of the king",
+          "hi": "राजकीय अनुग्रह से भाग्योदय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SU-C01-O2",
+          "clause_id": "ME-SU-C01",
+          "domain": "relationships",
+          "event": "happiness_from_friends",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from friends",
+          "hi": "मित्रों से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun in own/exalted sign, Kendra/Trikona/2nd/11th, or own/exalted Navamsha (v.20-22).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-SU-C02",
+      "parent_passage": "BPHS-058-ME-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 20,
+        "verse_end": 22
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "ME-SU-C02-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "ASPECTED_BY_MALEFIC",
+        "operator": "IS",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SU-C02-O1",
+          "clause_id": "ME-SU-C02",
+          "domain": "property",
+          "event": "land_acquisition",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of land",
+          "hi": "भूमि लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Source specifies acquisition of land when Sun receives an aspect from Mars (v.20-22).",
+      "ambiguities": [
+        "Source specifies aspect from Mars (MA); evaluator currently exposes generic ASPECTED_BY_MALEFIC (SU/MA/SA) rather than planet-specific ASPECTED_BY_MA."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-SU-C03",
+      "parent_passage": "BPHS-058-ME-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 20,
+        "verse_end": 22
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "ME-SU-C03-L1",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IN",
+                "value": [
+                  "EXALTED",
+                  "OWN"
+                ]
+              },
+              {
+                "condition_id": "ME-SU-C03-L2",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  2,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "condition_id": "ME-SU-C03-L3",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "NAVAMSHA_SIGN",
+                "operator": "IN",
+                "value": [
+                  1,
+                  5
+                ]
+              }
+            ]
+          },
+          {
+            "condition_id": "ME-SU-C03-L4",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SU-C03-O1",
+          "clause_id": "ME-SU-C03",
+          "domain": "general",
+          "event": "food_and_clothes_comfort",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Comforts of good food and clothes",
+          "hi": "उत्तम भोजन और वस्त्र सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Source specifies 'such a Sun' receiving aspect from Lagna's lord (v.20-22).",
+      "ambiguities": [
+        "Source specifies aspect from Lagna's lord; evaluator lacks dynamic ASPECTED_BY_HOUSE_LORD predicate, so ASPECTED_BY_BENEFIC is used as a provisional proxy."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-SU-C04",
+      "parent_passage": "BPHS-058-ME-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 23,
+        "verse_end": 24
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "ME-SU-C04-L1",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  6,
+                  8,
+                  12
+                ]
+              },
+              {
+                "condition_id": "ME-SU-C04-L2",
+                "planet": "SU",
+                "reference": "ME",
+                "attribute": "RELATIVE_HOUSE",
+                "operator": "IN",
+                "value": [
+                  6,
+                  8,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "condition_id": "ME-SU-C04-L3",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "WEAK"
+          },
+          {
+            "condition_id": "ME-SU-C04-L4",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SA",
+              "MA",
+              "RA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SU-C04-O1",
+          "clause_id": "ME-SU-C04",
+          "domain": "property",
+          "event": "thieves_fire_weapons",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Fear or danger from thieves, fire, and weapons",
+          "hi": "चोर, अग्नि और शस्त्र से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SU-C04-O2",
+          "clause_id": "ME-SU-C04",
+          "domain": "health",
+          "event": "bilious_troubles",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Bilious troubles",
+          "hi": "पित्तजन्य विकार",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SU-C04-O3",
+          "clause_id": "ME-SU-C04",
+          "domain": "health",
+          "event": "headaches",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Headaches",
+          "hi": "सिरदर्द",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SU-C04-O4",
+          "clause_id": "ME-SU-C04",
+          "domain": "health",
+          "event": "mental_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mental agony",
+          "hi": "मानसिक व्यथा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SU-C04-O5",
+          "clause_id": "ME-SU-C04",
+          "domain": "relationships",
+          "event": "friends_separation",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Separation from friends",
+          "hi": "मित्रों से वियोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Weak Sun in 6th/8th/12th from Lagna or Mercury and associated with SA, MA, or RA (v.23-24).",
+      "ambiguities": [
+        "'associated with Saturn, Mars and Rahu' is encoded disjunctively (any of SA, MA, RA) rather than requiring all three simultaneously."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-SU-C05",
+      "parent_passage": "BPHS-058-ME-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 25,
+        "verse_end": 25
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "ME-SU-C05-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SU-C05-O1",
+          "clause_id": "ME-SU-C05",
+          "domain": "health",
+          "event": "vulnerability_warning",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Heightened vulnerability / fear of premature distress",
+          "hi": "अकाल संकट का भय व स्वास्थ्य सावधानी",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun as 2nd or 7th lord (v.25). Non-deterministic framing.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Worship of the Sun.",
+        "hi": "सूर्य की उपासना।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
