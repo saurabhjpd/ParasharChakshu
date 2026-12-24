@@ -2283,15 +2283,25 @@ let computedBirthBody = null;
 
 function dashaReadingHtml(r) {
   if (!r) return "";
-  const hits = r.groups.filter(g => g.status === "MATCH");
-  const rows = r.groups.flatMap(g => g.conditions.map(c => {
+  const pdGroups = r.pratyantar?.groups || [];
+  const matched = groups => groups.filter(g => g.status === "MATCH");
+  const scenario = r.scenario;
+  let ownership = "";
+  if (scenario) {
+    const lords = [...new Set([scenario.md, scenario.ad, scenario.pd])].map(pid => {
+      const houses = scenario.lordships[pid] || [];
+      return esc(planetName(pid)) + " · " + (houses.length ? houses.map(h => fmtDigits(h)).join(", ") : T("Unknown","अज्ञात"));
+    });
+    ownership = `<p><b>${esc(rashiName(scenario.lagna))} ${T("Lagna","लग्न")} · ${T("House ownership","भाव स्वामित्व")}</b><br>${lords.join(" &nbsp; | &nbsp; ")}</p>`;
+  }
+  const rows = [...r.groups, ...pdGroups].flatMap(g => g.conditions.map(c => {
     const label = c.matched === null ? T("Unknown","अज्ञात") : c.matched ? T("Yes","हाँ") : T("No","नहीं");
     const value = Array.isArray(c.value) ? c.value.map(planetName).join(", ") :
       typeof c.value === "number" ? fmtDigits(c.value) :
       typeof c.value === "string" ? planetName(c.value) : "";
     return `<tr><td>${esc(c[LANG])}</td><td>${esc(value || "—")}</td><td>${label}</td><td>${esc(g.id)}</td></tr>`;
   })).join("");
-  const blocks = hits.map(g => {
+  const blocks = groups => matched(groups).map(g => {
     const direction = g.direction === "SUPPORT" ? T("Favourable","अनुकूल") : T("Caution","सावधानी");
     const reasons = g.conditions.filter(c => c.matched).map(c => c[LANG]).join(", ");
     return `<p><b>${direction} · ${esc(reasons)}</b><br>${esc(g.reading[LANG])}</p>`;
@@ -2303,11 +2313,14 @@ function dashaReadingHtml(r) {
   return `<div class="rule-card">
     <h3>${T("Dasha reading","दशा फल")} · ${esc(r.title[LANG])}</h3>
     <div class="muted">${dates}</div>
-    <p>${esc(r.summary[LANG])}</p>${blocks}
+    ${ownership}<p>${esc(r.summary[LANG])}</p>${blocks(r.groups)}
     ${rows ? `<details><summary>${T("Check every condition","सभी शर्तों का मिलान")}</summary>
     <div class="table-wrap"><table><thead><tr><th>${T("Condition","शर्त")}</th><th>${T("Value","मान")}</th><th>${T("Match","मिलान")}</th><th>${T("Group","समूह")}</th></tr></thead><tbody>${rows}</tbody></table></div></details>` : ""}
     ${r.status === "DERIVED_CLASSICAL" ? `<small>${T("Interpretation derived from general principles.","सामान्य सिद्धान्तों से निकली व्याख्या।")}</small>` : ""}
     ${r.source ? `<small>${esc(r.source.title)} · ${T("Unverified excerpt for MD and AD only","असत्यापित अंश, केवल महादशा और अन्तर्दशा के लिए")}</small>` : ""}
+    ${matched(pdGroups).length ? `<h4>${T("Pratyantardasha · derived context","प्रत्यन्तर्दशा · सामान्य सिद्धान्तों पर आधारित")}</h4>
+    <small>${T("No direct passage for this three-level combination.","इस तीन-स्तरीय दशा क्रम के लिए प्रत्यक्ष ग्रन्थांश उपलब्ध नहीं है।")}</small>${blocks(pdGroups)}` : ""}
+    <p><a href="/v1/knowledge/dasha-lagna-matrix?format=csv" download>${T("Download all 8,748 Dasha and Lagna combinations (CSV)","सभी ८,७४८ दशा और लग्न संयोजन डाउनलोड करें (CSV)")}</a></p>
     ${rules ? `<details><summary>${T("General timing rules","सामान्य दशा नियम")}</summary>${rules}</details>` : ""}
     <p class="muted">${T("Traditional interpretation. No change to numerical scores.","पारम्परिक व्याख्या। इससे अंकों में बदलाव नहीं होता।")}</p>
   </div>`;

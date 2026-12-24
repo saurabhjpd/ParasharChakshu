@@ -154,6 +154,7 @@ def test_actual_period_boundaries_and_uncertainty(client):
     uncertain = read(client, edge.isoformat(), 5)
     assert uncertain["status"] == "UNSTABLE" and not uncertain["groups"]
     assert not uncertain["general_rules"]
+    assert uncertain["scenario"] is None and "dasha_lords" not in uncertain
 
 
 def test_prediction_and_pdf_share_reading(client):
@@ -175,3 +176,34 @@ def test_prediction_and_pdf_share_reading(client):
     html = _period_reading_html(other, "en", ZoneInfo("Asia/Kolkata"), False)
     assert "derived from general principles" in html and "Jyotish Dasha-Phal" not in html
     assert other["source"] is None
+
+
+def test_lagna_export_and_selected_period_agree(client):
+    import csv
+    import io
+
+    url = "/v1/knowledge/dasha-lagna-matrix"
+    result = client.get(url, params={"md": "RA", "ad": "JU", "pd": "VE"}).json()
+    assert result["count"] == 12
+    assert client.get(url, params={"pd": "XX"}).status_code == 422
+    assert client.get(url, params={"lagna": 13}).status_code == 422
+    instant = "2015-11-03T00:00:00Z"
+    reading = read(client, instant)
+    mat = client.post(
+        "/v1/kundali/predictive-matrix", params={"as_of_utc": instant}, json=BIRTH
+    ).json()["matrix"]
+    scenario = reading["scenario"]
+    assert scenario in result["rows"] and scenario == mat["scenario"]
+    assert scenario["ad_pd_verse"] == 42
+    assert scenario["pd_passage_ids"] == [g["id"] for g in reading["pratyantar"]["groups"]]
+    for lang in ("en", "hi"):
+        html = _period_reading_html(reading, lang, ZoneInfo("Asia/Kolkata"), False)
+        for g in reading["groups"] + reading["pratyantar"]["groups"]:
+            if g["status"] == "MATCH":
+                assert html.count(g["reading"][lang]) == 1
+    export = client.get(url, params={"format": "csv"})
+    assert export.status_code == 200
+    rows = list(csv.DictReader(io.StringIO(export.text)))
+    assert len(rows) == len({r["scenario_id"] for r in rows}) == 8748
+    row = next(r for r in rows if r["scenario_id"] == scenario["scenario_id"])
+    assert row["JU_houses"] == " | ".join(map(str, scenario["lordships"]["JU"]))

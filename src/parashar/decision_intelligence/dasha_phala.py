@@ -13,15 +13,16 @@ from parashar.astrocore.evidence import (
 )
 from parashar.astrocore.kundali import Kundali
 from parashar.astrocore.markers import DEBILITATED, EXALTED
-from parashar.astrocore.strength import REQUIRED_SHADBALA_RUPAS
+from parashar.astrocore.strength import REQUIRED_SHADBALA_RUPAS, functional_nature
 from parashar.astrocore.vargas import navamsa_sign
 from parashar.contracts.dignity import NATURAL_ENEMIES, OWN_SIGNS
-from parashar.contracts.panchang import SIGN_LORD
+from parashar.contracts.panchang import SIGN_LORD, whole_sign_lordships
 from parashar.contracts.zodiac import PLANETS, SIGNS
 from parashar.knowledge.corpus import DEFAULT_REGISTRY, SCHOOL_PRECEDENCE, load_timing_corpus
 from parashar.knowledge.dasha_phala import (
     PASSAGES,
     SOURCE,
+    dasha_lagna_scenario,
     pair_index,
     pratyantar_passages,
 )
@@ -357,12 +358,12 @@ def _evaluate_passage_list(
 def judgement_planets(k: Kundali, pred: dict[str, Any]) -> list[dict[str, Any]]:
     """Join calculated natal facts without mutating the shared Kundali."""
     planets = []
-    asc = int(k.lagna["sign"])
+    owners = whole_sign_lordships(int(k.lagna["sign"]))
     for raw in k.planets:
         p = dict(raw)
         pid = p["id"]
-        if pid in SIGN_LORD:
-            p["lordships"] = [h for h in range(1, 13) if SIGN_LORD[(asc + h - 2) % 12] == pid]
+        if pid in owners:
+            p["lordships"] = owners[pid]
         nb = pred.get("neecha_bhanga", {}).get(pid, {})
         if "has_neecha_bhanga" in nb:
             p["neecha_bhanga"] = nb["has_neecha_bhanga"]
@@ -373,6 +374,93 @@ def judgement_planets(k: Kundali, pred: dict[str, Any]) -> list[dict[str, Any]]:
             p["bav"] = pred["natal_bav"][pid]
         planets.append(p)
     return planets
+
+
+def _house_dist(from_sign: int | None, to_sign: int | None) -> int | None:
+    if from_sign is None or to_sign is None:
+        return None
+    return ((int(to_sign) - int(from_sign)) % 12) + 1
+
+
+def _axis_label(dist: int | None) -> str:
+    if dist is None:
+        return "UNKNOWN"
+    if dist in (1, 7):
+        return "1/7"
+    if dist in (2, 12):
+        return "2/12"
+    if dist in (3, 11):
+        return "3/11"
+    if dist in (4, 10):
+        return "4/10"
+    if dist in (5, 9):
+        return "5/9"
+    return "6/8"
+
+
+def _lord_profile(
+    pid: str,
+    planets: list[dict[str, Any]],
+    *,
+    roles: dict[str, dict[str, Any]],
+    moon_sign: int | None,
+    md_sign: int | None,
+    ad_sign: int | None,
+) -> dict[str, Any]:
+    p = next((x for x in planets if x.get("id") == pid), {})
+    sign = int(p["sign"]) if p.get("sign") is not None else None
+    lon = float(p["longitude"]) if p.get("longitude") is not None else None
+    d9 = navamsa_sign(lon) if lon is not None else None
+    return {
+        "id": pid,
+        "sign": sign,
+        "house_from_lagna": p.get("house_whole"),
+        "house_from_moon": _house_dist(moon_sign, sign),
+        "house_from_md": _house_dist(md_sign, sign),
+        "house_from_ad": _house_dist(ad_sign, sign),
+        "lordships": list(p.get("lordships") or ()),
+        "functional_role": roles.get(pid, {}).get("role"),
+        "natal_bav": p.get("bav"),
+        "shadbala_rupas": p.get("shadbala_rupas"),
+        "dignity": p.get("dignity"),
+        "combust": p.get("combust"),
+        "retrograde": p.get("retrograde"),
+        "d9_sign": d9,
+        "vargottama": (sign == d9) if (sign is not None and d9 is not None) else None,
+        "neecha_bhanga": p.get("neecha_bhanga"),
+        "parivartana": p.get("parivartana"),
+    }
+
+
+def active_lord_profiles(
+    md: str, ad: str, pd: str, planets: list[dict[str, Any]], lagna: int
+) -> dict[str, Any]:
+    roles = functional_nature(lagna)
+    moon_p = next((x for x in planets if x.get("id") == "MO"), {})
+    md_p = next((x for x in planets if x.get("id") == md), {})
+    ad_p = next((x for x in planets if x.get("id") == ad), {})
+    moon_sign = int(moon_p["sign"]) if moon_p.get("sign") is not None else None
+    md_sign = int(md_p["sign"]) if md_p.get("sign") is not None else None
+    ad_sign = int(ad_p["sign"]) if ad_p.get("sign") is not None else None
+    pd_p = next((x for x in planets if x.get("id") == pd), {})
+    pd_sign = int(pd_p["sign"]) if pd_p.get("sign") is not None else None
+
+    return {
+        "md": _lord_profile(
+            md, planets, roles=roles, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign
+        ),
+        "ad": _lord_profile(
+            ad, planets, roles=roles, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign
+        ),
+        "pd": _lord_profile(
+            pd, planets, roles=roles, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign
+        ),
+        "axes": {
+            "md_ad": _axis_label(_house_dist(md_sign, ad_sign)),
+            "md_pd": _axis_label(_house_dist(md_sign, pd_sign)),
+            "ad_pd": _axis_label(_house_dist(ad_sign, pd_sign)),
+        },
+    }
 
 
 def match_passages(
@@ -438,6 +526,9 @@ def dasha_reading(k: Kundali, pred: dict[str, Any], stability: dict[str, Any]) -
         "pd": pd,
         "periods": periods,
         "pd_stable": pd_ok,
+        "scenario": dasha_lagna_scenario(md, ad, pd, int(k.lagna["sign"]))
+        if enabled and pd_ok
+        else None,
         "source": SOURCE if direct else None,
         "scope": "MD_AD",
         "affects_score": False,
@@ -464,7 +555,10 @@ def dasha_reading(k: Kundali, pred: dict[str, Any], stability: dict[str, Any]) -
         result["general_rules"] = [
             {"id": s.rule_id, "text": s.text, "facts": s.facts} for s in ev.statements
         ]
-        result.update(match_passages(md, ad, judgement_planets(k, pred), pd=pd if pd_ok else None))
+        planets = judgement_planets(k, pred)
+        result.update(match_passages(md, ad, planets, pd=pd if pd_ok else None))
+        if pd_ok:
+            result["dasha_lords"] = active_lord_profiles(md, ad, pd, planets, int(k.lagna["sign"]))
     actor = next(p for p in k.planets if p["id"] == ad)
     result["placement"] = {
         "sign": actor["sign"],

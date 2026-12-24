@@ -247,3 +247,13 @@ PAYA = (
 )
 YUNJA_HI = {"Adi": "आदि", "Madhya": "मध्य", "Antya": "अन्त्य"}
 YUNJA = (*(("Adi",) * 9), *(("Madhya",) * 9), *(("Antya",) * 9))
+
+
+def whole_sign_lordships(lagna: int) -> dict[str, list[int]]:
+    """Whole-sign ownership, numbered from Lagna. No node co-lordship."""
+    if not 1 <= lagna <= 12:
+        raise ValueError("Lagna must be a sign from 1 through 12")
+    houses: dict[str, list[int]] = {}
+    for house in range(1, 13):
+        houses.setdefault(SIGN_LORD[(lagna + house - 2) % 12], []).append(house)
+    return houses

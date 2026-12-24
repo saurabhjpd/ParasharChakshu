@@ -1,9 +1,11 @@
 """Source groups for the MD/AD matrix. An alternative condition is never an extra vote."""
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any
 
+from parashar.contracts.panchang import whole_sign_lordships
 from parashar.contracts.zodiac import DASHA_ORDER
 from parashar.knowledge.specialist_engine import load_connective_rules
 
@@ -376,4 +378,82 @@ def coverage() -> dict[str, Any]:
         "with_derived_classical": sum(r["source_type"] == "DERIVED_CLASSICAL" for r in rows),
         "pd_combinations": len(DASHA_ORDER) ** 3,
         "source": SOURCE,
+        "lagna_scenarios": len(DASHA_ORDER) ** 3 * 12,
+        "ad_pd_pairs": len(DASHA_ORDER) ** 2,
+        "explicit_triples": 0,
+        "bphs_reference_edition": BPHS_EDITION,
     }
+
+
+# Locators in this PDF only. These are research references, not citations
+# verified against the derived interpretations or new scoring evidence.
+BPHS_EDITION = "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf"
+_CHAPTER_ORDER = ("SU", "MO", "MA", "RA", "JU", "SA", "ME", "KE", "VE")
+
+
+# Representative verses in AD order starting with the MD lord. Look up
+# the surrounding passage for qualifications, exceptions and remedies.
+_MD_AD_LOCATORS = {
+    "SU": (1, 6, 15, 23, 32, 40, 54, 58, 65),
+    "MO": (1, 7, 13, 22, 32, 39, 47, 53, 65),
+    "MA": (1, 9, 15, 23, 36, 48, 55, 64, 70),
+    "RA": (1, 8, 21, 30, 40, 46, 60, 68, 76),
+    "JU": (1, 8, 20, 32, 39, 51, 58, 65, 72),
+    "SA": (1, 8, 16, 24, 37, 43, 55, 63, 71),
+    "ME": (1, 6, 13, 20, 26, 36, 47, 56, 67),
+    "KE": (1, 7, 16, 25, 37, 45, 51, 61, 69),
+    "VE": (1, 12, 21, 30, 36, 45, 52, 60, 67),
+}
+
+
+def dasha_lagna_scenario(md: str, ad: str, pd: str, lagna: int) -> dict[str, Any]:
+    """Resolve one path, preserving the distinct scopes of the two pairs."""
+    if any(lord not in DASHA_ORDER for lord in (md, ad, pd)):
+        raise ValueError("Unknown Vimshottari lord")
+    groups = PASSAGES[md, ad]
+    subgroups = pratyantar_passages(md, ad, pd)
+    # Chapter 61 starts with a calculation verse. Each block then starts
+    # with the AD lord as its first PD, cycling through all nine lords.
+    md_index = _CHAPTER_ORDER.index(md)
+    ad_index = _CHAPTER_ORDER.index(ad)
+    pd_offset = (_CHAPTER_ORDER.index(pd) - ad_index) % 9
+    return {
+        "scenario_id": f"{md}-{ad}-{pd}-L{lagna:02d}",
+        "md": md,
+        "ad": ad,
+        "pd": pd,
+        "lagna": lagna,
+        "lordships": whole_sign_lordships(lagna),
+        "md_ad_source": groups[0].source_type,
+        "md_ad_passage_ids": [g.id for g in groups],
+        "ad_pd_source": subgroups[0].source_type,
+        "pd_passage_ids": [g.id for g in subgroups],
+        "explicit_triple": False,
+        "reference_status": "LOCATOR_ONLY",
+        "md_ad_chapter": 52 + md_index,
+        "md_ad_verse": _MD_AD_LOCATORS[md][(ad_index - md_index) % 9],
+        "ad_pd_chapter": 61,
+        "ad_pd_verse": 2 + 9 * ad_index + pd_offset,
+    }
+
+
+def iter_dasha_lagna_matrix(
+    *,
+    md: str | None = None,
+    ad: str | None = None,
+    pd: str | None = None,
+    lagna: int | None = None,
+) -> Iterator[dict[str, Any]]:
+    """Enumerate in Vimshottari order, rotating each child cycle to its parent."""
+
+    def cycle(start: str, selected: str | None) -> tuple[str, ...]:
+        if selected is not None:
+            return (selected,)
+        i = DASHA_ORDER.index(start)
+        return DASHA_ORDER[i:] + DASHA_ORDER[:i]
+
+    for m in cycle(DASHA_ORDER[0], md):
+        for a in cycle(m, ad):
+            for p in cycle(a, pd):
+                for asc in range(1, 13) if lagna is None else (lagna,):
+                    yield dasha_lagna_scenario(m, a, p, asc)

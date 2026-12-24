@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import logging
 import time
@@ -125,6 +127,7 @@ from parashar.astrocore.varshaphal import (
     prashna_sphutas,
 )
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
+from parashar.contracts.zodiac import DASHA_ORDER
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.decision_intelligence import (
     ConversationManager,
@@ -166,6 +169,7 @@ from parashar.knowledge.corpus import (
 from parashar.knowledge.engine import evaluate
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
 from parashar.knowledge.dasha_phala import coverage as dasha_coverage
+from parashar.knowledge.dasha_phala import BPHS_EDITION, iter_dasha_lagna_matrix
 from parashar.knowledge.specialist_engine import (
     check_excluded_domain,
     evaluate_connective_for_chart,
@@ -1409,6 +1413,65 @@ def create_app(
     def period_coverage() -> dict[str, Any]:
         return dasha_coverage()
 
+    @app.get("/v1/knowledge/dasha-lagna-matrix", response_model=None)
+    def dasha_lagna_matrix(
+        md: str | None = None,
+        ad: str | None = None,
+        pd: str | None = None,
+        lagna: int | None = Query(None, ge=1, le=12),
+        format: Literal["json", "csv"] = "json",
+    ) -> dict[str, Any] | Response:
+        """Structural scenarios, not computed birth charts or event forecasts."""
+        for value in (md, ad, pd):
+            if value is not None and value not in DASHA_ORDER:
+                raise HTTPException(422, detail=f"Use a planet code from {', '.join(DASHA_ORDER)}")
+        rows = iter_dasha_lagna_matrix(md=md, ad=ad, pd=pd, lagna=lagna)
+        if format == "json":
+            data = list(rows)
+            return {"count": len(data), "rows": data, "reference_edition": BPHS_EDITION}
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        planets = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
+        columns = (
+            "scenario_id",
+            "md",
+            "ad",
+            "pd",
+            "lagna",
+            "md_ad_source",
+            "ad_pd_source",
+            "explicit_triple",
+            "reference_status",
+            "md_ad_chapter",
+            "md_ad_verse",
+            "ad_pd_chapter",
+            "ad_pd_verse",
+        )
+        writer.writerow(
+            [
+                *columns,
+                *(f"{p}_houses" for p in planets),
+                "md_ad_passage_ids",
+                "pd_passage_ids",
+                "edition",
+            ]
+        )
+        for row in rows:
+            writer.writerow(
+                [
+                    *(row[k] for k in columns),
+                    *(" | ".join(map(str, row["lordships"][p])) for p in planets),
+                    " | ".join(row["md_ad_passage_ids"]),
+                    " | ".join(row["pd_passage_ids"]),
+                    BPHS_EDITION,
+                ]
+            )
+        return Response(
+            buffer.getvalue(),
+            media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="dasha-lagna-matrix.csv"'},
+        )
+
     @app.get("/v1/knowledge/predictive-dashboard")
     def predictive_dashboard() -> dict[str, Any]:
         dc = dasha_coverage()
@@ -1427,6 +1490,9 @@ def create_app(
                 "md_ad_book_passages": dc["with_book_passages"],
                 "md_ad_derived_classical": dc["with_derived_classical"],
                 "md_ad_pd_combinations": dc["pd_combinations"],
+                "ad_pd_pairs": dc["ad_pd_pairs"],
+                "lagna_scenarios": dc["lagna_scenarios"],
+                "explicit_triples": dc["explicit_triples"],
             },
             "verification": {
                 "sme_approved_scoring_rules": 0,

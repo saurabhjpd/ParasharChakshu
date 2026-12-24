@@ -10,9 +10,12 @@ from __future__ import annotations
 from typing import Any
 
 from parashar.astrocore.kundali import Kundali
-from parashar.astrocore.vargas import navamsa_sign
 from parashar.contracts.panchang import SIGN_LORD
-from parashar.decision_intelligence.dasha_phala import judgement_planets, match_passages
+from parashar.decision_intelligence.dasha_phala import (
+    active_lord_profiles,
+    judgement_planets,
+    match_passages,
+)
 from parashar.decision_intelligence.matrix import build_predictive_matrix
 
 FIFTEEN_DOMAINS: tuple[tuple[str, str, str, tuple[int, ...], tuple[str, ...], str], ...] = (
@@ -201,58 +204,6 @@ _REMEDIES_BY_GRAHA: dict[str, dict[str, tuple[str, str]]] = {
 }
 
 
-def _house_dist(from_sign: int | None, to_sign: int | None) -> int | None:
-    if from_sign is None or to_sign is None:
-        return None
-    return ((int(to_sign) - int(from_sign)) % 12) + 1
-
-
-def _axis_label(dist: int | None) -> str:
-    if dist is None:
-        return "UNKNOWN"
-    if dist in (1, 7):
-        return "1/7"
-    if dist in (2, 12):
-        return "2/12"
-    if dist in (3, 11):
-        return "3/11"
-    if dist in (4, 10):
-        return "4/10"
-    if dist in (5, 9):
-        return "5/9"
-    return "6/8"
-
-
-def _lord_profile(
-    pid: str,
-    planets: list[dict[str, Any]],
-    *,
-    moon_sign: int | None,
-    md_sign: int | None,
-    ad_sign: int | None,
-) -> dict[str, Any]:
-    p = next((x for x in planets if x.get("id") == pid), {})
-    sign = int(p["sign"]) if p.get("sign") is not None else None
-    lon = float(p["longitude"]) if p.get("longitude") is not None else None
-    d9 = navamsa_sign(lon) if lon is not None else None
-    return {
-        "id": pid,
-        "sign": sign,
-        "house_from_lagna": p.get("house_whole"),
-        "house_from_moon": _house_dist(moon_sign, sign),
-        "house_from_md": _house_dist(md_sign, sign),
-        "house_from_ad": _house_dist(ad_sign, sign),
-        "lordships": list(p.get("lordships") or ()),
-        "dignity": p.get("dignity"),
-        "combust": p.get("combust"),
-        "retrograde": p.get("retrograde"),
-        "d9_sign": d9,
-        "vargottama": (sign == d9) if (sign is not None and d9 is not None) else None,
-        "neecha_bhanga": p.get("neecha_bhanga"),
-        "parivartana": p.get("parivartana"),
-    }
-
-
 def evaluate_15_domains(
     k: Kundali,
     pred: dict[str, Any],
@@ -269,25 +220,7 @@ def evaluate_15_domains(
     remedy = _REMEDIES_BY_GRAHA.get(ad, _REMEDIES_BY_GRAHA["SA"])
 
     lagna_sign = int(k.lagna["sign"])
-    moon_p = next((x for x in planets if x.get("id") == "MO"), {})
-    md_p = next((x for x in planets if x.get("id") == md), {})
-    ad_p = next((x for x in planets if x.get("id") == ad), {})
-    moon_sign = int(moon_p["sign"]) if moon_p.get("sign") is not None else None
-    md_sign = int(md_p["sign"]) if md_p.get("sign") is not None else None
-    ad_sign = int(ad_p["sign"]) if ad_p.get("sign") is not None else None
-    pd_p = next((x for x in planets if x.get("id") == pd), {})
-    pd_sign = int(pd_p["sign"]) if pd_p.get("sign") is not None else None
-
-    dasha_lords = {
-        "md": _lord_profile(md, planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
-        "ad": _lord_profile(ad, planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
-        "pd": _lord_profile(pd, planets, moon_sign=moon_sign, md_sign=md_sign, ad_sign=ad_sign),
-        "axes": {
-            "md_ad": _axis_label(_house_dist(md_sign, ad_sign)),
-            "md_pd": _axis_label(_house_dist(md_sign, pd_sign)),
-            "ad_pd": _axis_label(_house_dist(ad_sign, pd_sign)),
-        },
-    }
+    dasha_lords = active_lord_profiles(md, ad, pd, planets, lagna_sign)
 
     all_matched_domains: dict[str, set[str]] = {"SUPPORT": set(), "CAUTION": set()}
     for r in matched_rows:

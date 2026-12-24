@@ -6,7 +6,7 @@ import math
 from typing import Any
 
 from parashar.astrocore.source2_tables import AVASTHA_SHAYANADI_12
-from parashar.contracts.panchang import SIGN_LORD
+from parashar.contracts.panchang import SIGN_LORD, whole_sign_lordships
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 
 GRAHAS_7 = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
@@ -155,9 +155,7 @@ def panchadha_maitri(planet_signs: dict[str, int]) -> dict[str, dict[str, str]]:
 def functional_nature(lagna_sign: int) -> dict[str, dict[str, Any]]:
     """Lagna-specific functional nature, Maraka, and Badhaka classification (FR-903)."""
     lords_by_house: dict[int, str] = {h: SIGN_LORD[(lagna_sign + h - 2) % 12] for h in range(1, 13)}
-    planet_houses: dict[str, list[int]] = {p: [] for p in GRAHAS_7}
-    for h, lord in lords_by_house.items():
-        planet_houses[lord].append(h)
+    planet_houses = whole_sign_lordships(lagna_sign)
 
     # Badhaka house: 11th for movable (1,4,7,10), 9th for fixed (2,5,8,11), 7th for dual (3,6,9,12)
     mod3 = (lagna_sign - 1) % 3

@@ -99,3 +99,26 @@ The implementation uses whole-sign houses, natural planetary relationships,
 full aspects and D9 for amsha. Rahu dignity and yogakaraka conventions are
 unresolved. These readings supply traditional context. They have no measured
 predictive accuracy and do not change numerical scores.
+
+## Dasha and Lagna matrix
+
+The structural index covers 9 × 9 × 9 periods and 12 whole-sign ascendants.
+Use `GET /v1/knowledge/dasha-lagna-matrix?md=RA&ad=JU&pd=VE&lagna=4`
+for one scenario. Omit filters to enumerate the full matrix or add
+`format=csv` for a spreadsheet. For actual chart evidence use
+`POST /v1/kundali/dasha-reading` with an evaluation instant. A change
+in ascendant or active period across the sampled birth-time range withholds
+the corresponding three-level scenario. House ownership is unassigned
+for Rahu and Ketu under the current convention.
+
+The earlier partial transcription supplies only Rahu–Rahu and Rahu–Jupiter.
+All other MD–AD interpretations and all PD interpretations use derived
+rules. The [BPHS reference edition](https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf#page=97)
+has MD–AD sections in chapters 52–60. The [AD–PD section](https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf#page=123)
+uses chapter 61 verses 2–82. Verse numbers are review pointers specific
+to this edition. They do not verify a derived rule, constitute a direct
+three-level passage, or establish predictive accuracy.
+
+Rebuild the workbook with `PYTHONPATH=src python3 scripts/export_dasha_lagna.py`
+using openpyxl. The scenario tests exercise synthetic placements to verify
+rule selection and ownership, separate from empirical validation.

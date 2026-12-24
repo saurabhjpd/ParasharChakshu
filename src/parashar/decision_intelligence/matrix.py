@@ -21,6 +21,7 @@ from parashar.knowledge.bphs_condition_map import (
     classify_bphs_rule,
     evaluate_bphs_wave_trace,
 )
+from parashar.knowledge.dasha_phala import dasha_lagna_scenario
 from parashar.knowledge.corpus import evaluate_knowledge_bank
 
 _BPHS_WAVES_DIR = Path(__file__).resolve().parent.parent / "knowledge" / "bphs_waves"
@@ -266,6 +267,7 @@ def build_predictive_matrix(
 
     return {
         "active_period": {"md": md, "ad": ad, "pd": pd},
+        "scenario": dasha_lagna_scenario(md, ad, pd, int(k.lagna["sign"])),
         "summary": {
             "total_evaluated": len(rows),
             "matched": len(matched),

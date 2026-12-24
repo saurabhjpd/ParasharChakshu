@@ -206,18 +206,34 @@ def _period_reading_html(
         f"<p>{periods}</p>",
         f"<p>{escape(reading['summary'][lang])}</p>",
     ]
-    for group in reading["groups"]:
-        if group["status"] != "MATCH":
-            continue
-        label = (
-            ("अनुकूल" if hi else "Favourable")
-            if group["direction"] == "SUPPORT"
-            else ("सावधानी" if hi else "Caution")
-        )
-        triggers = ", ".join(c[lang] for c in group["conditions"] if c["matched"])
+    scenario = reading.get("scenario")
+    if scenario:
+        title = "लग्न · भाव स्वामित्व" if hi else "Lagna · House ownership"
+        sign = sign_name(scenario["lagna"], lang)
+        lords = []
+        for pid in dict.fromkeys(scenario[level] for level in ("md", "ad", "pd")):
+            houses = ", ".join(fmt_digits(h, dev) for h in scenario["lordships"].get(pid, []))
+            owned = houses or ("अज्ञात" if hi else "Unknown")
+            lords.append(f"{planet_full(pid, lang)} · {owned}")
         lines.append(
-            f"<p><strong>{label} · {escape(triggers)}</strong> — {escape(group['reading'][lang])}</p>"
+            f"<p><strong>{escape(sign)} {title}</strong><br>{escape(' | '.join(lords))}</p>"
         )
+
+    def append_matches(groups: list[dict[str, Any]]) -> None:
+        for group in groups:
+            if group["status"] != "MATCH":
+                continue
+            label = (
+                ("अनुकूल" if hi else "Favourable")
+                if group["direction"] == "SUPPORT"
+                else ("सावधानी" if hi else "Caution")
+            )
+            triggers = ", ".join(c[lang] for c in group["conditions"] if c["matched"])
+            lines.append(
+                f"<p><strong>{label} · {escape(triggers)}</strong> — {escape(group['reading'][lang])}</p>"
+            )
+
+    append_matches(reading["groups"])
     if reading["source"]:
         lines.append(
             "<p>"
@@ -240,6 +256,15 @@ def _period_reading_html(
         )
     elif reading["general_rules"]:
         lines.append("<p>" + escape(reading["general_rules"][0]["text"][lang]) + "</p>")
+    pd_groups = (reading.get("pratyantar") or {}).get("groups", [])
+    if any(g["status"] == "MATCH" for g in pd_groups):
+        context = (
+            "प्रत्यन्तर्दशा का फल सामान्य सिद्धान्तों से निकाला गया है। इस तीन-स्तरीय क्रम का प्रत्यक्ष ग्रन्थांश उपलब्ध नहीं है। अंकों में कोई बदलाव नहीं होता।"
+            if hi
+            else "Pratyantardasha follows general principles. No direct passage covers this three-level combination. Scores are unchanged."
+        )
+        lines.append(f"<p><strong>{context}</strong></p>")
+        append_matches(pd_groups)
     return "".join(lines)
 
 
