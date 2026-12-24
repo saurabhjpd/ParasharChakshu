@@ -15,8 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
-from parashar.decision_intelligence.domain_judgement import evaluate_15_domains  # noqa: E402
-from parashar.decision_intelligence.event_models import evaluate_20_events  # noqa: E402
+from parashar.decision_intelligence.matrix import build_predictive_matrix  # noqa: E402
+from parashar.knowledge.bphs_dasha_loader import resolve_dasha_lagna_scenario  # noqa: E402
+from parashar.decision_intelligence.pipeline_v20 import run_unified_predictive_pipeline  # noqa: E402
 from parashar.knowledge.dasha_clause_evaluator import (  # noqa: E402
     evaluate_clause,
     load_applicable_clauses,
@@ -79,43 +80,34 @@ def _forensic_12_class_contribution() -> tuple[list[list[str]], dict[str, int]]:
             continue
 
         k = SimpleNamespace(lagna={"sign": m_lag}, planets=m_pl)
-        mat_rows = [
-            {
-                "rule_id": o["outcome_id"],
-                "outcome_id": o["outcome_id"],
-                "clause_id": cl["clause_id"],
-                "parent_passage": cl.get("parent_passage", ""),
-                "group": "bphs_classical_v9_v11",
-                "status": "MATCH",
-                "direction": o["direction"],
-                "domains": [o["domain"]],
-                "event_keys": list(o.get("event_keys") or ()),
-                "evaluation_trace": m_res.get("trace", {}),
-            }
-            for o in (m_res.get("activated_outcomes") or ())
-        ]
-        d_w = evaluate_15_domains(k, pred, matrix={"active_period": {"md": "SU", "ad": "MA", "pd": "SU"}, "rows": mat_rows})
-        d_0 = evaluate_15_domains(k, pred, matrix={"active_period": {"md": "SU", "ad": "MA", "pd": "SU"}, "rows": []})
-        e_w = evaluate_20_events(d_w, matrix={"rows": mat_rows})["events"]
-        e_0 = evaluate_20_events(d_0, matrix={"rows": []})["events"]
-
+        cid = cl["clause_id"]
+        full = build_predictive_matrix(k, pred)
+        without = build_predictive_matrix(k, pred, disabled_natal_ids=frozenset([cid]))
+        if not any(r.get("clause_id") == cid and r["status"] == "MATCH" for r in full["rows"]):
+            raise ValueError(f"Fixture mismatch: {cid}")
+        if any(r.get("clause_id") == cid for r in without["rows"]):
+            raise ValueError(f"Ablation failed: {cid}")
+        d_w = run_unified_predictive_pipeline(k, pred, matrix=full)
+        d_0 = run_unified_predictive_pipeline(k, pred, matrix=without)
+        e_w, e_0 = d_w["events"], d_0["events"]
         ev_state_chg = any(e_w[ek]["final_event_state"] != e_0[ek]["final_event_state"] for ek in e_w)
-        cap_chg = d_w["planetary_capacity"] != d_0["planetary_capacity"]
-        conf_chg = any(d_w["domains"][dk]["confidence"] != d_0["domains"][dk]["confidence"] for dk in d_w["domains"])
+        cap_chg = any(
+            d_w["domains"][dk]["domain_capacity"]["capacity_tier"] != d_0["domains"][dk]["domain_capacity"]["capacity_tier"]
+            for dk in d_w["domains"]
+        ) or any(e_w[ek]["effective_capacity_tier"] != e_0[ek]["effective_capacity_tier"] for ek in e_w)
+        conf_chg = any(d_w["domains"][dk]["effective_confidence"] != d_0["domains"][dk]["effective_confidence"] for dk in d_w["domains"])
         if ev_state_chg:
             mat_cls = "EVENT_STATE_CHANGE"
         elif cap_chg:
             mat_cls = "CAPACITY_CHANGE"
         elif conf_chg:
             mat_cls = "CONFIDENCE_CHANGE"
-        elif any(d_w["domains"][dk]["evidence_graph"] != d_0["domains"][dk]["evidence_graph"] for dk in d_w["domains"]):
-            mat_cls = "EVIDENCE_ONLY"
-        elif d_w["cross_domain_context"] != d_0["cross_domain_context"]:
+        elif d_w["bilingual_cards"] != d_0["bilingual_cards"]:
             mat_cls = "EXPLANATION_CHANGE"
         else:
-            mat_cls = "MATCH_ONLY"
+            mat_cls = "EVIDENCE_ONLY"
         cats[mat_cls] += 1
-        rows.append([str(cl["clause_id"]), cl["_group"], m_fid, mat_cls, "YES" if conf_chg else "NO", "YES" if ev_state_chg else "NO", "NO"])
+        rows.append([str(cl["clause_id"]), cl["_group"], m_fid, mat_cls, "YES" if conf_chg else "NO", "YES" if ev_state_chg else "NO", "NOT_MEASURED"])
 
     return rows, cats
 
@@ -132,9 +124,18 @@ def main() -> int:
     # Dasha 90 files & 729 pathways
     dasha_clauses = [c for md in GRAHAS_9 for c in load_classical_clauses(md)]
     p729_rows = [["MD", "AD", "PD", "Clause_Count", "Parent_Passages_OK"]]
-    for md in ("SU", "MO", "MA"):
-        for ad in ("SU", "MO", "MA"):
+    scenarios = [["MD", "AD", "PD", "Lagna", "MD houses", "AD houses", "PD houses", "Passage IDs"]]
+    for md in GRAHAS_9:
+        for ad in GRAHAS_9:
             for pd in GRAHAS_9:
+                for lagna in range(1, 13):
+                    case = resolve_dasha_lagna_scenario(md, ad, pd, lagna)
+                    if len(set(case["passage_ids"])) != 3:
+                        raise ValueError((md, ad, pd, lagna))
+                    scenarios.append([md, ad, pd, str(lagna), *[
+                        ", ".join(map(str, case[key])) for key in
+                        ("md_lordships", "ad_lordships", "pd_lordships", "passage_ids")
+                    ]])
                 cls = load_applicable_clauses(md, ad, pd)
                 ok = len({c["parent_passage"] for c in cls}) == 3
                 p729_rows.append([md, ad, pd, str(len(cls)), "YES" if ok else "NO"])
@@ -154,24 +155,18 @@ def main() -> int:
     v21_junit = EV / "v21-pytest.xml"
     if v21_junit.exists():
         for tc in ET.parse(v21_junit).findall(".//testcase"):
-            st = "FAILED" if tc.find("failure") is not None or tc.find("error") is not None else "PASSED"
+            st = "SKIPPED" if tc.find("skipped") is not None else "FAILED" if tc.find("failure") is not None or tc.find("error") is not None else "PASSED"
             mut_rows.append([tc.attrib.get("name", ""), st, tc.attrib.get("time", "")])
 
-    # BPHS 97 chapters
-    bphs_md = (ROOT / "docs" / "BPHS_97CH_CHECKLIST.md").read_text(encoding="utf-8").splitlines()
-    bphs_rows = [["Line_Ref", "Content"]] + [[str(i + 1), ln] for i, ln in enumerate(bphs_md) if ln.startswith("| ")]
+    from scripts.v21_inventory import inventory
+
+    bphs_rows, wave_rows = inventory(CLASSICAL.parent)
 
     # W1 56 records
     w1_rules = json.loads((ROOT / "src" / "parashar" / "knowledge" / "bphs_waves" / "w1_vargas_ch06_08.json").read_text(encoding="utf-8"))["rules"]
     w1_rows = [["Rule_ID", "Chapter", "Condition", "Varga_Semantic_Status"]] + [
         [str(r["id"]), str(r["chapter"]), str(r["condition"]), "STRUCTURED_BILINGUAL_NOT_REVIEWED"] for r in w1_rules
     ]
-
-    # 819 waves
-    wave_rows = [["Rule_ID", "Wave_File", "Chapter", "Domain"]]
-    for wf in sorted((ROOT / "src" / "parashar" / "knowledge" / "bphs_waves").glob("*.json")):
-        for r in json.loads(wf.read_text(encoding="utf-8")).get("rules", []):
-            wave_rows.append([str(r.get("id", "")), wf.name, str(r.get("chapter", "")), str(r.get("domain", ""))])
 
     # Multi-source V17 real rules audit
     multi_src_rows = [["File", "Rule_Count", "SME_Approved", "Status"]]
@@ -197,11 +192,11 @@ def main() -> int:
             ["V20_BILINGUAL_CARDS", "WIRED_IN_V21_INTO_API_UI_PDF", "YES", "0"],
         ]),
         ("03_COMPLETE_BPHS_CHAPTER_INVENTORY.xlsx", "BPHS97", bphs_rows),
-        ("04_UNIFIED_KNOWLEDGE_REGISTER.xlsx", "Waves819", wave_rows),
+        ("04_UNIFIED_KNOWLEDGE_REGISTER.xlsx", "RecordIndex", wave_rows),
         ("05_RULE_EXECUTION_MATRIX.xlsx", "V21Contrib12", [["Category", "Clause_Count"]] + [[k, str(v)] for k, v in contrib_counts.items()]),
         ("06_RULE_REAL_CONTRIBUTION.xlsx", "ClauseContrib", contrib_rows),
-        ("07_DASHA_729_PATHWAYS.xlsx", "Dasha729Sample", p729_rows),
-        ("08_LAGNA_8748_SCENARIOS.xlsx", "Lagna8748Meta", [["Metric", "Value"], ["Dasha_Clauses_Total", str(len(dasha_clauses))], ["Lagna_Paths_Formula", "729 * 12 = 8748"]]),
+        ("07_DASHA_729_PATHWAYS.xlsx", "Dasha729", p729_rows),
+        ("08_LAGNA_8748_SCENARIOS.xlsx", "Lagna8748", scenarios),
         ("09_CALCULATION_VALIDATION.xlsx", "Oracle16Varga", [["Division", "Points", "PyJHora_Diff"]] + [[r["division"], str(r["sampled_points"]), str(r["mismatches_vs_pyjhora_default"])] for r in oracle_varga] + [["Chart", "Offset_Min", "D1_Chg", "D9_Chg", "D10_Chg", "D60_Chg", "Period_Chg"]] + [[r["chart"], str(r["offset_min"]), str(r["d1_changed"]), str(r["d9_changed"]), str(r["d10_changed"]), str(r["d60_changed"]), str(r["period_changed"])] for r in bt_rows]),
         ("10_VARGA_SEMANTIC_AUDIT.xlsx", "W1Records56", w1_rows),
         ("11_CONFLICT_CANCELLATION_MATRIX.xlsx", "Conflicts", [["Case", "Rule_A", "Rule_B", "Preserved_Status"], ["Rahu_6th", "RA-MD-C01-O1 (BPHS)", "JDF-RA-RA-04 (JDF)", "CONFLICT_PRESERVED"], ["Debilitated_Only_NB", "TEST-CAU", "NEECHA_BHANGA", "CONDITIONAL_MITIGATION"]]),

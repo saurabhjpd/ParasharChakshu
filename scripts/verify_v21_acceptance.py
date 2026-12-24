@@ -10,7 +10,11 @@ Fail-closed guard that verifies:
 
 from __future__ import annotations
 
+import ast
 import json
+from itertools import product
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
 from pathlib import Path
 from typing import Any
 
@@ -34,8 +38,15 @@ def audit_v21(
     failures: list[str] = []
 
     app_text = app_path.read_text(encoding="utf-8") if app_path.exists() else ""
-    if "run_unified_predictive_pipeline(" not in app_text:
-        failures.append("disconnected_pipeline_v20_in_api")
+    functions = {node.name: node for node in ast.walk(ast.parse(app_text))
+                 if isinstance(node, ast.FunctionDef)}
+    for name in ("predictive_matrix", "_build_pdf_bytes"):
+        fn = functions.get(name)
+        if fn is None or not any(
+            isinstance(call, ast.Call) and isinstance(call.func, ast.Name)
+            and call.func.id == "run_unified_predictive_pipeline" for call in ast.walk(fn)
+        ):
+            failures.append(f"disconnected_pipeline_v20_in_api:{name}")
     if 'pred["varga_stability"] = stab_pdf' not in app_text:
         failures.append("missing_varga_stability_in_pdf_path")
 
@@ -81,12 +92,14 @@ def audit_v21(
     # Check zero unapproved scoring / fake GREEN across classical corpus
     unapproved_scoring = 0
     unapproved_green = 0
+    if not any(classical_root.rglob("*.json")):
+        failures.append("missing_classical_corpus")
     if classical_root.exists():
         for p in sorted(classical_root.rglob("*.json")):
             for cl in json.loads(p.read_text(encoding="utf-8")).get("clauses", []):
-                if cl.get("scoring_eligibility") is True and cl.get("expert_review_status") != "APPROVED":
+                if cl.get("scoring_eligibility") is True and not is_sme_scoring_eligible(cl)[0]:
                     unapproved_scoring += 1
-                if cl.get("status") == "GREEN" and cl.get("expert_review_status") != "APPROVED":
+                if cl.get("status") == "GREEN" and not is_sme_scoring_eligible(cl)[0]:
                     unapproved_green += 1
     if unapproved_scoring:
         failures.append(f"unapproved_scoring:{unapproved_scoring}")
@@ -102,8 +115,33 @@ def audit_v21(
     }, (0 if not failures else 1)
 
 
+def verify_workbooks(directory: Path) -> list[str]:
+    failures = []
+    planets = "SU MO MA RA JU SA ME KE VE".split()
+    for prefix, columns in (("07", 3), ("08", 4)):
+        files = list(directory.glob(prefix + "_*.xlsx"))
+        if len(files) != 1:
+            failures.append(f"missing_or_duplicate_workbook:{prefix}")
+            continue
+        with ZipFile(files[0]) as book:
+            sheet = ET.fromstring(book.read("xl/worksheets/sheet1.xml"))
+        rows = [tuple("".join(c.itertext()) for c in row) for row in sheet.findall(".//{*}row")[1:]]
+        expected = set(product(planets, repeat=3))
+        if columns == 4:
+            expected = {(*path, str(lagna)) for path in expected for lagna in range(1, 13)}
+        if len(rows) != len(expected) or {r[:columns] for r in rows} != expected:
+            failures.append(f"incomplete_matrix:{prefix}")
+        if any((r[-1] != "YES" if columns == 3 else len(set(r[-1].split(", "))) != 3) for r in rows if r):
+            failures.append(f"missing_period_sources:{prefix}")
+    return failures
+
+
 def main() -> int:
     rep, code = audit_v21()
+    rep["failures"].extend(verify_workbooks(ROOT / "docs/v21"))
+    if rep["failures"]:
+        rep["status"] = "FAILED"
+        code = 1
     print(json.dumps(rep, indent=2))
     return code
 
