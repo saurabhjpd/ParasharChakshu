@@ -1,0 +1,621 @@
+{
+  "meta": {
+    "period_group": "VE_RA",
+    "passage_id": "BPHS-060-VE-RA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 60,
+      "verse_start": 36,
+      "verse_end": 44
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "VE-RA-C01",
+      "parent_passage": "BPHS-060-VE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 36,
+        "verse_end": 37
+      },
+      "period": {
+        "md": "VE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-RA-C01-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "VE-RA-C01-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "VE-RA-C01-L3",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "BENEFIC_INFLUENCE",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-RA-C01-O1",
+          "clause_id": "VE-RA-C01",
+          "domain": "general",
+          "event": "great_enjoyment",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Great enjoyment",
+          "hi": "महान सुख-भोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C01-O2",
+          "clause_id": "VE-RA-C01",
+          "domain": "finance",
+          "event": "wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C01-O3",
+          "clause_id": "VE-RA-C01",
+          "domain": "relationships",
+          "event": "friends_visit",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Visits of friends",
+          "hi": "मित्रों का आगमन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C01-O4",
+          "clause_id": "VE-RA-C01",
+          "domain": "general",
+          "event": "successful_journeys",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Successful journeys",
+          "hi": "सफल यात्राएँ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C01-O5",
+          "clause_id": "VE-RA-C01",
+          "domain": "property",
+          "event": "cattle_land",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of cattle and land",
+          "hi": "पशुधन और भूमि लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Rahu in Kendra/Trikona/11th, exaltation/own sign, or benefic conjunction/aspect (v. 36-37).",
+      "ambiguities": [
+        "No canonical Rahu/Ketu exaltation or own-sign mapping is hardcoded in the evaluator; DIGNITY must be supplied explicitly by chart facts."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-RA-C02",
+      "parent_passage": "BPHS-060-VE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 38,
+        "verse_end": 41
+      },
+      "period": {
+        "md": "VE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "VE-RA-C02-L1",
+        "planet": "RA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          3,
+          6,
+          10,
+          11
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-RA-C02-O1",
+          "clause_id": "VE-RA-C02",
+          "domain": "general",
+          "event": "enjoyments_enthusiasm",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Enjoyments and enthusiasm",
+          "hi": "सुख-भोग और उत्साह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C02-O2",
+          "clause_id": "VE-RA-C02",
+          "domain": "legal_disputes",
+          "event": "enemy_destruction",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Destruction of enemy",
+          "hi": "शत्रु का नाश",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C02-O3",
+          "clause_id": "VE-RA-C02",
+          "domain": "public_status",
+          "event": "royal_beneficence",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Beneficence of the king",
+          "hi": "राजकीय अनुग्रह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C02-O4",
+          "clause_id": "VE-RA-C02",
+          "domain": "general",
+          "event": "foreign_success",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Successful foreign journeys with safe return to homeland",
+          "hi": "विदेश यात्रा में सफलता और सकुशल स्वदेश वापसी",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C02-O5",
+          "clause_id": "VE-RA-C02",
+          "domain": "spiritual_growth",
+          "event": "brahmin_blessings",
+          "event_keys": [
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "Blessings from Brahmins and auspicious visits to holy places",
+          "hi": "ब्राह्मणों का आशीर्वाद और तीर्थयात्रा के शुभ फल",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Good effects up to 5 months from commencement; danger from fevers and indigestion at the end.",
+      "source_notes": "Rahu in 3rd, 6th, 10th, or 11th house (v. 38-41).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-RA-C03",
+      "parent_passage": "BPHS-060-VE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 38,
+        "verse_end": 39
+      },
+      "period": {
+        "md": "VE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "VE-RA-C03-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              3,
+              6,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "VE-RA-C03-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "START"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-RA-C03-O1",
+          "clause_id": "VE-RA-C03",
+          "domain": "general",
+          "event": "first_five_months_good",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Good effects during the opening portion (text gives up to 5 months)",
+          "hi": "अन्तर्दशा के आरम्भिक भाग (मूल पाठ: पाँच माह तक) में शुभ फल",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "START (textual window: up to 5 months)",
+      "source_notes": "VE-RA timing: opening 5 months mapped to START phase (v. 38-39).",
+      "ambiguities": [
+        "Text specifies 'up to 5 months from commencement'; mapped to AD_PHASE=START as an engineering approximation."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-RA-C04",
+      "parent_passage": "BPHS-060-VE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 38,
+        "verse_end": 39
+      },
+      "period": {
+        "md": "VE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "VE-RA-C04-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              3,
+              6,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "VE-RA-C04-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "END"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-RA-C04-O1",
+          "clause_id": "VE-RA-C04",
+          "domain": "health",
+          "event": "fever_indigestion",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from fevers and indigestion at the end of the Antar Dasha",
+          "hi": "अन्तर्दशा के अन्त में ज्वर और अपच का भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "END",
+      "source_notes": "VE-RA timing: ending phase (v. 38-39).",
+      "ambiguities": [
+        "Equal AD thirds (START/MIDDLE/END) are an engineering convention. Exact phase boundaries are unspecified in BPHS."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-RA-C05",
+      "parent_passage": "BPHS-060-VE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 40,
+        "verse_end": 41
+      },
+      "period": {
+        "md": "VE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "VE-RA-C05-L1",
+        "planet": "RA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          3,
+          6,
+          10,
+          11
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-RA-C05-O1",
+          "clause_id": "VE-RA-C05",
+          "domain": "business",
+          "event": "venture_journey_obstacles",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Obstacles in ventures and journeys, and worries alongside royal enjoyments",
+          "hi": "राजसी सुखों के साथ उद्यम व यात्राओं में बाधाएँ और चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Explicit caveat in v. 40-41 accompanying Rahu in 3/6/10/11.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-RA-C06",
+      "parent_passage": "BPHS-060-VE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 42,
+        "verse_end": 44
+      },
+      "period": {
+        "md": "VE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "VE-RA-C06-L1",
+            "planet": "RA",
+            "reference": "VE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition_id": "VE-RA-C06-L2",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "SU",
+                  "MA",
+                  "SA",
+                  "KE"
+                ]
+              },
+              {
+                "condition_id": "VE-RA-C06-L3",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "ASPECTED_BY_MALEFIC",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-RA-C06-O1",
+          "clause_id": "VE-RA-C06",
+          "domain": "family",
+          "event": "self_parents_harm",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Inauspicious effects on oneself and one's parents",
+          "hi": "स्वयं और माता-पिता पर अशुभ प्रभाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-RA-C06-O2",
+          "clause_id": "VE-RA-C06",
+          "domain": "relationships",
+          "event": "people_antagonism",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Antagonism with people",
+          "hi": "लोगों से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Rahu associated with a malefic in 8th or 12th from Venus (v. 42-44).",
+      "ambiguities": [
+        "ASPECTED_BY_MALEFIC covers Parashari full aspects of SU, MA, and SA; nodal aspects of RA/KE are excluded by evaluator convention."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-RA-C07",
+      "parent_passage": "BPHS-060-VE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 42,
+        "verse_end": 44
+      },
+      "period": {
+        "md": "VE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-RA-C07-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          },
+          {
+            "condition_id": "VE-RA-C07-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 2
+          },
+          {
+            "condition_id": "VE-RA-C07-L3",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-RA-C07-O1",
+          "clause_id": "VE-RA-C07",
+          "domain": "longevity_risk",
+          "event": "physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress as Maraka indicator (traditional caution)",
+          "hi": "मारक संकेत के रूप में शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Rahu as 2nd or 7th lord (v. 42-44).",
+      "ambiguities": [
+        "Rahu and Ketu do not own zodiacal signs in Parashari lordship; Maraka '2nd or 7th lord' wording is approximated via placement in house 2/7 or conjunction with the 2nd/7th lord.",
+        "Traditional Maraka/longevity caution only; never a deterministic mortality forecast."
+      ],
+      "remedy": {
+        "en": "Perform Mrityunjaya Japa.",
+        "hi": "महामृत्युंजय जप।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

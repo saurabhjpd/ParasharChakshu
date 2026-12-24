@@ -23,8 +23,17 @@ from parashar.contracts.dignity import NATURAL_ENEMIES, NATURAL_FRIENDS, OWN_SIG
 from parashar.contracts.panchang import SIGN_LORD, whole_sign_lordships
 
 _CLAUSES_PATH = Path(__file__).parent / "dasha_clauses.json"
-_RAHU_CLASSICAL_DIR = Path(__file__).parent / "classical" / "rahu"
-_SUN_CLASSICAL_DIR = Path(__file__).parent / "classical" / "sun"
+CLASSICAL_DIRS = {
+    "SU": "sun",
+    "MO": "moon",
+    "MA": "mars",
+    "RA": "rahu",
+    "JU": "jupiter",
+    "SA": "saturn",
+    "ME": "mercury",
+    "KE": "ketu",
+    "VE": "venus",
+}
 _EXALTED = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7}
 _DEBILITATED = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1}
 _NATURAL_BENEFICS = {"JU", "VE", "MO", "ME"}
@@ -79,54 +88,53 @@ def _d9_from_lon(lon: float) -> int:
     return ((start - 1 + pada) % 12) + 1
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=9)
+def load_classical_clauses(md: str) -> list[dict[str, Any]]:
+    """Load the ten source period groups for a graha, without scoring them."""
+    directory = Path(__file__).parent / "classical" / CLASSICAL_DIRS[md]
+    out: list[dict[str, Any]] = []
+    for path in sorted(directory.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for cl in data["clauses"]:
+            period = cl["period"]
+            source = cl["source"]
+            if period["md"] != md or period.get("pd") is not None:
+                raise ValueError(f"Incorrect period in {path.name}")
+            # One passage may express both support and caution. Retain its
+            # source ID for ablation while giving each direction a unique ID.
+            by_direction: dict[str, list[dict[str, Any]]] = {}
+            for outcome in cl["outcomes"]:
+                by_direction.setdefault(outcome["direction"], []).append(outcome)
+            if not by_direction:
+                raise ValueError(f"Empty classical clause in {path.name}")
+            for direction, outcomes in by_direction.items():
+                cid = cl["clause_id"]
+                if len(by_direction) > 1:
+                    cid = f"{cid}-{direction}"
+                out.append(
+                    {
+                        **cl,
+                        **{key: source[key] for key in ("chapter", "verse_start", "verse_end")},
+                        "source_clause_id": cl["clause_id"],
+                        "clause_id": cid,
+                        "outcomes": [{**o, "clause_id": cid} for o in outcomes],
+                        "md": md,
+                        "ad": period.get("ad"),
+                        "pd": None,
+                        "production_enabled": True,
+                    }
+                )
+    if {c["ad"] for c in out} != {None, *CLASSICAL_DIRS}:
+        raise ValueError(f"Incomplete classical coverage for {md}")
+    return out
+
+
 def load_rahu_classical_clauses() -> list[dict[str, Any]]:
-    """Load manually reconstructed V8.1 classical Rahu MD & AD clauses."""
-    if not _RAHU_CLASSICAL_DIR.exists():
-        return []
-    out: list[dict[str, Any]] = []
-    for path in sorted(_RAHU_CLASSICAL_DIR.glob("*.json")):
-        data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-        for cl in data.get("clauses", []):
-            period = cl.get("period") or {}
-            out.append(
-                {
-                    **cl,
-                    "chapter": (cl.get("source") or {}).get("chapter"),
-                    "verse_start": (cl.get("source") or {}).get("verse_start"),
-                    "verse_end": (cl.get("source") or {}).get("verse_end"),
-                    "md": period.get("md"),
-                    "ad": period.get("ad"),
-                    "pd": period.get("pd"),
-                    "production_enabled": True,
-                }
-            )
-    return out
+    return load_classical_clauses("RA")
 
 
-@lru_cache(maxsize=1)
 def load_sun_classical_clauses() -> list[dict[str, Any]]:
-    """Load manually reconstructed V8.2 classical Sun MD & AD clauses."""
-    if not _SUN_CLASSICAL_DIR.exists():
-        return []
-    out: list[dict[str, Any]] = []
-    for path in sorted(_SUN_CLASSICAL_DIR.glob("*.json")):
-        data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
-        for cl in data.get("clauses", []):
-            period = cl.get("period") or {}
-            out.append(
-                {
-                    **cl,
-                    "chapter": (cl.get("source") or {}).get("chapter"),
-                    "verse_start": (cl.get("source") or {}).get("verse_start"),
-                    "verse_end": (cl.get("source") or {}).get("verse_end"),
-                    "md": period.get("md"),
-                    "ad": period.get("ad"),
-                    "pd": period.get("pd"),
-                    "production_enabled": True,
-                }
-            )
-    return out
+    return load_classical_clauses("SU")
 
 
 @lru_cache(maxsize=1)
@@ -144,15 +152,10 @@ def load_applicable_clauses(
 ) -> list[dict[str, Any]]:
     """Retrieve all applicable clauses for the active MD, MD-AD, and AD-PD.
 
-    For Rahu (V8.1) and Sun (V8.2) Mahadashas, manually reconstructed clauses under
-    `classical/rahu/` and `classical/sun/` supersede earlier generic templates.
+    Reconstructed MD and MD–AD clauses replace templates. Keep the AD–PD layer.
     """
     out: list[dict[str, Any]] = []
-    override = (
-        load_rahu_classical_clauses()
-        if md == "RA"
-        else (load_sun_classical_clauses() if md == "SU" else [])
-    )
+    override = load_classical_clauses(md) if md in CLASSICAL_DIRS else []
     overridden_parents = {c["parent_passage"] for c in override}
     for cl in override:
         scope = cl.get("scope")
@@ -503,6 +506,20 @@ def evaluate_condition(
                 actual = "ENEMY"
             elif lord in NATURAL_FRIENDS.get(pid, frozenset()):
                 actual = "FRIEND"
+    elif attr == "WANING":
+        calc_source = "NATAL_LUNAR_ELONGATION"
+        sun_lon = pmap.get("SU", {}).get("longitude")
+        if pid == "MO" and p.get("longitude") is not None and sun_lon is not None:
+            actual = (float(p["longitude"]) - float(sun_lon)) % 360 > 180
+    elif attr == "AD_PHASE":
+        if expected in ("FIRST_TWO_MONTHS", "AFTER_TWO_MONTHS"):
+            calc_source = "CONVENTION_TWO_TWELFTHS_OF_CONFIGURED_DASHA_YEAR"
+            early = p.get("ad_first_two_months")
+            if isinstance(early, bool):
+                actual = "FIRST_TWO_MONTHS" if early else "AFTER_TWO_MONTHS"
+        else:
+            calc_source = "CONVENTION_EQUAL_AD_THIRDS"
+            actual = p.get("ad_phase")
     elif attr == "COMBUST":
         calc_source = "COMBUSTION_CHECK"
         actual = bool(p["combust"]) if p.get("combust") is not None else None
@@ -539,8 +556,10 @@ def evaluate_condition(
     elif attr == "OWNS_HOUSE":
         calc_source = "OWNERSHIP_TABLE"
         actual = _owned_houses(pid, lagna_sign)
-    elif attr == "CONJUNCT_HOUSE_LORD":
+    elif attr in ("CONJUNCT_HOUSE_LORD", "ASPECTED_BY_HOUSE_LORD"):
         calc_source = "WHOLE_SIGN_LORDSHIP_AND_CONJUNCTION"
+        if attr == "ASPECTED_BY_HOUSE_LORD":
+            calc_source = "WHOLE_SIGN_LORDSHIP_AND_FULL_ASPECT"
         house = cond.get("house")
         if type(house) is not int or not 1 <= house <= 12:
             return _trace(
@@ -559,7 +578,11 @@ def evaluate_condition(
             ref = f"LAGNA.H{house}.{lord}"
             lord_sign = pmap.get(lord, {}).get("sign")
             if lord_sign is not None:
-                actual = lord != pid and int(lord_sign) == int(p["sign"])
+                actual = lord != pid and (
+                    _parashari_full_aspect(lord, int(lord_sign), int(p["sign"]))
+                    if attr == "ASPECTED_BY_HOUSE_LORD"
+                    else int(lord_sign) == int(p["sign"])
+                )
     elif attr == "CONJUNCTION":
         calc_source = "WHOLE_SIGN_CONJUNCTION"
         if p.get("sign") is not None:
@@ -853,6 +876,8 @@ def evaluate_clause(
     return {
         "clause_id": clause["clause_id"],
         "parent_passage": clause["parent_passage"],
+        "source_clause_id": clause.get("source_clause_id", clause["clause_id"]),
+        "timing_notes": clause.get("timing_notes", ""),
         "chapter": clause["chapter"],
         "verse_start": clause.get("verse_start"),
         "verse_end": clause.get("verse_end"),
@@ -885,7 +910,7 @@ def evaluate_period_clauses(
     evaluated = [
         evaluate_clause(cl, planets, lagna_sign=lagna_sign)
         for cl in load_applicable_clauses(md, ad, pd)
-        if cl["clause_id"] not in disabled
+        if cl["clause_id"] not in disabled and cl.get("source_clause_id") not in disabled
     ]
     matched_outcomes = [o for ev in evaluated for o in ev["activated_outcomes"]]
     return {

@@ -131,12 +131,15 @@ def build_predictive_matrix(
     md, ad, pd = pred["dasha_convergence"]["vimshottari"]
     facts: dict[str, Any] = dict(pred.get("normalized_facts") or {})
     planets = judgement_planets(k, pred)
-    dasha_match = match_passages(md, ad, planets, pd=pd)
+    # The separate user-transcribed JDF passages remain independent evidence.
+    # BPHS clauses replace generated DRV estimates at all three period levels.
+    dasha_match = match_passages(md, ad, planets)
+    groups = [g for g in dasha_match["groups"] if g["source_type"] != "DERIVED_CLASSICAL"]
 
     rows: list[dict[str, Any]] = []
 
-    # 1. Dasha-Phala MD-AD + PD conditional rows
-    for g in dasha_match.get("groups", []):
+    # 1. Independent JDF period evidence
+    for g in groups:
         rows.append(
             {
                 "rule_id": g["id"],
@@ -157,27 +160,6 @@ def build_predictive_matrix(
                 "hi": (g.get("reading") or {}).get("hi") or g["conditions"][0]["hi"],
             }
         )
-    for g in (dasha_match.get("pratyantar") or {}).get("groups", []):
-        rows.append(
-            {
-                "rule_id": g["id"],
-                "group": "dasha_phala_pd",
-                "evaluation_trace": _period_trace(g, pd),
-                "source_type": g.get("source_type", "DERIVED_CLASSICAL"),
-                "verification": "UNVERIFIED",
-                "affects_score": False,
-                "status": g["status"],
-                "direction": g["direction"],
-                "domains": list(g["topics"]),
-                "conditions": [
-                    f"{c['key']}={'T' if c['matched'] is True else '?' if c['matched'] is None else 'F'}"
-                    for c in g["conditions"]
-                ],
-                "en": (g.get("reading") or {}).get("en") or g["conditions"][0]["en"],
-                "hi": (g.get("reading") or {}).get("hi") or g["conditions"][0]["hi"],
-            }
-        )
-
     # 1b. V7 clause-level classical BPHS evaluation (drives domain_judgement & event_models!)
     clause_eval = evaluate_period_clauses(md, ad, pd, planets, lagna_sign=int(k.lagna["sign"]))
     for cl in clause_eval["clauses"]:
@@ -206,6 +188,8 @@ def build_predictive_matrix(
                     "rule_id": o["outcome_id"],
                     "outcome_id": o["outcome_id"],
                     "clause_id": cl["clause_id"],
+                    "source_clause_id": cl["source_clause_id"],
+                    "timing_notes": cl["timing_notes"],
                     "parent_passage": cl["parent_passage"],
                     "group": "bphs_clause_v7",
                     "source_type": f"BPHS_CH{cl['chapter']}_V{cl['verse_start']}",
@@ -215,7 +199,11 @@ def build_predictive_matrix(
                     "direction": o["direction"],
                     "domains": [o["domain"]],
                     "event_keys": list(o.get("event_keys") or ()),
-                    "applicable_period": {"md": cl.get("md"), "ad": cl.get("ad"), "pd": cl.get("pd")},
+                    "applicable_period": {
+                        "md": cl.get("md"),
+                        "ad": cl.get("ad"),
+                        "pd": cl.get("pd"),
+                    },
                     "conditions": [cl["trace"].get("explanation", "")],
                     "evaluation_trace": cl["trace"],
                     "exceptions": list(cl.get("exception_traces") or ()),

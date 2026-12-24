@@ -1,35 +1,30 @@
-# V8.2 CEO Report — Sun Mahadasha Complete Semantic Reconstruction
+# Sun Mahadasha engineering review
 
-- **Branch:** `feature/v8-2-sun-semantic-reconstruction`
-- **Base commit:** `c555bb5`
-- **Status:** `READY_FOR_INDEPENDENT_REVIEW`
+**PARTIALLY_COMPLETE** · [Santhanam BPHS edition](https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf) · Chapter 47 verses 7–15 and Chapter 52 verses 1–73
 
-## Summary Counts
-| Metric | Count |
-| --- | ---: |
-| Total source verses reviewed (BPHS Ch. 47 v. 7–15 + Ch. 52 v. 1–73) | **82** |
-| Classical JSON files created (`src/parashar/knowledge/classical/sun/`) | **10** |
-| Executable clauses created | **35** (`34` conditional + `1` unconditional `SU-KE-C01`) |
-| Individual bilingual atomic outcomes | **35** |
-| Independently tested clauses | **35 / 35** |
-| Expert-approved rules | **0** |
-| Scoring-eligible rules | **0** |
+The 28 numbered passages cover 82 verse numbers. Page 97 splits 4–6 across two lines. The printed groups determine the most precise available boundaries. Each verse number inherits its group's implementation status.
 
-## Notable Source Fidelity Details
-- **`SU–ME` (Ch. 52 v. 54–56):** Preserves Santhanam's astronomical note that Mercury cannot occupy 6th or 8th from Sun (`RELATIVE_HOUSE == 12` only).
-- **`SU–MA` (Ch. 52 v. 19–20):** Specifies ONLY 8th and 12th from Sun (not 6th).
-- **`SU–JU` (Ch. 52 v. 37–39):** Specifies ONLY 6th and 8th from Sun (not 12th).
-- **`SU–KE` (Ch. 52 v. 62):** Treats 3/6/10/11 from Lagna as favourable.
-- **`SU–RA` (Ch. 52 v. 23–25):** Preserves initial 2-month caution timing note.
-- **`SU–SA` / `SU–ME` / `SU–VE`:** Preserves start/middle/end period subdivisions.
-- **Rahu V8.1.1 intact:** Zero regressions, zero layer violations (`lint-imports: 1 kept, 0 broken`).
+| Measurement | Count |
+|---|---:|
+| Verse numbers in implemented groups | 27 |
+| Verse numbers in partially implemented groups | 55 |
+| Verse numbers without any implementation | 0 |
+| Executable clauses | 63 |
+| Conditional clauses with positive, negative and missing fixtures | 62 |
+| Clauses individually disabled in tests | 63 |
+| Bilingual outcome records | 250 |
+| Unique outcomes contributing domain or event evidence | 233 |
+| Of these, outcomes contributing event evidence | 60 |
+| Distinct clause review notes | 19 |
+| Expert approved | 0 |
+| Scoring eligible | 0 |
 
-## Deliverables
-- `docs/v8/SUN_VERSE_MAPPING.xlsx`
-- `docs/v8/SUN_VERSE_DISPOSITION.xlsx`
-- `docs/v8/SUN_PREDICATE_WIRING.xlsx`
-- `docs/v8/SUN_ATOMIC_OUTCOMES.xlsx`
-- `docs/v8/SUN_RULE_ABLATION.xlsx`
-- `docs/v8/SUN_REMAINING_AMBIGUITIES.md`
-- `scripts/build_sun_classical_v82.py`
-- `tests/test_sun_classical_v82.py`
+The ablation workbook compares active outcome counts in synthetic charts before and after removing one clause. Evidence changes do not establish predictive accuracy. General observations remain in the matrix. See [review notes](SUN_REMAINING_AMBIGUITIES.md) for unresolved scope, timing and strength issues.
+
+Rebuild from the repository root with the project development dependencies, openpyxl, Poppler and the reviewed PDF (SHA-256 `24f5bac882aaa6549a86723c05081703a8d7ec766b97e8fb46a99822efdff758`).
+
+```sh
+PYTHONPATH=.:src python3 scripts/build_sun_classical_v82.py
+PYTHONPATH=.:src python3 -m scripts.build_sun_review_v82 /path/to/bphs.pdf
+pytest -q tests/test_sun*.py tests/test_classical_integration.py
+```

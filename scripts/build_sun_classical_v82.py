@@ -113,1005 +113,999 @@ def _clause(
 def build_all() -> dict[str, dict[str, Any]]:
     files: dict[str, dict[str, Any]] = {}
 
-    # 01. Sun Mahadasha — BPHS Ch. 47 v. 7-15
-    files["sun_md.json"] = {
-        "meta": {
-            "period_group": "SU_MD",
-            "passage_id": "BPHS-047-SU",
-            "source": {**SOURCE_BASE, "chapter": 47, "verse_start": 7, "verse_end": 15},
-        },
-        "clauses": [
-            _clause(
-                clause_id="SU-MD-C01",
-                parent_passage="BPHS-047-SU",
-                chapter=47,
-                verse_start=7,
-                verse_end=11,
-                md="SU",
-                ad=None,
-                conditions={
-                    "any": [
-                        _leaf("SU-MD-C01-L1", "SU", "DIGNITY", "IN", ["EXALTED", "OWN"]),
-                        _leaf("SU-MD-C01-L2", "SU", "HOUSE", "IN", [1, 4, 7, 10, 11]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MD-C01-O1",
-                        "SU-MD-C01",
-                        "career",
-                        "wealth_honors_authority",
-                        "SUPPORT",
-                        "BPHS Ch. 47 v. 7-11: Sun exalted, own sign, Kendra, or 11th grants wealth, felicity, government honors, and high administrative position.",
-                        "उच्च, स्वराशि, केंद्र या ११ भाव स्थित सूर्य धन, सुख, राज-सम्मान व उच्च पद प्रदान करता है।",
-                        ["financial_gain", "professional_recognition"],
-                    )
-                ],
-                source_notes="v. 8-10 specific house-lord conjunctions (9th/10th, 5th, 2nd, 4th) and varga strength noted in ambiguities.",
-                ambiguities=["Sub-clauses requiring conjunction with dynamic 2nd/4th/5th/9th/10th lord IDs await house-lord conjunction predicate."],
-            ),
-            _clause(
-                clause_id="SU-MD-C02",
-                parent_passage="BPHS-047-SU",
-                chapter=47,
-                verse_start=12,
-                verse_end=15,
-                md="SU",
-                ad=None,
-                conditions={
-                    "any": [
-                        _leaf("SU-MD-C02-L1", "SU", "DIGNITY", "EQ", "DEBILITATED"),
-                        {
-                            "all": [
-                                _leaf("SU-MD-C02-L2", "SU", "HOUSE", "IN", [6, 8, 12]),
-                                _leaf("SU-MD-C02-L3", "SU", "STRENGTH", "IS", "WEAK"),
-                            ]
-                        },
-                        _leaf("SU-MD-C02-L4", "SU", "CONJUNCTION", "IN", ["MA", "SA", "RA", "KE"]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MD-C02-O1",
-                        "SU-MD-C02",
-                        "career",
-                        "anxiety_loss_official_punishment",
-                        "CAUTION",
-                        "BPHS Ch. 47 v. 12-15: Debilitated Sun, weak Sun in 6/8/12, or malefic-associated Sun cautions of anxiety, wealth loss, official displeasure, defamation, and distress to father/kinsmen.",
-                        "नीच सूर्य, ६/८/१२ में बलहीन सूर्य या पाप-युत सूर्य चिंता, धन-हानि, राज-कोप, अपयश व पिता/परिजनों को कष्ट दर्शाता है।",
-                        ["financial_pressure", "career_setbacks"],
-                    )
-                ],
-                ambiguities=["v. 14 notes intermittent relief when aspected by benefics; v. 15 notes consistent caution when aspected by malefics."],
-            ),
-        ],
+    # BPHS Santhanam pp. 97–98 uses grouped verse numbers. Preserve the ranges.
+    effects = {
+        "gain": ("finance", "Wealth gain", "धन लाभ", "financial_gain"),
+        "loss": ("finance", "Wealth loss", "धन हानि", "financial_pressure"),
+        "food": ("finance", "Grain acquisition", "अन्न लाभ"),
+        "honour": ("public_status", "Official honours", "राजकीय सम्मान", "professional_recognition"),
+        "comfort": ("family", "Domestic happiness", "गृह सुख"),
+        "children": ("children", "Childbirth", "सन्तान प्राप्ति"),
+        "vehicles": ("property", "Vehicle comforts", "वाहन सुख"),
+        "vehicle_gain": ("property", "Vehicle acquisition", "वाहन प्राप्ति", "vehicle_acquisition"),
+        "land": ("property", "Land acquisition", "भूमि लाभ", "property_acquisition"),
+        "home": ("property", "House acquisition", "गृह प्राप्ति", "property_acquisition"),
+        "animals": ("property", "Livestock gain", "पशुधन लाभ"),
+        "office": ("career", "Position of authority", "अधिकार पद"),
+        "worry": ("health", "Mental strain", "मानसिक तनाव"),
+        "penalty": ("legal_disputes", "Official penalty", "राजकीय दण्ड"),
+        "reputation": ("public_status", "Reputation under pressure", "अपयश"),
+        "kin": ("family", "Opposition from relatives", "परिजनों का विरोध"),
+        "father": ("family", "Concern for father", "पिता की चिन्ता"),
+        "uncles": ("family", "Concern for uncles", "चाचा और मामा की चिन्ता"),
+        "domestic": ("family", "Trouble at home", "घरेलू बाधाएँ"),
+        "disputes": (
+            "relationships",
+            "Disputes with others",
+            "आपसी विवाद",
+            "relationship_difficulties",
+        ),
+        "relief": ("general", "Occasional relief", "कभी-कभी राहत"),
+        "setbacks": ("general", "Unfavourable circumstances", "प्रतिकूल परिस्थिति"),
+        "risk": ("health", "Period of heightened vulnerability", "सावधानी का समय"),
+        "marriage": ("marriage", "Marriage festivities", "विवाह समारोह", "marriage_opportunity"),
+        "favour": ("public_status", "Government favour", "राजकीय अनुग्रह"),
+        "goals": ("general", "Fulfilment of goals", "इच्छापूर्ति"),
+        "spouse": ("marriage", "Concern for spouse", "जीवनसाथी की चिन्ता"),
+        "child": ("children", "Concern for children", "सन्तान की चिन्ता"),
+        "failure": ("business", "Setbacks in ventures", "उद्यम में विफलता"),
+        "staff": ("career", "Loss of staff", "कर्मचारी हानि"),
+        "friction": ("public_status", "Friction with authorities", "शासन से विरोध"),
+        "grain_loss": ("finance", "Grain loss", "अन्न हानि"),
+        "water": ("health", "Water hazards", "जल से भय"),
+        "detention": ("legal_disputes", "Risk of confinement", "बन्धन की आशंका"),
+        "illness": ("health", "Health concerns", "स्वास्थ्य की चिन्ता"),
+        "position": ("career", "Loss of position", "पद हानि", "career_setbacks"),
+        "travel": ("general", "Difficult journeys", "कठिन यात्राएँ"),
+        "coowners": ("legal_disputes", "Disputes over shared interests", "साझेदारों से विवाद"),
+        "diet": ("health", "Unsatisfactory meals", "अप्रिय भोजन"),
+        "theft": ("property", "Theft concerns", "चोरी की आशंका"),
+        "urinary": ("health", "Urinary discomfort", "मूत्र सम्बन्धी कष्ट"),
+        "pain": ("health", "Physical discomfort", "शरीर में पीड़ा"),
+        "fortune": ("general", "Improving fortunes", "भाग्योदय"),
+        "rites": ("spiritual_growth", "Religious ceremonies", "धार्मिक अनुष्ठान"),
+        "clothes": ("property", "Clothing gain", "वस्त्र लाभ"),
+        "grandchildren": ("children", "Arrival of grandchildren", "पौत्र सुख"),
+        "exile": ("general", "Forced displacement", "स्थान त्याग"),
+        "victory": ("general", "Overcoming opposition", "शत्रु विजय"),
+        "peace": ("health", "Peace of mind", "मानसिक शान्ति"),
+        "siblings": ("family", "Growth in sibling group", "सहोदर वृद्धि"),
+        "cruelty": ("relationships", "Harsh behaviour", "कठोर व्यवहार"),
+        "kin_loss": ("family", "Separation from relatives", "बन्धु वियोग"),
+        "brothers": ("family", "Sibling disputes", "भाइयों से विवाद"),
+        "snake": ("health", "Snake-related hazards", "सर्प भय"),
+        "injury": ("health", "Injury concerns", "चोट की आशंका"),
+        "wellbeing": ("health", "Physical well-being", "आरोग्य"),
+        "fame": ("public_status", "Growing reputation", "यश वृद्धि"),
+        "animal_loss": ("property", "Livestock loss", "पशुधन हानि"),
+        "home_loss": ("property", "House damage", "गृह क्षति"),
+        "field_loss": ("property", "Field damage", "खेत की क्षति"),
+        "digestive": ("health", "Digestive discomfort", "पाचन सम्बन्धी कष्ट"),
+    }
+    periods = {
+        "MD": ("md", 7, 15),
+        "SU": ("sun", 1, 3),
+        "MO": ("moon", 4, 14),
+        "MA": ("mars", 15, 22),
+        "RA": ("rahu", 23, 31),
     }
 
-    # 02. Sun–Sun — BPHS Ch. 52 v. 1-3
-    files["sun_sun.json"] = {
-        "meta": {
-            "period_group": "SU_SU",
-            "passage_id": "BPHS-052-SU-SU",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 1, "verse_end": 3},
-        },
-        "clauses": [
-            _clause(
-                clause_id="SU-SU-C01",
-                parent_passage="BPHS-052-SU-SU",
-                chapter=52,
-                verse_start=1,
-                verse_end=1,
-                md="SU",
-                ad="SU",
-                conditions={
-                    "any": [
-                        _leaf("SU-SU-C01-L1", "SU", "DIGNITY", "IN", ["EXALTED", "OWN"]),
-                        _leaf("SU-SU-C01-L2", "SU", "HOUSE", "IN", [1, 4, 5, 7, 9, 10, 11]),
-                    ]
+    def add(key, start, end, tree, labels, note, gap="", remedy=None):
+        ad = key[:2]
+        planet = "SU" if ad == "MD" else ad
+        chapter = 47 if ad == "MD" else 52
+        passage = "BPHS-047-SU" if ad == "MD" else "BPHS-052-SU-" + ad
+        name, first, last = periods[ad]
+        file = files.setdefault(
+            f"sun_{name}.json",
+            {
+                "meta": {
+                    "period_group": "SU_" + ad,
+                    "passage_id": passage,
+                    "source": {
+                        **SOURCE_BASE,
+                        "chapter": chapter,
+                        "verse_start": first,
+                        "verse_end": last,
+                    },
                 },
-                outcomes=[
-                    _out(
-                        "SU-SU-C01-O1",
-                        "SU-SU-C01",
-                        "finance",
-                        "wealth_and_grains",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 1: Sun exalted, own sign, 11th, Kendra, or Trikona brings wealth, grains, and favourable results in SU–SU.",
-                        "उच्च, स्वराशि, ११, केंद्र या त्रिकोण में सूर्य धन-धान्य व शुभ फल देता है।",
-                        ["financial_gain"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-SU-C02",
-                parent_passage="BPHS-052-SU-SU",
-                chapter=52,
-                verse_start=2,
-                verse_end=2,
-                md="SU",
-                ad="SU",
-                conditions={
-                    "any": [
-                        _leaf("SU-SU-C02-L1", "SU", "DIGNITY", "IN", ["DEBILITATED", "ENEMY"]),
-                        _leaf("SU-SU-C02-L2", "SU", "HOUSE", "IN", [6, 8, 12]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-SU-C02-O1",
-                        "SU-SU-C02",
-                        "health",
-                        "adverse_results_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 2: Debilitated, enemy-sign, or dusthana (6/8/12) Sun produces adverse results in SU–SU.",
-                        "नीच, शत्रु राशि या ६/८/१२ भाव में सूर्य प्रतिकूल फल दर्शाता है।",
-                        [],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-SU-C03",
-                parent_passage="BPHS-052-SU-SU",
-                chapter=52,
-                verse_start=3,
-                verse_end=3,
-                md="SU",
-                ad="SU",
-                conditions=_leaf("SU-SU-C03-L1", "SU", "OWNS_HOUSE", "IN", [2, 7]),
-                outcomes=[
-                    _out(
-                        "SU-SU-C03-O1",
-                        "SU-SU-C03",
-                        "health",
-                        "maraka_lordship_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 3: Sun owning 2nd or 7th house indicates heightened health caution; remedy is Mrityunjaya Japa or Sun worship.",
-                        "द्वितीय/सप्तम भाव स्वामी सूर्य होने पर स्वास्थ्य सावधानी; उपाय: मृत्युंजय जप या सूर्य पूजा।",
-                        [],
-                    )
-                ],
-                remedy={"en": "Mrityunjaya Japa or Sun worship.", "hi": "मृत्युंजय जप या सूर्य पूजा।"},
-            ),
-        ],
-    }
+                "clauses": [],
+            },
+        )
+        cid = f"SU-{ad}-C{key[2:]}"
+        seq = iter(range(1, 100))
 
-    # 03. Sun–Moon — BPHS Ch. 52 v. 4-14
-    files["sun_moon.json"] = {
-        "meta": {
-            "period_group": "SU_MO",
-            "passage_id": "BPHS-052-SU-MO",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 4, "verse_end": 14},
-        },
-        "clauses": [
-            _clause(
-                clause_id="SU-MO-C01",
-                parent_passage="BPHS-052-SU-MO",
-                chapter=52,
-                verse_start=4,
-                verse_end=6,
-                md="SU",
-                ad="MO",
-                conditions={
-                    "any": [
-                        _leaf("SU-MO-C01-L1", "MO", "DIGNITY", "IN", ["EXALTED", "OWN"]),
-                        _leaf("SU-MO-C01-L2", "MO", "HOUSE", "IN", [1, 4, 5, 7, 9, 10]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MO-C01-O1",
-                        "SU-MO-C01",
-                        "marriage",
-                        "marriage_wealth_property_royal_favor",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 4-6: Moon in Kendra, Trikona, exaltation, or own sign brings marriage, wealth, property, house/land, conveyances, children, and royal favour.",
-                        "केंद्र, त्रिकोण, उच्च या स्वराशि में चन्द्र विवाह, धन, भूमि-भवन, वाहन, संतान व राज-कृपा देता है।",
-                        ["marriage_opportunity", "financial_gain", "property_acquisition", "vehicle_acquisition"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-MO-C02",
-                parent_passage="BPHS-052-SU-MO",
-                chapter=52,
-                verse_start=7,
-                verse_end=10,
-                md="SU",
-                ad="MO",
-                conditions={
-                    "any": [
-                        _leaf("SU-MO-C02-L1", "MO", "HOUSE", "IN", [6, 8, 12]),
-                        _leaf("SU-MO-C02-L2", "MO", "CONJUNCTION", "IN", ["MA", "SA", "RA", "KE"]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MO-C02-O1",
-                        "SU-MO-C02",
-                        "family",
-                        "disputes_loss_position_health",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 7-10: Moon in 6/8/12 or associated with malefics warns of family distress, failed ventures, disputes, mental agony, loss of position, and health cautions.",
-                        "६/८/१२ भाव में या पाप-युत चन्द्र पारिवारिक तनाव, कार्य-बाधा, विवाद, मानसिक चिंता व पद-हानि की सावधानी देता है।",
-                        ["career_setbacks"],
-                    )
-                ],
-                ambiguities=["Waning-Moon sub-condition (v. 7) requires explicit paksha/elongation predicate."],
-            ),
-            _clause(
-                clause_id="SU-MO-C03",
-                parent_passage="BPHS-052-SU-MO",
-                chapter=52,
-                verse_start=13,
-                verse_end=14,
-                md="SU",
-                ad="MO",
-                conditions={
-                    "any": [
-                        _leaf("SU-MO-C03-L1", "MO", "RELATIVE_HOUSE", "IN", [6, 8, 12], ref="SU"),
-                        _leaf("SU-MO-C03-L2", "MO", "STRENGTH", "IS", "WEAK"),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MO-C03-O1",
-                        "SU-MO-C03",
-                        "foreign_travel",
-                        "exile_and_coarse_food",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 13-14: Moon in 6/8/12 FROM Sun or weak Moon causes exile/unwanted travel and coarse food.",
-                        "सूर्य से ६/८/१२ भाव में अथवा बलहीन चन्द्र प्रवास व असुविधा दर्शाता है।",
-                        ["foreign_travel"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-MO-C04",
-                parent_passage="BPHS-052-SU-MO",
-                chapter=52,
-                verse_start=14,
-                verse_end=14,
-                md="SU",
-                ad="MO",
-                conditions=_leaf("SU-MO-C04-L1", "MO", "OWNS_HOUSE", "IN", [2, 7]),
-                outcomes=[
-                    _out(
-                        "SU-MO-C04-O1",
-                        "SU-MO-C04",
-                        "health",
-                        "maraka_lordship_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 14: Moon owning a Maraka house (2nd/7th) calls for health vigilance; traditional charity remedy specified.",
-                        "मारक भाव (२/७) स्वामी चन्द्र होने पर स्वास्थ्य सावधानी; दान उपाय।",
-                        [],
-                    )
-                ],
-            ),
-        ],
-    }
+        def encode(node):
+            if isinstance(node, dict):
+                return {k: [encode(n) for n in v] for k, v in node.items()}
+            attr, value, *who = node
+            subject = who[0] if who else planet
+            lord = attr == "CONJUNCT_HOUSE_LORD"
+            leaf = _leaf(
+                f"{cid}-L{next(seq)}",
+                subject,
+                attr,
+                "IN" if isinstance(value, list) else "IS",
+                True if lord else value,
+                "SU" if attr == "RELATIVE_HOUSE" else "LAGNA",
+            )
+            if lord:
+                leaf["house"] = value
+            return leaf
 
-    # 04. Sun–Mars — BPHS Ch. 52 v. 15-22
-    files["sun_mars.json"] = {
-        "meta": {
-            "period_group": "SU_MA",
-            "passage_id": "BPHS-052-SU-MA",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 15, "verse_end": 22},
-        },
-        "clauses": [
+        outcomes = []
+        for i, label in enumerate(labels.split(), 1):
+            event = label.lstrip("-")
+            domain, en, hi, *keys = effects[event]
+            outcomes.append(
+                _out(
+                    f"{cid}-O{i}",
+                    cid,
+                    domain,
+                    event,
+                    "CAUTION" if label.startswith("-") else "SUPPORT",
+                    en,
+                    hi,
+                    keys,
+                )
+            )
+        file["clauses"].append(
             _clause(
-                clause_id="SU-MA-C01",
-                parent_passage="BPHS-052-SU-MA",
-                chapter=52,
-                verse_start=15,
-                verse_end=18,
+                clause_id=cid,
+                parent_passage=passage,
+                chapter=chapter,
+                verse_start=start,
+                verse_end=end,
                 md="SU",
-                ad="MA",
-                conditions={
-                    "any": [
-                        _leaf("SU-MA-C01-L1", "MA", "DIGNITY", "IN", ["EXALTED", "OWN"]),
-                        _leaf("SU-MA-C01-L2", "MA", "HOUSE", "IN", [1, 4, 5, 7, 9, 10]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MA-C01-O1",
-                        "SU-MA-C01",
-                        "property",
-                        "land_house_wealth_grains",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 15-18: Mars exalted, own sign, Kendra, or Trikona brings acquisition of land, house, wealth, and grains.",
-                        "उच्च, स्वराशि, केंद्र या त्रिकोण में मंगल भूमि, भवन और धन-धान्य लाभ देता है।",
-                        ["property_acquisition", "financial_gain"],
-                    )
-                ],
-                ambiguities=["v. 17-18 sub-clause for conjunction with Lagna's lord awaits dynamic Lagna-lord ID conjunction predicate."],
-            ),
-            _clause(
-                clause_id="SU-MA-C02",
-                parent_passage="BPHS-052-SU-MA",
-                chapter=52,
-                verse_start=19,
-                verse_end=20,
-                md="SU",
-                ad="MA",
-                conditions={
-                    "any": [
-                        _leaf("SU-MA-C02-L1", "MA", "RELATIVE_HOUSE", "IN", [8, 12], ref="SU"),
-                        _leaf("SU-MA-C02-L2", "MA", "CONJUNCTION", "IN", ["SA", "RA", "KE"]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MA-C02-O1",
-                        "SU-MA-C02",
-                        "family",
-                        "mental_ailment_disputes_failure",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 19-20: Mars in 8th or 12th FROM Sun (not 6th!) or associated with malefics warns of mental stress, disputes with siblings, and failure in ventures.",
-                        "सूर्य से ८/१२ भाव में अथवा पाप-युत मंगल मानसिक तनाव, भ्रातृ-विवाद व कार्य-बाधा दर्शाता है।",
-                        ["career_setbacks"],
-                    )
-                ],
-                source_notes="Verse specifies ONLY 8th and 12th from Sun (not 6th).",
-            ),
-            _clause(
-                clause_id="SU-MA-C03",
-                parent_passage="BPHS-052-SU-MA",
-                chapter=52,
-                verse_start=21,
-                verse_end=22,
-                md="SU",
-                ad="MA",
-                conditions={
-                    "any": [
-                        _leaf("SU-MA-C03-L1", "MA", "DIGNITY", "EQ", "DEBILITATED"),
-                        _leaf("SU-MA-C03-L2", "MA", "STRENGTH", "IS", "WEAK"),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-MA-C03-O1",
-                        "SU-MA-C03",
-                        "finance",
-                        "royal_displeasure_wealth_loss",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 21-22: Debilitated or weak Mars warns of wealth loss through displeasure of authority.",
-                        "नीच या बलहीन मंगल शासन-असंतोष से धन-हानि की सावधानी देता है।",
-                        ["financial_pressure"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-MA-C04",
-                parent_passage="BPHS-052-SU-MA",
-                chapter=52,
-                verse_start=22,
-                verse_end=22,
-                md="SU",
-                ad="MA",
-                conditions=_leaf("SU-MA-C04-L1", "MA", "OWNS_HOUSE", "IN", [2, 7]),
-                outcomes=[
-                    _out(
-                        "SU-MA-C04-O1",
-                        "SU-MA-C04",
-                        "health",
-                        "mind_body_disease_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 22: Mars owning 2nd or 7th house cautions of mental/physical disease; remedial recitation specified.",
-                        "द्वितीय/सप्तम भाव स्वामी मंगल होने पर शारीरिक व मानसिक स्वास्थ्य सावधानी।",
-                        [],
-                    )
-                ],
-            ),
-        ],
-    }
+                ad=None if ad == "MD" else ad,
+                conditions=encode(tree),
+                outcomes=outcomes,
+                source_notes=note,
+                ambiguities=[gap] if gap else [],
+                remedy=remedy,
+            )
+        )
 
-    # 05. Sun–Rahu — BPHS Ch. 52 v. 23-31
-    files["sun_rahu.json"] = {
-        "meta": {
-            "period_group": "SU_RA",
-            "passage_id": "BPHS-052-SU-RA",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 23, "verse_end": 31},
+    def either(*args):
+        return {"any": args}
+
+    def both(*args):
+        return {"all": args}
+
+    def lord(h):
+        return ("CONJUNCT_HOUSE_LORD", h)
+
+    good = ("DIGNITY", ["EXALTED", "OWN"])
+    low = ("DIGNITY", "DEBILITATED")
+    weak = ("STRENGTH", "WEAK")
+    angle = ("HOUSE", [1, 4, 5, 7, 9, 10])
+    difficult = ("HOUSE", [6, 8, 12])
+    maraka = ("OWNS_HOUSE", [2, 7])
+    affliction = either(
+        low,
+        both(difficult, weak),
+        ("CONJUNCTION", ["MA", "SA", "RA", "KE"]),
+        lord(6),
+        lord(8),
+        lord(12),
+    )
+    add(
+        "MD01",
+        7,
+        11,
+        either(good, ("HOUSE", [1, 4, 7, 10, 11])),
+        "gain comfort honour",
+        "Own or exalted sign, angle or eleventh.",
+        "Scope of Varga strength and ninth/tenth lord association uncertain. High office, clothing and crops pending clarification of strong and favourable Sun.",
+    )
+    add(
+        "MD02",
+        12,
+        15,
+        affliction,
+        "-worry -loss -penalty -reputation -kin -father -domestic -uncles -disputes",
+        "Weakness qualifies difficult houses. Lord association uses conjunction.",
+        "Home outcome printed as (in)auspicious. Adverse reading provisional.",
+    )
+    add("MD03", 7, 11, lord(5), "children", "Fifth-lord conjunction.")
+    add(
+        "MD04",
+        7,
+        11,
+        lord(2),
+        "animals gain",
+        "Second-lord conjunction. Elephants represented as livestock.",
+    )
+    add("MD05", 7, 11, lord(4), "vehicles", "Fourth-lord conjunction.")
+    add(
+        "MD06",
+        12,
+        15,
+        both(affliction, ("ASPECTED_BY_BENEFIC", True)),
+        "relief",
+        "Relief requires afflicted Sun. Retain adverse evidence.",
+    )
+    add(
+        "MD07",
+        12,
+        15,
+        ("ASPECTED_BY_MALEFIC", True),
+        "-setbacks",
+        "Malefic aspect indicates adverse results.",
+    )
+    add(
+        "SU01",
+        1,
+        3,
+        either(good, ("HOUSE", [1, 4, 5, 7, 9, 10, 11])),
+        "gain food",
+        "Favourable Sun placements.",
+    )
+    add(
+        "SU02",
+        1,
+        3,
+        low,
+        "-setbacks",
+        "Explicit debilitation only.",
+        "Inauspicious house/sign not enumerated. Residual medium placements likewise unresolved.",
+    )
+    add(
+        "SU03",
+        1,
+        3,
+        maraka,
+        "-risk",
+        "Second or seventh lord. No deterministic mortality claim.",
+        remedy={
+            "en": "Traditional Mrityunjaya recitation or Sun worship.",
+            "hi": "महामृत्युंजय जप या सूर्य उपासना।",
         },
-        "clauses": [
-            _clause(
-                clause_id="SU-RA-C01",
-                parent_passage="BPHS-052-SU-RA",
-                chapter=52,
-                verse_start=23,
-                verse_end=25,
-                md="SU",
-                ad="RA",
-                conditions={
-                    "all": [
-                        _leaf("SU-RA-C01-L1", "RA", "HOUSE", "IN", [1, 4, 5, 7, 9, 10]),
-                        _leaf("SU-RA-C01-L2", "RA", "BENEFIC_INFLUENCE", "IS", True),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-RA-C01-O1",
-                        "SU-RA-C01",
-                        "career",
-                        "comforts_after_initial_caution",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 23-25: Rahu in Kendra/Trikona with benefic influence brings initial 2-month caution followed by comforts, sound health, and government favour.",
-                        "केंद्र/त्रिकोण में शुभ प्रभाव युक्त राहु: प्रथम २ माह सावधानी के बाद सुख, स्वास्थ्य व राज-कृपा।",
-                        ["professional_recognition"],
-                    )
-                ],
-                timing_notes="First 2 months cautionary; favourable results unfold after 2 months.",
+    )
+    add(
+        "MO01",
+        4,
+        6,
+        angle,
+        "marriage gain home land animals vehicle_gain",
+        "Angles and trines from Lagna.",
+    )
+    add(
+        "MO02",
+        7,
+        10,
+        either(("WANING", True), ("CONJUNCTION", ["SU", "MA", "SA", "RA", "KE"])),
+        "-spouse -child -failure -disputes -staff -friction -loss -grain_loss",
+        "Waning Moon or malefic conjunction.",
+    )
+    add(
+        "MO03",
+        13,
+        14,
+        either(("RELATIVE_HOUSE", [6, 8, 12]), weak),
+        "-diet -exile",
+        "Difficult houses counted from Sun, or weak Moon.",
+    )
+    add(
+        "MO04",
+        13,
+        14,
+        maraka,
+        "-risk",
+        "Maraka interpreted as second or seventh lord.",
+        remedy={"en": "Traditional white cow and buffalo donation.", "hi": "श्वेत गाय और भैंस का दान।"},
+    )
+    add("MO05", 4, 6, good, "marriage children favour goals", "Own or exalted sign.")
+    add(
+        "MO06",
+        7,
+        10,
+        difficult,
+        "-water -worry -detention -illness -position -travel -coowners -diet -theft -friction -urinary -pain",
+        "Difficult houses counted from Lagna.",
+    )
+    add(
+        "MO07",
+        11,
+        12,
+        either(*[("RELATIVE_HOUSE", [1, 4, 7, 9, 10], pid) for pid in ("JU", "VE", "ME", "MO")]),
+        "comfort fortune office marriage rites clothes land vehicle_gain children grandchildren",
+        "Any natural benefic in the specified houses from Sun.",
+        "Natural benefic list follows engine convention. Review conditional Moon and Mercury beneficence.",
+    )
+    add("MA01", 15, 18, either(good, angle), "land gain food home", "Dignity or favourable house.")
+    add(
+        "MA02",
+        19,
+        20,
+        either(("RELATIVE_HOUSE", [8, 12]), ("CONJUNCTION", ["SU", "SA", "RA", "KE"])),
+        "-cruelty -worry -detention -kin_loss -brothers -failure",
+        "Eighth or twelfth from Sun, or malefic conjunction.",
+        "Without dignity and strength lacks a defined dignity criterion.",
+    )
+    add(
+        "MA03",
+        21,
+        22,
+        either(low, weak),
+        "-loss",
+        "Financial loss attributed to official displeasure.",
+    )
+    add(
+        "MA04",
+        21,
+        22,
+        maraka,
+        "-worry -illness",
+        "Maraka lordship. Ritual outcomes require external facts.",
+        remedy={
+            "en": "Traditional Vedic recitation, Japa and Vrashotsarg.",
+            "hi": "वेदपाठ, जप और वृषोत्सर्ग।",
+        },
+    )
+    add(
+        "MA05",
+        15,
+        18,
+        lord(1),
+        "gain office victory peace comfort siblings",
+        "Mars joins Ascendant lord.",
+    )
+    add(
+        "RA01",
+        23,
+        26,
+        both(
+            angle,
+            ("AD_PHASE", "AFTER_TWO_MONTHS"),
+            either(
+                ("CONJUNCTION", ["JU", "VE", "ME", "MO"]), ("NAVAMSHA_SIGN", [2, 3, 4, 6, 7, 9, 12])
             ),
-            _clause(
-                clause_id="SU-RA-C02",
-                parent_passage="BPHS-052-SU-RA",
-                chapter=52,
-                verse_start=25,
-                verse_end=26,
-                md="SU",
-                ad="RA",
-                conditions={
-                    "any": [
-                        _leaf("SU-RA-C02-L1", "RA", "HOUSE", "IN", [3, 6, 10, 11]),
-                        _leaf("SU-RA-C02-L2", "RA", "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA", "IS", True),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-RA-C02-O1",
-                        "SU-RA-C02",
-                        "career",
-                        "recognition_fortune_fame",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 25-26: Rahu in Upachaya (3/6/10/11) or conjunct a Yogakaraka gives royal recognition, fortune, name, fame, and family happiness.",
-                        "उपचय (३/६/१०/११) या योगकारक युत राहु राज-सम्मान, भाग्य, यश व पारिवारिक सुख देता है।",
-                        ["professional_recognition"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-RA-C03",
-                parent_passage="BPHS-052-SU-RA",
-                chapter=52,
-                verse_start=27,
-                verse_end=29,
-                md="SU",
-                ad="RA",
-                conditions=_leaf("SU-RA-C03-L1", "RA", "RELATIVE_HOUSE", "IN", [8, 12], ref="SU"),
-                outcomes=[
-                    _out(
-                        "SU-RA-C03-O1",
-                        "SU-RA-C03",
-                        "career",
-                        "imprisonment_loss_position_disease",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 27-29: Rahu in 8th or 12th FROM Sun warns of loss of position, imprisonment risk, wounds, property loss, and digestive disease.",
-                        "सूर्य से ८/१२ भाव में राहु पद-हानि, बंधन-भय, चोट व उदर रोग की सावधानी देता है।",
-                        ["career_setbacks", "financial_pressure"],
-                    )
-                ],
-                ambiguities=["'weak Rahu' sub-clause omitted from automatic trigger because nodes have no canonical Shadbala threshold."],
-            ),
-            _clause(
-                clause_id="SU-RA-C04",
-                parent_passage="BPHS-052-SU-RA",
-                chapter=52,
-                verse_start=30,
-                verse_end=31,
-                md="SU",
-                ad="RA",
-                conditions=_leaf("SU-RA-C04-L1", "RA", "HOUSE", "IN", [2, 7]),
-                outcomes=[
-                    _out(
-                        "SU-RA-C04-O1",
-                        "SU-RA-C04",
-                        "health",
-                        "maraka_house_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 30-31: Rahu in 2nd or 7th house indicates heightened health caution; remedy is Durga worship and charity.",
-                        "द्वितीय या सप्तम भाव में राहु स्वास्थ्य सावधानी; उपाय: दुर्गा आराधना व दान।",
-                        [],
-                    )
-                ],
-                remedy={"en": "Worship of Goddess Durga and charity.", "hi": "माँ दुर्गा की आराधना व दान।"},
-            ),
-        ],
-    }
+        ),
+        "comfort wellbeing peace favour",
+        "After two months, conjunction or benefic-owned Navamsha.",
+        "Read Kendra/Trikona as continuing prerequisite. Review scope.",
+    )
+    prosperity = either(("HOUSE", [3, 6, 10, 11]), ("CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA", True))
+    add(
+        "RA02",
+        23,
+        26,
+        prosperity,
+        "honour fortune fame children comfort",
+        "Upachaya or functional Yogakaraka association.",
+        "Auspicious placement from Sun unspecified. Review coordination of alternatives.",
+    )
+    hardship = ("RELATIVE_HOUSE", [8, 12])
+    add(
+        "RA03",
+        27,
+        29,
+        hardship,
+        "-detention -position -theft -snake -injury -animal_loss -home_loss -field_loss -illness -digestive",
+        "Eighth or twelfth from Sun.",
+        "No canonical Rahu strength. Gulma gloss unclear.",
+    )
+    add(
+        "RA04",
+        30,
+        31,
+        either(("HOUSE", [2, 7]), lord(2), lord(7)),
+        "-risk -snake",
+        "Placement or conjunction with relevant lords.",
+        remedy={
+            "en": "Traditional Durga worship, Japa and donation of black cow or buffalo.",
+            "hi": "दुर्गा पूजा, जप और काली गाय या भैंस का दान।",
+        },
+    )
+    add(
+        "RA05",
+        23,
+        26,
+        both(angle, ("AD_PHASE", "FIRST_TWO_MONTHS")),
+        "-loss -theft -snake -injury -spouse -child",
+        "First two months only.",
+    )
+    add(
+        "RA06",
+        23,
+        26,
+        prosperity,
+        "-spouse -child",
+        "Preserve family distress alongside honours.",
+        "Same placement ambiguity as SU-RA-C02.",
+    )
+    add(
+        "RA07",
+        27,
+        29,
+        hardship,
+        "comfort",
+        "Edition explicitly describes family happiness alongside hardship.",
+        "Review apparent contradictory wording and unsupported nodal weakness.",
+    )
 
     # 06. Sun–Jupiter — BPHS Ch. 52 v. 32-39
-    files["sun_jupiter.json"] = {
-        "meta": {
-            "period_group": "SU_JU",
-            "passage_id": "BPHS-052-SU-JU",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 32, "verse_end": 39},
+    # Chapter 52 grouped verse boundaries follow the Santhanam text.
+    # Every tuple carries one independently addressable, bilingual outcome.
+    def group(ad, name, first, last):
+        data = {
+            "meta": {
+                "period_group": f"SU_{ad}",
+                "passage_id": f"BPHS-052-SU-{ad}",
+                "source": {**SOURCE_BASE, "chapter": 52, "verse_start": first, "verse_end": last},
+            },
+            "clauses": [],
+        }
+        files[f"sun_{name}.json"] = data
+
+        def add(
+            start, end, conditions, direction, items, notes, ambiguities=(), phase="", remedy=None
+        ):
+            cid = f"SU-{ad}-C{len(data['clauses']) + 1:02d}"
+            counter = 0
+
+            def bind(expr):
+                nonlocal counter
+                if expr is None:
+                    return None
+                if isinstance(expr, dict):
+                    return {k: [bind(x) for x in xs] for k, xs in expr.items()}
+                attr, value = expr
+                counter += 1
+                leaf = _leaf(
+                    f"{cid}-L{counter}",
+                    ad,
+                    attr,
+                    "IN" if isinstance(value, list) else "IS",
+                    value,
+                    "SU" if attr == "RELATIVE_HOUSE" else "LAGNA",
+                )
+                if attr == "CONJUNCT_HOUSE_LORD":
+                    leaf.update(house=value, value=True)
+                return leaf
+
+            if phase:
+                timer = ("AD_PHASE", phase)
+                conditions = {"all": [conditions, timer]} if conditions else timer
+                ambiguities = (
+                    *ambiguities,
+                    "Equal AD thirds are an engineering convention. Exact boundaries are unspecified.",
+                )
+            outcomes = [
+                _out(f"{cid}-O{i}", cid, domain, event, direction, en, hi, keys)
+                for i, (domain, event, en, hi, *keys) in enumerate(items, 1)
+            ]
+            data["clauses"].append(
+                _clause(
+                    clause_id=cid,
+                    parent_passage=data["meta"]["passage_id"],
+                    chapter=52,
+                    verse_start=start,
+                    verse_end=end,
+                    md="SU",
+                    ad=ad,
+                    conditions=bind(conditions),
+                    outcomes=outcomes,
+                    unconditional=conditions is None,
+                    timing_notes=phase,
+                    source_notes=notes,
+                    ambiguities=list(ambiguities),
+                    remedy=remedy,
+                )
+            )
+
+        return add
+
+    good = "SUPPORT"
+    bad = "CAUTION"
+    angle = ("HOUSE", [1, 4, 5, 7, 9, 10])
+    maraka = ("OWNS_HOUSE", [2, 7])
+    varga = "Own Varga is represented only by own Navamsha. Other divisions unspecified."
+    marriage = (
+        "marriage",
+        "wedding",
+        "Marriage opportunity",
+        "विवाह का अवसर",
+        "marriage_opportunity",
+    )
+    wealth = ("finance", "wealth_gain", "Financial gain", "धन लाभ", "financial_gain")
+    grain = ("finance", "grain", "Grain stores increase", "अन्न वृद्धि")
+    clothes = ("finance", "garments", "New garments", "वस्त्र लाभ")
+    son = ("children", "son", "Traditional indication of a son", "पुत्र प्राप्ति का पारम्परिक संकेत")
+    authority = ("public_status", "authority", "Governing authority", "शासनाधिकार")
+    honours = (
+        "public_status",
+        "royal_favour",
+        "Official recognition",
+        "राजकीय सम्मान",
+        "professional_recognition",
+    )
+    displeasure = ("public_status", "official_disfavour", "Official disapproval", "राजकीय अप्रसन्नता")
+    reputation = ("public_status", "renown", "Greater renown", "यश वृद्धि")
+    anxiety = ("health", "mental_strain", "Emotional strain", "मानसिक तनाव")
+    pain = ("health", "discomfort", "Physical discomfort", "शारीरिक कष्ट")
+    loss = ("finance", "loss", "Financial loss", "धन हानि", "financial_pressure")
+    caution = (
+        "longevity_risk",
+        "longevity_caution",
+        "Traditional longevity caution, without a specific forecast",
+        "आयु सम्बन्धी पारम्परिक सावधानी, निश्चित भविष्यवाणी नहीं",
+    )
+    spouse = (
+        "marriage",
+        "spouse_distress",
+        "Spouse may encounter difficulties",
+        "जीवनसाथी को कठिनाई",
+    )
+    children = ("children", "child_distress", "Difficulties for children", "सन्तान को कष्ट")
+    vehicle = ("property", "conveyance", "Access to a vehicle", "वाहन सुख", "vehicle_acquisition")
+    position = ("career", "position_loss", "Loss of position", "पद हानि", "career_setbacks")
+    friends = (
+        "relationships",
+        "friend_loss",
+        "Loss of friendships",
+        "मित्र वियोग",
+        "relationship_difficulties",
+    )
+    joy = ("health", "wellbeing", "Sense of well-being", "सुख की अनुभूति")
+    partner = ("marriage", "spouse_joy", "Happiness with spouse", "दाम्पत्य सुख")
+    childjoy = ("children", "children_joy", "Happiness with children", "सन्तान सुख")
+    worship = ("spiritual_growth", "worship", "Worship", "देव पूजा", "spiritual_development")
+    teacher = (
+        "spiritual_growth",
+        "teacher",
+        "Devotion to a teacher",
+        "गुरु भक्ति",
+        "spiritual_development",
+    )
+    charity = ("spiritual_growth", "charity", "Charitable giving", "दान")
+    rites = (
+        "spiritual_growth",
+        "rites",
+        "Religious observances",
+        "धार्मिक अनुष्ठान",
+        "spiritual_development",
+    )
+    estate = ("property", "estate", "Property acquisition", "सम्पत्ति प्राप्ति", "property_acquisition")
+    energy = ("health", "energy", "Renewed enthusiasm", "उत्साह वृद्धि")
+    relief = ("general", "relief", "A more favourable interval", "अनुकूल समय")
+    strain = ("general", "strain", "A difficult interval", "कठिन समय")
+    fever = ("health", "fever", "Traditional fever caution", "ज्वर सम्बन्धी सावधानी")
+    festivities = ("family", "festivities", "Household celebrations", "घर में शुभ आयोजन")
+    ornaments = ("finance", "jewellery", "Jewellery gains", "आभूषण लाभ")
+    cattle = ("finance", "livestock", "Livestock gains", "पशुधन लाभ")
+    conflict = (
+        "family",
+        "kin_conflict",
+        "Conflict with relatives",
+        "परिजनों से विरोध",
+        "relationship_difficulties",
+    )
+
+    add = group("JU", "jupiter", 32, 39)
+    add(
+        32,
+        33,
+        {"any": [angle, ("SIGN", [4, 9, 12]), ("NAVAMSHA_SIGN", [9, 12])]},
+        good,
+        [
+            marriage,
+            honours,
+            wealth,
+            grain,
+            son,
+            ("career", "patronage", "Goals advanced by patronage", "राजकीय सहयोग से कार्य सिद्धि"),
+            clothes,
+        ],
+        "Angle or trine, exalted or own sign, or own division.",
+        [varga],
+    )
+    add(
+        34,
+        36,
+        ("OWNS_HOUSE", [9, 10]),
+        good,
+        [authority, vehicle, ("career", "office", "Gain of office", "पद प्राप्ति", "promotion")],
+        "Jupiter rules the ninth or tenth.",
+        [
+            "Separate well-placed-from-Sun qualification is undefined. Withhold fortune, charity, religious inclination, worship, teacher devotion and goal attainment."
+        ],
+    )
+    add(
+        37,
+        39,
+        {"any": [("RELATIVE_HOUSE", [6, 8]), ("CONJUNCTION", ["SU", "MA", "SA", "RA", "KE"])]},
+        bad,
+        [
+            spouse,
+            children,
+            pain,
+            displeasure,
+            ("career", "unrealised_goals", "Goals delayed", "लक्ष्य प्राप्ति में बाधा"),
+            (
+                "finance",
+                "misconduct_loss",
+                "Financial loss linked to misconduct",
+                "अनुचित कर्म से धन हानि",
+                "financial_pressure",
+            ),
+            anxiety,
+        ],
+        "Sixth or eighth from Sun, or natural malefic conjunction.",
+        remedy={
+            "en": "Gold or tawny cow donation and personal deity worship.",
+            "hi": "स्वर्ण या कपिला गौ दान और इष्ट पूजा।",
         },
-        "clauses": [
-            _clause(
-                clause_id="SU-JU-C01",
-                parent_passage="BPHS-052-SU-JU",
-                chapter=52,
-                verse_start=32,
-                verse_end=33,
-                md="SU",
-                ad="JU",
-                conditions={
-                    "any": [
-                        _leaf("SU-JU-C01-L1", "JU", "DIGNITY", "IN", ["EXALTED", "OWN"]),
-                        _leaf("SU-JU-C01-L2", "JU", "HOUSE", "IN", [1, 4, 5, 7, 9, 10]),
-                        _leaf("SU-JU-C01-L3", "JU", "NAVAMSHA_SIGN", "IN", [4, 9, 12]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-JU-C01-O1",
-                        "SU-JU-C01",
-                        "marriage",
-                        "marriage_royal_favor_wealth",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 32-33: Jupiter in Kendra/Trikona, exalted, own sign, or own/exalted Navamsha gives marriage, royal favour, wealth, grains, and fulfillment of ambitions.",
-                        "केंद्र/त्रिकोण, उच्च, स्वराशि या स्व/उच्च नवांश में गुरु विवाह, राज-कृपा, धन-धान्य व मनोकामना पूर्ति देता है।",
-                        ["marriage_opportunity", "financial_gain", "professional_recognition"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-JU-C02",
-                parent_passage="BPHS-052-SU-JU",
-                chapter=52,
-                verse_start=34,
-                verse_end=35,
-                md="SU",
-                ad="JU",
-                conditions=_leaf("SU-JU-C02-L1", "JU", "OWNS_HOUSE", "IN", [9, 10]),
-                outcomes=[
-                    _out(
-                        "SU-JU-C02-O1",
-                        "SU-JU-C02",
-                        "career",
-                        "kingdom_conveyance_position",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 34-35: Jupiter owning the 9th or 10th house brings authority, conveyances, and gain of position.",
-                        "नवम या दशम भाव स्वामी गुरु अधिकार, वाहन और पद-लाभ देता है।",
-                        ["professional_recognition", "vehicle_acquisition"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-JU-C03",
-                parent_passage="BPHS-052-SU-JU",
-                chapter=52,
-                verse_start=37,
-                verse_end=39,
-                md="SU",
-                ad="JU",
-                conditions={
-                    "any": [
-                        _leaf("SU-JU-C03-L1", "JU", "RELATIVE_HOUSE", "IN", [6, 8], ref="SU"),
-                        _leaf("SU-JU-C03-L2", "JU", "CONJUNCTION", "IN", ["MA", "SA", "RA", "KE"]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-JU-C03-O1",
-                        "SU-JU-C03",
-                        "family",
-                        "family_distress_displeasure_loss",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 37-39: Jupiter in 6th or 8th FROM Sun (not 12th!) or associated with malefics warns of family distress, body pains, official displeasure, and wealth loss.",
-                        "सूर्य से ६ या ८ भाव में अथवा पाप-युत गुरु पारिवारिक कष्ट, शारीरिक पीड़ा, राज-असंतोष व धन-हानि दर्शाता है।",
-                        ["financial_pressure"],
-                    )
-                ],
-                source_notes="Verse specifies ONLY 6th and 8th from Sun (not 12th).",
+    )
+
+    add = group("SA", "saturn", 40, 47)
+    add(
+        40,
+        42,
+        angle,
+        good,
+        [
+            ("legal_disputes", "rivals", "Success against rivals", "शत्रु पर विजय"),
+            joy,
+            grain,
+            festivities,
+        ],
+        "Angle or trine from Lagna. A household celebration may include marriage.",
+    )
+    add(
+        40,
+        42,
+        {"all": [("SIGN", [7, 10, 11, 2, 3, 6]), ("CONJUNCTION", ["VE", "ME"])]},
+        good,
+        [
+            joy,
+            estate,
+            honours,
+            reputation,
+            (
+                "finance",
+                "multiple_sources",
+                "Gains from multiple sources",
+                "अनेक स्रोतों से धन लाभ",
+                "financial_gain",
             ),
         ],
-    }
-
-    # 07. Sun–Saturn — BPHS Ch. 52 v. 40-47
-    files["sun_saturn.json"] = {
-        "meta": {
-            "period_group": "SU_SA",
-            "passage_id": "BPHS-052-SU-SA",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 40, "verse_end": 47},
-        },
-        "clauses": [
-            _clause(
-                clause_id="SU-SA-C01",
-                parent_passage="BPHS-052-SU-SA",
-                chapter=52,
-                verse_start=40,
-                verse_end=41,
-                md="SU",
-                ad="SA",
-                conditions=_leaf("SU-SA-C01-L1", "SA", "HOUSE", "IN", [1, 4, 5, 7, 9, 10]),
-                outcomes=[
-                    _out(
-                        "SU-SA-C01-O1",
-                        "SU-SA-C01",
-                        "marriage",
-                        "foes_destroyed_auspicious_home",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 40-41: Saturn in Kendra or Trikona from Lagna brings victory over foes, comforts, grains, and auspicious functions at home.",
-                        "लग्न से केंद्र या त्रिकोण में शनि शत्रु-विजय, सुख, धान्य व घर में मांगलिक कार्य देता है।",
-                        ["marriage_opportunity", "family_responsibilities"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-SA-C02",
-                parent_passage="BPHS-052-SU-SA",
-                chapter=52,
-                verse_start=41,
-                verse_end=42,
-                md="SU",
-                ad="SA",
-                conditions={
-                    "all": [
-                        _leaf("SU-SA-C02-L1", "SA", "DIGNITY", "IN", ["EXALTED", "OWN", "FRIEND"]),
-                        _leaf("SU-SA-C02-L2", "SA", "CONJUNCTION", "IN", ["ME", "VE"]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-SA-C02-O1",
-                        "SU-SA-C02",
-                        "property",
-                        "property_renown_multi_source_wealth",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 41-42: Saturn exalted, own, or friendly AND conjunct a friendly planet (ME/VE) gives property, royal recognition, renown, and wealth from many sources.",
-                        "उच्च, स्व या मित्र राशि में मित्र ग्रह (बुध/शुक्र) युत शनि संपत्ति, राज-सम्मान, यश व विविध स्रोतों से धन देता है।",
-                        ["property_acquisition", "professional_recognition", "financial_gain"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-SA-C03",
-                parent_passage="BPHS-052-SU-SA",
-                chapter=52,
-                verse_start=43,
-                verse_end=44,
-                md="SU",
-                ad="SA",
-                conditions={
-                    "any": [
-                        _leaf("SU-SA-C03-L1", "SA", "RELATIVE_HOUSE", "IN", [8, 12], ref="SU"),
-                        _leaf("SU-SA-C03-L2", "SA", "CONJUNCTION", "IN", ["MA", "RA", "KE"]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-SA-C03-O1",
-                        "SU-SA-C03",
-                        "finance",
-                        "loss_ventures_quarrels_health",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 43-44: Saturn in 8th or 12th FROM Sun or associated with malefics warns of rheumatism/fevers, loss in ventures, wealth loss, and disputes.",
-                        "सूर्य से ८/१२ भाव या पाप-युत शनि वात-ज्वर, कार्य/धन हानि व विवाद की सावधानी देता है।",
-                        ["financial_pressure"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-SA-C04",
-                parent_passage="BPHS-052-SU-SA",
-                chapter=52,
-                verse_start=45,
-                verse_end=47,
-                md="SU",
-                ad="SA",
-                conditions={
-                    "any": [
-                        _leaf("SU-SA-C04-L1", "SA", "DIGNITY", "EQ", "DEBILITATED"),
-                        _leaf("SU-SA-C04-L2", "SA", "OWNS_HOUSE", "IN", [2, 7]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-SA-C04-O1",
-                        "SU-SA-C04",
-                        "health",
-                        "debilitation_or_maraka_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 45-47: Debilitated Saturn warns of loss of friends at start, some good in middle, distress/wandering at end; 2nd/7th lordship adds health vigilance.",
-                        "नीच शनि: प्रारंभ में मित्र-हानि, मध्य में सुधार, अंत में कष्ट; २/७ स्वामित्व पर स्वास्थ्य सावधानी।",
-                        [],
-                    )
-                ],
-                timing_notes="Start: loss of friends; middle: favourable; end: distress.",
-                remedy={"en": "Mrityunjaya Japa and traditional charity.", "hi": "मृत्युंजय जप एवं पारंपरिक दान।"},
-            ),
+        "Exalted, own or naturally friendly sign AND natural friend conjunction.",
+    )
+    add(
+        43,
+        44,
+        {"any": [("RELATIVE_HOUSE", [8, 12]), ("CONJUNCTION", ["SU", "MA", "RA", "KE"])]},
+        bad,
+        [
+            ("health", "joint", "Joint discomfort", "जोड़ों में कष्ट"),
+            pain,
+            fever,
+            ("health", "digestive", "Digestive discomfort", "पाचन कष्ट"),
+            ("legal_disputes", "detention", "Risk of detention", "बन्दी होने की आशंका"),
+            ("business", "venture_loss", "Venture setbacks", "उद्यम में हानि"),
+            loss,
+            ("relationships", "quarrels", "Arguments", "कलह", "relationship_difficulties"),
+            ("legal_disputes", "claims", "Disputes over shared claims", "साझे अधिकार पर विवाद"),
         ],
-    }
-
-    # 08. Sun–Mercury — BPHS Ch. 52 v. 48-57
-    files["sun_mercury.json"] = {
-        "meta": {
-            "period_group": "SU_ME",
-            "passage_id": "BPHS-052-SU-ME",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 48, "verse_end": 57},
-        },
-        "clauses": [
-            _clause(
-                clause_id="SU-ME-C01",
-                parent_passage="BPHS-052-SU-ME",
-                chapter=52,
-                verse_start=48,
-                verse_end=49,
-                md="SU",
-                ad="ME",
-                conditions=_leaf("SU-ME-C01-L1", "ME", "HOUSE", "IN", [1, 4, 5, 7, 9, 10]),
-                outcomes=[
-                    _out(
-                        "SU-ME-C01-O1",
-                        "SU-ME-C01",
-                        "career",
-                        "authority_conveyance_pilgrimage",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 48-49: Mercury in Kendra or Trikona gives authority, enthusiasm, family happiness, conveyance, clothes, and pilgrimage.",
-                        "केंद्र या त्रिकोण में बुध अधिकार, उत्साह, पारिवारिक सुख, वाहन व तीर्थयात्रा देता है।",
-                        ["professional_recognition", "vehicle_acquisition", "spiritual_development"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-ME-C02",
-                parent_passage="BPHS-052-SU-ME",
-                chapter=52,
-                verse_start=50,
-                verse_end=51,
-                md="SU",
-                ad="ME",
-                conditions=_leaf("SU-ME-C02-L1", "ME", "HOUSE", "IN", [5, 9, 10]),
-                outcomes=[
-                    _out(
-                        "SU-ME-C02-O1",
-                        "SU-ME-C02",
-                        "education",
-                        "popularity_pious_deeds_wealth",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 50-51: Mercury in 5th, 9th, or 10th yields popularity, religious merit, devotion, wealth, grains, and birth of a son.",
-                        "५, ९ या १० भाव में बुध लोकप्रियता, धर्म-कर्म, भक्ति, धन-धान्य व संतान सुख देता है।",
-                        ["professional_recognition", "financial_gain", "spiritual_development"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-ME-C03",
-                parent_passage="BPHS-052-SU-ME",
-                chapter=52,
-                verse_start=54,
-                verse_end=56,
-                md="SU",
-                ad="ME",
-                conditions=_leaf("SU-ME-C03-L1", "ME", "RELATIVE_HOUSE", "IN", [12], ref="SU"),
-                outcomes=[
-                    _out(
-                        "SU-ME-C03-O1",
-                        "SU-ME-C03",
-                        "foreign_travel",
-                        "distress_start_middle_good_exile_end",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 54-56: Mercury in 12th FROM Sun (astronomically Mercury cannot be 6th or 8th from Sun!) gives distress at start, some good in middle, displeasure/foreign travel at end.",
-                        "सूर्य से १२ भाव में बुध (खगोलीय रूप से ६/८ संभव नहीं): प्रारंभ में कष्ट, मध्य में सुधार, अंत में विदेश गमन।",
-                        ["foreign_travel"],
-                    )
-                ],
-                source_notes="Preserves Santhanam's astronomical note: Mercury's max elongation (~28°) prevents 6th/8th house from Sun.",
-                timing_notes="Start: unfavourable; middle: moderate/good; end: official displeasure/foreign travel.",
-            ),
-            _clause(
-                clause_id="SU-ME-C04",
-                parent_passage="BPHS-052-SU-ME",
-                chapter=52,
-                verse_start=56,
-                verse_end=57,
-                md="SU",
-                ad="ME",
-                conditions=_leaf("SU-ME-C04-L1", "ME", "OWNS_HOUSE", "IN", [2, 7]),
-                outcomes=[
-                    _out(
-                        "SU-ME-C04-O1",
-                        "SU-ME-C04",
-                        "health",
-                        "maraka_fever_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 56-57: Mercury owning 2nd or 7th cautions of body pain and fever; remedy is Vishnu Sahasranama.",
-                        "द्वितीय/सप्तम भाव स्वामी बुध होने पर शरीर-पीड़ा व ज्वर सावधानी; उपाय: विष्णु सहस्रनाम।",
-                        [],
-                    )
-                ],
-                remedy={"en": "Recitation of Vishnu Sahasranama.", "hi": "विष्णु सहस्रनाम का पाठ।"},
-            ),
+        "Eighth or twelfth from Sun, or natural malefic conjunction.",
+    )
+    add(
+        45,
+        47,
+        ("SIGN", [1]),
+        bad,
+        [
+            ("family", "parents", "Separation from parents", "माता-पिता से वियोग"),
+            ("foreign_travel", "wandering", "Restless travel", "भटकाव"),
         ],
-    }
-
-    # 09. Sun–Ketu — BPHS Ch. 52 v. 58-64
-    files["sun_ketu.json"] = {
-        "meta": {
-            "period_group": "SU_KE",
-            "passage_id": "BPHS-052-SU-KE",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 58, "verse_end": 64},
+        "Debilitated Saturn.",
+    )
+    add(
+        45,
+        47,
+        maraka,
+        bad,
+        [caution],
+        "Second or seventh lord.",
+        remedy={
+            "en": "Livestock donations and Mrityunjaya recitation.",
+            "hi": "पशुदान और मृत्युंजय जप।",
         },
-        "clauses": [
-            _clause(
-                clause_id="SU-KE-C01",
-                parent_passage="BPHS-052-SU-KE",
-                chapter=52,
-                verse_start=58,
-                verse_end=58,
-                md="SU",
-                ad="KE",
-                conditions=None,
-                unconditional=True,
-                outcomes=[
-                    _out(
-                        "SU-KE-C01-O1",
-                        "SU-KE-C01",
-                        "health",
-                        "general_ketu_ad_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 58: General SU–KE period indicates body pains, mental agony, wealth loss, official friction, and quarrels with kinsmen.",
-                        "सूर्य–केतु का सामान्य फल: शारीरिक कष्ट, मानसिक चिंता, धन-हानि व परिजनों से मतभेद।",
-                        ["financial_pressure"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-KE-C02",
-                parent_passage="BPHS-052-SU-KE",
-                chapter=52,
-                verse_start=60,
-                verse_end=61,
-                md="SU",
-                ad="KE",
-                conditions=_leaf("SU-KE-C02-L1", "KE", "RELATIVE_HOUSE", "IN", [8, 12], ref="SU"),
-                outcomes=[
-                    _out(
-                        "SU-KE-C02-O1",
-                        "SU-KE-C02",
-                        "foreign_travel",
-                        "loss_position_foreign_enemies",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 60-61: Ketu in 8th or 12th FROM Sun indicates loss of position, wealth loss, foreign journey, and troubles from enemies.",
-                        "सूर्य से ८/१२ भाव में केतु पद-हानि, धन-हानि, विदेश यात्रा व शत्रु बाधा दर्शाता है।",
-                        ["career_setbacks", "foreign_travel"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-KE-C03",
-                parent_passage="BPHS-052-SU-KE",
-                chapter=52,
-                verse_start=62,
-                verse_end=62,
-                md="SU",
-                ad="KE",
-                conditions=_leaf("SU-KE-C03-L1", "KE", "HOUSE", "IN", [3, 6, 10, 11]),
-                outcomes=[
-                    _out(
-                        "SU-KE-C03-O1",
-                        "SU-KE-C03",
-                        "family",
-                        "upachaya_satisfaction_renown",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 62: Ketu in 3rd, 6th, 10th, or 11th from Lagna brings family happiness, satisfaction, more friends, clothes, and renown.",
-                        "लग्न से ३/६/१०/११ भाव में केतु पारिवारिक सुख, संतोष, मित्र-वृद्धि व यश देता है।",
-                        ["professional_recognition", "family_responsibilities"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-KE-C04",
-                parent_passage="BPHS-052-SU-KE",
-                chapter=52,
-                verse_start=63,
-                verse_end=64,
-                md="SU",
-                ad="KE",
-                conditions=_leaf("SU-KE-C04-L1", "KE", "HOUSE", "IN", [2, 7]),
-                outcomes=[
-                    _out(
-                        "SU-KE-C04-O1",
-                        "SU-KE-C04",
-                        "health",
-                        "maraka_house_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 63-64: Ketu in 2nd or 7th house indicates heightened health caution; remedy is Durga Mantras and charity.",
-                        "द्वितीय/सप्तम भाव में केतु स्वास्थ्य सावधानी; उपाय: दुर्गा मंत्र पाठ व दान।",
-                        [],
-                    )
-                ],
-                remedy={"en": "Recitation of Durga Mantras (Shat Chandi Path) and charity.", "hi": "दुर्गा मंत्र (शतचंडी पाठ) व दान।"},
-            ),
-        ],
-    }
+    )
+    for phase, direction, item in [
+        ("START", bad, friends),
+        ("MIDDLE", good, relief),
+        ("END", bad, strain),
+    ]:
+        add(45, 47, None, direction, [item], "Saturn period sequence.", phase=phase)
 
-    # 10. Sun–Venus — BPHS Ch. 52 v. 65-73
-    files["sun_venus.json"] = {
-        "meta": {
-            "period_group": "SU_VE",
-            "passage_id": "BPHS-052-SU-VE",
-            "source": {**SOURCE_BASE, "chapter": 52, "verse_start": 65, "verse_end": 73},
+    add = group("ME", "mercury", 48, 57)
+    add(
+        48,
+        49,
+        angle,
+        good,
+        [
+            authority,
+            energy,
+            partner,
+            childjoy,
+            (
+                "property",
+                "official_vehicle",
+                "Vehicle through official support",
+                "राजकीय सहयोग से वाहन लाभ",
+                "vehicle_acquisition",
+            ),
+            clothes,
+            ornaments,
+            ("spiritual_growth", "pilgrimage", "Pilgrimage", "तीर्थ यात्रा", "spiritual_development"),
+            cattle,
+        ],
+        "Angle or trine from Lagna.",
+    )
+    add(
+        50,
+        51,
+        ("HOUSE", [5, 9, 10]),
+        good,
+        [
+            reputation,
+            ("public_status", "respect", "Public respect", "जन सम्मान"),
+            ("spiritual_growth", "piety", "Pious deeds", "पुण्य कर्म"),
+            rites,
+            teacher,
+            worship,
+            wealth,
+            grain,
+            son,
+        ],
+        "Fifth, ninth or tenth from Lagna.",
+    )
+    add(
+        54,
+        57,
+        ("RELATIVE_HOUSE", [12]),
+        bad,
+        [pain, anxiety, spouse, children],
+        "Twelfth from Sun. The edition explicitly excludes physically impossible sixth and eighth placements.",
+    )
+    add(
+        54,
+        57,
+        maraka,
+        bad,
+        [pain, fever],
+        "Second or seventh lord.",
+        remedy={
+            "en": "Vishnu Sahasranama and grain or silver idol donation.",
+            "hi": "विष्णु सहस्रनाम और अन्न या चाँदी की प्रतिमा का दान।",
         },
-        "clauses": [
-            _clause(
-                clause_id="SU-VE-C01",
-                parent_passage="BPHS-052-SU-VE",
-                chapter=52,
-                verse_start=65,
-                verse_end=68,
-                md="SU",
-                ad="VE",
-                conditions={
-                    "any": [
-                        _leaf("SU-VE-C01-L1", "VE", "HOUSE", "IN", [1, 4, 5, 7, 9, 10]),
-                        _leaf("SU-VE-C01-L2", "VE", "DIGNITY", "IN", ["EXALTED", "OWN", "FRIEND"]),
-                        _leaf("SU-VE-C01-L3", "VE", "NAVAMSHA_SIGN", "IN", [2, 7, 12]),
-                    ]
-                },
-                outcomes=[
-                    _out(
-                        "SU-VE-C01-O1",
-                        "SU-VE-C01",
-                        "marriage",
-                        "marriage_property_jewels_conveyances",
-                        "SUPPORT",
-                        "BPHS Ch. 52 v. 65-68: Venus in Kendra, Trikona, exalted, own, own/exalted Navamsha (2/7/12), or friendly sign brings marriage, property, jewels, conveyances, and good reputation.",
-                        "केंद्र, त्रिकोण, उच्च, स्व, मित्र या स्व/उच्च नवांश में शुक्र विवाह, संपत्ति, रत्न, वाहन व सुयश देता है।",
-                        ["marriage_opportunity", "property_acquisition", "vehicle_acquisition", "professional_recognition"],
-                    )
-                ],
-            ),
-            _clause(
-                clause_id="SU-VE-C02",
-                parent_passage="BPHS-052-SU-VE",
-                chapter=52,
-                verse_start=69,
-                verse_end=71,
-                md="SU",
-                ad="VE",
-                conditions=_leaf("SU-VE-C02-L1", "VE", "RELATIVE_HOUSE", "IN", [6, 8, 12], ref="SU"),
-                outcomes=[
-                    _out(
-                        "SU-VE-C02-O1",
-                        "SU-VE-C02",
-                        "career",
-                        "moderate_start_good_mid_loss_end",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 69-71: Venus in 6/8/12 FROM Sun brings official displeasure, mental agony, and family distress; moderate start, good middle, loss of position/disrepute at end.",
-                        "सूर्य से ६/८/१२ भाव में शुक्र राज-असंतोष, मानसिक चिंता व पारिवारिक कष्ट; मध्य भाग शुभ, अंत में पद-हानि।",
-                        ["career_setbacks"],
-                    )
-                ],
-                timing_notes="Moderate start; good middle; adverse end.",
-            ),
-            _clause(
-                clause_id="SU-VE-C03",
-                parent_passage="BPHS-052-SU-VE",
-                chapter=52,
-                verse_start=71,
-                verse_end=73,
-                md="SU",
-                ad="VE",
-                conditions=_leaf("SU-VE-C03-L1", "VE", "OWNS_HOUSE", "IN", [2, 7]),
-                outcomes=[
-                    _out(
-                        "SU-VE-C03-O1",
-                        "SU-VE-C03",
-                        "health",
-                        "maraka_lordship_caution",
-                        "CAUTION",
-                        "BPHS Ch. 52 v. 71-73: Venus owning 2nd or 7th cautions of body pains/diseases; remedy is Mrityunjaya/Rudra Japa.",
-                        "द्वितीय/सप्तम भाव स्वामी शुक्र होने पर शारीरिक कष्ट व रोग सावधानी; उपाय: मृत्युंजय व रुद्र जप।",
-                        [],
-                    )
-                ],
-                ambiguities=["v. 72 also notes association with 6th/8th lord (awaits dynamic house-lord ID conjunction predicate)."],
-                remedy={"en": "Mrityunjaya Japa, Rudra Japa, and traditional charity.", "hi": "मृत्युंजय जप, रुद्र जप एवं दान।"},
-            ),
+    )
+    add(
+        50,
+        51,
+        ("CONJUNCT_HOUSE_LORD", 9),
+        good,
+        [
+            (
+                "general",
+                "general_benefit",
+                "General favourable influence, no specific event",
+                "सामान्य शुभ प्रभाव, कोई विशिष्ट घटना नहीं",
+            )
         ],
-    }
+        "Conjunction with ninth lord.",
+        ["No domain is named for this general benefit."],
+    )
+    add(
+        52,
+        53,
+        ("RELATIVE_HOUSE", [1, 5, 9]),
+        good,
+        [
+            marriage,
+            ("spiritual_growth", "offerings", "Ritual offerings", "आहुति"),
+            charity,
+            rites,
+            reputation,
+            ("public_status", "alias", "Recognition under a new name", "नए नाम से ख्याति"),
+            ("health", "food", "Good food", "उत्तम भोजन"),
+            joy,
+            wealth,
+            clothes,
+            ornaments,
+        ],
+        "Trine from Sun.",
+        ["Other auspicious houses are unspecified."],
+    )
+    for phase, direction, items in [
+        ("START", bad, [strain]),
+        ("MIDDLE", good, [relief]),
+        (
+            "END",
+            bad,
+            [
+                displeasure,
+                (
+                    "foreign_travel",
+                    "exile",
+                    "Involuntary move abroad",
+                    "अनिच्छित विदेश गमन",
+                    "foreign_travel",
+                ),
+            ],
+        ),
+    ]:
+        add(54, 57, None, direction, items, "Mercury period sequence.", phase=phase)
 
+    add = group("KE", "ketu", 58, 64)
+    add(
+        58,
+        59,
+        None,
+        bad,
+        [
+            pain,
+            anxiety,
+            loss,
+            ("legal_disputes", "authority_risk", "Difficulty with authorities", "शासन से कठिनाई"),
+            conflict,
+        ],
+        "General Sun–Ketu period.",
+    )
+    add(
+        60,
+        61,
+        ("RELATIVE_HOUSE", [8, 12]),
+        bad,
+        [
+            ("health", "oral", "Dental or cheek discomfort", "दाँत या गाल में कष्ट"),
+            ("health", "urinary", "Urinary discomfort", "मूत्र सम्बन्धी कष्ट"),
+            position,
+            friends,
+            loss,
+            ("family", "father", "Concern for father", "पिता के लिए चिन्ता"),
+            (
+                "foreign_travel",
+                "foreign_trip",
+                "Foreign journey amid difficulties",
+                "कठिन परिस्थितियों में विदेश यात्रा",
+                "foreign_travel",
+            ),
+            ("legal_disputes", "enemies", "Opposition from rivals", "शत्रु बाधा"),
+        ],
+        "Eighth or twelfth from Sun. Literal fatalism withheld.",
+    )
+    add(
+        62,
+        64,
+        ("HOUSE", [3, 6, 10, 11]),
+        good,
+        [
+            partner,
+            childjoy,
+            joy,
+            ("relationships", "new_friends", "New friendships", "मित्र वृद्धि"),
+            clothes,
+            reputation,
+        ],
+        "Upachaya from Lagna.",
+    )
+    add(
+        62,
+        64,
+        ("HOUSE", [2, 7]),
+        bad,
+        [caution],
+        "Second or seventh placement.",
+        ["Ketu ownership branch unsupported by the canonical sign-lord table."],
+        remedy={"en": "Durga recitation and goat donation.", "hi": "शतचण्डी पाठ और बकरी दान।"},
+    )
+    for phase, direction, item in [
+        ("START", good, joy),
+        ("MIDDLE", bad, strain),
+        (
+            "END",
+            bad,
+            (
+                "family",
+                "bereavement_news",
+                "Potentially upsetting news of bereavement",
+                "शोक समाचार की आशंका",
+            ),
+        ),
+    ]:
+        add(
+            58,
+            59,
+            ("CONJUNCT_HOUSE_LORD", 1),
+            direction,
+            [item],
+            "Ketu conjunct Lagna lord.",
+            phase=phase,
+        )
+
+    add = group("VE", "venus", 65, 73)
+    add(
+        65,
+        68,
+        {"any": [angle, ("SIGN", [2, 3, 6, 7, 10, 11, 12]), ("NAVAMSHA_SIGN", [2, 7])]},
+        good,
+        [
+            marriage,
+            partner,
+            estate,
+            ("foreign_travel", "journey", "Travel to other places", "अन्य स्थानों की यात्रा"),
+            ("spiritual_growth", "scholars", "Meeting religious scholars", "ब्राह्मणों से मिलन"),
+            ("public_status", "audience", "Meeting a ruler", "शासक से भेंट"),
+            authority,
+            wealth,
+            ("public_status", "generosity", "Generosity", "उदारता"),
+            ("public_status", "majesty", "Dignified presence", "गरिमा"),
+            festivities,
+            ("health", "sweets", "Enjoyment of sweets", "मिष्ठान्न सुख"),
+            ("finance", "gems", "Pearls and jewels", "मोती और रत्न"),
+            clothes,
+            cattle,
+            grain,
+            vehicle,
+            energy,
+            reputation,
+        ],
+        "Angle, trine, exalted, own, naturally friendly sign or own division.",
+        [
+            varga,
+            "Virgo belongs to Mercury but also debilitates Venus. No automatic cancellation inferred.",
+        ],
+    )
+    add(
+        69,
+        73,
+        ("RELATIVE_HOUSE", [6, 8, 12]),
+        bad,
+        [displeasure, anxiety, spouse, children],
+        "Sixth, eighth or twelfth from Sun.",
+        ["Only twelfth is physically reachable."],
+    )
+    add(
+        69,
+        73,
+        {"all": [("OWNS_HOUSE", [2]), ("OWNS_HOUSE", [7])]},
+        bad,
+        [pain, ("health", "illness", "Health concerns", "स्वास्थ्य चिन्ता")],
+        "Joint second and seventh lordship.",
+        ["Parenthetical 'and second' treated cumulatively pending review."],
+    )
+    add(
+        69,
+        73,
+        {"any": [("CONJUNCT_HOUSE_LORD", 6), ("CONJUNCT_HOUSE_LORD", 8)]},
+        bad,
+        [caution],
+        "Conjunction with sixth or eighth lord.",
+        remedy={
+            "en": "Mrityunjaya and Rudra recitation, tawny cow or buffalo donation.",
+            "hi": "मृत्युंजय और रुद्र जप, कपिला गौ या भैंस दान।",
+        },
+    )
+    for phase, direction, items in [
+        ("START", "NEUTRAL", [("general", "moderate", "Moderate results", "मध्यम फल")]),
+        ("MIDDLE", good, [relief]),
+        (
+            "END",
+            bad,
+            [
+                ("public_status", "disrepute", "Reputation concerns", "अपयश"),
+                position,
+                conflict,
+                ("property", "comforts", "Diminished comforts", "सुख सुविधाओं में कमी"),
+            ],
+        ),
+    ]:
+        add(69, 73, None, direction, items, "Venus period sequence.", phase=phase)
     return files
 
 

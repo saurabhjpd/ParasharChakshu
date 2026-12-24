@@ -47,6 +47,7 @@ def test_security_unsigned_admin_blocked_and_hmac_bearer_enforced(
     )
     assert ok_admin.status_code == 200
 
+    monkeypatch.setenv("PARASHAR_AUTH_SECRET", "local-test-only-strict-auth-signing-key")
     # Strict mode rejects unsigned requests with 401
     monkeypatch.setenv("PARASHAR_REQUIRE_SIGNED_AUTH", "true")
     assert client.get(f"/v1/clients/{cid}", headers={"X-Actor-Id": "astro-1"}).status_code == 401

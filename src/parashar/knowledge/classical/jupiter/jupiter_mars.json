@@ -1,0 +1,387 @@
+{
+  "meta": {
+    "period_group": "JU_MA",
+    "passage_id": "BPHS-056-JU-MA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 56,
+      "verse_start": 65,
+      "verse_end": 71
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "JU-MA-C01",
+      "parent_passage": "BPHS-056-JU-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 65,
+        "verse_end": 66
+      },
+      "period": {
+        "md": "JU",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "JU-MA-C01-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "JU-MA-C01-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "IN",
+            "value": [
+              10,
+              1,
+              8
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-MA-C01-O1",
+          "clause_id": "JU-MA-C01",
+          "domain": "marriage",
+          "event": "marriage_functions",
+          "event_keys": [
+            "marriage_opportunity"
+          ],
+          "direction": "SUPPORT",
+          "en": "Celebration of auspicious functions such as marriage",
+          "hi": "विवाह आदि मांगलिक कार्यों का आयोजन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MA-C01-O2",
+          "clause_id": "JU-MA-C01",
+          "domain": "property",
+          "event": "gain_land_villages",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of land or villages",
+          "hi": "भूमि अथवा ग्राम की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MA-C01-O3",
+          "clause_id": "JU-MA-C01",
+          "domain": "general",
+          "event": "strength_valor_success",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Growth of strength and valor, and success in all ventures",
+          "hi": "बल-पराक्रम में वृद्धि एवं समस्त कार्यों में सफलता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mars in exaltation, own Rasi, exalted Navamsha (Capricorn=10), or own Navamsha (Aries=1/Scorpio=8).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-MA-C02",
+      "parent_passage": "BPHS-056-JU-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 67,
+        "verse_end": 68
+      },
+      "period": {
+        "md": "JU",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "JU-MA-C02-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9,
+              11,
+              2
+            ]
+          },
+          {
+            "condition_id": "JU-MA-C02-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "BENEFIC_INFLUENCE",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-MA-C02-O1",
+          "clause_id": "JU-MA-C02",
+          "domain": "finance",
+          "event": "wealth_grains_sweets",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth and grains; availability of sweetish preparations",
+          "hi": "धन, धान्य एवं उत्तम मिष्ठान्न की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MA-C02-O2",
+          "clause_id": "JU-MA-C02",
+          "domain": "public_status",
+          "event": "pleasure_of_king",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Pleasure of the king",
+          "hi": "राजप्रसन्नता एवं सम्मान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MA-C02-O3",
+          "clause_id": "JU-MA-C02",
+          "domain": "family",
+          "event": "happiness_wife_children",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from wife and children",
+          "hi": "पत्नी एवं संतान से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mars in Kendra, Trikona, 11th, or 2nd and associated with or aspected by benefics.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-MA-C03",
+      "parent_passage": "BPHS-056-JU-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 69,
+        "verse_end": 70
+      },
+      "period": {
+        "md": "JU",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "JU-MA-C03-L1",
+            "planet": "MA",
+            "reference": "JU",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "JU-MA-C03-L2",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IS",
+                "value": "DEBILITATED"
+              },
+              {
+                "any": [
+                  {
+                    "condition_id": "JU-MA-C03-L3",
+                    "planet": "MA",
+                    "reference": "LAGNA",
+                    "attribute": "CONJUNCTION",
+                    "operator": "IN",
+                    "value": [
+                      "SU",
+                      "SA",
+                      "RA",
+                      "KE"
+                    ]
+                  },
+                  {
+                    "condition_id": "JU-MA-C03-L4",
+                    "planet": "MA",
+                    "reference": "LAGNA",
+                    "attribute": "ASPECTED_BY_MALEFIC",
+                    "operator": "IS",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-MA-C03-O1",
+          "clause_id": "JU-MA-C03",
+          "domain": "finance",
+          "event": "loss_of_wealth",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MA-C03-O2",
+          "clause_id": "JU-MA-C03",
+          "domain": "property",
+          "event": "loss_of_house",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss of house",
+          "hi": "गृह हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MA-C03-O3",
+          "clause_id": "JU-MA-C03",
+          "domain": "health",
+          "event": "eye_trouble",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Eye trouble",
+          "hi": "नेत्र विकार",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Per v.69-71, effects are particularly adverse at the commencement of the Antar Dasha; some mitigation of evil effects occurs later.",
+      "source_notes": "Mars in 8th or 12th from Jupiter, or debilitated with malefic association/aspect.",
+      "ambiguities": [
+        "Verbatim v.69 lists only the 8th and 12th from Jupiter (omits the 6th).",
+        "Whether 'associated with, or receiving an Aspect from malefics' qualifies only debilitation or also 8th/12th from Jupiter is noted for SME review."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-MA-C04",
+      "parent_passage": "BPHS-056-JU-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 70,
+        "verse_end": 71
+      },
+      "period": {
+        "md": "JU",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "JU-MA-C04-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-MA-C04-O1",
+          "clause_id": "JU-MA-C04",
+          "domain": "health",
+          "event": "physical_distress_mental_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress and mental agony",
+          "hi": "शारीरिक कष्ट एवं मानसिक संताप",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mars as lord of 2nd or 7th house.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Give a bull in charity to obtain relief from evil effects and gain wealth and property.",
+        "hi": "अशुभ निवारण तथा धन-संपत्ति लाभ हेतु बैल का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

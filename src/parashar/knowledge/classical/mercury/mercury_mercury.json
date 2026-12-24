@@ -1,0 +1,414 @@
+{
+  "meta": {
+    "period_group": "ME_ME",
+    "passage_id": "BPHS-058-ME-ME",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 58,
+      "verse_start": 1,
+      "verse_end": 5
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "ME-ME-C01",
+      "parent_passage": "BPHS-058-ME-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 1,
+        "verse_end": 3
+      },
+      "period": {
+        "md": "ME",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "ME-ME-C01-L1",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "condition_id": "ME-ME-C01-L2",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-ME-C01-O1",
+          "clause_id": "ME-ME-C01",
+          "domain": "finance",
+          "event": "jewels_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of jewels such as pearls",
+          "hi": "मोती आदि रत्नों का लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O2",
+          "clause_id": "ME-ME-C01",
+          "domain": "education",
+          "event": "learning",
+          "event_keys": [
+            "higher_education"
+          ],
+          "direction": "SUPPORT",
+          "en": "Learning and study",
+          "hi": "विद्या प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O3",
+          "clause_id": "ME-ME-C01",
+          "domain": "general",
+          "event": "happiness_increase",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increase in happiness",
+          "hi": "सुख में वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O4",
+          "clause_id": "ME-ME-C01",
+          "domain": "spiritual_growth",
+          "event": "pious_deeds",
+          "event_keys": [
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "Performance of pious deeds",
+          "hi": "पुण्य कार्यों का सम्पादन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O5",
+          "clause_id": "ME-ME-C01",
+          "domain": "education",
+          "event": "educational_success",
+          "event_keys": [
+            "higher_education"
+          ],
+          "direction": "SUPPORT",
+          "en": "Success in the educational sphere",
+          "hi": "शिक्षा के क्षेत्र में सफलता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O6",
+          "clause_id": "ME-ME-C01",
+          "domain": "public_status",
+          "event": "name_and_fame",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of name and fame",
+          "hi": "यश और प्रसिद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O7",
+          "clause_id": "ME-ME-C01",
+          "domain": "public_status",
+          "event": "new_kings_meeting",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Meeting with new kings/authorities",
+          "hi": "नये शासकों से भेंट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O8",
+          "clause_id": "ME-ME-C01",
+          "domain": "finance",
+          "event": "wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C01-O9",
+          "clause_id": "ME-ME-C01",
+          "domain": "family",
+          "event": "family_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from wife, children, and parents",
+          "hi": "जीवनसाथी, सन्तान और माता-पिता से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Exaltation sign or otherwise well-placed Mercury (v.1-3).",
+      "ambiguities": [
+        "'Otherwise well placed' is not enumerated verbatim; provisionally encoded as own/friendly sign or Kendra/Trikona/11th house."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-ME-C02",
+      "parent_passage": "BPHS-058-ME-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 1,
+        "verse_end": 3
+      },
+      "period": {
+        "md": "ME",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "ME-ME-C02-L1",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "DEBILITATED"
+          },
+          {
+            "condition_id": "ME-ME-C02-L2",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "ME-ME-C02-L3",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-ME-C02-O1",
+          "clause_id": "ME-ME-C02",
+          "domain": "finance",
+          "event": "wealth_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C02-O2",
+          "clause_id": "ME-ME-C02",
+          "domain": "property",
+          "event": "cattle_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss of cattle",
+          "hi": "पशुधन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C02-O3",
+          "clause_id": "ME-ME-C02",
+          "domain": "family",
+          "event": "kinsmen_antagonism",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Antagonism with kinsmen",
+          "hi": "परिजनों से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C02-O4",
+          "clause_id": "ME-ME-C02",
+          "domain": "health",
+          "event": "stomach_pains",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Diseases such as stomach pains",
+          "hi": "उदर पीड़ा आदि रोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C02-O5",
+          "clause_id": "ME-ME-C02",
+          "domain": "career",
+          "event": "govt_duty_pressure",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Discharge of duties as a government official under adverse text note ('piety')",
+          "hi": "सरकारी कर्तव्यों के निर्वहन में धर्मनिष्ठा/कठिनाई (मूल पाठ अस्पष्ट)",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Debilitation, 6th/8th/12th house, or association with malefics (v.1-3).",
+      "ambiguities": [
+        "'in his debilitation Rāśi etc.' leaves 'etc.' unspecified (e.g., enemy sign, combustion).",
+        "Text prints 'piety in discharging duties, as a government official' inside an adverse clause — likely a printing/translation anomaly."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-ME-C03",
+      "parent_passage": "BPHS-058-ME-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 4,
+        "verse_end": 5
+      },
+      "period": {
+        "md": "ME",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "ME-ME-C03-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-ME-C03-O1",
+          "clause_id": "ME-ME-C03",
+          "domain": "marriage",
+          "event": "spouse_distress",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Distress to wife/spouse",
+          "hi": "जीवनसाथी को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C03-O2",
+          "clause_id": "ME-ME-C03",
+          "domain": "family",
+          "event": "family_vulnerability",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Period of grave vulnerability for family members",
+          "hi": "परिवार के सदस्यों के लिए सावधानी का समय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-ME-C03-O3",
+          "clause_id": "ME-ME-C03",
+          "domain": "health",
+          "event": "rheumatism_stomach",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Affliction with rheumatism and stomach pains",
+          "hi": "वातरोग और उदर पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mercury as 2nd or 7th (maraka) lord. Framed as heightened vulnerability rather than deterministic mortality.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Recitation of Vishnu Sahasranama.",
+        "hi": "विष्णु सहस्रनाम का पाठ।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

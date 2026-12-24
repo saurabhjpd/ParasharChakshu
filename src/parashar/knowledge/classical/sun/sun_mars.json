@@ -66,23 +66,60 @@
           "outcome_id": "SU-MA-C01-O1",
           "clause_id": "SU-MA-C01",
           "domain": "property",
-          "event": "land_house_wealth_grains",
+          "event": "land",
           "event_keys": [
-            "property_acquisition",
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Land acquisition",
+          "hi": "भूमि लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C01-O2",
+          "clause_id": "SU-MA-C01",
+          "domain": "finance",
+          "event": "gain",
+          "event_keys": [
             "financial_gain"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 15-18: Mars exalted, own sign, Kendra, or Trikona brings acquisition of land, house, wealth, and grains.",
-          "hi": "उच्च, स्वराशि, केंद्र या त्रिकोण में मंगल भूमि, भवन और धन-धान्य लाभ देता है।",
+          "en": "Wealth gain",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C01-O3",
+          "clause_id": "SU-MA-C01",
+          "domain": "finance",
+          "event": "food",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Grain acquisition",
+          "hi": "अन्न लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C01-O4",
+          "clause_id": "SU-MA-C01",
+          "domain": "property",
+          "event": "home",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "House acquisition",
+          "hi": "गृह प्राप्ति",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
-      "ambiguities": [
-        "v. 17-18 sub-clause for conjunction with Lagna's lord awaits dynamic Lagna-lord ID conjunction predicate."
-      ],
+      "source_notes": "Dignity or favourable house.",
+      "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -126,6 +163,7 @@
             "attribute": "CONJUNCTION",
             "operator": "IN",
             "value": [
+              "SU",
               "SA",
               "RA",
               "KE"
@@ -138,21 +176,81 @@
         {
           "outcome_id": "SU-MA-C02-O1",
           "clause_id": "SU-MA-C02",
-          "domain": "family",
-          "event": "mental_ailment_disputes_failure",
-          "event_keys": [
-            "career_setbacks"
-          ],
+          "domain": "relationships",
+          "event": "cruelty",
+          "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 19-20: Mars in 8th or 12th FROM Sun (not 6th!) or associated with malefics warns of mental stress, disputes with siblings, and failure in ventures.",
-          "hi": "सूर्य से ८/१२ भाव में अथवा पाप-युत मंगल मानसिक तनाव, भ्रातृ-विवाद व कार्य-बाधा दर्शाता है।",
+          "en": "Harsh behaviour",
+          "hi": "कठोर व्यवहार",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C02-O2",
+          "clause_id": "SU-MA-C02",
+          "domain": "health",
+          "event": "worry",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mental strain",
+          "hi": "मानसिक तनाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C02-O3",
+          "clause_id": "SU-MA-C02",
+          "domain": "legal_disputes",
+          "event": "detention",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Risk of confinement",
+          "hi": "बन्धन की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C02-O4",
+          "clause_id": "SU-MA-C02",
+          "domain": "family",
+          "event": "kin_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Separation from relatives",
+          "hi": "बन्धु वियोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C02-O5",
+          "clause_id": "SU-MA-C02",
+          "domain": "family",
+          "event": "brothers",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Sibling disputes",
+          "hi": "भाइयों से विवाद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C02-O6",
+          "clause_id": "SU-MA-C02",
+          "domain": "business",
+          "event": "failure",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Setbacks in ventures",
+          "hi": "उद्यम में विफलता",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "Verse specifies ONLY 8th and 12th from Sun (not 6th).",
-      "ambiguities": [],
+      "source_notes": "Eighth or twelfth from Sun, or malefic conjunction.",
+      "ambiguities": [
+        "Without dignity and strength lacks a defined dignity criterion."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -183,7 +281,7 @@
             "planet": "MA",
             "reference": "LAGNA",
             "attribute": "DIGNITY",
-            "operator": "EQ",
+            "operator": "IS",
             "value": "DEBILITATED"
           },
           {
@@ -202,19 +300,19 @@
           "outcome_id": "SU-MA-C03-O1",
           "clause_id": "SU-MA-C03",
           "domain": "finance",
-          "event": "royal_displeasure_wealth_loss",
+          "event": "loss",
           "event_keys": [
             "financial_pressure"
           ],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 21-22: Debilitated or weak Mars warns of wealth loss through displeasure of authority.",
-          "hi": "नीच या बलहीन मंगल शासन-असंतोष से धन-हानि की सावधानी देता है।",
+          "en": "Wealth loss",
+          "hi": "धन हानि",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Financial loss attributed to official displeasure.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -229,7 +327,7 @@
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
-        "verse_start": 22,
+        "verse_start": 21,
         "verse_end": 22
       },
       "period": {
@@ -256,17 +354,144 @@
           "outcome_id": "SU-MA-C04-O1",
           "clause_id": "SU-MA-C04",
           "domain": "health",
-          "event": "mind_body_disease_caution",
+          "event": "worry",
           "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 22: Mars owning 2nd or 7th house cautions of mental/physical disease; remedial recitation specified.",
-          "hi": "द्वितीय/सप्तम भाव स्वामी मंगल होने पर शारीरिक व मानसिक स्वास्थ्य सावधानी।",
+          "en": "Mental strain",
+          "hi": "मानसिक तनाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C04-O2",
+          "clause_id": "SU-MA-C04",
+          "domain": "health",
+          "event": "illness",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Health concerns",
+          "hi": "स्वास्थ्य की चिन्ता",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Maraka lordship. Ritual outcomes require external facts.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Traditional Vedic recitation, Japa and Vrashotsarg.",
+        "hi": "वेदपाठ, जप और वृषोत्सर्ग।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MA-C05",
+      "parent_passage": "BPHS-052-SU-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 15,
+        "verse_end": 18
+      },
+      "period": {
+        "md": "SU",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-MA-C05-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCT_HOUSE_LORD",
+        "operator": "IS",
+        "value": true,
+        "house": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MA-C05-O1",
+          "clause_id": "SU-MA-C05",
+          "domain": "finance",
+          "event": "gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Wealth gain",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C05-O2",
+          "clause_id": "SU-MA-C05",
+          "domain": "career",
+          "event": "office",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Position of authority",
+          "hi": "अधिकार पद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C05-O3",
+          "clause_id": "SU-MA-C05",
+          "domain": "general",
+          "event": "victory",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Overcoming opposition",
+          "hi": "शत्रु विजय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C05-O4",
+          "clause_id": "SU-MA-C05",
+          "domain": "health",
+          "event": "peace",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Peace of mind",
+          "hi": "मानसिक शान्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C05-O5",
+          "clause_id": "SU-MA-C05",
+          "domain": "family",
+          "event": "comfort",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Domestic happiness",
+          "hi": "गृह सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MA-C05-O6",
+          "clause_id": "SU-MA-C05",
+          "domain": "family",
+          "event": "siblings",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Growth in sibling group",
+          "hi": "सहोदर वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mars joins Ascendant lord.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",

@@ -21,7 +21,7 @@
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
         "verse_start": 23,
-        "verse_end": 25
+        "verse_end": 26
       },
       "period": {
         "md": "SU",
@@ -51,9 +51,42 @@
             "condition_id": "SU-RA-C01-L2",
             "planet": "RA",
             "reference": "LAGNA",
-            "attribute": "BENEFIC_INFLUENCE",
+            "attribute": "AD_PHASE",
             "operator": "IS",
-            "value": true
+            "value": "AFTER_TWO_MONTHS"
+          },
+          {
+            "any": [
+              {
+                "condition_id": "SU-RA-C01-L3",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "JU",
+                  "VE",
+                  "ME",
+                  "MO"
+                ]
+              },
+              {
+                "condition_id": "SU-RA-C01-L4",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "NAVAMSHA_SIGN",
+                "operator": "IN",
+                "value": [
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  9,
+                  12
+                ]
+              }
+            ]
           }
         ]
       },
@@ -62,21 +95,57 @@
         {
           "outcome_id": "SU-RA-C01-O1",
           "clause_id": "SU-RA-C01",
-          "domain": "career",
-          "event": "comforts_after_initial_caution",
-          "event_keys": [
-            "professional_recognition"
-          ],
+          "domain": "family",
+          "event": "comfort",
+          "event_keys": [],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 23-25: Rahu in Kendra/Trikona with benefic influence brings initial 2-month caution followed by comforts, sound health, and government favour.",
-          "hi": "केंद्र/त्रिकोण में शुभ प्रभाव युक्त राहु: प्रथम २ माह सावधानी के बाद सुख, स्वास्थ्य व राज-कृपा।",
+          "en": "Domestic happiness",
+          "hi": "गृह सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C01-O2",
+          "clause_id": "SU-RA-C01",
+          "domain": "health",
+          "event": "wellbeing",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Physical well-being",
+          "hi": "आरोग्य",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C01-O3",
+          "clause_id": "SU-RA-C01",
+          "domain": "health",
+          "event": "peace",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Peace of mind",
+          "hi": "मानसिक शान्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C01-O4",
+          "clause_id": "SU-RA-C01",
+          "domain": "public_status",
+          "event": "favour",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Government favour",
+          "hi": "राजकीय अनुग्रह",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
-      "timing_notes": "First 2 months cautionary; favourable results unfold after 2 months.",
-      "source_notes": "",
-      "ambiguities": [],
+      "timing_notes": "",
+      "source_notes": "After two months, conjunction or benefic-owned Navamsha.",
+      "ambiguities": [
+        "Read Kendra/Trikona as continuing prerequisite. Review scope."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -90,7 +159,7 @@
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
-        "verse_start": 25,
+        "verse_start": 23,
         "verse_end": 26
       },
       "period": {
@@ -130,21 +199,71 @@
         {
           "outcome_id": "SU-RA-C02-O1",
           "clause_id": "SU-RA-C02",
-          "domain": "career",
-          "event": "recognition_fortune_fame",
+          "domain": "public_status",
+          "event": "honour",
           "event_keys": [
             "professional_recognition"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 25-26: Rahu in Upachaya (3/6/10/11) or conjunct a Yogakaraka gives royal recognition, fortune, name, fame, and family happiness.",
-          "hi": "उपचय (३/६/१०/११) या योगकारक युत राहु राज-सम्मान, भाग्य, यश व पारिवारिक सुख देता है।",
+          "en": "Official honours",
+          "hi": "राजकीय सम्मान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C02-O2",
+          "clause_id": "SU-RA-C02",
+          "domain": "general",
+          "event": "fortune",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Improving fortunes",
+          "hi": "भाग्योदय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C02-O3",
+          "clause_id": "SU-RA-C02",
+          "domain": "public_status",
+          "event": "fame",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Growing reputation",
+          "hi": "यश वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C02-O4",
+          "clause_id": "SU-RA-C02",
+          "domain": "children",
+          "event": "children",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Childbirth",
+          "hi": "सन्तान प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C02-O5",
+          "clause_id": "SU-RA-C02",
+          "domain": "family",
+          "event": "comfort",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Domestic happiness",
+          "hi": "गृह सुख",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
-      "ambiguities": [],
+      "source_notes": "Upachaya or functional Yogakaraka association.",
+      "ambiguities": [
+        "Auspicious placement from Sun unspecified. Review coordination of alternatives."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -184,23 +303,130 @@
         {
           "outcome_id": "SU-RA-C03-O1",
           "clause_id": "SU-RA-C03",
+          "domain": "legal_disputes",
+          "event": "detention",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Risk of confinement",
+          "hi": "बन्धन की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O2",
+          "clause_id": "SU-RA-C03",
           "domain": "career",
-          "event": "imprisonment_loss_position_disease",
+          "event": "position",
           "event_keys": [
-            "career_setbacks",
-            "financial_pressure"
+            "career_setbacks"
           ],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 27-29: Rahu in 8th or 12th FROM Sun warns of loss of position, imprisonment risk, wounds, property loss, and digestive disease.",
-          "hi": "सूर्य से ८/१२ भाव में राहु पद-हानि, बंधन-भय, चोट व उदर रोग की सावधानी देता है।",
+          "en": "Loss of position",
+          "hi": "पद हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O3",
+          "clause_id": "SU-RA-C03",
+          "domain": "property",
+          "event": "theft",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Theft concerns",
+          "hi": "चोरी की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O4",
+          "clause_id": "SU-RA-C03",
+          "domain": "health",
+          "event": "snake",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Snake-related hazards",
+          "hi": "सर्प भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O5",
+          "clause_id": "SU-RA-C03",
+          "domain": "health",
+          "event": "injury",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Injury concerns",
+          "hi": "चोट की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O6",
+          "clause_id": "SU-RA-C03",
+          "domain": "property",
+          "event": "animal_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Livestock loss",
+          "hi": "पशुधन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O7",
+          "clause_id": "SU-RA-C03",
+          "domain": "property",
+          "event": "home_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "House damage",
+          "hi": "गृह क्षति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O8",
+          "clause_id": "SU-RA-C03",
+          "domain": "property",
+          "event": "field_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Field damage",
+          "hi": "खेत की क्षति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O9",
+          "clause_id": "SU-RA-C03",
+          "domain": "health",
+          "event": "illness",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Health concerns",
+          "hi": "स्वास्थ्य की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C03-O10",
+          "clause_id": "SU-RA-C03",
+          "domain": "health",
+          "event": "digestive",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Digestive discomfort",
+          "hi": "पाचन सम्बन्धी कष्ट",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Eighth or twelfth from Sun.",
       "ambiguities": [
-        "'weak Rahu' sub-clause omitted from automatic trigger because nodes have no canonical Shadbala threshold."
+        "No canonical Rahu strength. Gulma gloss unclear."
       ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -226,14 +452,36 @@
       "scope": "MD_AD",
       "unconditional": false,
       "conditions": {
-        "condition_id": "SU-RA-C04-L1",
-        "planet": "RA",
-        "reference": "LAGNA",
-        "attribute": "HOUSE",
-        "operator": "IN",
-        "value": [
-          2,
-          7
+        "any": [
+          {
+            "condition_id": "SU-RA-C04-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          },
+          {
+            "condition_id": "SU-RA-C04-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 2
+          },
+          {
+            "condition_id": "SU-RA-C04-L3",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 7
+          }
         ]
       },
       "exceptions": [],
@@ -242,22 +490,298 @@
           "outcome_id": "SU-RA-C04-O1",
           "clause_id": "SU-RA-C04",
           "domain": "health",
-          "event": "maraka_house_caution",
+          "event": "risk",
           "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 30-31: Rahu in 2nd or 7th house indicates heightened health caution; remedy is Durga worship and charity.",
-          "hi": "द्वितीय या सप्तम भाव में राहु स्वास्थ्य सावधानी; उपाय: दुर्गा आराधना व दान।",
+          "en": "Period of heightened vulnerability",
+          "hi": "सावधानी का समय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C04-O2",
+          "clause_id": "SU-RA-C04",
+          "domain": "health",
+          "event": "snake",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Snake-related hazards",
+          "hi": "सर्प भय",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Placement or conjunction with relevant lords.",
       "ambiguities": [],
       "remedy": {
-        "en": "Worship of Goddess Durga and charity.",
-        "hi": "माँ दुर्गा की आराधना व दान।"
+        "en": "Traditional Durga worship, Japa and donation of black cow or buffalo.",
+        "hi": "दुर्गा पूजा, जप और काली गाय या भैंस का दान।"
       },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-RA-C05",
+      "parent_passage": "BPHS-052-SU-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 23,
+        "verse_end": 26
+      },
+      "period": {
+        "md": "SU",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "SU-RA-C05-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "SU-RA-C05-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "FIRST_TWO_MONTHS"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-RA-C05-O1",
+          "clause_id": "SU-RA-C05",
+          "domain": "finance",
+          "event": "loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Wealth loss",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C05-O2",
+          "clause_id": "SU-RA-C05",
+          "domain": "property",
+          "event": "theft",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Theft concerns",
+          "hi": "चोरी की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C05-O3",
+          "clause_id": "SU-RA-C05",
+          "domain": "health",
+          "event": "snake",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Snake-related hazards",
+          "hi": "सर्प भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C05-O4",
+          "clause_id": "SU-RA-C05",
+          "domain": "health",
+          "event": "injury",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Injury concerns",
+          "hi": "चोट की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C05-O5",
+          "clause_id": "SU-RA-C05",
+          "domain": "marriage",
+          "event": "spouse",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for spouse",
+          "hi": "जीवनसाथी की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C05-O6",
+          "clause_id": "SU-RA-C05",
+          "domain": "children",
+          "event": "child",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for children",
+          "hi": "सन्तान की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "First two months only.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-RA-C06",
+      "parent_passage": "BPHS-052-SU-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 23,
+        "verse_end": 26
+      },
+      "period": {
+        "md": "SU",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SU-RA-C06-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              3,
+              6,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "SU-RA-C06-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-RA-C06-O1",
+          "clause_id": "SU-RA-C06",
+          "domain": "marriage",
+          "event": "spouse",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for spouse",
+          "hi": "जीवनसाथी की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-RA-C06-O2",
+          "clause_id": "SU-RA-C06",
+          "domain": "children",
+          "event": "child",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for children",
+          "hi": "सन्तान की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Preserve family distress alongside honours.",
+      "ambiguities": [
+        "Same placement ambiguity as SU-RA-C02."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-RA-C07",
+      "parent_passage": "BPHS-052-SU-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 27,
+        "verse_end": 29
+      },
+      "period": {
+        "md": "SU",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-RA-C07-L1",
+        "planet": "RA",
+        "reference": "SU",
+        "attribute": "RELATIVE_HOUSE",
+        "operator": "IN",
+        "value": [
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-RA-C07-O1",
+          "clause_id": "SU-RA-C07",
+          "domain": "family",
+          "event": "comfort",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Domestic happiness",
+          "hi": "गृह सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Edition explicitly describes family happiness alongside hardship.",
+      "ambiguities": [
+        "Review apparent contradictory wording and unsupported nodal weakness."
+      ],
+      "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
       "status": "IMPLEMENTED_PENDING_SME"

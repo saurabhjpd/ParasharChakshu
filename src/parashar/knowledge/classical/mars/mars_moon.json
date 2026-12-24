@@ -1,0 +1,441 @@
+{
+  "meta": {
+    "period_group": "MA_MO",
+    "passage_id": "BPHS-054-MA-MO",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 54,
+      "verse_start": 70,
+      "verse_end": 76
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "MA-MO-C01",
+      "parent_passage": "BPHS-054-MA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 70,
+        "verse_end": 73
+      },
+      "period": {
+        "md": "MA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-MO-C01-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "MA-MO-C01-L2",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IS",
+                "value": 1
+              },
+              {
+                "condition_id": "MA-MO-C01-L3",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 1
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "MA-MO-C01-L4",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IS",
+                "value": 4
+              },
+              {
+                "condition_id": "MA-MO-C01-L5",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 4
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "MA-MO-C01-L6",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IS",
+                "value": 7
+              },
+              {
+                "condition_id": "MA-MO-C01-L7",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 7
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "MA-MO-C01-L8",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IS",
+                "value": 9
+              },
+              {
+                "condition_id": "MA-MO-C01-L9",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 9
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "MA-MO-C01-L10",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IS",
+                "value": 10
+              },
+              {
+                "condition_id": "MA-MO-C01-L11",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 10
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-MO-C01-O1",
+          "clause_id": "MA-MO-C01",
+          "domain": "career",
+          "event": "kingdom_expansion",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Acquisition of more kingdom",
+          "hi": "राज्य विस्तार / प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C01-O2",
+          "clause_id": "MA-MO-C01",
+          "domain": "property",
+          "event": "perfumes_clothes",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Gain of perfumes and clothes",
+          "hi": "सुगन्ध एवं वस्त्र लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C01-O3",
+          "clause_id": "MA-MO-C01",
+          "domain": "spiritual_growth",
+          "event": "reservoirs_cow_shelters",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Construction of reservoirs and shelters for cows",
+          "hi": "जलाशय एवं गोशाला निर्माण",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C01-O4",
+          "clause_id": "MA-MO-C01",
+          "domain": "marriage",
+          "event": "auspicious_marriage_functions",
+          "event_keys": [
+            "marriage_opportunity"
+          ],
+          "direction": "SUPPORT",
+          "en": "Celebrations of auspicious functions like marriage",
+          "hi": "विवाह आदि मांगलिक उत्सव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C01-O5",
+          "clause_id": "MA-MO-C01",
+          "domain": "family",
+          "event": "spouse_children_parents",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness to wife and children, good relations with parents",
+          "hi": "पत्नी-सन्तान सुख एवं माता-पिता से सौहार्द",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C01-O6",
+          "clause_id": "MA-MO-C01",
+          "domain": "property",
+          "event": "sovereign_property_gain",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of property by the beneficence of the sovereign",
+          "hi": "राजकृपा से सम्पत्ति लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C01-O7",
+          "clause_id": "MA-MO-C01",
+          "domain": "general",
+          "event": "project_success",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Success in desired projects",
+          "hi": "मनोवांछित कार्यों में सफलता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Good effects are realized in full if Moon is waxing; waning Moon reduces the impact to some extent.",
+      "source_notes": "Moon in exaltation or own Rashi, or in Kendra/9th/4th/10th/Lagna along with the lords of those houses.",
+      "ambiguities": [
+        "Text specifies Moon 'in a Kendra, or in 9th, or in 4th, or in 10th, or in Lagna along with the Lords of those Houses'; modeled literally as conjunction with the respective house lord.",
+        "Waxing/waning Moon acts as an intensity modifier per v. 73 rather than a hard binary gate."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-MO-C02",
+      "parent_passage": "BPHS-054-MA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 74,
+        "verse_end": 75
+      },
+      "period": {
+        "md": "MA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-MO-C02-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "condition_id": "MA-MO-C02-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "MA-MO-C02-L3",
+            "planet": "MO",
+            "reference": "MA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-MO-C02-O1",
+          "clause_id": "MA-MO-C02",
+          "domain": "health",
+          "event": "death_risk",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Risk of death",
+          "hi": "मृत्यु भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C02-O2",
+          "clause_id": "MA-MO-C02",
+          "domain": "marriage",
+          "event": "spouse_children_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to wife and children",
+          "hi": "पत्नी और सन्तान को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C02-O3",
+          "clause_id": "MA-MO-C02",
+          "domain": "property",
+          "event": "land_wealth_cattle_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of lands, wealth and cattle",
+          "hi": "भूमि, धन और पशुधन की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C02-O4",
+          "clause_id": "MA-MO-C02",
+          "domain": "general",
+          "event": "war_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger of a war",
+          "hi": "युद्ध भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Moon in debilitation or enemy Rashi, or in 6th, 8th or 12th from Lagna or from Mars.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-MO-C03",
+      "parent_passage": "BPHS-054-MA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 75,
+        "verse_end": 76
+      },
+      "period": {
+        "md": "MA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-MO-C03-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-MO-C03-O1",
+          "clause_id": "MA-MO-C03",
+          "domain": "health",
+          "event": "premature_death_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Possibility of premature death",
+          "hi": "अकाल मृत्यु की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MO-C03-O2",
+          "clause_id": "MA-MO-C03",
+          "domain": "health",
+          "event": "body_distress_mental_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to the body and mental agony",
+          "hi": "शारीरिक कष्ट एवं मानसिक पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Moon as 2nd or 7th lord.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Recitation of Mantras of Goddess Durga and Goddess Lakshmi.",
+        "hi": "माँ दुर्गा और माँ लक्ष्मी के मन्त्रों का जप।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

@@ -36,17 +36,6 @@
             "condition_id": "SU-JU-C01-L1",
             "planet": "JU",
             "reference": "LAGNA",
-            "attribute": "DIGNITY",
-            "operator": "IN",
-            "value": [
-              "EXALTED",
-              "OWN"
-            ]
-          },
-          {
-            "condition_id": "SU-JU-C01-L2",
-            "planet": "JU",
-            "reference": "LAGNA",
             "attribute": "HOUSE",
             "operator": "IN",
             "value": [
@@ -59,13 +48,24 @@
             ]
           },
           {
+            "condition_id": "SU-JU-C01-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "IN",
+            "value": [
+              4,
+              9,
+              12
+            ]
+          },
+          {
             "condition_id": "SU-JU-C01-L3",
             "planet": "JU",
             "reference": "LAGNA",
             "attribute": "NAVAMSHA_SIGN",
             "operator": "IN",
             "value": [
-              4,
               9,
               12
             ]
@@ -78,22 +78,98 @@
           "outcome_id": "SU-JU-C01-O1",
           "clause_id": "SU-JU-C01",
           "domain": "marriage",
-          "event": "marriage_royal_favor_wealth",
+          "event": "wedding",
           "event_keys": [
-            "marriage_opportunity",
-            "financial_gain",
+            "marriage_opportunity"
+          ],
+          "direction": "SUPPORT",
+          "en": "Marriage opportunity",
+          "hi": "विवाह का अवसर",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C01-O2",
+          "clause_id": "SU-JU-C01",
+          "domain": "public_status",
+          "event": "royal_favour",
+          "event_keys": [
             "professional_recognition"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 32-33: Jupiter in Kendra/Trikona, exalted, own sign, or own/exalted Navamsha gives marriage, royal favour, wealth, grains, and fulfillment of ambitions.",
-          "hi": "केंद्र/त्रिकोण, उच्च, स्वराशि या स्व/उच्च नवांश में गुरु विवाह, राज-कृपा, धन-धान्य व मनोकामना पूर्ति देता है।",
+          "en": "Official recognition",
+          "hi": "राजकीय सम्मान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C01-O3",
+          "clause_id": "SU-JU-C01",
+          "domain": "finance",
+          "event": "wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Financial gain",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C01-O4",
+          "clause_id": "SU-JU-C01",
+          "domain": "finance",
+          "event": "grain",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Grain stores increase",
+          "hi": "अन्न वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C01-O5",
+          "clause_id": "SU-JU-C01",
+          "domain": "children",
+          "event": "son",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditional indication of a son",
+          "hi": "पुत्र प्राप्ति का पारम्परिक संकेत",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C01-O6",
+          "clause_id": "SU-JU-C01",
+          "domain": "career",
+          "event": "patronage",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Goals advanced by patronage",
+          "hi": "राजकीय सहयोग से कार्य सिद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C01-O7",
+          "clause_id": "SU-JU-C01",
+          "domain": "finance",
+          "event": "garments",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "New garments",
+          "hi": "वस्त्र लाभ",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
-      "ambiguities": [],
+      "source_notes": "Angle or trine, exalted or own sign, or own division.",
+      "ambiguities": [
+        "Own Varga is represented only by own Navamsha. Other divisions unspecified."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -108,7 +184,7 @@
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
         "verse_start": 34,
-        "verse_end": 35
+        "verse_end": 36
       },
       "period": {
         "md": "SU",
@@ -133,22 +209,49 @@
         {
           "outcome_id": "SU-JU-C02-O1",
           "clause_id": "SU-JU-C02",
-          "domain": "career",
-          "event": "kingdom_conveyance_position",
+          "domain": "public_status",
+          "event": "authority",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Governing authority",
+          "hi": "शासनाधिकार",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C02-O2",
+          "clause_id": "SU-JU-C02",
+          "domain": "property",
+          "event": "conveyance",
           "event_keys": [
-            "professional_recognition",
             "vehicle_acquisition"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 34-35: Jupiter owning the 9th or 10th house brings authority, conveyances, and gain of position.",
-          "hi": "नवम या दशम भाव स्वामी गुरु अधिकार, वाहन और पद-लाभ देता है।",
+          "en": "Access to a vehicle",
+          "hi": "वाहन सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C02-O3",
+          "clause_id": "SU-JU-C02",
+          "domain": "career",
+          "event": "office",
+          "event_keys": [
+            "promotion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of office",
+          "hi": "पद प्राप्ति",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
-      "ambiguities": [],
+      "source_notes": "Jupiter rules the ninth or tenth.",
+      "ambiguities": [
+        "Separate well-placed-from-Sun qualification is undefined. Withhold fortune, charity, religious inclination, worship, teacher devotion and goal attainment."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -192,6 +295,7 @@
             "attribute": "CONJUNCTION",
             "operator": "IN",
             "value": [
+              "SU",
               "MA",
               "SA",
               "RA",
@@ -205,22 +309,97 @@
         {
           "outcome_id": "SU-JU-C03-O1",
           "clause_id": "SU-JU-C03",
-          "domain": "family",
-          "event": "family_distress_displeasure_loss",
+          "domain": "marriage",
+          "event": "spouse_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Spouse may encounter difficulties",
+          "hi": "जीवनसाथी को कठिनाई",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C03-O2",
+          "clause_id": "SU-JU-C03",
+          "domain": "children",
+          "event": "child_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Difficulties for children",
+          "hi": "सन्तान को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C03-O3",
+          "clause_id": "SU-JU-C03",
+          "domain": "health",
+          "event": "discomfort",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical discomfort",
+          "hi": "शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C03-O4",
+          "clause_id": "SU-JU-C03",
+          "domain": "public_status",
+          "event": "official_disfavour",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Official disapproval",
+          "hi": "राजकीय अप्रसन्नता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C03-O5",
+          "clause_id": "SU-JU-C03",
+          "domain": "career",
+          "event": "unrealised_goals",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Goals delayed",
+          "hi": "लक्ष्य प्राप्ति में बाधा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C03-O6",
+          "clause_id": "SU-JU-C03",
+          "domain": "finance",
+          "event": "misconduct_loss",
           "event_keys": [
             "financial_pressure"
           ],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 37-39: Jupiter in 6th or 8th FROM Sun (not 12th!) or associated with malefics warns of family distress, body pains, official displeasure, and wealth loss.",
-          "hi": "सूर्य से ६ या ८ भाव में अथवा पाप-युत गुरु पारिवारिक कष्ट, शारीरिक पीड़ा, राज-असंतोष व धन-हानि दर्शाता है।",
+          "en": "Financial loss linked to misconduct",
+          "hi": "अनुचित कर्म से धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-JU-C03-O7",
+          "clause_id": "SU-JU-C03",
+          "domain": "health",
+          "event": "mental_strain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Emotional strain",
+          "hi": "मानसिक तनाव",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "Verse specifies ONLY 6th and 8th from Sun (not 12th).",
+      "source_notes": "Sixth or eighth from Sun, or natural malefic conjunction.",
       "ambiguities": [],
-      "remedy": null,
+      "remedy": {
+        "en": "Gold or tawny cow donation and personal deity worship.",
+        "hi": "स्वर्ण या कपिला गौ दान और इष्ट पूजा।"
+      },
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
       "status": "IMPLEMENTED_PENDING_SME"

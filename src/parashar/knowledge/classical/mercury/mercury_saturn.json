@@ -1,0 +1,337 @@
+{
+  "meta": {
+    "period_group": "ME_SA",
+    "passage_id": "BPHS-058-ME-SA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 58,
+      "verse_start": 67,
+      "verse_end": 72
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "ME-SA-C01",
+      "parent_passage": "BPHS-058-ME-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 67,
+        "verse_end": 68
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "ME-SA-C01-L1",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "ME-SA-C01-L2",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SA-C01-O1",
+          "clause_id": "ME-SA-C01",
+          "domain": "family",
+          "event": "family_wellbeing",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Well-being in the family",
+          "hi": "परिवार में सुख-शान्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C01-O2",
+          "clause_id": "ME-SA-C01",
+          "domain": "career",
+          "event": "kingdom_position_gain",
+          "event_keys": [
+            "promotion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of a kingdom and gain of position",
+          "hi": "राज्य और पद प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C01-O3",
+          "clause_id": "ME-SA-C01",
+          "domain": "general",
+          "event": "enthusiasm",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Enthusiasm",
+          "hi": "उत्साह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C01-O4",
+          "clause_id": "ME-SA-C01",
+          "domain": "property",
+          "event": "cattle_increase",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increase in cattle wealth",
+          "hi": "पशुधन में वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C01-O5",
+          "clause_id": "ME-SA-C01",
+          "domain": "spiritual_growth",
+          "event": "sacred_shrines",
+          "event_keys": [
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "Visits to sacred shrines",
+          "hi": "तीर्थ यात्रा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Saturn in exaltation, own sign, Kendra, Trikona, or 11th house (v.67-68).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-SA-C02",
+      "parent_passage": "BPHS-058-ME-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 69,
+        "verse_end": 70
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "ME-SA-C02-L1",
+        "planet": "SA",
+        "reference": "ME",
+        "attribute": "RELATIVE_HOUSE",
+        "operator": "IN",
+        "value": [
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SA-C02-O1",
+          "clause_id": "ME-SA-C02",
+          "domain": "legal_disputes",
+          "event": "danger_from_enemies",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from enemies",
+          "hi": "शत्रुओं से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C02-O2",
+          "clause_id": "ME-SA-C02",
+          "domain": "family",
+          "event": "wife_children_distress",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Distress to wife and children",
+          "hi": "जीवनसाथी और सन्तान को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C02-O3",
+          "clause_id": "ME-SA-C02",
+          "domain": "health",
+          "event": "loss_of_thinking_power",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss of thinking power/discernment",
+          "hi": "विवेक और सोचने की शक्ति का ह्रास",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C02-O4",
+          "clause_id": "ME-SA-C02",
+          "domain": "family",
+          "event": "loss_of_kinsmen",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss or separation of kinsmen",
+          "hi": "परिजनों का वियोग/हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C02-O5",
+          "clause_id": "ME-SA-C02",
+          "domain": "business",
+          "event": "loss_in_ventures",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss in ventures",
+          "hi": "उद्यमों में हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C02-O6",
+          "clause_id": "ME-SA-C02",
+          "domain": "health",
+          "event": "mental_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mental agony",
+          "hi": "मानसिक व्यथा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C02-O7",
+          "clause_id": "ME-SA-C02",
+          "domain": "foreign_travel",
+          "event": "foreign_journeys",
+          "event_keys": [
+            "foreign_travel"
+          ],
+          "direction": "CAUTION",
+          "en": "Journeys to foreign lands",
+          "hi": "विदेश यात्रा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-SA-C02-O8",
+          "clause_id": "ME-SA-C02",
+          "domain": "health",
+          "event": "bad_dreams",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Bad dreams",
+          "hi": "दुःस्वप्न",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Saturn in 8th or 12th house counted from Dasha lord Mercury (v.69-70).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-SA-C03",
+      "parent_passage": "BPHS-058-ME-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 71,
+        "verse_end": 72
+      },
+      "period": {
+        "md": "ME",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "ME-SA-C03-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-SA-C03-O1",
+          "clause_id": "ME-SA-C03",
+          "domain": "health",
+          "event": "vulnerability_warning",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Heightened vulnerability / fear of premature distress",
+          "hi": "अकाल संकट का भय व स्वास्थ्य सावधानी",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Saturn as 2nd or 7th lord (v.71-72). OCR prints 'ch6thty' for charity.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Performance of Mrityunjaya Japa and giving a black cow and female buffalo in charity.",
+        "hi": "महामृत्युंजय जप तथा काली गाय व भैंस का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

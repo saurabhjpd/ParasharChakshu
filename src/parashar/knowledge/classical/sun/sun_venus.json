@@ -51,12 +51,16 @@
             "condition_id": "SU-VE-C01-L2",
             "planet": "VE",
             "reference": "LAGNA",
-            "attribute": "DIGNITY",
+            "attribute": "SIGN",
             "operator": "IN",
             "value": [
-              "EXALTED",
-              "OWN",
-              "FRIEND"
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              12
             ]
           },
           {
@@ -67,8 +71,7 @@
             "operator": "IN",
             "value": [
               2,
-              7,
-              12
+              7
             ]
           }
         ]
@@ -79,23 +82,245 @@
           "outcome_id": "SU-VE-C01-O1",
           "clause_id": "SU-VE-C01",
           "domain": "marriage",
-          "event": "marriage_property_jewels_conveyances",
+          "event": "wedding",
           "event_keys": [
-            "marriage_opportunity",
-            "property_acquisition",
-            "vehicle_acquisition",
-            "professional_recognition"
+            "marriage_opportunity"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 65-68: Venus in Kendra, Trikona, exalted, own, own/exalted Navamsha (2/7/12), or friendly sign brings marriage, property, jewels, conveyances, and good reputation.",
-          "hi": "केंद्र, त्रिकोण, उच्च, स्व, मित्र या स्व/उच्च नवांश में शुक्र विवाह, संपत्ति, रत्न, वाहन व सुयश देता है।",
+          "en": "Marriage opportunity",
+          "hi": "विवाह का अवसर",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O2",
+          "clause_id": "SU-VE-C01",
+          "domain": "marriage",
+          "event": "spouse_joy",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness with spouse",
+          "hi": "दाम्पत्य सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O3",
+          "clause_id": "SU-VE-C01",
+          "domain": "property",
+          "event": "estate",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Property acquisition",
+          "hi": "सम्पत्ति प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O4",
+          "clause_id": "SU-VE-C01",
+          "domain": "foreign_travel",
+          "event": "journey",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Travel to other places",
+          "hi": "अन्य स्थानों की यात्रा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O5",
+          "clause_id": "SU-VE-C01",
+          "domain": "spiritual_growth",
+          "event": "scholars",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Meeting religious scholars",
+          "hi": "ब्राह्मणों से मिलन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O6",
+          "clause_id": "SU-VE-C01",
+          "domain": "public_status",
+          "event": "audience",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Meeting a ruler",
+          "hi": "शासक से भेंट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O7",
+          "clause_id": "SU-VE-C01",
+          "domain": "public_status",
+          "event": "authority",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Governing authority",
+          "hi": "शासनाधिकार",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O8",
+          "clause_id": "SU-VE-C01",
+          "domain": "finance",
+          "event": "wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Financial gain",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O9",
+          "clause_id": "SU-VE-C01",
+          "domain": "public_status",
+          "event": "generosity",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Generosity",
+          "hi": "उदारता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O10",
+          "clause_id": "SU-VE-C01",
+          "domain": "public_status",
+          "event": "majesty",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Dignified presence",
+          "hi": "गरिमा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O11",
+          "clause_id": "SU-VE-C01",
+          "domain": "family",
+          "event": "festivities",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Household celebrations",
+          "hi": "घर में शुभ आयोजन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O12",
+          "clause_id": "SU-VE-C01",
+          "domain": "health",
+          "event": "sweets",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Enjoyment of sweets",
+          "hi": "मिष्ठान्न सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O13",
+          "clause_id": "SU-VE-C01",
+          "domain": "finance",
+          "event": "gems",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Pearls and jewels",
+          "hi": "मोती और रत्न",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O14",
+          "clause_id": "SU-VE-C01",
+          "domain": "finance",
+          "event": "garments",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "New garments",
+          "hi": "वस्त्र लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O15",
+          "clause_id": "SU-VE-C01",
+          "domain": "finance",
+          "event": "livestock",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Livestock gains",
+          "hi": "पशुधन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O16",
+          "clause_id": "SU-VE-C01",
+          "domain": "finance",
+          "event": "grain",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Grain stores increase",
+          "hi": "अन्न वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O17",
+          "clause_id": "SU-VE-C01",
+          "domain": "property",
+          "event": "conveyance",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Access to a vehicle",
+          "hi": "वाहन सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O18",
+          "clause_id": "SU-VE-C01",
+          "domain": "health",
+          "event": "energy",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Renewed enthusiasm",
+          "hi": "उत्साह वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C01-O19",
+          "clause_id": "SU-VE-C01",
+          "domain": "public_status",
+          "event": "renown",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Greater renown",
+          "hi": "यश वृद्धि",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
-      "ambiguities": [],
+      "source_notes": "Angle, trine, exalted, own, naturally friendly sign or own division.",
+      "ambiguities": [
+        "Own Varga is represented only by own Navamsha. Other divisions unspecified.",
+        "Virgo belongs to Mercury but also debilitates Venus. No automatic cancellation inferred."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -110,7 +335,7 @@
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
         "verse_start": 69,
-        "verse_end": 71
+        "verse_end": 73
       },
       "period": {
         "md": "SU",
@@ -136,21 +361,57 @@
         {
           "outcome_id": "SU-VE-C02-O1",
           "clause_id": "SU-VE-C02",
-          "domain": "career",
-          "event": "moderate_start_good_mid_loss_end",
-          "event_keys": [
-            "career_setbacks"
-          ],
+          "domain": "public_status",
+          "event": "official_disfavour",
+          "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 69-71: Venus in 6/8/12 FROM Sun brings official displeasure, mental agony, and family distress; moderate start, good middle, loss of position/disrepute at end.",
-          "hi": "सूर्य से ६/८/१२ भाव में शुक्र राज-असंतोष, मानसिक चिंता व पारिवारिक कष्ट; मध्य भाग शुभ, अंत में पद-हानि।",
+          "en": "Official disapproval",
+          "hi": "राजकीय अप्रसन्नता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C02-O2",
+          "clause_id": "SU-VE-C02",
+          "domain": "health",
+          "event": "mental_strain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Emotional strain",
+          "hi": "मानसिक तनाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C02-O3",
+          "clause_id": "SU-VE-C02",
+          "domain": "marriage",
+          "event": "spouse_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Spouse may encounter difficulties",
+          "hi": "जीवनसाथी को कठिनाई",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C02-O4",
+          "clause_id": "SU-VE-C02",
+          "domain": "children",
+          "event": "child_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Difficulties for children",
+          "hi": "सन्तान को कष्ट",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
-      "timing_notes": "Moderate start; good middle; adverse end.",
-      "source_notes": "",
-      "ambiguities": [],
+      "timing_notes": "",
+      "source_notes": "Sixth, eighth or twelfth from Sun.",
+      "ambiguities": [
+        "Only twelfth is physically reachable."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -164,7 +425,7 @@
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
-        "verse_start": 71,
+        "verse_start": 69,
         "verse_end": 73
       },
       "period": {
@@ -175,14 +436,27 @@
       "scope": "MD_AD",
       "unconditional": false,
       "conditions": {
-        "condition_id": "SU-VE-C03-L1",
-        "planet": "VE",
-        "reference": "LAGNA",
-        "attribute": "OWNS_HOUSE",
-        "operator": "IN",
-        "value": [
-          2,
-          7
+        "all": [
+          {
+            "condition_id": "SU-VE-C03-L1",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "OWNS_HOUSE",
+            "operator": "IN",
+            "value": [
+              2
+            ]
+          },
+          {
+            "condition_id": "SU-VE-C03-L2",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "OWNS_HOUSE",
+            "operator": "IN",
+            "value": [
+              7
+            ]
+          }
         ]
       },
       "exceptions": [],
@@ -191,24 +465,292 @@
           "outcome_id": "SU-VE-C03-O1",
           "clause_id": "SU-VE-C03",
           "domain": "health",
-          "event": "maraka_lordship_caution",
+          "event": "discomfort",
           "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 71-73: Venus owning 2nd or 7th cautions of body pains/diseases; remedy is Mrityunjaya/Rudra Japa.",
-          "hi": "द्वितीय/सप्तम भाव स्वामी शुक्र होने पर शारीरिक कष्ट व रोग सावधानी; उपाय: मृत्युंजय व रुद्र जप।",
+          "en": "Physical discomfort",
+          "hi": "शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C03-O2",
+          "clause_id": "SU-VE-C03",
+          "domain": "health",
+          "event": "illness",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Health concerns",
+          "hi": "स्वास्थ्य चिन्ता",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Joint second and seventh lordship.",
       "ambiguities": [
-        "v. 72 also notes association with 6th/8th lord (awaits dynamic house-lord ID conjunction predicate)."
+        "Parenthetical 'and second' treated cumulatively pending review."
       ],
-      "remedy": {
-        "en": "Mrityunjaya Japa, Rudra Japa, and traditional charity.",
-        "hi": "मृत्युंजय जप, रुद्र जप एवं दान।"
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-VE-C04",
+      "parent_passage": "BPHS-052-SU-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 69,
+        "verse_end": 73
       },
+      "period": {
+        "md": "SU",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SU-VE-C04-L1",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 6
+          },
+          {
+            "condition_id": "SU-VE-C04-L2",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-VE-C04-O1",
+          "clause_id": "SU-VE-C04",
+          "domain": "longevity_risk",
+          "event": "longevity_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditional longevity caution, without a specific forecast",
+          "hi": "आयु सम्बन्धी पारम्परिक सावधानी, निश्चित भविष्यवाणी नहीं",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Conjunction with sixth or eighth lord.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Mrityunjaya and Rudra recitation, tawny cow or buffalo donation.",
+        "hi": "मृत्युंजय और रुद्र जप, कपिला गौ या भैंस दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-VE-C05",
+      "parent_passage": "BPHS-052-SU-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 69,
+        "verse_end": 73
+      },
+      "period": {
+        "md": "SU",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-VE-C05-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "AD_PHASE",
+        "operator": "IS",
+        "value": "START"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-VE-C05-O1",
+          "clause_id": "SU-VE-C05",
+          "domain": "general",
+          "event": "moderate",
+          "event_keys": [],
+          "direction": "NEUTRAL",
+          "en": "Moderate results",
+          "hi": "मध्यम फल",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "START",
+      "source_notes": "Venus period sequence.",
+      "ambiguities": [
+        "Equal AD thirds are an engineering convention. Exact boundaries are unspecified."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-VE-C06",
+      "parent_passage": "BPHS-052-SU-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 69,
+        "verse_end": 73
+      },
+      "period": {
+        "md": "SU",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-VE-C06-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "AD_PHASE",
+        "operator": "IS",
+        "value": "MIDDLE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-VE-C06-O1",
+          "clause_id": "SU-VE-C06",
+          "domain": "general",
+          "event": "relief",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "A more favourable interval",
+          "hi": "अनुकूल समय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "MIDDLE",
+      "source_notes": "Venus period sequence.",
+      "ambiguities": [
+        "Equal AD thirds are an engineering convention. Exact boundaries are unspecified."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-VE-C07",
+      "parent_passage": "BPHS-052-SU-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 69,
+        "verse_end": 73
+      },
+      "period": {
+        "md": "SU",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-VE-C07-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "AD_PHASE",
+        "operator": "IS",
+        "value": "END"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-VE-C07-O1",
+          "clause_id": "SU-VE-C07",
+          "domain": "public_status",
+          "event": "disrepute",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Reputation concerns",
+          "hi": "अपयश",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C07-O2",
+          "clause_id": "SU-VE-C07",
+          "domain": "career",
+          "event": "position_loss",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of position",
+          "hi": "पद हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C07-O3",
+          "clause_id": "SU-VE-C07",
+          "domain": "family",
+          "event": "kin_conflict",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Conflict with relatives",
+          "hi": "परिजनों से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-VE-C07-O4",
+          "clause_id": "SU-VE-C07",
+          "domain": "property",
+          "event": "comforts",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Diminished comforts",
+          "hi": "सुख सुविधाओं में कमी",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "END",
+      "source_notes": "Venus period sequence.",
+      "ambiguities": [
+        "Equal AD thirds are an engineering convention. Exact boundaries are unspecified."
+      ],
+      "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
       "status": "IMPLEMENTED_PENDING_SME"

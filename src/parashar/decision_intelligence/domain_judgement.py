@@ -14,7 +14,6 @@ from parashar.contracts.panchang import SIGN_LORD
 from parashar.decision_intelligence.dasha_phala import (
     active_lord_profiles,
     judgement_planets,
-    match_passages,
 )
 from parashar.decision_intelligence.matrix import build_predictive_matrix
 
@@ -214,8 +213,14 @@ def evaluate_15_domains(
     mat = matrix or build_predictive_matrix(k, pred, include_bphs_waves=True)
     md, ad, pd = mat["active_period"]["md"], mat["active_period"]["ad"], mat["active_period"]["pd"]
     planets = judgement_planets(k, pred)
-    dasha_match = match_passages(md, ad, planets, pd=pd)
     matched_rows = [r for r in mat["rows"] if r["status"] == "MATCH"]
+    directions = {
+        r["direction"]
+        for r in matched_rows
+        if (str(r.get("clause_id", "")).startswith(f"{md}-") or r["group"] == "dasha_phala_md_ad")
+        and r["direction"] in ("SUPPORT", "CAUTION")
+    }
+    balance = "MIXED" if len(directions) > 1 else next(iter(directions), "INSUFFICIENT")
     unknown_rows = [r for r in mat["rows"] if r["status"] == "UNKNOWN"]
     remedy = _REMEDIES_BY_GRAHA.get(ad, _REMEDIES_BY_GRAHA["SA"])
 
@@ -400,7 +405,7 @@ def evaluate_15_domains(
 
     return {
         "active_period": {"md": md, "ad": ad, "pd": pd},
-        "dasha_balance": dasha_match["balance"],
+        "dasha_balance": balance,
         "dasha_lords": dasha_lords,
         "domain_count": len(domains),
         "domains": domains,

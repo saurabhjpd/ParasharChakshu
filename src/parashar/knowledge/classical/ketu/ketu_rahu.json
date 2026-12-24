@@ -1,0 +1,287 @@
+{
+  "meta": {
+    "period_group": "KE_RA",
+    "passage_id": "BPHS-059-KE-RA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 59,
+      "verse_start": 45,
+      "verse_end": 50
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "KE-RA-C01",
+      "parent_passage": "BPHS-059-KE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 45,
+        "verse_end": 47
+      },
+      "period": {
+        "md": "KE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "KE-RA-C01-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "IN",
+            "value": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "KE-RA-C01-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-RA-C01-O1",
+          "clause_id": "KE-RA-C01",
+          "domain": "finance",
+          "event": "wealth_and_grains",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Increase of wealth and grains.",
+          "hi": "धन और अन्न की वृद्धि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-RA-C01-O2",
+          "clause_id": "KE-RA-C01",
+          "domain": "property",
+          "event": "foreign_patron_gains",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth, cattle, lands, and village from a foreign (Yavan) king.",
+          "hi": "विदेशी (यवन) राजा से धन, पशु, भूमि और ग्राम की प्राप्ति।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-RA-C01-O3",
+          "clause_id": "KE-RA-C01",
+          "domain": "general",
+          "event": "commencement_trouble",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Some trouble at the commencement of the period before improvement later.",
+          "hi": "आरम्भ में कुछ कष्ट, पर बाद में सब शुभ।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Ch. 59 v. 47: Some trouble at the commencement of the Antardasha, but all will be well later.",
+      "source_notes": "Ch. 59 v. 45-47: Rahu in exaltation (2), own (11 / alt. 6), Moolatrikona (3), friend's Rasi (7, 10, 3, 6), or in Kendra, Trikona, 11th, 3rd, or 2nd.",
+      "ambiguities": [
+        "Ch. 47 v. 34-35 does not enumerate Rahu's friendly signs; Venus/Saturn/Mercury signs (2, 3, 6, 7, 10, 11) follow the standard convention.",
+        "Own sign Virgo (6) vs Aquarius (11) differs across sages (Ch. 47 v. 35)."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-RA-C02",
+      "parent_passage": "BPHS-059-KE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 48,
+        "verse_end": 49
+      },
+      "period": {
+        "md": "KE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "KE-RA-C02-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "KE-RA-C02-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-RA-C02-O1",
+          "clause_id": "KE-RA-C02",
+          "domain": "health",
+          "event": "urinary_fever_weakness_diabetes",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Frequent urination, weakness, cold and intermittent fever, diabetes, and stomach pain.",
+          "hi": "बार-बार मूत्र, शारीरिक दुर्बलता, शीत व सन्तत ज्वर, मधुमेह और उदर पीड़ा।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-RA-C02-O2",
+          "clause_id": "KE-RA-C02",
+          "domain": "property",
+          "event": "danger_from_thieves",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from thieves.",
+          "hi": "चोरों से भय।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-RA-C02-O3",
+          "clause_id": "KE-RA-C02",
+          "domain": "public_status",
+          "event": "opprobrium",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Opprobrium and loss of reputation.",
+          "hi": "निन्दा और अपयश।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-RA-C02-O4",
+          "clause_id": "KE-RA-C02",
+          "domain": "relationships",
+          "event": "quarrels",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels.",
+          "hi": "कलह और विवाद।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 48-49: Rahu associated with a malefic in 8th or 12th.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-RA-C03",
+      "parent_passage": "BPHS-059-KE-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 49,
+        "verse_end": 50
+      },
+      "period": {
+        "md": "KE",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "KE-RA-C03-L1",
+        "planet": "RA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-RA-C03-O1",
+          "clause_id": "KE-RA-C03",
+          "domain": "health",
+          "event": "distress_and_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress and danger.",
+          "hi": "कष्ट और भय।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 49-50: Rahu placed in the 2nd or 7th house.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Recitation of Durga Saptashati Path.",
+        "hi": "दुर्गा सप्तशती पाठ।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

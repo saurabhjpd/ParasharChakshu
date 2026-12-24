@@ -198,7 +198,11 @@ def run_all_100_plus_scenarios() -> int:
 
     # Matrix sanity check
     mat = build_predictive_matrix(k, pred, include_bphs_waves=True)
-    assert mat["summary"]["total_evaluated"] == 875
+    # Each reconstructed clause can yield multiple atomic rows.
+    assert mat["summary"]["total_evaluated"] == len(mat["rows"])
+    assert sum(r["group"] == "bphs_waves" for r in mat["rows"]) == 819
+    assert any(r["group"] == "bphs_clause_v7" for r in mat["rows"])
+    assert not any(r["rule_id"].startswith("DRV-") for r in mat["rows"])
     count += 1
 
     assert count >= 100

@@ -64,23 +64,48 @@
         {
           "outcome_id": "SU-MD-C01-O1",
           "clause_id": "SU-MD-C01",
-          "domain": "career",
-          "event": "wealth_honors_authority",
+          "domain": "finance",
+          "event": "gain",
           "event_keys": [
-            "financial_gain",
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Wealth gain",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C01-O2",
+          "clause_id": "SU-MD-C01",
+          "domain": "family",
+          "event": "comfort",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Domestic happiness",
+          "hi": "गृह सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C01-O3",
+          "clause_id": "SU-MD-C01",
+          "domain": "public_status",
+          "event": "honour",
+          "event_keys": [
             "professional_recognition"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 47 v. 7-11: Sun exalted, own sign, Kendra, or 11th grants wealth, felicity, government honors, and high administrative position.",
-          "hi": "उच्च, स्वराशि, केंद्र या ११ भाव स्थित सूर्य धन, सुख, राज-सम्मान व उच्च पद प्रदान करता है।",
+          "en": "Official honours",
+          "hi": "राजकीय सम्मान",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "v. 8-10 specific house-lord conjunctions (9th/10th, 5th, 2nd, 4th) and varga strength noted in ambiguities.",
+      "source_notes": "Own or exalted sign, angle or eleventh.",
       "ambiguities": [
-        "Sub-clauses requiring conjunction with dynamic 2nd/4th/5th/9th/10th lord IDs await house-lord conjunction predicate."
+        "Scope of Varga strength and ninth/tenth lord association uncertain. High office, clothing and crops pending clarification of strong and favourable Sun."
       ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -112,7 +137,7 @@
             "planet": "SU",
             "reference": "LAGNA",
             "attribute": "DIGNITY",
-            "operator": "EQ",
+            "operator": "IS",
             "value": "DEBILITATED"
           },
           {
@@ -151,6 +176,33 @@
               "RA",
               "KE"
             ]
+          },
+          {
+            "condition_id": "SU-MD-C02-L5",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 6
+          },
+          {
+            "condition_id": "SU-MD-C02-L6",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 8
+          },
+          {
+            "condition_id": "SU-MD-C02-L7",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 12
           }
         ]
       },
@@ -159,24 +211,463 @@
         {
           "outcome_id": "SU-MD-C02-O1",
           "clause_id": "SU-MD-C02",
-          "domain": "career",
-          "event": "anxiety_loss_official_punishment",
+          "domain": "health",
+          "event": "worry",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mental strain",
+          "hi": "मानसिक तनाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O2",
+          "clause_id": "SU-MD-C02",
+          "domain": "finance",
+          "event": "loss",
           "event_keys": [
-            "financial_pressure",
-            "career_setbacks"
+            "financial_pressure"
           ],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 47 v. 12-15: Debilitated Sun, weak Sun in 6/8/12, or malefic-associated Sun cautions of anxiety, wealth loss, official displeasure, defamation, and distress to father/kinsmen.",
-          "hi": "नीच सूर्य, ६/८/१२ में बलहीन सूर्य या पाप-युत सूर्य चिंता, धन-हानि, राज-कोप, अपयश व पिता/परिजनों को कष्ट दर्शाता है।",
+          "en": "Wealth loss",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O3",
+          "clause_id": "SU-MD-C02",
+          "domain": "legal_disputes",
+          "event": "penalty",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Official penalty",
+          "hi": "राजकीय दण्ड",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O4",
+          "clause_id": "SU-MD-C02",
+          "domain": "public_status",
+          "event": "reputation",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Reputation under pressure",
+          "hi": "अपयश",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O5",
+          "clause_id": "SU-MD-C02",
+          "domain": "family",
+          "event": "kin",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Opposition from relatives",
+          "hi": "परिजनों का विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O6",
+          "clause_id": "SU-MD-C02",
+          "domain": "family",
+          "event": "father",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for father",
+          "hi": "पिता की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O7",
+          "clause_id": "SU-MD-C02",
+          "domain": "family",
+          "event": "domestic",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Trouble at home",
+          "hi": "घरेलू बाधाएँ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O8",
+          "clause_id": "SU-MD-C02",
+          "domain": "family",
+          "event": "uncles",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for uncles",
+          "hi": "चाचा और मामा की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C02-O9",
+          "clause_id": "SU-MD-C02",
+          "domain": "relationships",
+          "event": "disputes",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Disputes with others",
+          "hi": "आपसी विवाद",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Weakness qualifies difficult houses. Lord association uses conjunction.",
       "ambiguities": [
-        "v. 14 notes intermittent relief when aspected by benefics; v. 15 notes consistent caution when aspected by malefics."
+        "Home outcome printed as (in)auspicious. Adverse reading provisional."
       ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MD-C03",
+      "parent_passage": "BPHS-047-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 7,
+        "verse_end": 11
+      },
+      "period": {
+        "md": "SU",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-MD-C03-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCT_HOUSE_LORD",
+        "operator": "IS",
+        "value": true,
+        "house": 5
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MD-C03-O1",
+          "clause_id": "SU-MD-C03",
+          "domain": "children",
+          "event": "children",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Childbirth",
+          "hi": "सन्तान प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Fifth-lord conjunction.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MD-C04",
+      "parent_passage": "BPHS-047-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 7,
+        "verse_end": 11
+      },
+      "period": {
+        "md": "SU",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-MD-C04-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCT_HOUSE_LORD",
+        "operator": "IS",
+        "value": true,
+        "house": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MD-C04-O1",
+          "clause_id": "SU-MD-C04",
+          "domain": "property",
+          "event": "animals",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Livestock gain",
+          "hi": "पशुधन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MD-C04-O2",
+          "clause_id": "SU-MD-C04",
+          "domain": "finance",
+          "event": "gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Wealth gain",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Second-lord conjunction. Elephants represented as livestock.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MD-C05",
+      "parent_passage": "BPHS-047-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 7,
+        "verse_end": 11
+      },
+      "period": {
+        "md": "SU",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-MD-C05-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCT_HOUSE_LORD",
+        "operator": "IS",
+        "value": true,
+        "house": 4
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MD-C05-O1",
+          "clause_id": "SU-MD-C05",
+          "domain": "property",
+          "event": "vehicles",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Vehicle comforts",
+          "hi": "वाहन सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Fourth-lord conjunction.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MD-C06",
+      "parent_passage": "BPHS-047-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 12,
+        "verse_end": 15
+      },
+      "period": {
+        "md": "SU",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "SU-MD-C06-L1",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IS",
+                "value": "DEBILITATED"
+              },
+              {
+                "all": [
+                  {
+                    "condition_id": "SU-MD-C06-L2",
+                    "planet": "SU",
+                    "reference": "LAGNA",
+                    "attribute": "HOUSE",
+                    "operator": "IN",
+                    "value": [
+                      6,
+                      8,
+                      12
+                    ]
+                  },
+                  {
+                    "condition_id": "SU-MD-C06-L3",
+                    "planet": "SU",
+                    "reference": "LAGNA",
+                    "attribute": "STRENGTH",
+                    "operator": "IS",
+                    "value": "WEAK"
+                  }
+                ]
+              },
+              {
+                "condition_id": "SU-MD-C06-L4",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "MA",
+                  "SA",
+                  "RA",
+                  "KE"
+                ]
+              },
+              {
+                "condition_id": "SU-MD-C06-L5",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 6
+              },
+              {
+                "condition_id": "SU-MD-C06-L6",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 8
+              },
+              {
+                "condition_id": "SU-MD-C06-L7",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 12
+              }
+            ]
+          },
+          {
+            "condition_id": "SU-MD-C06-L8",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MD-C06-O1",
+          "clause_id": "SU-MD-C06",
+          "domain": "general",
+          "event": "relief",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Occasional relief",
+          "hi": "कभी-कभी राहत",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Relief requires afflicted Sun. Retain adverse evidence.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MD-C07",
+      "parent_passage": "BPHS-047-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 12,
+        "verse_end": 15
+      },
+      "period": {
+        "md": "SU",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-MD-C07-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "ASPECTED_BY_MALEFIC",
+        "operator": "IS",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MD-C07-O1",
+          "clause_id": "SU-MD-C07",
+          "domain": "general",
+          "event": "setbacks",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Unfavourable circumstances",
+          "hi": "प्रतिकूल परिस्थिति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Malefic aspect indicates adverse results.",
+      "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,

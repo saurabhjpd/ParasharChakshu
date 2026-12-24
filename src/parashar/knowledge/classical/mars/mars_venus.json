@@ -1,0 +1,533 @@
+{
+  "meta": {
+    "period_group": "MA_VE",
+    "passage_id": "BPHS-054-MA-VE",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 54,
+      "verse_start": 55,
+      "verse_end": 63
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "MA-VE-C01",
+      "parent_passage": "BPHS-054-MA-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "period": {
+        "md": "MA",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-VE-C01-L1",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "condition_id": "MA-VE-C01-L2",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "MA-VE-C01-L3",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "OWNS_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              5,
+              9
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-VE-C01-O1",
+          "clause_id": "MA-VE-C01",
+          "domain": "career",
+          "event": "kingdom_gain",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Acquisition of a kingdom",
+          "hi": "राज्य प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C01-O2",
+          "clause_id": "MA-VE-C01",
+          "domain": "general",
+          "event": "luxury_comforts",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Great enjoyment and comfort of luxuries",
+          "hi": "महान भोग एवं विलास सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C01-O3",
+          "clause_id": "MA-VE-C01",
+          "domain": "property",
+          "event": "elephants_horses_clothes",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of elephants, horses, clothes etc.",
+          "hi": "हाथी, घोड़े एवं वस्त्र लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Venus in Kendra to Lagna, exalted or own Rashi, or lord of 1st, 5th or 9th.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-VE-C02",
+      "parent_passage": "BPHS-054-MA-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 56,
+        "verse_end": 56
+      },
+      "period": {
+        "md": "MA",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-VE-C02-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCT_HOUSE_LORD",
+        "operator": "IS",
+        "value": true,
+        "house": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-VE-C02-O1",
+          "clause_id": "MA-VE-C02",
+          "domain": "marriage",
+          "event": "spouse_children_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness to wife and children",
+          "hi": "पत्नी और सन्तान को सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C02-O2",
+          "clause_id": "MA-VE-C02",
+          "domain": "public_status",
+          "event": "opulence_glory",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Opulence and glory",
+          "hi": "ऐश्वर्य एवं गौरव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C02-O3",
+          "clause_id": "MA-VE-C02",
+          "domain": "general",
+          "event": "increased_fortune",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increased good fortune",
+          "hi": "भाग्योदय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Venus related to Lagna's Lord.",
+      "ambiguities": [
+        "'Related to' is operationalized as conjunction; broader Parashari sambandha also includes mutual aspect and sign exchange."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-VE-C03",
+      "parent_passage": "BPHS-054-MA-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 57,
+        "verse_end": 59
+      },
+      "period": {
+        "md": "MA",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-VE-C03-L1",
+        "planet": "VE",
+        "reference": "MA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          5,
+          9,
+          11,
+          2
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-VE-C03-O1",
+          "clause_id": "MA-VE-C03",
+          "domain": "property",
+          "event": "property_house_land_villages",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of property, house, land and villages by sovereign's beneficence",
+          "hi": "राजकृपा से सम्पत्ति, गृह, भूमि एवं ग्राम लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C03-O2",
+          "clause_id": "MA-VE-C03",
+          "domain": "children",
+          "event": "son_birth_celebrations",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Celebrations on the birth of a son",
+          "hi": "पुत्र जन्म उत्सव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C03-O3",
+          "clause_id": "MA-VE-C03",
+          "domain": "finance",
+          "event": "employer_wealth",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth from employer",
+          "hi": "नियोक्ता / स्वामी से धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C03-O4",
+          "clause_id": "MA-VE-C03",
+          "domain": "general",
+          "event": "arts_holy_bath",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Functions of songs and dances and bathing in holy water (last part of Dasha)",
+          "hi": "अन्तिम भाग में नृत्य-गीत उत्सव एवं पवित्र स्नान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "In the last part of the Antardasha there will be functions of songs and dances and bathing in holy water.",
+      "source_notes": "Venus in 5th, 9th, 11th or 2nd from Mars (Dasha Lord).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-VE-C04",
+      "parent_passage": "BPHS-054-MA-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 60,
+        "verse_end": 60
+      },
+      "period": {
+        "md": "MA",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-VE-C04-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCT_HOUSE_LORD",
+        "operator": "IS",
+        "value": true,
+        "house": 10
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-VE-C04-O1",
+          "clause_id": "MA-VE-C04",
+          "domain": "spiritual_growth",
+          "event": "charitable_works",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Construction of wells/reservoirs and performance of religious, charitable and pious deeds",
+          "hi": "कुआँ-जलाशय निर्माण एवं धर्म-दान कार्य",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Venus connected with or related to the Lord of 10th house.",
+      "ambiguities": [
+        "'Connected with or related to' is operationalized as conjunction with the 10th lord."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-VE-C05",
+      "parent_passage": "BPHS-054-MA-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 61,
+        "verse_end": 62
+      },
+      "period": {
+        "md": "MA",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-VE-C05-L1",
+            "planet": "VE",
+            "reference": "MA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "MA-VE-C05-L2",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-VE-C05-O1",
+          "clause_id": "MA-VE-C05",
+          "domain": "health",
+          "event": "sorrows_physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Sorrows and physical distress",
+          "hi": "दुख एवं शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C05-O2",
+          "clause_id": "MA-VE-C05",
+          "domain": "finance",
+          "event": "wealth_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C05-O3",
+          "clause_id": "MA-VE-C05",
+          "domain": "legal_disputes",
+          "event": "thieves_king_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from thieves and the king",
+          "hi": "चोर और राज भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C05-O4",
+          "clause_id": "MA-VE-C05",
+          "domain": "family",
+          "event": "family_dissensions",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Dissensions in the family",
+          "hi": "पारिवारिक कलह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C05-O5",
+          "clause_id": "MA-VE-C05",
+          "domain": "marriage",
+          "event": "spouse_children_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to wife and children",
+          "hi": "पत्नी और सन्तान को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-VE-C05-O6",
+          "clause_id": "MA-VE-C05",
+          "domain": "property",
+          "event": "cattle_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Destruction of cattle",
+          "hi": "पशुधन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Venus in 6th, 8th or 12th from Mars, or associated with malefics.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-VE-C06",
+      "parent_passage": "BPHS-054-MA-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 63,
+        "verse_end": 63
+      },
+      "period": {
+        "md": "MA",
+        "ad": "VE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-VE-C06-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-VE-C06-O1",
+          "clause_id": "MA-VE-C06",
+          "domain": "health",
+          "event": "body_pains",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Pains in the body",
+          "hi": "शारीरिक पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Venus as Lord of 2nd or 7th house.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Give a cow or female buffalo in charity for regaining good health.",
+        "hi": "उत्तम स्वास्थ्य प्राप्ति हेतु गाय अथवा भैंस का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

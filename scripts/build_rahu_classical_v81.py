@@ -1143,6 +1143,30 @@ def build_all() -> dict[str, dict[str, Any]]:
                 source_notes="v. 62-63 (association with 1st/2nd/10th lord) awaits dynamic house-lord ID conjunction predicate.",
             ),
             _clause(
+                clause_id="RA-SU-C05",parent_passage="BPHS-055-RA-SU",
+                chapter=55,verse_start=62,verse_end=63,md="RA",ad="SU",
+                conditions={"any":[
+                   {**_leaf(f"RA-SU-C05-H{h}-{attr}","SU",attr,"IS",True),"house":h}
+                   for h in (1,2,10)
+                   for attr in ("CONJUNCT_HOUSE_LORD","ASPECTED_BY_HOUSE_LORD")
+                ]},
+                outcomes=[
+                    _out(f"RA-SU-C05-O{i}","RA-SU-C05",domain,event,"SUPPORT",en,hi,keys)
+                    for i,(domain,event,en,hi,keys) in enumerate((
+                        ("public_status","reputation","Good reputation","सुयश",[]),
+                        ("public_status","official_support","Government support","राजकीय सहयोग",[]),
+                        ("foreign_travel","foreign_journey","Foreign travel","विदेश यात्रा",["foreign_travel"]),
+                        ("career","authority","Public authority","शासनाधिकार",[]),
+                        ("property","animals","Acquisition of elephants and horses","हाथी और घोड़ों की प्राप्ति",[]),
+                        ("property","clothes","New garments","वस्त्र लाभ",[]),
+                        ("property","ornaments","Ornaments","आभूषण लाभ",[]),
+                        ("general","ambitions","Fulfilment of ambitions","अभीष्ट सिद्धि",[]),
+                        ("children","child_happiness","Happiness for children","सन्तान का सुख",[]),
+                    ),1)
+                ],
+                source_notes="Sun joins or receives a full aspect from the first, second or tenth lord.",
+            ),
+            _clause(
                 clause_id="RA-SU-C02",
                 parent_passage="BPHS-055-RA-SU",
                 chapter=55,

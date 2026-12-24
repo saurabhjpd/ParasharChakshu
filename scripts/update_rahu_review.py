@@ -22,13 +22,13 @@ def refresh():
             start, end = source["verse_start"], source["verse_end"]
             for v in range(start, end + 1):
                 verses.setdefault((source["chapter"], v), []).append(c)
-            if not cid.startswith("RA-KE-"):
+            if not cid.startswith("RA-KE-") and cid != "RA-SU-C05":
                 continue
             row = rows.get(cid, sheet.max_row + 1)
             values = [
                 str(source["chapter"]),
                 str(start) if start == end else f"{start}-{end}",
-                "RA-KE",
+                cid[:5],
                 cid,
                 c["source_notes"],
                 "LAGNA" if not c["unconditional"] else "Period",
@@ -58,6 +58,9 @@ def refresh():
         if issues:
             state.value = "PARTIALLY_IMPLEMENTED"
             note.value = " ".join(issues)
+        elif "RA-SU-C05" in ids.value:
+            state.value = "IMPLEMENTED"
+            note.value = "Lord conjunction or aspect. Expert review pending."
         elif "RA-KE-" in ids.value:
             note.value = (
                 "Includes eighth-lord conjunction in combined verses 40–41. Expert review pending."
@@ -72,6 +75,20 @@ def refresh():
                 "SIGN_LORD",
                 "lagna_sign, sign",
                 "house, lagna_sign, sign",
+                "YES",
+                "YES",
+                "UNKNOWN",
+                "test_rahu_classical_v81.py",
+            ]
+        )
+    if "ASPECTED_BY_HOUSE_LORD" not in {r[0] for r in wiring.active.values}:
+        wiring.active.append(
+            [
+                "ASPECTED_BY_HOUSE_LORD",
+                "Full aspect by lord",
+                "SIGN_LORD, _parashari_full_aspect",
+                "lagna_sign, sign",
+                "house, sign",
                 "YES",
                 "YES",
                 "UNKNOWN",

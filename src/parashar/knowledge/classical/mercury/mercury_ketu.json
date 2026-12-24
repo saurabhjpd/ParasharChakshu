@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "period_group": "ME_KE",
+    "passage_id": "BPHS-058-ME-KE",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 58,
+      "verse_start": 6,
+      "verse_end": 12
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "ME-KE-C01",
+      "parent_passage": "BPHS-058-ME-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 6,
+        "verse_end": 8
+      },
+      "period": {
+        "md": "ME",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "all": [
+              {
+                "condition_id": "ME-KE-C01-L1",
+                "planet": "KE",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              },
+              {
+                "condition_id": "ME-KE-C01-L2",
+                "planet": "KE",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "JU",
+                  "VE",
+                  "MO",
+                  "ME"
+                ]
+              }
+            ]
+          },
+          {
+            "condition_id": "ME-KE-C01-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 1
+          },
+          {
+            "condition_id": "ME-KE-C01-L4",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-KE-C01-O1",
+          "clause_id": "ME-KE-C01",
+          "domain": "health",
+          "event": "physical_fitness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Physical fitness",
+          "hi": "शारीरिक स्वस्थता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O2",
+          "clause_id": "ME-KE-C01",
+          "domain": "finance",
+          "event": "little_wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Little gain of wealth",
+          "hi": "थोड़ा धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O3",
+          "clause_id": "ME-KE-C01",
+          "domain": "family",
+          "event": "kinsmen_affection",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Affectionate relations with kinsmen",
+          "hi": "परिजनों से स्नेहपूर्ण सम्बन्ध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O4",
+          "clause_id": "ME-KE-C01",
+          "domain": "property",
+          "event": "cattle_increase",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increase in cattle wealth",
+          "hi": "पशुधन में वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O5",
+          "clause_id": "ME-KE-C01",
+          "domain": "business",
+          "event": "industrial_income",
+          "event_keys": [
+            "business_expansion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Income from industries",
+          "hi": "उद्योगों से आय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O6",
+          "clause_id": "ME-KE-C01",
+          "domain": "education",
+          "event": "educational_success",
+          "event_keys": [
+            "higher_education"
+          ],
+          "direction": "SUPPORT",
+          "en": "Success in the educational sphere",
+          "hi": "शिक्षा के क्षेत्र में सफलता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O7",
+          "clause_id": "ME-KE-C01",
+          "domain": "public_status",
+          "event": "name_fame_honors",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of name, fame, and honors",
+          "hi": "यश, प्रसिद्धि और सम्मान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O8",
+          "clause_id": "ME-KE-C01",
+          "domain": "public_status",
+          "event": "royal_audience",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Audience with the king and joining a banquet",
+          "hi": "राजा से भेंट और राजकीय भोज",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C01-O9",
+          "clause_id": "ME-KE-C01",
+          "domain": "property",
+          "event": "clothing_comforts",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Comforts of clothes",
+          "hi": "वस्त्र सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu with benefics in Kendra/Trikona, or conjunct Lagna lord or Yogakaraka (v.6-8).",
+      "ambiguities": [
+        "'associated with benefics' encoded as whole-sign conjunction with natural benefics (JU, VE, MO, ME)."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-KE-C02",
+      "parent_passage": "BPHS-058-ME-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 6,
+        "verse_end": 8
+      },
+      "period": {
+        "md": "ME",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "ME-KE-C02-L1",
+        "planet": "KE",
+        "reference": "ME",
+        "attribute": "RELATIVE_HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          4,
+          7,
+          10,
+          11
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-KE-C02-O1",
+          "clause_id": "ME-KE-C02",
+          "domain": "health",
+          "event": "physical_fitness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Physical fitness",
+          "hi": "शारीरिक स्वस्थता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O2",
+          "clause_id": "ME-KE-C02",
+          "domain": "finance",
+          "event": "little_wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Little gain of wealth",
+          "hi": "थोड़ा धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O3",
+          "clause_id": "ME-KE-C02",
+          "domain": "family",
+          "event": "kinsmen_affection",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Affectionate relations with kinsmen",
+          "hi": "परिजनों से स्नेहपूर्ण सम्बन्ध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O4",
+          "clause_id": "ME-KE-C02",
+          "domain": "property",
+          "event": "cattle_increase",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increase in cattle wealth",
+          "hi": "पशुधन में वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O5",
+          "clause_id": "ME-KE-C02",
+          "domain": "business",
+          "event": "industrial_income",
+          "event_keys": [
+            "business_expansion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Income from industries",
+          "hi": "उद्योगों से आय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O6",
+          "clause_id": "ME-KE-C02",
+          "domain": "education",
+          "event": "educational_success",
+          "event_keys": [
+            "higher_education"
+          ],
+          "direction": "SUPPORT",
+          "en": "Success in the educational sphere",
+          "hi": "शिक्षा के क्षेत्र में सफलता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O7",
+          "clause_id": "ME-KE-C02",
+          "domain": "public_status",
+          "event": "name_fame_honors",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of name, fame, and honors",
+          "hi": "यश, प्रसिद्धि और सम्मान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O8",
+          "clause_id": "ME-KE-C02",
+          "domain": "public_status",
+          "event": "royal_audience",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Audience with the king and joining a banquet",
+          "hi": "राजा से भेंट और राजकीय भोज",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C02-O9",
+          "clause_id": "ME-KE-C02",
+          "domain": "property",
+          "event": "clothing_comforts",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Comforts of clothes",
+          "hi": "वस्त्र सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu in Kendra or 11th counted from Dasha lord Mercury (v.6-8: 'The same will be the results').",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-KE-C03",
+      "parent_passage": "BPHS-058-ME-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 9,
+        "verse_end": 11
+      },
+      "period": {
+        "md": "ME",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "ME-KE-C03-L1",
+            "planet": "KE",
+            "reference": "ME",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "ME-KE-C03-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-KE-C03-O1",
+          "clause_id": "ME-KE-C03",
+          "domain": "health",
+          "event": "fall_from_conveyance",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Fall from a conveyance",
+          "hi": "वाहन से गिरने की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O2",
+          "clause_id": "ME-KE-C03",
+          "domain": "children",
+          "event": "son_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to son",
+          "hi": "पुत्र को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O3",
+          "clause_id": "ME-KE-C03",
+          "domain": "public_status",
+          "event": "danger_from_king",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from the king/authorities",
+          "hi": "शासन से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O4",
+          "clause_id": "ME-KE-C03",
+          "domain": "general",
+          "event": "sinful_deeds",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Indulgence in sinful deeds",
+          "hi": "पाप कर्मों में प्रवृत्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O5",
+          "clause_id": "ME-KE-C03",
+          "domain": "health",
+          "event": "scorpion_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from scorpions/venom",
+          "hi": "बिच्छू आदि विषैले जीवों से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O6",
+          "clause_id": "ME-KE-C03",
+          "domain": "relationships",
+          "event": "quarrels_with_menials",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels with subordinates/menials",
+          "hi": "सेवकों से कलह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O7",
+          "clause_id": "ME-KE-C03",
+          "domain": "health",
+          "event": "sorrow",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Sorrow",
+          "hi": "शोक और मानसिक पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O8",
+          "clause_id": "ME-KE-C03",
+          "domain": "health",
+          "event": "diseases",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Diseases",
+          "hi": "रोग की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "ME-KE-C03-O9",
+          "clause_id": "ME-KE-C03",
+          "domain": "relationships",
+          "event": "company_of_menials",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Association with menials",
+          "hi": "निम्न श्रेणी के लोगों का संग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu conjunct malefics in 8th or 12th from Mercury (v.9-11).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "ME-KE-C04",
+      "parent_passage": "BPHS-058-ME-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 58,
+        "verse_start": 12,
+        "verse_end": 12
+      },
+      "period": {
+        "md": "ME",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "ME-KE-C04-L1",
+        "planet": "KE",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "ME-KE-C04-O1",
+          "clause_id": "ME-KE-C04",
+          "domain": "health",
+          "event": "physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress",
+          "hi": "शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu as 2nd or 7th lord (v.12). OCR prints 'ch6thty' for charity.",
+      "ambiguities": [
+        "Ketu is a Chhaya Graha with no canonical whole-sign ownership in OWN_SIGNS; OWNS_HOUSE evaluates empty (NO_MATCH) unless a shadow-lordship convention is applied."
+      ],
+      "remedy": {
+        "en": "Giving a goat in charity.",
+        "hi": "बकरी का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

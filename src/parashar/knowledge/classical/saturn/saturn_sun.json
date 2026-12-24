@@ -1,0 +1,304 @@
+{
+  "meta": {
+    "period_group": "SA_SU",
+    "passage_id": "BPHS-057-SA-SU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 57,
+      "verse_start": 37,
+      "verse_end": 42
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "SA-SU-C01",
+      "parent_passage": "BPHS-057-SA-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 37,
+        "verse_end": 38
+      },
+      "period": {
+        "md": "SA",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-SU-C01-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "SA-SU-C01-L2",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 9
+          },
+          {
+            "all": [
+              {
+                "condition_id": "SA-SU-C01-L3",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              },
+              {
+                "condition_id": "SA-SU-C01-L4",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "BENEFIC_INFLUENCE",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-SU-C01-O1",
+          "clause_id": "SA-SU-C01",
+          "domain": "career",
+          "event": "good_employer_relations",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Good relations with employer",
+          "hi": "नियोक्ता से मधुर सम्बन्ध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-SU-C01-O2",
+          "clause_id": "SA-SU-C01",
+          "domain": "family",
+          "event": "family_and_children_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Well-being in the family and happiness from children",
+          "hi": "परिवार में कुशलता और सन्तान सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-SU-C01-O3",
+          "clause_id": "SA-SU-C01",
+          "domain": "property",
+          "event": "conveyances_and_cattle",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of conveyances and cattle",
+          "hi": "वाहन और पशुधन की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.37-38: Sun exalted, own sign, associated with 9th lord, or in Kendra/Trikona with benefic association or aspect.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-SU-C02",
+      "parent_passage": "BPHS-057-SA-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 39,
+        "verse_end": 41
+      },
+      "period": {
+        "md": "SA",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-SU-C02-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "SA-SU-C02-L2",
+            "planet": "SU",
+            "reference": "SA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-SU-C02-O1",
+          "clause_id": "SA-SU-C02",
+          "domain": "health",
+          "event": "heart_fever_mental_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Heart disease, fevers, fears and mental agony",
+          "hi": "हृदय रोग, ज्वर, भय और मानसिक व्यथा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-SU-C02-O2",
+          "clause_id": "SA-SU-C02",
+          "domain": "public_status",
+          "event": "defamation_loss_position",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Defamation and loss of position",
+          "hi": "अपयश और पद हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-SU-C02-O3",
+          "clause_id": "SA-SU-C02",
+          "domain": "family",
+          "event": "separation_loss_kin",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Separation from close relatives and loss of kinsmen",
+          "hi": "निकट परिजनों से वियोग और बन्धु हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-SU-C02-O4",
+          "clause_id": "SA-SU-C02",
+          "domain": "business",
+          "event": "industrial_obstacles",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Obstacles in industrial ventures and loss of dear articles",
+          "hi": "उद्योगों में बाधाएँ और प्रिय वस्तुओं की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.39-41: Sun in 8th or 12th from Lagna or from Saturn.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-SU-C03",
+      "parent_passage": "BPHS-057-SA-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 42,
+        "verse_end": 42
+      },
+      "period": {
+        "md": "SA",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-SU-C03-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "OWNS_HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-SU-C03-O1",
+          "clause_id": "SA-SU-C03",
+          "domain": "health",
+          "event": "physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress when Sun is 2nd or 7th lord",
+          "hi": "द्वितीय या सप्तमेश सूर्य होने पर शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.42.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Worship of the Sun.",
+        "hi": "सूर्य उपासना।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

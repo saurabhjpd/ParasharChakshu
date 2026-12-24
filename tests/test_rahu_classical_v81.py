@@ -1,6 +1,6 @@
 """V8.1 Independent Semantic & Counterfactual Tests for all 10 Rahu Period Groups.
 
-Tests every one of the 46 classical Rahu clauses against independently authored
+Tests every one of the 47 classical Rahu clauses against independently authored
 Kundali facts (positive, negative, missing-fact, wrong-period, exception, and
 end-to-end event contribution checks). Zero calls to evaluator to compute expected values.
 """
@@ -28,7 +28,7 @@ def _p(pid: str, sign: int, **kw) -> dict:
 
 def test_rahu_classical_overrides_generic_templates() -> None:
     loaded = load_rahu_classical_clauses()
-    assert len(loaded) == 46
+    assert len(loaded) == 47
     # Runtime loader serves V8.1 RA-* clauses and suppresses old generic BPHS-047/055 templates
     active_ids = {c["clause_id"] for c in load_applicable_clauses("RA", "JU", None)}
     assert "RA-MD-C01" in active_ids
@@ -88,6 +88,7 @@ _FIXTURES: list[tuple[str, int, list[dict], list[dict], list[dict]]] = [
     ("RA-VE-C06", 1, [_p("VE", 1)], [_p("VE", 1)], []),  # Aries lagna: VE owns 2,7
     # 08. Rahu-Sun (Ch. 55 v. 60-67)
     ("RA-SU-C01", 1, [_p("SU", 1, d9_sign=1)], [_p("SU", 6, dignity="ENEMY", d9_sign=10)], []),
+    ("RA-SU-C05", 1, [_p("SU", 5), _p("MA", 5)], [_p("SU", 5), _p("MA", 4), _p("VE", 4), _p("SA", 4)], [_p("SU", 5), _p("MA", 4)]),
     ("RA-SU-C02", 1, [_p("RA", 1), _p("SU", 6)], [_p("RA", 1), _p("SU", 5)], []),
     ("RA-SU-C03", 1, [_p("RA", 1), _p("SU", 11)], [_p("RA", 1), _p("SU", 12)], []),
     ("RA-SU-C04", 4, [_p("SU", 1)], [_p("SU", 1)], []),  # Cancer lagna: SU owns 2
@@ -206,3 +207,9 @@ def test_ketu_house_lords(lagna):
         assert evaluate_clause(clause, facts, lagna_sign=lagna)["status"] == "MATCH"
         assert evaluate_clause(clause, facts, lagna_sign=None)["status"] == "UNKNOWN"
         assert cid not in {c["clause_id"] for c in load_applicable_clauses("RA","JU")}
+
+
+@pytest.mark.parametrize("lord,sign", [("MA",2),("VE",11),("SA",3)])
+def test_rahu_sun_receives_lord_aspect(lord,sign):
+    facts = [_p("SU",5),_p(lord,sign)]
+    assert evaluate_clause(_by_id("RA-SU-C05"),facts,lagna_sign=1)["status"]=="MATCH"

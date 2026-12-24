@@ -21,7 +21,7 @@
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
         "verse_start": 58,
-        "verse_end": 58
+        "verse_end": 59
       },
       "period": {
         "md": "SU",
@@ -37,19 +37,69 @@
           "outcome_id": "SU-KE-C01-O1",
           "clause_id": "SU-KE-C01",
           "domain": "health",
-          "event": "general_ketu_ad_caution",
+          "event": "discomfort",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical discomfort",
+          "hi": "शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C01-O2",
+          "clause_id": "SU-KE-C01",
+          "domain": "health",
+          "event": "mental_strain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Emotional strain",
+          "hi": "मानसिक तनाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C01-O3",
+          "clause_id": "SU-KE-C01",
+          "domain": "finance",
+          "event": "loss",
           "event_keys": [
             "financial_pressure"
           ],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 58: General SU–KE period indicates body pains, mental agony, wealth loss, official friction, and quarrels with kinsmen.",
-          "hi": "सूर्य–केतु का सामान्य फल: शारीरिक कष्ट, मानसिक चिंता, धन-हानि व परिजनों से मतभेद।",
+          "en": "Financial loss",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C01-O4",
+          "clause_id": "SU-KE-C01",
+          "domain": "legal_disputes",
+          "event": "authority_risk",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Difficulty with authorities",
+          "hi": "शासन से कठिनाई",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C01-O5",
+          "clause_id": "SU-KE-C01",
+          "domain": "family",
+          "event": "kin_conflict",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Conflict with relatives",
+          "hi": "परिजनों से विरोध",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "General Sun–Ketu period.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -90,21 +140,110 @@
         {
           "outcome_id": "SU-KE-C02-O1",
           "clause_id": "SU-KE-C02",
-          "domain": "foreign_travel",
-          "event": "loss_position_foreign_enemies",
+          "domain": "health",
+          "event": "oral",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Dental or cheek discomfort",
+          "hi": "दाँत या गाल में कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C02-O2",
+          "clause_id": "SU-KE-C02",
+          "domain": "health",
+          "event": "urinary",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Urinary discomfort",
+          "hi": "मूत्र सम्बन्धी कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C02-O3",
+          "clause_id": "SU-KE-C02",
+          "domain": "career",
+          "event": "position_loss",
           "event_keys": [
-            "career_setbacks",
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of position",
+          "hi": "पद हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C02-O4",
+          "clause_id": "SU-KE-C02",
+          "domain": "relationships",
+          "event": "friend_loss",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of friendships",
+          "hi": "मित्र वियोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C02-O5",
+          "clause_id": "SU-KE-C02",
+          "domain": "finance",
+          "event": "loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Financial loss",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C02-O6",
+          "clause_id": "SU-KE-C02",
+          "domain": "family",
+          "event": "father",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for father",
+          "hi": "पिता के लिए चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C02-O7",
+          "clause_id": "SU-KE-C02",
+          "domain": "foreign_travel",
+          "event": "foreign_trip",
+          "event_keys": [
             "foreign_travel"
           ],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 60-61: Ketu in 8th or 12th FROM Sun indicates loss of position, wealth loss, foreign journey, and troubles from enemies.",
-          "hi": "सूर्य से ८/१२ भाव में केतु पद-हानि, धन-हानि, विदेश यात्रा व शत्रु बाधा दर्शाता है।",
+          "en": "Foreign journey amid difficulties",
+          "hi": "कठिन परिस्थितियों में विदेश यात्रा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C02-O8",
+          "clause_id": "SU-KE-C02",
+          "domain": "legal_disputes",
+          "event": "enemies",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Opposition from rivals",
+          "hi": "शत्रु बाधा",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Eighth or twelfth from Sun. Literal fatalism withheld.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -120,7 +259,7 @@
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
         "verse_start": 62,
-        "verse_end": 62
+        "verse_end": 64
       },
       "period": {
         "md": "SU",
@@ -147,21 +286,78 @@
         {
           "outcome_id": "SU-KE-C03-O1",
           "clause_id": "SU-KE-C03",
-          "domain": "family",
-          "event": "upachaya_satisfaction_renown",
-          "event_keys": [
-            "professional_recognition",
-            "family_responsibilities"
-          ],
+          "domain": "marriage",
+          "event": "spouse_joy",
+          "event_keys": [],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 62: Ketu in 3rd, 6th, 10th, or 11th from Lagna brings family happiness, satisfaction, more friends, clothes, and renown.",
-          "hi": "लग्न से ३/६/१०/११ भाव में केतु पारिवारिक सुख, संतोष, मित्र-वृद्धि व यश देता है।",
+          "en": "Happiness with spouse",
+          "hi": "दाम्पत्य सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C03-O2",
+          "clause_id": "SU-KE-C03",
+          "domain": "children",
+          "event": "children_joy",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness with children",
+          "hi": "सन्तान सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C03-O3",
+          "clause_id": "SU-KE-C03",
+          "domain": "health",
+          "event": "wellbeing",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Sense of well-being",
+          "hi": "सुख की अनुभूति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C03-O4",
+          "clause_id": "SU-KE-C03",
+          "domain": "relationships",
+          "event": "new_friends",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "New friendships",
+          "hi": "मित्र वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C03-O5",
+          "clause_id": "SU-KE-C03",
+          "domain": "finance",
+          "event": "garments",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "New garments",
+          "hi": "वस्त्र लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-KE-C03-O6",
+          "clause_id": "SU-KE-C03",
+          "domain": "public_status",
+          "event": "renown",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Greater renown",
+          "hi": "यश वृद्धि",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Upachaya from Lagna.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -176,7 +372,7 @@
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
-        "verse_start": 63,
+        "verse_start": 62,
         "verse_end": 64
       },
       "period": {
@@ -202,23 +398,217 @@
         {
           "outcome_id": "SU-KE-C04-O1",
           "clause_id": "SU-KE-C04",
-          "domain": "health",
-          "event": "maraka_house_caution",
+          "domain": "longevity_risk",
+          "event": "longevity_caution",
           "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 63-64: Ketu in 2nd or 7th house indicates heightened health caution; remedy is Durga Mantras and charity.",
-          "hi": "द्वितीय/सप्तम भाव में केतु स्वास्थ्य सावधानी; उपाय: दुर्गा मंत्र पाठ व दान।",
+          "en": "Traditional longevity caution, without a specific forecast",
+          "hi": "आयु सम्बन्धी पारम्परिक सावधानी, निश्चित भविष्यवाणी नहीं",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
-      "ambiguities": [],
+      "source_notes": "Second or seventh placement.",
+      "ambiguities": [
+        "Ketu ownership branch unsupported by the canonical sign-lord table."
+      ],
       "remedy": {
-        "en": "Recitation of Durga Mantras (Shat Chandi Path) and charity.",
-        "hi": "दुर्गा मंत्र (शतचंडी पाठ) व दान।"
+        "en": "Durga recitation and goat donation.",
+        "hi": "शतचण्डी पाठ और बकरी दान।"
       },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-KE-C05",
+      "parent_passage": "BPHS-052-SU-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 58,
+        "verse_end": 59
+      },
+      "period": {
+        "md": "SU",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "SU-KE-C05-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 1
+          },
+          {
+            "condition_id": "SU-KE-C05-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "START"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-KE-C05-O1",
+          "clause_id": "SU-KE-C05",
+          "domain": "health",
+          "event": "wellbeing",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Sense of well-being",
+          "hi": "सुख की अनुभूति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "START",
+      "source_notes": "Ketu conjunct Lagna lord.",
+      "ambiguities": [
+        "Equal AD thirds are an engineering convention. Exact boundaries are unspecified."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-KE-C06",
+      "parent_passage": "BPHS-052-SU-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 58,
+        "verse_end": 59
+      },
+      "period": {
+        "md": "SU",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "SU-KE-C06-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 1
+          },
+          {
+            "condition_id": "SU-KE-C06-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "MIDDLE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-KE-C06-O1",
+          "clause_id": "SU-KE-C06",
+          "domain": "general",
+          "event": "strain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "A difficult interval",
+          "hi": "कठिन समय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "MIDDLE",
+      "source_notes": "Ketu conjunct Lagna lord.",
+      "ambiguities": [
+        "Equal AD thirds are an engineering convention. Exact boundaries are unspecified."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-KE-C07",
+      "parent_passage": "BPHS-052-SU-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 58,
+        "verse_end": 59
+      },
+      "period": {
+        "md": "SU",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "SU-KE-C07-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 1
+          },
+          {
+            "condition_id": "SU-KE-C07-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "END"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-KE-C07-O1",
+          "clause_id": "SU-KE-C07",
+          "domain": "family",
+          "event": "bereavement_news",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Potentially upsetting news of bereavement",
+          "hi": "शोक समाचार की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "END",
+      "source_notes": "Ketu conjunct Lagna lord.",
+      "ambiguities": [
+        "Equal AD thirds are an engineering convention. Exact boundaries are unspecified."
+      ],
+      "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
       "status": "IMPLEMENTED_PENDING_SME"

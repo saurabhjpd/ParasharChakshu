@@ -1,0 +1,469 @@
+{
+  "meta": {
+    "period_group": "MA_MD",
+    "passage_id": "BPHS-047-MA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 47,
+      "verse_start": 27,
+      "verse_end": 33
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "MA-MD-C01",
+      "parent_passage": "BPHS-047-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 27,
+        "verse_end": 30
+      },
+      "period": {
+        "md": "MA",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "MA-MD-C01-L1",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IN",
+                "value": [
+                  "EXALTED",
+                  "MOOLATRIKONA",
+                  "OWN"
+                ]
+              },
+              {
+                "condition_id": "MA-MD-C01-L2",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10,
+                  11,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "condition_id": "MA-MD-C01-L3",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "STRONG"
+          },
+          {
+            "condition_id": "MA-MD-C01-L4",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "IN",
+            "value": [
+              2,
+              3,
+              4,
+              6,
+              7,
+              9,
+              12
+            ]
+          },
+          {
+            "condition_id": "MA-MD-C01-L5",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "JU",
+              "VE",
+              "MO",
+              "ME"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-MD-C01-O1",
+          "clause_id": "MA-MD-C01",
+          "domain": "career",
+          "event": "kingdom_authority",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of kingdom or high administrative/political office",
+          "hi": "राज्य प्राप्ति या उच्च प्रशासनिक/राजनीतिक पद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C01-O2",
+          "clause_id": "MA-MD-C01",
+          "domain": "finance",
+          "event": "wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C01-O3",
+          "clause_id": "MA-MD-C01",
+          "domain": "property",
+          "event": "land_gain",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of land",
+          "hi": "भूमि लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C01-O4",
+          "clause_id": "MA-MD-C01",
+          "domain": "public_status",
+          "event": "govt_recognition",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Recognition by Government",
+          "hi": "राजकीय सम्मान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C01-O5",
+          "clause_id": "MA-MD-C01",
+          "domain": "finance",
+          "event": "foreign_wealth",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth from foreign countries",
+          "hi": "विदेश से धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C01-O6",
+          "clause_id": "MA-MD-C01",
+          "domain": "property",
+          "event": "vehicles",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of conveyances",
+          "hi": "वाहन प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C01-O7",
+          "clause_id": "MA-MD-C01",
+          "domain": "property",
+          "event": "ornaments",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Acquisition of ornaments",
+          "hi": "आभूषण प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C01-O8",
+          "clause_id": "MA-MD-C01",
+          "domain": "family",
+          "event": "sibling_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness and good relations with co-borns",
+          "hi": "भाइयों से सुख एवं सौहार्द",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Exaltation, Moolatrikona, own Rashi, Kendra, 11th or 2nd with strength, in a benefic Navamsha and associated with a benefic.",
+      "ambiguities": [
+        "Mars Moolatrikona is the first 12 degrees of Aries (Ch. 3 v. 51-54); whole-sign checks do not isolate exact degree boundaries.",
+        "Ambiguous whether 'with strength, in a benefic Navamsha and associated with a benefic' modifies only the house placements or also exaltation/Moolatrikona/own sign.",
+        "Natural benefic Navamsha set includes Moon and Mercury signs without conditional waxing/association filtering."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-MD-C02",
+      "parent_passage": "BPHS-047-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 31,
+        "verse_end": 32
+      },
+      "period": {
+        "md": "MA",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "MA-MD-C02-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "STRONG"
+          },
+          {
+            "condition_id": "MA-MD-C02-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              3
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-MD-C02-O1",
+          "clause_id": "MA-MD-C02",
+          "domain": "finance",
+          "event": "wealth_through_valor",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth through valor",
+          "hi": "पराक्रम से धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C02-O2",
+          "clause_id": "MA-MD-C02",
+          "domain": "general",
+          "event": "victory_over_enemies",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Victory over enemies",
+          "hi": "शत्रु विजय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C02-O3",
+          "clause_id": "MA-MD-C02",
+          "domain": "marriage",
+          "event": "spouse_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from wife",
+          "hi": "पत्नी सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C02-O4",
+          "clause_id": "MA-MD-C02",
+          "domain": "children",
+          "event": "children_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from children",
+          "hi": "सन्तान सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C02-O5",
+          "clause_id": "MA-MD-C02",
+          "domain": "general",
+          "event": "end_of_dasha_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Possibility of some unfavorable effects at the end of the Dasha",
+          "hi": "दशा के अन्त में कुछ अशुभ फल की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Unfavorable effects are noted as possible toward the end of Mars Mahadasha.",
+      "source_notes": "Strong Mars placed in a Kendra or in 3rd house.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-MD-C03",
+      "parent_passage": "BPHS-047-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 33,
+        "verse_end": 33
+      },
+      "period": {
+        "md": "MA",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-MD-C03-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "DEBILITATED"
+          },
+          {
+            "condition_id": "MA-MD-C03-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "WEAK"
+          },
+          {
+            "condition_id": "MA-MD-C03-L3",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "MA-MD-C03-L4",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "MA-MD-C03-L5",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-MD-C03-O1",
+          "clause_id": "MA-MD-C03",
+          "domain": "finance",
+          "event": "wealth_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C03-O2",
+          "clause_id": "MA-MD-C03",
+          "domain": "health",
+          "event": "distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress and hardships",
+          "hi": "कष्ट एवं परेशानी",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-MD-C03-O3",
+          "clause_id": "MA-MD-C03",
+          "domain": "general",
+          "event": "unfavorable_effects",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Unfavorable effects",
+          "hi": "अशुभ फल",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Debilitated, weak, in an inauspicious house (6th, 8th, 12th), or associated with or aspected by malefics.",
+      "ambiguities": [
+        "'Inauspicious House' is operationalized as dusthanas 6, 8, 12; some commentators also consider maraka or 3rd.",
+        "ASPECTED_BY_MALEFIC in the evaluator checks SU/MA/SA full Parashari aspects only (not RA/KE)."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

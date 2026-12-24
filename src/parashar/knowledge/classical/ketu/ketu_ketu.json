@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "period_group": "KE_KE",
+    "passage_id": "BPHS-059-KE-KE",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 59,
+      "verse_start": 1,
+      "verse_end": 6
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "KE-KE-C01",
+      "parent_passage": "BPHS-059-KE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "period": {
+        "md": "KE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "KE-KE-C01-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "KE-KE-C01-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 9
+          },
+          {
+            "condition_id": "KE-KE-C01-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 10
+          },
+          {
+            "condition_id": "KE-KE-C01-L4",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-KE-C01-O1",
+          "clause_id": "KE-KE-C01",
+          "domain": "family",
+          "event": "happiness_spouse_children",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from wife and children.",
+          "hi": "पत्नी और सन्तान से सुख।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C01-O2",
+          "clause_id": "KE-KE-C01",
+          "domain": "public_status",
+          "event": "royal_recognition",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Recognition from the king (government).",
+          "hi": "राजा (शासन) से सम्मान।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C01-O3",
+          "clause_id": "KE-KE-C01",
+          "domain": "property",
+          "event": "land_and_village_gain",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of land and village.",
+          "hi": "भूमि और ग्राम की प्राप्ति।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C01-O4",
+          "clause_id": "KE-KE-C01",
+          "domain": "health",
+          "event": "mental_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mental agony despite otherwise favourable outcomes.",
+          "hi": "शुभ फलों के साथ मानसिक वेदना।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 1-2: Ketu in Kendra/Trikona or related to 9th, 10th, or 4th lord.",
+      "ambiguities": [
+        "Sanskrit 'related to' (sambandha) is approximated via whole-sign conjunction with the 9th, 10th, or 4th lord."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-KE-C02",
+      "parent_passage": "BPHS-059-KE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 3,
+        "verse_end": 4
+      },
+      "period": {
+        "md": "KE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "KE-KE-C02-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "condition_id": "KE-KE-C02-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-KE-C02-O1",
+          "clause_id": "KE-KE-C02",
+          "domain": "health",
+          "event": "heart_disease",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Heart disease and physical distress.",
+          "hi": "हृदय रोग और शारीरिक कष्ट।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C02-O2",
+          "clause_id": "KE-KE-C02",
+          "domain": "public_status",
+          "event": "defamation",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Defamation and loss of standing.",
+          "hi": "अपयश और बदनामी।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C02-O3",
+          "clause_id": "KE-KE-C02",
+          "domain": "finance",
+          "event": "destruction_of_wealth",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Destruction of wealth.",
+          "hi": "धन का नाश।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C02-O4",
+          "clause_id": "KE-KE-C02",
+          "domain": "property",
+          "event": "cattle_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Destruction of cattle wealth.",
+          "hi": "पशुधन की हानि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C02-O5",
+          "clause_id": "KE-KE-C02",
+          "domain": "family",
+          "event": "distress_spouse_children",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to wife and children.",
+          "hi": "पत्नी और सन्तान को कष्ट।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C02-O6",
+          "clause_id": "KE-KE-C02",
+          "domain": "health",
+          "event": "mental_instability",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Instability of mind.",
+          "hi": "मन की अस्थिरता।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 3-4: Ketu in debilitation Rasi (Taurus 2 by convention), or in 8th/12th along with a combust planet.",
+      "ambiguities": [
+        "The text requires 'in 8th or 12th along with a combust Planet'; the evaluator cannot test conjunction specifically with an arbitrary combust planet, so HOUSE IN [8, 12] is used as the primary trigger pending review.",
+        "Ketu's debilitation sign Taurus (2) follows standard 7th-opposite convention from Ch. 47 v. 34 exaltation Scorpio (8)."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-KE-C03",
+      "parent_passage": "BPHS-059-KE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 5,
+        "verse_end": 6
+      },
+      "period": {
+        "md": "KE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "KE-KE-C03-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          },
+          {
+            "condition_id": "KE-KE-C03-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 2
+          },
+          {
+            "condition_id": "KE-KE-C03-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-KE-C03-O1",
+          "clause_id": "KE-KE-C03",
+          "domain": "health",
+          "event": "disease_and_great_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from diseases and great distress.",
+          "hi": "रोगों का भय और महान कष्ट।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-KE-C03-O2",
+          "clause_id": "KE-KE-C03",
+          "domain": "family",
+          "event": "separation_from_kinsmen",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Separation from kinsmen.",
+          "hi": "बन्धु-बांधवों से वियोग।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 5-6: Ketu in 2nd/7th or related to 2nd/7th lord.",
+      "ambiguities": [
+        "Sanskrit 'related to' (sambandha) approximated via whole-sign conjunction with 2nd or 7th lord."
+      ],
+      "remedy": {
+        "en": "Performance of Durga Saptashati Japa and Mrityunjaya Japa.",
+        "hi": "दुर्गा सप्तशती जप और मृत्युंजय जप का अनुष्ठान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

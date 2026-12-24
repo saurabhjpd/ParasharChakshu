@@ -31,33 +31,18 @@
       "scope": "MD_AD",
       "unconditional": false,
       "conditions": {
-        "any": [
-          {
-            "condition_id": "SU-MO-C01-L1",
-            "planet": "MO",
-            "reference": "LAGNA",
-            "attribute": "DIGNITY",
-            "operator": "IN",
-            "value": [
-              "EXALTED",
-              "OWN"
-            ]
-          },
-          {
-            "condition_id": "SU-MO-C01-L2",
-            "planet": "MO",
-            "reference": "LAGNA",
-            "attribute": "HOUSE",
-            "operator": "IN",
-            "value": [
-              1,
-              4,
-              5,
-              7,
-              9,
-              10
-            ]
-          }
+        "condition_id": "SU-MO-C01-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          4,
+          5,
+          7,
+          9,
+          10
         ]
       },
       "exceptions": [],
@@ -66,22 +51,87 @@
           "outcome_id": "SU-MO-C01-O1",
           "clause_id": "SU-MO-C01",
           "domain": "marriage",
-          "event": "marriage_wealth_property_royal_favor",
+          "event": "marriage",
           "event_keys": [
-            "marriage_opportunity",
-            "financial_gain",
-            "property_acquisition",
+            "marriage_opportunity"
+          ],
+          "direction": "SUPPORT",
+          "en": "Marriage festivities",
+          "hi": "विवाह समारोह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C01-O2",
+          "clause_id": "SU-MO-C01",
+          "domain": "finance",
+          "event": "gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Wealth gain",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C01-O3",
+          "clause_id": "SU-MO-C01",
+          "domain": "property",
+          "event": "home",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "House acquisition",
+          "hi": "गृह प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C01-O4",
+          "clause_id": "SU-MO-C01",
+          "domain": "property",
+          "event": "land",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Land acquisition",
+          "hi": "भूमि लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C01-O5",
+          "clause_id": "SU-MO-C01",
+          "domain": "property",
+          "event": "animals",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Livestock gain",
+          "hi": "पशुधन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C01-O6",
+          "clause_id": "SU-MO-C01",
+          "domain": "property",
+          "event": "vehicle_gain",
+          "event_keys": [
             "vehicle_acquisition"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 52 v. 4-6: Moon in Kendra, Trikona, exaltation, or own sign brings marriage, wealth, property, house/land, conveyances, children, and royal favour.",
-          "hi": "केंद्र, त्रिकोण, उच्च या स्वराशि में चन्द्र विवाह, धन, भूमि-भवन, वाहन, संतान व राज-कृपा देता है।",
+          "en": "Vehicle acquisition",
+          "hi": "वाहन प्राप्ति",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Angles and trines from Lagna.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -112,13 +162,9 @@
             "condition_id": "SU-MO-C02-L1",
             "planet": "MO",
             "reference": "LAGNA",
-            "attribute": "HOUSE",
-            "operator": "IN",
-            "value": [
-              6,
-              8,
-              12
-            ]
+            "attribute": "WANING",
+            "operator": "IS",
+            "value": true
           },
           {
             "condition_id": "SU-MO-C02-L2",
@@ -127,6 +173,7 @@
             "attribute": "CONJUNCTION",
             "operator": "IN",
             "value": [
+              "SU",
               "MA",
               "SA",
               "RA",
@@ -140,23 +187,107 @@
         {
           "outcome_id": "SU-MO-C02-O1",
           "clause_id": "SU-MO-C02",
-          "domain": "family",
-          "event": "disputes_loss_position_health",
+          "domain": "marriage",
+          "event": "spouse",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for spouse",
+          "hi": "जीवनसाथी की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C02-O2",
+          "clause_id": "SU-MO-C02",
+          "domain": "children",
+          "event": "child",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Concern for children",
+          "hi": "सन्तान की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C02-O3",
+          "clause_id": "SU-MO-C02",
+          "domain": "business",
+          "event": "failure",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Setbacks in ventures",
+          "hi": "उद्यम में विफलता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C02-O4",
+          "clause_id": "SU-MO-C02",
+          "domain": "relationships",
+          "event": "disputes",
           "event_keys": [
-            "career_setbacks"
+            "relationship_difficulties"
           ],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 7-10: Moon in 6/8/12 or associated with malefics warns of family distress, failed ventures, disputes, mental agony, loss of position, and health cautions.",
-          "hi": "६/८/१२ भाव में या पाप-युत चन्द्र पारिवारिक तनाव, कार्य-बाधा, विवाद, मानसिक चिंता व पद-हानि की सावधानी देता है।",
+          "en": "Disputes with others",
+          "hi": "आपसी विवाद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C02-O5",
+          "clause_id": "SU-MO-C02",
+          "domain": "career",
+          "event": "staff",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss of staff",
+          "hi": "कर्मचारी हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C02-O6",
+          "clause_id": "SU-MO-C02",
+          "domain": "public_status",
+          "event": "friction",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Friction with authorities",
+          "hi": "शासन से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C02-O7",
+          "clause_id": "SU-MO-C02",
+          "domain": "finance",
+          "event": "loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Wealth loss",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C02-O8",
+          "clause_id": "SU-MO-C02",
+          "domain": "finance",
+          "event": "grain_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Grain loss",
+          "hi": "अन्न हानि",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
-      "ambiguities": [
-        "Waning-Moon sub-condition (v. 7) requires explicit paksha/elongation predicate."
-      ],
+      "source_notes": "Waning Moon or malefic conjunction.",
+      "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
@@ -209,20 +340,30 @@
         {
           "outcome_id": "SU-MO-C03-O1",
           "clause_id": "SU-MO-C03",
-          "domain": "foreign_travel",
-          "event": "exile_and_coarse_food",
-          "event_keys": [
-            "foreign_travel"
-          ],
+          "domain": "health",
+          "event": "diet",
+          "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 13-14: Moon in 6/8/12 FROM Sun or weak Moon causes exile/unwanted travel and coarse food.",
-          "hi": "सूर्य से ६/८/१२ भाव में अथवा बलहीन चन्द्र प्रवास व असुविधा दर्शाता है।",
+          "en": "Unsatisfactory meals",
+          "hi": "अप्रिय भोजन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C03-O2",
+          "clause_id": "SU-MO-C03",
+          "domain": "general",
+          "event": "exile",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Forced displacement",
+          "hi": "स्थान त्याग",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Difficult houses counted from Sun, or weak Moon.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
@@ -237,7 +378,7 @@
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
         "chapter": 52,
-        "verse_start": 14,
+        "verse_start": 13,
         "verse_end": 14
       },
       "period": {
@@ -264,18 +405,515 @@
           "outcome_id": "SU-MO-C04-O1",
           "clause_id": "SU-MO-C04",
           "domain": "health",
-          "event": "maraka_lordship_caution",
+          "event": "risk",
           "event_keys": [],
           "direction": "CAUTION",
-          "en": "BPHS Ch. 52 v. 14: Moon owning a Maraka house (2nd/7th) calls for health vigilance; traditional charity remedy specified.",
-          "hi": "मारक भाव (२/७) स्वामी चन्द्र होने पर स्वास्थ्य सावधानी; दान उपाय।",
+          "en": "Period of heightened vulnerability",
+          "hi": "सावधानी का समय",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
       "timing_notes": "",
-      "source_notes": "",
+      "source_notes": "Maraka interpreted as second or seventh lord.",
       "ambiguities": [],
+      "remedy": {
+        "en": "Traditional white cow and buffalo donation.",
+        "hi": "श्वेत गाय और भैंस का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MO-C05",
+      "parent_passage": "BPHS-052-SU-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 4,
+        "verse_end": 6
+      },
+      "period": {
+        "md": "SU",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-MO-C05-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "DIGNITY",
+        "operator": "IN",
+        "value": [
+          "EXALTED",
+          "OWN"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MO-C05-O1",
+          "clause_id": "SU-MO-C05",
+          "domain": "marriage",
+          "event": "marriage",
+          "event_keys": [
+            "marriage_opportunity"
+          ],
+          "direction": "SUPPORT",
+          "en": "Marriage festivities",
+          "hi": "विवाह समारोह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C05-O2",
+          "clause_id": "SU-MO-C05",
+          "domain": "children",
+          "event": "children",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Childbirth",
+          "hi": "सन्तान प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C05-O3",
+          "clause_id": "SU-MO-C05",
+          "domain": "public_status",
+          "event": "favour",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Government favour",
+          "hi": "राजकीय अनुग्रह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C05-O4",
+          "clause_id": "SU-MO-C05",
+          "domain": "general",
+          "event": "goals",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Fulfilment of goals",
+          "hi": "इच्छापूर्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Own or exalted sign.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MO-C06",
+      "parent_passage": "BPHS-052-SU-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 7,
+        "verse_end": 10
+      },
+      "period": {
+        "md": "SU",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "SU-MO-C06-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          6,
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MO-C06-O1",
+          "clause_id": "SU-MO-C06",
+          "domain": "health",
+          "event": "water",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Water hazards",
+          "hi": "जल से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O2",
+          "clause_id": "SU-MO-C06",
+          "domain": "health",
+          "event": "worry",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mental strain",
+          "hi": "मानसिक तनाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O3",
+          "clause_id": "SU-MO-C06",
+          "domain": "legal_disputes",
+          "event": "detention",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Risk of confinement",
+          "hi": "बन्धन की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O4",
+          "clause_id": "SU-MO-C06",
+          "domain": "health",
+          "event": "illness",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Health concerns",
+          "hi": "स्वास्थ्य की चिन्ता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O5",
+          "clause_id": "SU-MO-C06",
+          "domain": "career",
+          "event": "position",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of position",
+          "hi": "पद हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O6",
+          "clause_id": "SU-MO-C06",
+          "domain": "general",
+          "event": "travel",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Difficult journeys",
+          "hi": "कठिन यात्राएँ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O7",
+          "clause_id": "SU-MO-C06",
+          "domain": "legal_disputes",
+          "event": "coowners",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Disputes over shared interests",
+          "hi": "साझेदारों से विवाद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O8",
+          "clause_id": "SU-MO-C06",
+          "domain": "health",
+          "event": "diet",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Unsatisfactory meals",
+          "hi": "अप्रिय भोजन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O9",
+          "clause_id": "SU-MO-C06",
+          "domain": "property",
+          "event": "theft",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Theft concerns",
+          "hi": "चोरी की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O10",
+          "clause_id": "SU-MO-C06",
+          "domain": "public_status",
+          "event": "friction",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Friction with authorities",
+          "hi": "शासन से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O11",
+          "clause_id": "SU-MO-C06",
+          "domain": "health",
+          "event": "urinary",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Urinary discomfort",
+          "hi": "मूत्र सम्बन्धी कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C06-O12",
+          "clause_id": "SU-MO-C06",
+          "domain": "health",
+          "event": "pain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical discomfort",
+          "hi": "शरीर में पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Difficult houses counted from Lagna.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MO-C07",
+      "parent_passage": "BPHS-052-SU-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 52,
+        "verse_start": 11,
+        "verse_end": 12
+      },
+      "period": {
+        "md": "SU",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SU-MO-C07-L1",
+            "planet": "JU",
+            "reference": "SU",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "SU-MO-C07-L2",
+            "planet": "VE",
+            "reference": "SU",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "SU-MO-C07-L3",
+            "planet": "ME",
+            "reference": "SU",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "SU-MO-C07-L4",
+            "planet": "MO",
+            "reference": "SU",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MO-C07-O1",
+          "clause_id": "SU-MO-C07",
+          "domain": "family",
+          "event": "comfort",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Domestic happiness",
+          "hi": "गृह सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O2",
+          "clause_id": "SU-MO-C07",
+          "domain": "general",
+          "event": "fortune",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Improving fortunes",
+          "hi": "भाग्योदय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O3",
+          "clause_id": "SU-MO-C07",
+          "domain": "career",
+          "event": "office",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Position of authority",
+          "hi": "अधिकार पद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O4",
+          "clause_id": "SU-MO-C07",
+          "domain": "marriage",
+          "event": "marriage",
+          "event_keys": [
+            "marriage_opportunity"
+          ],
+          "direction": "SUPPORT",
+          "en": "Marriage festivities",
+          "hi": "विवाह समारोह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O5",
+          "clause_id": "SU-MO-C07",
+          "domain": "spiritual_growth",
+          "event": "rites",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Religious ceremonies",
+          "hi": "धार्मिक अनुष्ठान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O6",
+          "clause_id": "SU-MO-C07",
+          "domain": "property",
+          "event": "clothes",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Clothing gain",
+          "hi": "वस्त्र लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O7",
+          "clause_id": "SU-MO-C07",
+          "domain": "property",
+          "event": "land",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Land acquisition",
+          "hi": "भूमि लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O8",
+          "clause_id": "SU-MO-C07",
+          "domain": "property",
+          "event": "vehicle_gain",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Vehicle acquisition",
+          "hi": "वाहन प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O9",
+          "clause_id": "SU-MO-C07",
+          "domain": "children",
+          "event": "children",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Childbirth",
+          "hi": "सन्तान प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SU-MO-C07-O10",
+          "clause_id": "SU-MO-C07",
+          "domain": "children",
+          "event": "grandchildren",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Arrival of grandchildren",
+          "hi": "पौत्र सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Any natural benefic in the specified houses from Sun.",
+      "ambiguities": [
+        "Natural benefic list follows engine convention. Review conditional Moon and Mercury beneficence."
+      ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,

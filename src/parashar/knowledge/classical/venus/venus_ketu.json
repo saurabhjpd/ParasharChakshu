@@ -1,0 +1,512 @@
+{
+  "meta": {
+    "period_group": "VE_KE",
+    "passage_id": "BPHS-060-VE-KE",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 60,
+      "verse_start": 67,
+      "verse_end": 74
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "VE-KE-C01",
+      "parent_passage": "BPHS-060-VE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 67,
+        "verse_end": 69
+      },
+      "period": {
+        "md": "VE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-KE-C01-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "VE-KE-C01-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-KE-C01-O1",
+          "clause_id": "VE-KE-C01",
+          "domain": "health",
+          "event": "sweet_preparations",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Availability of sweetish preparations",
+          "hi": "मधुर भोजन की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C01-O2",
+          "clause_id": "VE-KE-C01",
+          "domain": "career",
+          "event": "abnormal_profession_gains",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Abnormal gains in profession",
+          "hi": "व्यवसाय या कर्मक्षेत्र में असाधारण लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C01-O3",
+          "clause_id": "VE-KE-C01",
+          "domain": "property",
+          "event": "cattle_increase",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increase in cattle wealth",
+          "hi": "पशुधन में वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Auspicious from commencement; moderate with occasional distress in middle; victory in war at end.",
+      "source_notes": "Ketu in exaltation, own Rashi, or related to a Yogakaraka planet (v. 67-69).",
+      "ambiguities": [
+        "No canonical Rahu/Ketu exaltation or own-sign mapping is hardcoded in the evaluator; DIGNITY must be supplied explicitly by chart facts.",
+        "Santhanam notes explicitly: '(It is not laid down anywhere, in which House Ketu does get positional strength)'."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-KE-C02",
+      "parent_passage": "BPHS-060-VE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 69,
+        "verse_end": 69
+      },
+      "period": {
+        "md": "VE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "VE-KE-C02-L1",
+                "planet": "KE",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IN",
+                "value": [
+                  "EXALTED",
+                  "OWN"
+                ]
+              },
+              {
+                "condition_id": "VE-KE-C02-L2",
+                "planet": "KE",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          },
+          {
+            "condition_id": "VE-KE-C02-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "MIDDLE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-KE-C02-O1",
+          "clause_id": "VE-KE-C02",
+          "domain": "general",
+          "event": "middle_moderate_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Moderate results with occasional feeling of distress in middle portion",
+          "hi": "मध्य भाग में मध्यम फल और कभी-कभी कष्ट की अनुभूति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "MIDDLE",
+      "source_notes": "VE-KE timing: middle phase (v. 69).",
+      "ambiguities": [
+        "Equal AD thirds (START/MIDDLE/END) are an engineering convention. Exact phase boundaries are unspecified in BPHS."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-KE-C03",
+      "parent_passage": "BPHS-060-VE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 69,
+        "verse_end": 69
+      },
+      "period": {
+        "md": "VE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "VE-KE-C03-L1",
+                "planet": "KE",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IN",
+                "value": [
+                  "EXALTED",
+                  "OWN"
+                ]
+              },
+              {
+                "condition_id": "VE-KE-C03-L2",
+                "planet": "KE",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          },
+          {
+            "condition_id": "VE-KE-C03-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "AD_PHASE",
+            "operator": "IS",
+            "value": "END"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-KE-C03-O1",
+          "clause_id": "VE-KE-C03",
+          "domain": "legal_disputes",
+          "event": "victory_in_war",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Definite victory in war or opposition at the end of the Antar Dasha",
+          "hi": "अन्तर्दशा के अन्त में युद्ध या विरोध में निश्चित विजय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "END",
+      "source_notes": "VE-KE timing: ending phase (v. 69).",
+      "ambiguities": [
+        "Equal AD thirds (START/MIDDLE/END) are an engineering convention. Exact phase boundaries are unspecified in BPHS."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-KE-C04",
+      "parent_passage": "BPHS-060-VE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 70,
+        "verse_end": 72
+      },
+      "period": {
+        "md": "VE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-KE-C04-L1",
+            "planet": "KE",
+            "reference": "VE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "VE-KE-C04-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA"
+            ]
+          },
+          {
+            "condition_id": "VE-KE-C04-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-KE-C04-O1",
+          "clause_id": "VE-KE-C04",
+          "domain": "health",
+          "event": "snakes_thieves_wounds",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from snakes, thieves, and wounds",
+          "hi": "सर्प, चोर और घावों से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C04-O2",
+          "clause_id": "VE-KE-C04",
+          "domain": "health",
+          "event": "thinking_loss_headache",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss of power of thinking, headache, and agony",
+          "hi": "चिन्तन शक्ति की हानि, सिरदर्द और पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C04-O3",
+          "clause_id": "VE-KE-C04",
+          "domain": "relationships",
+          "event": "causeless_quarrels",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels without cause or reason",
+          "hi": "अकारण कलह और विवाद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C04-O4",
+          "clause_id": "VE-KE-C04",
+          "domain": "health",
+          "event": "diabetes",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Diabetes risk (traditional indication)",
+          "hi": "मधुमेह सम्बन्धी पारम्परिक संकेत",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C04-O5",
+          "clause_id": "VE-KE-C04",
+          "domain": "finance",
+          "event": "excess_expenditure",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Excessive expenditure",
+          "hi": "अत्यधिक व्यय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C04-O6",
+          "clause_id": "VE-KE-C04",
+          "domain": "family",
+          "event": "wife_children_antagonism",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Antagonism with wife and children",
+          "hi": "पत्नी और सन्तान से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C04-O7",
+          "clause_id": "VE-KE-C04",
+          "domain": "general",
+          "event": "foreign_land",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Going away to foreign land",
+          "hi": "विदेश गमन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-KE-C04-O8",
+          "clause_id": "VE-KE-C04",
+          "domain": "business",
+          "event": "venture_losses",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss in ventures",
+          "hi": "उद्यम में हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu in 8th or 12th from Venus, or associated with a malefic (v. 70-72).",
+      "ambiguities": [
+        "ASPECTED_BY_MALEFIC covers Parashari full aspects of SU, MA, and SA; nodal aspects of RA/KE are excluded by evaluator convention."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-KE-C05",
+      "parent_passage": "BPHS-060-VE-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 73,
+        "verse_end": 74
+      },
+      "period": {
+        "md": "VE",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-KE-C05-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          },
+          {
+            "condition_id": "VE-KE-C05-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 2
+          },
+          {
+            "condition_id": "VE-KE-C05-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-KE-C05-O1",
+          "clause_id": "VE-KE-C05",
+          "domain": "longevity_risk",
+          "event": "physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress as Maraka indicator (traditional caution)",
+          "hi": "मारक संकेत के रूप में शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu as 2nd or 7th lord (v. 73-74). Text also advises appeasing Venus.",
+      "ambiguities": [
+        "Rahu and Ketu do not own zodiacal signs in Parashari lordship; Maraka '2nd or 7th lord' wording is approximated via placement in house 2/7 or conjunction with the 2nd/7th lord.",
+        "Traditional Maraka/longevity caution only; never a deterministic mortality forecast."
+      ],
+      "remedy": {
+        "en": "Mrityunjaya Japa, giving a goat in charity, and remedial measures for appeasing Venus.",
+        "hi": "महामृत्युंजय जप, बकरी का दान और शुक्र की शान्ति के उपाय।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

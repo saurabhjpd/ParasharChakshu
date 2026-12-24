@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "period_group": "MO_SA",
+    "passage_id": "BPHS-053-MO-SA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 53,
+      "verse_start": 32,
+      "verse_end": 38
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "MO-SA-C01",
+      "parent_passage": "BPHS-053-MO-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 32,
+        "verse_end": 34
+      },
+      "period": {
+        "md": "MO",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MO-SA-C01-L1",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "MO-SA-C01-L2",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "condition_id": "MO-SA-C01-L3",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "IN",
+            "value": [
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "MO-SA-C01-L4",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "BENEFIC_INFLUENCE",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "condition_id": "MO-SA-C01-L5",
+                "planet": "SA",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IS",
+                "value": 11
+              },
+              {
+                "condition_id": "MO-SA-C01-L6",
+                "planet": "SA",
+                "reference": "LAGNA",
+                "attribute": "STRENGTH",
+                "operator": "IS",
+                "value": "STRONG"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-SA-C01-O1",
+          "clause_id": "MO-SA-C01",
+          "domain": "children",
+          "event": "son_birth",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Birth of a son and gains from progeny",
+          "hi": "पुत्र प्राप्ति और सन्तान से लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-SA-C01-O2",
+          "clause_id": "MO-SA-C01",
+          "domain": "relationships",
+          "event": "friendship",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Friendship and profits with help of subordinates",
+          "hi": "मित्रता और अधीनस्थों के सहयोग से लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-SA-C01-O3",
+          "clause_id": "MO-SA-C01",
+          "domain": "finance",
+          "event": "gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-SA-C01-O4",
+          "clause_id": "MO-SA-C01",
+          "domain": "property",
+          "event": "land",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of land, house property and villages",
+          "hi": "भूमि, गृह और ग्राम लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-SA-C01-O5",
+          "clause_id": "MO-SA-C01",
+          "domain": "business",
+          "event": "agriculture_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Increase in agricultural production and business profits",
+          "hi": "कृषि वृद्धि और व्यापार लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-SA-C01-O6",
+          "clause_id": "MO-SA-C01",
+          "domain": "public_status",
+          "event": "govt_honour",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Recognition and favours from the government",
+          "hi": "राजकीय सम्मान और अनुग्रह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Saturn in Kendra/Trikona, own/exalted sign, own Navamsha (Capricorn/Aquarius), benefic-influenced, or 11th with strength.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MO-SA-C02",
+      "parent_passage": "BPHS-053-MO-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 35,
+        "verse_end": 35
+      },
+      "period": {
+        "md": "MO",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MO-SA-C02-L1",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "MO-SA-C02-L2",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "DEBILITATED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-SA-C02-O1",
+          "clause_id": "MO-SA-C02",
+          "domain": "spiritual_growth",
+          "event": "holy_bath",
+          "event_keys": [
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "Visits to holy places and sacred rivers",
+          "hi": "तीर्थ दर्शन और पवित्र नदियों में स्नान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-SA-C02-O2",
+          "clause_id": "MO-SA-C02",
+          "domain": "relationships",
+          "event": "public_trouble",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Troubles created by many people and enemies",
+          "hi": "अनेक लोगों और शत्रुओं से कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Saturn in 6th/8th/12th/2nd or debilitated brings pilgrimage alongside troubles from enemies.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MO-SA-C03",
+      "parent_passage": "BPHS-053-MO-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 36,
+        "verse_end": 37
+      },
+      "period": {
+        "md": "MO",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MO-SA-C03-L1",
+            "planet": "SA",
+            "reference": "MO",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "MO-SA-C03-L2",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-SA-C03-O1",
+          "clause_id": "MO-SA-C03",
+          "domain": "finance",
+          "event": "gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-SA-C03-O2",
+          "clause_id": "MO-SA-C03",
+          "domain": "relationships",
+          "event": "child_spouse_distress",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Distress or quarrels involving spouse and children",
+          "hi": "जीवनसाथी और सन्तान सम्बन्धी कष्ट या विवाद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Enjoyments and wealth gains at some times; opposition/quarrels with spouse and children at other times.",
+      "source_notes": "Saturn in Kendra or Trikona from Moon, or endowed with strength.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MO-SA-C04",
+      "parent_passage": "BPHS-053-MO-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 37,
+        "verse_end": 38
+      },
+      "period": {
+        "md": "MO",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MO-SA-C04-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7,
+          8
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-SA-C04-O1",
+          "clause_id": "MO-SA-C04",
+          "domain": "health",
+          "event": "body_pain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress, pains in the body or ailments",
+          "hi": "शारीरिक पीड़ा और रोग भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Saturn in 2nd, 7th, or 8th house causes physical distress.",
+      "ambiguities": [
+        "2nd/7th/8th placement interpreted from Lagna pending SME check against Moon-reference reading."
+      ],
+      "remedy": {
+        "en": "Mrityunjaya Japa and giving a black cow or female buffalo in charity.",
+        "hi": "मृत्युंजय जप और काली गौ या भैंस का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

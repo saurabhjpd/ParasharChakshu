@@ -5,7 +5,7 @@ from math import ceil
 from typing import Any
 
 from parashar.astrocore.annual_timing import offset
-from parashar.astrocore.dasha import running_at
+from parashar.astrocore.dasha import SECONDS_PER_DAY, running_at
 from parashar.astrocore.evidence import (
     NATURAL_BENEFICS,
     NATURAL_MALEFICS,
@@ -361,9 +361,22 @@ def judgement_planets(k: Kundali, pred: dict[str, Any]) -> list[dict[str, Any]]:
     lagna_sign = int(k.lagna["sign"])
     owners = whole_sign_lordships(lagna_sign)
     roles = functional_nature(lagna_sign)
+    active = pred.get("dasha_convergence", {}).get("vimshottari", ())
+    timing: dict[str, Any] = {}
+    if active and active[0] == "SU" and pred.get("as_of_utc") and hasattr(k, "dasha"):
+        instant = offset(datetime.fromisoformat(pred["as_of_utc"]), k.birth_utc)
+        path = running_at(k.dasha, instant)
+        if len(path) >= 2 and path[1].lords == tuple(active[:2]):
+            # Explicit conventions, not additional BPHS precision. Half-open
+            # intervals use the chart's configured year and rational offsets.
+            elapsed = instant - path[1].start
+            timing["ad_phase"] = ("START", "MIDDLE", "END")[3 * elapsed // path[1].length]
+            timing["ad_first_two_months"] = elapsed * 6 < k.dasha.year_days * SECONDS_PER_DAY
     for raw in k.planets:
         p = dict(raw)
         pid = p["id"]
+        if timing and pid == active[1]:
+            p.update(timing)
         if p.get("longitude") is not None:
             p["d9_sign"] = navamsa_sign(float(p["longitude"]))
         if pid in owners:
