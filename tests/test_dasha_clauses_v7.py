@@ -124,7 +124,7 @@ def test_ju_ve_ad_pd_v42_and_clause_ablation_and_dynamic_status() -> None:
     ]
     normal = evaluate_period_clauses("RA", "JU", "VE", planets, lagna_sign=7)
     ablated = evaluate_period_clauses(
-        "RA", "JU", "VE", planets, lagna_sign=7, disabled_clause_ids={"BPHS-055-008-012-C01"}
+        "RA", "JU", "VE", planets, lagna_sign=7, disabled_clause_ids={"RA-JU-C01"}
     )
     assert len(normal["matched_outcomes"]) > len(ablated["matched_outcomes"])
     assert not any(o["clause_id"] == "BPHS-055-008-012-C01" for o in ablated["matched_outcomes"])

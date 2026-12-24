@@ -1,0 +1,300 @@
+{
+  "meta": {
+    "period_group": "RA_MA",
+    "passage_id": "BPHS-055-RA-MA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 55,
+      "verse_start": 76,
+      "verse_end": 83
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "RA-MA-C01",
+      "parent_passage": "BPHS-055-RA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 76,
+        "verse_end": 77
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-MA-C01-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              5,
+              9,
+              11
+            ]
+          },
+          {
+            "condition_id": "RA-MA-C01-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "RA-MA-C01-L3",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10
+                ]
+              },
+              {
+                "condition_id": "RA-MA-C01-L4",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "JU",
+                  "VE",
+                  "MO",
+                  "ME"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MA-C01-O1",
+          "clause_id": "RA-MA-C01",
+          "domain": "property",
+          "event": "recovery_wealth_property",
+          "event_keys": [
+            "financial_gain",
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 76-77: Mars in 5/9/11, exalted/own sign, or Kendra with benefic influence grants recovery of lost position/wealth, property, agricultural yield, and family happiness.",
+          "hi": "५/९/११, उच्च/स्वराशि या शुभ प्रभाव सहित केंद्र में मंगल खोये धन/पद की पुनर्प्राप्ति, संपत्ति व कृषि लाभ देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [
+        "Ch. 55 v. 76 specifies benefic aspect when in Kendra; conjunction used pending aspect table integration."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MA-C02",
+      "parent_passage": "BPHS-055-RA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 78,
+        "verse_end": 79
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "RA-MA-C02-L1",
+        "planet": "MA",
+        "reference": "RA",
+        "attribute": "RELATIVE_HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          11
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MA-C02-O1",
+          "clause_id": "RA-MA-C02",
+          "domain": "career",
+          "event": "commander_position_wealth",
+          "event_keys": [
+            "professional_recognition",
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 78-79: Mars in Kendra, 5th, 9th, 3rd, or 11th FROM Rahu supports journeys, royal audience, command/leadership authority, enthusiasm, and wealth through kinsmen.",
+          "hi": "राहु से केंद्र, ३, ५, ९ या ११ भाव में मंगल नेतृत्व/सेनापति पद, उत्साह और परिजनों से धन-लाभ देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MA-C03",
+      "parent_passage": "BPHS-055-RA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 80,
+        "verse_end": 82
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "RA-MA-C03-L1",
+            "planet": "MA",
+            "reference": "RA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "RA-MA-C03-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MA-C03-O1",
+          "clause_id": "RA-MA-C03",
+          "domain": "career",
+          "event": "loss_position_wounds_conflict",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 80-82: Mars in 6th, 8th, or 12th FROM Rahu AND afflicted by malefics cautions of distress to family, loss of position, antagonism, theft, wounds, and body pain.",
+          "hi": "राहु से ६/८/१२ भाव में पाप-प्रभावित मंगल पद-हानि, पारिवारिक विरोध, चोट व शारीरिक कष्ट की सावधानी देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cumulative AND: BOTH 6/8/12 from RA AND malefic affliction required.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MA-C04",
+      "parent_passage": "BPHS-055-RA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 83,
+        "verse_end": 83
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "RA-MA-C04-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MA-C04-O1",
+          "clause_id": "RA-MA-C04",
+          "domain": "health",
+          "event": "lethargy_maraka_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 83: Mars as 2nd or 7th lord cautions of lethargy and health risk; traditional charity remedy specified.",
+          "hi": "द्वितीय/सप्तम भाव स्वामी मंगल होने पर आलस्य व स्वास्थ्य सावधानी; पारंपरिक दान उपाय।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

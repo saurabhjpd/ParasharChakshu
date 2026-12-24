@@ -23,10 +23,36 @@ from parashar.contracts.dignity import OWN_SIGNS
 from parashar.contracts.panchang import SIGN_LORD
 
 _CLAUSES_PATH = Path(__file__).parent / "dasha_clauses.json"
+_RAHU_CLASSICAL_DIR = Path(__file__).parent / "classical" / "rahu"
 _EXALTED = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7}
 _DEBILITATED = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1}
 _NATURAL_BENEFICS = {"JU", "VE", "MO", "ME"}
 _NATURAL_MALEFICS = {"SU", "MA", "SA", "RA", "KE"}
+
+
+@lru_cache(maxsize=1)
+def load_rahu_classical_clauses() -> list[dict[str, Any]]:
+    """Load manually reconstructed V8.1 classical Rahu MD & AD clauses."""
+    if not _RAHU_CLASSICAL_DIR.exists():
+        return []
+    out: list[dict[str, Any]] = []
+    for path in sorted(_RAHU_CLASSICAL_DIR.glob("*.json")):
+        data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        for cl in data.get("clauses", []):
+            period = cl.get("period") or {}
+            out.append(
+                {
+                    **cl,
+                    "chapter": (cl.get("source") or {}).get("chapter"),
+                    "verse_start": (cl.get("source") or {}).get("verse_start"),
+                    "verse_end": (cl.get("source") or {}).get("verse_end"),
+                    "md": period.get("md"),
+                    "ad": period.get("ad"),
+                    "pd": period.get("pd"),
+                    "production_enabled": True,
+                }
+            )
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -44,10 +70,22 @@ def load_applicable_clauses(
 ) -> list[dict[str, Any]]:
     """Retrieve all applicable clauses for the active MD, MD-AD, and AD-PD.
 
-    By default, excludes STAGING_UNREVIEWED clauses (production_enabled=False).
+    For Rahu Mahadasha (MD_ONLY and MD_AD), V8.1 manually reconstructed clauses under
+    `classical/rahu/` supersede the earlier generic templates. Other Mahadashas and
+    AD_PD entries are unaffected.
     """
     out: list[dict[str, Any]] = []
+    rahu_override = load_rahu_classical_clauses() if md == "RA" else []
+    overridden_parents = {c["parent_passage"] for c in rahu_override}
+    for cl in rahu_override:
+        scope = cl.get("scope")
+        if scope == "MD_ONLY" and cl.get("md") == md:
+            out.append(cl)
+        elif scope == "MD_AD" and cl.get("md") == md and cl.get("ad") == ad:
+            out.append(cl)
     for cl in load_dasha_clauses().get("clauses", []):
+        if cl.get("parent_passage") in overridden_parents:
+            continue
         if not include_staging and cl.get("production_enabled") is False:
             continue
         scope = cl.get("scope")

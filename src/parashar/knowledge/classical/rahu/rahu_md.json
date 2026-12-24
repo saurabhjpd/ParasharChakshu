@@ -1,0 +1,324 @@
+{
+  "meta": {
+    "period_group": "RA_MD",
+    "passage_id": "BPHS-047-RA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 47,
+      "verse_start": 34,
+      "verse_end": 43
+    },
+    "dignity_conventions": {
+      "exaltation": 2,
+      "moolatrikona": 3,
+      "own_primary": 11,
+      "own_alternate_sages": 6,
+      "debilitation": 8
+    },
+    "timing_qualification": "Ch. 47 v. 43: Loss of wealth at commencement, some relief and gain in own country in middle, distress/anxieties in last portion (when afflicted).",
+    "source_distinctions": [
+      "Ch. 47 v. 35 notes alternate sages regard Virgo (6) as Rahu's own sign alongside Aquarius (11)."
+    ]
+  },
+  "clauses": [
+    {
+      "clause_id": "RA-MD-C01",
+      "parent_passage": "BPHS-047-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 34,
+        "verse_end": 37
+      },
+      "period": {
+        "md": "RA",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-MD-C01-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "condition_id": "RA-MD-C01-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "EQ",
+            "value": 3
+          },
+          {
+            "condition_id": "RA-MD-C01-L3",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "IN",
+            "value": [
+              11,
+              6
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MD-C01-O1",
+          "clause_id": "RA-MD-C01",
+          "domain": "finance",
+          "event": "wealth_and_agriculture",
+          "event_keys": [
+            "financial_gain",
+            "property_acquisition",
+            "vehicle_acquisition",
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Rahu in Taurus (exaltation), Gemini (Moolatrikona), Aquarius, or Virgo (alternate own) supports wealth, agricultural yield, conveyances, house construction, children, and foreign recognition.",
+          "hi": "उच्च (वृषभ), मूलत्रिकोण (मिथुन) या स्वराशि (कुंभ/कन्या मतभेद) में राहु धन, कृषि, वाहन, गृह निर्माण, संतान व विदेश से सम्मान देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 47 v. 34-37 explicitly lists Taurus, Gemini, Aquarius, and alternate Virgo.",
+      "ambiguities": [
+        "Own sign Virgo (6) vs Aquarius (11) differs across sages (explicitly noted in v. 35)."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MD-C02",
+      "parent_passage": "BPHS-047-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 38,
+        "verse_end": 39
+      },
+      "period": {
+        "md": "RA",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "RA-MD-C02-L1",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "JU",
+                  "VE",
+                  "MO",
+                  "ME"
+                ]
+              },
+              {
+                "condition_id": "RA-MD-C02-L2",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "SIGN",
+                "operator": "IN",
+                "value": [
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  9,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "condition_id": "RA-MD-C02-L3",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              3,
+              4,
+              7,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MD-C02-O1",
+          "clause_id": "RA-MD-C02",
+          "domain": "career",
+          "event": "government_and_foreign_wealth",
+          "event_keys": [
+            "financial_gain",
+            "professional_recognition",
+            "foreign_travel"
+          ],
+          "direction": "SUPPORT",
+          "en": "Benefic-influenced Rahu in a benefic sign and houses 1/3/4/7/10/11 gives comforts through government, wealth from foreign authorities, and domestic felicity.",
+          "hi": "शुभ प्रभाव व शुभ राशि में १/३/४/७/१०/११ भाव स्थित राहु शासन-कृपा, विदेशी पक्ष से धन और गृह-सुख देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 47 v. 38-39: exact house set is [1, 3, 4, 7, 10, 11] (note 5 and 9 are NOT listed here).",
+      "ambiguities": [
+        "Aspect-by-benefics predicate requires full planetary aspect table; conjunction/benefic sign evaluated here."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MD-C03",
+      "parent_passage": "BPHS-047-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 40,
+        "verse_end": 40
+      },
+      "period": {
+        "md": "RA",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "RA-MD-C03-L1",
+        "planet": "RA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MD-C03-O1",
+          "clause_id": "RA-MD-C03",
+          "domain": "health",
+          "event": "troubles_and_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Rahu in the 8th or 12th house during its Mahadasha produces troubles and distress.",
+          "hi": "अष्टम या द्वादश भाव स्थित राहु महादशा में अनेक प्रकार के कष्ट व बाधाएँ देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 47 v. 40 specifies ONLY 8th and 12th houses (NOT 6th).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MD-C04",
+      "parent_passage": "BPHS-047-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 41,
+        "verse_end": 43
+      },
+      "period": {
+        "md": "RA",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-MD-C04-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "RA-MD-C04-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "EQ",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MD-C04-O1",
+          "clause_id": "RA-MD-C04",
+          "domain": "career",
+          "event": "loss_of_position_and_distress",
+          "event_keys": [
+            "career_setbacks",
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Rahu associated with a malefic or in debilitation (Scorpio) warns of loss of position, residential disruption, mental agony, and family distress; wealth loss at start, partial relief in middle, anxiety near end.",
+          "hi": "पाप ग्रह युत या नीच (वृश्चिक) राहु पद-हानि, गृह-बाधा, मानसिक तनाव व पारिवारिक कष्ट का संकेत देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 47 v. 41-43; maraka conjunction requires chart-specific maraka lord computation.",
+      "ambiguities": [
+        "Scorpio (8) is Rahu's debilitation in Ch. 47 v. 34, whereas Ch. 55 v. 1 lists Scorpio as favourable for RA-RA."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

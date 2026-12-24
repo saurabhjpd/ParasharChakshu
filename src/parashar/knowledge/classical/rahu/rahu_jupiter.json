@@ -1,0 +1,481 @@
+{
+  "meta": {
+    "period_group": "RA_JU",
+    "passage_id": "BPHS-055-RA-JU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 55,
+      "verse_start": 8,
+      "verse_end": 20
+    },
+    "source_distinctions": [
+      "Ch. 55 v. 8-12 covers Lagna-based dignity, Navamsha dignity, and Kendra/Trikona placement.",
+      "Ch. 55 v. 13-14 covers debilitation, combustion, 6/8/12 from Lagna, enemy sign, and malefic association.",
+      "Ch. 55 v. 15-17 requires BOTH favourable placement from Rahu [1,2,3,4,5,7,9,10,11] AND strength.",
+      "Ch. 55 v. 18-20 covers 6/8/12 from Rahu OR malefic association, and 2nd/7th lord maraka."
+    ]
+  },
+  "clauses": [
+    {
+      "clause_id": "RA-JU-C01",
+      "parent_passage": "BPHS-055-RA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 8,
+        "verse_end": 12
+      },
+      "period": {
+        "md": "RA",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-JU-C01-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "RA-JU-C01-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "IN",
+            "value": [
+              4,
+              9,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-JU-C01-O1",
+          "clause_id": "RA-JU-C01",
+          "domain": "career",
+          "event": "dignity_position_and_wealth",
+          "event_keys": [
+            "professional_recognition",
+            "financial_gain",
+            "vehicle_acquisition",
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 8-12: Jupiter exalted, in own sign, own Navamsha (9, 12), or exalted Navamsha (4) grants position, royal favour, waxing wealth, conveyances, pilgrimage, and family happiness.",
+          "hi": "गुरु उच्च, स्वराशि, स्वनवांश (धनु/मीन) या उच्चनवांश (कर्क) में होने पर पद-प्रतिष्ठा, राज-कृपा, बढ़ती समृद्धि, वाहन, तीर्थयात्रा व पारिवारिक सुख देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Separated dignity/Navamsha clause from Lagna Kendra/Trikona placement.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-JU-C02",
+      "parent_passage": "BPHS-055-RA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 8,
+        "verse_end": 12
+      },
+      "period": {
+        "md": "RA",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "RA-JU-C02-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          4,
+          5,
+          7,
+          9,
+          10
+        ]
+      },
+      "exceptions": [
+        {
+          "exception_id": "RA-JU-C02-EXC-01",
+          "reason": "Suppressed if Jupiter is combust or debilitated without Neecha Bhanga (Ch. 55 v. 13-14).",
+          "condition": {
+            "any": [
+              {
+                "condition_id": "RA-JU-C02-E1",
+                "planet": "JU",
+                "reference": "LAGNA",
+                "attribute": "COMBUST",
+                "operator": "IS",
+                "value": true
+              },
+              {
+                "all": [
+                  {
+                    "condition_id": "RA-JU-C02-E2",
+                    "planet": "JU",
+                    "reference": "LAGNA",
+                    "attribute": "DIGNITY",
+                    "operator": "EQ",
+                    "value": "DEBILITATED"
+                  },
+                  {
+                    "condition_id": "RA-JU-C02-E3",
+                    "planet": "JU",
+                    "reference": "LAGNA",
+                    "attribute": "NEECHA_BHANGA",
+                    "operator": "IS",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "RA-JU-C02-O1",
+          "clause_id": "RA-JU-C02",
+          "domain": "career",
+          "event": "kendra_trikona_elevation",
+          "event_keys": [
+            "professional_recognition",
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 8-12: Jupiter in a Kendra or Trikona from Lagna supports gain of position, success in desired ventures, and devotion to preceptors/deities.",
+          "hi": "लग्न से केंद्र या त्रिकोण में स्थित गुरु पद-लाभ, अभीष्ट कार्यों की सिद्धि और धर्म-कर्म में सहायक होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-JU-C03",
+      "parent_passage": "BPHS-055-RA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 13,
+        "verse_end": 14
+      },
+      "period": {
+        "md": "RA",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-JU-C03-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "condition_id": "RA-JU-C03-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "COMBUST",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "condition_id": "RA-JU-C03-L3",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "RA-JU-C03-L4",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-JU-C03-O1",
+          "clause_id": "RA-JU-C03",
+          "domain": "finance",
+          "event": "wealth_loss_obstacles_defamation",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 13-14: Debilitated, combust, enemy-sign, 6/8/12, or malefic-associated Jupiter warns of wealth loss, obstacles, defamation, and distress to spouse/children.",
+          "hi": "नीच, अस्त, शत्रु-राशि, ६/८/१२ भाव या पाप-युत गुरु धन-हानि, कार्य-बाधा, अपयश व परिवार-कष्ट का संकेत देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Note v. 14 also mentions 'entrustment of governmental authority' — preserved in ambiguities.",
+      "ambiguities": [
+        "Ch. 55 v. 14 anomalously includes 'entrustment of governmental authority' inside an adverse verse; kept separate pending Sanskrit verification."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-JU-C04",
+      "parent_passage": "BPHS-055-RA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 15,
+        "verse_end": 17
+      },
+      "period": {
+        "md": "RA",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "RA-JU-C04-L1",
+            "planet": "JU",
+            "reference": "RA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "RA-JU-C04-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-JU-C04-O1",
+          "clause_id": "RA-JU-C04",
+          "domain": "property",
+          "event": "land_good_food_charity",
+          "event_keys": [
+            "property_acquisition",
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 15-17: Jupiter in Kendra, Trikona, 11th, 2nd, or 3rd FROM Rahu AND endowed with strength gives land gains, good food, and charitable/religious inclinations.",
+          "hi": "राहु से केंद्र, त्रिकोण, २, ३ या ११ भाव में तथा बली गुरु भूमि लाभ, उत्तम भोजन और धर्म-कर्म देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cumulative AND: relative house from RA AND strength BOTH required; missing strength stays UNKNOWN.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-JU-C05",
+      "parent_passage": "BPHS-055-RA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 18,
+        "verse_end": 19
+      },
+      "period": {
+        "md": "RA",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-JU-C05-L1",
+            "planet": "JU",
+            "reference": "RA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "RA-JU-C05-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-JU-C05-O1",
+          "clause_id": "RA-JU-C05",
+          "domain": "finance",
+          "event": "loss_and_body_distress",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 18-19: Jupiter in 6th, 8th, or 12th FROM Rahu, or associated with malefics, brings loss of wealth and physical distress.",
+          "hi": "राहु से ६/८/१२ भाव में अथवा पाप ग्रह युत गुरु धन-हानि और शारीरिक कष्ट दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-JU-C06",
+      "parent_passage": "BPHS-055-RA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "period": {
+        "md": "RA",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "RA-JU-C06-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-JU-C06-O1",
+          "clause_id": "RA-JU-C06",
+          "domain": "health",
+          "event": "maraka_lordship_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 19-20: Jupiter owning 2nd or 7th house indicates heightened health caution; remedy is worship of Lord Shiva.",
+          "hi": "द्वितीय या सप्तम भाव स्वामी गुरु होने पर स्वास्थ्य के प्रति विशेष सावधानी; उपाय: शिव आराधना।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Worship of Lord Shiva for health and relief.",
+        "hi": "स्वास्थ्य और शांति हेतु भगवान शिव की आराधना।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

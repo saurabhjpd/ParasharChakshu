@@ -1,0 +1,306 @@
+{
+  "meta": {
+    "period_group": "RA_RA",
+    "passage_id": "BPHS-055-RA-RA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 55,
+      "verse_start": 1,
+      "verse_end": 7
+    },
+    "source_distinctions": [
+      "SIXTH HOUSE: BPHS Ch. 55 v. 1-4 treats the 6th house (alongside 3, 10, 11) as FAVOURABLE when in Cancer/Scorpio/Virgo/Sagittarius. By contrast, user-supplied Hindi JDF treats 6/8/12 as `difficult_house` (JDF-RA-RA-04 CAUTION) while also allowing `growth_house` (3/6/10/11) under JDF-RA-RA-02 SUPPORT.",
+      "SCORPIO SIGN: Ch. 55 v. 1 lists Scorpio as favourable in RA-RA, contrasting with Ch. 47 v. 34 which lists Scorpio as Rahu's debilitation."
+    ]
+  },
+  "clauses": [
+    {
+      "clause_id": "RA-RA-C01",
+      "parent_passage": "BPHS-055-RA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 1,
+        "verse_end": 4
+      },
+      "period": {
+        "md": "RA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "RA-RA-C01-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "IN",
+            "value": [
+              4,
+              6,
+              8,
+              9
+            ]
+          },
+          {
+            "condition_id": "RA-RA-C01-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              3,
+              6,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-RA-C01-O1",
+          "clause_id": "RA-RA-C01",
+          "domain": "career",
+          "event": "kingdom_enthusiasm_property",
+          "event_keys": [
+            "professional_recognition",
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 1-4: Rahu in Cancer, Virgo, Scorpio, or Sagittarius AND in the 3rd, 6th, 10th, or 11th house gives authority, enthusiasm, royal favour, family happiness, and property increase.",
+          "hi": "राहु कर्क, कन्या, वृश्चिक या धनु राशि में तथा ३/६/१०/११ भाव में होने पर अधिकार, उत्साह, राज-कृपा, पारिवारिक सुख व संपत्ति वृद्धि होती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cumulative AND between sign set [4,6,8,9] and house set [3,6,10,11].",
+      "ambiguities": [
+        "6th house conflicts with JDF-RA-RA-04 (cautionary) — kept distinct and documented."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-RA-C02",
+      "parent_passage": "BPHS-055-RA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 1,
+        "verse_end": 4
+      },
+      "period": {
+        "md": "RA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "RA-RA-C02-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "condition_id": "RA-RA-C02-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "JU",
+              "VE",
+              "MA",
+              "SA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-RA-C02-O1",
+          "clause_id": "RA-RA-C02",
+          "domain": "career",
+          "event": "yogakaraka_exalted_authority",
+          "event_keys": [
+            "professional_recognition",
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 1-4: Rahu in his exaltation (Taurus) conjunct a Yogakaraka planet bestows authority, enthusiasm, and property gains.",
+          "hi": "उच्च राशि (वृषभ) में योगकारक ग्रह से युत राहु अधिकार, उत्साह और संपत्ति लाभ देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Exact Yogakaraka depends on Lagna (MA for Cancer/Leo, SA for Taurus/Libra, VE for Capricorn/Aquarius, JU/VE qualifiers).",
+      "ambiguities": [
+        "Chart-specific Yogakaraka flag can refine the candidate conjunction set."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-RA-C03",
+      "parent_passage": "BPHS-055-RA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 5,
+        "verse_end": 6
+      },
+      "period": {
+        "md": "RA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-RA-C03-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "RA-RA-C03-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-RA-C03-O1",
+          "clause_id": "RA-RA-C03",
+          "domain": "family",
+          "event": "thieves_officials_family_distress",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 5-6: Rahu in 8th or 12th house, or associated with malefics, warns of danger from thieves, wounds, antagonism with officials, and distress to kinsmen, spouse, and children.",
+          "hi": "अष्टम/द्वादश भाव या पाप ग्रह युत राहु चोर-भय, चोट, अधिकारियों से विरोध तथा परिजनों व संतान को कष्ट दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Explicitly excludes 6th house (6th is listed in v. 1-4).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-RA-C04",
+      "parent_passage": "BPHS-055-RA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "period": {
+        "md": "RA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-RA-C04-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          },
+          {
+            "condition_id": "RA-RA-C04-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "OWNS_HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-RA-C04-O1",
+          "clause_id": "RA-RA-C04",
+          "domain": "health",
+          "event": "maraka_distress_and_disease",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 7: Rahu in 2nd or 7th house (or owning 2nd/7th) brings distress and diseases; remedy is Rahu mantra recitation and charity.",
+          "hi": "द्वितीय या सप्तम भाव में राहु (अथवा स्वामी) होने पर कष्ट और रोग की आशंका; उपाय: राहु मंत्र जप व दान।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [
+        "Nodes do not have classical ownership in all schools; HOUSE IN [2, 7] is unambiguous, OWNS_HOUSE [2, 7] returns [] when no ownership applies."
+      ],
+      "remedy": {
+        "en": "Recitation of Rahu mantras and charity of items ruled by Rahu.",
+        "hi": "राहु मंत्र जप एवं राहु से संबंधित वस्तुओं का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "period_group": "RA_MO",
+    "passage_id": "BPHS-055-RA-MO",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 55,
+      "verse_start": 68,
+      "verse_end": 75
+    },
+    "source_distinctions": [
+      "BPHS Ch. 55 v. 74 explicitly specifies 2nd OR 12th lord (NOT 7th lord!) for Moon in RA-MO."
+    ]
+  },
+  "clauses": [
+    {
+      "clause_id": "RA-MO-C01",
+      "parent_passage": "BPHS-055-RA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 68,
+        "verse_end": 70
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "RA-MO-C01-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "RA-MO-C01-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "RA-MO-C01-L3",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "EQ",
+                "value": "FRIEND"
+              },
+              {
+                "condition_id": "RA-MO-C01-L4",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "JU",
+                  "VE",
+                  "ME"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MO-C01-O1",
+          "clause_id": "RA-MO-C01",
+          "domain": "property",
+          "event": "wealth_health_land_conveyance",
+          "event_keys": [
+            "financial_gain",
+            "property_acquisition",
+            "vehicle_acquisition",
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 68-70: Moon exalted, own sign, Kendra, Trikona, 11th, or friendly sign with benefic influence brings authority, wealth, sound health, conveyances, house, and landed property.",
+          "hi": "उच्च, स्वराशि, केंद्र, त्रिकोण, ११ या शुभ प्रभाव सहित मित्र राशि में चन्द्र अधिकार, धन, स्वास्थ्य, वाहन और भूमि लाभ देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MO-C02",
+      "parent_passage": "BPHS-055-RA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 71,
+        "verse_end": 72
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "RA-MO-C02-L1",
+        "planet": "MO",
+        "reference": "RA",
+        "attribute": "RELATIVE_HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          4,
+          5,
+          7,
+          9,
+          10,
+          11
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MO-C02-O1",
+          "clause_id": "RA-MO-C02",
+          "domain": "finance",
+          "event": "lakshmi_grace_success",
+          "event_keys": [
+            "financial_gain",
+            "professional_recognition",
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 55 v. 71-72: Moon in 5th, 9th, Kendra, or 11th FROM Rahu brings Goddess Lakshmi's beneficence, all-round success, wealth, and good reputation.",
+          "hi": "राहु से ५, ९, केंद्र या ११ भाव में चन्द्र लक्ष्मी-कृपा, सफलता, धन और सुयश देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MO-C03",
+      "parent_passage": "BPHS-055-RA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 73,
+        "verse_end": 74
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "RA-MO-C03-L1",
+            "planet": "MO",
+            "reference": "RA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "RA-MO-C03-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "WEAK"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MO-C03-O1",
+          "clause_id": "RA-MO-C03",
+          "domain": "health",
+          "event": "weak_dusthana_travel_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 73-74: Moon bereft of strength AND in 6th, 8th, or 12th FROM Rahu cautions of domestic disturbances, theft during travel, and digestive disorders.",
+          "hi": "राहु से ६/८/१२ भाव में बलहीन चन्द्र गृह-बाधा, यात्रा में हानि और उदर विकार की सावधानी देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cumulative AND: BOTH 6/8/12 from RA AND WEAK strength required.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "RA-MO-C04",
+      "parent_passage": "BPHS-055-RA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 55,
+        "verse_start": 74,
+        "verse_end": 75
+      },
+      "period": {
+        "md": "RA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "RA-MO-C04-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "RA-MO-C04-O1",
+          "clause_id": "RA-MO-C04",
+          "domain": "health",
+          "event": "lordship_2_12_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 55 v. 74-75: Moon as 2nd or 12th lord calls for health vigilance; note BPHS explicitly cites 2nd or 12th (NOT 7th).",
+          "hi": "द्वितीय या द्वादश भाव स्वामी चन्द्र होने पर स्वास्थ्य सावधानी।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
