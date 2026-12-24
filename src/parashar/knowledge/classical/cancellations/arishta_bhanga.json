@@ -1,0 +1,678 @@
+{
+  "meta": {
+    "domain_group": "CANCELLATIONS",
+    "module": "arishta_bhanga",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 10,
+      "verse_start": 1,
+      "verse_end": 8
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V10B-ARISHTA-B-C01",
+      "parent_passage": "BPHS-010-ARISHTA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 10,
+        "verse_start": 2,
+        "verse_end": 2
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-ARISHTA-GENERAL",
+      "affected_planet": null,
+      "affected_house": 1,
+      "extent": "FULL",
+      "remaining_adverse_conditions": [
+        "Benefic planetary strength, combustion, and malefic affliction must still be checked.",
+        "Does not guarantee specific longevity or medical outcomes."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "ME",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "planet": "JU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C01-O1",
+          "clause_id": "V10B-ARISHTA-B-C01",
+          "domain": "health",
+          "event": "arishta_mitigation_benefic_kendra",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally serves as a major protective counterbalance against general arishta vulnerabilities when Mercury, Jupiter, or Venus occupies a kendra (1/4/7/10) from the Lagna.",
+          "hi": "परंपरागत रूप से जब बुध, गुरु या शुक्र लग्न से केंद्र भाव (1/4/7/10) में स्थित हों, तो सामान्य अरिष्ट संवेदनशीलताओं के विरुद्ध यह एक प्रमुख सुरक्षात्मक प्रभाव माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 10 v. 2: Mercury, Jupiter, or Venus in an angle from Lagna.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C02",
+      "parent_passage": "BPHS-010-ARISHTA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 10,
+        "verse_start": 3,
+        "verse_end": 3
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-ARISHTA-GENERAL",
+      "affected_planet": "JU",
+      "affected_house": 1,
+      "extent": "FULL",
+      "remaining_adverse_conditions": [
+        "Requires Jupiter to possess genuine strength (not severely weakened or afflicted).",
+        "Specific house-level challenges elsewhere in the chart remain active."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "JU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 1
+          },
+          {
+            "planet": "JU",
+            "attribute": "STRENGTH",
+            "operator": "EQ",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C02-O1",
+          "clause_id": "V10B-ARISHTA-B-C02",
+          "domain": "health",
+          "event": "arishta_mitigation_strong_jupiter_lagna",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally acts as a strong protective antidote against general arishta patterns when a strong Jupiter occupies the Lagna.",
+          "hi": "परंपरागत रूप से लग्न में स्थित बलवान गुरु को सामान्य अरिष्ट योगों के विरुद्ध एक सशक्त रक्षात्मक कारक माना गया है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 10 v. 3: single strong Jupiter in Lagna wards off evils.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C03",
+      "parent_passage": "BPHS-010-ARISHTA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 10,
+        "verse_start": 4,
+        "verse_end": 4
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-ARISHTA-GENERAL",
+      "affected_planet": "LORD_01",
+      "affected_house": 1,
+      "extent": "FULL",
+      "remaining_adverse_conditions": [
+        "Combustion, debilitation, or heavy malefic conjunction can reduce mitigation."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "LORD_01",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "planet": "LORD_01",
+            "attribute": "STRENGTH",
+            "operator": "EQ",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C03-O1",
+          "clause_id": "V10B-ARISHTA-B-C03",
+          "domain": "health",
+          "event": "arishta_mitigation_strong_lagna_lord_kendra",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally indicates strong resilience and mitigation of general arishta vulnerabilities when the Lagna lord is strong and placed in a kendra (1/4/7/10).",
+          "hi": "परंपरागत रूप से जब लग्नेश बलवान होकर केंद्र भाव (1/4/7/10) में स्थित हो, तो सामान्य अरिष्ट संवेदनशीलता कम होकर उच्च प्रतिरोधक क्षमता के संकेत मिलते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 10 v. 4: strong Lagna lord in an angle counteracts evils.",
+      "ambiguities": [
+        "Requires LORD_01 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C04",
+      "parent_passage": "BPHS-010-ARISHTA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 10,
+        "verse_start": 5,
+        "verse_end": 5
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-ARISHTA-GENERAL",
+      "affected_planet": null,
+      "affected_house": 1,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Requires birth-time day/night and lunar paksha verification.",
+        "Other specific arishta configurations remain to be checked."
+      ],
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C04-O1",
+          "clause_id": "V10B-ARISHTA-B-C04",
+          "domain": "health",
+          "event": "arishta_mitigation_paksha_daynight_aspect",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally mitigates general vulnerability when a benefic aspects the Lagna for a bright-half night birth, or when a malefic aspects the Lagna for a dark-half day birth.",
+          "hi": "परंपरागत रूप से शुक्ल पक्ष की रात्रि में जन्म होने पर लग्न पर शुभ दृष्टि, या कृष्ण पक्ष के दिन में जन्म होने पर लग्न पर पाप दृष्टि को अरिष्ट शमन कारक माना गया है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 10 v. 5: paksha + day/night birth aspect rule on Lagna.",
+      "ambiguities": [
+        "Requires paksha (bright/dark half) and diurnal/nocturnal birth flags."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C05",
+      "parent_passage": "BPHS-010-ARISHTA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 10,
+        "verse_start": 6,
+        "verse_end": 6
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 12,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-TWELFTH-HOUSE-ARISHTA",
+      "affected_planet": "SU",
+      "affected_house": 12,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Applies specifically to Libra Lagna charts.",
+        "Sun's debilitation in Libra applies only to house 1, not house 12 (Virgo).",
+        "Does not guarantee any fixed numerical lifespan."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "SU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 12
+          },
+          {
+            "planet": "SU",
+            "attribute": "SIGN",
+            "operator": "EQ",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C05-O1",
+          "clause_id": "V10B-ARISHTA-B-C05",
+          "domain": "health",
+          "event": "arishta_mitigation_libra_sun_12th",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "For Libra Lagna (Sun in Virgo as 12th house), traditional texts treat this placement as protective against 12th-house arishta vulnerabilities and supportive of vitality.",
+          "hi": "तुला लग्न के लिए (द्वादश भाव कन्या राशि में सूर्य), परंपरागत ग्रंथ इसे द्वादश भाव संबंधी अरिष्ट संवेदनशीलता से सुरक्षा और जीवन-शक्ति के लिए सहायक मानते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 10 v. 6: Sun in 12th for Libra Lagna (encoded as Sun in house 12 and sign 6/Virgo). Literal 100-year claim intentionally softened for safety.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C06",
+      "parent_passage": "BPHS-010-ARISHTA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 10,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-MARS-ARISHTA",
+      "affected_planet": "MA",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Mitigates Mars-driven strain; other planetary afflictions remain unaffected."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "MA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "JU"
+            ]
+          },
+          {
+            "planet": "MA",
+            "attribute": "RELATIVE_HOUSE",
+            "reference": "JU",
+            "operator": "IN",
+            "value": [
+              5,
+              7,
+              9
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C06-O1",
+          "clause_id": "V10B-ARISHTA-B-C06",
+          "domain": "family",
+          "event": "arishta_mitigation_mars_jupiter_link",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally indicates supportive protection for both the native and maternal significations when Mars is conjunct with or receives Jupiter's full aspect (5th, 7th, or 9th).",
+          "hi": "परंपरागत रूप से जब मंगल गुरु से युत हो या गुरु की पूर्ण दृष्टि (5/7/9) में हो, तो जातक और मातृ-संबंधी पक्ष दोनों के लिए शुभ सुरक्षात्मक प्रभाव माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 10 v. 7: Mars joined or aspected by Jupiter.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C07",
+      "parent_passage": "BPHS-010-ARISHTA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 10,
+        "verse_start": 8,
+        "verse_end": 8
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-ARISHTA-GENERAL",
+      "affected_planet": null,
+      "affected_house": 1,
+      "extent": "FULL",
+      "remaining_adverse_conditions": [
+        "Full clause requires verifying Shubha-Kartari (benefic hemming) around malefics."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "JU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C07-O1",
+          "clause_id": "V10B-ARISHTA-B-C07",
+          "domain": "health",
+          "event": "arishta_mitigation_benefics_kendra_trikona",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally indicates rapid mitigation of house-level vulnerabilities when malefics are surrounded by benefics while kendras or trikonas are occupied by benefics.",
+          "hi": "परंपरागत रूप से जब पाप ग्रह शुभ ग्रहों से घिरे हों और केंद्र या त्रिकोण भावों में शुभ ग्रह स्थित हों, तो संबंधित भावों की अशुभता शीघ्र शांत होने के संकेत माने जाते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 10 v. 8: malefics hemmed by benefics with benefics in kendra/trikona. Executable subset checks Jupiter or Venus in kendra/trikona.",
+      "ambiguities": [
+        "Shubha-Kartari hemming check around each malefic is not yet encoded as a leaf op."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C08",
+      "parent_passage": "BPHS-009-MOON-DUSTHANA-ARISHTA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 9,
+        "verse_start": 3,
+        "verse_end": 4
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-V03-MOON-IN-DUSTHANA",
+      "affected_planet": "MO",
+      "affected_house": 8,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "If a malefic also aspects the Moon, vulnerability may remain partially active.",
+        "Non-deterministic framing only; no lifespan or medical claim."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "MO",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "planet": "MO",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C08-O1",
+          "clause_id": "V10B-ARISHTA-B-C08",
+          "domain": "health",
+          "event": "arishta_partial_relief_moon_benefic_aspect",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally provides partial mitigation to Moon-in-dusthana (6/8/12) vulnerability when the Moon receives a benefic full aspect.",
+          "hi": "परंपरागत रूप से त्रिक भाव (6/8/12) में स्थित चंद्रमा पर शुभ ग्रह की पूर्ण दृष्टि होने से अरिष्ट संवेदनशीलता में आंशिक राहत मानी जाती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 9 v. 3-4: benefic aspect mitigates Moon in 6th/8th/12th. Specific age figure ('up to 8') intentionally omitted for safety.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-ARISHTA-B-C09",
+      "parent_passage": "BPHS-009-TWELFTH-HOUSE-ARISHTA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 9,
+        "verse_start": 11,
+        "verse_end": 11
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 12,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-009-V11-TWELFTH-HOUSE-PLANETS",
+      "affected_planet": null,
+      "affected_house": 12,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Applies specifically to 12th-house vulnerability; other chart factors remain."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "SU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 6
+          },
+          {
+            "planet": "MO",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 6
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-ARISHTA-B-C09-O1",
+          "clause_id": "V10B-ARISHTA-B-C09",
+          "domain": "health",
+          "event": "arishta_partial_relief_12th_aspect",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally indicates partial counteraction of 12th-house arishta patterns when the luminaries or Venus aspect the 12th house from the 6th.",
+          "hi": "परंपरागत रूप से सूर्य, चंद्रमा या शुक्र की षष्ठ भाव से द्वादश भाव पर दृष्टि द्वादश भाव संबंधी अरिष्ट प्रभाव को आंशिक रूप से संतुलित करती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 9 v. 11: aspect of luminaries, Venus, or Rahu on the 12th house counteracts 12th-house evils. Rahu aspect omitted pending Rahu-aspect convention.",
+      "ambiguities": [
+        "Santhanam PDF also lists Rahu's aspect on 12th; Rahu aspect omitted."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}

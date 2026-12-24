@@ -1,0 +1,724 @@
+{
+  "meta": {
+    "domain_group": "CANCELLATIONS",
+    "module": "other_cancellations",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 37,
+      "verse_start": 11,
+      "verse_end": 13
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C01",
+      "parent_passage": "BPHS-037-KEMADRUMA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 37,
+        "verse_start": 11,
+        "verse_end": 13
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_MOON",
+      "unconditional": false,
+      "target_rule_or_condition": "KEMADRUMA_YOGA",
+      "affected_planet": "MO",
+      "affected_house": null,
+      "extent": "FULL",
+      "remaining_adverse_conditions": [
+        "Sun is excluded by classical definition; only non-luminaries cancel via 2nd/12th.",
+        "If Moon is separately afflicted or weak, emotional/financial variability may persist."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "MA",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              12
+            ]
+          },
+          {
+            "planet": "ME",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              12
+            ]
+          },
+          {
+            "planet": "JU",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              12
+            ]
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              12
+            ]
+          },
+          {
+            "planet": "SA",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C01-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C01",
+          "domain": "mind",
+          "event": "kemadruma_cancelled_moon_flanking",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Cancels Kemadruma Yoga when Mars, Mercury, Jupiter, Venus, or Saturn joins the Moon or occupies the 2nd or 12th house from the Moon.",
+          "hi": "जब मंगल, बुध, गुरु, शुक्र या शनि चंद्रमा के साथ हों या चंद्रमा से द्वितीय या द्वादश भाव में स्थित हों, तो केमद्रुम योग भंग माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 37 v. 11-13: Kemadruma is formed only when no planet (excluding Sun) is with Moon or in 2nd/12th from Moon.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C02",
+      "parent_passage": "BPHS-037-KEMADRUMA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 37,
+        "verse_start": 11,
+        "verse_end": 13
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "KEMADRUMA_YOGA",
+      "affected_planet": "MO",
+      "affected_house": 1,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Lunar isolation themes may still appear mildly if no planet flanks the Moon."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "MA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "planet": "ME",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "planet": "JU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "planet": "SA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C02-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C02",
+          "domain": "mind",
+          "event": "kemadruma_cancelled_planet_in_kendra",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally cancels or strongly mitigates Kemadruma Yoga when a non-luminary classical planet (Mars, Mercury, Jupiter, Venus, or Saturn) occupies a kendra (1/4/7/10) from the Lagna.",
+          "hi": "परंपरागत रूप से जब मंगल, बुध, गुरु, शुक्र या शनि लग्न से केंद्र भाव (1/4/7/10) में स्थित हों, तो केमद्रुम योग भंग या पर्याप्त शांत हो जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 37 v. 11-13: '...or in a Kendra from Lagna' condition prevents Kemadruma.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C03",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 16,
+        "verse_end": 17
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "V10B-DARIDRA-C13",
+      "affected_planet": "ME",
+      "affected_house": 2,
+      "extent": "FULL",
+      "remaining_adverse_conditions": [
+        "Requires Mercury itself not to be severely debilitated or combust for full benefit."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "MA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "planet": "SA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "planet": "ME",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C03-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C03",
+          "domain": "wealth",
+          "event": "daridra_mars_saturn_cancelled_by_mercury",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Nullifies the Mars-Saturn-in-2nd poverty yoga and traditionally turns the combination toward strong wealth potential when Mercury aspects the 2nd house from the 8th.",
+          "hi": "अष्टम भाव से बुध की सप्तम दृष्टि द्वितीयस्थ मंगल-शनि योग से उत्पन्न दारिद्र्य संकेत को निरस्त कर परंपरागत रूप से समृद्धि की ओर परिवर्तित करती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 16-17: Mercury aspecting Mars and Saturn in 2nd house reverses wealth destruction into great wealth.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C04",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 17,
+        "verse_end": 18
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "V10B-DARIDRA-C14",
+      "affected_planet": "SU",
+      "affected_house": 2,
+      "extent": "FULL",
+      "remaining_adverse_conditions": [
+        "Other 2nd-house or 2nd-lord afflictions remain independent considerations."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "SU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "planet": "SU",
+            "attribute": "RELATIVE_HOUSE",
+            "reference": "SA",
+            "operator": "NOT_IN",
+            "value": [
+              3,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C04-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C04",
+          "domain": "wealth",
+          "event": "sun_in_2nd_without_saturn_aspect",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When the Sun occupies the 2nd house free from Saturn's full aspect (3rd, 7th, or 10th), traditional doctrine indicates wealth and recognition rather than financial strain.",
+          "hi": "जब द्वितीय भाव में स्थित सूर्य शनि की पूर्ण दृष्टि (3/7/10) से मुक्त हो, तो शास्त्रीय मत से आर्थिक कठिनाई के स्थान पर समृद्धि और प्रतिष्ठा के संकेत मिलते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 17-18: Sun in 2nd without Saturn's aspect yields riches/fame.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C05",
+      "parent_passage": "BPHS-039-RAJA-YOGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DUSTHANA_LORD_AFFLICTION",
+      "affected_planet": "LORD_01",
+      "affected_house": 1,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Requires Lagna lord to be in own or exaltation sign and linked to Lagna.",
+        "Does not eliminate dusthana themes completely."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "LORD_01",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "planet": "LORD_06",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "planet": "LORD_08",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "planet": "LORD_12",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C05-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C05",
+          "domain": "career",
+          "event": "viparita_style_dusthana_weakness_reversal",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally forms a Viparita-style protective Raja Yoga when the 6th, 8th, and 12th lords are weak (debilitated/enemy/combust) while a strong Lagna lord in own or exaltation sign supports the Lagna.",
+          "hi": "परंपरागत रूप से जब षष्ठेश, अष्टमेश और द्वादशेश कमजोर (नीच/शत्रु/अस्त) हों और स्वराशि या उच्च राशिस्थ लग्नेश लग्न को बल दे, तो विपरीत-सदृश राजयोग का सुरक्षात्मक फल मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 39 v. 19-20: 6/8/12 lords in fall, inimical sign, or combustion while Lagna lord in own/exaltation aspects Lagna.",
+      "ambiguities": [
+        "Requires LORD_01/06/08/12 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C06",
+      "parent_passage": "BPHS-039-RAJA-YOGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 29,
+        "verse_end": 31
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATED_PLANET_IN_3_6_8_11",
+      "affected_planet": null,
+      "affected_house": 1,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Requires the debilitated planet to cast a full aspect on the Lagna.",
+        "Other adverse indicators for the planet's own karakatvas may remain."
+      ],
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C06-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C06",
+          "domain": "career",
+          "event": "debilitated_dusthana_upachaya_aspect_lagna",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally mitigates debilitation and supports elevation when a debilitated planet placed in the 3rd, 6th, 8th, or 11th house aspects the Lagna.",
+          "hi": "परंपरागत रूप से जब 3, 6, 8 या 11वें भाव में स्थित नीच ग्रह लग्न पर दृष्टि डाले, तो नीचत्व का प्रभाव शांत होकर उन्नति के संकेत माने जाते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 39 v. 29-31: debilitated planet in 6th/8th/3rd/11th aspecting Lagna.",
+      "ambiguities": [
+        "Requires house-level aspect check on Lagna from arbitrary graha."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C07",
+      "parent_passage": "BPHS-048-DASHA-MITIGATION",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 48,
+        "verse_start": 14,
+        "verse_end": 17
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "LORD_06",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DUSTHANA_LORD_DASHA_ADVERSITY",
+      "affected_planet": "LORD_06",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Mitigates dasha adversity of 6th/8th/12th lords; natal house themes remain."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "LORD_06",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "house": 5,
+            "operator": "EQ",
+            "value": true
+          },
+          {
+            "planet": "LORD_06",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "house": 9,
+            "operator": "EQ",
+            "value": true
+          },
+          {
+            "planet": "LORD_08",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "house": 5,
+            "operator": "EQ",
+            "value": true
+          },
+          {
+            "planet": "LORD_08",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "house": 9,
+            "operator": "EQ",
+            "value": true
+          },
+          {
+            "planet": "LORD_12",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "house": 5,
+            "operator": "EQ",
+            "value": true
+          },
+          {
+            "planet": "LORD_12",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "house": 9,
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C07-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C07",
+          "domain": "general",
+          "event": "dusthana_dasha_mitigated_by_trikona_lord",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally turns the dasha of a 6th, 8th, or 12th lord more favourable when it associates with a trikona lord (5th or 9th).",
+          "hi": "परंपरागत रूप से जब षष्ठेश, अष्टमेश या द्वादशेश का त्रिकोणेश (पंचमेश या नवमेश) से संयोग हो, तो उसकी दशा अधिक अनुकूल मानी जाती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 48 v. 14-17: dasha of 6th, 8th, or 12th lord becomes favourable when associated with a trikona lord.",
+      "ambiguities": [
+        "Requires LORD_06/LORD_08/LORD_12 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-OTHER-CANCEL-C08",
+      "parent_passage": "BPHS-012-LAGNA-RELIEF",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "BPHS-012-AFFLICTED-LAGNA-LORD",
+      "affected_planet": null,
+      "affected_house": 1,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Does not replace professional medical advice or guarantee health outcomes.",
+        "Strength and affliction of the benefic itself remain relevant."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "planet": "JU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "planet": "ME",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-OTHER-CANCEL-C08-O1",
+          "clause_id": "V10B-OTHER-CANCEL-C08",
+          "domain": "health",
+          "event": "health_strain_mitigated_by_benefic_kendra_trikona",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally serves as a supportive counterbalance against vitality strain when a natural benefic (Jupiter, Venus, or Mercury) occupies a kendra or trikona from the Lagna.",
+          "hi": "परंपरागत रूप से जब कोई शुभ ग्रह (गुरु, शुक्र या बुध) लग्न से केंद्र या त्रिकोण भाव में स्थित हो, तो शारीरिक अस्वस्थता संबंधी तनाव में सहायक संतुलन माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v. 1-2: a benefic in Lagna's angle or trine is a powerful remedy for health-related difficulties. Deterministic wording softened for safety.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}

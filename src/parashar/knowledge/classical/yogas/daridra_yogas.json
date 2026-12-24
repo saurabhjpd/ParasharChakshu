@@ -1,0 +1,1041 @@
+{
+  "meta": {
+    "domain_group": "YOGAS",
+    "module": "daridra_yogas",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 42,
+      "verse_start": 1,
+      "verse_end": 18
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V10B-DARIDRA-C01",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 2,
+        "verse_end": 2
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 12,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "LORD_01",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 12
+          },
+          {
+            "planet": "LORD_12",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "planet": "LORD_12",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "house": 2,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_12",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 2,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_12",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "house": 7,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_12",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 7,
+                "operator": "EQ",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C01-O1",
+          "clause_id": "V10B-DARIDRA-C01",
+          "domain": "wealth",
+          "event": "financial_strain_1_12_exchange",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates heightened financial strain and high outflow when the 1st lord occupies the 12th and the 12th lord occupies the 1st under maraka-lord (2nd/7th) association; results depend on overall chart support.",
+          "hi": "परंपरागत रूप से जब लग्नेश द्वादश भाव में और द्वादशेश लग्न में मारक भावों (द्वितीय/सप्तम) के स्वामी से संबद्ध हों, तो वित्तीय दबाव और व्यय बढ़ने का संकेत मिलता है; अंतिम फल संपूर्ण कुंडली के सहयोग पर निर्भर करता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 2: exchange of Lagna and 12th lords with maraka association.",
+      "ambiguities": [
+        "Requires LORD_01/LORD_12 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C02",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 3,
+        "verse_end": 3
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 6,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "LORD_01",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 6
+          },
+          {
+            "planet": "LORD_06",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "planet": "LORD_06",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "house": 2,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_06",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 2,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_06",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "house": 7,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_06",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 7,
+                "operator": "EQ",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C02-O1",
+          "clause_id": "V10B-DARIDRA-C02",
+          "domain": "wealth",
+          "event": "financial_strain_1_6_exchange",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates vulnerability to debt, obligations, or reduced resource retention when the 1st and 6th lords exchange houses with maraka-lord (2nd/7th) influence; mitigating yogas may soften the impact.",
+          "hi": "परंपरागत रूप से जब लग्नेश और षष्ठेश का राशि परिवर्तन मारक स्वामी (द्वितीय/सप्तम) के प्रभाव के साथ हो, तो ऋण, दायित्व या बचत में कमी की संभावना बढ़ती है; अन्य शुभ योग इसे कम कर सकते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 3: exchange of Lagna and 6th lords with maraka influence.",
+      "ambiguities": [
+        "Requires LORD_01/LORD_06 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C03",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 4,
+        "verse_end": 4
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "KE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "LORD_01",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 8
+          },
+          {
+            "any": [
+              {
+                "planet": "KE",
+                "attribute": "HOUSE",
+                "reference": "LAGNA",
+                "operator": "EQ",
+                "value": 1
+              },
+              {
+                "planet": "MO",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "KE"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C03-O1",
+          "clause_id": "V10B-DARIDRA-C03",
+          "domain": "wealth",
+          "event": "financial_instability_ketu_8th",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally signals periods of financial uncertainty or detachment from material stability when the 1st lord is in the 8th house and Ketu occupies the Lagna or joins the Moon.",
+          "hi": "परंपरागत रूप से जब लग्नेश अष्टम भाव में हो और केतु लग्न में या चंद्रमा के साथ स्थित हो, तो आर्थिक अस्थिरता या भौतिक स्थिरता में उतार-चढ़ाव के संकेत माने जाते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 4: Lagna or Moon with Ketu while Lagna lord is in 8th.",
+      "ambiguities": [
+        "Requires LORD_01 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C04",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 5,
+        "verse_end": 5
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "LORD_01",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "planet": "LORD_01",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          },
+          {
+            "planet": "LORD_02",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "ENEMY",
+              "DEBILITATED"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C04-O1",
+          "clause_id": "V10B-DARIDRA-C04",
+          "domain": "wealth",
+          "event": "erosion_of_accumulated_resources",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally cautions of erosion in accumulated resources when the 1st lord is afflicted by a malefic in a dusthana (6/8/12) while the 2nd lord occupies an enemy or debilitation sign.",
+          "hi": "परंपरागत रूप से जब लग्नेश पाप ग्रह के साथ त्रिक भाव (6/8/12) में हो और द्वितीयेश शत्रु या नीच राशि में हो, तो संचित संसाधनों में कमी के प्रति सावधानी दर्शाई गई है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 5: Lagna lord with malefic in 6/8/12 and 2nd lord in enemy or debilitation sign.",
+      "ambiguities": [
+        "Requires LORD_01/LORD_02 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C05",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 6,
+        "verse_end": 6
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "planet": "LORD_01",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "house": 6,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_01",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "house": 8,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_01",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "house": 12,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_01",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "SA"
+                ]
+              }
+            ]
+          },
+          {
+            "planet": "LORD_01",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "EQ",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C05-O1",
+          "clause_id": "V10B-DARIDRA-C05",
+          "domain": "wealth",
+          "event": "financial_restriction_unassisted_lagna_lord",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates financial restrictions and heavier effort to build stability when the 1st lord joins Saturn or a dusthana lord without benefic aspect.",
+          "hi": "परंपरागत रूप से जब लग्नेश शनि या त्रिकेश के साथ हो और उस पर किसी शुभ ग्रह की दृष्टि न हो, तो आर्थिक बाधाओं और अधिक परिश्रम के संकेत मिलते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 6: Lagna lord conjunct 6th/8th/12th lord or Saturn, without benefic aspect.",
+      "ambiguities": [
+        "Requires LORD_01 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C06",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 6,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "LORD_05",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 6
+          },
+          {
+            "planet": "LORD_09",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 12
+          },
+          {
+            "any": [
+              {
+                "planet": "LORD_05",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 2,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_05",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 7,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_09",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 2,
+                "operator": "EQ",
+                "value": true
+              },
+              {
+                "planet": "LORD_09",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 7,
+                "operator": "EQ",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C06-O1",
+          "clause_id": "V10B-DARIDRA-C06",
+          "domain": "wealth",
+          "event": "weakened_trikona_prosperity_support",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates reduced support from fortune and speculation when the 5th lord occupies the 6th and the 9th lord occupies the 12th with maraka-lord aspect.",
+          "hi": "परंपरागत रूप से जब पंचमेश षष्ठ भाव में और नवमेश द्वादश भाव में मारक दृष्टि के साथ हों, तो भाग्य और पूर्वार्जित समर्थन से आर्थिक लाभ में कमी का संकेत माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 7: 5th lord in 6th and 9th lord in 12th aspected by marakas.",
+      "ambiguities": [
+        "Requires LORD_05/LORD_09 runtime resolution in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C07",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 8,
+        "verse_end": 8
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C07-O1",
+          "clause_id": "V10B-DARIDRA-C07",
+          "domain": "wealth",
+          "event": "malefics_in_lagna_maraka_link",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally notes financial pressure when natural malefics (excluding 9th and 10th lords) occupy the Lagna in association with maraka planets.",
+          "hi": "परंपरागत रूप से जब नवमेश और दशमेश को छोड़कर पाप ग्रह लग्न में मारक ग्रहों से संबद्ध हों, तो आर्थिक दबाव की संभावना दर्शाई गई है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 8: non-9th/10th-lord malefics in Lagna with maraka influence.",
+      "ambiguities": [
+        "Requires dynamic filtering of natural malefics that are not 9th/10th lords."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C08",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 9,
+        "verse_end": 9
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C08-O1",
+          "clause_id": "V10B-DARIDRA-C08",
+          "domain": "wealth",
+          "event": "dusthana_dispositors_in_dusthana",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally signals prolonged financial struggle when the dispositors of the 6th, 8th, and 12th lords are themselves placed in dusthana houses under malefic influence.",
+          "hi": "परंपरागत रूप से जब षष्ठेश, अष्टमेश और द्वादशेश के राशि स्वामी भी पाप प्रभाव में त्रिक भावों में स्थित हों, तो दीर्घकालीन आर्थिक संघर्ष की आशंका रहती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 9: dispositors of 6th, 8th, and 12th lords placed in evil houses with malefic association or aspect.",
+      "ambiguities": [
+        "Requires chained dispositor-of-house-lord lookup not yet in evaluator."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C09",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 10,
+        "verse_end": 11
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C09-O1",
+          "clause_id": "V10B-DARIDRA-C09",
+          "domain": "wealth",
+          "event": "navamsha_lagna_moon_maraka_link",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally cautions of financial fragility when the Navamsha dispositor of the Moon or the natal and Navamsha Lagna lords associate with maraka planets or houses.",
+          "hi": "परंपरागत रूप से जब चंद्र के नवांश स्वामी अथवा जन्म व नवांश लग्नेश का मारक ग्रहों या भावों से संबंध हो, तो आर्थिक संवेदनशीलता का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 10-11: Moon Navamsha lord and Lagna/Navamsha Lagna lord.",
+      "ambiguities": [
+        "Requires Navamsha Lagna and Navamsha-dispositor lordship evaluation."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C10",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 12,
+        "verse_end": 12
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "JU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "planet": "SA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "planet": "MA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C10-O1",
+          "clause_id": "V10B-DARIDRA-C10",
+          "domain": "wealth",
+          "event": "benefic_malefic_inversion",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates strain on comfort and basic material stability when major benefics (represented here by Jupiter and Venus) occupy dusthana houses while malefics (Mars and Saturn) occupy auspicious houses.",
+          "hi": "परंपरागत रूप से जब प्रमुख शुभ ग्रह (जैसे गुरु और शुक्र) त्रिक भावों में और पाप ग्रह (जैसे मंगल और शनि) शुभ भावों में हों, तो सुख-सुविधा और मूल आर्थिक स्थिरता में कठिनाई का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 12: benefics in inauspicious houses while malefics occupy auspicious houses (executable representative subset using JU/VE and MA/SA).",
+      "ambiguities": [
+        "Representative subset checks JU/VE in 6/8/12 and MA/SA in 1/4/5/7/9/10; classical verse generalizes across all benefics and malefics."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C11",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 13,
+        "verse_end": 13
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C11-O1",
+          "clause_id": "V10B-DARIDRA-C11",
+          "domain": "wealth",
+          "event": "dusthana_associated_dasha_strain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates financial headwinds during the dasha of a planet associated with the 6th, 8th, or 12th lord when it lacks aspect from a trikona lord.",
+          "hi": "परंपरागत रूप से त्रिकेश (6/8/12 स्वामी) से संबद्ध तथा त्रिकोणेश की दृष्टि से रहित ग्रह की दशा में आर्थिक चुनौतियों की संभावना रहती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 13: planet associated with 6/8/12 lord without trikona lord aspect causes financial harm during its dasha.",
+      "ambiguities": [
+        "Applies per active dasha lord; requires runtime dasha-planet binding."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C12",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 14,
+        "verse_end": 15
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 12,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C12-O1",
+          "clause_id": "V10B-DARIDRA-C12",
+          "domain": "wealth",
+          "event": "atmakaraka_outflow_tendency",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates a tendency toward elevated spending or low asset retention when the 8th/12th from Atmakaraka or the 12th from Lagna receives aspects from the Lagna lord or Atmakaraka's dispositor.",
+          "hi": "परंपरागत रूप से जब आत्मकारक से अष्टम/द्वादश अथवा लग्न से द्वादश भाव पर लग्नेश या आत्मकारक के स्वामी की दृष्टि हो, तो अधिक व्यय और कम संचय की प्रवृत्ति मानी जाती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 14-15: Atmakaraka 8th/12th and spendthrift indications.",
+      "ambiguities": [
+        "Requires Jaimini Atmakaraka and its Navamsha lord calculation."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C13",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 16,
+        "verse_end": 17
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "MA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "planet": "SA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "reason": "BPHS Ch. 42 v. 16-17: Mercury aspecting Mars and Saturn in the 2nd house (i.e. Mercury in the 8th house) nullifies this poverty yoga and indicates prosperity.",
+          "condition": {
+            "planet": "ME",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 8
+          }
+        }
+      ],
+      "cancellations": [
+        {
+          "cancellation_clause_id": "V10B-OTHER-CANCEL-C03"
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C13-O1",
+          "clause_id": "V10B-DARIDRA-C13",
+          "domain": "wealth",
+          "event": "mars_saturn_2nd_wealth_erosion",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally cautions of erosion of accumulated wealth when Mars and Saturn are conjunct in the 2nd house without Mercury's aspect on that house; Mercury's 7th aspect from the 8th reverses this indicator.",
+          "hi": "परंपरागत रूप से जब मंगल और शनि द्वितीय भाव में बुध की दृष्टि के बिना युत हों, तो संचित धन में कमी की चेतावनी मानी जाती है; अष्टम भाव से बुध की सप्तम दृष्टि इसे निरस्त करती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 16-17: Mars and Saturn together in 2nd house; explicitly nullified by Mercury's aspect (7th aspect from 8th house).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-DARIDRA-C14",
+      "parent_passage": "BPHS-042-DARIDRA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 42,
+        "verse_start": 17,
+        "verse_end": 18
+      },
+      "category": "YOGA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "all": [
+              {
+                "planet": "SU",
+                "attribute": "HOUSE",
+                "reference": "LAGNA",
+                "operator": "EQ",
+                "value": 2
+              },
+              {
+                "planet": "SU",
+                "attribute": "RELATIVE_HOUSE",
+                "reference": "SA",
+                "operator": "IN",
+                "value": [
+                  3,
+                  7,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "planet": "SA",
+                "attribute": "HOUSE",
+                "reference": "LAGNA",
+                "operator": "EQ",
+                "value": 2
+              },
+              {
+                "planet": "SA",
+                "attribute": "RELATIVE_HOUSE",
+                "reference": "SU",
+                "operator": "EQ",
+                "value": 7
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [
+        {
+          "cancellation_clause_id": "V10B-OTHER-CANCEL-C04"
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-DARIDRA-C14-O1",
+          "clause_id": "V10B-DARIDRA-C14",
+          "domain": "wealth",
+          "event": "sun_saturn_2nd_aspect_strain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally indicates financial hardship when the Sun in the 2nd house receives Saturn's full aspect, or when Saturn in the 2nd house receives the Sun's 7th aspect; absence of Saturn's aspect reverses the Sun-in-2nd reading toward wealth and recognition.",
+          "hi": "परंपरागत रूप से जब द्वितीय भाव में स्थित सूर्य पर शनि की पूर्ण दृष्टि हो या द्वितीयस्थ शनि पर सूर्य की सप्तम दृष्टि हो, तो आर्थिक कठिनाई के संकेत मिलते हैं; शनि की दृष्टि न होने पर द्वितीयस्थ सूर्य समृद्धि व यश देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 42 v. 17-18: Sun in 2nd aspected by Saturn, or Saturn in 2nd aspected by Sun. Parashari full aspects encoded explicitly via RELATIVE_HOUSE.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}
