@@ -53,14 +53,14 @@ _FIXTURES: list[tuple[str, int, list[dict], list[dict], list[dict]]] = [
     ("RA-MD-C04", 1, [_p("RA", 8)], [_p("RA", 2), _p("JU", 2)], []),
     # 02. Rahu-Rahu (Ch. 55 v. 1-7) — incl. 6th-house distinction!
     ("RA-RA-C01", 3, [_p("RA", 8)], [_p("RA", 8)], []),  # Gemini lagna: Scorpio=H6 MATCH!
-    ("RA-RA-C02", 1, [_p("RA", 2), _p("JU", 2)], [_p("RA", 2), _p("ME", 2)], []),
+    ("RA-RA-C02", 2, [_p("RA", 2), _p("SA", 2)], [_p("RA", 2), _p("JU", 2)], []),  # Taurus lagna: SA=Yogakaraka, JU!=Yogakaraka
     ("RA-RA-C03", 1, [_p("RA", 12)], [_p("RA", 6)], []),  # 6th NOT in v. 5-6!
     ("RA-RA-C04", 1, [_p("RA", 7)], [_p("RA", 3)], []),
     # 03. Rahu-Jupiter (Ch. 55 v. 8-20) — reference case
     ("RA-JU-C01", 1, [_p("JU", 4, d9_sign=1)], [_p("JU", 10, d9_sign=10)], []),
     ("RA-JU-C02", 1, [_p("JU", 9, combust=False)], [_p("JU", 6, combust=False)], []),
     ("RA-JU-C03", 1, [_p("JU", 10, dignity="DEBILITATED")], [_p("JU", 4, dignity="EXALTED", combust=False)], []),
-    ("RA-JU-C04", 1, [_p("RA", 1), _p("JU", 5, shadbala_rupas=6.1)], [_p("RA", 10), _p("JU", 5, shadbala_rupas=6.1)], [_p("RA", 1), _p("JU", 5)]),
+    ("RA-JU-C04", 1, [_p("RA", 1), _p("JU", 5, shadbala_rupas=6.6)], [_p("RA", 10), _p("JU", 5, shadbala_rupas=6.6)], [_p("RA", 1), _p("JU", 5)]),
     ("RA-JU-C05", 1, [_p("RA", 1), _p("JU", 8)], [_p("RA", 1), _p("JU", 5)], []),
     ("RA-JU-C06", 11, [_p("JU", 1)], [_p("JU", 1)], []),  # Aquarius lagna: JU owns 2,11
     # 04. Rahu-Saturn (Ch. 55 v. 21-29)
@@ -69,7 +69,7 @@ _FIXTURES: list[tuple[str, int, list[dict], list[dict], list[dict]]] = [
     ("RA-SA-C03", 1, [_p("RA", 1), _p("SA", 6)], [_p("RA", 1), _p("SA", 5)], []),
     ("RA-SA-C04", 9, [_p("SA", 1)], [_p("SA", 1)], []),  # Sag lagna: SA owns 2,3
     # 05. Rahu-Mercury (Ch. 55 v. 30-39)
-    ("RA-ME-C01", 1, [_p("ME", 5, shadbala_rupas=5.8)], [_p("ME", 5, shadbala_rupas=3.9)], [_p("ME", 5)]),
+    ("RA-ME-C01", 1, [_p("ME", 5, shadbala_rupas=7.2)], [_p("ME", 5, shadbala_rupas=6.9)], [_p("ME", 5)]),
     ("RA-ME-C02", 1, [_p("RA", 1), _p("ME", 9)], [_p("RA", 1), _p("ME", 8)], []),
     ("RA-ME-C03", 1, [_p("ME", 2), _p("SA", 2)], [_p("ME", 2)], []),
     ("RA-ME-C04", 5, [_p("ME", 1)], [_p("ME", 1)], []),  # Leo lagna: ME owns 2,11
@@ -78,7 +78,7 @@ _FIXTURES: list[tuple[str, int, list[dict], list[dict], list[dict]]] = [
     ("RA-KE-C03", 1, [_p("KE", 9)], [_p("KE", 8)], []),
     ("RA-KE-C04", 1, [_p("KE", 12, shadbala_rupas=3.2)], [_p("KE", 12, shadbala_rupas=6.2)], [_p("KE", 12)]),
     # 07. Rahu-Venus (Ch. 55 v. 46-59)
-    ("RA-VE-C01", 1, [_p("VE", 11, shadbala_rupas=6.0)], [_p("VE", 11, shadbala_rupas=3.5)], [_p("VE", 11)]),
+    ("RA-VE-C01", 1, [_p("VE", 11, shadbala_rupas=5.6)], [_p("VE", 11, shadbala_rupas=5.4)], [_p("VE", 11)]),
     ("RA-VE-C02", 1, [_p("VE", 12, d9_sign=1)], [_p("VE", 6, d9_sign=1)], []),
     ("RA-VE-C03", 1, [_p("VE", 2), _p("SA", 2)], [_p("VE", 2)], []),
     ("RA-VE-C04", 1, [_p("RA", 1), _p("VE", 10)], [_p("RA", 1), _p("VE", 8)], []),
@@ -122,6 +122,12 @@ def test_rahu_clause_pos_neg_missing(
         assert evaluate_clause(cl, neg, lagna_sign=neg_lagna)["status"] == "NO_MATCH"
         assert evaluate_clause(cl, pos, lagna_sign=None)["status"] == "UNKNOWN"
         return
+    if cid == "RA-KE-C04":
+        # Ketu has NO canonical Shadbala threshold -> strength remains UNKNOWN honestly (Defect 2)
+        assert evaluate_clause(cl, pos, lagna_sign=lagna)["status"] == "UNKNOWN"
+        assert evaluate_clause(cl, neg, lagna_sign=lagna)["status"] == "UNKNOWN"
+        assert evaluate_clause(cl, miss, lagna_sign=lagna)["status"] == "UNKNOWN"
+        return
     if cid == "RA-MA-C04":
         # Mars owns 2/7 for Libra (7), NOT for Gemini (3)
         assert evaluate_clause(cl, pos, lagna_sign=7)["status"] == "MATCH"
@@ -143,23 +149,19 @@ def test_ra_ke_unconditional_period_scoping() -> None:
     assert "RA-KE-C01" not in {c["clause_id"] for c in load_applicable_clauses("SU", "KE")}
 
 
-def test_ra_ju_c02_exception_combust_vs_neechabhanga() -> None:
-    cl = _by_id("RA-JU-C02")
-    assert evaluate_clause(cl, [_p("JU", 9, combust=False)], lagna_sign=1)["status"] == "MATCH"
-    comb = evaluate_clause(cl, [_p("JU", 9, combust=True)], lagna_sign=1)
-    assert comb["status"] == "NO_MATCH" and comb["exception_applied"] is True
-    deb_no_nb = evaluate_clause(
-        cl, [_p("JU", 10, dignity="DEBILITATED", combust=False, neecha_bhanga=False)], lagna_sign=1
-    )
-    assert deb_no_nb["status"] == "NO_MATCH" and deb_no_nb["exception_applied"] is True
-    deb_nb = evaluate_clause(
-        cl, [_p("JU", 10, dignity="DEBILITATED", combust=False, neecha_bhanga=True)], lagna_sign=1
-    )
-    assert deb_nb["status"] == "MATCH" and deb_nb["exception_applied"] is False
+def test_ra_ju_c02_mixed_evidence_no_invented_suppression() -> None:
+    # Defect 5: Ch. 55 v. 8-14 states no explicit cancellation rule; preserve favourable
+    # (RA-JU-C02) and adverse (RA-JU-C03) separately so mixed configurations remain visible.
+    c_fav = _by_id("RA-JU-C02")
+    c_adv = _by_id("RA-JU-C03")
+    planets = [_p("JU", 9, combust=True)]
+    assert evaluate_clause(c_fav, planets, lagna_sign=1)["status"] == "MATCH"
+    assert evaluate_clause(c_fav, planets, lagna_sign=1)["exception_applied"] is False
+    assert evaluate_clause(c_adv, planets, lagna_sign=1)["status"] == "MATCH"
 
 
 def test_ra_ju_end_to_end_event_contribution() -> None:
-    planets = [_p("RA", 1), _p("JU", 5, dignity="FRIEND", combust=False, shadbala_rupas=6.2)]
+    planets = [_p("RA", 1), _p("JU", 5, dignity="FRIEND", combust=False, shadbala_rupas=6.6)]
     out = evaluate_period_clauses("RA", "JU", None, planets, lagna_sign=1)
     rows = []
     for cl in out["clauses"]:

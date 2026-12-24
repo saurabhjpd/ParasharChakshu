@@ -123,14 +123,9 @@
             "condition_id": "RA-RA-C02-L2",
             "planet": "RA",
             "reference": "LAGNA",
-            "attribute": "CONJUNCTION",
-            "operator": "IN",
-            "value": [
-              "JU",
-              "VE",
-              "MA",
-              "SA"
-            ]
+            "attribute": "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+            "operator": "IS",
+            "value": true
           }
         ]
       },
@@ -146,15 +141,15 @@
             "property_acquisition"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 55 v. 1-4: Rahu in his exaltation (Taurus) conjunct a Yogakaraka planet bestows authority, enthusiasm, and property gains.",
-          "hi": "उच्च राशि (वृषभ) में योगकारक ग्रह से युत राहु अधिकार, उत्साह और संपत्ति लाभ देता है।",
+          "en": "BPHS Ch. 55 v. 1-4: Rahu in his exaltation (Taurus) conjunct a Lagna-specific Yogakaraka planet bestows authority, enthusiasm, and property gains.",
+          "hi": "उच्च राशि (वृषभ) में लग्न के योगकारक ग्रह से युत राहु अधिकार, उत्साह और संपत्ति लाभ देता है।",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
-      "source_notes": "Exact Yogakaraka depends on Lagna (MA for Cancer/Leo, SA for Taurus/Libra, VE for Capricorn/Aquarius, JU/VE qualifiers).",
+      "source_notes": "Dynamic Lagna-specific Yogakaraka via functional_nature(lagna_sign); never matches a fixed planet list.",
       "ambiguities": [
-        "Chart-specific Yogakaraka flag can refine the candidate conjunction set."
+        "Text reads 'conjunct with a Yoga Karak Planet in his exaltation Rasi' — ambiguous whether exaltation applies to Rahu (Taurus) or the Yogakaraka; convention here requires Rahu in Taurus."
       ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",

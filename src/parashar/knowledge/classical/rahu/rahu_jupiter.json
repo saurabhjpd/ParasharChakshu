@@ -123,44 +123,7 @@
           10
         ]
       },
-      "exceptions": [
-        {
-          "exception_id": "RA-JU-C02-EXC-01",
-          "reason": "Suppressed if Jupiter is combust or debilitated without Neecha Bhanga (Ch. 55 v. 13-14).",
-          "condition": {
-            "any": [
-              {
-                "condition_id": "RA-JU-C02-E1",
-                "planet": "JU",
-                "reference": "LAGNA",
-                "attribute": "COMBUST",
-                "operator": "IS",
-                "value": true
-              },
-              {
-                "all": [
-                  {
-                    "condition_id": "RA-JU-C02-E2",
-                    "planet": "JU",
-                    "reference": "LAGNA",
-                    "attribute": "DIGNITY",
-                    "operator": "EQ",
-                    "value": "DEBILITATED"
-                  },
-                  {
-                    "condition_id": "RA-JU-C02-E3",
-                    "planet": "JU",
-                    "reference": "LAGNA",
-                    "attribute": "NEECHA_BHANGA",
-                    "operator": "IS",
-                    "value": false
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ],
+      "exceptions": [],
       "outcomes": [
         {
           "outcome_id": "RA-JU-C02-O1",
@@ -178,7 +141,7 @@
           "scoring_eligibility": false
         }
       ],
-      "source_notes": "",
+      "source_notes": "No explicit cancellation instruction in BPHS Ch. 55 v. 8-14; favourable (RA-JU-C02) and adverse (RA-JU-C03) evidence are preserved separately as mixed where both match.",
       "ambiguities": [],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",

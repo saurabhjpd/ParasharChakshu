@@ -77,14 +77,9 @@
         "condition_id": "RA-KE-C02-L1",
         "planet": "KE",
         "reference": "LAGNA",
-        "attribute": "CONJUNCTION",
-        "operator": "IN",
-        "value": [
-          "JU",
-          "VE",
-          "MO",
-          "ME"
-        ]
+        "attribute": "BENEFIC_INFLUENCE",
+        "operator": "IS",
+        "value": true
       },
       "exceptions": [],
       "outcomes": [
@@ -98,15 +93,15 @@
             "professional_recognition"
           ],
           "direction": "SUPPORT",
-          "en": "BPHS Ch. 55 v. 41: Ketu associated with benefics gives enjoyment, wealth gain, royal recognition, and gold.",
-          "hi": "शुभ ग्रह से युत केतु सुख, धन लाभ, राज-सम्मान और स्वर्ण लाभ देता है।",
+          "en": "BPHS Ch. 55 v. 41: Ketu associated with OR receiving a full aspect from benefics gives enjoyment, wealth gain, royal recognition, and gold.",
+          "hi": "शुभ ग्रह से युत अथवा शुभ ग्रह से पूर्ण दृष्ट केतु सुख, धन लाभ, राज-सम्मान और स्वर्ण लाभ देता है।",
           "expert_review_status": "NOT_REVIEWED",
           "scoring_eligibility": false
         }
       ],
-      "source_notes": "",
+      "source_notes": "Evaluates benefic conjunction OR full Parashari Graha Drishti (7th all, 5/9 JU).",
       "ambiguities": [
-        "Also applies when Ketu receives benefic aspect; 8th-lord conjunction sub-clause requires dynamic 8th-lord ID predicate."
+        "8th-lord conjunction sub-clause requires dynamic 8th-lord ID predicate."
       ],
       "remedy": null,
       "expert_review_status": "NOT_REVIEWED",

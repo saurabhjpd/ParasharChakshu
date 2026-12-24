@@ -358,12 +358,20 @@ def _evaluate_passage_list(
 def judgement_planets(k: Kundali, pred: dict[str, Any]) -> list[dict[str, Any]]:
     """Join calculated natal facts without mutating the shared Kundali."""
     planets = []
-    owners = whole_sign_lordships(int(k.lagna["sign"]))
+    lagna_sign = int(k.lagna["sign"])
+    owners = whole_sign_lordships(lagna_sign)
+    roles = functional_nature(lagna_sign)
     for raw in k.planets:
         p = dict(raw)
         pid = p["id"]
+        if p.get("longitude") is not None:
+            p["d9_sign"] = navamsa_sign(float(p["longitude"]))
         if pid in owners:
             p["lordships"] = owners[pid]
+        if pid in roles:
+            p["functional_nature"] = roles[pid].get("role")
+        if pid in REQUIRED_SHADBALA_RUPAS:
+            p["required_shadbala_rupas"] = REQUIRED_SHADBALA_RUPAS[pid]
         nb = pred.get("neecha_bhanga", {}).get(pid, {})
         if "has_neecha_bhanga" in nb:
             p["neecha_bhanga"] = nb["has_neecha_bhanga"]

@@ -19,8 +19,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from parashar.contracts.dignity import OWN_SIGNS
-from parashar.contracts.panchang import SIGN_LORD
+from parashar.contracts.dignity import NATURAL_ENEMIES, NATURAL_FRIENDS, OWN_SIGNS
+from parashar.contracts.panchang import SIGN_LORD, whole_sign_lordships
 
 _CLAUSES_PATH = Path(__file__).parent / "dasha_clauses.json"
 _RAHU_CLASSICAL_DIR = Path(__file__).parent / "classical" / "rahu"
@@ -28,6 +28,54 @@ _EXALTED = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7}
 _DEBILITATED = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1}
 _NATURAL_BENEFICS = {"JU", "VE", "MO", "ME"}
 _NATURAL_MALEFICS = {"SU", "MA", "SA", "RA", "KE"}
+# Mirror of parashar.astrocore.strength.REQUIRED_SHADBALA_RUPAS (used ONLY when
+# caller omits p["required_shadbala_rupas"] injected by judgement_planets()).
+_FALLBACK_REQUIRED_SHADBALA_RUPAS = {
+    "SU": 6.5,
+    "MO": 6.0,
+    "MA": 5.0,
+    "ME": 7.0,
+    "JU": 6.5,
+    "VE": 5.5,
+    "SA": 5.0,
+}
+
+
+def _parashari_full_aspect(pid: str, from_sign: int, to_sign: int) -> bool:
+    rel = (to_sign - from_sign) % 12 + 1
+    if rel == 7:
+        return True
+    if pid == "MA" and rel in (4, 8):
+        return True
+    if pid == "JU" and rel in (5, 9):
+        return True
+    if pid == "SA" and rel in (3, 10):
+        return True
+    return False
+
+
+def _is_yogakaraka(oid: str, pdata: dict[str, Any], lagna_sign: int | None) -> bool | None:
+    if pdata.get("functional_nature") is not None:
+        return str(pdata["functional_nature"]).upper() == "YOGAKARAKA"
+    if lagna_sign is None:
+        return None
+    hs = whole_sign_lordships(lagna_sign).get(oid, ())
+    if not hs:
+        return False
+    has_kendra = any(h in (4, 7, 10) for h in hs)
+    has_trikona = any(h in (1, 5, 9) for h in hs)
+    return has_kendra and has_trikona and 1 not in hs
+
+
+def _d9_from_lon(lon: float) -> int:
+    # Exact Parashari Navamsha mapping (mirrors parashar.astrocore.vargas.navamsa_sign)
+    # used ONLY when caller omits precomputed p["d9_sign"] from judgement_planets().
+    lon_n = lon % 360.0
+    sign = int(lon_n // 30.0) + 1
+    pada = int((lon_n % 30.0) // (30.0 / 9.0))
+    elem = (sign - 1) % 4  # 0=fire, 1=earth, 2=air, 3=water
+    start = (1, 10, 7, 4)[elem]
+    return ((start - 1 + pada) % 12) + 1
 
 
 @lru_cache(maxsize=1)
@@ -401,14 +449,31 @@ def evaluate_condition(
             actual = str(p["dignity"]).upper()
         elif p.get("sign") is not None:
             s = int(p["sign"])
+            lord = SIGN_LORD[s - 1]
             if _EXALTED.get(pid) == s:
                 actual = "EXALTED"
             elif _DEBILITATED.get(pid) == s:
                 actual = "DEBILITATED"
             elif s in OWN_SIGNS.get(pid, ()):
                 actual = "OWN"
+            elif lord in NATURAL_ENEMIES.get(pid, frozenset()):
+                actual = "ENEMY"
+            elif lord in NATURAL_FRIENDS.get(pid, frozenset()):
+                actual = "FRIEND"
             else:
-                actual = "UNKNOWN"
+                actual = "NEUTRAL"
+        # Production dignity values do not normally emit ENEMY/FRIEND; derive from natural
+        # relationship when checking ENEMY/FRIEND against a non-special dignity label.
+        if (
+            actual in ("NEUTRAL", "NORMAL", "UNKNOWN")
+            and p.get("sign") is not None
+            and op in ("IN", "EQ", "IS", "EQUALS")
+        ):
+            lord = SIGN_LORD[int(p["sign"]) - 1]
+            if lord in NATURAL_ENEMIES.get(pid, frozenset()):
+                actual = "ENEMY"
+            elif lord in NATURAL_FRIENDS.get(pid, frozenset()):
+                actual = "FRIEND"
     elif attr == "COMBUST":
         calc_source = "COMBUSTION_CHECK"
         actual = bool(p["combust"]) if p.get("combust") is not None else None
@@ -416,14 +481,19 @@ def evaluate_condition(
         calc_source = "EPHEMERIS_SPEED"
         actual = bool(p["retrograde"]) if p.get("retrograde") is not None else None
     elif attr == "STRENGTH":
-        calc_source = "SHADBALA_OR_DIGNITY"
-        if p.get("shadbala_rupas") is not None:
-            actual = "STRONG" if float(p["shadbala_rupas"]) >= 5.0 else "WEAK"
-        elif p.get("dignity") in ("EXALTED", "OWN", "MOOLATRIKONA"):
-            actual = "STRONG"
-        elif p.get("dignity") == "DEBILITATED":
-            actual = "WEAK"
+        calc_source = "CANONICAL_REQUIRED_SHADBALA_RUPAS"
+        req = (
+            float(p["required_shadbala_rupas"])
+            if p.get("required_shadbala_rupas") is not None
+            else _FALLBACK_REQUIRED_SHADBALA_RUPAS.get(pid)
+        )
+        if req is None:
+            # Rahu/Ketu have no canonical Shadbala threshold in BPHS / this engine.
+            actual = None
+        elif p.get("shadbala_rupas") is not None:
+            actual = "STRONG" if float(p["shadbala_rupas"]) >= req else "WEAK"
         else:
+            # Do NOT silently substitute dignity for missing Shadbala.
             actual = None
     elif attr == "SHADBALA":
         calc_source = "SHADBALA"
@@ -447,6 +517,57 @@ def evaluate_condition(
             actual = sorted(
                 oid for oid, op_data in pmap.items() if oid != pid and op_data.get("sign") == ps
             )
+    elif attr == "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA":
+        calc_source = "FUNCTIONAL_NATURE_CONJUNCTION"
+        if lagna_sign is not None and p.get("sign") is not None:
+            ps = int(p["sign"])
+            conj = [
+                (oid, op_data)
+                for oid, op_data in pmap.items()
+                if oid != pid and op_data.get("sign") == ps
+            ]
+            actual = any(_is_yogakaraka(oid, op_data, lagna_sign) is True for oid, op_data in conj)
+    elif attr == "ASPECTED_BY_BENEFIC":
+        calc_source = "PARASHARI_FULL_ASPECT"
+        if p.get("sign") is not None:
+            ps = int(p["sign"])
+            actual = any(
+                oid in _NATURAL_BENEFICS
+                and oid != pid
+                and op_data.get("sign") is not None
+                and int(op_data["sign"]) != ps
+                and _parashari_full_aspect(oid, int(op_data["sign"]), ps)
+                for oid, op_data in pmap.items()
+            )
+    elif attr == "ASPECTED_BY_MALEFIC":
+        calc_source = "PARASHARI_FULL_ASPECT"
+        if p.get("sign") is not None:
+            ps = int(p["sign"])
+            actual = any(
+                oid in ("SU", "MA", "SA")
+                and oid != pid
+                and op_data.get("sign") is not None
+                and int(op_data["sign"]) != ps
+                and _parashari_full_aspect(oid, int(op_data["sign"]), ps)
+                for oid, op_data in pmap.items()
+            )
+    elif attr == "BENEFIC_INFLUENCE":
+        calc_source = "CONJUNCTION_OR_PARASHARI_FULL_ASPECT"
+        if p.get("sign") is not None:
+            ps = int(p["sign"])
+            has_conj = any(
+                oid in _NATURAL_BENEFICS and oid != pid and op_data.get("sign") == ps
+                for oid, op_data in pmap.items()
+            )
+            has_asp = any(
+                oid in _NATURAL_BENEFICS
+                and oid != pid
+                and op_data.get("sign") is not None
+                and int(op_data["sign"]) != ps
+                and _parashari_full_aspect(oid, int(op_data["sign"]), ps)
+                for oid, op_data in pmap.items()
+            )
+            actual = has_conj or has_asp
     elif attr == "EXCHANGE":
         calc_source = "PARIVARTANA_CHECK"
         rp = pmap.get(ref)
@@ -455,11 +576,15 @@ def evaluate_condition(
             r_lord = SIGN_LORD[int(rp["sign"]) - 1]
             actual = p_lord == ref and r_lord == pid
     elif attr == "NAVAMSHA_SIGN":
-        calc_source = "D9_NAVAMSHA"
-        actual = int(p["d9_sign"]) if p.get("d9_sign") is not None else None
+        calc_source = "CANONICAL_D9_NAVAMSHA"
+        if p.get("d9_sign") is not None:
+            actual = int(p["d9_sign"])
+        elif p.get("longitude") is not None:
+            actual = _d9_from_lon(float(p["longitude"]))
     elif attr == "ASHTAKAVARGA":
         calc_source = "ASHTAKAVARGA"
-        actual = int(p["bav_points"]) if p.get("bav_points") is not None else None
+        bav_val = p.get("bav_points") if p.get("bav_points") is not None else p.get("bav")
+        actual = int(bav_val) if bav_val is not None else None
     elif attr == "AVASTHA":
         calc_source = "AVASTHA"
         actual = str(p["avastha"]).upper() if p.get("avastha") is not None else None
@@ -642,6 +767,7 @@ def evaluate_clause(
 
     exception_traces: list[dict[str, Any]] = []
     exception_applied = False
+    has_unknown_exception = False
     if trace["result"] == "MATCH" and clause.get("exceptions"):
         for exc in clause["exceptions"]:
             if isinstance(exc, dict) and exc.get("condition"):
@@ -662,6 +788,23 @@ def evaluate_clause(
                         children=[trace, et],
                     )
                     break
+                if et["result"] == "UNKNOWN":
+                    has_unknown_exception = True
+        # Conservative 3-valued exception gate (Defect 5): never silently convert an
+        # indeterminate exception into an established MATCH.
+        if not exception_applied and has_unknown_exception:
+            trace = _trace(
+                condition_id=clause["clause_id"],
+                expected="EXCEPTION_EVALUABLE",
+                actual="UNKNOWN",
+                reference=None,
+                calculation_source="EXCEPTION_GATE",
+                operator="EXCEPT",
+                result="UNKNOWN",
+                missing_calculation="exception_fact_missing",
+                explanation="Primary condition matched, but a required exception could not be evaluated (UNKNOWN).",
+                children=[trace, *exception_traces],
+            )
 
     matched = trace["result"] == "MATCH"
     return {

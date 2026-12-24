@@ -309,7 +309,7 @@ def build_all() -> dict[str, dict[str, Any]]:
                 conditions={
                     "all": [
                         _leaf("RA-RA-C02-L1", "RA", "SIGN", "EQ", 2),
-                        _leaf("RA-RA-C02-L2", "RA", "CONJUNCTION", "IN", ["JU", "VE", "MA", "SA"]),
+                        _leaf("RA-RA-C02-L2", "RA", "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA", "IS", True),
                     ]
                 },
                 outcomes=[
@@ -319,13 +319,13 @@ def build_all() -> dict[str, dict[str, Any]]:
                         "career",
                         "yogakaraka_exalted_authority",
                         "SUPPORT",
-                        "BPHS Ch. 55 v. 1-4: Rahu in his exaltation (Taurus) conjunct a Yogakaraka planet bestows authority, enthusiasm, and property gains.",
-                        "उच्च राशि (वृषभ) में योगकारक ग्रह से युत राहु अधिकार, उत्साह और संपत्ति लाभ देता है।",
+                        "BPHS Ch. 55 v. 1-4: Rahu in his exaltation (Taurus) conjunct a Lagna-specific Yogakaraka planet bestows authority, enthusiasm, and property gains.",
+                        "उच्च राशि (वृषभ) में लग्न के योगकारक ग्रह से युत राहु अधिकार, उत्साह और संपत्ति लाभ देता है।",
                         ["professional_recognition", "property_acquisition"],
                     )
                 ],
-                source_notes="Exact Yogakaraka depends on Lagna (MA for Cancer/Leo, SA for Taurus/Libra, VE for Capricorn/Aquarius, JU/VE qualifiers).",
-                ambiguities=["Chart-specific Yogakaraka flag can refine the candidate conjunction set."],
+                source_notes="Dynamic Lagna-specific Yogakaraka via functional_nature(lagna_sign); never matches a fixed planet list.",
+                ambiguities=["Text reads 'conjunct with a Yoga Karak Planet in his exaltation Rasi' — ambiguous whether exaltation applies to Rahu (Taurus) or the Yogakaraka; convention here requires Rahu in Taurus."],
             ),
             _clause(
                 clause_id="RA-RA-C03",
@@ -452,23 +452,8 @@ def build_all() -> dict[str, dict[str, Any]]:
                         ["professional_recognition", "spiritual_development"],
                     )
                 ],
-                exceptions=[
-                    {
-                        "exception_id": "RA-JU-C02-EXC-01",
-                        "reason": "Suppressed if Jupiter is combust or debilitated without Neecha Bhanga (Ch. 55 v. 13-14).",
-                        "condition": {
-                            "any": [
-                                _leaf("RA-JU-C02-E1", "JU", "COMBUST", "IS", True),
-                                {
-                                    "all": [
-                                        _leaf("RA-JU-C02-E2", "JU", "DIGNITY", "EQ", "DEBILITATED"),
-                                        _leaf("RA-JU-C02-E3", "JU", "NEECHA_BHANGA", "IS", False),
-                                    ]
-                                },
-                            ]
-                        },
-                    }
-                ],
+                exceptions=[],
+                source_notes="No explicit cancellation instruction in BPHS Ch. 55 v. 8-14; favourable (RA-JU-C02) and adverse (RA-JU-C03) evidence are preserved separately as mixed where both match.",
             ),
             _clause(
                 clause_id="RA-JU-C03",
@@ -855,7 +840,7 @@ def build_all() -> dict[str, dict[str, Any]]:
                 verse_end=41,
                 md="RA",
                 ad="KE",
-                conditions=_leaf("RA-KE-C02-L1", "KE", "CONJUNCTION", "IN", ["JU", "VE", "MO", "ME"]),
+                conditions=_leaf("RA-KE-C02-L1", "KE", "BENEFIC_INFLUENCE", "IS", True),
                 outcomes=[
                     _out(
                         "RA-KE-C02-O1",
@@ -863,12 +848,13 @@ def build_all() -> dict[str, dict[str, Any]]:
                         "finance",
                         "benefic_recognition_gold",
                         "SUPPORT",
-                        "BPHS Ch. 55 v. 41: Ketu associated with benefics gives enjoyment, wealth gain, royal recognition, and gold.",
-                        "शुभ ग्रह से युत केतु सुख, धन लाभ, राज-सम्मान और स्वर्ण लाभ देता है।",
+                        "BPHS Ch. 55 v. 41: Ketu associated with OR receiving a full aspect from benefics gives enjoyment, wealth gain, royal recognition, and gold.",
+                        "शुभ ग्रह से युत अथवा शुभ ग्रह से पूर्ण दृष्ट केतु सुख, धन लाभ, राज-सम्मान और स्वर्ण लाभ देता है।",
                         ["financial_gain", "professional_recognition"],
                     )
                 ],
-                ambiguities=["Also applies when Ketu receives benefic aspect; 8th-lord conjunction sub-clause requires dynamic 8th-lord ID predicate."],
+                source_notes="Evaluates benefic conjunction OR full Parashari Graha Drishti (7th all, 5/9 JU).",
+                ambiguities=["8th-lord conjunction sub-clause requires dynamic 8th-lord ID predicate."],
             ),
             _clause(
                 clause_id="RA-KE-C03",

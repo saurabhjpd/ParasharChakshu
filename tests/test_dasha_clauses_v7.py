@@ -49,7 +49,7 @@ def test_lagna_vs_rahu_relative_placement_and_three_valued_logic() -> None:
     # Jupiter favourable from Lagna (H10, exalted) but H6 from Rahu!
     planets_bad_rel = [
         {"id": "RA", "sign": 11, "house_whole": 5},
-        {"id": "JU", "sign": 4, "house_whole": 10, "dignity": "EXALTED", "shadbala_rupas": 6.0},
+        {"id": "JU", "sign": 4, "house_whole": 10, "dignity": "EXALTED", "combust": False, "shadbala_rupas": 6.6},
     ]
     assert (
         evaluate_clause(_by_id("BPHS-055-008-012-C01"), planets_bad_rel, lagna_sign=7)["status"]
