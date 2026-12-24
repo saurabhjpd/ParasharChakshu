@@ -86,7 +86,10 @@ def test_all_files_exist_and_follow_v9_v11_schema() -> None:
                 assert o["clause_id"] == cid
                 assert o["expert_review_status"] == "NOT_REVIEWED"
                 assert o["scoring_eligibility"] is False
-                assert o["direction"] in ("SUPPORT", "CAUTION", "MIXED")
+                if cl.get("clause_role") == "CAPACITY_MODIFIER":
+                    assert o["direction"] in ("SUPPORT", "CAUTION", "MIXED", "NEUTRAL")
+                else:
+                    assert o["direction"] in ("SUPPORT", "CAUTION", "MIXED")
                 assert isinstance(o["en"], str) and o["en"].strip()
                 assert isinstance(o["hi"], str) and o["hi"].strip()
 
@@ -146,7 +149,7 @@ def test_avasthas_covers_all_five_systems() -> None:
         "SHAYANADI_12",
     ]
     ids = {c["clause_id"] for c in data["clauses"]}
-    assert sum(1 for i in ids if i.startswith("V11B-AVASTHA-BALADI-")) == 5
+    assert sum(1 for i in ids if i.startswith("V11B-AVASTHA-BALADI-")) == 35
     assert sum(1 for i in ids if i.startswith("V11B-AVASTHA-JAGRADADI-")) == 3
     assert sum(1 for i in ids if i.startswith("V11B-AVASTHA-DEEPTADI-")) == 9
     assert sum(1 for i in ids if i.startswith("V11B-AVASTHA-LAJJITADI-")) == 6

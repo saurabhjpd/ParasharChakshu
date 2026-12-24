@@ -36,16 +36,17 @@
   },
   "clauses": [
     {
-      "clause_id": "V11B-AVASTHA-BALADI-BALA",
+      "clause_id": "V11B-AVASTHA-BALADI-SU-BALA",
       "parent_passage": "BPHS-045-BALADI",
       "source": {
         "book": "Brihat Parashara Hora Shastra",
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "chapter": 45,
-        "verse_start": 3,
-        "verse_end": 4
+        "verse_start": 1,
+        "verse_end": 5
       },
       "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
       "period": {
         "md": null,
         "ad": null,
@@ -53,46 +54,53 @@
       },
       "scope": "NATAL",
       "subject_house": null,
-      "subject_planet": null,
-      "reference_frame": "PLANET_SELF",
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
       "unconditional": false,
-      "conditions": {},
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SU-BALA-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "BALA"
+      },
       "exceptions": [],
       "cancellations": [],
       "outcomes": [
         {
-          "outcome_id": "V11B-AVASTHA-BALADI-BALA-O1",
-          "clause_id": "V11B-AVASTHA-BALADI-BALA",
+          "outcome_id": "V11B-AVASTHA-BALADI-SU-BALA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SU-BALA",
           "domain": "general",
+          "source_domain": "avastha",
           "event": "baladi_bala",
           "event_keys": [],
-          "direction": "CAUTION",
-          "en": "Bala (infant) Avastha yields one-fourth of the planet's full potential results.",
-          "hi": "बालावस्था में ग्रह अपने संभावित फल का केवल एक-चौथाई (1/4) प्रदान करता है।",
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Sun in Bala Avastha: Infant state (quarter capacity, ~25%).",
+          "hi": "सूर्य बालावस्था (चतुर्थांश बल, ~२५%)।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false,
-          "source_domain": "avastha",
-          "outcome_class": "CAPACITY_MODIFIER"
+          "scoring_eligibility": false
         }
       ],
-      "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 0–6° odd / 24–30° even; classical grade: 1/4 (quarter).",
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW",
-      "clause_role": "DEFINITION_OR_MODIFIER"
+      "status": "YELLOW"
     },
     {
-      "clause_id": "V11B-AVASTHA-BALADI-KUMARA",
+      "clause_id": "V11B-AVASTHA-BALADI-SU-KUMARA",
       "parent_passage": "BPHS-045-BALADI",
       "source": {
         "book": "Brihat Parashara Hora Shastra",
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "chapter": 45,
-        "verse_start": 3,
-        "verse_end": 4
+        "verse_start": 1,
+        "verse_end": 5
       },
       "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
       "period": {
         "md": null,
         "ad": null,
@@ -100,48 +108,53 @@
       },
       "scope": "NATAL",
       "subject_house": null,
-      "subject_planet": null,
-      "reference_frame": "PLANET_SELF",
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
       "unconditional": false,
-      "conditions": {},
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SU-KUMARA-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "KUMARA"
+      },
       "exceptions": [],
       "cancellations": [],
       "outcomes": [
         {
-          "outcome_id": "V11B-AVASTHA-BALADI-KUMARA-O1",
-          "clause_id": "V11B-AVASTHA-BALADI-KUMARA",
+          "outcome_id": "V11B-AVASTHA-BALADI-SU-KUMARA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SU-KUMARA",
           "domain": "general",
+          "source_domain": "avastha",
           "event": "baladi_kumara",
           "event_keys": [],
-          "direction": "MIXED",
-          "en": "Kumara (adolescent/youthful) Avastha yields half of the planet's potential results.",
-          "hi": "कुमारावस्था में ग्रह अपने संभावित फल का आधा (1/2) प्रदान करता है।",
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Sun in Kumara Avastha: Youthful/adolescent state (half capacity, ~50%).",
+          "hi": "सूर्य कुमारावस्था (अर्ध बल, ~५०%)।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false,
-          "source_domain": "avastha",
-          "outcome_class": "CAPACITY_MODIFIER"
+          "scoring_eligibility": false
         }
       ],
-      "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 6–12° odd / 18–24° even; classical grade: 1/2 (half).",
-      "ambiguities": [
-        "Santhanam translates Kumar as 'youthful' and Yuv as 'adolescent', though standard Sanskrit usage orders them Bala (infant) -> Kumara (youth) -> Yuva (prime adult, full strength) -> Vriddha (old) -> Mrita (extinct/dormant)."
-      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW",
-      "clause_role": "DEFINITION_OR_MODIFIER"
+      "status": "YELLOW"
     },
     {
-      "clause_id": "V11B-AVASTHA-BALADI-YUVA",
+      "clause_id": "V11B-AVASTHA-BALADI-SU-YUVA",
       "parent_passage": "BPHS-045-BALADI",
       "source": {
         "book": "Brihat Parashara Hora Shastra",
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "chapter": 45,
-        "verse_start": 3,
-        "verse_end": 4
+        "verse_start": 1,
+        "verse_end": 5
       },
       "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
       "period": {
         "md": null,
         "ad": null,
@@ -149,48 +162,53 @@
       },
       "scope": "NATAL",
       "subject_house": null,
-      "subject_planet": null,
-      "reference_frame": "PLANET_SELF",
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
       "unconditional": false,
-      "conditions": {},
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SU-YUVA-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "YUVA"
+      },
       "exceptions": [],
       "cancellations": [],
       "outcomes": [
         {
-          "outcome_id": "V11B-AVASTHA-BALADI-YUVA-O1",
-          "clause_id": "V11B-AVASTHA-BALADI-YUVA",
+          "outcome_id": "V11B-AVASTHA-BALADI-SU-YUVA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SU-YUVA",
           "domain": "general",
+          "source_domain": "avastha",
           "event": "baladi_yuva",
           "event_keys": [],
-          "direction": "SUPPORT",
-          "en": "Yuva (prime/adult) Avastha yields full strength of the planet's promised results.",
-          "hi": "युवावस्था में ग्रह अपने पूर्ण (100%) फल प्रदान करने में सक्षम होता है।",
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Sun in Yuva Avastha: Mature prime state (full capacity, ~100%).",
+          "hi": "सूर्य युवावस्था (पूर्ण बल, ~१००%)।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false,
-          "source_domain": "avastha",
-          "outcome_class": "CAPACITY_MODIFIER"
+          "scoring_eligibility": false
         }
       ],
-      "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 12–18° odd / 12–18° even; classical grade: 1 (full).",
-      "ambiguities": [
-        "Santhanam translates Kumar as 'youthful' and Yuv as 'adolescent', though standard Sanskrit usage orders them Bala (infant) -> Kumara (youth) -> Yuva (prime adult, full strength) -> Vriddha (old) -> Mrita (extinct/dormant)."
-      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW",
-      "clause_role": "DEFINITION_OR_MODIFIER"
+      "status": "YELLOW"
     },
     {
-      "clause_id": "V11B-AVASTHA-BALADI-VRIDDHA",
+      "clause_id": "V11B-AVASTHA-BALADI-SU-VRIDDHA",
       "parent_passage": "BPHS-045-BALADI",
       "source": {
         "book": "Brihat Parashara Hora Shastra",
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "chapter": 45,
-        "verse_start": 3,
-        "verse_end": 4
+        "verse_start": 1,
+        "verse_end": 5
       },
       "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
       "period": {
         "md": null,
         "ad": null,
@@ -198,46 +216,53 @@
       },
       "scope": "NATAL",
       "subject_house": null,
-      "subject_planet": null,
-      "reference_frame": "PLANET_SELF",
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
       "unconditional": false,
-      "conditions": {},
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SU-VRIDDHA-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "VRIDDHA"
+      },
       "exceptions": [],
       "cancellations": [],
       "outcomes": [
         {
-          "outcome_id": "V11B-AVASTHA-BALADI-VRIDDHA-O1",
-          "clause_id": "V11B-AVASTHA-BALADI-VRIDDHA",
+          "outcome_id": "V11B-AVASTHA-BALADI-SU-VRIDDHA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SU-VRIDDHA",
           "domain": "general",
+          "source_domain": "avastha",
           "event": "baladi_vriddha",
           "event_keys": [],
-          "direction": "CAUTION",
-          "en": "Vriddha (old/advanced) Avastha yields negligible planetary results.",
-          "hi": "वृद्धावस्था में ग्रह का फल अत्यंत अल्प या नगण्य होता है।",
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Sun in Vriddha Avastha: Aged state (minimal capacity).",
+          "hi": "सूर्य वृद्धावस्था (अल्प बल)।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false,
-          "source_domain": "avastha",
-          "outcome_class": "CAPACITY_MODIFIER"
+          "scoring_eligibility": false
         }
       ],
-      "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 18–24° odd / 6–12° even; classical grade: negligible.",
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW",
-      "clause_role": "DEFINITION_OR_MODIFIER"
+      "status": "YELLOW"
     },
     {
-      "clause_id": "V11B-AVASTHA-BALADI-MRITA",
+      "clause_id": "V11B-AVASTHA-BALADI-SU-MRITA",
       "parent_passage": "BPHS-045-BALADI",
       "source": {
         "book": "Brihat Parashara Hora Shastra",
         "edition": "BPHS_SANTHANAM_S3_PDF",
         "chapter": 45,
-        "verse_start": 3,
-        "verse_end": 4
+        "verse_start": 1,
+        "verse_end": 5
       },
       "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
       "period": {
         "md": null,
         "ad": null,
@@ -245,34 +270,1660 @@
       },
       "scope": "NATAL",
       "subject_house": null,
-      "subject_planet": null,
-      "reference_frame": "PLANET_SELF",
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
       "unconditional": false,
-      "conditions": {},
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SU-MRITA-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "MRITA"
+      },
       "exceptions": [],
       "cancellations": [],
       "outcomes": [
         {
-          "outcome_id": "V11B-AVASTHA-BALADI-MRITA-O1",
-          "clause_id": "V11B-AVASTHA-BALADI-MRITA",
+          "outcome_id": "V11B-AVASTHA-BALADI-SU-MRITA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SU-MRITA",
           "domain": "general",
+          "source_domain": "avastha",
           "event": "baladi_mrita",
           "event_keys": [],
-          "direction": "CAUTION",
-          "en": "Mrita (dormant/in extremis) Avastha yields virtually nil independent results from the planet's own agency.",
-          "hi": "मृतावस्था में ग्रह का स्वतंत्र फल लगभग शून्य/निष्क्रिय माना जाता है।",
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Sun in Mrita Avastha: Dormant/inactive state (negligible capacity).",
+          "hi": "सूर्य मृतावस्था (नगण्य बल)।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false,
-          "source_domain": "avastha",
-          "outcome_class": "CAPACITY_MODIFIER"
+          "scoring_eligibility": false
         }
       ],
-      "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 24–30° odd / 0–6° even; classical grade: nil.",
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW",
-      "clause_role": "DEFINITION_OR_MODIFIER"
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MO-BALA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MO-BALA-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "BALA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MO-BALA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MO-BALA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_bala",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Moon in Bala Avastha: Infant state (quarter capacity, ~25%).",
+          "hi": "चन्द्र बालावस्था (चतुर्थांश बल, ~२५%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MO-KUMARA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MO-KUMARA-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "KUMARA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MO-KUMARA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MO-KUMARA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_kumara",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Moon in Kumara Avastha: Youthful/adolescent state (half capacity, ~50%).",
+          "hi": "चन्द्र कुमारावस्था (अर्ध बल, ~५०%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MO-YUVA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MO-YUVA-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "YUVA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MO-YUVA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MO-YUVA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_yuva",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Moon in Yuva Avastha: Mature prime state (full capacity, ~100%).",
+          "hi": "चन्द्र युवावस्था (पूर्ण बल, ~१००%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MO-VRIDDHA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MO-VRIDDHA-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "VRIDDHA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MO-VRIDDHA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MO-VRIDDHA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_vriddha",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Moon in Vriddha Avastha: Aged state (minimal capacity).",
+          "hi": "चन्द्र वृद्धावस्था (अल्प बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MO-MRITA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MO-MRITA-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "MRITA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MO-MRITA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MO-MRITA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_mrita",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Moon in Mrita Avastha: Dormant/inactive state (negligible capacity).",
+          "hi": "चन्द्र मृतावस्था (नगण्य बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MA-BALA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MA-BALA-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "BALA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MA-BALA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MA-BALA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_bala",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mars in Bala Avastha: Infant state (quarter capacity, ~25%).",
+          "hi": "मंगल बालावस्था (चतुर्थांश बल, ~२५%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MA-KUMARA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MA-KUMARA-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "KUMARA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MA-KUMARA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MA-KUMARA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_kumara",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mars in Kumara Avastha: Youthful/adolescent state (half capacity, ~50%).",
+          "hi": "मंगल कुमारावस्था (अर्ध बल, ~५०%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MA-YUVA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MA-YUVA-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "YUVA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MA-YUVA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MA-YUVA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_yuva",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mars in Yuva Avastha: Mature prime state (full capacity, ~100%).",
+          "hi": "मंगल युवावस्था (पूर्ण बल, ~१००%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MA-VRIDDHA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MA-VRIDDHA-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "VRIDDHA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MA-VRIDDHA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MA-VRIDDHA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_vriddha",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mars in Vriddha Avastha: Aged state (minimal capacity).",
+          "hi": "मंगल वृद्धावस्था (अल्प बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-MA-MRITA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-MA-MRITA-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "MRITA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-MA-MRITA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-MA-MRITA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_mrita",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mars in Mrita Avastha: Dormant/inactive state (negligible capacity).",
+          "hi": "मंगल मृतावस्था (नगण्य बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-ME-BALA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-ME-BALA-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "BALA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-ME-BALA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-ME-BALA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_bala",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mercury in Bala Avastha: Infant state (quarter capacity, ~25%).",
+          "hi": "बुध बालावस्था (चतुर्थांश बल, ~२५%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-ME-KUMARA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-ME-KUMARA-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "KUMARA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-ME-KUMARA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-ME-KUMARA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_kumara",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mercury in Kumara Avastha: Youthful/adolescent state (half capacity, ~50%).",
+          "hi": "बुध कुमारावस्था (अर्ध बल, ~५०%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-ME-YUVA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-ME-YUVA-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "YUVA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-ME-YUVA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-ME-YUVA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_yuva",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mercury in Yuva Avastha: Mature prime state (full capacity, ~100%).",
+          "hi": "बुध युवावस्था (पूर्ण बल, ~१००%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-ME-VRIDDHA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-ME-VRIDDHA-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "VRIDDHA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-ME-VRIDDHA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-ME-VRIDDHA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_vriddha",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mercury in Vriddha Avastha: Aged state (minimal capacity).",
+          "hi": "बुध वृद्धावस्था (अल्प बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-ME-MRITA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-ME-MRITA-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "MRITA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-ME-MRITA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-ME-MRITA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_mrita",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Mercury in Mrita Avastha: Dormant/inactive state (negligible capacity).",
+          "hi": "बुध मृतावस्था (नगण्य बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-JU-BALA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-JU-BALA-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "BALA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-JU-BALA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-JU-BALA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_bala",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Jupiter in Bala Avastha: Infant state (quarter capacity, ~25%).",
+          "hi": "गुरु बालावस्था (चतुर्थांश बल, ~२५%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-JU-KUMARA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-JU-KUMARA-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "KUMARA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-JU-KUMARA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-JU-KUMARA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_kumara",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Jupiter in Kumara Avastha: Youthful/adolescent state (half capacity, ~50%).",
+          "hi": "गुरु कुमारावस्था (अर्ध बल, ~५०%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-JU-YUVA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-JU-YUVA-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "YUVA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-JU-YUVA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-JU-YUVA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_yuva",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Jupiter in Yuva Avastha: Mature prime state (full capacity, ~100%).",
+          "hi": "गुरु युवावस्था (पूर्ण बल, ~१००%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-JU-VRIDDHA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-JU-VRIDDHA-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "VRIDDHA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-JU-VRIDDHA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-JU-VRIDDHA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_vriddha",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Jupiter in Vriddha Avastha: Aged state (minimal capacity).",
+          "hi": "गुरु वृद्धावस्था (अल्प बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-JU-MRITA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-JU-MRITA-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "MRITA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-JU-MRITA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-JU-MRITA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_mrita",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Jupiter in Mrita Avastha: Dormant/inactive state (negligible capacity).",
+          "hi": "गुरु मृतावस्था (नगण्य बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-VE-BALA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-VE-BALA-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "BALA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-VE-BALA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-VE-BALA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_bala",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Venus in Bala Avastha: Infant state (quarter capacity, ~25%).",
+          "hi": "शुक्र बालावस्था (चतुर्थांश बल, ~२५%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-VE-KUMARA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-VE-KUMARA-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "KUMARA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-VE-KUMARA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-VE-KUMARA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_kumara",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Venus in Kumara Avastha: Youthful/adolescent state (half capacity, ~50%).",
+          "hi": "शुक्र कुमारावस्था (अर्ध बल, ~५०%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-VE-YUVA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-VE-YUVA-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "YUVA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-VE-YUVA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-VE-YUVA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_yuva",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Venus in Yuva Avastha: Mature prime state (full capacity, ~100%).",
+          "hi": "शुक्र युवावस्था (पूर्ण बल, ~१००%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-VE-VRIDDHA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-VE-VRIDDHA-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "VRIDDHA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-VE-VRIDDHA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-VE-VRIDDHA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_vriddha",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Venus in Vriddha Avastha: Aged state (minimal capacity).",
+          "hi": "शुक्र वृद्धावस्था (अल्प बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-VE-MRITA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-VE-MRITA-L1",
+        "planet": "VE",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "MRITA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-VE-MRITA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-VE-MRITA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_mrita",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Venus in Mrita Avastha: Dormant/inactive state (negligible capacity).",
+          "hi": "शुक्र मृतावस्था (नगण्य बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-SA-BALA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SA-BALA-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "BALA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-SA-BALA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SA-BALA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_bala",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Saturn in Bala Avastha: Infant state (quarter capacity, ~25%).",
+          "hi": "शनि बालावस्था (चतुर्थांश बल, ~२५%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-SA-KUMARA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SA-KUMARA-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "KUMARA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-SA-KUMARA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SA-KUMARA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_kumara",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Saturn in Kumara Avastha: Youthful/adolescent state (half capacity, ~50%).",
+          "hi": "शनि कुमारावस्था (अर्ध बल, ~५०%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-SA-YUVA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SA-YUVA-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "YUVA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-SA-YUVA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SA-YUVA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_yuva",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Saturn in Yuva Avastha: Mature prime state (full capacity, ~100%).",
+          "hi": "शनि युवावस्था (पूर्ण बल, ~१००%)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-SA-VRIDDHA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SA-VRIDDHA-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "VRIDDHA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-SA-VRIDDHA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SA-VRIDDHA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_vriddha",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Saturn in Vriddha Avastha: Aged state (minimal capacity).",
+          "hi": "शनि वृद्धावस्था (अल्प बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-AVASTHA-BALADI-SA-MRITA",
+      "parent_passage": "BPHS-045-BALADI",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 45,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "AVASTHA",
+      "clause_role": "CAPACITY_MODIFIER",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V11B-AVASTHA-BALADI-SA-MRITA-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "BALADI_AVASTHA",
+        "operator": "EQ",
+        "value": "MRITA"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-AVASTHA-BALADI-SA-MRITA-O1",
+          "clause_id": "V11B-AVASTHA-BALADI-SA-MRITA",
+          "domain": "general",
+          "source_domain": "avastha",
+          "event": "baladi_mrita",
+          "event_keys": [],
+          "outcome_class": "CAPACITY_MODIFIER",
+          "direction": "NEUTRAL",
+          "en": "Saturn in Mrita Avastha: Dormant/inactive state (negligible capacity).",
+          "hi": "शनि मृतावस्था (नगण्य बल)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 45 v. 1-5: half-open 6-degree intervals, odd signs forward, even signs reversed. Rahu/Ketu excluded pending source-specific convention.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
     },
     {
       "clause_id": "V11B-AVASTHA-JAGRADADI-JAGRATA",

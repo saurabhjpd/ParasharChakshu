@@ -166,14 +166,56 @@ def evaluate_20_events(
                 )
         sup = [rid for rid, r in signals.items() if r["direction"] == "SUPPORT"]
         opp = [rid for rid, r in signals.items() if r["direction"] == "CAUTION"]
+        ce_sup = [x for x in clause_ev if x.get("direction") == "SUPPORT"]
+        ce_opp = [x for x in clause_ev if x.get("direction") == "CAUTION"]
+        natal_state = (
+            "MIXED"
+            if (ce_sup and ce_opp)
+            else ("SUPPORTED" if ce_sup else ("CAUTIONARY" if ce_opp else "NONE"))
+        )
+        activation_state = "ACTIVE_PERIOD_EVIDENCE" if (sup or opp) else "TIMING_UNCONFIRMED"
+        conflict_state = (
+            "CONFLICTING"
+            if ((sup and opp) or (ce_sup and ce_opp) or (sup and ce_opp) or (opp and ce_sup))
+            else "NONE"
+        )
         if sup and opp:
             state = "MIXED"
+            final_event_state = "MIXED_PERIOD_EVIDENCE"
+            decision_reason = "Both supporting and cautionary active-period rules matched."
         elif sup:
             state = "SUPPORTED"
+            final_event_state = "SUPPORTED_ACTIVE_PERIOD"
+            decision_reason = "Active-period supporting rule(s) matched."
         elif opp:
             state = "CAUTIONARY"
+            final_event_state = "CAUTIONARY_ACTIVE_PERIOD"
+            decision_reason = "Active-period cautionary rule(s) matched."
+        elif ce_sup and ce_opp:
+            state = "MIXED_NATAL_POTENTIAL"
+            final_event_state = "MIXED_NATAL_POTENTIAL_TIMING_UNCONFIRMED"
+            decision_reason = (
+                f"Natal classical evidence has {len(ce_sup)} supporting and {len(ce_opp)} "
+                "cautionary record(s); no active-period rule matched to confirm timing."
+            )
+        elif ce_sup:
+            state = "NATAL_POTENTIAL"
+            final_event_state = "NATAL_POTENTIAL_TIMING_UNCONFIRMED"
+            decision_reason = (
+                f"{len(ce_sup)} classical natal supporting record(s) matched; "
+                "no active-period rule matched to confirm timing."
+            )
+        elif ce_opp:
+            state = "NATAL_CAUTION"
+            final_event_state = "NATAL_CAUTION_TIMING_UNCONFIRMED"
+            decision_reason = (
+                f"{len(ce_opp)} classical natal cautionary record(s) matched; "
+                "no active-period rule matched to confirm timing."
+            )
         else:
             state = "INSUFFICIENT_EVIDENCE"
+            final_event_state = "INSUFFICIENT_EVIDENCE"
+            decision_reason = "No matching natal or active-period event-specific evidence."
         events[key] = {
             "event": key,
             "priority_group": group,
@@ -182,6 +224,11 @@ def evaluate_20_events(
             "varga": varga,
             "active_period": period,
             "state": state,
+            "natal_state": natal_state,
+            "activation_state": activation_state,
+            "conflict_state": conflict_state,
+            "final_event_state": final_event_state,
+            "decision_reason": decision_reason,
             "supporting_evidence": sup,
             "opposing_evidence": opp,
             "period_evidence": list(signals.values()),
