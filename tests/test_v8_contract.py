@@ -258,3 +258,19 @@ def test_108_engineering_chart_fixtures_structural_and_purity() -> None:
                 assert not ("SUPPORT" in dirs and "CAUTION" in dirs)
             checked += 1
     assert checked == 108
+
+
+def test_ch61_v2_exception_and_v13_mo_ra_conditional() -> None:
+    # BPHS Ch. 61 v. 13 (MO-RA-ADV): conditional on RA conjunct a natural malefic
+    c_mora = _clause_by_id("BPHS-061-MO-RA-ADV")
+    r_hit = evaluate_clause(c_mora, [_planet("RA", 2), _planet("MA", 2)], lagna_sign=1)
+    assert r_hit["status"] == "MATCH"
+    assert not r_hit["exception_applied"]
+
+    r_miss = evaluate_clause(c_mora, [_planet("RA", 2), _planet("MA", 8)], lagna_sign=1)
+    assert r_miss["status"] == "NO_MATCH"
+
+    # BPHS Ch. 61 v. 2 mitigation suppresses cautionary PD when PD lord is in Trikona [1,5,9]
+    r_mit = evaluate_clause(c_mora, [_planet("RA", 1), _planet("MA", 1)], lagna_sign=1)
+    assert r_mit["status"] == "NO_MATCH"
+    assert r_mit["exception_applied"] is True

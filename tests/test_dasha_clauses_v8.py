@@ -17,7 +17,7 @@ def _by_id(cid: str) -> dict:
 def test_zero_mixed_direction_production_clauses() -> None:
     data = load_dasha_clauses()
     prod = [c for c in data["clauses"] if c.get("production_enabled") is True]
-    assert len(prod) == 175
+    assert len(prod) == 262
     for cl in prod:
         dirs = {o["direction"] for o in cl.get("outcomes", [])}
         assert not ({"SUPPORT", "CAUTION"}.issubset(dirs)), (
