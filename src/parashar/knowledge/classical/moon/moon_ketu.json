@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "period_group": "MO_KE",
+    "passage_id": "BPHS-053-MO-KE",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 53,
+      "verse_start": 47,
+      "verse_end": 52
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "MO-KE-C01",
+      "parent_passage": "BPHS-053-MO-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 47,
+        "verse_end": 48
+      },
+      "period": {
+        "md": "MO",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "MO-KE-C01-L1",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              3,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "MO-KE-C01-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-KE-C01-O1",
+          "clause_id": "MO-KE-C01",
+          "domain": "finance",
+          "event": "ketu_wealth",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth, enjoyment and cattle",
+          "hi": "धन, भोग और पशुधन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-KE-C01-O2",
+          "clause_id": "MO-KE-C01",
+          "domain": "family",
+          "event": "family_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness to spouse, children and family",
+          "hi": "जीवनसाथी, सन्तान और परिवार सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-KE-C01-O3",
+          "clause_id": "MO-KE-C01",
+          "domain": "spiritual_growth",
+          "event": "devotion",
+          "event_keys": [
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "Devotion to deities, preceptor and religious hymns",
+          "hi": "देव-गुरु भक्ति और धार्मिक आस्था",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-KE-C01-O4",
+          "clause_id": "MO-KE-C01",
+          "domain": "finance",
+          "event": "loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Some loss of wealth at commencement; later all will be well.",
+      "source_notes": "Ketu in Kendra, Trikona, or 3rd from Lagna and endowed with strength.",
+      "ambiguities": [
+        "Ketu has no canonical Shadbala threshold in this engine; STRENGTH evaluates UNKNOWN until SME defines Ketu strength criteria."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MO-KE-C02",
+      "parent_passage": "BPHS-053-MO-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 49,
+        "verse_end": 49
+      },
+      "period": {
+        "md": "MO",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "MO-KE-C02-L1",
+            "planet": "KE",
+            "reference": "MO",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "MO-KE-C02-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-KE-C02-O1",
+          "clause_id": "MO-KE-C02",
+          "domain": "finance",
+          "event": "ketu_wealth",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of wealth, enjoyment and cattle",
+          "hi": "धन, भोग और पशुधन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MO-KE-C02-O2",
+          "clause_id": "MO-KE-C02",
+          "domain": "finance",
+          "event": "loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Gain of wealth and cattle during the period; loss of wealth at the end of the Antardasha.",
+      "source_notes": "Ketu in Kendra, 9th, 5th, or 11th from Moon and equipped with strength.",
+      "ambiguities": [
+        "Ketu has no canonical Shadbala threshold in this engine; STRENGTH evaluates UNKNOWN until SME defines Ketu strength criteria."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MO-KE-C03",
+      "parent_passage": "BPHS-053-MO-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 50,
+        "verse_end": 51
+      },
+      "period": {
+        "md": "MO",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MO-KE-C03-L1",
+            "planet": "KE",
+            "reference": "MO",
+            "attribute": "HOUSE_FROM_MOON",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "MO-KE-C03-L2",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "condition_id": "MO-KE-C03-L3",
+            "planet": "KE",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-KE-C03-O1",
+          "clause_id": "MO-KE-C03",
+          "domain": "relationships",
+          "event": "quarrels",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels and obstacles from enemies",
+          "hi": "कलह और शत्रुओं से बाधाएँ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu in 8th or 12th from Moon, or aspected/associated with malefics.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MO-KE-C04",
+      "parent_passage": "BPHS-053-MO-KE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 53,
+        "verse_start": 51,
+        "verse_end": 52
+      },
+      "period": {
+        "md": "MO",
+        "ad": "KE",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MO-KE-C04-L1",
+        "planet": "KE",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MO-KE-C04-O1",
+          "clause_id": "MO-KE-C04",
+          "domain": "health",
+          "event": "disease_risk",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger of diseases and physical affliction",
+          "hi": "रोगों का भय और शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ketu in 2nd or 7th brings danger of physical disease.",
+      "ambiguities": [
+        "2nd/7th interpreted from Lagna pending SME check against Moon-reference reading."
+      ],
+      "remedy": {
+        "en": "Mrityunjaya Japa for relief from evil effects and gain of wealth/property through Lord Shiva.",
+        "hi": "मृत्युंजय जप से अरिष्ट निवारण और शिव कृपा से धन-सम्पत्ति लाभ।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
