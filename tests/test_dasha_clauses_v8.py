@@ -49,24 +49,29 @@ def test_staging_quarantine_and_event_evidence_integration() -> None:
     assert all(c.get("clause_type") != "STAGING_UNREVIEWED" for c in active)
 
     # Event integration surfaces matched V8 clauses under clause_event_evidence
+    # ONLY when explicit source-supported event_keys are present (Section 10).
     fake_matrix = {
         "rows": [
             {
                 "rule_id": "BPHS-055-008-012-C01-OUT-01",
+                "outcome_id": "BPHS-055-008-012-C01-OUT-01",
                 "clause_id": "BPHS-055-008-012-C01",
+                "parent_passage": "BPHS-055-RA-JU",
                 "group": "bphs_clause_v7",
                 "status": "MATCH",
                 "source_type": "BPHS_CH55_V8",
                 "direction": "SUPPORT",
                 "domains": ["career"],
+                "event_keys": ["professional_recognition"],
             }
         ]
     }
     ev = evaluate_20_events(
         {"domains": {}, "active_period": {"md": "RA", "ad": "JU", "pd": "VE"}}, matrix=fake_matrix
     )
-    emp = ev["events"]["employment"]
-    assert emp["clause_event_evidence"]
-    assert emp["clause_event_evidence"][0]["clause_id"] == "BPHS-055-008-012-C01"
-    assert emp["evidence_scope"] == "V8_CLAUSE"
-    assert emp["affects_score"] is False
+    rec = ev["events"]["professional_recognition"]
+    assert rec["clause_event_evidence"]
+    assert rec["clause_event_evidence"][0]["clause_id"] == "BPHS-055-008-012-C01"
+    assert rec["evidence_scope"] == "V8_CLAUSE"
+    assert rec["affects_score"] is False
+    assert ev["events"]["employment"]["clause_event_evidence"] == []

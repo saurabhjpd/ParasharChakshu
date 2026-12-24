@@ -204,7 +204,9 @@ def build_predictive_matrix(
             rows.append(
                 {
                     "rule_id": o["outcome_id"],
+                    "outcome_id": o["outcome_id"],
                     "clause_id": cl["clause_id"],
+                    "parent_passage": cl["parent_passage"],
                     "group": "bphs_clause_v7",
                     "source_type": f"BPHS_CH{cl['chapter']}_V{cl['verse_start']}",
                     "verification": "UNVERIFIED",
@@ -212,8 +214,12 @@ def build_predictive_matrix(
                     "status": cl["status"],
                     "direction": o["direction"],
                     "domains": [o["domain"]],
+                    "event_keys": list(o.get("event_keys") or ()),
+                    "applicable_period": {"md": cl.get("md"), "ad": cl.get("ad"), "pd": cl.get("pd")},
                     "conditions": [cl["trace"].get("explanation", "")],
                     "evaluation_trace": cl["trace"],
+                    "exceptions": list(cl.get("exception_traces") or ()),
+                    "exception_applied": bool(cl.get("exception_applied", False)),
                     "en": o["en"],
                     "hi": o["hi"],
                 }

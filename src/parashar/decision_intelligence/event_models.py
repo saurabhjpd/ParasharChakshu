@@ -142,13 +142,23 @@ def evaluate_20_events(
                     if c["original_rule_id"] == rid:
                         mitigations[c["cancellation_id"]] = {**c, "affected_outcome": oid}
         for r in v8_matched:
-            if any(dm in src_domains for dm in (r.get("domains") or ())):
+            # Section 10: require EXPLICIT source-supported event_keys mapping;
+            # never attach general career/finance support to arbitrary events by domain overlap.
+            explicit_keys = r.get("event_keys") or ()
+            if key in explicit_keys:
                 clause_ev.append(
                     {
+                        "parent_passage_id": r.get("parent_passage"),
                         "clause_id": r.get("clause_id") or r.get("rule_id"),
-                        "outcome_id": r.get("rule_id"),
+                        "outcome_id": r.get("outcome_id") or r.get("rule_id"),
+                        "event_key": key,
                         "source_type": r.get("source_type"),
                         "direction": r.get("direction"),
+                        "applicable_period": r.get("applicable_period") or period,
+                        "matched_conditions": r.get("conditions") or [],
+                        "exceptions": r.get("exceptions") or [],
+                        "cancellation": bool(r.get("exception_applied", False)),
+                        "verification_status": r.get("verification") or "UNVERIFIED",
                         "domains": list(r.get("domains") or ()),
                         "affects_score": False,
                     }

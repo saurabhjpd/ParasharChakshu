@@ -1,11 +1,15 @@
-"""Universal three-valued classical clause evaluator for V7 Dasha knowledge.
+"""Universal three-valued classical clause evaluator for V8 Dasha knowledge.
 
-Implements:
-- load_applicable_clauses(md, ad, pd)
-- evaluate_condition(cond, chart_facts) -> full trace dict
-- evaluate_clause(clause, chart_facts) -> 3-valued ALL/ANY/NOT logic
-- evaluate_period_clauses(md, ad, pd, planets, lagna_sign=...)
-- compute_clause_status(...) -> dynamically computed RED/ORANGE/YELLOW/BLUE/GREEN
+Supports:
+- Nested boolean operators: ALL, ANY, NOT, EXCEPT, UNLESS, IF (then/else)
+- Leaf comparison operators: EQ/IS/EQUALS, NE, IN, NOT_IN, BETWEEN, EXISTS, GT/GTE/LT/LTE
+- Astrological facts: SIGN, HOUSE, RELATIVE_HOUSE, HOUSE_FROM_MOON, HOUSE_FROM_MD,
+  HOUSE_FROM_AD, DIGNITY, COMBUST, RETROGRADE, STRENGTH, SHADBALA, NEECHA_BHANGA,
+  SIGN_LORD, OWNS_HOUSE, CONJUNCTION, DISPOSITOR, NAVAMSHA_SIGN, ASHTAKAVARGA,
+  AVASTHA, NATURAL_NATURE, FUNCTIONAL_NATURE, EXCHANGE
+- Evaluation states: MATCH, NO_MATCH, UNKNOWN, PARTIAL, NOT_APPLICABLE, UNSUPPORTED, INVALID
+- Full evaluation trace: condition_id, expected, actual, reference, calculation_source,
+  operator, result, missing_calculation, explanation
 """
 
 from __future__ import annotations
@@ -21,6 +25,8 @@ from parashar.contracts.panchang import SIGN_LORD
 _CLAUSES_PATH = Path(__file__).parent / "dasha_clauses.json"
 _EXALTED = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7}
 _DEBILITATED = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1}
+_NATURAL_BENEFICS = {"JU", "VE", "MO", "ME"}
+_NATURAL_MALEFICS = {"SU", "MA", "SA", "RA", "KE"}
 
 
 @lru_cache(maxsize=1)
@@ -62,78 +68,241 @@ def _planet_map(planets: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     return {str(p["id"]): p for p in planets if p.get("id")}
 
 
+def _owned_houses(pid: str, lagna_sign: int | None) -> list[int] | None:
+    if lagna_sign is None:
+        return None
+    own = OWN_SIGNS.get(pid, ())
+    return sorted(_sign_dist(lagna_sign, s) for s in own)
+
+
+def _trace(
+    *,
+    condition_id: str | None,
+    expected: Any,
+    actual: Any,
+    reference: str | None,
+    calculation_source: str | None,
+    operator: str,
+    result: str,
+    missing_calculation: str | None,
+    explanation: str,
+    children: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {
+        "condition_id": condition_id,
+        "expected": expected,
+        "actual": actual,
+        "reference": reference,
+        "calculation_source": calculation_source,
+        "operator": operator,
+        "result": result,
+        "missing_calculation": missing_calculation,
+        "explanation": explanation,
+    }
+    if children is not None:
+        out["children"] = children
+    return out
+
+
 def evaluate_condition(
     cond: dict[str, Any],
     planets: list[dict[str, Any]],
     *,
     lagna_sign: int | None = None,
+    md: str | None = None,
+    ad: str | None = None,
 ) -> dict[str, Any]:
-    """Evaluate a single leaf predicate or nested ALL/ANY/NOT tree with 3-valued logic."""
+    """Evaluate a leaf predicate or nested ALL/ANY/NOT/EXCEPT/UNLESS/IF tree."""
     if not isinstance(cond, dict) or not cond:
-        return {
-            "expected": cond,
-            "actual": None,
-            "reference": None,
-            "operator": "INVALID",
-            "result": "INVALID",
-            "missing_calculation": None,
-            "explanation": "Empty or malformed condition node.",
-        }
+        return _trace(
+            condition_id=None,
+            expected=cond,
+            actual=None,
+            reference=None,
+            calculation_source="SCHEMA",
+            operator="INVALID",
+            result="INVALID",
+            missing_calculation=None,
+            explanation="Empty or malformed condition node.",
+        )
+
+    cid = cond.get("condition_id")
 
     if "all" in cond:
-        subs = [evaluate_condition(c, planets, lagna_sign=lagna_sign) for c in cond["all"]]
-        if any(s["result"] == "NO_MATCH" for s in subs):
+        subs = [
+            evaluate_condition(c, planets, lagna_sign=lagna_sign, md=md, ad=ad) for c in cond["all"]
+        ]
+        if not subs:
+            res = "INVALID"
+        elif any(s["result"] == "INVALID" for s in subs):
+            res = "INVALID"
+        elif any(s["result"] == "NO_MATCH" for s in subs):
             res = "NO_MATCH"
         elif all(s["result"] == "MATCH" for s in subs):
             res = "MATCH"
-        elif any(s["result"] == "MATCH" for s in subs) and any(
-            s["result"] == "UNKNOWN" for s in subs
-        ):
-            res = "UNKNOWN"
+        elif any(s["result"] == "UNSUPPORTED" for s in subs):
+            res = "UNSUPPORTED"
         else:
             res = "UNKNOWN"
-        return {
-            "expected": "ALL",
-            "actual": [s["result"] for s in subs],
-            "reference": None,
-            "operator": "ALL",
-            "result": res,
-            "missing_calculation": None,
-            "explanation": f"ALL({len(subs)}): {[s['result'] for s in subs]}",
-            "children": subs,
-        }
+        return _trace(
+            condition_id=cid,
+            expected="ALL",
+            actual=[s["result"] for s in subs],
+            reference=None,
+            calculation_source="LOGIC_ENGINE",
+            operator="ALL",
+            result=res,
+            missing_calculation=None,
+            explanation=f"ALL({len(subs)}): {[s['result'] for s in subs]}",
+            children=subs,
+        )
 
     if "any" in cond:
-        subs = [evaluate_condition(c, planets, lagna_sign=lagna_sign) for c in cond["any"]]
-        if any(s["result"] == "MATCH" for s in subs):
+        subs = [
+            evaluate_condition(c, planets, lagna_sign=lagna_sign, md=md, ad=ad) for c in cond["any"]
+        ]
+        if not subs:
+            res = "INVALID"
+        elif any(s["result"] == "MATCH" for s in subs):
             res = "MATCH"
         elif any(s["result"] == "UNKNOWN" for s in subs):
             res = "UNKNOWN"
+        elif any(s["result"] == "UNSUPPORTED" for s in subs):
+            res = "UNSUPPORTED"
+        elif any(s["result"] == "INVALID" for s in subs):
+            res = "INVALID"
         else:
             res = "NO_MATCH"
-        return {
-            "expected": "ANY",
-            "actual": [s["result"] for s in subs],
-            "reference": None,
-            "operator": "ANY",
-            "result": res,
-            "missing_calculation": None,
-            "explanation": f"ANY({len(subs)}): {[s['result'] for s in subs]}",
-            "children": subs,
-        }
+        return _trace(
+            condition_id=cid,
+            expected="ANY",
+            actual=[s["result"] for s in subs],
+            reference=None,
+            calculation_source="LOGIC_ENGINE",
+            operator="ANY",
+            result=res,
+            missing_calculation=None,
+            explanation=f"ANY({len(subs)}): {[s['result'] for s in subs]}",
+            children=subs,
+        )
 
     if "not" in cond:
-        sub = evaluate_condition(cond["not"], planets, lagna_sign=lagna_sign)
+        sub = evaluate_condition(cond["not"], planets, lagna_sign=lagna_sign, md=md, ad=ad)
         inv = {"MATCH": "NO_MATCH", "NO_MATCH": "MATCH"}.get(sub["result"], sub["result"])
-        return {
-            "expected": "NOT",
-            "actual": sub["result"],
-            "reference": sub.get("reference"),
-            "operator": "NOT",
-            "result": inv,
-            "missing_calculation": sub.get("missing_calculation"),
-            "explanation": f"NOT({sub['result']}) -> {inv}",
-        }
+        return _trace(
+            condition_id=cid,
+            expected="NOT",
+            actual=sub["result"],
+            reference=sub.get("reference"),
+            calculation_source="LOGIC_ENGINE",
+            operator="NOT",
+            result=inv,
+            missing_calculation=sub.get("missing_calculation"),
+            explanation=f"NOT({sub['result']}) -> {inv}",
+            children=[sub],
+        )
+
+    if "except" in cond or "unless" in cond:
+        op_name = "EXCEPT" if "except" in cond else "UNLESS"
+        exc_key = "except" if "except" in cond else "unless"
+        base_node = cond.get("base") or cond.get("condition")
+        if not isinstance(base_node, dict):
+            return _trace(
+                condition_id=cid,
+                expected=op_name,
+                actual=None,
+                reference=None,
+                calculation_source="LOGIC_ENGINE",
+                operator=op_name,
+                result="INVALID",
+                missing_calculation=None,
+                explanation=f"{op_name} requires a base condition node.",
+            )
+        base_res = evaluate_condition(base_node, planets, lagna_sign=lagna_sign, md=md, ad=ad)
+        exc_res = evaluate_condition(cond[exc_key], planets, lagna_sign=lagna_sign, md=md, ad=ad)
+        if base_res["result"] == "NO_MATCH":
+            res = "NO_MATCH"
+        elif exc_res["result"] == "MATCH":
+            res = "NO_MATCH"
+        elif base_res["result"] == "MATCH" and exc_res["result"] == "NO_MATCH":
+            res = "MATCH"
+        else:
+            res = "UNKNOWN"
+        return _trace(
+            condition_id=cid,
+            expected=op_name,
+            actual=[base_res["result"], exc_res["result"]],
+            reference=None,
+            calculation_source="LOGIC_ENGINE",
+            operator=op_name,
+            result=res,
+            missing_calculation=exc_res.get("missing_calculation")
+            or base_res.get("missing_calculation"),
+            explanation=f"{op_name}(base={base_res['result']}, exc={exc_res['result']}) -> {res}",
+            children=[base_res, exc_res],
+        )
+
+    if "if" in cond:
+        cond_res = evaluate_condition(cond["if"], planets, lagna_sign=lagna_sign, md=md, ad=ad)
+        then_node = cond.get("then")
+        else_node = cond.get("else")
+        if cond_res["result"] == "MATCH":
+            branch = (
+                evaluate_condition(then_node, planets, lagna_sign=lagna_sign, md=md, ad=ad)
+                if isinstance(then_node, dict)
+                else _trace(
+                    condition_id=cid,
+                    expected=True,
+                    actual=True,
+                    reference=None,
+                    calculation_source="LOGIC_ENGINE",
+                    operator="THEN",
+                    result="MATCH",
+                    missing_calculation=None,
+                    explanation="IF branch matched with empty THEN.",
+                )
+            )
+        elif cond_res["result"] == "NO_MATCH":
+            branch = (
+                evaluate_condition(else_node, planets, lagna_sign=lagna_sign, md=md, ad=ad)
+                if isinstance(else_node, dict)
+                else _trace(
+                    condition_id=cid,
+                    expected=False,
+                    actual=False,
+                    reference=None,
+                    calculation_source="LOGIC_ENGINE",
+                    operator="ELSE",
+                    result="NOT_APPLICABLE",
+                    missing_calculation=None,
+                    explanation="IF condition did not match; no ELSE branch.",
+                )
+            )
+        else:
+            return _trace(
+                condition_id=cid,
+                expected="IF",
+                actual=cond_res["result"],
+                reference=None,
+                calculation_source="LOGIC_ENGINE",
+                operator="IF",
+                result=cond_res["result"],
+                missing_calculation=cond_res.get("missing_calculation"),
+                explanation=f"IF condition indeterminate: {cond_res['result']}",
+                children=[cond_res],
+            )
+        return _trace(
+            condition_id=cid,
+            expected="IF",
+            actual=[cond_res["result"], branch["result"]],
+            reference=None,
+            calculation_source="LOGIC_ENGINE",
+            operator="IF",
+            result=branch["result"],
+            missing_calculation=branch.get("missing_calculation"),
+            explanation=f"IF({cond_res['result']}) -> {branch['result']}",
+            children=[cond_res, branch],
+        )
 
     pid = str(cond.get("planet") or "")
     ref = str(cond.get("reference") or "LAGNA").upper()
@@ -143,17 +312,20 @@ def evaluate_condition(
     pmap = _planet_map(planets)
     p = pmap.get(pid)
     if p is None:
-        return {
-            "expected": expected,
-            "actual": None,
-            "reference": ref,
-            "operator": op,
-            "result": "UNKNOWN",
-            "missing_calculation": f"planet:{pid}",
-            "explanation": f"Planet {pid} not present in chart facts.",
-        }
+        return _trace(
+            condition_id=cid,
+            expected=expected,
+            actual=None,
+            reference=ref,
+            calculation_source="PLANET_TABLE",
+            operator=op,
+            result="UNKNOWN",
+            missing_calculation=f"planet:{pid}",
+            explanation=f"Planet {pid} not present in chart facts.",
+        )
 
     actual: Any = None
+    calc_source = "EPHEMERIS_CHART_FACTS"
     if attr == "SIGN":
         actual = int(p["sign"]) if p.get("sign") is not None else None
     elif attr == "HOUSE":
@@ -166,11 +338,27 @@ def evaluate_condition(
             rp = pmap.get(ref)
             if rp and rp.get("sign") is not None and p.get("sign") is not None:
                 actual = _sign_dist(int(rp["sign"]), int(p["sign"]))
+    elif attr == "HOUSE_FROM_MOON":
+        ref = "MO"
+        rp = pmap.get("MO")
+        if rp and rp.get("sign") is not None and p.get("sign") is not None:
+            actual = _sign_dist(int(rp["sign"]), int(p["sign"]))
+    elif attr == "HOUSE_FROM_MD":
+        ref = md or "MD"
+        rp = pmap.get(md or "")
+        if rp and rp.get("sign") is not None and p.get("sign") is not None:
+            actual = _sign_dist(int(rp["sign"]), int(p["sign"]))
+    elif attr == "HOUSE_FROM_AD":
+        ref = ad or "AD"
+        rp = pmap.get(ad or "")
+        if rp and rp.get("sign") is not None and p.get("sign") is not None:
+            actual = _sign_dist(int(rp["sign"]), int(p["sign"]))
     elif attr == "RELATIVE_HOUSE":
         rp = pmap.get(ref)
         if rp and rp.get("sign") is not None and p.get("sign") is not None:
             actual = _sign_dist(int(rp["sign"]), int(p["sign"]))
     elif attr == "DIGNITY":
+        calc_source = "DIGNITY_TABLE"
         if p.get("dignity") is not None:
             actual = str(p["dignity"]).upper()
         elif p.get("sign") is not None:
@@ -184,10 +372,13 @@ def evaluate_condition(
             else:
                 actual = "UNKNOWN"
     elif attr == "COMBUST":
+        calc_source = "COMBUSTION_CHECK"
         actual = bool(p["combust"]) if p.get("combust") is not None else None
     elif attr == "RETROGRADE":
+        calc_source = "EPHEMERIS_SPEED"
         actual = bool(p["retrograde"]) if p.get("retrograde") is not None else None
     elif attr == "STRENGTH":
+        calc_source = "SHADBALA_OR_DIGNITY"
         if p.get("shadbala_rupas") is not None:
             actual = "STRONG" if float(p["shadbala_rupas"]) >= 5.0 else "WEAK"
         elif p.get("dignity") in ("EXALTED", "OWN", "MOOLATRIKONA"):
@@ -196,71 +387,161 @@ def evaluate_condition(
             actual = "WEAK"
         else:
             actual = None
+    elif attr == "SHADBALA":
+        calc_source = "SHADBALA"
+        actual = float(p["shadbala_rupas"]) if p.get("shadbala_rupas") is not None else None
     elif attr == "NEECHA_BHANGA":
+        calc_source = "NEECHA_BHANGA"
         actual = bool(p["neecha_bhanga"]) if p.get("neecha_bhanga") is not None else None
     elif attr == "SIGN_LORD":
+        calc_source = "SIGN_LORD_TABLE"
         actual = SIGN_LORD[int(p["sign"]) - 1] if p.get("sign") is not None else None
+    elif attr == "DISPOSITOR":
+        calc_source = "DISPOSITOR_LOOKUP"
+        actual = SIGN_LORD[int(p["sign"]) - 1] if p.get("sign") is not None else None
+    elif attr == "OWNS_HOUSE":
+        calc_source = "OWNERSHIP_TABLE"
+        actual = _owned_houses(pid, lagna_sign)
+    elif attr == "CONJUNCTION":
+        calc_source = "WHOLE_SIGN_CONJUNCTION"
+        if p.get("sign") is not None:
+            ps = int(p["sign"])
+            actual = sorted(
+                oid for oid, op_data in pmap.items() if oid != pid and op_data.get("sign") == ps
+            )
+    elif attr == "EXCHANGE":
+        calc_source = "PARIVARTANA_CHECK"
+        rp = pmap.get(ref)
+        if rp and p.get("sign") is not None and rp.get("sign") is not None:
+            p_lord = SIGN_LORD[int(p["sign"]) - 1]
+            r_lord = SIGN_LORD[int(rp["sign"]) - 1]
+            actual = p_lord == ref and r_lord == pid
+    elif attr == "NAVAMSHA_SIGN":
+        calc_source = "D9_NAVAMSHA"
+        actual = int(p["d9_sign"]) if p.get("d9_sign") is not None else None
+    elif attr == "ASHTAKAVARGA":
+        calc_source = "ASHTAKAVARGA"
+        actual = int(p["bav_points"]) if p.get("bav_points") is not None else None
+    elif attr == "AVASTHA":
+        calc_source = "AVASTHA"
+        actual = str(p["avastha"]).upper() if p.get("avastha") is not None else None
+    elif attr == "NATURAL_NATURE":
+        calc_source = "CLASSICAL_NATURE"
+        if pid in _NATURAL_BENEFICS:
+            actual = "BENEFIC"
+        elif pid in _NATURAL_MALEFICS:
+            actual = "MALEFIC"
+    elif attr == "FUNCTIONAL_NATURE":
+        calc_source = "FUNCTIONAL_LORDSHIP"
+        actual = (
+            str(p["functional_nature"]).upper() if p.get("functional_nature") is not None else None
+        )
     else:
-        return {
-            "expected": expected,
-            "actual": None,
-            "reference": ref,
-            "operator": op,
-            "result": "UNSUPPORTED",
-            "missing_calculation": attr,
-            "explanation": f"Unsupported attribute {attr}.",
-        }
+        return _trace(
+            condition_id=cid,
+            expected=expected,
+            actual=None,
+            reference=ref,
+            calculation_source=None,
+            operator=op,
+            result="UNSUPPORTED",
+            missing_calculation=attr,
+            explanation=f"Unsupported attribute {attr}.",
+        )
+
+    if op == "EXISTS":
+        hit = actual is not None and actual != "UNKNOWN"
+        if expected is False:
+            hit = not hit
+        return _trace(
+            condition_id=cid,
+            expected=expected,
+            actual=actual,
+            reference=ref,
+            calculation_source=calc_source,
+            operator=op,
+            result="MATCH" if hit else "NO_MATCH",
+            missing_calculation=None if hit else f"{pid}.{attr}",
+            explanation=f"EXISTS({pid}.{attr}) -> {'MATCH' if hit else 'NO_MATCH'}.",
+        )
 
     if actual is None or actual == "UNKNOWN":
-        return {
-            "expected": expected,
-            "actual": None,
-            "reference": ref,
-            "operator": op,
-            "result": "UNKNOWN",
-            "missing_calculation": f"{pid}.{attr}",
-            "explanation": f"{pid}.{attr} from {ref} is unavailable.",
-        }
+        return _trace(
+            condition_id=cid,
+            expected=expected,
+            actual=None,
+            reference=ref,
+            calculation_source=calc_source,
+            operator=op,
+            result="UNKNOWN",
+            missing_calculation=f"{pid}.{attr}",
+            explanation=f"{pid}.{attr} from {ref} is unavailable.",
+        )
 
     try:
         if op in ("EQ", "IS", "EQUALS"):
             hit = actual == expected
-        elif op == "NE":
+        elif op in ("NE", "NOT_EQUALS"):
             hit = actual != expected
         elif op == "IN":
-            hit = actual in (expected or ())
+            if isinstance(actual, list):
+                hit = any(x in (expected or ()) for x in actual)
+            else:
+                hit = actual in (expected or ())
         elif op == "NOT_IN":
-            hit = actual not in (expected or ())
+            if isinstance(actual, list):
+                hit = all(x not in (expected or ()) for x in actual)
+            else:
+                hit = actual not in (expected or ())
+        elif op == "BETWEEN":
+            if not isinstance(expected, (list, tuple)) or len(expected) != 2:
+                raise ValueError("BETWEEN expects a 2-element sequence")
+            lo, hi = expected
+            hit = lo <= actual <= hi
+        elif op == "GT":
+            hit = actual > expected
+        elif op == "GTE":
+            hit = actual >= expected
+        elif op == "LT":
+            hit = actual < expected
+        elif op == "LTE":
+            hit = actual <= expected
         else:
-            return {
-                "expected": expected,
-                "actual": actual,
-                "reference": ref,
-                "operator": op,
-                "result": "INVALID",
-                "missing_calculation": None,
-                "explanation": f"Unsupported operator {op}.",
-            }
-    except TypeError:
-        return {
-            "expected": expected,
-            "actual": actual,
-            "reference": ref,
-            "operator": op,
-            "result": "INVALID",
-            "missing_calculation": None,
-            "explanation": "Type mismatch during condition comparison.",
-        }
+            return _trace(
+                condition_id=cid,
+                expected=expected,
+                actual=actual,
+                reference=ref,
+                calculation_source=calc_source,
+                operator=op,
+                result="INVALID",
+                missing_calculation=None,
+                explanation=f"Unsupported operator {op}.",
+            )
+    except (TypeError, ValueError):
+        return _trace(
+            condition_id=cid,
+            expected=expected,
+            actual=actual,
+            reference=ref,
+            calculation_source=calc_source,
+            operator=op,
+            result="INVALID",
+            missing_calculation=None,
+            explanation="Type mismatch during condition comparison.",
+        )
 
-    return {
-        "expected": expected,
-        "actual": actual,
-        "reference": ref,
-        "operator": op,
-        "result": "MATCH" if hit else "NO_MATCH",
-        "missing_calculation": None,
-        "explanation": f"{pid}.{attr} from {ref}: actual={actual} {op} expected={expected} -> {'MATCH' if hit else 'NO_MATCH'}.",
-    }
+    return _trace(
+        condition_id=cid,
+        expected=expected,
+        actual=actual,
+        reference=ref,
+        calculation_source=calc_source,
+        operator=op,
+        result="MATCH" if hit else "NO_MATCH",
+        missing_calculation=None,
+        explanation=f"{pid}.{attr} from {ref}: actual={actual} {op} expected={expected} -> {'MATCH' if hit else 'NO_MATCH'}.",
+    )
 
 
 def compute_clause_status(
@@ -290,30 +571,59 @@ def evaluate_clause(
     *,
     lagna_sign: int | None = None,
 ) -> dict[str, Any]:
-    """Evaluate a single classical clause against chart facts."""
+    """Evaluate a single classical clause against chart facts, honoring exceptions."""
+    md = clause.get("md")
+    ad = clause.get("ad")
     cond = clause.get("conditions")
     if clause.get("unconditional") is True:
-        trace = {
-            "expected": "UNCONDITIONAL_PERIOD_RULE",
-            "actual": f"{clause.get('md') or ''}/{clause.get('ad') or ''}/{clause.get('pd') or ''}",
-            "reference": "PERIOD",
-            "operator": "PERIOD_ACTIVE",
-            "result": "MATCH",
-            "missing_calculation": None,
-            "explanation": "Unconditional traditional period passage.",
-        }
+        trace = _trace(
+            condition_id=clause["clause_id"],
+            expected="UNCONDITIONAL_PERIOD_RULE",
+            actual=f"{md or ''}/{ad or ''}/{clause.get('pd') or ''}",
+            reference="PERIOD",
+            calculation_source="DASHA_PERIOD",
+            operator="PERIOD_ACTIVE",
+            result="MATCH",
+            missing_calculation=None,
+            explanation="Unconditional traditional period passage.",
+        )
     elif not cond:
-        trace = {
-            "expected": None,
-            "actual": None,
-            "reference": None,
-            "operator": "NONE",
-            "result": "NOT_APPLICABLE",
-            "missing_calculation": None,
-            "explanation": "Clause has no executable condition tree yet.",
-        }
+        trace = _trace(
+            condition_id=clause["clause_id"],
+            expected=None,
+            actual=None,
+            reference=None,
+            calculation_source=None,
+            operator="NONE",
+            result="NOT_APPLICABLE",
+            missing_calculation=None,
+            explanation="Clause has no executable condition tree yet.",
+        )
     else:
-        trace = evaluate_condition(cond, planets, lagna_sign=lagna_sign)
+        trace = evaluate_condition(cond, planets, lagna_sign=lagna_sign, md=md, ad=ad)
+
+    exception_traces: list[dict[str, Any]] = []
+    exception_applied = False
+    if trace["result"] == "MATCH" and clause.get("exceptions"):
+        for exc in clause["exceptions"]:
+            if isinstance(exc, dict) and exc.get("condition"):
+                et = evaluate_condition(exc["condition"], planets, lagna_sign=lagna_sign, md=md, ad=ad)
+                exception_traces.append(et)
+                if et["result"] == "MATCH":
+                    exception_applied = True
+                    trace = _trace(
+                        condition_id=clause["clause_id"],
+                        expected="EXCEPTION_NOT_MATCHED",
+                        actual="EXCEPTION_MATCHED",
+                        reference=et.get("reference"),
+                        calculation_source="EXCEPTION_GATE",
+                        operator="EXCEPT",
+                        result="NO_MATCH",
+                        missing_calculation=None,
+                        explanation=f"Clause suppressed by exception: {exc.get('reason') or et['explanation']}",
+                        children=[trace, et],
+                    )
+                    break
 
     matched = trace["result"] == "MATCH"
     return {
@@ -323,11 +633,13 @@ def evaluate_clause(
         "verse_start": clause.get("verse_start"),
         "verse_end": clause.get("verse_end"),
         "scope": clause["scope"],
-        "md": clause.get("md"),
-        "ad": clause.get("ad"),
+        "md": md,
+        "ad": ad,
         "pd": clause.get("pd"),
         "status": trace["result"],
         "trace": trace,
+        "exception_applied": exception_applied,
+        "exception_traces": exception_traces,
         "activated_outcomes": list(clause.get("outcomes", [])) if matched else [],
         "withheld_outcomes": [] if matched else list(clause.get("outcomes", [])),
         "scoring_eligibility": False,
@@ -344,7 +656,7 @@ def evaluate_period_clauses(
     lagna_sign: int | None = None,
     disabled_clause_ids: set[str] | None = None,
 ) -> dict[str, Any]:
-    """Evaluate all applicable V7 clauses for an active period (supporting ablation)."""
+    """Evaluate all applicable V8 clauses for an active period (supporting ablation)."""
     disabled = disabled_clause_ids or set()
     evaluated = [
         evaluate_clause(cl, planets, lagna_sign=lagna_sign)
