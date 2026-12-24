@@ -1,0 +1,428 @@
+{
+  "meta": {
+    "period_group": "MA_RA",
+    "passage_id": "BPHS-054-MA-RA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 54,
+      "verse_start": 9,
+      "verse_end": 14
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "MA-RA-C01",
+      "parent_passage": "BPHS-054-MA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 9,
+        "verse_end": 10
+      },
+      "period": {
+        "md": "MA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "MA-RA-C01-L1",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "SIGN",
+                "operator": "IN",
+                "value": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "condition_id": "MA-RA-C01-L2",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IN",
+                "value": [
+                  "EXALTED",
+                  "MOOLATRIKONA"
+                ]
+              },
+              {
+                "condition_id": "MA-RA-C01-L3",
+                "planet": "RA",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10,
+                  11,
+                  5,
+                  9
+                ]
+              }
+            ]
+          },
+          {
+            "condition_id": "MA-RA-C01-L4",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "JU",
+              "VE",
+              "MO",
+              "ME"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-RA-C01-O1",
+          "clause_id": "MA-RA-C01",
+          "domain": "public_status",
+          "event": "govt_recognition",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Recognition from government",
+          "hi": "राजकीय सम्मान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C01-O2",
+          "clause_id": "MA-RA-C01",
+          "domain": "property",
+          "event": "house_land_gain",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of house, land etc.",
+          "hi": "गृह, भूमि आदि का लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C01-O3",
+          "clause_id": "MA-RA-C01",
+          "domain": "children",
+          "event": "son_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from son",
+          "hi": "पुत्र सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C01-O4",
+          "clause_id": "MA-RA-C01",
+          "domain": "business",
+          "event": "extraordinary_profits",
+          "event_keys": [
+            "financial_gain",
+            "career_growth"
+          ],
+          "direction": "SUPPORT",
+          "en": "Extraordinary profits in business",
+          "hi": "व्यापार में असाधारण लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C01-O5",
+          "clause_id": "MA-RA-C01",
+          "domain": "spiritual_growth",
+          "event": "holy_river_bath",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Bathing in holy rivers like Ganges",
+          "hi": "गंगा आदि पवित्र नदियों में स्नान",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C01-O6",
+          "clause_id": "MA-RA-C01",
+          "domain": "general",
+          "event": "foreign_journeys",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Foreign journeys",
+          "hi": "विदेश यात्रा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Rahu in Moolatrikona (Gemini), exaltation (Taurus), Kendra, 11th, 5th or 9th and associated with benefics.",
+      "ambiguities": [
+        "Per BPHS Ch. 47 v. 34-39, Rahu is exalted in Taurus (2) and Moolatrikona in Gemini (3); some lineages reverse/alter Rahu's exaltation.",
+        "Ambiguous whether 'associated with benefics' applies to all listed placements or only house placements."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-RA-C02",
+      "parent_passage": "BPHS-054-MA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 11,
+        "verse_end": 12
+      },
+      "period": {
+        "md": "MA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-RA-C02-L1",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "MA-RA-C02-L2",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "MA-RA-C02-L3",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-RA-C02-O1",
+          "clause_id": "MA-RA-C02",
+          "domain": "health",
+          "event": "snake_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from snakes",
+          "hi": "सर्प भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C02-O2",
+          "clause_id": "MA-RA-C02",
+          "domain": "health",
+          "event": "wounds",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Wounds",
+          "hi": "घाव या चोट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C02-O3",
+          "clause_id": "MA-RA-C02",
+          "domain": "property",
+          "event": "cattle_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Destruction of cattle",
+          "hi": "पशुधन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C02-O4",
+          "clause_id": "MA-RA-C02",
+          "domain": "health",
+          "event": "animal_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from animals",
+          "hi": "पशुओं से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C02-O5",
+          "clause_id": "MA-RA-C02",
+          "domain": "health",
+          "event": "bile_wind_disease",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Diseases due to imbalance of bile and wind (pitta-vata)",
+          "hi": "पित्त एवं वायु असन्तुलन से रोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-RA-C02-O6",
+          "clause_id": "MA-RA-C02",
+          "domain": "legal_disputes",
+          "event": "imprisonment",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Imprisonment / confinement risk",
+          "hi": "बन्धन या कारावास की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Rahu in 8th or 12th, or aspected by or associated with malefics.",
+      "ambiguities": [
+        "ASPECTED_BY_MALEFIC checks SU/MA/SA aspects only."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-RA-C03",
+      "parent_passage": "BPHS-054-MA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 12,
+        "verse_end": 13
+      },
+      "period": {
+        "md": "MA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-RA-C03-L1",
+        "planet": "RA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IS",
+        "value": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-RA-C03-O1",
+          "clause_id": "MA-RA-C03",
+          "domain": "finance",
+          "event": "wealth_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Rahu placed in 2nd house from Lagna.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-RA-C04",
+      "parent_passage": "BPHS-054-MA-RA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 13,
+        "verse_end": 14
+      },
+      "period": {
+        "md": "MA",
+        "ad": "RA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-RA-C04-L1",
+        "planet": "RA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IS",
+        "value": 7
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-RA-C04-O1",
+          "clause_id": "MA-RA-C04",
+          "domain": "health",
+          "event": "premature_death_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Great danger of premature death",
+          "hi": "अकाल मृत्यु का महान भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Rahu placed in 7th house from Lagna.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Naga Puja, offering food to Brahmins, and Mrityunjaya Japa for prolongation of longevity.",
+        "hi": "दीर्घायु हेतु नाग पूजा, ब्राह्मण भोजन एवं मृत्युंजय जप।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

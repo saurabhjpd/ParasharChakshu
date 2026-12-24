@@ -1,0 +1,368 @@
+{
+  "meta": {
+    "period_group": "MA_SU",
+    "passage_id": "BPHS-054-MA-SU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 54,
+      "verse_start": 64,
+      "verse_end": 69
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "MA-SU-C01",
+      "parent_passage": "BPHS-054-MA-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 64,
+        "verse_end": 66
+      },
+      "period": {
+        "md": "MA",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-SU-C01-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "MA-SU-C01-L2",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10,
+                  5,
+                  9,
+                  11
+                ]
+              },
+              {
+                "condition_id": "MA-SU-C01-L3",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 10
+              },
+              {
+                "condition_id": "MA-SU-C01-L4",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCT_HOUSE_LORD",
+                "operator": "IS",
+                "value": true,
+                "house": 11
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-SU-C01-O1",
+          "clause_id": "MA-SU-C01",
+          "domain": "property",
+          "event": "conveyances",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of conveyances",
+          "hi": "वाहन प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C01-O2",
+          "clause_id": "MA-SU-C01",
+          "domain": "public_status",
+          "event": "reputation_royal_recognition",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of reputation, recognition by and audience with the king",
+          "hi": "यश प्राप्ति, राजकीय सम्मान एवं राजदर्शन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C01-O3",
+          "clause_id": "MA-SU-C01",
+          "domain": "children",
+          "event": "birth_of_son",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Birth of a son",
+          "hi": "पुत्र प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C01-O4",
+          "clause_id": "MA-SU-C01",
+          "domain": "finance",
+          "event": "wealth_growth",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Growth of wealth",
+          "hi": "धन वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C01-O5",
+          "clause_id": "MA-SU-C01",
+          "domain": "family",
+          "event": "amicable_family",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Amicable atmosphere in the family",
+          "hi": "पारिवारिक सौहार्द",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C01-O6",
+          "clause_id": "MA-SU-C01",
+          "domain": "health",
+          "event": "sound_health_potency",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Sound health and potency",
+          "hi": "उत्तम स्वास्थ्य एवं बल",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C01-O7",
+          "clause_id": "MA-SU-C01",
+          "domain": "business",
+          "event": "extraordinary_profits",
+          "event_keys": [
+            "financial_gain",
+            "career_growth"
+          ],
+          "direction": "SUPPORT",
+          "en": "Extraordinary profits in business",
+          "hi": "व्यापार में असाधारण लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun exalted or own Rashi, or in Kendra, Trikona or 11th along with 10th lord and 11th lord.",
+      "ambiguities": [
+        "Ambiguous whether 'along with 10th's Lord and with 11th's Lord' qualifies only the 11th house or also Kendra/Trikona, and whether 'and' requires both lords jointly or either."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-SU-C02",
+      "parent_passage": "BPHS-054-MA-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 67,
+        "verse_end": 67
+      },
+      "period": {
+        "md": "MA",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "MA-SU-C02-L1",
+            "planet": "SU",
+            "reference": "MA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "MA-SU-C02-L2",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-SU-C02-O1",
+          "clause_id": "MA-SU-C02",
+          "domain": "health",
+          "event": "body_distress_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to the body and agony",
+          "hi": "शारीरिक कष्ट एवं पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C02-O2",
+          "clause_id": "MA-SU-C02",
+          "domain": "business",
+          "event": "venture_failure",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Failure in ventures",
+          "hi": "उद्यम में विफलता",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C02-O3",
+          "clause_id": "MA-SU-C02",
+          "domain": "health",
+          "event": "forehead_fever_dysentery",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Troubles in the forehead, fever and dysentery",
+          "hi": "ललाट विकार, ज्वर एवं अतिसार",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun in 6th, 8th or 12th from Mars, or associated with malefics.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "MA-SU-C03",
+      "parent_passage": "BPHS-054-MA-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 54,
+        "verse_start": 68,
+        "verse_end": 69
+      },
+      "period": {
+        "md": "MA",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "MA-SU-C03-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "MA-SU-C03-O1",
+          "clause_id": "MA-SU-C03",
+          "domain": "health",
+          "event": "fever",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Attacks of fever",
+          "hi": "ज्वर का प्रकोप",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C03-O2",
+          "clause_id": "MA-SU-C03",
+          "domain": "health",
+          "event": "snakes_poison",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from snakes and poison",
+          "hi": "सर्प एवं विष से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "MA-SU-C03-O3",
+          "clause_id": "MA-SU-C03",
+          "domain": "children",
+          "event": "son_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to son",
+          "hi": "पुत्र को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun as Lord of 2nd or 7th house.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Perform worship of the Sun in the prescribed manner to gain good health and wealth.",
+        "hi": "उत्तम स्वास्थ्य एवं धन हेतु विधिपूर्वक सूर्य उपासना।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
