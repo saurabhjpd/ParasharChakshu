@@ -423,6 +423,42 @@ def evaluate_condition(
         )
 
     pid = str(cond.get("planet") or "")
+    # Chart-level aggregate attribute: distinct signs occupied by the 7 classical grahas
+    if str(cond.get("attribute") or "").upper() == "DISTINCT_SIGN_COUNT":
+        pmap_all = _planet_map(planets)
+        seven = ("SU", "MO", "MA", "ME", "JU", "VE", "SA")
+        signs_7 = [pmap_all.get(g, {}).get("sign") for g in seven]
+        op_d = str(cond.get("operator") or "EQ").upper()
+        exp_d = cond.get("value")
+        if any(s is None for s in signs_7):
+            return _trace(
+                condition_id=cid,
+                expected=exp_d,
+                actual=None,
+                reference="SEVEN_GRAHAS",
+                calculation_source="DISTINCT_SIGN_COUNT",
+                operator=op_d,
+                result="UNKNOWN",
+                missing_calculation="all_7_graha_signs",
+                explanation="All 7 classical graha signs required for DISTINCT_SIGN_COUNT.",
+            )
+        distinct_n = len({int(s) for s in signs_7 if s is not None})
+        hit_d = (
+            distinct_n == exp_d
+            if op_d in ("EQ", "IS", "EQUALS")
+            else (distinct_n in (exp_d or ()) if op_d == "IN" else False)
+        )
+        return _trace(
+            condition_id=cid,
+            expected=exp_d,
+            actual=distinct_n,
+            reference="SEVEN_GRAHAS",
+            calculation_source="DISTINCT_SIGN_COUNT",
+            operator=op_d,
+            result="MATCH" if hit_d else "NO_MATCH",
+            missing_calculation=None,
+            explanation=f"DISTINCT_SIGN_COUNT(7 grahas)={distinct_n} {op_d} {exp_d} -> {'MATCH' if hit_d else 'NO_MATCH'}.",
+        )
     # Resolve dynamic house-lord placeholders LORD_01..LORD_12 from lagna_sign (V9-V11)
     if pid.startswith("LORD_") and pid[5:].isdigit():
         house_num = int(pid[5:])

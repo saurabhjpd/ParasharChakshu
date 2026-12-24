@@ -81,3 +81,33 @@ def test_completion_guard_fails_on_corrupted_scoring_eligibility(tmp_path: Path)
     target.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     rep_bad, code_bad = audit(dst)
     assert code_bad == 1 and rep_bad["unapproved_scoring_eligible"] >= 1
+
+
+def test_sankhya_nabhasa_7_distinct_sign_count() -> None:
+    by_id = {c["clause_id"]: c for c in load_v9_v11_clauses()}
+    # 7 distinct signs -> Veena (C26) matches, Gola (C32) does not
+    p7 = [{"id": g, "sign": i + 1} for i, g in enumerate(("SU", "MO", "MA", "ME", "JU", "VE", "SA"))]
+    assert evaluate_clause(by_id["V10A-NABHASA-C26"], p7, lagna_sign=1)["status"] == "MATCH"
+    assert evaluate_clause(by_id["V10A-NABHASA-C32"], p7, lagna_sign=1)["status"] == "NO_MATCH"
+    # 1 distinct sign -> Gola (C32) matches, Veena (C26) does not
+    p1 = [{"id": g, "sign": 4} for g in ("SU", "MO", "MA", "ME", "JU", "VE", "SA")]
+    assert evaluate_clause(by_id["V10A-NABHASA-C32"], p1, lagna_sign=1)["status"] == "MATCH"
+    assert evaluate_clause(by_id["V10A-NABHASA-C26"], p1, lagna_sign=1)["status"] == "NO_MATCH"
+    # Missing planet -> UNKNOWN
+    assert evaluate_clause(by_id["V10A-NABHASA-C26"], p7[:-1], lagna_sign=1)["status"] == "UNKNOWN"
+
+
+def test_all_24_workbooks_and_7_reports_present() -> None:
+    out = Path("docs/v9_v11")
+    assert len(list(out.glob("*.xlsx"))) == 24
+    for md in (
+        "SOURCE_VERIFICATION.md",
+        "ARCHITECTURE.md",
+        "CALCULATION_VALIDATION.md",
+        "INDEPENDENT_REVIEW.md",
+        "UI_PDF_VERIFICATION.md",
+        "REMAINING_GAPS.md",
+        "CEO_ACCEPTANCE_REPORT.md",
+    ):
+        fp = out / md
+        assert fp.exists() and fp.stat().st_size > 100

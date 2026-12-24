@@ -35,6 +35,7 @@ ALLOWED_ATTRS = {
     "CONJUNCT_HOUSE_LORD",
     "ASPECTED_BY_HOUSE_LORD",
     "CONJUNCT_WITH_FUNCTIONAL_YOGAKARAKA",
+    "DISTINCT_SIGN_COUNT",
     "ASPECTED_BY_BENEFIC",
     "ASPECTED_BY_MALEFIC",
     "BENEFIC_INFLUENCE",
@@ -332,6 +333,14 @@ _FIXTURES: list[tuple[str, int, list[dict[str, Any]], list[dict[str, Any]], list
         _chart({"JU": 1, "VE": 3, "ME": 4, "MO": 5}),
         [_p("JU", 2)],
     ),
+    # 7 Sankhya Nabhasa Yogas (DISTINCT_SIGN_COUNT)
+    ("V10A-NABHASA-C26", 1, [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 2, 3, 4, 5, 6, 7))], [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 1, 3, 4, 5, 6, 7))], []),
+    ("V10A-NABHASA-C27", 1, [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 1, 3, 4, 5, 6, 7))], [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 2, 3, 4, 5, 6, 7))], []),
+    ("V10A-NABHASA-C28", 1, [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 1, 1, 4, 5, 6, 7))], [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 2, 3, 4, 5, 6, 7))], []),
+    ("V10A-NABHASA-C29", 1, [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 1, 1, 1, 5, 6, 7))], [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 2, 3, 4, 5, 6, 7))], []),
+    ("V10A-NABHASA-C30", 1, [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 1, 1, 1, 1, 6, 7))], [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 2, 3, 4, 5, 6, 7))], []),
+    ("V10A-NABHASA-C31", 1, [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 1, 1, 1, 1, 1, 7))], [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 2, 3, 4, 5, 6, 7))], []),
+    ("V10A-NABHASA-C32", 1, [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (4, 4, 4, 4, 4, 4, 4))], [{"id": g, "sign": s} for g, s in zip(("SU", "MO", "MA", "ME", "JU", "VE", "SA"), (1, 2, 3, 4, 5, 6, 7))], []),
 ]
 
 
