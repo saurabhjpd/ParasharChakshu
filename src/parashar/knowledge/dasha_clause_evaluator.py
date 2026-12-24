@@ -24,6 +24,7 @@ from parashar.contracts.panchang import SIGN_LORD, whole_sign_lordships
 
 _CLAUSES_PATH = Path(__file__).parent / "dasha_clauses.json"
 _RAHU_CLASSICAL_DIR = Path(__file__).parent / "classical" / "rahu"
+_SUN_CLASSICAL_DIR = Path(__file__).parent / "classical" / "sun"
 _EXALTED = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7}
 _DEBILITATED = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1}
 _NATURAL_BENEFICS = {"JU", "VE", "MO", "ME"}
@@ -104,6 +105,31 @@ def load_rahu_classical_clauses() -> list[dict[str, Any]]:
 
 
 @lru_cache(maxsize=1)
+def load_sun_classical_clauses() -> list[dict[str, Any]]:
+    """Load manually reconstructed V8.2 classical Sun MD & AD clauses."""
+    if not _SUN_CLASSICAL_DIR.exists():
+        return []
+    out: list[dict[str, Any]] = []
+    for path in sorted(_SUN_CLASSICAL_DIR.glob("*.json")):
+        data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+        for cl in data.get("clauses", []):
+            period = cl.get("period") or {}
+            out.append(
+                {
+                    **cl,
+                    "chapter": (cl.get("source") or {}).get("chapter"),
+                    "verse_start": (cl.get("source") or {}).get("verse_start"),
+                    "verse_end": (cl.get("source") or {}).get("verse_end"),
+                    "md": period.get("md"),
+                    "ad": period.get("ad"),
+                    "pd": period.get("pd"),
+                    "production_enabled": True,
+                }
+            )
+    return out
+
+
+@lru_cache(maxsize=1)
 def load_dasha_clauses() -> dict[str, Any]:
     data: dict[str, Any] = json.loads(_CLAUSES_PATH.read_text(encoding="utf-8"))
     return data
@@ -118,14 +144,17 @@ def load_applicable_clauses(
 ) -> list[dict[str, Any]]:
     """Retrieve all applicable clauses for the active MD, MD-AD, and AD-PD.
 
-    For Rahu Mahadasha (MD_ONLY and MD_AD), V8.1 manually reconstructed clauses under
-    `classical/rahu/` supersede the earlier generic templates. Other Mahadashas and
-    AD_PD entries are unaffected.
+    For Rahu (V8.1) and Sun (V8.2) Mahadashas, manually reconstructed clauses under
+    `classical/rahu/` and `classical/sun/` supersede earlier generic templates.
     """
     out: list[dict[str, Any]] = []
-    rahu_override = load_rahu_classical_clauses() if md == "RA" else []
-    overridden_parents = {c["parent_passage"] for c in rahu_override}
-    for cl in rahu_override:
+    override = (
+        load_rahu_classical_clauses()
+        if md == "RA"
+        else (load_sun_classical_clauses() if md == "SU" else [])
+    )
+    overridden_parents = {c["parent_passage"] for c in override}
+    for cl in override:
         scope = cl.get("scope")
         if scope == "MD_ONLY" and cl.get("md") == md:
             out.append(cl)

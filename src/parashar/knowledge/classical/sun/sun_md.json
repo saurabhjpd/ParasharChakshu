@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "period_group": "SU_MD",
+    "passage_id": "BPHS-047-SU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 47,
+      "verse_start": 7,
+      "verse_end": 15
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "SU-MD-C01",
+      "parent_passage": "BPHS-047-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 7,
+        "verse_end": 11
+      },
+      "period": {
+        "md": "SU",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SU-MD-C01-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "SU-MD-C01-L2",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MD-C01-O1",
+          "clause_id": "SU-MD-C01",
+          "domain": "career",
+          "event": "wealth_honors_authority",
+          "event_keys": [
+            "financial_gain",
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "BPHS Ch. 47 v. 7-11: Sun exalted, own sign, Kendra, or 11th grants wealth, felicity, government honors, and high administrative position.",
+          "hi": "उच्च, स्वराशि, केंद्र या ११ भाव स्थित सूर्य धन, सुख, राज-सम्मान व उच्च पद प्रदान करता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "v. 8-10 specific house-lord conjunctions (9th/10th, 5th, 2nd, 4th) and varga strength noted in ambiguities.",
+      "ambiguities": [
+        "Sub-clauses requiring conjunction with dynamic 2nd/4th/5th/9th/10th lord IDs await house-lord conjunction predicate."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SU-MD-C02",
+      "parent_passage": "BPHS-047-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 47,
+        "verse_start": 12,
+        "verse_end": 15
+      },
+      "period": {
+        "md": "SU",
+        "ad": null,
+        "pd": null
+      },
+      "scope": "MD_ONLY",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SU-MD-C02-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "all": [
+              {
+                "condition_id": "SU-MD-C02-L2",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  6,
+                  8,
+                  12
+                ]
+              },
+              {
+                "condition_id": "SU-MD-C02-L3",
+                "planet": "SU",
+                "reference": "LAGNA",
+                "attribute": "STRENGTH",
+                "operator": "IS",
+                "value": "WEAK"
+              }
+            ]
+          },
+          {
+            "condition_id": "SU-MD-C02-L4",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SU-MD-C02-O1",
+          "clause_id": "SU-MD-C02",
+          "domain": "career",
+          "event": "anxiety_loss_official_punishment",
+          "event_keys": [
+            "financial_pressure",
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "BPHS Ch. 47 v. 12-15: Debilitated Sun, weak Sun in 6/8/12, or malefic-associated Sun cautions of anxiety, wealth loss, official displeasure, defamation, and distress to father/kinsmen.",
+          "hi": "नीच सूर्य, ६/८/१२ में बलहीन सूर्य या पाप-युत सूर्य चिंता, धन-हानि, राज-कोप, अपयश व पिता/परिजनों को कष्ट दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "",
+      "ambiguities": [
+        "v. 14 notes intermittent relief when aspected by benefics; v. 15 notes consistent caution when aspected by malefics."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
