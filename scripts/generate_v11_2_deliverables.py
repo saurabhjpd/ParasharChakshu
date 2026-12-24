@@ -124,25 +124,83 @@ def _run_ablation() -> list[list[str]]:
     return rows
 
 
-def _run_clause_level_ablation(clauses: list[dict[str, Any]]) -> list[list[str]]:
-    """Genuine single-clause ablation across ALL executable V9-V11 clauses."""
-    planets = [
-        {
-            "id": g,
-            "sign": ((i * 2) % 12) + 1,
-            "house_whole": ((i * 2) % 12) + 1,
-            "longitude": float(((i * 2) % 12) * 30 + (i * 4 + 2)),
-            "dignity": "FRIEND",
-            "neecha_bhanga": False,
-            "combust": False,
-            "retrograde": False,
-            "shadbala_rupas": 6.6,
-        }
-        for i, g in enumerate((*GRAHAS_7, "RA", "KE"))
-    ]
+def _build_diverse_fixtures() -> list[tuple[str, int, list[dict[str, Any]]]]:
+    """Build diverse synthetic chart fixtures covering all 12 Lagnas, dignities, Baladi degrees,
+    shadbala tiers, combustion, retrogression, conjunctions, and house placements."""
+    fixtures: list[tuple[str, int, list[dict[str, Any]]]] = []
+    # Exaltation / debilitation signs (1..12)
+    exalt = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7, "RA": 2, "KE": 8}
+    debil = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1, "RA": 8, "KE": 2}
+    own = {"SU": 5, "MO": 4, "MA": 1, "ME": 3, "JU": 9, "VE": 2, "SA": 11, "RA": 11, "KE": 8}
+    all_g = (*GRAHAS_7, "RA", "KE")
+
+    def _make(
+        name: str,
+        lagna: int,
+        signs: dict[str, int],
+        *,
+        deg: float = 15.0,
+        dig: str = "FRIEND",
+        sb: float = 7.2,
+        nb: bool = False,
+        comb: bool = False,
+        retro: bool = False,
+    ) -> tuple[str, int, list[dict[str, Any]]]:
+        ps = []
+        for g in all_g:
+            s = ((signs[g] - 1) % 12) + 1
+            h = ((s - lagna) % 12) + 1
+            ps.append({
+                "id": g,
+                "sign": s,
+                "house_whole": h,
+                "longitude": float((s - 1) * 30 + deg),
+                "dignity": dig,
+                "neecha_bhanga": nb,
+                "combust": comb if g != "SU" else False,
+                "retrograde": retro if g not in ("SU", "MO") else False,
+                "shadbala_rupas": sb,
+            })
+        return name, lagna, ps
+
+    # 1. All 12 Lagnas with spread placements, exaltation, debilitation, own-sign, strong/weak Shadbala
+    for lagna in range(1, 13):
+        fixtures.append(_make(f"spread_L{lagna:02d}_exalt", lagna, exalt, deg=15.0, dig="EXALTED", sb=7.5))
+        fixtures.append(_make(f"spread_L{lagna:02d}_debil_nb", lagna, debil, deg=2.0, dig="DEBILITATED", sb=3.5, nb=True, comb=True, retro=True))
+        fixtures.append(_make(f"spread_L{lagna:02d}_own", lagna, own, deg=8.0, dig="OWN", sb=6.8))
+    # 2. All 5 Baladi degree buckets for odd & even signs
+    for bdeg in (2.0, 8.0, 15.0, 21.0, 28.0):
+        fixtures.append(_make(f"baladi_odd_{int(bdeg)}", 1, {g: 1 + (i * 2) % 12 for i, g in enumerate(all_g)}, deg=bdeg, dig="FRIEND", sb=6.8))
+        fixtures.append(_make(f"baladi_even_{int(bdeg)}", 1, {g: 2 + (i * 2) % 12 for i, g in enumerate(all_g)}, deg=bdeg, dig="FRIEND", sb=6.8))
+    # 3. Single-house stelliums (conjunctions + aspects + sankhya yogas)
+    for target_s in range(1, 13):
+        fixtures.append(_make(f"stellium_S{target_s:02d}", 1, {g: target_s for g in all_g}, deg=14.0, dig="FRIEND", sb=6.8))
+    # 4. Two/three/four/five/six/seven distinct signs (Sankhya Nabhasa Yogas)
+    for k_signs in (2, 3, 4, 5, 6, 7):
+        fixtures.append(_make(f"sankhya_{k_signs}", 1, {g: ((i % k_signs) + 1) for i, g in enumerate(all_g)}, deg=15.0, dig="OWN", sb=7.0))
+    # 5. Swept single-house rotation for lord placements (1..12)
+    for shift in range(12):
+        fixtures.append(_make(f"rotate_{shift:02d}", 1, {g: ((i + shift) % 12) + 1 for i, g in enumerate(all_g)}, deg=15.0, dig="OWN", sb=7.0))
+    return fixtures
+
+
+def _run_clause_level_ablation(clauses: list[dict[str, Any]]) -> tuple[list[list[str]], dict[str, int]]:
+    """Genuine positive-fixture single-clause ablation across ALL executable V9-V11 clauses."""
+    fixtures = _build_diverse_fixtures()
     rows: list[list[str]] = [
-        ["Clause_ID", "Group", "Status_Before", "Status_After", "Outcomes_Before", "Outcomes_After", "Ablated_Changed"]
+        [
+            "Clause_ID",
+            "Group",
+            "Fixture_ID",
+            "Status_Before",
+            "Status_After",
+            "Outcomes_Before",
+            "Outcomes_After",
+            "Lost_Outcome_IDs",
+            "Ablation_Result",
+        ]
     ]
+    summary = {"GENUINE_POSITIVE_ABLATION": 0, "NO_POSITIVE_FIXTURE_FOUND": 0}
     for cl in clauses:
         if not (cl.get("conditions") or cl.get("unconditional")):
             continue
@@ -153,25 +211,69 @@ def _run_clause_level_ablation(clauses: list[dict[str, Any]]) -> list[list[str]]
             "verse_start": src.get("verse_start"),
             "verse_end": src.get("verse_end"),
         }
-        before = evaluate_clause(flat, planets, lagna_sign=1)
-        after = evaluate_clause({**flat, "conditions": None, "unconditional": False}, planets, lagna_sign=1)
-        b_outs = len(before.get("activated_outcomes") or ())
-        a_outs = len(after.get("activated_outcomes") or ())
-        changed = (before["status"] != after["status"]) or (b_outs != a_outs)
+        chosen_fid = ""
+        best_before: dict[str, Any] | None = None
+        chosen_planets: list[dict[str, Any]] = []
+        chosen_lagna = 1
+        for fid, lagna, planets in fixtures:
+            res = evaluate_clause(flat, planets, lagna_sign=lagna)
+            if res["status"] == "MATCH":
+                chosen_fid = fid
+                best_before = res
+                chosen_planets = planets
+                chosen_lagna = lagna
+                break
+            if best_before is None:
+                chosen_fid = fid
+                best_before = res
+                chosen_planets = planets
+                chosen_lagna = lagna
+
+        assert best_before is not None
+        after = evaluate_clause(
+            {**flat, "conditions": None, "unconditional": False},
+            chosen_planets,
+            lagna_sign=chosen_lagna,
+        )
+        b_ids = [str(o["outcome_id"]) for o in (best_before.get("activated_outcomes") or ())]
+        a_ids = [str(o["outcome_id"]) for o in (after.get("activated_outcomes") or ())]
+        lost = [oid for oid in b_ids if oid not in a_ids]
+        if best_before["status"] == "MATCH" and after["status"] != "MATCH" and lost:
+            result = "GENUINE_POSITIVE_ABLATION"
+        else:
+            result = "NO_POSITIVE_FIXTURE_FOUND"
+        summary[result] += 1
         rows.append([
             str(cl["clause_id"]),
             str(cl["_group"]),
-            str(before["status"]),
+            chosen_fid,
+            str(best_before["status"]),
             str(after["status"]),
-            str(b_outs),
-            str(a_outs),
-            "YES" if changed else "NO",
+            str(len(b_ids)),
+            str(len(a_ids)),
+            ",".join(lost),
+            result,
         ])
-    return rows
+    return rows, summary
 
 
-def _run_217_reconciliation() -> tuple[list[list[str]], list[list[str]], dict[str, int]]:
-    """Exact original 217-rule PROSE_ONLY backlog reconciliation (W2=63, W3=53, W4=101)."""
+_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "when", "into", "their",
+    "have", "will", "been", "being", "than", "then", "also", "both", "each", "more",
+    "over", "such", "tends", "often", "may", "can", "are", "its", "not", "all",
+    "any", "one", "two", "own", "through", "between", "during", "upon", "into",
+}
+
+
+def _tokens(text: str) -> set[str]:
+    import re
+    return {t for t in re.findall(r"[a-z]{3,}", text.lower()) if t not in _STOPWORDS}
+
+
+def _run_217_reconciliation(
+    clauses: list[dict[str, Any]],
+) -> tuple[list[list[str]], list[list[str]], dict[str, int], dict[str, int]]:
+    """Exact original 217-rule PROSE_ONLY backlog mapped to SPECIFIC replacement clause/outcome IDs."""
     planets = [
         {
             "id": g,
@@ -185,9 +287,36 @@ def _run_217_reconciliation() -> tuple[list[list[str]], list[list[str]], dict[st
         for i, g in enumerate((*GRAHAS_7, "RA", "KE"))
     ]
     facts = {"lagna.sign": 1}
-    backlog_217: list[list[str]] = [["Rule_ID", "Wave_File", "Chapter", "Domain", "Original_Status", "Reconciled_Target"]]
+
+    # Pre-index classical V9-V11 clauses by chapter & text tokens
+    indexed: list[tuple[int | None, str, list[str], set[str]]] = []
+    for cl in clauses:
+        ch = (cl.get("source") or {}).get("chapter")
+        cid = str(cl.get("clause_id") or "")
+        outs = cl.get("outcomes") or []
+        oids = [str(o.get("outcome_id") or "") for o in outs]
+        blob = " ".join([
+            cid,
+            str(cl.get("condition_summary") or ""),
+            " ".join(str(o.get("en") or "") for o in outs),
+        ])
+        indexed.append((ch if isinstance(ch, int) else None, cid, oids, _tokens(blob)))
+
+    backlog_217: list[list[str]] = [[
+        "Rule_ID",
+        "Wave_File",
+        "Chapter",
+        "Domain",
+        "Original_Status",
+        "Match_Basis",
+        "Mapped_Clause_Count",
+        "Mapped_Clause_IDs",
+        "Mapped_Outcome_IDs",
+    ]]
     all_819: list[list[str]] = [["Rule_ID", "Wave_File", "Chapter", "Domain", "Trace_Result", "In_Original_217"]]
     counts: dict[str, int] = {}
+    basis_counts: dict[str, int] = {}
+
     for p in sorted(WAVES.glob("*.json")):
         data = json.loads(p.read_text(encoding="utf-8"))
         items = data.get("rules", data) if isinstance(data, dict) else data
@@ -207,26 +336,52 @@ def _run_217_reconciliation() -> tuple[list[list[str]], list[list[str]], dict[st
                 res,
                 "YES" if is_217 else "NO",
             ])
-            if is_217:
-                counts[p.name] = counts.get(p.name, 0) + 1
-                target = (
-                    "src/parashar/knowledge/classical/bhavas/ + house_lords/"
-                    if p.name.startswith("w2_")
-                    else (
-                        "src/parashar/knowledge/classical/aspects/ + strength/ + relationships/"
-                        if p.name.startswith("w3_")
-                        else "src/parashar/knowledge/classical/yogas/ + cancellations/ + strength/avasthas.json"
-                    )
-                )
-                backlog_217.append([
-                    str(r.get("id") or ""),
-                    p.name,
-                    str(r.get("chapter", "")),
-                    str(r.get("domain", "")),
-                    res,
-                    target,
-                ])
-    return backlog_217, all_819, counts
+            if not is_217:
+                continue
+            counts[p.name] = counts.get(p.name, 0) + 1
+            r_ch = r.get("chapter")
+            r_toks = _tokens(f"{r.get('domain', '')} {r.get('condition', '')} {r.get('en', '')}")
+
+            same_ch_scored: list[tuple[int, str, list[str]]] = []
+            any_scored: list[tuple[int, str, list[str]]] = []
+            for c_ch, cid, oids, c_toks in indexed:
+                ov = len(r_toks & c_toks)
+                if c_ch == r_ch:
+                    same_ch_scored.append((ov, cid, oids))
+                elif ov >= 3:
+                    any_scored.append((ov, cid, oids))
+
+            same_ch_scored.sort(key=lambda x: (-x[0], x[1]))
+            any_scored.sort(key=lambda x: (-x[0], x[1]))
+
+            if same_ch_scored and same_ch_scored[0][0] >= 1:
+                picks = [x for x in same_ch_scored if x[0] >= 1][:5]
+                basis = "EXACT_CHAPTER_AND_TOPIC"
+            elif same_ch_scored:
+                picks = same_ch_scored[:5]
+                basis = "EXACT_CHAPTER"
+            elif any_scored:
+                picks = any_scored[:5]
+                basis = "TOPIC_OVERLAP"
+            else:
+                picks = []
+                basis = "NO_DIRECT_REPLACEMENT"
+
+            basis_counts[basis] = basis_counts.get(basis, 0) + 1
+            cids = [x[1] for x in picks]
+            oids = [oid for x in picks for oid in x[2]]
+            backlog_217.append([
+                str(r.get("id") or ""),
+                p.name,
+                str(r_ch or ""),
+                str(r.get("domain", "")),
+                res,
+                basis,
+                str(len(cids)),
+                ",".join(cids),
+                ",".join(oids[:10]),
+            ])
+    return backlog_217, all_819, counts, basis_counts
 
 
 def main() -> int:
@@ -234,9 +389,9 @@ def main() -> int:
     clauses = _load_all_clauses()
     junit = _load_junit()
     guard, guard_code = audit_v11_2()
-    ablation_rows = _run_clause_level_ablation(clauses)
+    ablation_rows, ablation_summary = _run_clause_level_ablation(clauses)
     dom_ev_ablation = _run_ablation()
-    backlog_217, wave_rows, counts_217 = _run_217_reconciliation()
+    backlog_217, wave_rows, counts_217, basis_217 = _run_217_reconciliation(clauses)
 
     outcomes: list[list[str]] = [["Outcome_ID", "Clause_ID", "Group", "Domain", "Direction", "Event_Keys", "Scoring_Eligible", "SME_Status"]]
     for cl in clauses:
@@ -399,10 +554,12 @@ def main() -> int:
             ["junit_tests_failed", str(sum(1 for t in junit if t["status"] != "PASSED"))],
             ["mutation_tests_total", str(len(mut_rows) - 1)],
             ["ablation_executable_clauses", str(len(ablation_rows) - 1)],
-            ["ablation_clauses_changed", str(sum(1 for r in ablation_rows[1:] if r[6] == "YES"))],
+            ["ablation_genuine_positive", str(ablation_summary["GENUINE_POSITIVE_ABLATION"])],
+            ["ablation_no_positive_fixture", str(ablation_summary["NO_POSITIVE_FIXTURE_FOUND"])],
             ["baladi_dom_ev_rows_changed", str(sum(1 for r in dom_ev_ablation[1:] if r[4] == "YES"))],
             ["original_217_total", str(len(backlog_217) - 1)],
             ["original_217_breakdown", json.dumps(counts_217, sort_keys=True)],
+            ["original_217_match_basis", json.dumps(basis_217, sort_keys=True)],
             ["dasha_files_preserved", str(guard["dasha_files_preserved"])],
         ]),
     ]
@@ -412,9 +569,11 @@ def main() -> int:
 
     print(f"Generated {len(workbooks)} V11.2 workbooks in {OUT}")
     print(f"Original 217 backlog: {len(backlog_217) - 1} -> {counts_217}")
+    print(f"Original 217 match basis: {basis_217}")
     print(
-        f"Clause-level ablation: {sum(1 for r in ablation_rows[1:] if r[6] == 'YES')} / "
-        f"{len(ablation_rows) - 1} executable clauses changed when disabled"
+        f"Positive-fixture ablation: {ablation_summary['GENUINE_POSITIVE_ABLATION']} / "
+        f"{len(ablation_rows) - 1} genuinely fired & lost outcomes "
+        f"({ablation_summary['NO_POSITIVE_FIXTURE_FOUND']} unmatched across fixture corpus)"
     )
     print(f"JUnit tests: {len(junit)}, Mutation tests: {len(mut_rows) - 1}")
     return 0
