@@ -296,8 +296,35 @@ def evaluate_15_domains(
             for r in matched_rows
             if r["direction"] == "CAUTION" and any(d in aliases for d in r["domains"])
         ]
+        mix_rows = [
+            r
+            for r in matched_rows
+            if r["direction"] == "MIXED" and any(d in aliases for d in r["domains"])
+        ]
         sup = list(dict.fromkeys(r["rule_id"] for r in sup_rows))
         cau = list(dict.fromkeys(r["rule_id"] for r in cau_rows))
+        mix = list(dict.fromkeys(r["rule_id"] for r in mix_rows))
+        net_delta = len(sup) - len(cau)
+        if not sup and not cau and not mix:
+            balance_tier = "INSUFFICIENT"
+        elif net_delta >= 3:
+            balance_tier = "STRONG_SUPPORT"
+        elif net_delta >= 1:
+            balance_tier = "MODERATE_SUPPORT"
+        elif net_delta <= -3:
+            balance_tier = "STRONG_CAUTION"
+        elif net_delta <= -1:
+            balance_tier = "MODERATE_CAUTION"
+        else:
+            balance_tier = "BALANCED_MIXED"
+        evidence_balance = {
+            "support_count": len(sup),
+            "caution_count": len(cau),
+            "mixed_count": len(mix),
+            "net_evidence_delta": net_delta,
+            "balance_tier": balance_tier,
+            "affects_score": False,
+        }
         unk = list(
             dict.fromkeys(
                 r["rule_id"] for r in unknown_rows if any(d in aliases for d in r["domains"])
@@ -494,6 +521,8 @@ def evaluate_15_domains(
             "conflict_type": conflict_type,
             "supporting_evidence": sup,
             "opposing_evidence": cau,
+            "mixed_evidence": mix,
+            "evidence_balance": evidence_balance,
             "cancellations": cancellations,
             "targeted_cancellations": targeted_cancellations,
             "unknown_factors": unk,
@@ -505,12 +534,39 @@ def evaluate_15_domains(
             },
         }
 
+    # V13: surface general-domain & neutral modifier rows explicitly instead of dropping them.
+    cross_domain_rows = [
+        r["rule_id"]
+        for r in matched_rows
+        if "general" in (r.get("domains") or ()) and r.get("direction") in ("SUPPORT", "CAUTION", "MIXED")
+    ]
+    neutral_modifier_rows = [
+        r["rule_id"] for r in matched_rows if r.get("direction") == "NEUTRAL"
+    ]
+    routed_domain_rows = [
+        r["rule_id"]
+        for r in matched_rows
+        if r.get("direction") in ("SUPPORT", "CAUTION", "MIXED")
+        and any(d != "general" for d in (r.get("domains") or ()))
+    ]
+    rule_contribution_summary = {
+        "total_matched_rows": len(matched_rows),
+        "domain_routed_directional": len(routed_domain_rows),
+        "cross_domain_general_directional": len(cross_domain_rows),
+        "neutral_modifier_rows": len(neutral_modifier_rows),
+        "cross_domain_context_ids": cross_domain_rows[:30],
+        "affects_score": False,
+    }
+
     return {
         "active_period": {"md": md, "ad": ad, "pd": pd},
         "dasha_balance": balance,
         "dasha_lords": dasha_lords,
         "planetary_capacity": planetary_capacity,
         "varga_concordance": varga_concordance,
+        "rule_contribution_summary": rule_contribution_summary,
+        "cross_domain_context": list(dict.fromkeys(cross_domain_rows)),
+        "neutral_modifier_context": list(dict.fromkeys(neutral_modifier_rows)),
         "domain_count": len(domains),
         "domains": domains,
     }

@@ -142,8 +142,21 @@ def evaluate_20_events(
         natal_clause_ev: list[dict[str, Any]] = []
         domain_cap_entries: list[dict[str, Any]] = []
 
+        sup_dom_summary: list[dict[str, Any]] = []
         for dk in src_domains:
             d = doms.get(dk) or {}
+            eb = d.get("evidence_balance")
+            if isinstance(eb, dict):
+                sup_dom_summary.append(
+                    {
+                        "domain": dk,
+                        "support_count": eb.get("support_count", 0),
+                        "caution_count": eb.get("caution_count", 0),
+                        "mixed_count": eb.get("mixed_count", 0),
+                        "net_evidence_delta": eb.get("net_evidence_delta", 0),
+                        "balance_tier": eb.get("balance_tier", "INSUFFICIENT"),
+                    }
+                )
             cap = d.get("domain_capacity")
             if isinstance(cap, dict) and cap.get("capacity_tier") not in (None, "UNAVAILABLE"):
                 domain_cap_entries.append(
@@ -383,6 +396,7 @@ def evaluate_20_events(
             "decision_reason": decision_reason,
             "supporting_evidence": sup,
             "opposing_evidence": opp,
+            "supporting_domain_evidence_summary": sup_dom_summary,
             "period_evidence": list(signals.values()),
             "active_clause_evidence": active_clause_ev,
             "natal_clause_evidence": natal_clause_ev,
