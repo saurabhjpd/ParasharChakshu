@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "period_group": "JU_MO",
+    "passage_id": "BPHS-056-JU-MO",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 56,
+      "verse_start": 58,
+      "verse_end": 64
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "JU-MO-C01",
+      "parent_passage": "BPHS-056-JU-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 58,
+        "verse_end": 60
+      },
+      "period": {
+        "md": "JU",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "JU-MO-C01-L1",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10,
+                  5,
+                  9,
+                  11
+                ]
+              },
+              {
+                "condition_id": "JU-MO-C01-L2",
+                "planet": "MO",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IN",
+                "value": [
+                  "EXALTED",
+                  "OWN"
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "condition_id": "JU-MO-C01-L3",
+              "planet": "MO",
+              "reference": "LAGNA",
+              "attribute": "WANING",
+              "operator": "IS",
+              "value": true
+            }
+          },
+          {
+            "condition_id": "JU-MO-C01-L4",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "STRONG"
+          },
+          {
+            "condition_id": "JU-MO-C01-L5",
+            "planet": "MO",
+            "reference": "JU",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-MO-C01-O1",
+          "clause_id": "JU-MO-C01",
+          "domain": "public_status",
+          "event": "king_reverence_comforts",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Reverence from the king, comforts by royal beneficence, opulence, and glory",
+          "hi": "राजसम्मान, राजकृपा से सुख, ऐश्वर्य एवं यश",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MO-C01-O2",
+          "clause_id": "JU-MO-C01",
+          "domain": "family",
+          "event": "wife_children_grandchildren",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from wife and children; increase in children and grandchildren",
+          "hi": "पत्नी-संतान सुख एवं संतान-पौत्र वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MO-C01-O3",
+          "clause_id": "JU-MO-C01",
+          "domain": "general",
+          "event": "good_food_reputation",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Availability of good food and gain of reputation by performance of good deeds",
+          "hi": "उत्तम भोजन एवं सत्कर्मों से यश प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MO-C01-O4",
+          "clause_id": "JU-MO-C01",
+          "domain": "spiritual_growth",
+          "event": "religious_charitable",
+          "event_keys": [
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "Religious and charitable inclinations",
+          "hi": "धार्मिक एवं दानशील प्रवृत्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Moon in Kendra, Trikona, 11th, exalted, or own sign; full, strong, and in an auspicious house from Jupiter.",
+      "ambiguities": [
+        "Verbatim v.58-60 specifies 'full' Moon; evaluator checks waxing phase via NOT(WANING) rather than a strict Purnima orb.",
+        "Exact set of 'auspicious Houses from the Lord of the Dasha' is not enumerated in the verse; modeled as non-dusthana houses [1, 2, 3, 4, 5, 7, 9, 10, 11]."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-MO-C02",
+      "parent_passage": "BPHS-056-JU-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 61,
+        "verse_end": 63
+      },
+      "period": {
+        "md": "JU",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "JU-MO-C02-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "WEAK"
+          },
+          {
+            "condition_id": "JU-MO-C02-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "JU-MO-C02-L3",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "JU-MO-C02-L4",
+            "planet": "MO",
+            "reference": "JU",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-MO-C02-O1",
+          "clause_id": "JU-MO-C02",
+          "domain": "finance",
+          "event": "loss_wealth_kinsmen",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth and kinsmen",
+          "hi": "धन एवं बंधु-बांधवों की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MO-C02-O2",
+          "clause_id": "JU-MO-C02",
+          "domain": "foreign_travel",
+          "event": "foreign_wanderings",
+          "event_keys": [
+            "foreign_travel"
+          ],
+          "direction": "CAUTION",
+          "en": "Wanderings in foreign lands",
+          "hi": "विदेश भ्रमण",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MO-C02-O3",
+          "clause_id": "JU-MO-C02",
+          "domain": "legal_disputes",
+          "event": "danger_king_thieves",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from the king and thieves",
+          "hi": "राजा एवं चोरों से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MO-C02-O4",
+          "clause_id": "JU-MO-C02",
+          "domain": "relationships",
+          "event": "quarrels_coparceners_uncle",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels with coparceners and separation from maternal uncle",
+          "hi": "दायादों से कलह एवं मामा से वियोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-MO-C02-O5",
+          "clause_id": "JU-MO-C02",
+          "domain": "family",
+          "event": "distress_to_mother",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to mother",
+          "hi": "माता को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Moon weak, conjunct malefics, or in 6th/8th/12th from Lagna or Jupiter.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-MO-C03",
+      "parent_passage": "BPHS-056-JU-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 64,
+        "verse_end": 64
+      },
+      "period": {
+        "md": "JU",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "JU-MO-C03-L1",
+        "planet": "MO",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-MO-C03-O1",
+          "clause_id": "JU-MO-C03",
+          "domain": "health",
+          "event": "physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress",
+          "hi": "शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Moon as 2nd or 7th lord.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Recitation of Durga Saptashati Path.",
+        "hi": "दुर्गा सप्तशती का पाठ।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

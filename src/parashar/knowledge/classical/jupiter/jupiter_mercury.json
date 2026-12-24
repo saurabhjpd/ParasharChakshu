@@ -1,0 +1,754 @@
+{
+  "meta": {
+    "period_group": "JU_ME",
+    "passage_id": "BPHS-056-JU-ME",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 56,
+      "verse_start": 20,
+      "verse_end": 31
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "JU-ME-C01",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 20,
+        "verse_end": 21
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "JU-ME-C01-L1",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "JU-ME-C01-L2",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          },
+          {
+            "condition_id": "JU-ME-C01-L3",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "JU"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C01-O1",
+          "clause_id": "JU-ME-C01",
+          "domain": "finance",
+          "event": "wealth_gains",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gains of wealth",
+          "hi": "धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C01-O2",
+          "clause_id": "JU-ME-C01",
+          "domain": "health",
+          "event": "bodily_felicity",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Bodily felicity and well-being",
+          "hi": "शारीरिक सुख एवं आरोग्य",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C01-O3",
+          "clause_id": "JU-ME-C01",
+          "domain": "public_status",
+          "event": "kingdom_acquisition",
+          "event_keys": [
+            "promotion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of a kingdom",
+          "hi": "राज्य प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C01-O4",
+          "clause_id": "JU-ME-C01",
+          "domain": "property",
+          "event": "conveyances_clothes_cattle",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of conveyances, clothes, and cattle",
+          "hi": "वाहन, वस्त्र एवं पशु लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mercury in exaltation, own Rasi, Kendra, Trikona, or associated with Jupiter.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-ME-C02",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 22,
+        "verse_end": 22
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "JU-ME-C02-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "ASPECTED_BY_MALEFIC",
+        "operator": "IS",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C02-O1",
+          "clause_id": "JU-ME-C02",
+          "domain": "legal_disputes",
+          "event": "increase_enemies",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Increase in the number of enemies",
+          "hi": "शत्रुओं की वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C02-O2",
+          "clause_id": "JU-ME-C02",
+          "domain": "general",
+          "event": "loss_comforts",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss of enjoyment and comforts",
+          "hi": "सुख एवं भोग की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C02-O3",
+          "clause_id": "JU-ME-C02",
+          "domain": "business",
+          "event": "loss_in_business",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss in business",
+          "hi": "व्यापार में हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C02-O4",
+          "clause_id": "JU-ME-C02",
+          "domain": "health",
+          "event": "fever_dysentery",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Affliction with fever and dysentery",
+          "hi": "ज्वर एवं अतिसार रोग से पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mercury receives an aspect from Mars (approximated via ASPECTED_BY_MALEFIC).",
+      "ambiguities": [
+        "Verbatim v.22 specifies an aspect specifically from Mars; the current evaluator only provides ASPECTED_BY_MALEFIC (SU, MA, or SA), not a Mars-only aspect attribute."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-ME-C03",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 23,
+        "verse_end": 24
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "JU-ME-C03-L1",
+            "planet": "ME",
+            "reference": "JU",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          },
+          {
+            "condition_id": "JU-ME-C03-L2",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C03-O1",
+          "clause_id": "JU-ME-C03",
+          "domain": "finance",
+          "event": "wealth_own_country",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gains of wealth in own country",
+          "hi": "स्वदेश में धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C03-O2",
+          "clause_id": "JU-ME-C03",
+          "domain": "family",
+          "event": "happiness_parents",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from parents",
+          "hi": "माता-पिता से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C03-O3",
+          "clause_id": "JU-ME-C03",
+          "domain": "property",
+          "event": "conveyances_from_king",
+          "event_keys": [
+            "vehicle_acquisition",
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of conveyances by the beneficence of the king",
+          "hi": "राजकृपा से वाहन प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mercury in Kendra, 5th, or 9th from Jupiter, or in exaltation Rasi.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-ME-C04",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 25,
+        "verse_end": 26
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "JU-ME-C04-L1",
+            "planet": "ME",
+            "reference": "JU",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "JU-ME-C04-L2",
+                "planet": "ME",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "SU",
+                  "MA",
+                  "SA",
+                  "RA",
+                  "KE"
+                ]
+              },
+              {
+                "not": {
+                  "condition_id": "JU-ME-C04-L3",
+                  "planet": "ME",
+                  "reference": "LAGNA",
+                  "attribute": "ASPECTED_BY_BENEFIC",
+                  "operator": "IS",
+                  "value": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C04-O1",
+          "clause_id": "JU-ME-C04",
+          "domain": "finance",
+          "event": "loss_of_wealth",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth",
+          "hi": "धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C04-O2",
+          "clause_id": "JU-ME-C04",
+          "domain": "foreign_travel",
+          "event": "foreign_wanderings_theft",
+          "event_keys": [
+            "foreign_travel"
+          ],
+          "direction": "CAUTION",
+          "en": "Journeys and wanderings in foreign countries with danger from thieves while traveling",
+          "hi": "विदेश यात्रा, भ्रमण एवं मार्ग में चोरों से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C04-O3",
+          "clause_id": "JU-ME-C04",
+          "domain": "health",
+          "event": "wounds_burning_eyes",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Wounds, burning sensations, and eye troubles",
+          "hi": "घाव, दाह एवं नेत्र विकार",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mercury in 6th/8th/12th from Jupiter, or associated with a malefic without benefic aspect.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-ME-C05",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 27,
+        "verse_end": 28
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "JU-ME-C05-L1",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "JU-ME-C05-L2",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C05-O1",
+          "clause_id": "JU-ME-C05",
+          "domain": "general",
+          "event": "distress_anger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress without reason and anger",
+          "hi": "अकारण कष्ट एवं क्रोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C05-O2",
+          "clause_id": "JU-ME-C05",
+          "domain": "business",
+          "event": "loss_cattle_business",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of cattle and loss in business",
+          "hi": "पशुधन एवं व्यापार की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C05-O3",
+          "clause_id": "JU-ME-C05",
+          "domain": "longevity_risk",
+          "event": "premature_death_fear",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Fear of premature death",
+          "hi": "अकाल मृत्यु का भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mercury associated with malefic(s) in the 6th, 8th, or 12th house from Lagna.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-ME-C06",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 29,
+        "verse_end": 29
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "JU-ME-C06-L1",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "JU-ME-C06-L2",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C06-O1",
+          "clause_id": "JU-ME-C06",
+          "domain": "finance",
+          "event": "early_gains_enjoyment",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Enjoyment and gains of wealth at the commencement of the Antar Dasha",
+          "hi": "अंतर्दशा के प्रारंभ में भोग एवं धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C06-O2",
+          "clause_id": "JU-ME-C06",
+          "domain": "property",
+          "event": "early_conveyances_clothes",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of conveyances and clothes at the commencement of the Antar Dasha",
+          "hi": "अंतर्दशा के प्रारंभ में वाहन एवं वस्त्र लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Applies at the commencement of the Antar Dasha only (per v.29). End-phase cautions are in JU-ME-C07.",
+      "source_notes": "Mercury conjunct malefic yet receiving a benefic aspect.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-ME-C07",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 29,
+        "verse_end": 29
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "JU-ME-C07-L1",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "JU-ME-C07-L2",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C07-O1",
+          "clause_id": "JU-ME-C07",
+          "domain": "finance",
+          "event": "late_loss_wealth",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth at the end of the Antar Dasha",
+          "hi": "अंतर्दशा के अंत में धन हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "JU-ME-C07-O2",
+          "clause_id": "JU-ME-C07",
+          "domain": "health",
+          "event": "late_bodily_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Bodily distress at the end of the Antar Dasha",
+          "hi": "अंतर्दशा के अंत में शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Applies at the end of the Antar Dasha only (per v.29).",
+      "source_notes": "End-phase reversal of v.29 when Mercury is conjunct malefic and aspected by benefic.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "JU-ME-C08",
+      "parent_passage": "BPHS-056-JU-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 56,
+        "verse_start": 30,
+        "verse_end": 31
+      },
+      "period": {
+        "md": "JU",
+        "ad": "ME",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "JU-ME-C08-L1",
+        "planet": "ME",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "JU-ME-C08-O1",
+          "clause_id": "JU-ME-C08",
+          "domain": "longevity_risk",
+          "event": "premature_death_expected",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Premature death may be expected",
+          "hi": "अकाल मृत्यु की आशंका",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mercury as 2nd or 7th lord.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Recitation of Vishnu Sahasranama for prolongation of longevity and relief from evil effects.",
+        "hi": "दीर्घायु एवं अशुभ प्रभाव निवारण हेतु विष्णु सहस्रनाम का पाठ।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
