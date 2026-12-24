@@ -29,10 +29,21 @@ def load_dasha_clauses() -> dict[str, Any]:
     return data
 
 
-def load_applicable_clauses(md: str, ad: str, pd: str | None = None) -> list[dict[str, Any]]:
-    """Retrieve all applicable clauses for the active MD, MD-AD, and AD-PD."""
+def load_applicable_clauses(
+    md: str,
+    ad: str,
+    pd: str | None = None,
+    *,
+    include_staging: bool = False,
+) -> list[dict[str, Any]]:
+    """Retrieve all applicable clauses for the active MD, MD-AD, and AD-PD.
+
+    By default, excludes STAGING_UNREVIEWED clauses (production_enabled=False).
+    """
     out: list[dict[str, Any]] = []
     for cl in load_dasha_clauses().get("clauses", []):
+        if not include_staging and cl.get("production_enabled") is False:
+            continue
         scope = cl.get("scope")
         if scope == "MD_ONLY" and cl.get("md") == md:
             out.append(cl)

@@ -101,15 +101,25 @@ _NATAL_EVENTS = {
 }
 
 
-def evaluate_20_events(domain_judgements: dict[str, Any]) -> dict[str, Any]:
-    """Separate event-specific period evidence from untimed natal context."""
+def evaluate_20_events(
+    domain_judgements: dict[str, Any],
+    *,
+    matrix: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Separate event-specific period evidence, V8 clause evidence, and untimed natal context."""
     doms = domain_judgements.get("domains") or {}
     period = domain_judgements.get("active_period") or {}
+    v8_matched = [
+        r
+        for r in ((matrix or {}).get("rows") or ())
+        if r.get("group") == "bphs_clause_v7" and r.get("status") == "MATCH"
+    ]
     events: dict[str, dict[str, Any]] = {}
     for key, group, en_label, hi_label, src_domains, varga in TWENTY_EVENTS:
         signals: dict[str, dict[str, Any]] = {}
         natal: dict[str, dict[str, Any]] = {}
         mitigations: dict[str, dict[str, Any]] = {}
+        clause_ev: list[dict[str, Any]] = []
         for dk in src_domains:
             d = doms.get(dk) or {}
             for row in d.get("evidence_graph", ()):
@@ -131,6 +141,18 @@ def evaluate_20_events(domain_judgements: dict[str, Any]) -> dict[str, Any]:
                 for c in d.get("targeted_cancellations", ()):
                     if c["original_rule_id"] == rid:
                         mitigations[c["cancellation_id"]] = {**c, "affected_outcome": oid}
+        for r in v8_matched:
+            if any(dm in src_domains for dm in (r.get("domains") or ())):
+                clause_ev.append(
+                    {
+                        "clause_id": r.get("clause_id") or r.get("rule_id"),
+                        "outcome_id": r.get("rule_id"),
+                        "source_type": r.get("source_type"),
+                        "direction": r.get("direction"),
+                        "domains": list(r.get("domains") or ()),
+                        "affects_score": False,
+                    }
+                )
         sup = [rid for rid, r in signals.items() if r["direction"] == "SUPPORT"]
         opp = [rid for rid, r in signals.items() if r["direction"] == "CAUTION"]
         if sup and opp:
@@ -152,8 +174,11 @@ def evaluate_20_events(domain_judgements: dict[str, Any]) -> dict[str, Any]:
             "supporting_evidence": sup,
             "opposing_evidence": opp,
             "period_evidence": list(signals.values()),
+            "clause_event_evidence": clause_ev,
             "natal_context": list(natal.values()),
-            "evidence_scope": "MD_AD" if signals else "NO_EVENT_SPECIFIC_PERIOD_EVIDENCE",
+            "evidence_scope": "MD_AD"
+            if signals
+            else ("V8_CLAUSE" if clause_ev else "NO_EVENT_SPECIFIC_PERIOD_EVIDENCE"),
             "cancellations": list(dict.fromkeys(c["planet"] for c in mitigations.values())),
             "targeted_cancellations": list(mitigations.values()),
             "affects_score": False,

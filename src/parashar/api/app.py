@@ -1544,7 +1544,7 @@ def create_app(
             return {
                 "matrix": mat,
                 "domain_judgements": dj,
-                "event_judgements_20": evaluate_20_events(dj),
+                "event_judgements_20": evaluate_20_events(dj, matrix=mat),
             }
         except EphemerisRangeError as exc:
             raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc
