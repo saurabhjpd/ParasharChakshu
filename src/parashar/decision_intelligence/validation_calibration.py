@@ -9,7 +9,22 @@ Honesty invariants:
 from __future__ import annotations
 
 from datetime import date
+import hashlib
+import json
 from typing import Any
+
+
+def rule_content_fingerprint(rule_meta: dict[str, Any]) -> str:
+    """Immutable SHA-256 over semantic rule fields; any edit auto-invalidates stale SME approval."""
+    payload = {
+        "clause_id": rule_meta.get("clause_id") or rule_meta.get("id"),
+        "source": rule_meta.get("source"),
+        "conditions": rule_meta.get("conditions") or rule_meta.get("condition"),
+        "outcomes": rule_meta.get("outcomes"),
+        "rule_version": rule_meta.get("rule_version"),
+    }
+    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def evaluate_prediction_calibration(
@@ -78,4 +93,7 @@ def is_sme_scoring_eligible(rule_meta: dict[str, Any]) -> tuple[bool, str]:
         return False, "sme_reviewer.review_date is not a valid ISO date (YYYY-MM-DD)"
     if rule_meta.get("rule_version") and str(rule_meta["rule_version"]).strip() != rver:
         return False, "reviewed_rule_version does not match current rule_version"
+    fp_expected = reviewer.get("content_fingerprint")
+    if fp_expected is not None and str(fp_expected).strip() != rule_content_fingerprint(rule_meta):
+        return False, "stale SME approval: rule content_fingerprint changed"
     return True, "SME_PROVENANCE_VERIFIED"

@@ -99,7 +99,15 @@ def compute_sadesati_windows(
     """Compute Saturn Sade Sati & Dhaiyya transit windows over a multi-year horizon."""
     step_days = 15.0
     total_steps = max(2, int((years * 365.25) / step_days))
+    jd_min = getattr(eph, "jd_min", None)
+    jd_max = getattr(eph, "jd_max", None)
     jds = [start_jd + i * step_days for i in range(total_steps + 1)]
+    if isinstance(jd_min, (int, float)):
+        jds = [j for j in jds if j >= float(jd_min) + 1.0]
+    if isinstance(jd_max, (int, float)):
+        jds = [j for j in jds if j <= float(jd_max) - 1.0]
+    if not jds:
+        return []
     sa_lons = eph.longitudes(jds, config, ["SA"])["SA"]
 
     windows: list[dict[str, Any]] = []

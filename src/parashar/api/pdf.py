@@ -1097,19 +1097,35 @@ def _build_html(
         for it in sec.get("items", [])
     )
 
+    _conf_hi = {
+        "SUPPORTIVE_EVIDENCE": "सकारात्मक प्रमाण",
+        "SUPPORTIVE_EVIDENCE_LOW_CAPACITY": "सकारात्मक प्रमाण (अल्प क्षमता)",
+        "CAUTIONARY_EVIDENCE": "सतर्कता प्रमाण",
+        "CAUTIONARY_EVIDENCE_LOW_CAPACITY": "सतर्कता प्रमाण (अल्प क्षमता)",
+        "MIXED_EVIDENCE": "मिश्रित प्रमाण",
+        "MIXED_EVIDENCE_LOW_CAPACITY": "मिश्रित प्रमाण (अल्प क्षमता)",
+        "INSUFFICIENT": "पर्याप्त प्रमाण नहीं",
+    }
     dj15 = (ext.get("domain_judgements_15") or {}).get("domains") or {}
     dj15_trs = "".join(
         f"<tr><td><strong>{escape((d.get('label') or {}).get(lang, d['domain']))}</strong><br>"
-        f"<span class='muted' style='font-size:8pt;'>{escape(d.get('confidence', ''))} (+{len(d.get('supporting_evidence') or [])}/-{len(d.get('opposing_evidence') or [])})</span></td>"
+        f"<span class='muted' style='font-size:8pt;'>{escape(_conf_hi.get(str(d.get('effective_confidence') or d.get('confidence', '')), str(d.get('effective_confidence') or d.get('confidence', ''))) if hi else str(d.get('effective_confidence') or d.get('confidence', '')).replace('_', ' '))} (+{len(d.get('supporting_evidence') or [])}/-{len(d.get('opposing_evidence') or [])})</span></td>"
         f"<td>{escape((d.get('reading') or {}).get(lang, ''))}<br>"
         f"<span class='muted' style='font-size:8pt;'>{escape(((d.get('remedy_advisory') or {}).get('practical') or {}).get(lang, ''))}</span></td></tr>"
         for d in dj15.values()
+    )
+    v20_cards = ((ext.get("v20_pipeline") or {}).get("bilingual_cards") or {})
+    v20_ev_trs = "".join(
+        f"<tr><td><strong>{escape((c.get('title') or {}).get(lang, c.get('event', '')))}</strong></td>"
+        f"<td>{escape((c.get('summary') or {}).get(lang, ''))}</td></tr>"
+        for c in v20_cards.values()
     )
 
     s12_html = f"""
     {section_header("खण्ड १२ · जीवन क्षेत्र व विवरण" if hi else "SECTION 12 · DOMAINS, INSIGHTS & LIFE PROFILE", "जीवन क्षेत्र सूचकांक, प्रमुख निष्कर्ष व जीवन विवरण" if hi else "Domain P/C/A/T Scores, Ranked Insights & Life Profile")}
     {_period_reading_html(ext.get("dasha_reading") or {}, lang, tz, dev)}
     {f'<h3 class="sub-head">{"१५ जीवन विषयों का सप्रमाण फलादेश" if hi else "15-Domain Evidence-Grounded Judgement"}</h3><table><thead><tr><th style="width:28%;">{"विषय" if hi else "Domain"}</th><th>{"फलादेश एवं व्यावहारिक मार्गदर्शन" if hi else "Judgement & Practical Guidance"}</th></tr></thead><tbody>{dj15_trs}</tbody></table>' if dj15_trs else ""}
+    {f'<h3 class="sub-head">{"२० प्रमुख घटनाओं का समन्वित विश्लेषण" if hi else "20-Event Unified Predictive Synthesis"}</h3><table><thead><tr><th style="width:28%;">{"घटना" if hi else "Event"}</th><th>{"समन्वित फल" if hi else "Synthesized Reading"}</th></tr></thead><tbody>{v20_ev_trs}</tbody></table>' if v20_ev_trs else ""}
     <table><thead><tr>
       <th>{"क्षेत्र" if hi else "Domain"}</th><th>{"मूल योग" if hi else "Promise (P)"}</th><th>{"क्षमता" if hi else "Capacity (C)"}</th>
       <th>{"पीड़ा भार" if hi else "Affliction (A)"}</th><th>{"सक्रियता" if hi else "Activation (T)"}</th><th>{"सूचकांक" if hi else "Index & Outlook"}</th>

@@ -2393,8 +2393,21 @@ async function loadPredictiveMatrixPanel() {
     const dc = dash.dasha_coverage || {};
     const kb = dash.compiled_kb || {};
     const ver = dash.verification || {};
+    const CONF_HI = {
+      SUPPORTIVE_EVIDENCE: "सकारात्मक प्रमाण",
+      SUPPORTIVE_EVIDENCE_LOW_CAPACITY: "सकारात्मक प्रमाण (अल्प क्षमता)",
+      CAUTIONARY_EVIDENCE: "सतर्कता प्रमाण",
+      CAUTIONARY_EVIDENCE_LOW_CAPACITY: "सतर्कता प्रमाण (अल्प क्षमता)",
+      MIXED_EVIDENCE: "मिश्रित प्रमाण",
+      MIXED_EVIDENCE_LOW_CAPACITY: "मिश्रित प्रमाण (अल्प क्षमता)",
+      INSUFFICIENT: "पर्याप्त प्रमाण नहीं",
+    };
+    const confLbl = (c) => LANG === "hi" ? (CONF_HI[c] || String(c || "")) : String(c || "").replaceAll("_", " ");
     const domCards = Object.values(dj.domains || {}).map(d =>
-      `<div class="rule-card"><b>${esc((d.label || {})[LANG] || d.domain)}</b> <span class="badge info">${esc(d.confidence)}</span><div>${esc((d.reading || {})[LANG] || "")}</div><div class="muted" style="font-size:12px;">+${(d.supporting_evidence||[]).length} / -${(d.opposing_evidence||[]).length} · ${esc(((d.remedy_advisory||{}).practical||{})[LANG] || "")}</div></div>`
+      `<div class="rule-card"><b>${esc((d.label || {})[LANG] || d.domain)}</b> <span class="badge info">${esc(confLbl(d.effective_confidence || d.confidence))}</span><div>${esc((d.reading || {})[LANG] || "")}</div><div class="muted" style="font-size:12px;">+${(d.supporting_evidence||[]).length} / -${(d.opposing_evidence||[]).length} · ${esc(((d.remedy_advisory||{}).practical||{})[LANG] || "")}</div></div>`
+    ).join("");
+    const evCards = Object.values(payload.bilingual_cards || {}).map(c =>
+      `<div class="rule-card"><b>${esc((c.title || {})[LANG] || c.event)}</b><div>${esc((c.summary || {})[LANG] || "")}</div></div>`
     ).join("");
     host.innerHTML = `
       <details open style="margin-bottom:14px;">
@@ -2408,6 +2421,7 @@ async function loadPredictiveMatrixPanel() {
           <summary style="cursor:pointer;">${T("15-Domain Bilingual Judgement","१५ जीवन विषयों का सप्रमाण फलादेश")} (${fmtDigits(dj.domain_count || 15)})</summary>
           <div style="margin-top:8px;">${domCards}</div>
         </details>
+        ${evCards ? `<details style="margin:10px 0;"><summary style="cursor:pointer;">${T("20-Event Unified Timing Synthesis","२० प्रमुख घटनाओं का समन्वित फलादेश")} (${fmtDigits(Object.keys(payload.bilingual_cards || {}).length)})</summary><div style="margin-top:8px;">${evCards}</div></details>` : ""}
         <div style="display:flex;gap:8px;align-items:center;margin:8px 0;">
           <label for="pm-status-filter">${T("Matrix Filter:","फ़िल्टर:")}</label>
           <select id="pm-status-filter" onchange="renderPredictiveMatrixRows()">

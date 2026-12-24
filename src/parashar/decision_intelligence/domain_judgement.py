@@ -468,15 +468,25 @@ def evaluate_15_domains(
                 cap_tier = "MINIMAL"
             else:
                 cap_tier = "DORMANT"
+            _tier_hi = {
+                "FULL": "पूर्ण",
+                "MODERATE": "मध्यम",
+                "QUARTER": "सीमित / चतुर्थांश",
+                "MINIMAL": "अल्प",
+                "DORMANT": "सुप्त",
+            }
+            _p_hi = {"SU": "सूर्य", "MO": "चन्द्र", "MA": "मंगल", "ME": "बुध", "JU": "गुरु", "VE": "शुक्र", "SA": "शनि"}
             cap_summary_en = ", ".join(f"{p}={planetary_capacity[p]['label']['en']}" for p in relevant_pids)
-            cap_summary_hi = ", ".join(f"{p}={planetary_capacity[p]['label']['hi']}" for p in relevant_pids)
+            cap_summary_hi = ", ".join(
+                f"{_p_hi.get(p, p)}={planetary_capacity[p]['label']['hi']}" for p in relevant_pids
+            )
             effective_conf = (
                 f"{conf}_LOW_CAPACITY"
                 if (cap_tier in ("MINIMAL", "DORMANT") and conf in ("SUPPORTIVE_EVIDENCE", "CAUTIONARY_EVIDENCE", "MIXED_EVIDENCE"))
                 else conf
             )
             en = f"{en} Baladi capacity ({cap_tier}): {cap_summary_en}."
-            hi = f"{hi} बलादि क्षमता ({cap_tier}): {cap_summary_hi}।"
+            hi = f"{hi} बलादि क्षमता ({_tier_hi.get(cap_tier, cap_tier)}): {cap_summary_hi}।"
             domain_capacity = {
                 "capacity_tier": cap_tier,
                 "active_capacity_factor": round(avg_factor, 3),

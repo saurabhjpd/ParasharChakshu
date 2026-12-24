@@ -135,8 +135,7 @@ from parashar.decision_intelligence import (
     investigate_question,
 )
 from parashar.decision_intelligence.dasha_phala import dasha_reading
-from parashar.decision_intelligence.domain_judgement import evaluate_15_domains
-from parashar.decision_intelligence.event_models import evaluate_20_events
+from parashar.decision_intelligence.pipeline_v20 import run_unified_predictive_pipeline
 from parashar.decision_intelligence.matrix import build_predictive_matrix, matrix_to_csv
 from parashar.decision_intelligence.event_judgement import (
     assess_events,
@@ -744,6 +743,10 @@ def create_app(
                 (d for d in pdf_domains if isinstance(d, dict) and d.get("domain") == "health"),
                 None,
             )
+            mat_pdf = build_predictive_matrix(k, pred, include_bphs_waves=True)
+            v20_pdf = run_unified_predictive_pipeline(
+                k, {**pred, "varga_stability": stab_pdf}, matrix=mat_pdf
+            )
             ext = {
                 "d10": build_varga(10, asc_lon, plons),
                 "vargas": {
@@ -834,9 +837,13 @@ def create_app(
                 "func_nature": fn,
                 "dasha_conv": pred["dasha_convergence"],
                 "dasha_reading": dasha_reading(k, pred, stab_pdf),
-                "domain_judgements_15": evaluate_15_domains(
-                    k, pred, matrix=build_predictive_matrix(k, pred, include_bphs_waves=True)
-                ),
+                "v20_pipeline": v20_pdf,
+                "domain_judgements_15": {
+                    "active_period": v20_pdf["active_period"],
+                    "domain_count": v20_pdf["domain_count"],
+                    "domains": v20_pdf["domains"],
+                    "varga_concordance": v20_pdf["varga_concordance"],
+                },
                 "avayogi": sens["yogi"]["avayogi_lord"],
                 "upaya": upaya,
                 "report_meta": report_meta,
@@ -1545,11 +1552,24 @@ def create_app(
                     media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": 'attachment; filename="predictive-matrix.csv"'},
                 )
-            dj = evaluate_15_domains(k, pred, matrix=mat)
+            v20 = run_unified_predictive_pipeline(k, pred, matrix=mat)
+            dj = {
+                "active_period": v20["active_period"],
+                "rule_contribution_summary": v20["rule_contribution_summary"],
+                "planetary_capacity": v20["planetary_capacity"],
+                "varga_concordance": v20["varga_concordance"],
+                "domain_count": v20["domain_count"],
+                "domains": v20["domains"],
+            }
             return {
+                "pipeline_version": v20["pipeline_version"],
                 "matrix": mat,
                 "domain_judgements": dj,
-                "event_judgements_20": evaluate_20_events(dj, matrix=mat),
+                "event_judgements_20": {"event_count": v20["event_count"], "events": v20["events"]},
+                "synthesized_events": v20["synthesized_events"],
+                "conflict_reconciliations": v20["conflict_reconciliations"],
+                "bilingual_cards": v20["bilingual_cards"],
+                "governance": v20["governance"],
             }
         except EphemerisRangeError as exc:
             raise HTTPException(422, {"code": exc.code, "message": str(exc)}) from exc

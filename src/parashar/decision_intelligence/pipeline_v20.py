@@ -25,6 +25,34 @@ from parashar.decision_intelligence.validation_calibration import (
 )
 
 
+def extract_transit_from_pred(pred: dict[str, Any]) -> dict[str, Any] | None:
+    """Extract real calculated Jupiter/Saturn transit houses and BAV/SAV from pred (zero fabrication)."""
+    tg = (pred.get("transit_gate") or {}).get("planets") or {}
+    ju = tg.get("JU")
+    sa = tg.get("SA")
+    if not isinstance(ju, dict) and not isinstance(sa, dict):
+        return None
+    out: dict[str, Any] = {}
+    sav_by_house: dict[int, int] = {}
+    if isinstance(ju, dict) and ju.get("house_from_lagna") is not None:
+        jh = int(ju["house_from_lagna"])
+        out["jupiter_house"] = jh
+        if ju.get("bav_bindus") is not None:
+            out["bav_jupiter"] = {jh: int(ju["bav_bindus"])}
+        if ju.get("sav_bindus") is not None:
+            sav_by_house[jh] = int(ju["sav_bindus"])
+    if isinstance(sa, dict) and sa.get("house_from_lagna") is not None:
+        sh = int(sa["house_from_lagna"])
+        out["saturn_house"] = sh
+        if sa.get("bav_bindus") is not None:
+            out["bav_saturn"] = {sh: int(sa["bav_bindus"])}
+        if sa.get("sav_bindus") is not None:
+            sav_by_house[sh] = int(sa["sav_bindus"])
+    if sav_by_house:
+        out["sav_by_house"] = sav_by_house
+    return out or None
+
+
 def run_unified_predictive_pipeline(
     k: Kundali,
     pred: dict[str, Any],
@@ -38,13 +66,14 @@ def run_unified_predictive_pipeline(
     doms = evaluate_15_domains(k, pred, matrix=matrix)
     evs_out = evaluate_20_events(doms, matrix=matrix)
     events = evs_out["events"]
+    resolved_transit = transit if transit is not None else extract_transit_from_pred(pred)
 
     synthesized: dict[str, dict[str, Any]] = {}
     bilingual_cards: dict[str, dict[str, Any]] = {}
     reconciliations: dict[str, dict[str, Any]] = {}
 
     for ek, ev in events.items():
-        syn = synthesize_event_prediction(ev, doms, transit=transit)
+        syn = synthesize_event_prediction(ev, doms, transit=resolved_transit)
         claims = [
             {
                 "source_id": "BPHS",

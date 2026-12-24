@@ -1,4 +1,11 @@
-"""Divisional chart confirmation facts for D9, D10, D24, D7, and D30 (Release 2.3)."""
+"""Divisional chart confirmation facts for D9, D10, D24, D7, and D30 (V12 / V21 audited).
+
+NOTE ON PROVENANCE:
+- Whole-sign divisional placements (`_varga_house`) follow BPHS Ch. 6 definitions.
+- Quantitative score cutoffs (58.0 / 60.0 / 62.0) are ENGINEERING_CONVENTION heuristics on
+  effective planet scores (not literal BPHS verse thresholds).
+- Missing planet scores return None (never silently defaulted to 55.0 or 50.0).
+"""
 
 from __future__ import annotations
 
@@ -24,12 +31,28 @@ def _varga_lord_strong(
     pmap: dict[str, dict[str, Any]],
     eff_scores: dict[str, float],
     div: int,
-) -> bool:
+) -> bool | None:
     vl = varga_sign(asc_lon, div)
     h_sign = (vl + house_num - 2) % 12 + 1
     lord = SIGN_LORD[h_sign - 1]
+    if lord not in pmap or lord not in eff_scores or eff_scores[lord] is None:
+        return None
     lh = _varga_house(float(pmap[lord]["longitude"]), asc_lon, div)
-    return lh in _GOOD_HOUSES and eff_scores.get(lord, 55.0) >= 58.0
+    return lh in _GOOD_HOUSES and float(eff_scores[lord]) >= 58.0
+
+
+def _score_gte(eff_scores: dict[str, float], pid: str, threshold: float) -> bool | None:
+    if pid not in eff_scores or eff_scores[pid] is None:
+        return None
+    return float(eff_scores[pid]) >= threshold
+
+
+def _all_or_none(a: bool | None, b: bool | None) -> bool | None:
+    if a is False or b is False:
+        return False
+    if a is True and b is True:
+        return True
+    return None
 
 
 def extract_varga_facts(
@@ -49,25 +72,34 @@ def extract_varga_facts(
     d1_5l = SIGN_LORD[(asc_sign + 3) % 12]
 
     # D9: Navamsha (Relationships & Dharma)
-    d9_h7_ok = _varga_house(
-        float(pmap[d1_7l]["longitude"]), asc_lon, 9
-    ) in _GOOD_HOUSES and _varga_lord_strong(7, asc_lon, pmap, eff_scores, 9)
-    yoga_pids = {pid for y in yogas for pid in y.get("planets", []) if pid in pmap}
-    d9_yoga_ok = any(
-        _varga_house(float(pmap[pid]["longitude"]), asc_lon, 9) in _GOOD_HOUSES
-        and eff_scores.get(pid, 50.0) >= 62.0
+    d9_h7_lord_in_good = _varga_house(float(pmap[d1_7l]["longitude"]), asc_lon, 9) in _GOOD_HOUSES
+    d9_h7_ok = _all_or_none(d9_h7_lord_in_good, _varga_lord_strong(7, asc_lon, pmap, eff_scores, 9))
+
+    yoga_pids = [y_pid for y in yogas for y_pid in y.get("planets", []) if y_pid in pmap]
+    yoga_known = [
+        _all_or_none(
+            _varga_house(float(pmap[pid]["longitude"]), asc_lon, 9) in _GOOD_HOUSES,
+            _score_gte(eff_scores, pid, 62.0),
+        )
         for pid in yoga_pids
+    ]
+    d9_yoga_ok: bool | None = (
+        True if any(v is True for v in yoga_known) else (None if any(v is None for v in yoga_known) else False)
     )
-    d9_vargottama_ben = any(
-        bool(p["vargottama"])
-        and p["id"] in NATURAL_BENEFICS
-        and eff_scores.get(p["id"], 50.0) >= 58.0
+
+    ben_known = [
+        _score_gte(eff_scores, p["id"], 58.0)
         for p in planets
+        if bool(p["vargottama"]) and p["id"] in NATURAL_BENEFICS
+    ]
+    d9_vargottama_ben: bool | None = (
+        True if any(v is True for v in ben_known) else (None if any(v is None for v in ben_known) else False)
     )
+
     spouse_karaka = "VE" if gender == "M" else ("JU" if gender == "F" else "VE")
-    d9_karaka_ok = (
-        _varga_house(float(pmap[spouse_karaka]["longitude"]), asc_lon, 9) in _GOOD_HOUSES
-        and eff_scores.get(spouse_karaka, 50.0) >= 58.0
+    d9_karaka_ok = _all_or_none(
+        _varga_house(float(pmap[spouse_karaka]["longitude"]), asc_lon, 9) in _GOOD_HOUSES,
+        _score_gte(eff_scores, spouse_karaka, 58.0),
     )
 
     # D10: Dashamsha (Career & Authority)
@@ -75,7 +107,10 @@ def extract_varga_facts(
     d10_lagna_ok = _varga_lord_strong(1, asc_lon, pmap, eff_scores, 10)
     amk_d10_h = _varga_house(float(pmap[amk_pid]["longitude"]), asc_lon, 10)
     d10_amk_ok = amk_d10_h in (1, 5, 9, 10, 11)
-    d10_concordance = d10_10l_ok and d10_lagna_ok and eff_scores.get(d1_10l, 50.0) >= 60.0
+    d10_concordance = _all_or_none(
+        _all_or_none(d10_10l_ok, d10_lagna_ok),
+        _score_gte(eff_scores, d1_10l, 60.0),
+    )
 
     # D24: Chaturvimshamsha (Learning & Education)
     d24_lagna_ok = _varga_lord_strong(1, asc_lon, pmap, eff_scores, 24)
@@ -91,7 +126,7 @@ def extract_varga_facts(
 
     # D7: Saptamsha (Family & Nurturing — strictly non-fertility)
     d7_h5_ok = _varga_house(float(pmap[d1_5l]["longitude"]), asc_lon, 7) in _GOOD_HOUSES
-    d7_bal_ok = _varga_lord_strong(1, asc_lon, pmap, eff_scores, 7) and d7_h5_ok
+    d7_bal_ok = _all_or_none(_varga_lord_strong(1, asc_lon, pmap, eff_scores, 7), d7_h5_ok)
 
     # D30: Trishamsa (Resilience & Challenges — strictly non-medical)
     d30_lagna_ok = _varga_lord_strong(1, asc_lon, pmap, eff_scores, 30)
@@ -100,7 +135,7 @@ def extract_varga_facts(
         8,
         12,
     ) or _varga_house(float(pmap["MA"]["longitude"]), asc_lon, 30) in (6, 8, 12)
-    d30_mixed = d30_diff and eff_scores.get(SIGN_LORD[asc_sign - 1], 50.0) >= 60.0
+    d30_mixed = _all_or_none(d30_diff, _score_gte(eff_scores, SIGN_LORD[asc_sign - 1], 60.0))
 
     # Supplementary context only. Apply the existing lord-strength heuristic
     # to the mapped house, without inferring an event or changing a score.
