@@ -21,6 +21,11 @@ from parashar.knowledge.bphs_condition_map import (
     classify_bphs_rule,
     evaluate_bphs_wave_trace,
 )
+from parashar.knowledge.bphs_dasha_loader import (
+    get_ad_pd_passage,
+    get_mahadasha_passage,
+    get_md_ad_passage,
+)
 from parashar.knowledge.dasha_phala import dasha_lagna_scenario
 from parashar.knowledge.corpus import evaluate_knowledge_bank
 
@@ -268,6 +273,11 @@ def build_predictive_matrix(
     return {
         "active_period": {"md": md, "ad": ad, "pd": pd},
         "scenario": dasha_lagna_scenario(md, ad, pd, int(k.lagna["sign"])),
+        "source_passages": {
+            "md": get_mahadasha_passage(md),
+            "md_ad": get_md_ad_passage(md, ad),
+            "ad_pd": get_ad_pd_passage(ad, pd),
+        },
         "summary": {
             "total_evaluated": len(rows),
             "matched": len(matched),
