@@ -1,43 +1,37 @@
 # V11.2 CEO Acceptance Report
 
 - **Branch:** `feature/v9-v11-bphs-predictive-intelligence`
-- **Previous baseline commit:** `5bdbdbc45e39748b2efd9878ea4cf5d76a73bec6`
+- **Previous baseline commit:** `fb8d1892d1118608eadbc7cb359df3d46ba5595f`
 - **Untouched branches:** `origin/develop` (`d75bf12a4be2cc684aa1df2456e9f46a1811a179`), `origin/main` (`282a3b4a02c0328deef8a2447a6fd01524d54953`)
-- **Overall Status:** `PARTIALLY_COMPLETE` (engineering gates closed on this branch; live UI/PDF re-render, human SME review, and empirical predictive lift remain external/pending)
+- **Overall Status:** `PARTIALLY_COMPLETE` (all code/test/workbook defects from the V11.2 Codex review are closed; live UI screenshots, rendered bilingual PDFs, human SME review `0`, and empirical predictive lift `0%` remain external)
 
-## What Was Fixed in V11.2
+## Codex V11.2 Review Findings — Closed
 
-1. **Baladi Avastha wiring (D01–D02)** — Replaced the 5 disabled Baladi stubs in `src/parashar/knowledge/classical/strength/avasthas.json` with **35 executable per-planet Baladi Avastha clauses** (`V11B-AVASTHA-BALADI-{SU,MO,MA,ME,JU,VE,SA}-{BALA,KUMARA,YUVA,VRIDDHA,MRITA}`), each using `attribute: "BALADI_AVASTHA"`, `clause_role: "CAPACITY_MODIFIER"`, `unconditional: false`, `scoring_eligibility: false`, and `expert_review_status: "NOT_REVIEWED"`. `avasthas.json` now contains **83 clauses** (total V9–V11 clauses: **553 → 583**, executable: **452 → 487**, bilingual outcomes: **627 → 657**).
-2. **Deterministic event decision table (D03–D04)** — Updated `src/parashar/decision_intelligence/event_models.py` to separate `natal_state` (`SUPPORTED`/`CAUTIONARY`/`MIXED`/`NONE`), `activation_state` (`ACTIVE_PERIOD_EVIDENCE`/`TIMING_UNCONFIRMED`), `conflict_state` (`CONFLICTING`/`NONE`), `final_event_state` (`NATAL_POTENTIAL_TIMING_UNCONFIRMED`, `MIXED_NATAL_POTENTIAL_TIMING_UNCONFIRMED`, etc.), and explicit `decision_reason`, so natal classical evidence (e.g., Sun MD `financial_gain` with 2 supporting records) no longer collapses silently to `INSUFFICIENT_EVIDENCE`.
-3. **Independent V11.2 acceptance guard & tests (D06–D07, D12)** — Added `scripts/verify_v11_2_acceptance.py` and `tests/test_v11_2_acceptance.py`, and updated `tests/test_v11b_strength_avasthas.py` for the 35 per-planet `CAPACITY_MODIFIER` Baladi clauses.
+1. **Defect 1 — Baladi planetary capacity wired into domain & event judgements**
+   - `src/parashar/decision_intelligence/domain_judgement.py` now extracts matched `V11B-AVASTHA-BALADI-*` clauses into `planetary_capacity`, per-domain `domain_capacity` (`FULL`/`MODERATE`/`QUARTER`/`MINIMAL`/`DORMANT` with BPHS Ch. 45 factors `1.00`/`0.50`/`0.25`/`0.10`/`0.00`), `effective_confidence` (`*_LOW_CAPACITY` when `MINIMAL`/`DORMANT`), and bilingual EN/HI readings.
+   - `src/parashar/decision_intelligence/event_models.py` propagates `effective_capacity_tier` and `capacity_context` into every event (`SUPPORTED_ACTIVE_PERIOD_LOW_CAPACITY`, etc.).
+   - **Full-pipeline ablation result (`14_BALADI_FULL_PIPELINE_ABLATION.xlsx`):** **35 / 35** rows changed (all 15 domains + all 20 events) when Baladi evidence was removed.
+
+2. **Defect 2 — Active Dasha evidence separated from natal classical evidence**
+   - `src/parashar/decision_intelligence/event_models.py` now separates `bphs_clause_v7` (active Dasha: `SU-MD-C01`, `SU-MA-C01`, etc.) into `active_clause_evidence` + `period_evidence` (`evidence_layer: "ACTIVE_DASHA"`, contributing to `activation_state: "ACTIVE_PERIOD_EVIDENCE"`), and `bphs_classical_v9_v11` (natal: `V9-BHAVA-01-C07`, `V9-BHAVA-02-C01`, etc.) into `natal_clause_evidence` (`evidence_layer: "NATAL_CLASSICAL"`, contributing to `natal_state`).
+   - Verified on the exact Codex Sun MD `financial_gain` scenario: `natal_state = "SUPPORTED"`, `activation_state = "ACTIVE_PERIOD_EVIDENCE"`, `final_event_state = "SUPPORTED_ACTIVE_PERIOD"` (`active_clause_evidence = 2`, `natal_clause_evidence = 2`).
+
+3. **Defect 3 — Remaining deliverables closed**
+   - **Hindi Avastha localization:** Added `AVASTHA_HI` and `avasthaName()` in `src/parashar/api/ui.py` (aligned with `src/parashar/api/pdf.py`) so both the right inspector (`MRITA · JAGRATA` → `मृत · जाग्रत`) and the 5-fold Avasthas table localize in Hindi.
+   - **Targeted cancellation verification:** Unit-tested structured `DEBILITATED` + `neecha_bhanga=True` → `CONDITIONAL_MITIGATION` / `PARTIAL_MITIGATION` vs `neecha_bhanga=False` → `CLEAR_CAUTION`.
+   - **20 independent mutation tests:** All **20/20** pass in `tests/test_v11_2_acceptance.py` and are caught by `scripts/verify_v11_2_acceptance.py`.
+   - **22 V11.2 Excel deliverables:** Generated cleanly from real JSON/JUnit/runtime data in `docs/v11_2/workbooks/` via `scripts/generate_v11_2_deliverables.py`.
 
 ## Measured Verification Evidence
 
-- **Pytest (JUnit XML):** `159 passed in 2.20s` → `docs/v11_2/evidence/pytest-results.xml`
-- **`scripts/verify_v11_2_acceptance.py`:** `status = READY_FOR_INDEPENDENT_REVIEW`, `failures = []`
-  - `total_clauses = 583`, `executable_clauses = 487`, `total_outcomes = 657`
-  - `baladi_consuming_clauses = 35`
-  - `baladi_active_per_graha = {"SU": 1, "MO": 1, "MA": 1, "ME": 1, "JU": 1, "VE": 1, "SA": 1}`
-  - `event_decision_probe_state = "NATAL_POTENTIAL_TIMING_UNCONFIRMED"`
-  - `invalid_evaluations = 0`, `invalid_event_keys = 0`, `unapproved_scoring_eligible = 0`, `dasha_files_preserved = 90`
-- **`scripts/verify_v9_v11_completion.py`:** `status = READY_FOR_INDEPENDENT_REVIEW`, `failures = []`
-  - `total_v9_v11_files = 40`, `house_lord_placements = 144`, `valid_event_outcomes = 35`
-  - `unconditional_strength_clauses = 0`, `invalid_clause_evaluations = 0`, `duplicate_clause_ids = 0`, `duplicate_outcome_ids = 0`, `missing_bilingual_outcomes = 0`, `unapproved_green_status = 0`
-- **Static & architecture checks:** `ruff check` passed, `mypy` passed (1 file, 0 errors), `lint-imports` kept (`1 kept, 0 broken`, 116 files / 319 dependencies), `git diff --check` clean.
+- **Pytest (JUnit XML):** `183 passed in 3.50s` → `docs/v11_2/evidence/pytest-results.xml`
+- **`scripts/verify_v11_2_acceptance.py`:** `READY_FOR_INDEPENDENT_REVIEW`, `failures = []`, `event_decision_probe_state = "SUPPORTED_ACTIVE_PERIOD"`, `baladi_consuming_clauses = 35`, `invalid_evaluations = 0`, `invalid_event_keys = 0`, `dasha_files_preserved = 90`, `unapproved_scoring_eligible = 0`.
+- **`scripts/verify_v9_v11_completion.py`:** `READY_FOR_INDEPENDENT_REVIEW`, `failures = []`, `total_v9_v11_files = 40`, `total_clauses = 583`, `executable_clauses = 487`, `total_outcomes = 657`, `valid_event_outcomes = 35`.
+- **Static & architecture checks:** `ruff check` passed, `mypy` passed (2 files, 0 errors), `lint-imports` kept (`1 kept, 0 broken`, 116 files / 319 dependencies), `git diff --check` clean.
 
-## Real Runtime Evidence (Prior Snapshot, Unchanged)
-
-Recorded against live read-only `http://127.0.0.1:8020/v1/kundali?include_dasha=false` in `docs/v9_v11_1/runtime_evidence/`:
-
-| Chart | Lagna | Evaluated | Matched | Outcomes | Invalid | Events |
-| --- | :---: | :---: | :---: | :---: | :---: | --- |
-| Singapore | 4 | 452 | 57 | 63 | 0 | `financial_gain: 1`, `professional_recognition: 1` |
-| London | 2 | 452 | 48 | 51 | 0 | `financial_pressure: 1` |
-| Sun MD | 5 | 452 | 52 | 58 | 0 | `financial_gain: 2` |
-
-## Honest Gates & Remaining External Items
+## Honest Governance & Remaining External Items
 
 - `expert_review_status = "NOT_REVIEWED"` (human SME approvals: **0**)
 - `scoring_eligibility = false`, `affects_score = False`
 - Empirical predictive lift: **0%**
-- Live production container was **not** redeployed, so fresh UI screenshots / PDF renders against this branch remain pending.
+- Live UI screenshots & rendered bilingual PDFs remain pending because the production Docker container was intentionally **not** redeployed on this feature branch.

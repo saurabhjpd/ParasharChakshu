@@ -1389,6 +1389,24 @@ function rashiName(n) { return RASHI_NAMES[LANG][Number(n)] || String(n ?? ""); 
 function nakName(idx, fallback) { return LANG === "hi" ? (NAK_NAMES_HI[Number(idx)] || fallback || "") : (fallback || ""); }
 function planetName(pid) { return PLANET_NAMES[LANG][pid] || pid; }
 function dignityName(d) { return d ? (DIGNITY_NAMES[LANG][d] || String(d)) : "—"; }
+const AVASTHA_HI = {
+  BALA: "बाल", KUMARA: "कुमार", YUVA: "युवा", VRIDDHA: "वृद्ध", MRITA: "मृत",
+  JAGRATA: "जाग्रत", SWAPNA: "स्वप्न", SUSHUPTI: "सुषुप्ति",
+  DEEPTA: "दीप्त", SWASTHA: "स्वस्थ", MUDITA: "मुदित", PRAMUDITA: "प्रमुदित",
+  SHANTA: "शान्त", SHAKTA: "शक्त", VIKALA: "विकल", KHALA: "खल", KOPA: "कोप",
+  KOPITA: "कोपित", BHITA: "भीत", DINA: "दीन", DUKHA: "दुःख", DUKHITA: "दुःखित",
+  SAMA: "सम", ADHI: "अधि", LAJJITA: "लज्जित", GARVITA: "गर्वित",
+  KSHUDHITA: "क्षुधित", TRISHITA: "तृषित", KSHOBHITA: "क्षोभित",
+  SHAYANA: "शयन", UPAVESANA: "उपवेशन", UPAVESHANA: "उपवेशन",
+  NETRAPANI: "नेत्रपाणि", PRAKASHANA: "प्रकाशन", GAMANA: "गमन",
+  AGAMANA: "आगमन", SABHA: "सभा", AGAMA: "आगम", BHOJANA: "भोजन",
+  NRITYALIPSA: "नृत्यलिप्सा", KAUTUKA: "कौतुक", NIDRA: "निद्रा",
+};
+function avasthaName(v) {
+  const s = String(v || "").trim();
+  if (!s) return "";
+  return LANG === "hi" ? (AVASTHA_HI[s.toUpperCase()] || s) : s;
+}
 function roleName(r) { return r ? (ROLE_NAMES[LANG][r] || String(r)) : ""; }
 function relationName(r) { return r ? (RELATION_NAMES[LANG][r] || String(r)) : ""; }
 function fnNature(fnObj) {
@@ -2254,7 +2272,7 @@ function renderInspector() {
     const av = ANALYSIS?.avasthas?.[p.id];
     const fnObj = ANALYSIS?.functional_nature?.[p.id];
     const fnText = fnNature(fnObj);
-    const avText = av ? [av.baladi, av.jagradadi, av.deeptadi].filter(Boolean).join(" · ") : "";
+    const avText = av ? [av.baladi, av.jagradadi, av.deeptadi].filter(Boolean).map(v => avasthaName(v)).join(" · ") : "";
     const dispId = RASHI_LORDS[p.sign];
     const dispName = PLANET_NAMES[LANG][dispId] || dispId;
     bodyEl.innerHTML = `
@@ -2602,7 +2620,7 @@ function renderAnalysis() {
     const ex = MASTER.jaimini?.extended_special_lagnas || {};
     const avMap = MASTER.avasthas || {};
     const avRows = Object.entries(avMap).map(([pid, av]) =>
-      `<tr><td><b>${esc(PLANET_NAMES[LANG][pid] || pid)}</b></td><td>${esc(av.baladi)}</td><td>${esc(av.jagradadi)}</td><td>${esc(av.deeptadi)}</td><td>${esc(av.lajjitadi || "-")}</td><td>${esc(av.shayanadi || "-")}</td></tr>`
+      `<tr><td><b>${esc(PLANET_NAMES[LANG][pid] || pid)}</b></td><td>${esc(avasthaName(av.baladi))}</td><td>${esc(avasthaName(av.jagradadi))}</td><td>${esc(avasthaName(av.deeptadi))}</td><td>${esc(avasthaName(av.lajjitadi) || "-")}</td><td>${esc(avasthaName(av.shayanadi) || "-")}</td></tr>`
     ).join("");
     const up17 = MASTER.upagrahas_17 || {};
     const upHtml = Object.entries(up17).map(([n, v]) => `<span class="badge">${esc(n)}: ${esc(RASHI_NAMES[LANG][v.sign] || v.sign)}</span>`).join(" ");

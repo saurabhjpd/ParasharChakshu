@@ -203,6 +203,43 @@ _REMEDIES_BY_GRAHA: dict[str, dict[str, tuple[str, str]]] = {
 }
 
 
+_BALADI_CAPACITY: dict[str, tuple[float, str, str, str]] = {
+    # Classical BPHS Ch. 45 Baladi Avastha capacity (factor, tier, en, hi)
+    "BALA": (0.25, "QUARTER", "Bala (quarter capacity)", "बाल (चतुर्थांश फल)"),
+    "KUMARA": (0.50, "MODERATE", "Kumara (half capacity)", "कुमार (अर्ध फल)"),
+    "YUVA": (1.00, "FULL", "Yuva (full capacity)", "युवा (पूर्ण फल)"),
+    "VRIDDHA": (0.10, "MINIMAL", "Vriddha (minimal capacity)", "वृद्ध (अल्प फल)"),
+    "MRITA": (0.00, "DORMANT", "Mrita (negligible capacity)", "मृत (नगण्य फल)"),
+}
+
+
+def _extract_baladi_capacity(matched_rows: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Extract per-planet Baladi Avastha capacity from matched V11B-AVASTHA-BALADI-* rows."""
+    cap: dict[str, dict[str, Any]] = {}
+    for r in matched_rows:
+        cid = str(r.get("clause_id") or "")
+        if not cid.startswith("V11B-AVASTHA-BALADI-"):
+            continue
+        parts = cid.split("-")
+        # Expected: V11B-AVASTHA-BALADI-{PLANET}-{STATE}
+        if len(parts) < 5:
+            continue
+        pid, state = parts[3], parts[4]
+        if state not in _BALADI_CAPACITY or pid in cap:
+            continue
+        factor, tier, en_lbl, hi_lbl = _BALADI_CAPACITY[state]
+        cap[pid] = {
+            "planet": pid,
+            "state": state,
+            "capacity_factor": factor,
+            "capacity_tier": tier,
+            "clause_id": cid,
+            "label": {"en": en_lbl, "hi": hi_lbl},
+            "affects_score": False,
+        }
+    return cap
+
+
 def evaluate_15_domains(
     k: Kundali,
     pred: dict[str, Any],
@@ -214,6 +251,7 @@ def evaluate_15_domains(
     md, ad, pd = mat["active_period"]["md"], mat["active_period"]["ad"], mat["active_period"]["pd"]
     planets = judgement_planets(k, pred)
     matched_rows = [r for r in mat["rows"] if r["status"] == "MATCH"]
+    planetary_capacity = _extract_baladi_capacity(matched_rows)
     directions = {
         r["direction"]
         for r in matched_rows
@@ -381,6 +419,52 @@ def evaluate_15_domains(
             for r in (sup_rows + cau_rows)
         ]
 
+        # Compute domain-level Baladi planetary capacity from matched capacity modifiers
+        relevant_pids = list(dict.fromkeys([p for p in lord_ids + list(karakas) if p in planetary_capacity]))
+        if relevant_pids:
+            baladi_states = {p: planetary_capacity[p]["state"] for p in relevant_pids}
+            baladi_cids = [planetary_capacity[p]["clause_id"] for p in relevant_pids]
+            avg_factor = sum(planetary_capacity[p]["capacity_factor"] for p in relevant_pids) / len(relevant_pids)
+            if avg_factor >= 0.75:
+                cap_tier = "FULL"
+            elif avg_factor >= 0.45:
+                cap_tier = "MODERATE"
+            elif avg_factor >= 0.20:
+                cap_tier = "QUARTER"
+            elif avg_factor > 0.0:
+                cap_tier = "MINIMAL"
+            else:
+                cap_tier = "DORMANT"
+            cap_summary_en = ", ".join(f"{p}={planetary_capacity[p]['label']['en']}" for p in relevant_pids)
+            cap_summary_hi = ", ".join(f"{p}={planetary_capacity[p]['label']['hi']}" for p in relevant_pids)
+            effective_conf = (
+                f"{conf}_LOW_CAPACITY"
+                if (cap_tier in ("MINIMAL", "DORMANT") and conf in ("SUPPORTIVE_EVIDENCE", "CAUTIONARY_EVIDENCE", "MIXED_EVIDENCE"))
+                else conf
+            )
+            en = f"{en} Baladi capacity ({cap_tier}): {cap_summary_en}."
+            hi = f"{hi} बलादि क्षमता ({cap_tier}): {cap_summary_hi}।"
+            domain_capacity = {
+                "capacity_tier": cap_tier,
+                "active_capacity_factor": round(avg_factor, 3),
+                "relevant_planets": relevant_pids,
+                "baladi_states": baladi_states,
+                "baladi_clause_ids": baladi_cids,
+                "note": {"en": cap_summary_en, "hi": cap_summary_hi},
+                "affects_score": False,
+            }
+        else:
+            effective_conf = conf
+            domain_capacity = {
+                "capacity_tier": "UNAVAILABLE",
+                "active_capacity_factor": None,
+                "relevant_planets": [],
+                "baladi_states": {},
+                "baladi_clause_ids": [],
+                "note": {"en": "No Baladi Avastha modifiers evaluated.", "hi": "बलादि अवस्था संकेतक उपलब्ध नहीं।"},
+                "affects_score": False,
+            }
+
         domains[key] = {
             "domain": key,
             "label": {"en": label_en, "hi": label_hi},
@@ -389,6 +473,8 @@ def evaluate_15_domains(
             "karakas": list(karakas),
             "varga": varga,
             "confidence": conf,
+            "effective_confidence": effective_conf,
+            "domain_capacity": domain_capacity,
             "conflict_type": conflict_type,
             "supporting_evidence": sup,
             "opposing_evidence": cau,
@@ -407,6 +493,7 @@ def evaluate_15_domains(
         "active_period": {"md": md, "ad": ad, "pd": pd},
         "dasha_balance": balance,
         "dasha_lords": dasha_lords,
+        "planetary_capacity": planetary_capacity,
         "domain_count": len(domains),
         "domains": domains,
     }

@@ -130,7 +130,7 @@ def audit_v11_2(classical_root: Path = CLASSICAL) -> tuple[dict[str, Any], int]:
         failures.append(f"unapproved_green={fake_green}")
 
     # Verify real event decision table handles V9-V11 natal SUPPORT evidence
-    probe = evaluate_20_events(
+    probe_natal = evaluate_20_events(
         {"domains": {}, "active_period": {}},
         matrix={
             "rows": [
@@ -149,8 +149,69 @@ def audit_v11_2(classical_root: Path = CLASSICAL) -> tuple[dict[str, Any], int]:
             ]
         },
     )["events"]["financial_gain"]
-    if probe.get("state") != "NATAL_POTENTIAL" or probe.get("activation_state") != "TIMING_UNCONFIRMED":
-        failures.append(f"event_decision_table_broken:{probe.get('state')}/{probe.get('activation_state')}")
+    if probe_natal.get("state") != "NATAL_POTENTIAL" or probe_natal.get("activation_state") != "TIMING_UNCONFIRMED":
+        failures.append(f"event_decision_table_broken:{probe_natal.get('state')}/{probe_natal.get('activation_state')}")
+
+    # Verify active Dasha (bphs_clause_v7) is NOT misclassified as natal evidence
+    probe_active = evaluate_20_events(
+        {"domains": {}, "active_period": {"md": "SU", "ad": "MA", "pd": "SU"}},
+        matrix={
+            "rows": [
+                {
+                    "rule_id": "SU-MD-C01-O1",
+                    "outcome_id": "SU-MD-C01-O1",
+                    "clause_id": "SU-MD-C01",
+                    "parent_passage": "BPHS-047-SU",
+                    "group": "bphs_clause_v7",
+                    "source_type": "BPHS_CH47_V7",
+                    "status": "MATCH",
+                    "direction": "SUPPORT",
+                    "domains": ["finance"],
+                    "event_keys": ["financial_gain"],
+                    "applicable_period": {"md": "SU", "ad": None, "pd": None},
+                },
+                {
+                    "rule_id": "SU-MA-C01-O1",
+                    "outcome_id": "SU-MA-C01-O1",
+                    "clause_id": "SU-MA-C01",
+                    "parent_passage": "BPHS-052-SU-MA",
+                    "group": "bphs_clause_v7",
+                    "source_type": "BPHS_CH52_V20",
+                    "status": "MATCH",
+                    "direction": "SUPPORT",
+                    "domains": ["finance"],
+                    "event_keys": ["financial_gain"],
+                    "applicable_period": {"md": "SU", "ad": "MA", "pd": None},
+                },
+                {
+                    "rule_id": "V9-BHAVA-01-C07-O1",
+                    "outcome_id": "V9-BHAVA-01-C07-O1",
+                    "clause_id": "V9-BHAVA-01-C07",
+                    "parent_passage": "BPHS-012",
+                    "group": "bphs_classical_v9_v11",
+                    "source_type": "BPHS_CH12_V7",
+                    "status": "MATCH",
+                    "direction": "SUPPORT",
+                    "domains": ["finance"],
+                    "event_keys": ["financial_gain"],
+                    "applicable_period": {"md": None, "ad": None, "pd": None},
+                },
+            ]
+        },
+    )["events"]["financial_gain"]
+    if (
+        probe_active.get("activation_state") != "ACTIVE_PERIOD_EVIDENCE"
+        or probe_active.get("natal_state") != "SUPPORTED"
+        or probe_active.get("final_event_state") != "SUPPORTED_ACTIVE_PERIOD"
+        or len(probe_active.get("active_clause_evidence") or ()) != 2
+        or len(probe_active.get("natal_clause_evidence") or ()) != 1
+    ):
+        failures.append(
+            f"dasha_classification_broken:{probe_active.get('natal_state')}/"
+            f"{probe_active.get('activation_state')}/{probe_active.get('final_event_state')}"
+        )
+
+    probe = probe_active
 
     dasha_files = sum(
         len(list((classical_root / d).glob("*.json")))
