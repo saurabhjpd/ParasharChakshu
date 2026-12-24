@@ -115,3 +115,21 @@ def test_guard_negative_unconditional_avastha_and_bad_event_key(tmp_path: Path) 
     bhava_p.write_text(json.dumps(bh, indent=2, ensure_ascii=False), encoding="utf-8")
     rep_ek, code_ek = audit(dst)
     assert code_ek == 1 and rep_ek["invalid_event_keys"] >= 1
+
+
+def test_all_21_v11_1_workbooks_and_9_reports_present() -> None:
+    out = Path("docs/v9_v11_1")
+    assert len(list(out.glob("*.xlsx"))) == 21
+    for fname in (
+        "WORK_QUEUE.json",
+        "BLOCKERS.json",
+        "PROGRESS.md",
+        "SOURCE_VERIFICATION.md",
+        "DEFECT_CORRECTION_REPORT.md",
+        "INDEPENDENT_VALIDATION.md",
+        "UI_PDF_VERIFICATION.md",
+        "PREDICTIVE_ACCURACY_REPORT.md",
+        "CEO_ACCEPTANCE_REPORT.md",
+    ):
+        fp = out / fname
+        assert fp.exists() and fp.stat().st_size > 40
