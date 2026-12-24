@@ -311,7 +311,7 @@ def analyze_uncertainty(
     }
 
 
-_DIVISIONS = (7, 9, 10, 24, 30, 60)
+_DIVISIONS = (1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60)
 STABILITY_KEYS = ("lagna", "bhava_chalit", *(f"d{d}" for d in _DIVISIONS))
 
 

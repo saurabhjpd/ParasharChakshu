@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 from parashar.astrocore.kundali import Kundali
+from parashar.astrocore.varga_concordance import evaluate_varga_concordance
 from parashar.contracts.panchang import SIGN_LORD
 from parashar.decision_intelligence.dasha_phala import (
     active_lord_profiles,
@@ -252,6 +253,11 @@ def evaluate_15_domains(
     planets = judgement_planets(k, pred)
     matched_rows = [r for r in mat["rows"] if r["status"] == "MATCH"]
     planetary_capacity = _extract_baladi_capacity(matched_rows)
+    varga_concordance = evaluate_varga_concordance(
+        pred.get("normalized_facts") or {},
+        pred.get("varga_stability"),
+        include_all_16=True,
+    )
     directions = {
         r["direction"]
         for r in matched_rows
@@ -472,6 +478,16 @@ def evaluate_15_domains(
             "house_lords": lord_ids,
             "karakas": list(karakas),
             "varga": varga,
+            "varga_confirmation": varga_concordance.get(
+                varga,
+                {
+                    "varga": varga,
+                    "status": "UNAVAILABLE",
+                    "confidence": None,
+                    "stability_known": False,
+                    "reason": f"No concordance entry for {varga}.",
+                },
+            ),
             "confidence": conf,
             "effective_confidence": effective_conf,
             "domain_capacity": domain_capacity,
@@ -494,6 +510,7 @@ def evaluate_15_domains(
         "dasha_balance": balance,
         "dasha_lords": dasha_lords,
         "planetary_capacity": planetary_capacity,
+        "varga_concordance": varga_concordance,
         "domain_count": len(domains),
         "domains": domains,
     }

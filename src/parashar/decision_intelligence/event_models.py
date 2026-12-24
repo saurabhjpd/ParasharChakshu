@@ -120,6 +120,7 @@ def evaluate_20_events(
 ) -> dict[str, Any]:
     """Separate active Dasha evidence, natal classical evidence, and Baladi capacity context."""
     doms = domain_judgements.get("domains") or {}
+    varga_conc = domain_judgements.get("varga_concordance") or {}
     period = domain_judgements.get("active_period") or {}
     matrix_rows = (matrix or {}).get("rows") or ()
     active_dasha_matched = [
@@ -356,6 +357,16 @@ def evaluate_20_events(
             "label": {"en": en_label, "hi": hi_label},
             "source_domains": list(src_domains),
             "varga": varga,
+            "varga_confirmation": varga_conc.get(
+                varga,
+                {
+                    "varga": varga,
+                    "status": "UNAVAILABLE",
+                    "confidence": None,
+                    "stability_known": False,
+                    "reason": f"No varga concordance entry supplied for {varga}.",
+                },
+            ),
             "active_period": period,
             "state": state,
             "natal_state": natal_state,

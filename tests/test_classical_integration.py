@@ -135,7 +135,7 @@ def test_all_json_files_rebuild_and_stay_inside_source_ranges():
         "relationships",
     }
     actual_dirs = {p.name for p in classical_root.iterdir() if p.is_dir()}
-    assert actual_dirs == dasha_dirs | v9_v11_dirs
+    assert actual_dirs == dasha_dirs | v9_v11_dirs | {"vargas"}
     actual_dasha = {p for d in dasha_dirs for p in (classical_root / d).glob("*.json")}
     assert expected == actual_dasha
 
