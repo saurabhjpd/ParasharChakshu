@@ -2354,7 +2354,7 @@ function renderPredictiveMatrixRows() {
   const st = filterEl ? filterEl.value : "MATCH";
   const rows = (LAST_MATRIX.rows || []).filter(r => st === "ALL" || r.status === st).slice(0, 120);
   tbody.innerHTML = rows.map(r =>
-    `<tr><td><code>${esc(r.rule_id)}</code></td><td>${esc(r.group)}</td><td>${esc(r.status)}</td><td>${esc(r.direction)}</td><td>${esc((r.domains || []).join(", "))}</td><td>${esc((r[LANG] || r.en || "").slice(0, 180))}</td></tr>`
+    `<tr><td><code>${esc(r.rule_id)}</code></td><td>${esc(r.group)}</td><td>${esc(r.status)}</td><td>${esc(r.direction)}</td><td>${esc((r.domains || []).join(", "))}</td><td>${esc(String(r[LANG] || r.en || "").slice(0, 180))}</td></tr>`
   ).join("") || `<tr><td colspan="6" class="muted">${T("No matching rows for selected filter.","चयनित फ़िल्टर के लिए कोई पंक्ति नहीं।")}</td></tr>`;
 }
 
@@ -2413,12 +2413,12 @@ async function loadPredictiveMatrixPanel() {
       <details open style="margin-bottom:14px;">
         <summary style="cursor:pointer;font-weight:600;">${T("Predictive Intelligence Dashboard & 15-Domain Matrix","भविष्यवाणी बुद्धिमत्ता डैशबोर्ड एवं १५-विषय मैट्रिक्स")}</summary>
         <div class="grid-3" style="margin:10px 0;">
-          <div class="rule-card"><b>${T("Knowledge Audited","ज्ञान कोष")}</b><div>${fmtDigits(kb.total_rules || 8082)} ${T("rules","सूत्र")} · ${fmtDigits(ver.sme_approved_scoring_rules || 0)} SME-verified</div></div>
-          <div class="rule-card"><b>${T("Dasha Coverage","दशा कवरेज")}</b><div>${fmtDigits(dc.md_ad_with_conditions || 81)}/81 MD–AD · ${fmtDigits(dc.md_ad_pd_combinations || 729)} PD</div></div>
+          <div class="rule-card"><b>${T("Knowledge Audited","ज्ञान कोष")}</b><div>${fmtDigits(kb.total_rules ?? "—")} ${T("rules","सूत्र")} · ${fmtDigits(ver.sme_approved_scoring_rules || 0)} SME-verified</div></div>
+          <div class="rule-card"><b>${T("Dasha Coverage","दशा कवरेज")}</b><div>${fmtDigits(dc.md_ad_with_conditions ?? "—")}/81 MD–AD · ${fmtDigits(dc.md_ad_pd_combinations ?? "—")} PD</div></div>
           <div class="rule-card"><b>${T("Live Chart Matrix","सक्रिय कुंडली मैट्रिक्स")}</b><div>${fmtDigits(sum.matched || 0)} ${T("matched","मिलान")} / ${fmtDigits(sum.total_evaluated || 0)} · ${fmtDigits((sum.conflicting_domains || []).length)} ${T("conflicts","विरोधाभास")}</div></div>
         </div>
         <details style="margin:10px 0;">
-          <summary style="cursor:pointer;">${T("15-Domain Bilingual Judgement","१५ जीवन विषयों का सप्रमाण फलादेश")} (${fmtDigits(dj.domain_count || 15)})</summary>
+          <summary style="cursor:pointer;">${T("15-Domain Bilingual Judgement","१५ जीवन विषयों का सप्रमाण फलादेश")} (${fmtDigits(dj.domain_count ?? "—")})</summary>
           <div style="margin-top:8px;">${domCards}</div>
         </details>
         ${evCards ? `<details style="margin:10px 0;"><summary style="cursor:pointer;">${T("20-Event Unified Timing Synthesis","२० प्रमुख घटनाओं का समन्वित फलादेश")} (${fmtDigits(Object.keys(payload.bilingual_cards || {}).length)})</summary><div style="margin-top:8px;">${evCards}</div></details>` : ""}
@@ -2437,8 +2437,9 @@ async function loadPredictiveMatrixPanel() {
         </div>
       </details>`;
     renderPredictiveMatrixRows();
-  } catch {
-    host.innerHTML = "";
+  } catch (err) {
+    console.error("Matrix display failed", err);
+    host.textContent = T("Matrix unavailable", "नियम तालिका उपलब्ध नहीं है");
   }
 }
 

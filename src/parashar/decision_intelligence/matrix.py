@@ -127,6 +127,7 @@ def build_predictive_matrix(
     pred: dict[str, Any],
     *,
     include_bphs_waves: bool = True,
+    disabled_natal_ids: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     """Build the complete Predictive Matching Matrix for the active chart & instant."""
     md, ad, pd = pred["dasha_convergence"]["vimshottari"]
@@ -215,7 +216,9 @@ def build_predictive_matrix(
             )
 
     # 1c. V9-V11 classical natal Bhava, House-Lord, Yoga, Cancellation, Aspect, Strength rules
-    v9_v11_eval = evaluate_v9_v11_natal(planets, lagna_sign=int(k.lagna["sign"]))
+    v9_v11_eval = evaluate_v9_v11_natal(
+        planets, lagna_sign=int(k.lagna["sign"]), disabled_clause_ids=disabled_natal_ids
+    )
     for cl in v9_v11_eval["clauses"]:
         outs = cl["activated_outcomes"] if cl["status"] == "MATCH" else cl["withheld_outcomes"]
         for o in outs:
@@ -245,6 +248,8 @@ def build_predictive_matrix(
 
     # 2. Classical declarative rules (evaluate_knowledge_bank)
     for st in evaluate_knowledge_bank(facts, include_synthesis=True):
+        reading = st.get("text") or ""
+        translations = reading if isinstance(reading, dict) else {"en": reading}
         rows.append(
             {
                 "rule_id": st["rule_id"],
@@ -256,8 +261,8 @@ def build_predictive_matrix(
                 "direction": st.get("direction") or "NEUTRAL",
                 "domains": [st.get("domain") or "general"],
                 "conditions": st.get("evidence_trace", {}).get("matched_facts", []),
-                "en": st.get("text", ""),
-                "hi": "",
+                "en": translations.get("en") or "",
+                "hi": translations.get("hi") or "",
             }
         )
 

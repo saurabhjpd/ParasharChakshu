@@ -33,7 +33,11 @@ def extract_transit_from_pred(pred: dict[str, Any]) -> dict[str, Any] | None:
     if not isinstance(ju, dict) and not isinstance(sa, dict):
         return None
     out: dict[str, Any] = {}
-    sav_by_house: dict[int, int] = {}
+    sav_by_house = {
+        int(h): int(points)
+        for h, points in ((pred.get("transit_gate") or {}).get("sav_by_house") or {}).items()
+        if points is not None
+    }
     if isinstance(ju, dict) and ju.get("house_from_lagna") is not None:
         jh = int(ju["house_from_lagna"])
         out["jupiter_house"] = jh
@@ -63,6 +67,10 @@ def run_unified_predictive_pipeline(
     baseline_rate: float | None = None,
 ) -> dict[str, Any]:
     """Run the complete V8–V20 predictive intelligence stack without mutating numerical scores."""
+    if matrix is None:
+        from parashar.decision_intelligence.matrix import build_predictive_matrix
+
+        matrix = build_predictive_matrix(k, pred)
     doms = evaluate_15_domains(k, pred, matrix=matrix)
     evs_out = evaluate_20_events(doms, matrix=matrix)
     events = evs_out["events"]
@@ -83,6 +91,13 @@ def run_unified_predictive_pipeline(
             }
             for c in (ev.get("clause_event_evidence") or ())
         ]
+        # Period-only JDF evidence is separate from BPHS clause evidence.
+        claims.extend(
+            {"source_id": "JDF_USER_TRANSCRIPTION", "rule_id": row["rule_id"],
+             "direction": row["direction"], "evidence_layer": "ACTIVE_DASHA"}
+            for row in ev.get("period_evidence", ())
+            if str(row.get("rule_id", "")).startswith("JDF-") and not row.get("clause_id")
+        )
         rec = reconcile_classical_claims(claims)
         card = compose_bilingual_prediction(syn)
         synthesized[ek] = syn

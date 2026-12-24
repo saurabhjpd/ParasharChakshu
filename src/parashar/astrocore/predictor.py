@@ -436,6 +436,10 @@ def predict_comprehensive(
             "chandrabala": cb_info,
             "saturn_phase": saturn_phase(t_signs["SA"], natal_mo_sign),
             "planets": transit_quality,
+            "sav_by_house": {
+                whole_sign_house(sign, asc_sign): int(points)
+                for sign, points in enumerate(ak["sav"], 1)
+            },
         },
         "varshaphal_summary": {
             "year": vp["year"],

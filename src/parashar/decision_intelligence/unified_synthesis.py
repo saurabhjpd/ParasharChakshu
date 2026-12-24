@@ -55,11 +55,16 @@ def evaluate_gochara_ashtakavarga_timing(
     sa_hits = sorted(targets & sa_inf)
     double_hits = sorted(targets & ju_inf & sa_inf)
 
-    # Ashtakavarga bands (classical 28 SAV / 4 BAV reference benchmarks; never invent missing data)
+    # BPHS ch. 72 vv. 3–6 classifies individual houses. The mean is
+    # descriptive engineering context only and requires complete coverage.
     sav_vals = [int(sav_by_house[h]) for h in targets if sav_by_house and h in sav_by_house]
-    if sav_vals:
+    house_bands = {
+        h: ("STRONG" if sav_by_house[h] > 30 else "AVERAGE" if sav_by_house[h] >= 25 else "BELOW_AVERAGE")
+        for h in sorted(targets) if sav_by_house and h in sav_by_house
+    }
+    if sav_vals and len(sav_vals) == len(targets):
         sav_avg = sum(sav_vals) / len(sav_vals)
-        sav_band = "STRONG" if sav_avg >= 30 else ("AVERAGE" if sav_avg >= 25 else "BELOW_AVERAGE")
+        sav_band = "STRONG" if sav_avg > 30 else ("AVERAGE" if sav_avg >= 25 else "BELOW_AVERAGE")
     else:
         sav_avg = None
         sav_band = "UNAVAILABLE"
@@ -93,6 +98,8 @@ def evaluate_gochara_ashtakavarga_timing(
         "double_transit_houses": double_hits,
         "jupiter_houses": ju_hits,
         "saturn_houses": sa_hits,
+        "sav_house_bands": house_bands,
+        "sav_house_source": "BPHS_CH72_V3_6_UNREVIEWED",
         "sav_mean": round(sav_avg, 2) if sav_avg is not None else None,
         "sav_band": sav_band,
         "jupiter_bav": ju_bav,

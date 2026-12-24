@@ -68,12 +68,13 @@ def evaluate_v9_v11_natal(
     *,
     lagna_sign: int | None = None,
     groups: tuple[str, ...] | None = None,
+    disabled_clause_ids: frozenset[str] = frozenset(),
 ) -> dict[str, Any]:
     """Evaluate executable V9-V11 natal clauses against calculated chart facts."""
     allowed = set(groups) if groups else set(V9_V11_GROUPS)
     evaluated: list[dict[str, Any]] = []
     for cl in load_v9_v11_clauses():
-        if cl["group_dir"] not in allowed:
+        if cl["group_dir"] not in allowed or cl["clause_id"] in disabled_clause_ids:
             continue
         if not cl.get("conditions") and not cl.get("unconditional"):
             continue

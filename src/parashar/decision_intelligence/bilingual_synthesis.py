@@ -51,6 +51,9 @@ def compose_bilingual_prediction(synthesis: dict[str, Any]) -> dict[str, Any]:
     v_st = str(synthesis.get("varga_status") or "UNAVAILABLE")
     period = synthesis.get("active_period") or {}
     p_str = "/".join(str(period.get(k) or "—") for k in ("md", "ad", "pd"))
+    hindi = dict(zip("SU MO MA ME JU VE SA RA KE".split(),
+                     "सूर्य चन्द्र मंगल बुध गुरु शुक्र शनि राहु केतु".split(), strict=True))
+    hi_period = "/".join(hindi.get(str(period.get(k)), "—") for k in ("md", "ad", "pd"))
     transit = synthesis.get("transit_timing") or {}
     t_reason = str(transit.get("reason") or "")
 
@@ -61,7 +64,7 @@ def compose_bilingual_prediction(synthesis: dict[str, Any]) -> dict[str, Any]:
         f"{t_reason}"
     ).strip()
     hi_body = (
-        f"{hi_title} ({p_str}): {tier_hi}। "
+        f"{hi_title} ({hi_period}): {tier_hi}। "
         f"ग्रह की फल-प्रदान क्षमता: {_CAP_HI.get(cap, 'अनुपलब्ध')}। "
         f"वर्ग कुंडली स्थिति: {_VARGA_HI.get(v_st, 'उपलब्ध नहीं')}।"
     )

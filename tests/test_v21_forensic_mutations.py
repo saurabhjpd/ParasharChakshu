@@ -210,7 +210,7 @@ def test_real_api_regression_charts_and_v20_wiring() -> None:
     sg = {"local": "1990-05-15T13:00:00", "zone": "Asia/Singapore", "latitude": 1.35, "longitude": 103.82}
     ln = {"local": "1990-05-15T06:00:00", "zone": "Europe/London", "latitude": 51.5, "longitude": -0.12}
     su = {"local": "1990-05-22T13:00:00", "zone": "Asia/Singapore", "latitude": 1.35, "longitude": 103.82}
-    rn = {"local": "1985-07-04T09:10:00", "zone": "Asia/Kolkata", "latitude": 23.3432, "longitude": 85.3094}
+    rn = {"local": "1985-04-07T09:10:00", "zone": "Asia/Kolkata", "latitude": 23.3432, "longitude": 85.3094}
     as_of = "2015-11-03T00:00:00Z"
 
     r_sg = c.post(f"/v1/kundali/predictive-matrix?as_of_utc={as_of}", json=sg)
@@ -222,6 +222,8 @@ def test_real_api_regression_charts_and_v20_wiring() -> None:
         d = r.json()
         assert d["pipeline_version"] == "V20"
         assert len(d["bilingual_cards"]) == 20
+        for row in d["matrix"]["rows"]:
+            assert isinstance(row["en"], str) and isinstance(row["hi"], str), row["rule_id"]
         assert d["governance"]["sme_scoring_eligible"] is False
         assert d["governance"]["affects_score"] is False
         assert d["governance"]["calibration"]["status"] == "NOT_MEASURED"

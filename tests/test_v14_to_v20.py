@@ -102,13 +102,13 @@ def test_v19_strict_sme_provenance_gate() -> None:
         "rule_version": "2.0",
         "sme_reviewer": {"role": "SME", "reviewer_id": "s1", "qualification": "Jyotish Acharya", "reviewed_rule_version": "1.0", "review_date": "2026-12-24"},
     })[0] is False
-    # Accept complete verified SME provenance
+    # Missing rule identity and content fingerprint must fail closed.
     ok, reason = is_sme_scoring_eligible({
         "expert_review_status": "APPROVED",
         "rule_version": "1.0",
         "sme_reviewer": {"role": "SME", "reviewer_id": "s1", "qualification": "Jyotish Acharya", "reviewed_rule_version": "1.0", "review_date": "2026-12-24"},
     })
-    assert ok is True and reason == "SME_PROVENANCE_VERIFIED"
+    assert ok is False and "fingerprint" in reason
 
 
 def test_v20_bilingual_synthesis_has_no_raw_hindi_enums() -> None:
@@ -123,7 +123,7 @@ def test_v20_bilingual_synthesis_has_no_raw_hindi_enums() -> None:
     }
     card = compose_bilingual_prediction(syn)
     assert "Promotion (SU/JU/SA)" in card["summary"]["en"]
-    assert "पदोन्नति (SU/JU/SA)" in card["summary"]["hi"]
+    assert "पदोन्नति (सूर्य/गुरु/शनि)" in card["summary"]["hi"]
     assert "पूर्ण क्षमता" in card["summary"]["hi"]
     assert "पुष्टि करता है" in card["summary"]["hi"]
     for raw in ("FULL", "CONFIRMS", "DASHA_PLUS_VARGA_CONFIRMED", "UNAVAILABLE"):

@@ -646,6 +646,8 @@ def create_app(
     def _build_pdf_bytes(
         req: BirthRequest,
         *,
+        as_of_utc: datetime | None = None,
+        birth_time_interval_minutes: int = 0,
         lang: Literal["en", "hi"] = "hi",
         devanagari_digits: bool | None = None,
         display_zone: str = "Asia/Kolkata",
@@ -695,7 +697,7 @@ def create_app(
             dev_ch = devata_and_chhayagraha(k.planets, asc_sign)
             ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
             cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
-            report_instant = datetime.now(UTC)
+            report_instant = as_of_utc or datetime.now(UTC)
             pred = predict_comprehensive(
                 k,
                 engine(),
@@ -722,7 +724,7 @@ def create_app(
             )
             asc_lon = float(k.lagna["longitude"])
             psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
-            stab_pdf = calculate_stability(_to_birth_input(req), engine(), cfg, 0)
+            stab_pdf = calculate_stability(_to_birth_input(req), engine(), cfg, birth_time_interval_minutes)
             pred["varga_stability"] = stab_pdf
             conf_pdf = {f"confidence.{ck}": float(stab_pdf[ck]) for ck in STABILITY_KEYS}
             pdf_domains = pred.get("domains") or []
@@ -864,6 +866,8 @@ def create_app(
     @app.post("/v1/kundali/report.pdf")
     def report_pdf(
         req: BirthRequest,
+        as_of_utc: datetime | None = None,
+        birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
         lang: Literal["en", "hi"] = "hi",
         devanagari_digits: bool | None = Query(default=None),
         display_zone: str = Query(default="Asia/Kolkata"),
@@ -879,6 +883,8 @@ def create_app(
             ) from exc
         pdf_bytes = _build_pdf_bytes(
             req,
+            as_of_utc=as_of_utc,
+            birth_time_interval_minutes=birth_time_interval_minutes,
             lang=lang,
             devanagari_digits=devanagari_digits,
             display_zone=display_zone,
