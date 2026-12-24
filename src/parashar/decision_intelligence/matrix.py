@@ -26,6 +26,7 @@ from parashar.knowledge.bphs_dasha_loader import (
     get_mahadasha_passage,
     get_md_ad_passage,
 )
+from parashar.knowledge.classical_v9_v11 import evaluate_v9_v11_natal
 from parashar.knowledge.dasha_clause_evaluator import evaluate_period_clauses
 from parashar.knowledge.dasha_phala import dasha_lagna_scenario
 from parashar.knowledge.corpus import evaluate_knowledge_bank
@@ -204,6 +205,35 @@ def build_predictive_matrix(
                         "ad": cl.get("ad"),
                         "pd": cl.get("pd"),
                     },
+                    "conditions": [cl["trace"].get("explanation", "")],
+                    "evaluation_trace": cl["trace"],
+                    "exceptions": list(cl.get("exception_traces") or ()),
+                    "exception_applied": bool(cl.get("exception_applied", False)),
+                    "en": o["en"],
+                    "hi": o["hi"],
+                }
+            )
+
+    # 1c. V9-V11 classical natal Bhava, House-Lord, Yoga, Cancellation, Aspect, Strength rules
+    v9_v11_eval = evaluate_v9_v11_natal(planets, lagna_sign=int(k.lagna["sign"]))
+    for cl in v9_v11_eval["clauses"]:
+        outs = cl["activated_outcomes"] if cl["status"] == "MATCH" else cl["withheld_outcomes"]
+        for o in outs:
+            rows.append(
+                {
+                    "rule_id": o["outcome_id"],
+                    "outcome_id": o["outcome_id"],
+                    "clause_id": cl["clause_id"],
+                    "parent_passage": cl["parent_passage"],
+                    "group": "bphs_classical_v9_v11",
+                    "source_type": f"BPHS_CH{cl['chapter']}_V{cl['verse_start']}",
+                    "verification": "UNVERIFIED",
+                    "affects_score": False,
+                    "status": cl["status"],
+                    "direction": o["direction"],
+                    "domains": [o["domain"]],
+                    "event_keys": list(o.get("event_keys") or ()),
+                    "applicable_period": {"md": None, "ad": None, "pd": None},
                     "conditions": [cl["trace"].get("explanation", "")],
                     "evaluation_trace": cl["trace"],
                     "exceptions": list(cl.get("exception_traces") or ()),

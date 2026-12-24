@@ -423,6 +423,23 @@ def evaluate_condition(
         )
 
     pid = str(cond.get("planet") or "")
+    # Resolve dynamic house-lord placeholders LORD_01..LORD_12 from lagna_sign (V9-V11)
+    if pid.startswith("LORD_") and pid[5:].isdigit():
+        house_num = int(pid[5:])
+        if lagna_sign is None or not (1 <= house_num <= 12):
+            return _trace(
+                condition_id=cid,
+                expected=cond.get("value"),
+                actual=None,
+                reference=str(cond.get("reference") or "LAGNA").upper(),
+                calculation_source="HOUSE_LORD_RESOLUTION",
+                operator=str(cond.get("operator") or "EQ").upper(),
+                result="UNKNOWN",
+                missing_calculation=f"lagna_sign_for_{pid}",
+                explanation=f"Cannot resolve {pid} without lagna_sign.",
+            )
+        lord_sign = ((lagna_sign - 1) + (house_num - 1)) % 12 + 1
+        pid = SIGN_LORD[lord_sign - 1]
     ref = str(cond.get("reference") or "LAGNA").upper()
     attr = str(cond.get("attribute") or "").upper()
     op = str(cond.get("operator") or "EQ").upper()
@@ -576,12 +593,12 @@ def evaluate_condition(
         if lagna_sign is not None and p.get("sign") is not None:
             lord = SIGN_LORD[(lagna_sign + house - 2) % 12]
             ref = f"LAGNA.H{house}.{lord}"
-            lord_sign = pmap.get(lord, {}).get("sign")
-            if lord_sign is not None:
+            h_lord_sign = pmap.get(lord, {}).get("sign")
+            if h_lord_sign is not None:
                 actual = lord != pid and (
-                    _parashari_full_aspect(lord, int(lord_sign), int(p["sign"]))
+                    _parashari_full_aspect(lord, int(h_lord_sign), int(p["sign"]))
                     if attr == "ASPECTED_BY_HOUSE_LORD"
-                    else int(lord_sign) == int(p["sign"])
+                    else int(h_lord_sign) == int(p["sign"])
                 )
     elif attr == "CONJUNCTION":
         calc_source = "WHOLE_SIGN_CONJUNCTION"
