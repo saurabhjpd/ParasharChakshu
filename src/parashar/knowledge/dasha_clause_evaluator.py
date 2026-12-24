@@ -714,11 +714,21 @@ def evaluate_condition(
                 actual = False if complete else None
     elif attr == "EXCHANGE":
         calc_source = "PARIVARTANA_CHECK"
-        rp = pmap.get(ref)
-        if rp and p.get("sign") is not None and rp.get("sign") is not None:
+        ref_pid = ref
+        if ref_pid.startswith("LORD_") and ref_pid[5:].isdigit():
+            h_num = int(ref_pid[5:])
+            if lagna_sign is not None and 1 <= h_num <= 12:
+                h_sign = ((int(lagna_sign) - 1 + h_num - 1) % 12) + 1
+                ref_pid = SIGN_LORD[h_sign - 1]
+            else:
+                ref_pid = ""
+        rp = pmap.get(ref_pid) if ref_pid else None
+        if rp and p.get("sign") is not None and rp.get("sign") is not None and ref_pid != pid:
             p_lord = SIGN_LORD[int(p["sign"]) - 1]
             r_lord = SIGN_LORD[int(rp["sign"]) - 1]
-            actual = p_lord == ref and r_lord == pid
+            actual = p_lord == ref_pid and r_lord == pid
+        elif rp and ref_pid == pid:
+            actual = False
     elif attr == "NAVAMSHA_SIGN":
         calc_source = "CANONICAL_D9_NAVAMSHA"
         if p.get("d9_sign") is not None:
@@ -740,9 +750,26 @@ def evaluate_condition(
             actual = "MALEFIC"
     elif attr == "FUNCTIONAL_NATURE":
         calc_source = "FUNCTIONAL_LORDSHIP"
-        actual = (
-            str(p["functional_nature"]).upper() if p.get("functional_nature") is not None else None
-        )
+        if p.get("functional_nature") is not None:
+            actual = str(p["functional_nature"]).upper()
+        elif lagna_sign is not None and pid in ("SU", "MO", "MA", "ME", "JU", "VE", "SA"):
+            ruled = {
+                h
+                for h in range(1, 13)
+                if SIGN_LORD[((int(lagna_sign) - 1 + h - 1) % 12)] == pid
+            }
+            is_kendra = bool(ruled & {4, 7, 10})
+            is_trikona = bool(ruled & {1, 5, 9})
+            is_trishadaya = bool(ruled & {3, 6, 11})
+            is_dusthana = bool(ruled & {6, 8, 12})
+            if is_kendra and bool(ruled & {5, 9}):
+                actual = "YOGAKARAKA"
+            elif is_trikona and not is_dusthana:
+                actual = "BENEFIC"
+            elif is_trishadaya or is_dusthana:
+                actual = "MALEFIC"
+            else:
+                actual = "NEUTRAL"
     else:
         return _trace(
             condition_id=cid,

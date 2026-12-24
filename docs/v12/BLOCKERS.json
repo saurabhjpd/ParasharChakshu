@@ -1,0 +1,6 @@
+[
+  {"id": "BLK-V12-01", "area": "host_deps", "detail": "Host Python lacks numpy, so tests/test_varga_intelligence.py (create_app) must be run inside the API venv/container."},
+  {"id": "BLK-V12-02", "area": "fixtures", "detail": "69 / 487 V9-V11 executable clauses remain unmatched across the current 76-fixture synthetic corpus (down from 85 after EXCHANGE & FUNCTIONAL_NATURE fixes)."},
+  {"id": "BLK-V12-03", "area": "sme_review", "detail": "Human Jyotish SME review remains 0 (expert_review_status=NOT_REVIEWED, scoring_eligibility=false)."},
+  {"id": "BLK-V12-04", "area": "empirical_validation", "detail": "Historical predictive lift is NOT MEASURED on unseen Rodden AA/A records."}
+]
