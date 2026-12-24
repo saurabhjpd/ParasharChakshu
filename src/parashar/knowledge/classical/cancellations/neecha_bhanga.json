@@ -1,0 +1,607 @@
+{
+  "meta": {
+    "domain_group": "CANCELLATIONS",
+    "module": "neecha_bhanga",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 39,
+      "verse_start": 19,
+      "verse_end": 28
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V10B-NB-C01",
+      "parent_passage": "PARASHARI-NEECHA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATION_SU",
+      "affected_planet": "SU",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Debilitation sign placement remains; early effort or delayed fruition may persist.",
+        "Combustion, enemy-varga, or severe malefic affliction can still dampen recovery."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "SU",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "planet": "SU",
+            "attribute": "NEECHA_BHANGA",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C01-O1",
+          "clause_id": "V10B-NB-C01",
+          "domain": "strength",
+          "event": "neecha_bhanga_sun",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When Sun is debilitated and satisfies classical Neecha Bhanga cancellation criteria, its adverse debilitation effects are mitigated and may gradually convert into resilient, constructive expression over time.",
+          "hi": "जब सूर्य नीच राशि में होकर शास्त्रीय नीच भंग शर्तों को पूरा करता है, तो नीचत्व का प्रतिकूल प्रभाव कम होकर समय के साथ सशक्त और रचनात्मक परिणामों में बदल सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Traditional Parashari Neecha Bhanga cancellation using the precomputed NEECHA_BHANGA evaluator attribute. Note: /tmp/bphs.txt (Santhanam PDF) does not contain a standalone Neecha Bhanga chapter; BPHS Ch. 39 v. 19-20/28 referenced for contextual dignity-reversal framing.",
+      "ambiguities": [
+        "Standalone Neecha Bhanga verses are absent from /tmp/bphs.txt; relies on classical Parashari tradition and engine-supplied NEECHA_BHANGA boolean."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-NB-C02",
+      "parent_passage": "PARASHARI-NEECHA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATION_MO",
+      "affected_planet": "MO",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Debilitation sign placement remains; early effort or delayed fruition may persist.",
+        "Combustion, enemy-varga, or severe malefic affliction can still dampen recovery."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "MO",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "planet": "MO",
+            "attribute": "NEECHA_BHANGA",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C02-O1",
+          "clause_id": "V10B-NB-C02",
+          "domain": "strength",
+          "event": "neecha_bhanga_moon",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When Moon is debilitated and satisfies classical Neecha Bhanga cancellation criteria, its adverse debilitation effects are mitigated and may gradually convert into resilient, constructive expression over time.",
+          "hi": "जब चंद्रमा नीच राशि में होकर शास्त्रीय नीच भंग शर्तों को पूरा करता है, तो नीचत्व का प्रतिकूल प्रभाव कम होकर समय के साथ सशक्त और रचनात्मक परिणामों में बदल सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Traditional Parashari Neecha Bhanga cancellation using the precomputed NEECHA_BHANGA evaluator attribute. Note: /tmp/bphs.txt (Santhanam PDF) does not contain a standalone Neecha Bhanga chapter; BPHS Ch. 39 v. 19-20/28 referenced for contextual dignity-reversal framing.",
+      "ambiguities": [
+        "Standalone Neecha Bhanga verses are absent from /tmp/bphs.txt; relies on classical Parashari tradition and engine-supplied NEECHA_BHANGA boolean."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-NB-C03",
+      "parent_passage": "PARASHARI-NEECHA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATION_MA",
+      "affected_planet": "MA",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Debilitation sign placement remains; early effort or delayed fruition may persist.",
+        "Combustion, enemy-varga, or severe malefic affliction can still dampen recovery."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "MA",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "planet": "MA",
+            "attribute": "NEECHA_BHANGA",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C03-O1",
+          "clause_id": "V10B-NB-C03",
+          "domain": "strength",
+          "event": "neecha_bhanga_mars",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When Mars is debilitated and satisfies classical Neecha Bhanga cancellation criteria, its adverse debilitation effects are mitigated and may gradually convert into resilient, constructive expression over time.",
+          "hi": "जब मंगल नीच राशि में होकर शास्त्रीय नीच भंग शर्तों को पूरा करता है, तो नीचत्व का प्रतिकूल प्रभाव कम होकर समय के साथ सशक्त और रचनात्मक परिणामों में बदल सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Traditional Parashari Neecha Bhanga cancellation using the precomputed NEECHA_BHANGA evaluator attribute. Note: /tmp/bphs.txt (Santhanam PDF) does not contain a standalone Neecha Bhanga chapter; BPHS Ch. 39 v. 19-20/28 referenced for contextual dignity-reversal framing.",
+      "ambiguities": [
+        "Standalone Neecha Bhanga verses are absent from /tmp/bphs.txt; relies on classical Parashari tradition and engine-supplied NEECHA_BHANGA boolean."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-NB-C04",
+      "parent_passage": "PARASHARI-NEECHA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATION_ME",
+      "affected_planet": "ME",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Debilitation sign placement remains; early effort or delayed fruition may persist.",
+        "Combustion, enemy-varga, or severe malefic affliction can still dampen recovery."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "ME",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "planet": "ME",
+            "attribute": "NEECHA_BHANGA",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C04-O1",
+          "clause_id": "V10B-NB-C04",
+          "domain": "strength",
+          "event": "neecha_bhanga_mercury",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When Mercury is debilitated and satisfies classical Neecha Bhanga cancellation criteria, its adverse debilitation effects are mitigated and may gradually convert into resilient, constructive expression over time.",
+          "hi": "जब बुध नीच राशि में होकर शास्त्रीय नीच भंग शर्तों को पूरा करता है, तो नीचत्व का प्रतिकूल प्रभाव कम होकर समय के साथ सशक्त और रचनात्मक परिणामों में बदल सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Traditional Parashari Neecha Bhanga cancellation using the precomputed NEECHA_BHANGA evaluator attribute. Note: /tmp/bphs.txt (Santhanam PDF) does not contain a standalone Neecha Bhanga chapter; BPHS Ch. 39 v. 19-20/28 referenced for contextual dignity-reversal framing.",
+      "ambiguities": [
+        "Standalone Neecha Bhanga verses are absent from /tmp/bphs.txt; relies on classical Parashari tradition and engine-supplied NEECHA_BHANGA boolean."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-NB-C05",
+      "parent_passage": "PARASHARI-NEECHA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATION_JU",
+      "affected_planet": "JU",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Debilitation sign placement remains; early effort or delayed fruition may persist.",
+        "Combustion, enemy-varga, or severe malefic affliction can still dampen recovery."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "JU",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "planet": "JU",
+            "attribute": "NEECHA_BHANGA",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C05-O1",
+          "clause_id": "V10B-NB-C05",
+          "domain": "strength",
+          "event": "neecha_bhanga_jupiter",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When Jupiter is debilitated and satisfies classical Neecha Bhanga cancellation criteria, its adverse debilitation effects are mitigated and may gradually convert into resilient, constructive expression over time.",
+          "hi": "जब गुरु नीच राशि में होकर शास्त्रीय नीच भंग शर्तों को पूरा करता है, तो नीचत्व का प्रतिकूल प्रभाव कम होकर समय के साथ सशक्त और रचनात्मक परिणामों में बदल सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Traditional Parashari Neecha Bhanga cancellation using the precomputed NEECHA_BHANGA evaluator attribute. Note: /tmp/bphs.txt (Santhanam PDF) does not contain a standalone Neecha Bhanga chapter; BPHS Ch. 39 v. 19-20/28 referenced for contextual dignity-reversal framing.",
+      "ambiguities": [
+        "Standalone Neecha Bhanga verses are absent from /tmp/bphs.txt; relies on classical Parashari tradition and engine-supplied NEECHA_BHANGA boolean."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-NB-C06",
+      "parent_passage": "PARASHARI-NEECHA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATION_VE",
+      "affected_planet": "VE",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Debilitation sign placement remains; early effort or delayed fruition may persist.",
+        "Combustion, enemy-varga, or severe malefic affliction can still dampen recovery."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "VE",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "planet": "VE",
+            "attribute": "NEECHA_BHANGA",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C06-O1",
+          "clause_id": "V10B-NB-C06",
+          "domain": "strength",
+          "event": "neecha_bhanga_venus",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When Venus is debilitated and satisfies classical Neecha Bhanga cancellation criteria, its adverse debilitation effects are mitigated and may gradually convert into resilient, constructive expression over time.",
+          "hi": "जब शुक्र नीच राशि में होकर शास्त्रीय नीच भंग शर्तों को पूरा करता है, तो नीचत्व का प्रतिकूल प्रभाव कम होकर समय के साथ सशक्त और रचनात्मक परिणामों में बदल सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Traditional Parashari Neecha Bhanga cancellation using the precomputed NEECHA_BHANGA evaluator attribute. Note: /tmp/bphs.txt (Santhanam PDF) does not contain a standalone Neecha Bhanga chapter; BPHS Ch. 39 v. 19-20/28 referenced for contextual dignity-reversal framing.",
+      "ambiguities": [
+        "Standalone Neecha Bhanga verses are absent from /tmp/bphs.txt; relies on classical Parashari tradition and engine-supplied NEECHA_BHANGA boolean."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-NB-C07",
+      "parent_passage": "PARASHARI-NEECHA-BHANGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DEBILITATION_SA",
+      "affected_planet": "SA",
+      "affected_house": null,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Debilitation sign placement remains; early effort or delayed fruition may persist.",
+        "Combustion, enemy-varga, or severe malefic affliction can still dampen recovery."
+      ],
+      "conditions": {
+        "all": [
+          {
+            "planet": "SA",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "planet": "SA",
+            "attribute": "NEECHA_BHANGA",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C07-O1",
+          "clause_id": "V10B-NB-C07",
+          "domain": "strength",
+          "event": "neecha_bhanga_saturn",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When Saturn is debilitated and satisfies classical Neecha Bhanga cancellation criteria, its adverse debilitation effects are mitigated and may gradually convert into resilient, constructive expression over time.",
+          "hi": "जब शनि नीच राशि में होकर शास्त्रीय नीच भंग शर्तों को पूरा करता है, तो नीचत्व का प्रतिकूल प्रभाव कम होकर समय के साथ सशक्त और रचनात्मक परिणामों में बदल सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Traditional Parashari Neecha Bhanga cancellation using the precomputed NEECHA_BHANGA evaluator attribute. Note: /tmp/bphs.txt (Santhanam PDF) does not contain a standalone Neecha Bhanga chapter; BPHS Ch. 39 v. 19-20/28 referenced for contextual dignity-reversal framing.",
+      "ambiguities": [
+        "Standalone Neecha Bhanga verses are absent from /tmp/bphs.txt; relies on classical Parashari tradition and engine-supplied NEECHA_BHANGA boolean."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V10B-NB-C08",
+      "parent_passage": "BPHS-039-RAJA-YOGA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 39,
+        "verse_start": 28,
+        "verse_end": 28
+      },
+      "category": "CANCELLATION",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "LORD_06",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "target_rule_or_condition": "DUSTHANA_LORD_DEBILITATION",
+      "affected_planet": "LORD_06",
+      "affected_house": 1,
+      "extent": "PARTIAL",
+      "remaining_adverse_conditions": [
+        "Applies to the 6th, 8th, or 12th lord specifically when aspecting Lagna.",
+        "Underlying dusthana themes (effort, obligations, change) remain present."
+      ],
+      "conditions": {
+        "any": [
+          {
+            "all": [
+              {
+                "planet": "LORD_06",
+                "attribute": "DIGNITY",
+                "operator": "EQ",
+                "value": "DEBILITATED"
+              },
+              {
+                "planet": "LORD_06",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 1,
+                "operator": "EQ",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "planet": "LORD_08",
+                "attribute": "DIGNITY",
+                "operator": "EQ",
+                "value": "DEBILITATED"
+              },
+              {
+                "planet": "LORD_08",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 1,
+                "operator": "EQ",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "planet": "LORD_12",
+                "attribute": "DIGNITY",
+                "operator": "EQ",
+                "value": "DEBILITATED"
+              },
+              {
+                "planet": "LORD_12",
+                "attribute": "ASPECTED_BY_HOUSE_LORD",
+                "house": 1,
+                "operator": "EQ",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V10B-NB-C08-O1",
+          "clause_id": "V10B-NB-C08",
+          "domain": "career",
+          "event": "debilitated_dusthana_lord_reversal",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditionally indicates conversion of a debilitated dusthana lord (6th/8th/12th) into supportive, Raja-yoga-like elevation when it is connected with the Lagna.",
+          "hi": "परंपरागत रूप से नीच राशिस्थ त्रिकेश (षष्ठ, अष्टम या द्वादश भाव के स्वामी) का लग्न से संबंध उसके नकारात्मक प्रभाव को कम कर राजयोग-सदृश उन्नति का संकेत देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 39 v. 28: even one among 6th, 8th, and 12th lords, being in debilitation and aspecting Lagna, forms a Raja Yoga.",
+      "ambiguities": [
+        "Requires LORD_06/LORD_08/LORD_12 resolution and direct aspect-on-Lagna-house check."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}

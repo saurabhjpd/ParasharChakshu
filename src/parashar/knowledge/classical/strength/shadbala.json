@@ -1,0 +1,1647 @@
+{
+  "meta": {
+    "domain_group": "STRENGTH",
+    "module": "shadbala",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 27,
+      "verse_start": 1,
+      "verse_end": 40
+    },
+    "additional_chapters": [
+      {
+        "chapter": 28,
+        "verse_start": 1,
+        "verse_end": 20
+      }
+    ],
+    "primary_components": [
+      "STHANA_BALA",
+      "DIG_BALA",
+      "KALA_BALA",
+      "CHESHTA_BALA",
+      "NAISARGIKA_BALA",
+      "DRIK_BALA"
+    ],
+    "canonical_rupa_thresholds": {
+      "SU": 6.5,
+      "MO": 6.0,
+      "MA": 5.0,
+      "ME": 7.0,
+      "JU": 6.5,
+      "VE": 5.5,
+      "SA": 5.0
+    },
+    "canonical_virupa_thresholds": {
+      "SU": 390,
+      "MO": 360,
+      "MA": 300,
+      "ME": 420,
+      "JU": 390,
+      "VE": 330,
+      "SA": 300
+    },
+    "excluded_planets": [
+      "RA",
+      "KE"
+    ],
+    "nodal_threshold_policy": "NO canonical Shadbala threshold exists for RA/KE in BPHS Ch. 27; never invent nodal Rupa thresholds."
+  },
+  "clauses": [
+    {
+      "clause_id": "V11B-SHADBALA-COMP-01",
+      "parent_passage": "BPHS-027-STHANA-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 1,
+        "verse_end": 6
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-COMP-01-O1",
+          "clause_id": "V11B-SHADBALA-COMP-01",
+          "domain": "strength",
+          "event": "sthana_bala",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Sthana Bala (positional strength) aggregates five sub-strengths: Uchcha Bala (distance from deep debilitation divided by 3), Saptavargaja Bala (dignity across Rashi, Hora, Drekkana, Saptamsha, Navamsha, Dvadashamsha, and Trimshamsha), Ojayugmarashyamsha Bala (Moon/Venus in even signs/Navamshas; others in odd), Kendradi Bala (Kendra full, Panaphara half, Apoklima quarter), and Drekkana Bala (male/female/neutral planets in 1st/2nd/3rd decanate).",
+          "hi": "स्थान बल (स्थिति-जनित बल) पाँच उप-बलों का योग है: उच्च बल (परम नीच बिंदु से दूरी को 3 से भाग देकर), सप्तवर्गज बल (राशि, होरा, द्रेष्काण, सप्तांश, नवांश, द्वादशांश और त्रिंशांश में मर्यादा), ओजयुग्मराश्यंश बल (चन्द्र/शुक्र सम राशि/नवांश में तथा अन्य विषम में), केन्द्रादि बल (केन्द्र पूर्ण, पणफर आधा, आपोक्लिम चौथाई), और द्रेष्काण बल (पुरुष/स्त्री/नपुंसक ग्रह क्रमशः प्रथम/द्वितीय/तृतीय द्रेष्काण में)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 intro and vv. 1–6.",
+      "ambiguities": [
+        "Saptavargaja Virupas in Ch. 27 vv. 2–4 list 45/30/20/15/10/4/2 for Moolatrikona, Svasth, Pramudit, Shant, Din, Dukhita, Khal, omitting separate exaltation/great-enemy entries compared to some later commentaries."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-COMP-02",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-COMP-02-O1",
+          "clause_id": "V11B-SHADBALA-COMP-02",
+          "domain": "strength",
+          "event": "dig_bala",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Dig Bala (directional strength) measures angular distance from each planet's weakest cardinal cusp divided by 3 (capped at 180 degrees arc, max 60 Virupas): Sun and Mars peak at the 10th house (nadir subtracted), Jupiter and Mercury at the 1st house (7th subtracted), Moon and Venus at the 4th house (10th subtracted), and Saturn at the 7th house (Lagna subtracted).",
+          "hi": "दिग्बल (दिशा-जनित बल) प्रत्येक ग्रह की उसकी निर्बलतम केन्द्र भाव से कोणीय दूरी को 3 से भाग देकर निकाला जाता है (अधिकतम 180° चाप / 60 विरूप): सूर्य और मंगल दशम भाव में (चतुर्थ घटाकर), गुरु और बुध लग्न में (सप्तम घटाकर), चन्द्र और शुक्र चतुर्थ भाव में (दशम घटाकर), तथा शनि सप्तम भाव में (लग्न घटाकर) पूर्ण बली होते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7.",
+      "ambiguities": [
+        "Santhanam's translation writes '4th House (Nadir)' for Sun/Mars; modern ephemerides use the exact Sripati/Bhava cusp or Whole-Sign midpoint, which can shift Virupas near cusp boundaries."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-COMP-03",
+      "parent_passage": "BPHS-027-KALA-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 8,
+        "verse_end": 17
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-COMP-03-O1",
+          "clause_id": "V11B-SHADBALA-COMP-03",
+          "domain": "strength",
+          "event": "kala_bala",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Kala Bala (temporal strength) combines Nathonnata Bala (diurnal/nocturnal; Mercury always full), Paksha Bala (lunar phase; benefics receive Moon-Sun arc/3, malefics receive 60 minus that value), Tribhaga Bala (1/3 parts of day/night; Jupiter always full), Varsha-Masa-Dina-Hora Bala (15, 30, 45, 60 Virupas), Ayana Bala (equinoctial declination; Sun's doubled), and Yuddha Bala (adjustments from planetary war).",
+          "hi": "काल बल (समय-जनित बल) में नतोन्नत बल (दिन/रात्रि बल; बुध सर्वदा पूर्ण), पक्ष बल (तिथि/शुक्ल-कृष्ण पक्ष अनुसार), त्रिभाग बल (दिन-रात के तीन भाग; गुरु सर्वदा पूर्ण), वर्ष-मास-दिन-होरा बल (क्रमशः 15, 30, 45, 60 विरूप), अयन बल (क्रांति अनुसार; सूर्य का दोगुना), और युद्ध बल (ग्रह युद्ध से समायोजन) सम्मिलित हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 8–17.",
+      "ambiguities": [
+        "Santhanam notes two methods for Ayana Bala: classical Khanda table (45, 33, 12) and modern declination approximation (23°27' ± Kranti) * 1.2793."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-COMP-04",
+      "parent_passage": "BPHS-027-CHESHTA-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 18,
+        "verse_end": 25
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-COMP-04-O1",
+          "clause_id": "V11B-SHADBALA-COMP-04",
+          "domain": "strength",
+          "event": "cheshta_bala",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Cheshta Bala (motional strength) reflects apparent motion: Sun's Cheshta Bala equals its Ayana Bala, Moon's equals its Paksha Bala, and Mars through Saturn derive Cheshta Bala from Cheshta Kendra (mean/true longitude midpoint subtracted from Seeghrochcha, converted to degrees and divided by 3). Eight motion grades (Vakra 60, Anuvakra 30, Vikala 15, Manda 30, Mandatara 15, Sama 7.5, Chara 45, Atichara 30) are also enumerated.",
+          "hi": "चेष्टा बल (गति-जनित बल) ग्रह की दृश्य गति दर्शाता है: सूर्य का चेष्टा बल उसके अयन बल के समान, चन्द्र का पक्ष बल के समान होता है, तथा मंगल से शनि का चेष्टा केन्द्र से गणना करके निकाला जाता है। आठ गतियाँ (वक्र 60, अनुवक्र 30, विकल 15, मंद 30, मंदतर 15, सम 7.5, चर 45, अतिचर 30 विरूप) भी वर्णित हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 18, 21–25.",
+      "ambiguities": [
+        "BPHS lists both the continuous Cheshta Kendra formula (vv. 24–25) and discrete 8-motion Virupa weights (vv. 21–23) without specifying whether one supersedes the other."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-COMP-05",
+      "parent_passage": "BPHS-027-NAISARGIKA-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 14,
+        "verse_end": 14
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-COMP-05-O1",
+          "clause_id": "V11B-SHADBALA-COMP-05",
+          "domain": "strength",
+          "event": "naisargika_bala",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Naisargika Bala (natural inherent strength) is fixed across all charts by dividing 1 Rupa (60 Virupas) by 7 and multiplying by 1 through 7 in order: Saturn 8.57, Mars 17.14, Mercury 25.71, Jupiter 34.29, Venus 42.86, Moon 51.43, and Sun 60.00 Virupas.",
+          "hi": "नैसर्गिक बल (स्वाभाविक बल) सभी कुंडलियों में स्थिर होता है (1 रूप = 60 विरूप को 7 से भाग देकर क्रमशः 1 से 7 से गुणा करने पर): शनि 8.57, मंगल 17.14, बुध 25.71, गुरु 34.29, शुक्र 42.86, चन्द्र 51.43, और सूर्य 60.00 विरूप।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 14.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-COMP-06",
+      "parent_passage": "BPHS-027-DRIK-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 19,
+        "verse_end": 19
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-COMP-06-O1",
+          "clause_id": "V11B-SHADBALA-COMP-06",
+          "domain": "strength",
+          "event": "drik_bala",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Drik Bala (aspectual strength) reduces a planet's strength by one-fourth of the malefic aspect Pinda received and adds one-fourth of the benefic aspect Pinda received, with Mercury and Jupiter receiving full aspectual credit in Santhanam's rendering.",
+          "hi": "दृक् बल (दृष्टि-जनित बल) के अनुसार ग्रह पर पड़ने वाली अशुभ दृष्टि पिंड का चौथाई घटाया जाता है और शुभ दृष्टि पिंड का चौथाई जोड़ा जाता है; संथानम अनुवाद में बुध तथा गुरु की पूर्ण दृष्टि जोड़ने का विशेष नियम भी उल्लिखित है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 19.",
+      "ambiguities": [
+        "Santhanam v. 19 states 'Super add the entire Aspect of Mercury and Jupiter'; some classical implementations treat Jupiter/Mercury as adding +1/4 like other benefics while others add full aspectual strength."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-YUDDHA-01",
+      "parent_passage": "BPHS-027-GRAHA-YUDDHA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 20,
+        "verse_end": 20
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-YUDDHA-01-O1",
+          "clause_id": "V11B-SHADBALA-YUDDHA-01",
+          "domain": "strength",
+          "event": "graha_yuddha_adjustment",
+          "event_keys": [],
+          "direction": "MIXED",
+          "en": "When two starry planets (Mars through Saturn) engage in planetary war (Graha Yuddha), the difference between their Shadbala totals is added to the victor's Shadbala and subtracted from the vanquished planet's Shadbala.",
+          "hi": "जब दो ताराग्रह (मंगल से शनि) ग्रह युद्ध में संलग्न हों, तो दोनों के षड्बल का अंतर विजेता ग्रह के षड्बल में जोड़ा जाता है और पराजित ग्रह के षड्बल से घटाया जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 20.",
+      "ambiguities": [
+        "Ch. 27 v. 20 defines the Shadbala transfer but does not itself specify the orb or victor criterion (e.g., northern latitude vs brightness vs longitude)."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-SU-STRONG",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SU",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "SU",
+        "attribute": "SHADBALA",
+        "operator": "GTE",
+        "value": 6.5
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-SU-STRONG-O1",
+          "clause_id": "V11B-SHADBALA-THR-SU-STRONG",
+          "domain": "strength",
+          "event": "su_shadbala_strong",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Sun meets or exceeds its canonical Shadbala threshold of 6.5 Rupas (390 Virupas), enabling fuller expression of its significations.",
+          "hi": "सूर्य अपने मानक षड्बल मानदंड 6.5 रूप (390 विरूप) के बराबर या उससे अधिक है, जिससे वह अपने कारकत्वों का बेहतर फल देने में सक्षम होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Sun: 390 Virupas (6.5 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-SU-WEAK",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SU",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "SU",
+        "attribute": "SHADBALA",
+        "operator": "LT",
+        "value": 6.5
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-SU-WEAK-O1",
+          "clause_id": "V11B-SHADBALA-THR-SU-WEAK",
+          "domain": "strength",
+          "event": "su_shadbala_below_threshold",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Sun falls below its canonical Shadbala threshold of 6.5 Rupas (390 Virupas), indicating reduced capacity to deliver its promised results consistently.",
+          "hi": "सूर्य अपने मानक षड्बल मानदंड 6.5 रूप (390 विरूप) से कम है, जो इसके शुभ फलों की पूर्ण अभिव्यक्ति में कमी दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Sun: 390 Virupas (6.5 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-MO-STRONG",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MO",
+        "attribute": "SHADBALA",
+        "operator": "GTE",
+        "value": 6.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-MO-STRONG-O1",
+          "clause_id": "V11B-SHADBALA-THR-MO-STRONG",
+          "domain": "strength",
+          "event": "mo_shadbala_strong",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Moon meets or exceeds its canonical Shadbala threshold of 6.0 Rupas (360 Virupas), enabling fuller expression of its significations.",
+          "hi": "चन्द्र अपने मानक षड्बल मानदंड 6.0 रूप (360 विरूप) के बराबर या उससे अधिक है, जिससे वह अपने कारकत्वों का बेहतर फल देने में सक्षम होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Moon: 360 Virupas (6.0 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-MO-WEAK",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MO",
+        "attribute": "SHADBALA",
+        "operator": "LT",
+        "value": 6.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-MO-WEAK-O1",
+          "clause_id": "V11B-SHADBALA-THR-MO-WEAK",
+          "domain": "strength",
+          "event": "mo_shadbala_below_threshold",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Moon falls below its canonical Shadbala threshold of 6.0 Rupas (360 Virupas), indicating reduced capacity to deliver its promised results consistently.",
+          "hi": "चन्द्र अपने मानक षड्बल मानदंड 6.0 रूप (360 विरूप) से कम है, जो इसके शुभ फलों की पूर्ण अभिव्यक्ति में कमी दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Moon: 360 Virupas (6.0 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-MA-STRONG",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MA",
+        "attribute": "SHADBALA",
+        "operator": "GTE",
+        "value": 5.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-MA-STRONG-O1",
+          "clause_id": "V11B-SHADBALA-THR-MA-STRONG",
+          "domain": "strength",
+          "event": "ma_shadbala_strong",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Mars meets or exceeds its canonical Shadbala threshold of 5.0 Rupas (300 Virupas), enabling fuller expression of its significations.",
+          "hi": "मंगल अपने मानक षड्बल मानदंड 5.0 रूप (300 विरूप) के बराबर या उससे अधिक है, जिससे वह अपने कारकत्वों का बेहतर फल देने में सक्षम होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Mars: 300 Virupas (5.0 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-MA-WEAK",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MA",
+        "attribute": "SHADBALA",
+        "operator": "LT",
+        "value": 5.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-MA-WEAK-O1",
+          "clause_id": "V11B-SHADBALA-THR-MA-WEAK",
+          "domain": "strength",
+          "event": "ma_shadbala_below_threshold",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mars falls below its canonical Shadbala threshold of 5.0 Rupas (300 Virupas), indicating reduced capacity to deliver its promised results consistently.",
+          "hi": "मंगल अपने मानक षड्बल मानदंड 5.0 रूप (300 विरूप) से कम है, जो इसके शुभ फलों की पूर्ण अभिव्यक्ति में कमी दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Mars: 300 Virupas (5.0 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-ME-STRONG",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "ME",
+        "attribute": "SHADBALA",
+        "operator": "GTE",
+        "value": 7.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-ME-STRONG-O1",
+          "clause_id": "V11B-SHADBALA-THR-ME-STRONG",
+          "domain": "strength",
+          "event": "me_shadbala_strong",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Mercury meets or exceeds its canonical Shadbala threshold of 7.0 Rupas (420 Virupas), enabling fuller expression of its significations.",
+          "hi": "बुध अपने मानक षड्बल मानदंड 7.0 रूप (420 विरूप) के बराबर या उससे अधिक है, जिससे वह अपने कारकत्वों का बेहतर फल देने में सक्षम होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Mercury: 420 Virupas (7.0 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-ME-WEAK",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "ME",
+        "attribute": "SHADBALA",
+        "operator": "LT",
+        "value": 7.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-ME-WEAK-O1",
+          "clause_id": "V11B-SHADBALA-THR-ME-WEAK",
+          "domain": "strength",
+          "event": "me_shadbala_below_threshold",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mercury falls below its canonical Shadbala threshold of 7.0 Rupas (420 Virupas), indicating reduced capacity to deliver its promised results consistently.",
+          "hi": "बुध अपने मानक षड्बल मानदंड 7.0 रूप (420 विरूप) से कम है, जो इसके शुभ फलों की पूर्ण अभिव्यक्ति में कमी दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Mercury: 420 Virupas (7.0 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-JU-STRONG",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "JU",
+        "attribute": "SHADBALA",
+        "operator": "GTE",
+        "value": 6.5
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-JU-STRONG-O1",
+          "clause_id": "V11B-SHADBALA-THR-JU-STRONG",
+          "domain": "strength",
+          "event": "ju_shadbala_strong",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Jupiter meets or exceeds its canonical Shadbala threshold of 6.5 Rupas (390 Virupas), enabling fuller expression of its significations.",
+          "hi": "गुरु अपने मानक षड्बल मानदंड 6.5 रूप (390 विरूप) के बराबर या उससे अधिक है, जिससे वह अपने कारकत्वों का बेहतर फल देने में सक्षम होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Jupiter: 390 Virupas (6.5 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-JU-WEAK",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "JU",
+        "attribute": "SHADBALA",
+        "operator": "LT",
+        "value": 6.5
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-JU-WEAK-O1",
+          "clause_id": "V11B-SHADBALA-THR-JU-WEAK",
+          "domain": "strength",
+          "event": "ju_shadbala_below_threshold",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Jupiter falls below its canonical Shadbala threshold of 6.5 Rupas (390 Virupas), indicating reduced capacity to deliver its promised results consistently.",
+          "hi": "गुरु अपने मानक षड्बल मानदंड 6.5 रूप (390 विरूप) से कम है, जो इसके शुभ फलों की पूर्ण अभिव्यक्ति में कमी दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Jupiter: 390 Virupas (6.5 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-VE-STRONG",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "VE",
+        "attribute": "SHADBALA",
+        "operator": "GTE",
+        "value": 5.5
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-VE-STRONG-O1",
+          "clause_id": "V11B-SHADBALA-THR-VE-STRONG",
+          "domain": "strength",
+          "event": "ve_shadbala_strong",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Venus meets or exceeds its canonical Shadbala threshold of 5.5 Rupas (330 Virupas), enabling fuller expression of its significations.",
+          "hi": "शुक्र अपने मानक षड्बल मानदंड 5.5 रूप (330 विरूप) के बराबर या उससे अधिक है, जिससे वह अपने कारकत्वों का बेहतर फल देने में सक्षम होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Venus: 330 Virupas (5.5 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-VE-WEAK",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "VE",
+        "attribute": "SHADBALA",
+        "operator": "LT",
+        "value": 5.5
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-VE-WEAK-O1",
+          "clause_id": "V11B-SHADBALA-THR-VE-WEAK",
+          "domain": "strength",
+          "event": "ve_shadbala_below_threshold",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Venus falls below its canonical Shadbala threshold of 5.5 Rupas (330 Virupas), indicating reduced capacity to deliver its promised results consistently.",
+          "hi": "शुक्र अपने मानक षड्बल मानदंड 5.5 रूप (330 विरूप) से कम है, जो इसके शुभ फलों की पूर्ण अभिव्यक्ति में कमी दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Venus: 330 Virupas (5.5 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-SA-STRONG",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "SA",
+        "attribute": "SHADBALA",
+        "operator": "GTE",
+        "value": 5.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-SA-STRONG-O1",
+          "clause_id": "V11B-SHADBALA-THR-SA-STRONG",
+          "domain": "strength",
+          "event": "sa_shadbala_strong",
+          "event_keys": [],
+          "direction": "MIXED",
+          "en": "Saturn meets or exceeds its canonical Shadbala threshold of 5.0 Rupas (300 Virupas), enabling fuller expression of its significations. Note BPHS Ch. 27 vv. 32–33 caveat: Saturn's extreme strength may confer endurance/longevity alongside hardships or heavy responsibilities.",
+          "hi": "शनि अपने मानक षड्बल मानदंड 5.0 रूप (300 विरूप) के बराबर या उससे अधिक है, जिससे वह अपने कारकत्वों का बेहतर फल देने में सक्षम होता है। बृहत्पाराशर होराशास्त्र अ. 27 श्लोक 32–33 के अनुसार शनि का अत्यधिक बल दीर्घायु/सहनशक्ति के साथ-साथ कष्ट या भारी उत्तरदायित्व भी दे सकता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Saturn: 300 Virupas (5.0 Rupas).",
+      "ambiguities": [
+        "BPHS Ch. 27 vv. 32–33 uniquely notes mixed consequences for Saturn when extremely strong."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-THR-SA-WEAK",
+      "parent_passage": "BPHS-027-REQUIRED-RUPAS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 32,
+        "verse_end": 33
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "PLANET_SELF",
+      "unconditional": false,
+      "conditions": {
+        "planet": "SA",
+        "attribute": "SHADBALA",
+        "operator": "LT",
+        "value": 5.0
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-THR-SA-WEAK-O1",
+          "clause_id": "V11B-SHADBALA-THR-SA-WEAK",
+          "domain": "strength",
+          "event": "sa_shadbala_below_threshold",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Saturn falls below its canonical Shadbala threshold of 5.0 Rupas (300 Virupas), indicating reduced capacity to deliver its promised results consistently.",
+          "hi": "शनि अपने मानक षड्बल मानदंड 5.0 रूप (300 विरूप) से कम है, जो इसके शुभ फलों की पूर्ण अभिव्यक्ति में कमी दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 32–33 canonical minimum for Saturn: 300 Virupas (5.0 Rupas).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-DIG-SU",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 10,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "SU",
+        "attribute": "HOUSE",
+        "operator": "EQ",
+        "value": 10
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-DIG-SU-O1",
+          "clause_id": "V11B-SHADBALA-DIG-SU",
+          "domain": "strength",
+          "event": "su_dig_bala_peak",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Sun occupies house 10, its classical zone of maximum directional strength (Dig Bala).",
+          "hi": "सूर्य भाव 10 में स्थित है, जो इसका शास्त्रीय सर्वाधिक दिग्बल स्थान है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7 directional strength peak for Sun.",
+      "ambiguities": [
+        "Exact Dig Bala uses angular degrees from the nadir/ascendant/descendant/midheaven cusp rather than whole-sign house occupancy alone."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-DIG-MA",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 10,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MA",
+        "attribute": "HOUSE",
+        "operator": "EQ",
+        "value": 10
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-DIG-MA-O1",
+          "clause_id": "V11B-SHADBALA-DIG-MA",
+          "domain": "strength",
+          "event": "ma_dig_bala_peak",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Mars occupies house 10, its classical zone of maximum directional strength (Dig Bala).",
+          "hi": "मंगल भाव 10 में स्थित है, जो इसका शास्त्रीय सर्वाधिक दिग्बल स्थान है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7 directional strength peak for Mars.",
+      "ambiguities": [
+        "Exact Dig Bala uses angular degrees from the nadir/ascendant/descendant/midheaven cusp rather than whole-sign house occupancy alone."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-DIG-JU",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "JU",
+        "attribute": "HOUSE",
+        "operator": "EQ",
+        "value": 1
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-DIG-JU-O1",
+          "clause_id": "V11B-SHADBALA-DIG-JU",
+          "domain": "strength",
+          "event": "ju_dig_bala_peak",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Jupiter occupies house 1, its classical zone of maximum directional strength (Dig Bala).",
+          "hi": "गुरु भाव 1 में स्थित है, जो इसका शास्त्रीय सर्वाधिक दिग्बल स्थान है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7 directional strength peak for Jupiter.",
+      "ambiguities": [
+        "Exact Dig Bala uses angular degrees from the nadir/ascendant/descendant/midheaven cusp rather than whole-sign house occupancy alone."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-DIG-ME",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "ME",
+        "attribute": "HOUSE",
+        "operator": "EQ",
+        "value": 1
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-DIG-ME-O1",
+          "clause_id": "V11B-SHADBALA-DIG-ME",
+          "domain": "strength",
+          "event": "me_dig_bala_peak",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Mercury occupies house 1, its classical zone of maximum directional strength (Dig Bala).",
+          "hi": "बुध भाव 1 में स्थित है, जो इसका शास्त्रीय सर्वाधिक दिग्बल स्थान है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7 directional strength peak for Mercury.",
+      "ambiguities": [
+        "Exact Dig Bala uses angular degrees from the nadir/ascendant/descendant/midheaven cusp rather than whole-sign house occupancy alone."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-DIG-MO",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MO",
+        "attribute": "HOUSE",
+        "operator": "EQ",
+        "value": 4
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-DIG-MO-O1",
+          "clause_id": "V11B-SHADBALA-DIG-MO",
+          "domain": "strength",
+          "event": "mo_dig_bala_peak",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Moon occupies house 4, its classical zone of maximum directional strength (Dig Bala).",
+          "hi": "चन्द्र भाव 4 में स्थित है, जो इसका शास्त्रीय सर्वाधिक दिग्बल स्थान है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7 directional strength peak for Moon.",
+      "ambiguities": [
+        "Exact Dig Bala uses angular degrees from the nadir/ascendant/descendant/midheaven cusp rather than whole-sign house occupancy alone."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-DIG-VE",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "VE",
+        "attribute": "HOUSE",
+        "operator": "EQ",
+        "value": 4
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-DIG-VE-O1",
+          "clause_id": "V11B-SHADBALA-DIG-VE",
+          "domain": "strength",
+          "event": "ve_dig_bala_peak",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Venus occupies house 4, its classical zone of maximum directional strength (Dig Bala).",
+          "hi": "शुक्र भाव 4 में स्थित है, जो इसका शास्त्रीय सर्वाधिक दिग्बल स्थान है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7 directional strength peak for Venus.",
+      "ambiguities": [
+        "Exact Dig Bala uses angular degrees from the nadir/ascendant/descendant/midheaven cusp rather than whole-sign house occupancy alone."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-DIG-SA",
+      "parent_passage": "BPHS-027-DIG-BALA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 7,
+        "verse_end": 7
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 7,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "SA",
+        "attribute": "HOUSE",
+        "operator": "EQ",
+        "value": 7
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-DIG-SA-O1",
+          "clause_id": "V11B-SHADBALA-DIG-SA",
+          "domain": "strength",
+          "event": "sa_dig_bala_peak",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Saturn occupies house 7, its classical zone of maximum directional strength (Dig Bala).",
+          "hi": "शनि भाव 7 में स्थित है, जो इसका शास्त्रीय सर्वाधिक दिग्बल स्थान है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 v. 7 directional strength peak for Saturn.",
+      "ambiguities": [
+        "Exact Dig Bala uses angular degrees from the nadir/ascendant/descendant/midheaven cusp rather than whole-sign house occupancy alone."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-SUBMIN-01",
+      "parent_passage": "BPHS-027-COMPONENT-MINIMUMS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 34,
+        "verse_end": 36
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-SUBMIN-01-O1",
+          "clause_id": "V11B-SHADBALA-SUBMIN-01",
+          "domain": "strength",
+          "event": "component_minimum_virupas",
+          "event_keys": [],
+          "direction": "MIXED",
+          "en": "BPHS Ch. 27 vv. 34–36 lists component Virupa benchmarks grouped as: Jupiter/Mercury/Sun (165, 35, 50, 112, 30), Moon/Venus (133, 50, 30, 100, 40), and Mars/Saturn (96, 30, 40, 67, 20) for Sthana, Dig, Kala, Cheshta, and Ayana Balas respectively in Santhanam's text.",
+          "hi": "बृहत्पाराशर होराशास्त्र अ. 27 श्लोक 34–36 में उप-बलों के न्यूनतम विरूप मानदंड इस प्रकार दिए हैं: गुरु/बुध/सूर्य (165, 35, 50, 112, 30), चन्द्र/शुक्र (133, 50, 30, 100, 40), तथा मंगल/शनि (96, 30, 40, 67, 20) — स्थान, दिग्, काल, चेष्टा एवं अयन बल के क्रम में (संथानम पाठानुसार)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 34–36.",
+      "ambiguities": [
+        "Notice the sums (392, 353, 253) do not equal the total Pinda thresholds in vv. 32–33 (390/420, 360/330, 300), and several commentators treat the 4th value (112/100/67) as Kala Bala and the 3rd (50/30/40) as Cheshta Bala. Total Rupa thresholds from vv. 32–33 remain the canonical benchmark."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-NODES-EXCLUDED",
+      "parent_passage": "BPHS-027-NODAL-EXCLUSION",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 1,
+        "verse_end": 1
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-NODES-EXCLUDED-O1",
+          "clause_id": "V11B-SHADBALA-NODES-EXCLUDED",
+          "domain": "strength",
+          "event": "nodes_excluded_from_shadbala",
+          "event_keys": [],
+          "direction": "MIXED",
+          "en": "Shadbala is computed strictly for the seven classical planets (Sun through Saturn). Rahu and Ketu are explicitly excluded, so no canonical Rupa threshold exists for the lunar nodes.",
+          "hi": "षड्बल की गणना केवल सात पारंपरिक ग्रहों (सूर्य से शनि) के लिए की जाती है। राहु और केतु को स्पष्ट रूप से बाहर रखा गया है, अतः उनके लिए कोई मानक रूप मानदंड नहीं है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 opening prose: 'These strengths are computed for the seven Planets from Sun to Saturn. The nodes are not considered.'",
+      "ambiguities": [
+        "Do NOT invent or impute a Shadbala Rupa threshold for RA or KE. Nodal strength must be evaluated qualitatively via dispositor, dignity conventions, conjunctions, and aspects."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-MEDIATION-01",
+      "parent_passage": "BPHS-027-HOUSE-MEDIATION",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 27,
+        "verse_start": 37,
+        "verse_end": 38
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-MEDIATION-01-O1",
+          "clause_id": "V11B-SHADBALA-MEDIATION-01",
+          "domain": "strength",
+          "event": "strongest_planet_delivers_effects",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Yogas and house significations manifest most prominently through the strongest planet associated with that house or yoga.",
+          "hi": "किसी भाव या योग से संबंधित फल मुख्यतः उस भाव या योग से जुड़े सर्वाधिक बली ग्रह के माध्यम से प्रकट होते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 27 vv. 37–38.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-CH28-ISHTA-01",
+      "parent_passage": "BPHS-028-ISHTA-KASHTA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 28,
+        "verse_start": 1,
+        "verse_end": 6
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-CH28-ISHTA-01-O1",
+          "clause_id": "V11B-SHADBALA-CH28-ISHTA-01",
+          "domain": "strength",
+          "event": "ishta_kashta_phala",
+          "event_keys": [],
+          "direction": "MIXED",
+          "en": "Ishta Phala (benefic tendency) and Kashta Phala (malefic tendency) synthesize Uchcha Rashmi (exaltation rays) and Cheshta Rashmi (motional rays) on a 0–60 scale, where Isht = ((Uchcha - 1)*10 + (Cheshta - 1)*10) / 2 and Kasht = 60 - Isht. These rays guide Dasha result tendencies.",
+          "hi": "इष्ट फल (शुभ प्रवृत्ति) और कष्ट फल (अशुभ प्रवृत्ति) उच्च रश्मि और चेष्टा रश्मि के आधार पर 0–60 के पैमाने पर निकाले जाते हैं: इष्ट = ((उच्च - 1)*10 + (चेष्टा - 1)*10) / 2 और कष्ट = 60 - इष्ट। ये दशा फल की दिशा समझने में सहायक होते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 28 vv. 1–6.",
+      "ambiguities": [
+        "Santhanam's Ch. 28 formula gives Sun's Cheshta Kendra as Sayana Sun + 3 Rashis, whereas some modern tools use ayanamsa-adjusted Sun directly or geometric mean sqrt(Uchcha_Bala * Cheshta_Bala)."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11B-SHADBALA-CH28-SUBHANKA-01",
+      "parent_passage": "BPHS-028-SAPTA-VARGA-SUBHANKA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 28,
+        "verse_start": 7,
+        "verse_end": 14
+      },
+      "category": "STRENGTH",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "PLANET_SELF",
+      "unconditional": true,
+      "conditions": {},
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11B-SHADBALA-CH28-SUBHANKA-01-O1",
+          "clause_id": "V11B-SHADBALA-CH28-SUBHANKA-01",
+          "domain": "strength",
+          "event": "saptavarga_subhanka",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Ch. 28 assigns Subhankas (auspicious points) by dignity: 60 (exaltation), 45 (Moolatrikona), 30 (own), 22 (great friend), 15 (friend), 8 (neutral), 4 (enemy), 2 (great enemy), and 0 (debilitation); Asubhanka = 60 - Subhanka. In other Vargas these values are halved. First five ranks are auspicious, sixth neutral, and last three inauspicious.",
+          "hi": "अध्याय 28 के अनुसार शुभंक: उच्च 60, मूलत्रिकोण 45, स्वराशि 30, अधिमित्र 22, मित्र 15, सम 8, शत्रु 4, अधिशत्रु 2, और नीच 0; अशुभंक = 60 - शुभंक। अन्य वर्गों में ये मान आधे हो जाते हैं। प्रथम पाँच शुभ, छठा सम और अंतिम तीन अशुभ माने जाते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 28 vv. 7–14.",
+      "ambiguities": [
+        "Unlike Vimshopaka Bala (which weights 6/7/10/16 Vargas summing to 20 points), BPHS Ch. 28 here describes Saptavarga Subhanka/Asubhanka scoring on a 0–60 scale; this file does NOT fabricate Vimshopaka weights from Ch. 28."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}
