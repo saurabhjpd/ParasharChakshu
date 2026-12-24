@@ -54,7 +54,8 @@
           "en": "Favors acquisition of wealth and blessings of children.",
           "hi": "धन और संतान सुख का समर्थन करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H01-O2",
@@ -66,7 +67,8 @@
           "en": "Traditional text notes potential friction with family, sternness, or working under others' direction.",
           "hi": "पारंपरिक ग्रंथ परिजनों से मतभेद, कठोरता या दूसरों के अधीन कार्य करने की प्रवृत्ति का उल्लेख करते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.13.",
@@ -117,7 +119,8 @@
           "en": "Bestows strong wealth and self-assurance.",
           "hi": "सुदृढ़ आर्थिक स्थिति और आत्मगौरव प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H02-O2",
@@ -129,7 +132,8 @@
           "en": "Classical text notes pride and possible challenges or delay in progeny matters.",
           "hi": "पारंपरिक ग्रंथ अभिमान तथा संतान सुख में विलंब या चुनौती की संभावना बताते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.14: Mentions 'two or more wives' classically.",
@@ -173,26 +177,30 @@
         {
           "outcome_id": "V9-LORD-02-H03-O1",
           "clause_id": "V9-LORD-02-H03",
-          "domain": "temperament",
+          "domain": "general",
           "event": "valor_wisdom_thrift",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "When associated with a benefic, fosters courage, wisdom, virtue, and thrift.",
           "hi": "शुभ ग्रह से संबंध होने पर साहस, विवेक, सद्गुण और मितव्ययिता को बढ़ावा देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H03-O2",
           "clause_id": "V9-LORD-02-H03",
-          "domain": "spirituality",
+          "domain": "spiritual_growth",
           "event": "heterodox_if_malefic",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "If afflicted by a malefic, may incline toward unconventional or heterodox views.",
           "hi": "पाप ग्रह से संबंध होने पर परंपरा-विरोधी या अपारंपरिक विचारों की ओर झुकाव हो सकता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "spirituality",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.15.",
@@ -238,12 +246,15 @@
           "clause_id": "V9-LORD-02-H04",
           "domain": "finance",
           "event": "all_kinds_of_wealth",
-          "event_keys": [],
+          "event_keys": [
+            "financial_gain"
+          ],
           "direction": "SUPPORT",
           "en": "Supports abundant and diverse forms of wealth; exalted and joined with Jupiter confers kingly stature.",
           "hi": "विविध प्रकार की संपत्ति प्रदान करता है; उच्च होकर गुरु से युति होने पर राजकीय स्तर की समृद्धि मिलती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "EVENT_ELIGIBLE"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.16.",
@@ -294,7 +305,8 @@
           "en": "Favors personal wealth and financially enterprising children.",
           "hi": "स्वयं के धन तथा आर्थिक रूप से उद्यमी संतान का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.17.",
@@ -345,19 +357,22 @@
           "en": "With a benefic, supports gaining wealth even through competitors or disputes.",
           "hi": "शुभ ग्रह के साथ होने पर प्रतिस्पर्धियों या विवादों के माध्यम से भी धन लाभ संभव है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H06-O2",
           "clause_id": "V9-LORD-02-H06",
-          "domain": "enemies",
+          "domain": "legal_disputes",
           "event": "loss_if_malefic",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "With a malefic, cautions of loss through rivals and physical vulnerability to the lower legs.",
           "hi": "पाप ग्रह के साथ होने पर शत्रुओं से हानि और पैरों/पिंडलियों में चोट या असुविधा की संभावना रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "enemies",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.18: Safened from literal 'mutilation of shanks'.",
@@ -408,7 +423,8 @@
           "en": "Classical text notably associates this placement with aptitude for healing or medical professions.",
           "hi": "पारंपरिक ग्रंथ इस स्थिति को चिकित्सा या उपचार संबंधी कार्यक्षेत्र में रुचि व योग्यता से जोड़ते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H07-O2",
@@ -420,7 +436,8 @@
           "en": "Warns of distractions in loyalty, amplified if afflicted by malefics.",
           "hi": "निष्ठा में भटकाव की चेतावनी, जो पापी प्रभाव में और बढ़ सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.19.",
@@ -471,7 +488,8 @@
           "en": "Supports abundant landed assets and accumulated wealth.",
           "hi": "प्रचुर भूमि और संचित धन का समर्थन करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H08-O2",
@@ -483,7 +501,8 @@
           "en": "Notes limited marital ease and reduced happiness from elder siblings.",
           "hi": "दांपत्य सुख में सीमा और बड़े भाई-बहन से कम सुख का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.20 (PDF OCR typo 'm6thtal' -> 'marital').",
@@ -534,7 +553,8 @@
           "en": "Confers wealth, diligence, skill, later-life happiness, pilgrimage, and ethical observance.",
           "hi": "धन, परिश्रम, दक्षता, उत्तरार्ध में सुख, तीर्थयात्रा और धर्म पालन का योग बनाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H09-O2",
@@ -546,7 +566,8 @@
           "en": "Traditional text notes mild health vulnerability during childhood before improving.",
           "hi": "बाल्यावस्था में स्वास्थ्य संवेदनशीलता का उल्लेख है, जो समय के साथ सुधरती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.21.",
@@ -597,7 +618,8 @@
           "en": "Supports honor, learning, and substantial wealth.",
           "hi": "सम्मान, विद्वत्ता और पर्याप्त धन-संपत्ति प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-02-H10-O2",
@@ -609,7 +631,8 @@
           "en": "Classical text notes limited happiness regarding children and sensuous tendencies.",
           "hi": "संतान सुख में कमी और इंद्रिय-आकर्षण की प्रवृत्ति का पारंपरिक उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.22.",
@@ -660,7 +683,8 @@
           "en": "Brings all kinds of wealth, persistent diligence, honor, and widespread fame.",
           "hi": "विविध संपत्ति, निरंतर परिश्रम, सम्मान और व्यापक यश दिलाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.23.",
@@ -711,7 +735,8 @@
           "en": "Indicates adventurous tendencies alongside reduced wealth retention, focus on others' assets, and strain with the eldest child.",
           "hi": "साहसिक प्रवृत्ति के साथ धन संचय में कमी, दूसरों के संसाधनों पर ध्यान और ज्येष्ठ संतान से असंतोष का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.24.",

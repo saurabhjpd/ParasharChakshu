@@ -55,15 +55,17 @@
           "clause_id": "V11A-CMP-C01",
           "domain": "general",
           "event": "tatkalika_friend",
-          "event_keys": [
-            "tatkalika_maitri",
-            "temporary_friend"
-          ],
+          "event_keys": [],
           "direction": "SUPPORT",
           "en": "Temporary (Tatkalika) friendship: in a given natal chart, planets placed in the 2nd, 3rd, 4th, 10th, 11th, or 12th house from one another are mutual temporary friends.",
           "hi": "तात्कालिक मैत्री: किसी जन्म कुंडली में परस्पर 2, 3, 4, 10, 11 या 12वें भाव में स्थित ग्रह एक-दूसरे के तात्कालिक मित्र होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "tatkalika_maitri",
+            "temporary_friend"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 v. 56. Matches parashar.contracts.dignity.TEMPORARY_FRIEND_HOUSES.",
@@ -115,15 +117,17 @@
           "clause_id": "V11A-CMP-C02",
           "domain": "general",
           "event": "tatkalika_enemy",
-          "event_keys": [
-            "tatkalika_maitri",
-            "temporary_enemy"
-          ],
+          "event_keys": [],
           "direction": "CAUTION",
           "en": "Temporary (Tatkalika) enmity: in a given natal chart, planets placed in the 1st, 5th, 6th, 7th, 8th, or 9th house from one another are mutual temporary enemies.",
           "hi": "तात्कालिक शत्रुता: किसी जन्म कुंडली में परस्पर 1, 5, 6, 7, 8 या 9वें भाव में स्थित ग्रह एक-दूसरे के तात्कालिक शत्रु होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "tatkalika_maitri",
+            "temporary_enemy"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 v. 56. Complement of TEMPORARY_FRIEND_HOUSES.",
@@ -162,15 +166,17 @@
           "clause_id": "V11A-CMP-C03",
           "domain": "general",
           "event": "panchadha_adhi_mitra",
-          "event_keys": [
-            "panchadha_maitri",
-            "adhi_mitra"
-          ],
+          "event_keys": [],
           "direction": "SUPPORT",
           "en": "Adhi Mitra (Extreme/Great Friend): Natural Friend (+1) + Temporary Friend (+1) = +2.",
           "hi": "अधिमित्र (परम मित्र): नैसर्गिक मित्र (+1) + तात्कालिक मित्र (+1) = +2।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "panchadha_maitri",
+            "adhi_mitra"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 vv. 57-58. Exact 5-tier score matches parashar.contracts.dignity.relation_code().",
@@ -211,15 +217,17 @@
           "clause_id": "V11A-CMP-C04",
           "domain": "general",
           "event": "panchadha_mitra",
-          "event_keys": [
-            "panchadha_maitri",
-            "mitra"
-          ],
+          "event_keys": [],
           "direction": "SUPPORT",
           "en": "Mitra (Friend): Friend (+1) on one count combined with Neutral (0) on the other = +1.",
           "hi": "मित्र: एक गणना में मित्र (+1) तथा दूसरी में सम (0) = +1।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "panchadha_maitri",
+            "mitra"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 vv. 57-58. Exact 5-tier score matches parashar.contracts.dignity.relation_code().",
@@ -260,15 +268,17 @@
           "clause_id": "V11A-CMP-C05",
           "domain": "general",
           "event": "panchadha_sama",
-          "event_keys": [
-            "panchadha_maitri",
-            "sama"
-          ],
+          "event_keys": [],
           "direction": "NEUTRAL",
           "en": "Sama (Neutral/Equal): Friend (+1) on one count combined with Enemy (-1) on the other = 0.",
           "hi": "सम (तटस्थ): एक गणना में मित्र (+1) तथा दूसरी में शत्रु (-1) = 0।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "panchadha_maitri",
+            "sama"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 vv. 57-58. Exact 5-tier score matches parashar.contracts.dignity.relation_code().",
@@ -309,15 +319,17 @@
           "clause_id": "V11A-CMP-C06",
           "domain": "general",
           "event": "panchadha_shatru",
-          "event_keys": [
-            "panchadha_maitri",
-            "shatru"
-          ],
+          "event_keys": [],
           "direction": "CAUTION",
           "en": "Shatru (Enemy): Enemy (-1) on one count combined with Neutral (0) on the other = -1.",
           "hi": "शत्रु: एक गणना में शत्रु (-1) तथा दूसरी में सम (0) = -1।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "panchadha_maitri",
+            "shatru"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 vv. 57-58. Exact 5-tier score matches parashar.contracts.dignity.relation_code().",
@@ -358,15 +370,17 @@
           "clause_id": "V11A-CMP-C07",
           "domain": "general",
           "event": "panchadha_adhi_shatru",
-          "event_keys": [
-            "panchadha_maitri",
-            "adhi_shatru"
-          ],
+          "event_keys": [],
           "direction": "CAUTION",
           "en": "Adhi Shatru (Extreme/Great Enemy): Natural Enemy (-1) + Temporary Enemy (-1) = -2.",
           "hi": "अधिशत्रु (परम शत्रु): नैसर्गिक शत्रु (-1) + तात्कालिक शत्रु (-1) = -2।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "panchadha_maitri",
+            "adhi_shatru"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 vv. 57-58. Exact 5-tier score matches parashar.contracts.dignity.relation_code().",
@@ -417,15 +431,17 @@
           "clause_id": "V11A-CMP-C08",
           "domain": "general",
           "event": "ratio_of_effects",
-          "event_keys": [
-            "dignity_ratio",
-            "compound_relationship"
-          ],
+          "event_keys": [],
           "direction": "SUPPORT",
           "en": "Classical dignity proportion (BPHS Ch. 3 vv. 59-60): auspicious yield is full (1) in Exaltation, 3/4 in Moolatrikona, 1/2 in Own sign, 1/4 in Friendly sign, 1/8 in Neutral sign, and nil (0) in Debilitation or Enemy sign; inauspicious proportion reverses this scale.",
           "hi": "शास्त्रीय फलानुपात (अध्याय 3, श्लोक 59-60): शुभ फल उच्च राशि में पूर्ण (1), मूलत्रिकोण में 3/4, स्वराशि में 1/2, मित्र राशि में 1/4, सम राशि में 1/8 तथा नीच/शत्रु राशि में शून्य (0) होता है; अशुभ फल का अनुपात इसके विपरीत होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "knowledge_tags": [
+            "dignity_ratio",
+            "compound_relationship"
+          ],
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 3 vv. 59-60.",

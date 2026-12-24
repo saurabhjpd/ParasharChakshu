@@ -54,7 +54,8 @@
           "en": "Bestows learning, virtues, ornaments, lands, conveyances, and maternal happiness.",
           "hi": "विद्या, सद्गुण, आभूषण, भूमि, वाहन और मातृ सुख प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.37.",
@@ -105,19 +106,22 @@
           "en": "Confers pleasures, diverse wealth, family life, honor, and boldness.",
           "hi": "सुख, विविध धन, पारिवारिक जीवन, सम्मान और साहस प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-04-H02-O2",
           "clause_id": "V9-LORD-04-H02",
-          "domain": "temperament",
+          "domain": "general",
           "event": "shrewd_disposition",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Notes a shrewd or overly calculating temperament.",
           "hi": "चतुर या अत्यधिक गणनात्मक स्वभाव का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.38.",
@@ -168,7 +172,8 @@
           "en": "Supports courage, helpers, generosity, charitable spirit, self-earned wealth, and good health.",
           "hi": "साहस, सेवक, उदारता, परोपकार, स्वार्जित धन और उत्तम स्वास्थ्य प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.39 (PDF OCR typo 'ch6thtable' -> 'charitable').",
@@ -212,14 +217,16 @@
         {
           "outcome_id": "V9-LORD-04-H04-O1",
           "clause_id": "V9-LORD-04-H04",
-          "domain": "status",
+          "domain": "public_status",
           "event": "ministerial_stature_and_comfort",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Confers high advisory stature, varied wealth, skill, virtue, learning, honor, and marital harmony.",
           "hi": "उच्च सलाहकार पद, विविध धन, दक्षता, सद्गुण, विद्या, सम्मान और दांपत्य सौहार्द प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.40.",
@@ -263,14 +270,16 @@
         {
           "outcome_id": "V9-LORD-04-H05-O1",
           "clause_id": "V9-LORD-04-H05",
-          "domain": "spirituality",
+          "domain": "spiritual_growth",
           "event": "happiness_popularity_devotion",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Brings happiness, popularity, spiritual devotion, virtue, honor, and self-earned wealth.",
           "hi": "सुख, लोकप्रियता, आध्यात्मिक निष्ठा, सद्गुण, सम्मान और स्वार्जित धन प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "spirituality",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.41.",
@@ -321,7 +330,8 @@
           "en": "Cautions of reduced maternal happiness, quick anger, questionable shortcuts, restlessness, and minor health vulnerability.",
           "hi": "मातृ सुख में कमी, क्रोध, अनुचित शॉर्टकट से सावधानी और सामान्य स्वास्थ्य संवेदनशीलता का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.42.",
@@ -372,7 +382,8 @@
           "en": "Confers a high degree of education and learning.",
           "hi": "उच्च शिक्षा और गहन अध्ययन प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-04-H07-O2",
@@ -384,7 +395,8 @@
           "en": "May give up ancestral property and feel hesitant or quiet in public assemblies.",
           "hi": "पैतृक संपत्ति से अलगाव और जनसभाओं में संकोच या मौन रहने की प्रवृत्ति हो सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.43.",
@@ -435,7 +447,8 @@
           "en": "Indicates reduced domestic comforts, parental happiness, and personal vitality.",
           "hi": "गृह-सुख, माता-पिता के सुख और शारीरिक उत्साह में कमी का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.44: Classically uses archaic term 'neuter', rendered safely as reduced vitality.",
@@ -479,14 +492,16 @@
         {
           "outcome_id": "V9-LORD-04-H09-O1",
           "clause_id": "V9-LORD-04-H09",
-          "domain": "spirituality",
+          "domain": "spiritual_growth",
           "event": "universal_affection_and_bliss",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Makes one dear to all, devoted to the divine, virtuous, honorable, and richly endowed with happiness.",
           "hi": "सबका प्रिय, ईश्वर-भक्त, सद्गुणी, सम्मानित और विविध सुखों से युक्त बनाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "spirituality",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.45 (PDF OCR typo 'land' -> 'kind').",
@@ -537,7 +552,8 @@
           "en": "Confers high honors, technical/scientific mastery, deep satisfaction, comforts, and self-control.",
           "hi": "उच्च सम्मान, तकनीकी/वैज्ञानिक कौशल, प्रसन्नता, सुख-सुविधा और इंद्रिय संयम प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.46: Classically describes 'alchemist' (Rasayana/scientific skill).",
@@ -581,14 +597,16 @@
         {
           "outcome_id": "V9-LORD-04-H11-O1",
           "clause_id": "V9-LORD-04-H11",
-          "domain": "temperament",
+          "domain": "general",
           "event": "generous_and_helpful",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Fosters liberality, virtue, charitable spirit, and helpfulness to others.",
           "hi": "उदारता, सद्गुण, दानशीलता और परोपकारी स्वभाव को बढ़ावा देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         },
         {
           "outcome_id": "V9-LORD-04-H11-O2",
@@ -600,7 +618,8 @@
           "en": "Classical text mentions possible concern regarding hidden/private health matters; non-diagnostic.",
           "hi": "पारंपरिक ग्रंथ गुप्त या निजी स्वास्थ्य संबंधी संवेदनशीलता का उल्लेख करते हैं; यह चिकित्सकीय निदान नहीं है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.47 (PDF OCR typo 'ch6thtable' -> 'charitable').",
@@ -651,7 +670,8 @@
           "en": "Traditional indication of reduced domestic comforts, poor habits, or sluggishness.",
           "hi": "गृहस्थ सुख में कमी, अनुचित आदतों या आलस्य की प्रवृत्ति का पारंपरिक संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.48.",

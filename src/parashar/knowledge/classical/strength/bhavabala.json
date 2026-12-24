@@ -49,7 +49,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -57,14 +57,16 @@
         {
           "outcome_id": "V11B-BHAVABALA-COMP-01-O1",
           "clause_id": "V11B-BHAVABALA-COMP-01",
-          "domain": "strength",
+          "domain": "general",
           "event": "bhava_adhipati_bala",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Bhava Adhipati Bala adds the net Shadbala strength acquired by the lord of a house to that house's total strength. A strong house lord elevates the house's capacity to manifest its significations.",
           "hi": "भावाधिपति बल के अंतर्गत संबंधित भाव के स्वामी ग्रह का संपूर्ण षड्बल उस भाव के कुल बल में जोड़ा जाता है। बली भावेश भाव के फलों को सुदृढ़ करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "strength",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 27 v. 29 ('superadd the strength, acquired by the Lord of that House').",
@@ -73,7 +75,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-BHAVABALA-COMP-02",
@@ -95,7 +98,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -103,14 +106,16 @@
         {
           "outcome_id": "V11B-BHAVABALA-COMP-02-O1",
           "clause_id": "V11B-BHAVABALA-COMP-02",
-          "domain": "strength",
+          "domain": "general",
           "event": "bhava_dig_bala",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Bhava Dig Bala (house directional strength) is derived by subtracting a reference angle from the house cusp based on its sign: 7th house for Gemini, Virgo, Libra, Aquarius, and first half of Sagittarius; 4th house for Aries, Taurus, Leo, first half of Capricorn, and second half of Sagittarius; Lagna for Cancer and Scorpio; 10th house for Pisces and second half of Capricorn. Arcs above 6 signs are deducted from 12 signs, converted to degrees, and divided by 3.",
           "hi": "भाव दिग्बल भाव में स्थित राशि के अनुसार निश्चित केन्द्र से अंतर निकालकर 3 से भाग देने पर प्राप्त होता है: मिथुन, कन्या, तुला, कुम्भ व धनु पूर्वार्द्ध के लिए सप्तम; मेष, वृष, सिंह, मकर पूर्वार्द्ध व धनु उत्तरार्द्ध के लिए चतुर्थ; कर्क व वृश्चिक के लिए लग्न; तथा मीन व मकर उत्तरार्द्ध के लिए दशम भाव घटाया जाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "strength",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 27 vv. 26–28.",
@@ -119,7 +124,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-BHAVABALA-COMP-03",
@@ -141,7 +147,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -149,14 +155,16 @@
         {
           "outcome_id": "V11B-BHAVABALA-COMP-03-O1",
           "clause_id": "V11B-BHAVABALA-COMP-03",
-          "domain": "strength",
+          "domain": "general",
           "event": "bhava_drishti_bala",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Bhava Drishti Bala (house aspectual strength) increases house strength by one-fourth of benefic aspect Pinda and reduces it by one-fourth of malefic aspect Pinda. If Jupiter or Mercury aspects the house, its Drik Bala is added in full per Santhanam's rendering.",
           "hi": "भाव दृक् बल के अनुसार भाव पर शुभ दृष्टि पिंड का चौथाई जोड़ा जाता है और अशुभ दृष्टि पिंड का चौथाई घटाया जाता है। संथानम पाठानुसार गुरु या बुध की दृष्टि होने पर उस ग्रह का दृक् बल भी जोड़ा जाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "strength",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 27 vv. 28–29.",
@@ -165,7 +173,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-BHAVABALA-SPEC-01",
@@ -187,7 +196,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -195,21 +204,24 @@
         {
           "outcome_id": "V11B-BHAVABALA-SPEC-01-O1",
           "clause_id": "V11B-BHAVABALA-SPEC-01",
-          "domain": "strength",
+          "domain": "general",
           "event": "benefic_occupancy_plus_1_rupa",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "A house occupied by Jupiter or Mercury receives an addition of 1 Rupa (60 Virupas) to its net house strength.",
           "hi": "गुरु या बुध से युक्त भाव को उसके कुल भाव बल में 1 रूप (60 विरूप) की अतिरिक्त वृद्धि मिलती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "strength",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 27 v. 30.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-BHAVABALA-SPEC-02",
@@ -231,7 +243,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -239,14 +251,16 @@
         {
           "outcome_id": "V11B-BHAVABALA-SPEC-02-O1",
           "clause_id": "V11B-BHAVABALA-SPEC-02",
-          "domain": "strength",
+          "domain": "general",
           "event": "malefic_occupancy_minus_1_rupa",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "A house occupied by Saturn, Mars, or the Sun incurs a reduction of 1 Rupa (60 Virupas) in its net house strength.",
           "hi": "शनि, मंगल या सूर्य से युक्त भाव के कुल भाव बल में 1 रूप (60 विरूप) की कमी होती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "strength",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 27 v. 30.",
@@ -255,7 +269,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-BHAVABALA-SPEC-03",
@@ -277,7 +292,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -285,14 +300,16 @@
         {
           "outcome_id": "V11B-BHAVABALA-SPEC-03-O1",
           "clause_id": "V11B-BHAVABALA-SPEC-03",
-          "domain": "strength",
+          "domain": "general",
           "event": "rising_sign_time_bonus_15_virupas",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "15 Virupas are added to houses falling in Seershodaya (head-rising) signs for daytime births, dual signs for twilight births, and Prishtodaya (back-rising) signs for nighttime births.",
           "hi": "दिन में जन्म होने पर शीर्षोदय राशि वाले भावों को, संध्या में जन्म होने पर द्विस्वभाव (उभयोदय) राशि वाले भावों को, और रात्रि में जन्म होने पर पृष्ठोदय राशि वाले भावों को 15 विरूप अतिरिक्त जोड़े जाते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "strength",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 27 v. 31.",
@@ -301,7 +318,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-BHAVABALA-CH28-01",
@@ -323,7 +341,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -331,14 +349,16 @@
         {
           "outcome_id": "V11B-BHAVABALA-CH28-01-O1",
           "clause_id": "V11B-BHAVABALA-CH28-01",
-          "domain": "strength",
+          "domain": "general",
           "event": "house_lord_ashtakavarga_synthesis",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Actual house results combine the strength of the house, its lord, occupants, aspects, planetary dignities, and Ashtakavarga Bindus (adding auspicious Bindus and deducting inauspicious points). If a house spans two signs, both lords are checked, prioritizing the sign with more Bindus (or averaging if both are high).",
           "hi": "भाव के वास्तविक फल भाव बल, भावेश बल, भावस्थित ग्रह, दृष्टि, मर्यादा और अष्टकवर्ग बिंदुओं के संयोग से जाने जाते हैं। यदि कोई भाव दो राशियों में फैला हो, तो दोनों स्वामियों को देखकर अधिक बिंदु वाली राशि को प्राथमिकता (या समान होने पर औसत) दी जाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "strength",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 28 vv. 15–20.",
@@ -347,7 +367,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     }
   ]
 }

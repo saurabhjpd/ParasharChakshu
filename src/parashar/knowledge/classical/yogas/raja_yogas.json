@@ -48,14 +48,16 @@
         {
           "outcome_id": "V10A-RAJA-C01-O1",
           "clause_id": "V10A-RAJA-C01",
-          "domain": "status",
+          "domain": "public_status",
           "event": "fame_recognition",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Maha Raja Yoga: mutual sign exchange between the 1st and 5th lords indicates notable fame and public recognition.",
           "hi": "महा राजयोग: लग्नेश और पंचमेश का परस्पर राशि परिवर्तन उल्लेखनीय यश और सामाजिक प्रतिष्ठा का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V10A-RAJA-C01-O2",
@@ -67,7 +69,8 @@
           "en": "Supports overall happiness, dignity, and fortunate life direction.",
           "hi": "समग्र सुख, गरिमा और शुभ जीवन दिशा का समर्थन करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.6-7 (first limb: Lagna lord & 5th lord exchange). Uses LORD_01/LORD_05 placeholders for lead integration.",
@@ -251,14 +254,16 @@
         {
           "outcome_id": "V10A-RAJA-C02-O1",
           "clause_id": "V10A-RAJA-C02",
-          "domain": "status",
+          "domain": "public_status",
           "event": "authority_royal_status",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Benefics occupying the 1st, 2nd, and 4th houses with a malefic in the 3rd house indicate high authority or royal-like status.",
           "hi": "लग्न, द्वितीय और चतुर्थ भाव में शुभ ग्रह तथा तृतीय भाव में पाप ग्रह उच्च अधिकार या राजतुल्य स्थिति का संकेत देते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.17 verbatim.",
@@ -384,14 +389,18 @@
         {
           "outcome_id": "V10A-RAJA-C03-O1",
           "clause_id": "V10A-RAJA-C03",
-          "domain": "wealth",
+          "domain": "finance",
           "event": "wealth_prosperity",
-          "event_keys": [],
+          "event_keys": [
+            "financial_gain"
+          ],
           "direction": "SUPPORT",
           "en": "An exalted Moon, Jupiter, Venus, or Mercury in the 2nd house strongly favors wealth accumulation and prosperity.",
           "hi": "द्वितीय भाव में उच्च के चंद्र, गुरु, शुक्र या बुध धन संचय और समृद्धि का प्रबल समर्थन करते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "wealth",
+          "outcome_class": "EVENT_ELIGIBLE"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.18 verbatim.",
@@ -516,14 +525,18 @@
         {
           "outcome_id": "V10A-RAJA-C04-O1",
           "clause_id": "V10A-RAJA-C04",
-          "domain": "status",
+          "domain": "public_status",
           "event": "authority_rise",
-          "event_keys": [],
+          "event_keys": [
+            "professional_recognition"
+          ],
           "direction": "SUPPORT",
           "en": "With 6th, 8th, and 12th lords debilitated, in enemy signs, or combust while the 1st lord is in own/exalted sign, Raja Yoga favors rise in stature.",
           "hi": "षष्ठेश, अष्टमेश और द्वादशेश नीच, शत्रु राशि या अस्त हों तथा लग्नेश स्वराशि या उच्च का हो तो राजयोग से पद-प्रतिष्ठा में वृद्धि होती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "EVENT_ELIGIBLE"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.20. Full aspect of Lagna lord on Lagna requires house-lord aspect support.",
@@ -580,7 +593,8 @@
           "en": "A 10th lord in own or exaltation sign aspecting the Lagna indicates strong career authority and royal-like recognition.",
           "hi": "स्वराशि या उच्च के दशमेश की लग्न पर दृष्टि प्रबल कार्यक्षेत्रीय अधिकार और राजतुल्य सम्मान का संकेत देती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.21 (first half). Uses LORD_10 placeholder.",
@@ -642,14 +656,16 @@
         {
           "outcome_id": "V10A-RAJA-C06-O1",
           "clause_id": "V10A-RAJA-C06",
-          "domain": "status",
+          "domain": "public_status",
           "event": "authority_kingdom",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Mutual connection between the 9th and 5th lords (conjunction or mutual 7th) forms a premier Raja Yoga supporting high command and honour.",
           "hi": "नवमेश और पंचमेश की युति अथवा परस्पर सप्तम स्थिति श्रेष्ठ राजयोग बनाती है, जो उच्च पद और सम्मान का समर्थन करती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.33-34. Uses LORD_09/LORD_05 placeholders.",
@@ -709,14 +725,18 @@
         {
           "outcome_id": "V10A-RAJA-C07-O1",
           "clause_id": "V10A-RAJA-C07",
-          "domain": "status",
+          "domain": "public_status",
           "event": "authority_rise",
-          "event_keys": [],
+          "event_keys": [
+            "professional_recognition"
+          ],
           "direction": "SUPPORT",
           "en": "Exchange between the 4th lord in the 10th and the 10th lord in the 4th creates a strong Kendra Raja Yoga when linked with the 5th and 9th lords.",
           "hi": "चतुर्थेश दशम भाव में और दशमेश चतुर्थ भाव में होने पर (तथा पंचमेश-नवमेश से संबंध होने पर) प्रबल केंद्र राजयोग बनता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "EVENT_ELIGIBLE"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.35. Uses LORD_04/LORD_10 placeholders.",
@@ -792,14 +812,16 @@
         {
           "outcome_id": "V10A-RAJA-C08-O1",
           "clause_id": "V10A-RAJA-C08",
-          "domain": "status",
+          "domain": "public_status",
           "event": "widespread_fame",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Lords of the 1st, 4th, 5th, and 10th houses occupying the 9th house together signify rulership and fame spreading in all directions.",
           "hi": "लग्नेश, चतुर्थेश, पंचमेश और दशमेश की नवम भाव में युति चारों दिशाओं में फैलने वाले यश और नेतृत्व का संकेत देती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.36 verbatim.",
@@ -888,7 +910,8 @@
           "en": "Dharma-Karmadhipati / Kendra-Trikona Yoga: union of the 4th or 10th lord with the 5th or 9th lord indicates high status, leadership, and righteous achievement.",
           "hi": "धर्म-कर्माधिपति / केंद्र-त्रिकोण राजयोग: चतुर्थेश या दशमेश की पंचमेश या नवमेश के साथ युति उच्च पद, नेतृत्व और धर्मसम्मत सफलता का संकेत देती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.37 verbatim.",
@@ -967,14 +990,18 @@
         {
           "outcome_id": "V10A-RAJA-C10-O1",
           "clause_id": "V10A-RAJA-C10",
-          "domain": "status",
+          "domain": "public_status",
           "event": "authority_rise",
-          "event_keys": [],
+          "event_keys": [
+            "professional_recognition"
+          ],
           "direction": "SUPPORT",
           "en": "The 5th lord placed in the 1st, 4th, or 10th house and conjunct the 9th or 1st lord indicates attainment of commanding status.",
           "hi": "पंचमेश लग्न, चतुर्थ या दशम भाव में होकर नवमेश या लग्नेश से युत हो तो उच्च पद एवं प्रतिष्ठा की प्राप्ति का संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "EVENT_ELIGIBLE"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.38 verbatim.",
@@ -1059,26 +1086,32 @@
         {
           "outcome_id": "V10A-RAJA-C11-O1",
           "clause_id": "V10A-RAJA-C11",
-          "domain": "status",
+          "domain": "public_status",
           "event": "royal_status",
-          "event_keys": [],
+          "event_keys": [
+            "professional_recognition"
+          ],
           "direction": "SUPPORT",
           "en": "Jupiter in its own sign in the 9th house conjunct Venus or the 5th lord indicates attainment of high or royal status.",
           "hi": "नवम भाव में स्वराशि का गुरु शुक्र अथवा पंचमेश के साथ युत हो तो उच्च या राजतुल्य पद का संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "EVENT_ELIGIBLE"
         },
         {
           "outcome_id": "V10A-RAJA-C11-O2",
           "clause_id": "V10A-RAJA-C11",
-          "domain": "fortune",
+          "domain": "spiritual_growth",
           "event": "dharma_fortune",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Strongly supports fortune, wisdom, and honorable patronage.",
           "hi": "भाग्य, विवेक और सम्मानजनक संरक्षण का प्रबल समर्थन करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "fortune",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.39 verbatim. Directly executable using CONJUNCT_HOUSE_LORD.",
@@ -1162,14 +1195,16 @@
         {
           "outcome_id": "V10A-RAJA-C12-O1",
           "clause_id": "V10A-RAJA-C12",
-          "domain": "status",
+          "domain": "public_status",
           "event": "raja_yoga_influence",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Moon and Venus placed mutually in the 3rd and 11th houses form a Raja Yoga supporting charm, influence, and worldly elevation.",
           "hi": "चंद्र और शुक्र का परस्पर तृतीय एवं एकादश भाव में स्थित होना राजयोग का निर्माण करता है, जो प्रभाव और उन्नति का समर्थन करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.41 (house-axis limb; verse adds 'and receiving Aspects from each other, while they are placed elsewhere').",
@@ -1299,14 +1334,18 @@
         {
           "outcome_id": "V10A-RAJA-C13-O1",
           "clause_id": "V10A-RAJA-C13",
-          "domain": "status",
+          "domain": "public_status",
           "event": "royal_status",
-          "event_keys": [],
+          "event_keys": [
+            "professional_recognition"
+          ],
           "direction": "SUPPORT",
           "en": "If Jupiter, Venus, or Mercury is exalted while a natural benefic occupies a Kendra, the native may rise to royal or eminent standing.",
           "hi": "यदि गुरु, शुक्र या बुध उच्च राशि में हों और कोई शुभ ग्रह केंद्र में स्थित हो तो जातक उच्च या राजतुल्य पद प्राप्त कर सकता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "EVENT_ELIGIBLE"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.47 verbatim.",
@@ -1446,14 +1485,16 @@
         {
           "outcome_id": "V10A-RAJA-C14-O1",
           "clause_id": "V10A-RAJA-C14",
-          "domain": "status",
+          "domain": "public_status",
           "event": "ascend_high_position",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "With all natural benefics in Kendras and natural malefics in the 3rd, 6th, and 11th houses, strong elevation to authority is indicated regardless of birth station.",
           "hi": "सभी शुभ ग्रह केंद्र में और पाप ग्रह तृतीय, षष्ठ एवं एकादश भाव में हों तो साधारण पृष्ठभूमि से भी उच्च पद की प्राप्ति का संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 39 v.48 verbatim.",
@@ -1507,7 +1548,8 @@
           "en": "Sign exchange between the 10th and 1st lords strongly supports close association with high authority, leadership, and governmental circles.",
           "hi": "दशमेश और लग्नेश का परस्पर राशि परिवर्तन उच्च सत्ता, नेतृत्व और शासन वर्ग से घनिष्ठ संबंध का प्रबल समर्थन करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 40 v.13 verbatim. Uses LORD_10/LORD_01 placeholders.",
@@ -1574,14 +1616,16 @@
         {
           "outcome_id": "V10A-RAJA-C16-O1",
           "clause_id": "V10A-RAJA-C16",
-          "domain": "status",
+          "domain": "public_status",
           "event": "ministerial_authority",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The Lagna lord conjunct the 5th lord in a Kendra or Trikona indicates royal, ministerial, or high advisory standing.",
           "hi": "लग्नेश और पंचमेश की केंद्र या त्रिकोण में युति राजतुल्य, मंत्री या उच्च परामर्शदात्री स्थिति का संकेत देती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 40 v.15 (Lagna-lord limb; alternative Atmakaraka limb requires Jaimini Karaka facts).",
@@ -1731,14 +1775,16 @@
         {
           "outcome_id": "V10A-RAJA-C17-O1",
           "clause_id": "V10A-RAJA-C17",
-          "domain": "status",
+          "domain": "public_status",
           "event": "kendra_trikona_raja_yoga",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "A relationship between a Kendra lord (Vishnu Sthana) and a Trikona lord (Lakshmi Sthana) produces a classic Raja Yoga.",
           "hi": "केंद्रेश (विष्णु स्थान) और त्रिकोणेश (लक्ष्मी स्थान) के बीच संबंध होने से प्रसिद्ध राजयोग का निर्माण होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 41 v.28. Covers conjunction and sign exchange; Santhanam notes additional mutual aspect and Navamsha exchange relationships.",

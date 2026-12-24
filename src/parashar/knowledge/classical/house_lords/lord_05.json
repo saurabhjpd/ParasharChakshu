@@ -54,19 +54,22 @@
           "en": "Supports scholarly brilliance and happiness through children.",
           "hi": "विद्वत्ता और संतान सुख को बढ़ावा देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-05-H01-O2",
           "clause_id": "V9-LORD-05-H01",
-          "domain": "temperament",
+          "domain": "general",
           "event": "stingy_or_calculating_caution",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Cautions against excessive thriftiness, shrewdness, or coveting others' resources.",
           "hi": "अत्यधिक कंजूसी, कुटिलता या दूसरों की संपत्ति पर लालच से बचने की चेतावनी है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.49.",
@@ -117,7 +120,8 @@
           "en": "Favors abundant wealth, children, leadership of family, honor, devotion to spouse, and worldly fame.",
           "hi": "प्रचुर धन, संतान सुख, परिवार का नेतृत्व, सम्मान, जीवनसाथी के प्रति निष्ठा और यश प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.50.",
@@ -161,26 +165,30 @@
         {
           "outcome_id": "V9-LORD-05-H03-O1",
           "clause_id": "V9-LORD-05-H03",
-          "domain": "siblings",
+          "domain": "general",
           "event": "attached_to_siblings",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Fosters attachment to siblings and strong focus on one's own work.",
           "hi": "भाई-बहनों से जुड़ाव और अपने कार्य के प्रति एकाग्रता प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "siblings",
+          "outcome_class": "REFERENCE_ONLY"
         },
         {
           "outcome_id": "V9-LORD-05-H03-O2",
           "clause_id": "V9-LORD-05-H03",
-          "domain": "temperament",
+          "domain": "general",
           "event": "gossip_or_miserly_tendency",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Notes occasional tendency toward gossip or excessive frugality.",
           "hi": "गपशप या अत्यधिक कंजूसी की प्रवृत्ति का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.51.",
@@ -224,14 +232,16 @@
         {
           "outcome_id": "V9-LORD-05-H04-O1",
           "clause_id": "V9-LORD-05-H04",
-          "domain": "status",
+          "domain": "public_status",
           "event": "leadership_and_maternal_bliss",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Confers happiness, maternal bliss, wealth, intelligence, and leadership or advisory stature.",
           "hi": "सुख, मातृ सुख, धन, बुद्धि और नेतृत्व या सलाहकार/गुरु पद का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.52.",
@@ -282,7 +292,8 @@
           "en": "Supports progeny when influenced by a benefic; also makes one virtuous and dear to friends.",
           "hi": "शुभ प्रभाव में संतान सुख देता है तथा व्यक्ति को सद्गुणी और मित्रों का प्रिय बनाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-05-H05-O2",
@@ -294,7 +305,8 @@
           "en": "When afflicted by malefics in the 5th, classical text cautions of difficulty or absence of progeny.",
           "hi": "पापी प्रभाव होने पर संतान प्राप्ति में बाधा या विलंब की पारंपरिक चेतावनी है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.53.",
@@ -345,7 +357,8 @@
           "en": "Traditional indication of friction with children, setbacks, or turning toward adoption/mentorship.",
           "hi": "संतान से मतभेद, चुनौतियाँ अथवा दत्तक संतान/संरक्षण की ओर झुकाव का पारंपरिक संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.54.",
@@ -389,14 +402,16 @@
         {
           "outcome_id": "V9-LORD-05-H07-O1",
           "clause_id": "V9-LORD-05-H07",
-          "domain": "spirituality",
+          "domain": "spiritual_growth",
           "event": "honor_religion_and_children",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Makes one honorable, deeply ethical/religious, blessed with children, and helpful to others.",
           "hi": "सम्मानित, धार्मिक, संतान-सुख से युक्त और परोपकारी बनाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "spirituality",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.55.",
@@ -447,7 +462,8 @@
           "en": "Indicates reduced progeny happiness, irritability, and lower contentment.",
           "hi": "संतान सुख में कमी, क्रोध और असंतोष का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-05-H08-O2",
@@ -459,7 +475,8 @@
           "en": "Classical text mentions respiratory/cough sensitivity; strictly non-diagnostic.",
           "hi": "पारंपरिक ग्रंथ खाँसी या श्वसन संबंधी संवेदनशीलता का उल्लेख करते हैं; यह चिकित्सकीय निदान नहीं है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.56.",
@@ -503,14 +520,16 @@
         {
           "outcome_id": "V9-LORD-05-H09-O1",
           "clause_id": "V9-LORD-05-H09",
-          "domain": "status",
+          "domain": "public_status",
           "event": "author_fame_and_nobility",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Confers princely stature, authorship of valuable works, fame, and distinction in one's lineage.",
           "hi": "उच्च प्रतिष्ठा, ग्रंथ-लेखन क्षमता, यश और कुल में गौरव प्राप्त होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.57.",
@@ -561,7 +580,8 @@
           "en": "Produces a classical Raja Yoga bringing authority, pleasures, and great fame.",
           "hi": "शास्त्रीय राजयोग निर्मित करता है जो अधिकार, सुख और व्यापक प्रसिद्धी दिलाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.58.",
@@ -612,7 +632,8 @@
           "en": "Confers learning, popularity, authorship, high skill, children, and financial abundance.",
           "hi": "विद्वत्ता, लोकप्रियता, लेखन प्रतिभा, दक्षता, संतान सुख और प्रचुर धन प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.59.",
@@ -663,7 +684,8 @@
           "en": "Classical text notes limited joy from biological children and points toward adoption or mentoring others.",
           "hi": "स्वयं की संतान से कम सुख और दत्तक संतान या दूसरों के मार्गदर्शन की संभावना का पारंपरिक उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.60.",

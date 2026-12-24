@@ -54,7 +54,8 @@
           "en": "Supports self-made wealth, devotional nature, courage, and practical intelligence.",
           "hi": "स्वार्जित धन, धार्मिक स्वभाव, पराक्रम और व्यावहारिक बुद्धि प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H01-O2",
@@ -66,7 +67,8 @@
           "en": "Classical text notes practical intelligence even without extensive formal scholarship.",
           "hi": "औपचारिक अध्ययन कम होने पर भी व्यावहारिक बुद्धिमत्ता का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.25.",
@@ -110,14 +112,16 @@
         {
           "outcome_id": "V9-LORD-03-H02-O1",
           "clause_id": "V9-LORD-03-H02",
-          "domain": "temperament",
+          "domain": "general",
           "event": "low_drive_and_dissatisfaction",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Traditional text cautions of reduced courage or effort, weight gain, dissatisfaction, and coveting others' resources.",
           "hi": "साहस या प्रयास में कमी, स्थूलता, असंतोष और दूसरों की संपत्ति पर दृष्टि की पारंपरिक चेतावनी है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.26.",
@@ -161,14 +165,16 @@
         {
           "outcome_id": "V9-LORD-03-H03-O1",
           "clause_id": "V9-LORD-03-H03",
-          "domain": "siblings",
+          "domain": "general",
           "event": "sibling_happiness_and_prosperity",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Brings happiness through siblings, wealth, children, cheerfulness, and deep contentment.",
           "hi": "भाई-बहनों से सुख, धन, संतान, प्रसन्नता और अत्यधिक संतोष प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "siblings",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.27.",
@@ -219,7 +225,8 @@
           "en": "Supports happiness, financial comfort, and intelligence.",
           "hi": "सुख, धन-संपत्ति और बुद्धिमत्ता प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H04-O2",
@@ -231,7 +238,8 @@
           "en": "Classical text cautions of temperament clashes with the spouse.",
           "hi": "पारंपरिक ग्रंथ जीवनसाथी के स्वभाव के कारण मतभेद या चुनौती की संभावना बताते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.28.",
@@ -282,7 +290,8 @@
           "en": "Supports virtuous conduct and blessings of children.",
           "hi": "सद्गुण और संतान सुख को बढ़ावा देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H05-O2",
@@ -294,7 +303,8 @@
           "en": "If afflicted by malefics, cautions of a domineering or difficult spouse.",
           "hi": "पापी प्रभाव होने पर कठोर या प्रभावी स्वभाव वाले जीवनसाथी का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.29.",
@@ -345,19 +355,22 @@
           "en": "Supports affluence and warm ties with maternal aunt.",
           "hi": "संपन्नता और मौसी से स्नेहपूर्ण संबंधों का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H06-O2",
           "clause_id": "V9-LORD-03-H06",
-          "domain": "siblings",
+          "domain": "general",
           "event": "friction_with_siblings",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "May bring friction with siblings and distant ties with maternal uncle.",
           "hi": "भाई-बहनों से मतभेद और मामा पक्ष से तनाव की संभावना हो सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "siblings",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.30.",
@@ -408,7 +421,8 @@
           "en": "Inclines toward serving authority or government institutions with improved happiness later in life.",
           "hi": "शासन या प्रतिष्ठित सेवा में रुचि तथा जीवन के उत्तरार्ध में सुख का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H07-O2",
@@ -420,7 +434,8 @@
           "en": "Notes lower ease during boyhood before settling into contentment.",
           "hi": "बाल्यावस्था में संघर्ष के बाद जीवन में स्थिरता और सुख का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.31.",
@@ -471,7 +486,8 @@
           "en": "Classical text cautions of dependent livelihood, dishonest temptations, and risk around public/authority settings; non-deterministic.",
           "hi": "दूसरों की सेवा पर निर्भर आजीविका, अनुचित प्रवृत्तियों से सावधानी और अधिकार-क्षेत्र से जुड़े जोखिमों का पारंपरिक संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.32: Safened from literal 'will die at the gate of the royal palace'.",
@@ -522,7 +538,8 @@
           "en": "Supports rise in fortune through spouse, along with progeny and general comforts.",
           "hi": "जीवनसाथी के माध्यम से भाग्योदय, संतान और अन्य सुखों का समर्थन करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H09-O2",
@@ -534,7 +551,8 @@
           "en": "Classical text notes limited bliss or distance with the father.",
           "hi": "पिता से सुख या निकटता में कमी का पारंपरिक उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.33.",
@@ -585,19 +603,22 @@
           "en": "Confers broad happiness and self-made wealth through career efforts.",
           "hi": "विविध सुखों और कर्म द्वारा स्वार्जित धन प्राप्ति का योग बनाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H10-O2",
           "clause_id": "V9-LORD-03-H10",
-          "domain": "temperament",
+          "domain": "general",
           "event": "unwise_associations_caution",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Cautions against unwise or manipulative personal associations.",
           "hi": "अनुचित या स्वार्थी संगति से सावधानी रखने का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.34 (PDF OCR typo 'lands' -> 'kinds').",
@@ -648,7 +669,8 @@
           "en": "Consistently supports gains in trade/commerce, practical intelligence, and enterprise.",
           "hi": "व्यापार में निरंतर लाभ, व्यावहारिक बुद्धि और साहसिक उद्यम का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.35: Notes practical skill even with limited formal literacy, and service to others.",
@@ -692,14 +714,16 @@
         {
           "outcome_id": "V9-LORD-03-H12-O1",
           "clause_id": "V9-LORD-03-H12",
-          "domain": "expenses",
+          "domain": "finance",
           "event": "unwise_expenses_and_father_strain",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Traditional text cautions of spending on unproductive deeds and strained relations with father.",
           "hi": "अनुचित कार्यों पर व्यय और पिता के साथ तनावपूर्ण संबंधों की पारंपरिक चेतावनी है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "expenses",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-03-H12-O2",
@@ -711,7 +735,8 @@
           "en": "May still bring good fortune through a supportive female partner or relative.",
           "hi": "किसी सहयोगी महिला या जीवनसाथी के माध्यम से भाग्योदय की संभावना रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.36.",

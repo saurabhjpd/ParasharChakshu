@@ -57,7 +57,8 @@
           "en": "With the 7th lord in its own sign or exaltation, the native is traditionally indicated to derive full happiness through spouse and marriage.",
           "hi": "सप्तमेश के स्वराशि या उच्च राशि में स्थित होने पर जीवनसाथी और विवाह से पूर्ण सुख प्राप्त होने का शास्त्रीय संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.1: 7th lord in own rashi or exaltation.",
@@ -129,7 +130,8 @@
           "en": "When the 7th lord is placed in the 6th, 8th, or 12th house without own-sign or exaltation dignity, the spouse may experience heightened health sensitivity or recurring strain.",
           "hi": "सप्तमेश के छठे, आठवें या बारहवें भाव में स्वराशि अथवा उच्च के बिना स्थित होने पर जीवनसाथी के स्वास्थ्य में संवेदनशीलता या बार-बार तनाव की आशंका रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.2: explicitly exempted for own or exalted placement.",
@@ -180,7 +182,8 @@
           "en": "Venus placed in the 7th house is classically associated with heightened sensual desire and strong attachment to romantic pursuits.",
           "hi": "सप्तम भाव में शुक्र की स्थिति को शास्त्रीय रूप से अत्यधिक कामेच्छा और भोग-विलास के प्रति तीव्र आकर्षण से जोड़ा जाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.3 first sentence. Second sentence separated into C04.",
@@ -231,7 +234,8 @@
           "en": "When Venus as marriage significator is afflicted by malefic association in any house, classical texts warn of potential strain, separation, or vulnerability in marriage.",
           "hi": "विवाह कारक शुक्र के किसी भी भाव में पाप ग्रह के योग या प्रभाव से पीड़ित होने पर वैवाहिक जीवन में तनाव, विच्छेद या प्रतिकूलता की संभावना बताई गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.3 second sentence; text says 'conjunct a malefic in any House'. Safely framed without deterministic loss claims.",
@@ -269,7 +273,7 @@
             "condition_id": "V9-BHAVA-07-C05-L1",
             "planet": "LORD_07",
             "reference": "LAGNA",
-            "attribute": "STRENGTH",
+            "attribute": "STRENGTH_RATIO",
             "operator": "GTE",
             "value": 1.0
           },
@@ -289,26 +293,30 @@
         {
           "outcome_id": "V9-BHAVA-07-C05-O1",
           "clause_id": "V9-BHAVA-07-C05",
-          "domain": "wealth",
+          "domain": "finance",
           "event": "prosperity_and_resources",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "A strong 7th lord associated with or aspected by a benefic supports wealth and material prosperity.",
           "hi": "बलवान सप्तमेश का शुभ ग्रह से युत या दृष्ट होना धन-समृद्धि और साधनों में सहायक होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "wealth",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-BHAVA-07-C05-O2",
           "clause_id": "V9-BHAVA-07-C05",
-          "domain": "reputation",
+          "domain": "public_status",
           "event": "honour_and_fortune",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The same configuration traditionally indicates honour, happiness, and general good fortune.",
           "hi": "यही योग पारंपरिक रूप से मान-सम्मान, सुख और सौभाग्य का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "reputation",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.4-5 first half: strong 7th lord conjunct or aspected by benefic.",
@@ -374,7 +382,8 @@
           "en": "When the 7th lord is debilitated, combust, or in an enemy sign, classical doctrine cautions of marital strain, spouse health vulnerability, or multiple relationship cycles.",
           "hi": "सप्तमेश के नीच, अस्त या शत्रु राशि में होने पर वैवाहिक कठिनाइयों, जीवनसाथी के स्वास्थ्य तनाव या एकाधिक विवाह-चक्रों की संभावना मानी जाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.4-5 second half.",
@@ -442,7 +451,8 @@
           "en": "The 7th lord placed in a sign of Saturn or Venus while receiving a benefic aspect is classically linked with the possibility of more than one marriage or major partnership.",
           "hi": "सप्तमेश के शनि या शुक्र की राशि में स्थित होकर शुभ ग्रह से दृष्ट होने पर एक से अधिक विवाह या प्रमुख संबंधों की संभावना बताई गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.6. Signs: Taurus(2), Libra(7) for Venus; Capricorn(10), Aquarius(11) for Saturn.",
@@ -493,7 +503,8 @@
           "en": "The Sun in the 7th house classically indicates unconventional or distant partnership associations and requires conscious balance of ego in marriage.",
           "hi": "सप्तम भाव में सूर्य की स्थिति शास्त्रीय रूप से असामान्य या दूरस्थ संबंधों तथा विवाह में अहंकार संतुलन की आवश्यकता दर्शाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.7-8 (Sun clause).",
@@ -544,7 +555,8 @@
           "en": "Jupiter in the 7th house is classically associated with association or union involving cultured, virtuous, or learned partners.",
           "hi": "सप्तम भाव में बृहस्पति की स्थिति पारंपरिक रूप से संस्कारी, गुणी या विद्वान जीवनसाथी व संगति से जोड़ी जाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.7-8 (Jupiter clause); Sanskrit text refers to brahmin spouse/virtuous association.",
@@ -595,7 +607,8 @@
           "en": "Saturn placed in the 7th house classically indicates potential delay, seriousness, or lower physical vitality in partnership matters.",
           "hi": "सप्तम भाव में शनि की स्थिति विवाह में विलंब, गंभीरता या जीवनसाथी की शारीरिक स्फूर्ति में कमी की संभावना दर्शाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.8-9 (Saturn clause).",
@@ -653,7 +666,8 @@
           "en": "When the 7th house is owned or heavily influenced by Saturn or Mars, classical texts warn of unconventional relationships or loyalty challenges in marriage.",
           "hi": "जब सप्तम भाव का स्वामी या प्रभावक शनि अथवा मंगल हो, तो शास्त्रीय ग्रंथ अपरंपरागत संबंधों या वैवाहिक निष्ठा से जुड़ी चुनौतियों के प्रति सचेत करते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.10-13. Note: source refers to 7th house occupied or owned by Saturn/Mars.",
@@ -707,7 +721,7 @@
             "condition_id": "V9-BHAVA-07-C12-L3",
             "planet": "LORD_01",
             "reference": "LAGNA",
-            "attribute": "STRENGTH",
+            "attribute": "STRENGTH_RATIO",
             "operator": "GTE",
             "value": 1.0
           }
@@ -726,7 +740,8 @@
           "en": "When the 7th lord is exalted and a strong lagna lord occupies the 7th house with benefic support, the native is traditionally blessed with a virtuous spouse and enduring family lineage.",
           "hi": "सप्तमेश उच्च का हो तथा बलवान लग्नेश शुभ प्रभाव सहित सप्तम भाव में हो, तो गुणी जीवनसाथी और वंश-वृद्धि का शुभ योग बनता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.14-15: also requires a benefic occupying the 7th house.",
@@ -762,7 +777,7 @@
             "condition_id": "V9-BHAVA-07-C13-L1",
             "planet": "LORD_07",
             "reference": "LAGNA",
-            "attribute": "STRENGTH",
+            "attribute": "STRENGTH_RATIO",
             "operator": "LT",
             "value": 1.0
           },
@@ -793,7 +808,8 @@
           "en": "A weak 7th lord relegated to the 6th, 8th, or 12th house indicates heightened vulnerability and instability in marriage requiring careful mutual care and support.",
           "hi": "निर्बल सप्तमेश के छठे, आठवें या बारहवें भाव में स्थित होने पर वैवाहिक जीवन में अत्यधिक संवेदनशीलता और अस्थिरता की आशंका रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 vv.16-17. Safely framed without deterministic death claims.",
@@ -845,7 +861,7 @@
             "condition_id": "V9-BHAVA-07-C14-L3",
             "planet": "VE",
             "reference": "LAGNA",
-            "attribute": "STRENGTH",
+            "attribute": "STRENGTH_RATIO",
             "operator": "LT",
             "value": 1.0
           }
@@ -864,7 +880,8 @@
           "en": "With the Moon in the 7th house, the 7th lord in the 12th, and Venus weak, classical doctrine indicates reduced conjugal harmony and emotional fulfilment in marriage.",
           "hi": "सप्तम भाव में चंद्रमा, बारहवें में सप्तमेश और निर्बल शुक्र होने पर दांपत्य सुख और भावनात्मक सामंजस्य में कमी की संभावना रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.18: classic triad for lack of conjugal felicity.",
@@ -932,7 +949,8 @@
           "en": "With the 7th lord in the 9th (or a benefic's house) and Venus strong in own sign or exaltation, classical texts indicate early or timely marriage potential.",
           "hi": "सप्तमेश के नवम या शुभ ग्रह के भाव में तथा शुक्र के स्वराशि या उच्च होने पर शीघ्र अथवा समय पर विवाह का योग माना जाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.22: classic timing text mentions age 5 or 9 (understood as early/promising marriage window in modern context).",
@@ -995,7 +1013,8 @@
           "en": "Venus in the 2nd house combined with the 7th lord in the 11th house is classically listed as a supportive marriage-timing combination.",
           "hi": "द्वितीय भाव में शुक्र और एकादश भाव में सप्तमेश की स्थिति को शास्त्रीय रूप से अनुकूल विवाह-समय योग माना गया है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.24: classical text mentions age 10 or 16.",
@@ -1058,7 +1077,8 @@
           "en": "Venus in the lagna with the 7th lord placed in the 7th house is classically associated with marriage materializing around the late twenties (noted as age 27 or 30).",
           "hi": "लग्न में शुक्र और सप्तम भाव में सप्तमेश के स्थित होने पर लगभग 27 से 30 वर्ष की आयु के आसपास विवाह का शास्त्रीय संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.34: age 30 or 27.",
@@ -1129,7 +1149,8 @@
           "en": "Mars in the 6th, Rahu in the 7th, and Saturn in the 8th house is a classical warning pattern indicating severe sensitivity and challenges affecting spouse well-being and partnership stability.",
           "hi": "छठे भाव में मंगल, सप्तम में राहु और अष्टम में शनि की क्रमबद्ध स्थिति को दांपत्य स्थिरता और जीवनसाथी के कल्याण के लिए अत्यंत संवेदनशील शास्त्रीय चेतावनी योग माना गया है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 18 v.42 (representative of sensitive timing cluster vv.35-42). Strictly phrased without deterministic death claims.",

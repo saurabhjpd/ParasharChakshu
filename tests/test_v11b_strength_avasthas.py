@@ -75,7 +75,7 @@ def test_all_files_exist_and_follow_v9_v11_schema() -> None:
             assert cl["source"]["book"] == "Brihat Parashara Hora Shastra"
             assert cl["source"]["edition"] == "BPHS_SANTHANAM_S3_PDF"
             assert isinstance(cl["unconditional"], bool)
-            if not cl["unconditional"]:
+            if not cl["unconditional"] and cl.get("clause_role") != "DEFINITION_OR_MODIFIER":
                 assert cl["conditions"], f"Non-unconditional clause {cid} missing conditions"
 
             assert cl["outcomes"], f"Clause {cid} has no outcomes"
@@ -112,7 +112,8 @@ def test_shadbala_canonical_thresholds_and_no_nodal_threshold() -> None:
 
     # Nodal exclusion clause must be present and non-invented
     nodal = _by_id(data, "V11B-SHADBALA-NODES-EXCLUDED")
-    assert nodal["unconditional"] is True
+    assert nodal["unconditional"] is False
+    assert nodal.get("clause_role") == "DEFINITION_OR_MODIFIER"
     assert "Rahu" in nodal["outcomes"][0]["en"] and "Ketu" in nodal["outcomes"][0]["en"]
     for cl in data["clauses"]:
         assert not cl["clause_id"].startswith("V11B-SHADBALA-THR-RA")

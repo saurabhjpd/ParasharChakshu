@@ -123,7 +123,21 @@ def test_all_json_files_rebuild_and_stay_inside_source_ranges():
                     <= passage["verse_end"]
                 )
     assert len(expected) == 90
-    assert expected == set((root / "src/parashar/knowledge/classical").glob("*/*.json"))
+    classical_root = root / "src/parashar/knowledge/classical"
+    dasha_dirs = {"sun", "moon", "mars", "rahu", "jupiter", "saturn", "mercury", "ketu", "venus"}
+    v9_v11_dirs = {
+        "bhavas",
+        "house_lords",
+        "yogas",
+        "cancellations",
+        "aspects",
+        "strength",
+        "relationships",
+    }
+    actual_dirs = {p.name for p in classical_root.iterdir() if p.is_dir()}
+    assert actual_dirs == dasha_dirs | v9_v11_dirs
+    actual_dasha = {p for d in dasha_dirs for p in (classical_root / d).glob("*.json")}
+    assert expected == actual_dasha
 
 
 def test_split_source_can_be_removed_without_losing_other_evidence():

@@ -112,7 +112,8 @@ def evaluate_20_events(
     v8_matched = [
         r
         for r in ((matrix or {}).get("rows") or ())
-        if r.get("group") == "bphs_clause_v7" and r.get("status") == "MATCH"
+        if r.get("group") in ("bphs_clause_v7", "bphs_classical_v9_v11")
+        and r.get("status") == "MATCH"
     ]
     events: dict[str, dict[str, Any]] = {}
     for key, group, en_label, hi_label, src_domains, varga in TWENTY_EVENTS:

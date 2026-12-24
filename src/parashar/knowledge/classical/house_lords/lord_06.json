@@ -47,14 +47,16 @@
         {
           "outcome_id": "V9-LORD-06-H01-O1",
           "clause_id": "V9-LORD-06-H01",
-          "domain": "status",
+          "domain": "public_status",
           "event": "fame_wealth_and_virtue",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Confers fame, wealth, honor, adventurousness, and virtuous traits.",
           "hi": "यश, धन, सम्मान, साहस और सद्गुण प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-06-H01-O2",
@@ -66,7 +68,8 @@
           "en": "Also notes susceptibility to health fluctuations and friction with close kin.",
           "hi": "स्वास्थ्य में उतार-चढ़ाव और स्वजनों से मतभेद की संभावना भी दर्शाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.61.",
@@ -110,14 +113,16 @@
         {
           "outcome_id": "V9-LORD-06-H02-O1",
           "clause_id": "V9-LORD-06-H02",
-          "domain": "travel",
+          "domain": "general",
           "event": "foreign_residence_and_eloquence",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Favors adventurousness, fame among peers, living abroad, happiness, eloquent speech, and self-focus.",
           "hi": "साहस, अपने समाज में यश, विदेश निवास, सुख, वाक्पटुता और अपने कार्य में निष्ठा देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "travel",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.62.",
@@ -161,14 +166,16 @@
         {
           "outcome_id": "V9-LORD-06-H03-O1",
           "clause_id": "V9-LORD-06-H03",
-          "domain": "siblings",
+          "domain": "general",
           "event": "sibling_friction_and_anger",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Indicates quick temper, lower courage, friction with siblings, and uncooperative subordinates.",
           "hi": "क्रोध, साहस में कमी, भाई-बहनों से मतभेद और असहयोगी अधीनस्थों का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "siblings",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.63.",
@@ -219,7 +226,8 @@
           "en": "Confers sharp intelligence and substantial wealth.",
           "hi": "तीव्र बुद्धि और प्रचुर धन का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-06-H04-O2",
@@ -231,7 +239,8 @@
           "en": "Cautions of reduced maternal happiness, gossiping, envy, or negative mindset.",
           "hi": "मातृ सुख में कमी, चुगलखोरी, ईर्ष्या या नकारात्मक मानसिकता से बचने की चेतावनी है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.64.",
@@ -282,19 +291,22 @@
           "en": "Indicates fluctuating finances and potential friction with children or friends.",
           "hi": "आर्थिक उतार-चढ़ाव तथा संतान व मित्रों से मतभेद की संभावना का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-06-H05-O2",
           "clause_id": "V9-LORD-06-H05",
-          "domain": "temperament",
+          "domain": "general",
           "event": "happy_yet_kind",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Also notes personal happiness and an underlying kindness alongside self-interest.",
           "hi": "स्वार्थ-भाव के साथ-साथ प्रसन्नता और दयालु स्वभाव का भी उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.65.",
@@ -338,14 +350,16 @@
         {
           "outcome_id": "V9-LORD-06-H06-O1",
           "clause_id": "V9-LORD-06-H06",
-          "domain": "enemies",
+          "domain": "legal_disputes",
           "event": "kin_rivalry_and_outside_friends",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Points to rivalry with kinsmen, though friendly with outsiders and enjoying moderate financial ease.",
           "hi": "स्वजनों से विरोध, किंतु बाहरी लोगों से मित्रता और धन आदि मामलों में मध्यम सुख का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "enemies",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.66.",
@@ -389,14 +403,16 @@
         {
           "outcome_id": "V9-LORD-06-H07-O1",
           "clause_id": "V9-LORD-06-H07",
-          "domain": "status",
+          "domain": "public_status",
           "event": "fame_honor_and_wealth",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Brings fame, virtue, honor, adventurousness, and wealth.",
           "hi": "यश, सद्गुण, सम्मान, साहस और धन प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-06-H07-O2",
@@ -408,7 +424,8 @@
           "en": "Cautions of reduced ease or happiness in married life.",
           "hi": "वैवाहिक सुख में कमी या चुनौतियों का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.67.",
@@ -459,7 +476,8 @@
           "en": "Indicates health vulnerabilities, rivalries, coveting others' resources, and lapses in ethical discipline; non-diagnostic.",
           "hi": "स्वास्थ्य संवेदनशीलता, शत्रुता, दूसरों की संपत्ति पर लालच और नैतिक अनुशासन में कमी से बचने का पारंपरिक संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.68.",
@@ -510,7 +528,8 @@
           "en": "Traditional text associates this with trading in timber, minerals, or raw materials alongside fluctuating professional fortunes.",
           "hi": "लकड़ी, खनिज या कच्चे माल के व्यापार तथा व्यावसायिक भाग्य में उतार-चढ़ाव का पारंपरिक उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.69: Notes Sanskrit 'Pashana' can mean stone or poison.",
@@ -561,7 +580,8 @@
           "en": "Confers recognition among peers, gifted speech, and happiness in foreign lands.",
           "hi": "स्वजनों में प्रसिद्धी, प्रभावशाली वाणी और विदेश में सुख प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-06-H10-O2",
@@ -573,7 +593,8 @@
           "en": "Notes potential lack of harmony or deference toward the father.",
           "hi": "पिता के साथ सामंजस्य या सम्मान में कमी की संभावना का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.70.",
@@ -624,7 +645,8 @@
           "en": "Supports gaining wealth through rivals/competition, virtue, and adventurous enterprise.",
           "hi": "प्रतिद्वंद्विता या शत्रुओं के माध्यम से धन लाभ, सद्गुण और साहसिक उद्यम का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-06-H11-O2",
@@ -636,7 +658,8 @@
           "en": "Notes somewhat reduced happiness regarding children.",
           "hi": "संतान सुख में थोड़ी कमी का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.71.",
@@ -680,14 +703,16 @@
         {
           "outcome_id": "V9-LORD-06-H12-O1",
           "clause_id": "V9-LORD-06-H12",
-          "domain": "expenses",
+          "domain": "finance",
           "event": "adverse_expenses_and_hostility",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Cautions against spending on vices, hostility toward scholars, and harshness toward living beings.",
           "hi": "व्यसनों पर व्यय, विद्वानों के प्रति द्वेष और जीवों के प्रति कठोरता से बचने की पारंपरिक चेतावनी है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "expenses",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.72.",

@@ -47,14 +47,16 @@
         {
           "outcome_id": "V9-LORD-07-C01-O1",
           "clause_id": "V9-LORD-07-C01",
-          "domain": "character",
+          "domain": "general",
           "event": "skilful_yet_restless",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The 7th lord in the 1st house classically indicates resourcefulness and skill.",
           "hi": "सप्तमेश के लग्न में स्थित होने पर व्यक्ति कुशल और चतुर होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "character",
+          "outcome_class": "REFERENCE_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C01-O2",
@@ -66,7 +68,8 @@
           "en": "It also cautions of temptation toward others' partners, reduced courage, and vata (windy) constitution sensitivity.",
           "hi": "साथ ही परस्त्री-आसक्ति, साहस की कमी और वात-जन्य शारीरिक संवेदनशीलता की संभावना भी बताई गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.73.",
@@ -112,14 +115,16 @@
         {
           "outcome_id": "V9-LORD-07-C02-O1",
           "clause_id": "V9-LORD-07-C02",
-          "domain": "wealth",
+          "domain": "finance",
           "event": "wealth_through_spouse",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The 7th lord in the 2nd house indicates financial gains through the spouse.",
           "hi": "सप्तमेश के द्वितीय भाव में होने पर जीवनसाथी के माध्यम से धन लाभ होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "wealth",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C02-O2",
@@ -131,7 +136,8 @@
           "en": "Classical texts also note a tendency toward multiple partnerships and procrastination.",
           "hi": "शास्त्रीय ग्रंथ एकाधिक विवाह की संभावना और कार्य में टालमटोल की प्रवृत्ति भी दर्शाते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.74.",
@@ -184,7 +190,8 @@
           "en": "The 7th lord in the 3rd house classically indicates challenges concerning children, though a surviving child or birth of a daughter is also noted.",
           "hi": "सप्तमेश के तृतीय भाव में होने पर संतान सुख में कठिनाइयाँ, किंतु कन्या-संतति या कठिन परिश्रम से जीवित पुत्र की संभावना बताई गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.75.",
@@ -230,14 +237,16 @@
         {
           "outcome_id": "V9-LORD-07-C04-O1",
           "clause_id": "V9-LORD-07-C04",
-          "domain": "character",
+          "domain": "general",
           "event": "truthful_and_religious",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The 7th lord in the 4th house indicates truthfulness, intelligence, and religious inclination.",
           "hi": "सप्तमेश के चतुर्थ भाव में होने पर व्यक्ति सत्यप्रिय, बुद्धिमान और धार्मिक होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "character",
+          "outcome_class": "REFERENCE_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C04-O2",
@@ -249,7 +258,8 @@
           "en": "It also notes an independent-minded spouse difficult to control and sensitivity regarding dental health.",
           "hi": "साथ ही जीवनसाथी का स्वतंत्र स्वभाव तथा दंत-स्वास्थ्य में संवेदनशीलता का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.76.",
@@ -295,26 +305,32 @@
         {
           "outcome_id": "V9-LORD-07-C05-O1",
           "clause_id": "V9-LORD-07-C05",
-          "domain": "reputation",
+          "domain": "public_status",
           "event": "honourable_and_virtuous",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The 7th lord in the 5th house classically confers honour, all seven principal virtues, and cheerfulness.",
           "hi": "सप्तमेश के पंचम भाव में होने पर व्यक्ति सम्मानित, सर्वगुण-सम्पन्न और सदा प्रसन्नचित्त रहता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "reputation",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C05-O2",
           "clause_id": "V9-LORD-07-C05",
-          "domain": "wealth",
+          "domain": "finance",
           "event": "all_kinds_of_wealth",
-          "event_keys": [],
+          "event_keys": [
+            "financial_gain"
+          ],
           "direction": "SUPPORT",
           "en": "It also supports acquisition of all kinds of wealth.",
           "hi": "यह स्थिति विविध प्रकार के धन और समृद्धि की प्राप्ति में सहायक है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "wealth",
+          "outcome_class": "EVENT_ELIGIBLE"
         }
       ],
       "source_notes": "Ch. 24 v.77.",
@@ -367,7 +383,8 @@
           "en": "The 7th lord in the 6th house classically warns of spouse health sensitivity, mutual friction, irritability, and reduced happiness.",
           "hi": "सप्तमेश के षष्ठ भाव में होने पर जीवनसाथी के स्वास्थ्य में कमजोरी, आपसी तनाव, क्रोध और सुख में कमी की आशंका रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.78.",
@@ -420,7 +437,8 @@
           "en": "The 7th lord in the 7th house indicates happiness through spouse, courage, skill, and intelligence.",
           "hi": "सप्तमेश के सप्तम भाव में होने पर जीवनसाथी से सुख, साहस, कुशलता और बुद्धिमत्ता प्राप्त होती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C07-O2",
@@ -432,7 +450,8 @@
           "en": "Classical text notes a minor tendency toward vata (windy) constitutional sensitivity.",
           "hi": "शास्त्रीय वचन में वात-जन्य शारीरिक संवेदनशीलता का भी उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.79.",
@@ -485,7 +504,8 @@
           "en": "The 7th lord in the 8th house indicates limited marital happiness, health sensitivity for the spouse, and friction in temperament.",
           "hi": "सप्तमेश के अष्टम भाव में होने पर दांपत्य सुख में कमी, जीवनसाथी के स्वास्थ्य में तनाव और स्वभावगत असहमति की आशंका रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.80 (OCR note: 'm6thtal' read as 'marital').",
@@ -538,19 +558,22 @@
           "en": "The 7th lord in the 9th house indicates positive disposition toward one's spouse and engagement in numerous undertakings.",
           "hi": "सप्तमेश के नवम भाव में होने पर जीवनसाथी के प्रति अनुकूल व्यवहार और अनेक कार्य-व्यापारों में सफलता का संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C09-O2",
           "clause_id": "V9-LORD-07-C09",
-          "domain": "character",
+          "domain": "general",
           "event": "multiple_attractions_caution",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "It also notes classical caution regarding attraction toward multiple partners.",
           "hi": "साथ ही अनेक संबंधों के प्रति आकर्षण की शास्त्रीय चेतावनी भी दी गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "character",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.81.",
@@ -596,14 +619,16 @@
         {
           "outcome_id": "V9-LORD-07-C10-O1",
           "clause_id": "V9-LORD-07-C10",
-          "domain": "wealth",
+          "domain": "finance",
           "event": "religious_wealthy_with_progeny",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The 7th lord in the 10th house indicates religious inclination, wealth, and happiness through children.",
           "hi": "सप्तमेश के दशम भाव में होने पर धार्मिक प्रवृत्ति, धन और संतान सुख प्राप्त होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "wealth",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C10-O2",
@@ -615,7 +640,8 @@
           "en": "Classical text notes that the spouse may be headstrong or disobedient.",
           "hi": "शास्त्रीय ग्रंथ में जीवनसाथी के हठी या असहयोगी स्वभाव का भी संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.82.",
@@ -661,14 +687,16 @@
         {
           "outcome_id": "V9-LORD-07-C11-O1",
           "clause_id": "V9-LORD-07-C11",
-          "domain": "wealth",
+          "domain": "finance",
           "event": "gains_through_spouse",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "The 7th lord in the 11th house indicates wealth gains through the spouse and birth of daughters.",
           "hi": "सप्तमेश के एकादश भाव में होने पर जीवनसाथी के माध्यम से धन लाभ और कन्या-संतति का योग बनता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "wealth",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C11-O2",
@@ -680,7 +708,8 @@
           "en": "Classical text notes comparatively limited happiness from sons.",
           "hi": "पुत्र सुख की दृष्टि से यह स्थिति अपेक्षया सीमित फल देने वाली बताई गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.83.",
@@ -733,19 +762,22 @@
           "en": "The 7th lord in the 12th house classically associates livelihood with garments or textiles.",
           "hi": "सप्तमेश के द्वादश भाव में होने पर वस्त्र या परिधान से संबंधित आजीविका का संकेत मिलता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-07-C12-O2",
           "clause_id": "V9-LORD-07-C12",
-          "domain": "expenditure",
+          "domain": "finance",
           "event": "financial_strain_and_spending_spouse",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "It also cautions of penury, thriftiness, and a spouse inclined toward heavy expenditure.",
           "hi": "साथ ही आर्थिक तंगी, कंजूसी और जीवनसाथी द्वारा अधिक व्यय की प्रवृत्ति बताई गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "expenditure",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 24 v.84.",

@@ -55,7 +55,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -63,21 +63,24 @@
         {
           "outcome_id": "V11B-AVASTHA-BALADI-BALA-O1",
           "clause_id": "V11B-AVASTHA-BALADI-BALA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "baladi_bala",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Bala (infant) Avastha yields one-fourth of the planet's full potential results.",
           "hi": "बालावस्था में ग्रह अपने संभावित फल का केवल एक-चौथाई (1/4) प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 0–6° odd / 24–30° even; classical grade: 1/4 (quarter).",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-BALADI-KUMARA",
@@ -99,7 +102,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -107,14 +110,16 @@
         {
           "outcome_id": "V11B-AVASTHA-BALADI-KUMARA-O1",
           "clause_id": "V11B-AVASTHA-BALADI-KUMARA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "baladi_kumara",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Kumara (adolescent/youthful) Avastha yields half of the planet's potential results.",
           "hi": "कुमारावस्था में ग्रह अपने संभावित फल का आधा (1/2) प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 6–12° odd / 18–24° even; classical grade: 1/2 (half).",
@@ -123,7 +128,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-BALADI-YUVA",
@@ -145,7 +151,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -153,14 +159,16 @@
         {
           "outcome_id": "V11B-AVASTHA-BALADI-YUVA-O1",
           "clause_id": "V11B-AVASTHA-BALADI-YUVA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "baladi_yuva",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Yuva (prime/adult) Avastha yields full strength of the planet's promised results.",
           "hi": "युवावस्था में ग्रह अपने पूर्ण (100%) फल प्रदान करने में सक्षम होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 12–18° odd / 12–18° even; classical grade: 1 (full).",
@@ -169,7 +177,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-BALADI-VRIDDHA",
@@ -191,7 +200,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -199,21 +208,24 @@
         {
           "outcome_id": "V11B-AVASTHA-BALADI-VRIDDHA-O1",
           "clause_id": "V11B-AVASTHA-BALADI-VRIDDHA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "baladi_vriddha",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Vriddha (old/advanced) Avastha yields negligible planetary results.",
           "hi": "वृद्धावस्था में ग्रह का फल अत्यंत अल्प या नगण्य होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 18–24° odd / 6–12° even; classical grade: negligible.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-BALADI-MRITA",
@@ -235,7 +247,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -243,21 +255,24 @@
         {
           "outcome_id": "V11B-AVASTHA-BALADI-MRITA-O1",
           "clause_id": "V11B-AVASTHA-BALADI-MRITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "baladi_mrita",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Mrita (dormant/in extremis) Avastha yields virtually nil independent results from the planet's own agency.",
           "hi": "मृतावस्था में ग्रह का स्वतंत्र फल लगभग शून्य/निष्क्रिय माना जाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 3–4. Degree band: 24–30° odd / 0–6° even; classical grade: nil.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-JAGRADADI-JAGRATA",
@@ -279,7 +294,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -287,14 +302,16 @@
         {
           "outcome_id": "V11B-AVASTHA-JAGRADADI-JAGRATA-O1",
           "clause_id": "V11B-AVASTHA-JAGRADADI-JAGRATA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "jagradadi_jagrata",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Jagrata (awakening/alert) Avastha occurs when a planet occupies its own or exaltation sign, yielding full results.",
           "hi": "जाग्रत अवस्था में ग्रह स्वराशि या उच्च राशि में होता है और पूर्ण फल देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5–6. Trigger: Own sign or exaltation.",
@@ -303,7 +320,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-JAGRADADI-SWAPNA",
@@ -325,7 +343,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -333,14 +351,16 @@
         {
           "outcome_id": "V11B-AVASTHA-JAGRADADI-SWAPNA-O1",
           "clause_id": "V11B-AVASTHA-JAGRADADI-SWAPNA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "jagradadi_swapna",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Swapna (dreaming) Avastha occurs when a planet occupies a friendly or neutral sign, yielding medium results.",
           "hi": "स्वप्न अवस्था में ग्रह मित्र या सम राशि में होता है और मध्यम फल देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5–6. Trigger: Friend's or neutral sign.",
@@ -349,7 +369,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-JAGRADADI-SUSHUPTI",
@@ -371,7 +392,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -379,14 +400,16 @@
         {
           "outcome_id": "V11B-AVASTHA-JAGRADADI-SUSHUPTI-O1",
           "clause_id": "V11B-AVASTHA-JAGRADADI-SUSHUPTI",
-          "domain": "avastha",
+          "domain": "general",
           "event": "jagradadi_sushupti",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Sushupti (sleeping) Avastha occurs when a planet occupies an enemy or debilitation sign, yielding negligible/nil favorable results.",
           "hi": "सुषुप्ति अवस्था में ग्रह शत्रु या नीच राशि में होता है और अनुकूल फल नगण्य होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5–6. Trigger: Enemy's sign or debilitation.",
@@ -395,7 +418,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-DEEPTA",
@@ -417,7 +441,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -425,14 +449,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-DEEPTA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-DEEPTA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_deepta",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Deepta (radiant) Avastha arises in exaltation, strongly illuminating the occupied house.",
           "hi": "दीप्त अवस्था उच्च राशि में होती है और स्थित भाव के शुभ फलों को प्रदीप्त करती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Exaltation sign.",
@@ -441,7 +467,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-SWASTHA",
@@ -463,7 +490,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -471,14 +498,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-SWASTHA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-SWASTHA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_swastha",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Swastha (comfortable/self-possessed) Avastha arises in a planet's own sign, stabilizing house results.",
           "hi": "स्वस्थ अवस्था स्वराशि में होती है और स्थित भाव के फलों को स्थिर एवं समर्थ बनाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Own sign.",
@@ -487,7 +516,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-PRAMUDITA",
@@ -509,7 +539,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -517,14 +547,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-PRAMUDITA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-PRAMUDITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_pramudita",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Pramudita (delighted) Avastha arises in a great friend's sign, favoring harmonious house expression.",
           "hi": "प्रमुदित अवस्था अधिमित्र राशि में होती है और भाव में सुखद परिणाम देती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Great friend's sign.",
@@ -533,7 +565,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-SHANTA",
@@ -555,7 +588,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -563,14 +596,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-SHANTA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-SHANTA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_shanta",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Shanta (peaceful) Avastha arises in a friend's sign, conferring calm and balanced house outcomes.",
           "hi": "शांत अवस्था मित्र राशि में होती है और भाव के फलों में संतुलन व शांति लाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Friend's sign.",
@@ -579,7 +614,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-DINA",
@@ -601,7 +637,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -609,14 +645,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-DINA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-DINA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_dina",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Dina (humble/subdued) Avastha arises in a neutral sign, giving restrained or modest house results.",
           "hi": "दीन अवस्था सम राशि में होती है और भाव के फलों को मध्यम या सीमित रखती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Neutral sign.",
@@ -625,7 +663,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-VIKALA",
@@ -647,7 +686,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -655,14 +694,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-VIKALA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-VIKALA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_vikala",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Vikala (disturbed/afflicted) Avastha arises through conjunction with a malefic, introducing friction.",
           "hi": "विकल अवस्था अशुभ ग्रह की युति से होती है और भाव के फलों में विघ्न या अस्थिरता लाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Conjunct a malefic.",
@@ -671,7 +712,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-DUKHITA",
@@ -693,7 +735,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -701,14 +743,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-DUKHITA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-DUKHITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_dukhita",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Dukhita (distressed) Avastha arises in an enemy sign, creating strain in the occupied house.",
           "hi": "दुखित अवस्था शत्रु राशि में होती है और स्थित भाव में दबाव या असंतोष उत्पन्न करती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Enemy's sign.",
@@ -717,7 +761,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-KHALA",
@@ -739,7 +784,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -747,14 +792,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-KHALA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-KHALA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_khala",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Khala (depraved/severe strain) Avastha arises in a great enemy's sign, weakening benefic expression.",
           "hi": "खल अवस्था अधिशत्रु राशि में होती है और भाव के शुभ फलों को कमजोर करती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Great enemy's sign.",
@@ -763,7 +810,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTADI-KOPA",
@@ -785,7 +833,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -793,14 +841,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTADI-KOPA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTADI-KOPA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "deeptadi_kopa",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Kopa (agitated/combust) Avastha arises when eclipsed by the Sun, overshadowing externalized results.",
           "hi": "कोप अवस्था सूर्य द्वारा अस्त होने पर होती है और ग्रह के बाह्य फलों को प्रभावित करती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 7–10. Trigger: Eclipsed/combust by the Sun.",
@@ -809,7 +859,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-LAJJITADI-LAJJITA",
@@ -831,7 +882,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -839,14 +890,16 @@
         {
           "outcome_id": "V11B-AVASTHA-LAJJITADI-LAJJITA-O1",
           "clause_id": "V11B-AVASTHA-LAJJITADI-LAJJITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "lajjitadi_lajjita",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Lajjita (ashamed) Avastha arises when a planet in the 5th house is associated with Rahu, Ketu, Sun, Saturn, or Mars. Classically linked with waning confidence in creative/progenic matters, clouded judgment, and reluctance toward virtuous pursuits (especially if placed in 5th or 10th).",
           "hi": "लज्जित अवस्था पंचम भाव में राहु, केतु, सूर्य, शनि या मंगल के संग रहने पर होती है। शास्त्रानुसार यह संतान/रचनात्मक मामलों में चिंता, विवेक की कमी तथा सद्कार्यों में उदासीनता से जुड़ी है (विशेषतः पंचम या दशम भाव में)।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 11–13, 20–21, 26. Trigger: 5th house associated with RA, KE, SU, SA, or MA.",
@@ -855,7 +908,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-LAJJITADI-GARVITA",
@@ -877,7 +931,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -885,21 +939,24 @@
         {
           "outcome_id": "V11B-AVASTHA-LAJJITADI-GARVITA-O1",
           "clause_id": "V11B-AVASTHA-LAJJITADI-GARVITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "lajjitadi_garvita",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Garvita (proud/dignified) Avastha arises in exaltation or Moolatrikona, supporting property/home comforts, leadership status, artistic skill, financial gains, and business progress.",
           "hi": "गर्वित अवस्था उच्च या मूलत्रिकोण राशि में होती है, जो भवन/सुख, सम्मान, कलात्मक कौशल, निरंतर धन लाभ और व्यापारिक उन्नति में सहायक होती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 13–14, 24. Trigger: Exaltation or Moolatrikona.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-LAJJITADI-KSHUDHITA",
@@ -921,7 +978,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -929,21 +986,24 @@
         {
           "outcome_id": "V11B-AVASTHA-LAJJITADI-KSHUDHITA-O1",
           "clause_id": "V11B-AVASTHA-LAJJITADI-KSHUDHITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "lajjitadi_kshudhita",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Kshudhita (hungry) Avastha arises in an enemy sign, under enemy conjunction or aspect, or conjunct Saturn. Associated with emotional/physical drain, friction with relatives or rivals, financial pressure, and weakened house vitality.",
           "hi": "क्षुधित अवस्था शत्रु राशि, शत्रु की युति/दृष्टि या शनि के साथ युति होने पर होती है। यह मानसिक-शारीरिक थकान, विरोधियों/परिजनों से कष्ट, आर्थिक दबाव और भाव-बल की कमी से संबंधित है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 14–15, 18, 22, 28. Trigger: Enemy sign, enemy conjunction/aspect, or conjunct Saturn.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-LAJJITADI-TRUSHITA",
@@ -965,7 +1025,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -973,14 +1033,16 @@
         {
           "outcome_id": "V11B-AVASTHA-LAJJITADI-TRUSHITA-O1",
           "clause_id": "V11B-AVASTHA-LAJJITADI-TRUSHITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "lajjitadi_trushita",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Trushita (thirsty) Avastha arises in a watery sign (Cancer, Scorpio, Pisces) aspected by a malefic and lacking benefic aspect. Associated with vulnerability in relationships, financial leakage, reduced vitality, and reputational strain.",
           "hi": "तृषित अवस्था जल राशि (कर्क, वृश्चिक, मीन) में अशुभ दृष्टि से युक्त और शुभ दृष्टि से रहित होने पर होती है। यह संबंधों में संवेदनशीलता, धन हानि, शारीरिक कमजोरी और प्रतिष्ठा पर दबाव का संकेत देती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 15–16, 23, 29. Trigger: Watery sign, aspected by malefic, without benefic aspect.",
@@ -989,7 +1051,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-LAJJITADI-MUDITA",
@@ -1011,7 +1074,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1019,21 +1082,24 @@
         {
           "outcome_id": "V11B-AVASTHA-LAJJITADI-MUDITA-O1",
           "clause_id": "V11B-AVASTHA-LAJJITADI-MUDITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "lajjitadi_mudita",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Mudita (joyful) Avastha arises in a friendly sign, conjunct or aspected by a benefic, or conjunct Jupiter. Favors home comforts, attire/ornaments, harmonious family and partner ties, overcoming opposition, and growth in wisdom/learning.",
           "hi": "मुदित अवस्था मित्र राशि में, शुभ ग्रह की युति/दृष्टि में या गुरु के साथ युति से होती है। यह आवास सुख, वस्त्र-आभूषण, परिवार व जीवनसाथी से सामंजस्य, विरोधियों पर विजय और ज्ञान-वृद्धि में सहायक होती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 16–17, 25. Trigger: Friendly sign, conjunct/aspected by benefic, or conjunct Jupiter.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-LAJJITADI-KSHOBHITA",
@@ -1055,7 +1121,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1063,14 +1129,16 @@
         {
           "outcome_id": "V11B-AVASTHA-LAJJITADI-KSHOBHITA-O1",
           "clause_id": "V11B-AVASTHA-LAJJITADI-KSHOBHITA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "lajjitadi_kshobhita",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Kshobhita (agitated) Avastha arises when a planet is conjunct the Sun and simultaneously associated with or aspected by a malefic or enemy. Associated with acute financial obstacles, persistent stress, lowered mood, and institutional or authority friction.",
           "hi": "क्षोभित अवस्था सूर्य से युत तथा अशुभ/शत्रु ग्रह की युति या दृष्टि होने पर बनती है। यह आर्थिक बाधाओं, निरंतर तनाव, असंतोष और शासन/अधिकारी वर्ग से टकराव का संकेत देती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 17–18, 22–23, 27. Trigger: Conjunct Sun and conjunct/aspected by malefic or aspected by enemy.",
@@ -1079,7 +1147,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-DEEPTA-SU",
@@ -1114,14 +1183,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTA-SU-O1",
           "clause_id": "V11B-AVASTHA-DEEPTA-SU",
-          "domain": "avastha",
+          "domain": "general",
           "event": "su_deepta_exalted",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Sun in exaltation enters Deepta (and Garvita/Jagrata) Avastha, strongly amplifying its constructive significations.",
           "hi": "उच्च राशि में सूर्य दीप्त (तथा गर्वित/जाग्रत) अवस्था प्राप्त करता है, जिससे उसके शुभ कारकत्व प्रबल होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5, 8, 13.",
@@ -1163,14 +1234,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTA-MO-O1",
           "clause_id": "V11B-AVASTHA-DEEPTA-MO",
-          "domain": "avastha",
+          "domain": "general",
           "event": "mo_deepta_exalted",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Moon in exaltation enters Deepta (and Garvita/Jagrata) Avastha, strongly amplifying its constructive significations.",
           "hi": "उच्च राशि में चन्द्र दीप्त (तथा गर्वित/जाग्रत) अवस्था प्राप्त करता है, जिससे उसके शुभ कारकत्व प्रबल होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5, 8, 13.",
@@ -1212,14 +1285,16 @@
         {
           "outcome_id": "V11B-AVASTHA-KOPA-MO-O1",
           "clause_id": "V11B-AVASTHA-KOPA-MO",
-          "domain": "avastha",
+          "domain": "general",
           "event": "mo_kopa_combust",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Moon when eclipsed/combust by the Sun enters Kopa Avastha, creating strain or suppression of its externalized significations.",
           "hi": "सूर्य से अस्त होने पर चन्द्र कोप अवस्था में आता है, जिससे उसके बाह्य कारकत्वों में दबाव या मंदता आ सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 9–10.",
@@ -1263,14 +1338,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTA-MA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTA-MA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "ma_deepta_exalted",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Mars in exaltation enters Deepta (and Garvita/Jagrata) Avastha, strongly amplifying its constructive significations.",
           "hi": "उच्च राशि में मंगल दीप्त (तथा गर्वित/जाग्रत) अवस्था प्राप्त करता है, जिससे उसके शुभ कारकत्व प्रबल होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5, 8, 13.",
@@ -1312,14 +1389,16 @@
         {
           "outcome_id": "V11B-AVASTHA-KOPA-MA-O1",
           "clause_id": "V11B-AVASTHA-KOPA-MA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "ma_kopa_combust",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Mars when eclipsed/combust by the Sun enters Kopa Avastha, creating strain or suppression of its externalized significations.",
           "hi": "सूर्य से अस्त होने पर मंगल कोप अवस्था में आता है, जिससे उसके बाह्य कारकत्वों में दबाव या मंदता आ सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 9–10.",
@@ -1363,14 +1442,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTA-ME-O1",
           "clause_id": "V11B-AVASTHA-DEEPTA-ME",
-          "domain": "avastha",
+          "domain": "general",
           "event": "me_deepta_exalted",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Mercury in exaltation enters Deepta (and Garvita/Jagrata) Avastha, strongly amplifying its constructive significations.",
           "hi": "उच्च राशि में बुध दीप्त (तथा गर्वित/जाग्रत) अवस्था प्राप्त करता है, जिससे उसके शुभ कारकत्व प्रबल होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5, 8, 13.",
@@ -1412,14 +1493,16 @@
         {
           "outcome_id": "V11B-AVASTHA-KOPA-ME-O1",
           "clause_id": "V11B-AVASTHA-KOPA-ME",
-          "domain": "avastha",
+          "domain": "general",
           "event": "me_kopa_combust",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Mercury when eclipsed/combust by the Sun enters Kopa Avastha, creating strain or suppression of its externalized significations.",
           "hi": "सूर्य से अस्त होने पर बुध कोप अवस्था में आता है, जिससे उसके बाह्य कारकत्वों में दबाव या मंदता आ सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 9–10.",
@@ -1463,14 +1546,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTA-JU-O1",
           "clause_id": "V11B-AVASTHA-DEEPTA-JU",
-          "domain": "avastha",
+          "domain": "general",
           "event": "ju_deepta_exalted",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Jupiter in exaltation enters Deepta (and Garvita/Jagrata) Avastha, strongly amplifying its constructive significations.",
           "hi": "उच्च राशि में गुरु दीप्त (तथा गर्वित/जाग्रत) अवस्था प्राप्त करता है, जिससे उसके शुभ कारकत्व प्रबल होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5, 8, 13.",
@@ -1512,14 +1597,16 @@
         {
           "outcome_id": "V11B-AVASTHA-KOPA-JU-O1",
           "clause_id": "V11B-AVASTHA-KOPA-JU",
-          "domain": "avastha",
+          "domain": "general",
           "event": "ju_kopa_combust",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Jupiter when eclipsed/combust by the Sun enters Kopa Avastha, creating strain or suppression of its externalized significations.",
           "hi": "सूर्य से अस्त होने पर गुरु कोप अवस्था में आता है, जिससे उसके बाह्य कारकत्वों में दबाव या मंदता आ सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 9–10.",
@@ -1563,14 +1650,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTA-VE-O1",
           "clause_id": "V11B-AVASTHA-DEEPTA-VE",
-          "domain": "avastha",
+          "domain": "general",
           "event": "ve_deepta_exalted",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Venus in exaltation enters Deepta (and Garvita/Jagrata) Avastha, strongly amplifying its constructive significations.",
           "hi": "उच्च राशि में शुक्र दीप्त (तथा गर्वित/जाग्रत) अवस्था प्राप्त करता है, जिससे उसके शुभ कारकत्व प्रबल होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5, 8, 13.",
@@ -1612,14 +1701,16 @@
         {
           "outcome_id": "V11B-AVASTHA-KOPA-VE-O1",
           "clause_id": "V11B-AVASTHA-KOPA-VE",
-          "domain": "avastha",
+          "domain": "general",
           "event": "ve_kopa_combust",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Venus when eclipsed/combust by the Sun enters Kopa Avastha, creating strain or suppression of its externalized significations.",
           "hi": "सूर्य से अस्त होने पर शुक्र कोप अवस्था में आता है, जिससे उसके बाह्य कारकत्वों में दबाव या मंदता आ सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 9–10.",
@@ -1663,14 +1754,16 @@
         {
           "outcome_id": "V11B-AVASTHA-DEEPTA-SA-O1",
           "clause_id": "V11B-AVASTHA-DEEPTA-SA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "sa_deepta_exalted",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Saturn in exaltation enters Deepta (and Garvita/Jagrata) Avastha, strongly amplifying its constructive significations.",
           "hi": "उच्च राशि में शनि दीप्त (तथा गर्वित/जाग्रत) अवस्था प्राप्त करता है, जिससे उसके शुभ कारकत्व प्रबल होते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 5, 8, 13.",
@@ -1712,14 +1805,16 @@
         {
           "outcome_id": "V11B-AVASTHA-KOPA-SA-O1",
           "clause_id": "V11B-AVASTHA-KOPA-SA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "sa_kopa_combust",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Saturn when eclipsed/combust by the Sun enters Kopa Avastha, creating strain or suppression of its externalized significations.",
           "hi": "सूर्य से अस्त होने पर शनि कोप अवस्था में आता है, जिससे उसके बाह्य कारकत्वों में दबाव या मंदता आ सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 9–10.",
@@ -1750,7 +1845,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1758,14 +1853,16 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-FORMULA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-FORMULA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_calculation_and_substates",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi Avastha index (1–12) is computed as: ((planet_nakshatra * planet_index * navamsa_in_sign) + janma_nakshatra + birth_ghatis + lagna_sign) mod 12 (remainder 0 treated as 12). Sub-state (Drishti/Cheshta/Viccheshta) is computed from ((avastha_index^2 + name_first_syllable_anka) mod 12 + planet_constant) mod 3: remainder 1 = Drishti (medium effect), 2 = Cheshta (full effect), 0 = Vicheshta (negligible effect). Planet constants: SU 5, MO 2, MA 2, ME 3, JU 5, VE 3, SA 3, RA/KE 4.",
           "hi": "शयनादि अवस्था (1–12) की गणना: ((ग्रह_नक्षत्र × ग्रह_संख्या × नवांश_संख्या) + जन्म_नक्षत्र + जन्म_घटी + लग्न_राशि) को 12 से भाग देने पर प्राप्त शेष। उप-अवस्था (दृष्टि/चेष्टा/विचेष्टा): ((अवस्था^2 + नामाक्षर_अंक) mod 12 + ग्रह_नियत) को 3 से भाग देने पर — शेष 1 दृष्टि (मध्यम फल), 2 चेष्टा (पूर्ण फल), 0 विचेष्टा (नगण्य फल)।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 (including Santhanam notes on Navamsha & Anka values).",
@@ -1776,7 +1873,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-01-SHAYANA",
@@ -1798,7 +1896,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1806,21 +1904,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-01-SHAYANA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-01-SHAYANA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_shayana",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi #1 (SHAYANA): Resting/lying down; results depend heavily on planet nature and strength.",
           "hi": "शयनादि #1 (शयन (विश्राम)): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-02-UPAVESANA",
@@ -1842,7 +1943,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1850,21 +1951,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-02-UPAVESANA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-02-UPAVESANA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_upavesana",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi #2 (UPAVESANA): Sitting; steady or austere themes, often testing patience or resources.",
           "hi": "शयनादि #2 (उपवेशन (आसन)): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-03-NETRAPANI",
@@ -1886,7 +1990,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1894,21 +1998,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-03-NETRAPANI-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-03-NETRAPANI",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_netrapani",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi #3 (NETRAPANI): Hand-over-eyes; mixed perceptual clarity, honors, or visual/emotional strain.",
           "hi": "शयनादि #3 (नेत्रपाणि): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-04-PRAKASHA",
@@ -1930,7 +2037,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1938,21 +2045,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-04-PRAKASHA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-04-PRAKASHA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_prakasha",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Shayanadi #4 (PRAKASHA): Shining/radiant; generally elevates visibility, dignity, virtue, and prosperity.",
           "hi": "शयनादि #4 (प्रकाश): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-05-GAMANA",
@@ -1974,7 +2084,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -1982,21 +2092,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-05-GAMANA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-05-GAMANA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_gamana",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi #5 (GAMANA): Departing/traveling; movement, relocation, wandering, or shifting fortunes.",
           "hi": "शयनादि #5 (गमन): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-06-AGAMANA",
@@ -2018,7 +2131,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2026,21 +2139,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-06-AGAMANA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-06-AGAMANA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_agamana",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi #6 (AGAMANA): Arriving/returning; mixed gains, engagements, or restless activity.",
           "hi": "शयनादि #6 (आगमन): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-07-SABHA",
@@ -2062,7 +2178,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2070,14 +2186,16 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-07-SABHA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-07-SABHA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_sabha",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Shayanadi #7 (SABHA): In assembly (Santhanam: 'Shubh'); generally favors stature, learning, and honors.",
           "hi": "शयनादि #7 (सभा (संथानम पाठ: शुभ)): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
@@ -2086,7 +2204,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-08-AGAMA",
@@ -2108,7 +2227,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2116,21 +2235,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-08-AGAMA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-08-AGAMA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_agama",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Shayanadi #8 (AGAMA): Acquiring/coming in (often distressed in Ch. 45); caution on conflict/loss.",
           "hi": "शयनादि #8 (आगम): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-09-BHOJANA",
@@ -2152,7 +2274,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2160,21 +2282,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-09-BHOJANA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-09-BHOJANA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_bhojana",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi #9 (BHOJANA): Eating; sustenance or depletion themes (Ch. 45 v.148 warns for malefics).",
           "hi": "शयनादि #9 (भोजन): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-10-NRITYALIPSA",
@@ -2196,7 +2321,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2204,21 +2329,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-10-NRITYALIPSA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-10-NRITYALIPSA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_nrityalipsa",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Shayanadi #10 (NRITYALIPSA): Desire to dance; skill in arts, assembly recognition, and refinement.",
           "hi": "शयनादि #10 (नृत्यलिप्सा): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-11-KAUTUKA",
@@ -2240,7 +2368,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2248,21 +2376,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-11-KAUTUKA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-11-KAUTUKA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_kautuka",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Shayanadi #11 (KAUTUKA): Eager/curious; enterprise, learning, social charm, and vitality.",
           "hi": "शयनादि #11 (कौतुक): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-12-NIDRA",
@@ -2284,7 +2415,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "PLANET_SELF",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2292,21 +2423,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-12-NIDRA-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-12-NIDRA",
-          "domain": "avastha",
+          "domain": "general",
           "event": "shayanadi_nidra",
           "event_keys": [],
           "direction": "MIXED",
           "en": "Shayanadi #12 (NIDRA): Sleeping; subdued outward drive, though exceptions exist for benefics/malefics.",
           "hi": "शयनादि #12 (निद्रा): ग्रह के बल, उप-अवस्था और शुभत्व-अशुभत्व के अनुसार फल परिवर्तित होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 30–39 taxonomy; planet-specific elaborations appear in vv. 40–146 and general benefic/malefic rules in vv. 147–152.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-01",
@@ -2328,7 +2462,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2336,21 +2470,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-GEN-01-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-01",
-          "domain": "avastha",
+          "domain": "general",
           "event": "benefic_in_shayana",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "A natural benefic in Shayana Avastha is classically praised as yielding benefic tendencies.",
           "hi": "शयन अवस्था में शुभ ग्रह को शास्त्रीय रूप से शुभ फलदायी माना गया है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 147–147.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-02",
@@ -2372,7 +2509,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2380,14 +2517,16 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-GEN-02-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-02",
-          "domain": "avastha",
+          "domain": "general",
           "event": "malefic_in_bhojana",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "A malefic in Bhojana Avastha is classically associated with severe depletion or obstacles.",
           "hi": "भोजन अवस्था में अशुभ ग्रह को शास्त्रीय रूप से भारी बाधाओं या क्षय का संकेत माना गया है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 148–148.",
@@ -2396,7 +2535,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-03",
@@ -2418,7 +2558,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2426,21 +2566,24 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-GEN-03-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-03",
-          "domain": "avastha",
+          "domain": "general",
           "event": "malefic_nidra_shayana_5_7",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "A malefic in the 7th house in Nidra (without another malefic's aspect) or in the 5th house in Nidra/Shayana is classically said to produce favorable outcomes.",
           "hi": "सप्तम भाव में निद्रावस्था में (अन्य अशुभ दृष्टि से रहित) अथवा पंचम भाव में निद्रा/शयनावस्था में स्थित अशुभ ग्रह को शुभ फल देने वाला कहा गया है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 149–150.",
       "ambiguities": [],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     },
     {
       "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-04",
@@ -2462,7 +2605,7 @@
       "subject_house": null,
       "subject_planet": null,
       "reference_frame": "FROM_LAGNA",
-      "unconditional": true,
+      "unconditional": false,
       "conditions": {},
       "exceptions": [],
       "cancellations": [],
@@ -2470,14 +2613,16 @@
         {
           "outcome_id": "V11B-AVASTHA-SHAYANADI-GEN-04-O1",
           "clause_id": "V11B-AVASTHA-SHAYANADI-GEN-04",
-          "domain": "avastha",
+          "domain": "general",
           "event": "malefic_nidra_shayana_8",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "A malefic in the 8th house in Nidra or Shayana carries a classical warning of heightened vulnerability to sudden setbacks or institutional friction; benefic aspect or conjunction is said to soften and redirect outcomes toward sacred or protective settings.",
           "hi": "अष्टम भाव में निद्रा या शयनावस्था में अशुभ ग्रह आकस्मिक अवरोध या प्रशासनिक तनाव की शास्त्रीय चेतावनी देता है; शुभ ग्रह की युति/दृष्टि इसे सौम्य व संरक्षित दिशा में मोड़ती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "avastha",
+          "outcome_class": "CAPACITY_MODIFIER"
         }
       ],
       "source_notes": "BPHS Ch. 45 vv. 151–152.",
@@ -2486,7 +2631,8 @@
       ],
       "expert_review_status": "NOT_REVIEWED",
       "scoring_eligibility": false,
-      "status": "YELLOW"
+      "status": "YELLOW",
+      "clause_role": "DEFINITION_OR_MODIFIER"
     }
   ]
 }

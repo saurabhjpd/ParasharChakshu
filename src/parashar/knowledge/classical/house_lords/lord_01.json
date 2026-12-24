@@ -54,19 +54,22 @@
           "en": "Endows physical well-being, vitality, personal prowess, and intelligence.",
           "hi": "शारीरिक सुख, उत्तम ऊर्जा, पराक्रम और बुद्धि प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H01-O2",
           "clause_id": "V9-LORD-01-H01",
-          "domain": "temperament",
+          "domain": "general",
           "event": "restless_mind",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Traditional text notes a restless or changeable mind and potential complications in romantic loyalty.",
           "hi": "पारंपरिक ग्रंथ चंचल स्वभाव और वैवाहिक/प्रेम निष्ठा में जटिलताओं की संभावना का उल्लेख करते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.1: Mentions 'two wives / other females' classically; framed neutrally.",
@@ -117,19 +120,22 @@
           "en": "Favors financial gains, scholarly learning, happiness, good qualities, and honor.",
           "hi": "धन लाभ, विद्वत्ता, सुख, सद्गुण और सम्मान को बढ़ावा देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H02-O2",
           "clause_id": "V9-LORD-01-H02",
-          "domain": "spirituality",
+          "domain": "spiritual_growth",
           "event": "religious_inclination",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Encourages ethical, religious, and honorable conduct.",
           "hi": "धार्मिक और नैतिक आचरण के प्रति झुकाव बढ़ाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "spirituality",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.2: Mentions 'many wives' in traditional context.",
@@ -173,14 +179,16 @@
         {
           "outcome_id": "V9-LORD-01-H03-O1",
           "clause_id": "V9-LORD-01-H03",
-          "domain": "temperament",
+          "domain": "general",
           "event": "lionlike_valor",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Bestows remarkable courage, intelligence, honor, and happiness.",
           "hi": "असाधारण साहस, बुद्धि, सम्मान और सुख प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H03-O2",
@@ -192,7 +200,8 @@
           "en": "Supports acquisition of varied forms of wealth through self-effort.",
           "hi": "पुरुषार्थ के माध्यम से विभिन्न प्रकार की संपत्ति प्राप्ति का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.3: Mentions 'two wives' classically.",
@@ -243,19 +252,22 @@
           "en": "Supports happiness from both parents, multiple siblings, virtue, and personal charm.",
           "hi": "माता-पिता का सुख, अनेक भाई-बहन, सद्गुण और आकर्षक व्यक्तित्व प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H04-O2",
           "clause_id": "V9-LORD-01-H04",
-          "domain": "temperament",
+          "domain": "general",
           "event": "sensuous_nature",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "Classical text notes heightened sensuous desires alongside virtuous conduct.",
           "hi": "पारंपरिक ग्रंथ सद्गुणों के साथ-साथ प्रबल भौतिक आकर्षण/इंद्रिय-प्रवृत्ति का उल्लेख करते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "temperament",
+          "outcome_class": "REFERENCE_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.4.",
@@ -306,19 +318,22 @@
           "en": "Traditional text notes moderate happiness regarding children and cautions of early setback with the first child; non-deterministic.",
           "hi": "संतान से मध्यम सुख तथा प्रथम संतान के संदर्भ में प्रारंभिक चिंता या कठिनाई का पारंपरिक संकेत।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H05-O2",
           "clause_id": "V9-LORD-01-H05",
-          "domain": "status",
+          "domain": "public_status",
           "event": "honor_and_authority_favor",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Confers personal honor and favor from authority figures, though prone to quick temper.",
           "hi": "व्यक्तिगत सम्मान और उच्चाधिकारियों की कृपा प्राप्त होती है, यद्यपि क्रोध की प्रवृत्ति रह सकती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.5: Safened from literal 'will lose his first child'.",
@@ -373,7 +388,8 @@
           "en": "If associated with a malefic and lacking benefic aspect, indicates reduced physical ease and trouble from rivals.",
           "hi": "पाप ग्रह से संबंध और शुभ दृष्टि के अभाव में शारीरिक सुख में कमी और शत्रुओं से परेशानी का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.6.",
@@ -424,19 +440,22 @@
           "en": "When the Lagna lord is malefic, classical texts caution of serious strain or vulnerability in the spouse's well-being; non-deterministic.",
           "hi": "लग्नेश के पाप ग्रह होने पर पारंपरिक ग्रंथ जीवनसाथी के स्वास्थ्य व दांपत्य सुख में संवेदनशीलता की चेतावनी देते हैं।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H07-O2",
           "clause_id": "V9-LORD-01-H07",
-          "domain": "status",
+          "domain": "public_status",
           "event": "wandering_or_elevation_if_benefic",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "When benefic and strong, may elevate one to leadership or high status; if weak, wandering or dejection is noted.",
           "hi": "शुभ व बलवान होने पर उच्च पद या नेतृत्व प्राप्ति; कमजोर होने पर भटकाव या निराशा का उल्लेख है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "status",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.7: Safened from literal 'wife will not live long'.",
@@ -487,7 +506,8 @@
           "en": "Supports deep, accomplished scholarship and investigative insight.",
           "hi": "गहन विद्वत्ता और शोधपरक समझ प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H08-O2",
@@ -499,7 +519,8 @@
           "en": "Traditional text cautions of recurring health vulnerabilities, quick anger, or risky habits (gambling, impropriety).",
           "hi": "स्वास्थ्य संबंधी संवेदनशीलता, अधिक क्रोध और जोखिमपूर्ण या अनुचित आदतों से बचने का पारंपरिक संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.8.",
@@ -543,14 +564,16 @@
         {
           "outcome_id": "V9-LORD-01-H09-O1",
           "clause_id": "V9-LORD-01-H09",
-          "domain": "spirituality",
+          "domain": "spiritual_growth",
           "event": "fortune_and_devotion",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Confers good fortune, popularity, eloquence, skill, and spiritual devotion.",
           "hi": "उत्तम भाग्य, लोकप्रियता, वाक्पटुता, दक्षता और आध्यात्मिक निष्ठा प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "spirituality",
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H09-O2",
@@ -562,7 +585,8 @@
           "en": "Supports blessings of spouse, children, and financial stability.",
           "hi": "जीवनसाथी, संतान और धन-समृद्धि का शुभ समर्थन देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.9.",
@@ -613,7 +637,8 @@
           "en": "Brings paternal happiness, high institutional honor, and public fame.",
           "hi": "पितृ सुख, उच्च सम्मान और समाज में प्रसिद्धी दिलाता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-LORD-01-H10-O2",
@@ -625,7 +650,8 @@
           "en": "Strongly supports self-earned wealth through professional achievement.",
           "hi": "व्यावसायिक उपलब्धियों के माध्यम से स्वार्जित धन प्राप्ति का प्रबल संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.10.",
@@ -676,7 +702,8 @@
           "en": "Consistently supports financial gains, good qualities, and public recognition.",
           "hi": "निरंतर आर्थिक लाभ, सद्गुण और यश प्राप्त होने का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.11: Classically notes 'many wives'.",
@@ -724,14 +751,16 @@
         {
           "outcome_id": "V9-LORD-01-H12-O1",
           "clause_id": "V9-LORD-01-H12",
-          "domain": "expenses",
+          "domain": "finance",
           "event": "unfruitful_expenses_and_anger",
           "event_keys": [],
           "direction": "CAUTION",
           "en": "If devoid of benefic aspect or conjunction, indicates reduced physical ease, unproductive spending, and irritability.",
           "hi": "शुभ दृष्टि या युति के अभाव में शारीरिक सुख में कमी, निष्फल व्यय और क्रोध की प्रवृत्ति का संकेत है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "expenses",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "BPHS Ch. 24 v.12.",

@@ -77,6 +77,16 @@ def _is_yogakaraka(oid: str, pdata: dict[str, Any], lagna_sign: int | None) -> b
     return has_kendra and has_trikona and 1 not in hs
 
 
+def _baladi_avastha(lon: float) -> str:
+    """BPHS Ch. 45 Baladi Avastha using half-open 6-degree intervals."""
+    lon_n = lon % 360.0
+    sign = int(lon_n // 30.0) + 1  # 1..12
+    deg = lon_n % 30.0
+    idx = min(int(deg // 6.0), 4)
+    odd_seq = ("BALA", "KUMARA", "YUVA", "VRIDDHA", "MRITA")
+    return odd_seq[idx] if sign % 2 == 1 else odd_seq[4 - idx]
+
+
 def _d9_from_lon(lon: float) -> int:
     # Exact Parashari Navamsha mapping (mirrors parashar.astrocore.vargas.navamsa_sign)
     # used ONLY when caller omits precomputed p["d9_sign"] from judgement_planets().
@@ -594,6 +604,23 @@ def evaluate_condition(
         else:
             # Do NOT silently substitute dignity for missing Shadbala.
             actual = None
+    elif attr == "STRENGTH_RATIO":
+        calc_source = "CANONICAL_SHADBALA_RATIO"
+        req = (
+            float(p["required_shadbala_rupas"])
+            if p.get("required_shadbala_rupas") is not None
+            else _FALLBACK_REQUIRED_SHADBALA_RUPAS.get(pid)
+        )
+        if req is not None and req > 0 and p.get("shadbala_rupas") is not None:
+            actual = float(p["shadbala_rupas"]) / req
+        else:
+            actual = None
+    elif attr == "BALADI_AVASTHA":
+        calc_source = "BPHS_CH45_BALADI_AVASTHA"
+        if p.get("longitude") is not None:
+            actual = _baladi_avastha(float(p["longitude"]))
+        elif p.get("baladi_avastha") is not None:
+            actual = str(p["baladi_avastha"]).upper()
     elif attr == "SHADBALA":
         calc_source = "SHADBALA"
         actual = float(p["shadbala_rupas"]) if p.get("shadbala_rupas") is not None else None

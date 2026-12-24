@@ -39,7 +39,7 @@
             "condition_id": "V9-BHAVA-10-C01-L1",
             "planet": "LORD_10",
             "reference": "LAGNA",
-            "attribute": "STRENGTH",
+            "attribute": "STRENGTH_RATIO",
             "operator": "GTE",
             "value": 1.0
           },
@@ -69,7 +69,8 @@
           "en": "A strong 10th lord in exaltation or own sign/navamsa classically confers strong paternal happiness.",
           "hi": "बलवान दशमेश के उच्च या स्वराशि/नवांश में होने पर उत्तम पितृ-सुख प्राप्त होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         },
         {
           "outcome_id": "V9-BHAVA-10-C01-O2",
@@ -81,7 +82,8 @@
           "en": "This placement also supports fame and engagement in worthy deeds.",
           "hi": "यह योग यश, प्रतिष्ठा और श्रेष्ठ कर्मों के संपादन में सहायक होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 v.2.",
@@ -115,7 +117,7 @@
         "condition_id": "V9-BHAVA-10-C02-L1",
         "planet": "LORD_10",
         "reference": "LAGNA",
-        "attribute": "STRENGTH",
+        "attribute": "STRENGTH_RATIO",
         "operator": "LT",
         "value": 1.0
       },
@@ -132,7 +134,8 @@
           "en": "If the 10th lord lacks strength, the native is classically cautioned to face obstacles or delays in career and undertakings.",
           "hi": "दशमेश के निर्बल होने पर कार्यक्षेत्र और उपक्रमों में बाधाओं व विलंब की संभावना रहती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 v.3 first sentence. Second sentence covers Rahu in angle/trine.",
@@ -183,14 +186,16 @@
         {
           "outcome_id": "V9-BHAVA-10-C03-O1",
           "clause_id": "V9-BHAVA-10-C03",
-          "domain": "dharma",
+          "domain": "spiritual_growth",
           "event": "ritual_or_ceremonial_acts",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Rahu placed in an angle or trine is noted in Ch. 21 v.3 as inspiring major religious or ceremonial observances.",
           "hi": "अध्याय 21 श्लोक 3 के अनुसार केंद्र या त्रिकोण में राहु बड़े धार्मिक अनुष्ठानों या यज्ञ-कर्मों के प्रति प्रेरणा देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "dharma",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 v.3 second sentence.",
@@ -262,7 +267,8 @@
           "en": "With the 10th lord in an auspicious house or linked with benefics, the native tends to gain through leadership, patronage, and business ventures.",
           "hi": "शुभ भाव में स्थित या शुभ ग्रह से प्रभावित दशमेश शासन/उच्चाधिकारियों और व्यापार से लाभ प्रदान करता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 v.4.",
@@ -325,7 +331,8 @@
           "en": "The 10th lord relegated to the 8th house alongside Rahu classically warns of misguided actions, poor judgement, and hostility toward others.",
           "hi": "दशमेश के राहु के साथ अष्टम भाव में होने पर अनुचित कार्यों, विवेकहीनता और दूसरों से वैर की आशंका बताई गई है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 v.6.",
@@ -405,14 +412,16 @@
         {
           "outcome_id": "V9-BHAVA-10-C06-O1",
           "clause_id": "V9-BHAVA-10-C06",
-          "domain": "reputation",
+          "domain": "public_status",
           "event": "honour_wealth_and_valour",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Exalted 10th lord linked with Jupiter and the 9th lord in the 10th, or the 11th lord in 10th with the 10th lord in lagna, classically confers honour, wealth, and a happy life.",
           "hi": "उच्च दशमेश, नवमेश का दशम भाव में होना या एकादशेश-दशमेश का शुभ योग सम्मान, धन और सुखी जीवन का संकेत देता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "reputation",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 vv.8-10.",
@@ -491,7 +500,8 @@
           "en": "When Rahu, Sun, Saturn, and Mars all gather in the 11th house, classical doctrine warns of major disruption or cessation of professional duties.",
           "hi": "राहु, सूर्य, शनि और मंगल के एक साथ एकादश भाव में स्थित होने पर कार्य-व्यापार या कर्तव्यों में व्यवधान की आशंका मानी जाती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 v.11.",
@@ -601,7 +611,8 @@
           "en": "Supportive exchanges between the 10th, 11th, and 1st lords (with Venus in 10th or Moon in angle/trine) classically bring material gains and inclination toward worthy deeds.",
           "hi": "दशमेश, एकादशेश और लग्नेश के शुभ संयोग (दशम में शुक्र या केंद्र-त्रिकोण में चंद्रमा सहित) से उत्कृष्ट लाभ और सत्कर्मों में रुचि का योग बनता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 vv.13 & 15.",
@@ -671,7 +682,8 @@
           "en": "An exalted 10th lord placed in an angle or trine and linked with Jupiter indicates a person distinguished by meaningful achievements and deeds.",
           "hi": "उच्च दशमेश केंद्र या त्रिकोण में होकर बृहस्पति से संबंधित हो, तो व्यक्ति श्रेष्ठ कर्मों और उपलब्धियों से सम्पन्न होता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 v.14: full clause includes conjunction/aspect of Jupiter.",
@@ -746,7 +758,8 @@
           "en": "An exchange between the 10th and 8th lords under malefic influence, or a debilitated 10th lord with afflicted 10th/7th houses, classically warns of obstructions or unethical tendencies in work.",
           "hi": "दशमेश-अष्टमेश के अशुभ परिवर्तन या नीच दशमेश के होने पर कार्यक्षेत्र में बाधाओं अथवा अनुचित प्रवृत्तियों के प्रति सावधानी की आवश्यकता होती है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 vv.17-18.",
@@ -839,14 +852,16 @@
         {
           "outcome_id": "V9-BHAVA-10-C11-O1",
           "clause_id": "V9-BHAVA-10-C11",
-          "domain": "reputation",
+          "domain": "public_status",
           "event": "public_fame_and_recognition",
           "event_keys": [],
           "direction": "SUPPORT",
           "en": "Moon in the 10th with lagna lord in an angle, or 10th lord in 9th with lagna lord in 10th and Moon in 5th, are classical combinations for widespread fame and recognition.",
           "hi": "दशम में चंद्र व केंद्र में लग्नेश, अथवा नवम में दशमेश, दशम में लग्नेश व पंचम में चंद्रमा होने पर व्यापक यश और सम्मान का योग बनता है।",
           "expert_review_status": "NOT_REVIEWED",
-          "scoring_eligibility": false
+          "scoring_eligibility": false,
+          "source_domain": "reputation",
+          "outcome_class": "DOMAIN_ONLY"
         }
       ],
       "source_notes": "Ch. 21 vv.19-21 (combinations for fame).",
