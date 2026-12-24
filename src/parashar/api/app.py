@@ -155,6 +155,7 @@ from parashar.services.platform import (
 )
 from parashar.services.research_lab import ResearchLabStore
 from parashar.knowledge.bphs_gate import audit_tier_a_rules, compute_bphs_coverage
+from parashar.knowledge.bphs_dasha_loader import register_summary, resolve_dasha_lagna_scenario
 from parashar.knowledge.compiler import load_compiled_kb
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
@@ -1412,6 +1413,17 @@ def create_app(
     @app.get("/v1/knowledge/dasha-coverage")
     def period_coverage() -> dict[str, Any]:
         return dasha_coverage()
+
+    @app.get("/v1/knowledge/dasha-register")
+    def dasha_register_view(
+        md: str | None = None,
+        ad: str | None = None,
+        pd: str | None = None,
+        lagna: int | None = Query(default=None, ge=1, le=12),
+    ) -> dict[str, Any]:
+        if md and ad and pd and lagna is not None:
+            return resolve_dasha_lagna_scenario(md.upper(), ad.upper(), pd.upper(), lagna)
+        return register_summary()
 
     @app.get("/v1/knowledge/dasha-lagna-matrix", response_model=None)
     def dasha_lagna_matrix(
