@@ -1,0 +1,832 @@
+{
+  "meta": {
+    "domain_group": "BHAVAS",
+    "module": "bhava_08",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "chapter": 19,
+      "verse_start": 1,
+      "verse_end": 15,
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf"
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V9-BHAVA-08-C01",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 1,
+        "verse_end": 1
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "LORD_08",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-08-C01-L1",
+        "planet": "LORD_08",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          4,
+          7,
+          10
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C01-O1",
+          "clause_id": "V9-BHAVA-08-C01",
+          "domain": "health",
+          "event": "resilient_vitality_longevity",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "The 8th lord placed in an angle (kendra) is classically regarded as supportive of resilience and longer life span.",
+          "hi": "अष्टमेश का केंद्र भाव (1, 4, 7, 10) में स्थित होना शास्त्रीय रूप से जीवनी-शक्ति और दीर्घायु के लिए सहायक माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.1: note v.8 qualifies this when lagna lord is weak.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C02",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 2,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "LORD_08",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C02-L1",
+            "planet": "LORD_08",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 8
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C02-L2",
+            "planet": "LORD_08",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C02-O1",
+          "clause_id": "V9-BHAVA-08-C02",
+          "domain": "health",
+          "event": "vitality_caution_indicator",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "When the 8th lord occupies the 8th house under malefic influence or joined with the lagna lord as cautioned in verse 2, classical texts advise extra attention to vitality and resilience.",
+          "hi": "जब अष्टमेश अष्टम भाव में पाप प्रभाव में हो या श्लोक 2 के अनुसार लग्नेश से युत हो, तो शास्त्रीय ग्रंथ स्वास्थ्य एवं जीवनी-शक्ति के प्रति विशेष सावधानी की सलाह देते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.2. Safely framed; no deterministic lifespan claim.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C03",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 3,
+        "verse_end": 3
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "LORD_10",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C03-L1",
+            "planet": "LORD_10",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 8
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C03-L2",
+            "planet": "LORD_10",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C03-O1",
+          "clause_id": "V9-BHAVA-08-C03",
+          "domain": "health",
+          "event": "longevity_assessment_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "The 10th lord placed in the 8th house with malefic influence is highlighted by Parashara as a factor warranting cautious evaluation of vitality alongside Saturn.",
+          "hi": "दशमेश का अष्टम भाव में पाप प्रभाव के साथ स्थित होना पराशर के अनुसार शनि के साथ जीवनी-शक्ति के सावधानीपूर्वक मूल्यांकन का संकेत है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.3: Saturn and 10th lord also considered for longevity.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C04",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 4,
+        "verse_end": 4
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "V9-BHAVA-08-C04-L1",
+            "planet": "LORD_06",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 12
+          },
+          {
+            "all": [
+              {
+                "condition_id": "V9-BHAVA-08-C04-L2",
+                "planet": "LORD_06",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 6
+              },
+              {
+                "condition_id": "V9-BHAVA-08-C04-L3",
+                "planet": "LORD_12",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "V9-BHAVA-08-C04-L4",
+                "planet": "LORD_06",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 1
+              },
+              {
+                "condition_id": "V9-BHAVA-08-C04-L5",
+                "planet": "LORD_12",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 8
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C04-O1",
+          "clause_id": "V9-BHAVA-08-C04",
+          "domain": "health",
+          "event": "protective_longevity_balance",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Certain balanced placements of the 6th and 12th lords (6th in 12th, both in own dusthana, or in lagna/8th) are classically counted as protective factors for vitality and resilience.",
+          "hi": "षष्ठेश और द्वादशेश की कुछ संतुलित स्थितियाँ (षष्ठेश बारहवें में, दोनों स्वभाव में, या लग्न व अष्टम में) पारंपरिक रूप से जीवनी-शक्ति और संरक्षण के लिए शुभ मानी जाती हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.4.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C05",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 5,
+        "verse_end": 5
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C05-L1",
+            "planet": "LORD_05",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C05-L2",
+            "planet": "LORD_08",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C05-L3",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "OWN",
+              "FRIEND"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C05-O1",
+          "clause_id": "V9-BHAVA-08-C05",
+          "domain": "health",
+          "event": "strong_constitutional_longevity",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "When the lords of the 1st, 5th, and 8th houses occupy their own or friendly signs (or navamsas), the native is traditionally indicated to enjoy strong constitutional vitality.",
+          "hi": "जब लग्नेश, पंचमेश और अष्टमेश स्वराशि या मित्र राशि (अथवा नवांश) में हों, तो उत्तम शारीरिक जीवनी-शक्ति और दीर्घायु का शुभ संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.5.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C06",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 6,
+        "verse_end": 7
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C06-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C06-L2",
+            "planet": "LORD_08",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C06-L3",
+            "planet": "LORD_10",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C06-L4",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C06-O1",
+          "clause_id": "V9-BHAVA-08-C06",
+          "domain": "health",
+          "event": "enduring_life_force",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "With the 1st, 8th, and 10th lords and Saturn all placed in angles, trines, or the 11th house, classical doctrine strongly supports enduring vitality and longevity.",
+          "hi": "लग्नेश, अष्टमेश, दशमेश और शनि के केंद्र, त्रिकोण अथवा एकादश भाव में स्थित होने पर दीर्घायु और सुदृढ़ जीवनी-शक्ति का उत्तम योग बनता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 vv.6-7: explicitly instructs estimating planetary strength and weakness.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C07",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 8,
+        "verse_end": 8
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C07-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "LT",
+            "value": 1.0
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C07-L2",
+            "planet": "LORD_08",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C07-O1",
+          "clause_id": "V9-BHAVA-08-C07",
+          "domain": "health",
+          "event": "moderate_vitality_vulnerability",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "If the lagna lord is weak while the 8th lord occupies an angle, classical doctrine cautions that constitutional resilience may be reduced during challenging life phases.",
+          "hi": "यदि लग्नेश निर्बल हो और अष्टमेश केंद्र भाव में स्थित हो, तो शास्त्रीय मत के अनुसार चुनौतीपूर्ण समय में शारीरिक प्रतिरोधक क्षमता में कमी की संभावना रहती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.8. Source mentions age 20-32; safely reframed as reduced constitutional resilience.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C08",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 9,
+        "verse_end": 9
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "LORD_08",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C08-L1",
+            "planet": "LORD_08",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "DEBILITATED"
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C08-L2",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "LT",
+            "value": 1.0
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C08-O1",
+          "clause_id": "V9-BHAVA-08-C08",
+          "domain": "health",
+          "event": "low_resilience_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "A debilitated 8th lord combined with a weak 1st house and malefic influence on the 8th is classically regarded as a sensitive vitality pattern warranting prudent health care.",
+          "hi": "नीच अष्टमेश, निर्बल लग्न और अष्टम भाव पर पाप प्रभाव को स्वास्थ्य के प्रति संवेदनशील योग मानकर सतर्क देखभाल की सलाह दी जाती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.9. Safely reframed without deterministic death claims.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C09",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 10,
+        "verse_end": 13
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C09-L1",
+            "planet": "LORD_08",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 8
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C09-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "EQ",
+            "value": true
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C09-L3",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "EQ",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C09-O1",
+          "clause_id": "V9-BHAVA-08-C09",
+          "domain": "health",
+          "event": "early_life_health_sensitivity",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Classical verses 10-13 describe extreme early-life sensitivity when the 8th house, 8th lord, and Moon suffer severe malefic affliction without benefic relief; modern practice reads this strictly as a need for protective care.",
+          "hi": "श्लोक 10-13 में अष्टम भाव, अष्टमेश और चंद्रमा के शुभ दृष्टि से रहित तीव्र पाप प्रभाव को आरंभिक जीवन की संवेदनशीलता के रूप में बताया गया है, जिसे आधुनिक उपयोग में केवल सुरक्षात्मक सावधानी के रूप में पढ़ा जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 vv.10-13 summary. Strictly non-deterministic safety wording.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C10",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 14,
+        "verse_end": 14
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C10-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "EXALTED"
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C10-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 11
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C10-L3",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C10-O1",
+          "clause_id": "V9-BHAVA-08-C10",
+          "domain": "health",
+          "event": "high_vitality_protection",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "With the lagna lord exalted, the Moon in the 11th house, and Jupiter in the 8th house, classical texts indicate strong vitality and longevity protection.",
+          "hi": "लग्नेश उच्च का हो, चंद्रमा एकादश भाव में और बृहस्पति अष्टम भाव में हो, तो सुदृढ़ जीवनी-शक्ति और दीर्घायु संरक्षण का शुभ योग बनता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.14.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-08-C11",
+      "parent_passage": "BPHS-019-BHAVA-08",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 19,
+        "verse_start": 15,
+        "verse_end": 15
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 8,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-08-C11-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "GTE",
+            "value": 1.2
+          },
+          {
+            "condition_id": "V9-BHAVA-08-C11-L2",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "EQ",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-08-C11-O1",
+          "clause_id": "V9-BHAVA-08-C11",
+          "domain": "health",
+          "event": "longevity_with_virtue_and_wealth",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "An exceedingly strong lagna lord aspected by a benefic placed in an angle classically supports long life, virtue, and material prosperity.",
+          "hi": "अत्यधिक बलवान लग्नेश पर केंद्रस्थ शुभ ग्रह की दृष्टि होने पर दीर्घायु, सद्गुण और समृद्धि का शुभ योग बनता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "V9-BHAVA-08-C11-O2",
+          "clause_id": "V9-BHAVA-08-C11",
+          "domain": "wealth",
+          "event": "prosperous_life_foundation",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "This protective alignment also supports lasting material stability.",
+          "hi": "यह शुभ संयोग दीर्घकालीन भौतिक स्थिरता में भी सहायक होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Ch. 19 v.15.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}
