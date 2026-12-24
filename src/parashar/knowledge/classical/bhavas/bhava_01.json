@@ -1,0 +1,732 @@
+{
+  "meta": {
+    "domain_group": "BHAVAS",
+    "module": "bhava_01",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 12,
+      "verse_start": 1,
+      "verse_end": 15
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V9-BHAVA-01-C01",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "V9-BHAVA-01-C01-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C01-L2",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "EQ",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C01-O1",
+          "clause_id": "V9-BHAVA-01-C01",
+          "domain": "health",
+          "event": "physical_comfort_diminished",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditionally associated with reduced physical comfort or bodily ease when the Lagna lord occupies dusthana houses or joins a malefic.",
+          "hi": "लग्न स्वामी के दुस्थान भावों में स्थित होने या पाप ग्रह से युति होने पर पारंपरिक रूप से शारीरिक सुख में कमी का संकेत माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.1-2: Lagna lord in 6th/8th/12th or conjunct malefic diminishes physical felicity.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C02",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-01-C02-L1",
+        "planet": "LORD_01",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          4,
+          5,
+          7,
+          9,
+          10
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C02-O1",
+          "clause_id": "V9-BHAVA-01-C02",
+          "domain": "health",
+          "event": "physical_comfort_sustained",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Indicates sustained physical comfort and bodily resilience when the Lagna lord occupies a kendra or trikona.",
+          "hi": "लग्न स्वामी के केंद्र या त्रिकोण भाव में स्थित होने पर निरंतर शारीरिक सुख और बेहतर स्वास्थ्य संबल का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.1-2: Lagna lord in angle or trine yields comforts of the body at all times.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C03",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "V9-BHAVA-01-C03-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C03-L2",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "COMBUST",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [
+        {
+          "note": "Benefic placed in kendra (4, 7, 10) or trikona (5, 9) mitigates health challenges per v.1-2."
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C03-O1",
+          "clause_id": "V9-BHAVA-01-C03",
+          "domain": "health",
+          "event": "vitality_vulnerability",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Classical text indicates vulnerability to health imbalances or lower vitality when the Lagna lord is debilitated, combust, or in an enemy sign; non-diagnostic.",
+          "hi": "लग्न स्वामी के नीच, अस्त या शत्रु राशि में होने पर पारंपरिक ग्रंथ स्वास्थ्य संबंधी असंतुलन या कम शारीरिक ऊर्जा की संवेदनशीलता का संकेत देते हैं; यह चिकित्सकीय निदान नहीं है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.1-2: Debilitated, combust, or enemy-sign Lagna lord brings health challenges.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C04",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "V9-BHAVA-01-C04-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C04-L2",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C04-L3",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C04-O1",
+          "clause_id": "V9-BHAVA-01-C04",
+          "domain": "health",
+          "event": "benefic_health_protection",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Benefic planets occupying kendras or trikonas act as a classical protective factor supporting recovery and physical well-being.",
+          "hi": "केंद्र या त्रिकोण भावों में शुभ ग्रहों की स्थिति को पारंपरिक रूप से स्वास्थ्य रक्षा और रोग-शमन में सहायक माना जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.1-2: Benefic in angle (4, 7, 10) or trine (5, 9) remedies health afflictions.",
+      "ambiguities": [
+        "Text uses generic 'benefic'; evaluated here via natural benefics JU/VE/ME (waxing Moon also applies)."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C05",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 3,
+        "verse_end": 3
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-01-C05-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C05-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C05-O1",
+          "clause_id": "V9-BHAVA-01-C05",
+          "domain": "health",
+          "event": "constitutional_strain",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditional indication of reduced bodily well-being when Moon or Lagna receives malefic influence devoid of benefic aspect.",
+          "hi": "जब चंद्रमा या लग्न शुभ दृष्टि से रहित होकर पापी प्रभाव में हों, तब पारंपरिक ग्रंथ शारीरिक स्वास्थ्य में कमी की संभावना बताते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.3: Lagna or Moon afflicted by malefic without benefic aspect reduces bodily health.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C06",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 4,
+        "verse_end": 4
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-01-C06-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "BENEFIC_INFLUENCE",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C06-O1",
+          "clause_id": "V9-BHAVA-01-C06",
+          "domain": "temperament",
+          "event": "pleasing_appearance",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Benefic influence on the Lagna or its lord favors a pleasing appearance, grace, and bodily comfort.",
+          "hi": "लग्न या लग्न स्वामी पर शुभ प्रभाव होने से आकर्षक व्यक्तित्व, सौम्य छवि और शारीरिक सुख का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.4: Benefic in/aspecting Lagna yields pleasing appearance and felicity; malefic diminishes appearance.",
+      "ambiguities": [
+        "Verse applies to benefics occupying or aspecting Lagna directly; LORD_01 benefic influence used as structural proxy."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C07",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 5,
+        "verse_end": 7
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "V9-BHAVA-01-C07-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C07-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C07-L3",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C07-L4",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C07-O1",
+          "clause_id": "V9-BHAVA-01-C07",
+          "domain": "longevity",
+          "event": "vitality_and_longevity_support",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Classical text associates kendra/trikona placement of Lagna lord, Mercury, Jupiter, or Venus with supportive longevity and vitality.",
+          "hi": "लग्न स्वामी, बुध, गुरु या शुक्र के केंद्र या त्रिकोण में होने पर पारंपरिक ग्रंथ अच्छी जीवन-शक्ति और दीर्घायु समर्थन का उल्लेख करते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "V9-BHAVA-01-C07-O2",
+          "clause_id": "V9-BHAVA-01-C07",
+          "domain": "finance",
+          "event": "prosperity_and_intellect",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Indicates potential for wealth, sharp intellect, and recognition from authority figures.",
+          "hi": "धन-संपदा, कुशाग्र बुद्धि और शासन या प्रतिष्ठित व्यक्तियों से सम्मान प्राप्त होने की संभावना दर्शाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.5-7: Also notes fame/comforts if Lagna lord is in movable sign aspected by benefic, and royal marks if ME/JU/VE join Moon in Lagna or occupy kendra.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C08",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 5,
+        "verse_end": 7
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "LORD_01",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-01-C08-L1",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "IN",
+            "value": [
+              "ARIES",
+              "CANCER",
+              "LIBRA",
+              "CAPRICORN"
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C08-L2",
+            "planet": "LORD_01",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C08-O1",
+          "clause_id": "V9-BHAVA-01-C08",
+          "domain": "status",
+          "event": "fame_and_comforts",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Lagna lord in a movable sign receiving benefic aspect supports fame, material prosperity, and bodily comfort.",
+          "hi": "चर राशि में स्थित लग्न स्वामी पर शुभ दृष्टि होने से यश, समृद्धि और शारीरिक सुखों की प्राप्ति का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.5-7 (movable Rasi clause).",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C09",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 8,
+        "verse_end": 10
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-01-C09-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "EQ",
+            "value": "MO"
+          },
+          {
+            "condition_id": "V9-BHAVA-01-C09-L2",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "EQ",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C09-O1",
+          "clause_id": "V9-BHAVA-01-C09",
+          "domain": "family",
+          "event": "multiple_caregivers_childhood",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Classical text describes early upbringing involving multiple caregivers when Sun and Moon occupy the same sign and navamsha.",
+          "hi": "सूर्य और चंद्रमा के एक ही राशि और एक ही नवांश में होने पर पारंपरिक ग्रंथ प्रारंभिक बाल्यावस्था में एकाधिक पालकों से देखभाल का उल्लेख करते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.10. Note: v.8 (coiled birth) and v.9 (twins) are classical natal-circumstance verses excluded from deterministic outputs.",
+      "ambiguities": [
+        "NAVAMSHA_SIGN equality between SU and MO requires runtime comparison rather than literal sign string."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-01-C10",
+      "parent_passage": "BPHS-012-BHAVA-01",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 12,
+        "verse_start": 11,
+        "verse_end": 15
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_MOON",
+      "unconditional": true,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-01-C10-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "GTE",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-01-C10-O1",
+          "clause_id": "V9-BHAVA-01-C10",
+          "domain": "general",
+          "event": "moon_reference_principle",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Classical methodological rule: effects declared from Lagna should also be assessed from the Moon sign.",
+          "hi": "शास्त्रीय सिद्धांत: लग्न से बताए गए फलों का विचार चंद्र राशि (चंद्र लग्न) से भी किया जाना चाहिए।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 12 v.11-15: Also outlines decanate limb mapping and scars/marks (PDF OCR typo 'v6thous' -> 'various').",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}

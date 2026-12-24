@@ -1,0 +1,618 @@
+{
+  "meta": {
+    "domain_group": "BHAVAS",
+    "module": "bhava_04",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 15,
+      "verse_start": 1,
+      "verse_end": 14
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V9-BHAVA-04-C01",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "LORD_04",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "V9-BHAVA-04-C01-L1",
+                "planet": "LORD_04",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 4
+              },
+              {
+                "condition_id": "V9-BHAVA-04-C01-L2",
+                "planet": "LORD_01",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C01-L3",
+            "planet": "LORD_04",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C01-O1",
+          "clause_id": "V9-BHAVA-04-C01",
+          "domain": "property",
+          "event": "residential_comforts",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Fourth lord or Lagna lord in the 4th house with benefic aspect confers abundant residential comforts and domestic peace.",
+          "hi": "चतुर्थेश या लग्नेश के चतुर्थ भाव में शुभ दृष्टि सहित स्थित होने पर उत्तम आवास-सुख और गृहस्थ शांति का योग बनता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.2.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C02",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 3,
+        "verse_end": 3
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "LORD_05",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-04-C02-L1",
+        "planet": "LORD_05",
+        "reference": "LAGNA",
+        "attribute": "DIGNITY",
+        "operator": "IN",
+        "value": [
+          "OWN",
+          "EXALTED"
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C02-O1",
+          "clause_id": "V9-BHAVA-04-C02",
+          "domain": "property",
+          "event": "lands_houses_arts",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Strong 5th lord in own sign, own navamsha, or exaltation supports comforts of land, vehicles, homes, and artistic appreciation.",
+          "hi": "स्वराशि, स्वनवांश या उच्च राशि में स्थित पंचमेश भूमि, वाहन, भवन सुख और संगीत/कला रुचि को बढ़ावा देता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.3: Note Santhanam PDF literally prints '5ths Lord' here.",
+      "ambiguities": [
+        "Some commentators suspect '5th lord' in Ch. 15 v.3 may be a variant reading for '4th lord'."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C03",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 4,
+        "verse_end": 4
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "LORD_04",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-04-C03-L1",
+            "planet": "LORD_10",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "EQ",
+            "value": "LORD_04"
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C03-L2",
+            "planet": "LORD_04",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C03-O1",
+          "clause_id": "V9-BHAVA-04-C03",
+          "domain": "property",
+          "event": "beautiful_residences",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Conjunction of the 4th and 10th lords in a kendra or trikona favors fine residences and property acquisition.",
+          "hi": "केंद्र या त्रिकोण में चतुर्थेश और दशमेश की युति सुंदर भवन और अचल संपत्ति की प्राप्ति का संकेत देती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.4.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C04",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 5,
+        "verse_end": 5
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-04-C04-L1",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 1
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C04-L2",
+            "planet": "LORD_04",
+            "reference": "LAGNA",
+            "attribute": "NATURAL_NATURE",
+            "operator": "EQ",
+            "value": "BENEFIC"
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C04-L3",
+            "planet": "LORD_04",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C04-O1",
+          "clause_id": "V9-BHAVA-04-C04",
+          "domain": "family",
+          "event": "honored_by_relatives",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Mercury in Lagna while a benefic 4th lord receives benefic aspect brings honor and warmth from relatives.",
+          "hi": "लग्न में बुध तथा शुभ चतुर्थेश पर शुभ दृष्टि होने से परिजनों और रिश्तेदारों द्वारा सम्मान प्राप्त होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.5.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C05",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 6,
+        "verse_end": 7
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "LORD_04",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-04-C05-L1",
+            "planet": "LORD_04",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C05-L2",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C05-L3",
+            "planet": "ME",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "EQ",
+            "value": "EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C05-O1",
+          "clause_id": "V9-BHAVA-04-C05",
+          "domain": "family",
+          "event": "maternal_happiness",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Fourth lord and Venus in kendras with exalted Mercury strongly supports the mother's happiness and well-being.",
+          "hi": "चतुर्थेश और शुक्र के केंद्र में तथा बुध के उच्च राशि में होने से माता के सुख और कल्याण का शुभ योग बनता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.6-7: v.6 also links benefic in 4th + exalted 4th lord + strong Moon to mother's longevity.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C06",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 8,
+        "verse_end": 8
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-04-C06-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 4
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C06-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 9
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C06-L3",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 9
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C06-L4",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C06-O1",
+          "clause_id": "V9-BHAVA-04-C06",
+          "domain": "property",
+          "event": "livestock_and_rural_assets",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Traditional combination favoring acquisition of livestock, agricultural resources, or rural assets.",
+          "hi": "पारंपरिक ग्रंथ इसे पशुधन, कृषि संसाधनों और ग्रामीण संपत्ति की प्राप्ति से जोड़ते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.8.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C07",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 9,
+        "verse_end": 9
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "LORD_04",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-04-C07-L1",
+            "planet": "LORD_04",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "EQ",
+            "value": "MA"
+          },
+          {
+            "condition_id": "V9-BHAVA-04-C07-L2",
+            "planet": "LORD_04",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C07-O1",
+          "clause_id": "V9-BHAVA-04-C07",
+          "domain": "health",
+          "event": "speech_expression_vulnerability",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Classical text cautions of speech or vocal expression difficulties when a movable 4th house has its lord with Mars in the 6th or 8th; non-diagnostic.",
+          "hi": "चर चतुर्थ भाव होने पर चतुर्थेश और मंगल के छठे या आठवें भाव में होने से पारंपरिक ग्रंथ वाणी या अभिव्यक्ति संबंधी संवेदनशीलता का उल्लेख करते हैं; यह चिकित्सकीय निदान नहीं है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.9: Safened from literal 'will be dumb'.",
+      "ambiguities": [
+        "Text also requires the 4th house sign itself to be movable (chara)."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C08",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 10,
+        "verse_end": 14
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "LORD_04",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-04-C08-L1",
+        "planet": "LORD_04",
+        "reference": "LAGNA",
+        "attribute": "BENEFIC_INFLUENCE",
+        "operator": "IS",
+        "value": true
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C08-O1",
+          "clause_id": "V9-BHAVA-04-C08",
+          "domain": "property",
+          "event": "conveyance_comfort_and_safety",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Benefic influence on the 4th house and its lord supports comfort, timely acquisition, and safety regarding vehicles and conveyances.",
+          "hi": "चतुर्थ भाव और इसके स्वामी पर शुभ प्रभाव होने से वाहन सुख, समय पर प्राप्ति और यात्रा में सुरक्षा का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.10-14: Verses also mention classical timing markers (12th, 32nd, 42nd years) for conveyances.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-04-C09",
+      "parent_passage": "BPHS-015-BHAVA-04",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 15,
+        "verse_start": 10,
+        "verse_end": 14
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 4,
+      "subject_planet": "LORD_04",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-04-C09-L1",
+        "planet": "LORD_04",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCTION",
+        "operator": "EQ",
+        "value": "MALEFIC"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-04-C09-O1",
+          "clause_id": "V9-BHAVA-04-C09",
+          "domain": "property",
+          "event": "conveyance_caution",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Malefic affliction to the 4th house or its lord cautions of vehicle-related expenses, delays, or need for extra care during travel.",
+          "hi": "चतुर्थ भाव या इसके स्वामी पर पापी प्रभाव होने से वाहन संबंधी व्यय, विलंब या यात्रा में अतिरिक्त सावधानी की आवश्यकता का संकेत है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 15 v.14: Safened from literal 'severe accidents'.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}

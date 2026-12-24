@@ -1,0 +1,835 @@
+{
+  "meta": {
+    "domain_group": "BHAVAS",
+    "module": "bhava_02",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 13,
+      "verse_start": 1,
+      "verse_end": 13
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V9-BHAVA-02-C01",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-02-C01-L1",
+        "planet": "LORD_02",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          1,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C01-O1",
+          "clause_id": "V9-BHAVA-02-C01",
+          "domain": "finance",
+          "event": "wealth_promotion",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Second lord in the 2nd, a kendra, or a trikona promotes financial stability and wealth accumulation.",
+          "hi": "द्वितीय भाव के स्वामी के द्वितीय, केंद्र या त्रिकोण भाव में होने से धन-संपत्ति और आर्थिक स्थिरता में वृद्धि का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.1-2: Also notes benefic in 2nd gives wealth while malefic in 2nd erodes it.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C02",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 1,
+        "verse_end": 2
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-02-C02-L1",
+        "planet": "LORD_02",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          6,
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C02-O1",
+          "clause_id": "V9-BHAVA-02-C02",
+          "domain": "finance",
+          "event": "financial_decline_risk",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Second lord placed in dusthana houses (6th, 8th, or 12th) traditionally indicates financial strain or slower wealth retention.",
+          "hi": "द्वितीयेश के छठे, आठवें या बारहवें भाव में होने पर पारंपरिक रूप से आर्थिक दबाव या धन संचय में कठिनाई का संकेत मिलता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.1-2.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C03",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 3,
+        "verse_end": 3
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-02-C03-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "any": [
+              {
+                "condition_id": "V9-BHAVA-02-C03-L2",
+                "planet": "JU",
+                "reference": "LAGNA",
+                "attribute": "OWNS_HOUSE",
+                "operator": "EQ",
+                "value": 2
+              },
+              {
+                "condition_id": "V9-BHAVA-02-C03-L3",
+                "planet": "JU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "EQ",
+                "value": "MA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C03-O1",
+          "clause_id": "V9-BHAVA-02-C03",
+          "domain": "finance",
+          "event": "jupiter_wealth_combination",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Jupiter in the 2nd house as 2nd lord or conjunct Mars strongly supports financial prosperity.",
+          "hi": "गुरु के द्वितीय भाव में द्वितीयेश के रूप में स्थित होने या मंगल से युति होने पर धन वृद्धि का शुभ योग बनता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.3.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C04",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 4,
+        "verse_end": 4
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "all": [
+              {
+                "condition_id": "V9-BHAVA-02-C04-L1",
+                "planet": "LORD_02",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 11
+              },
+              {
+                "condition_id": "V9-BHAVA-02-C04-L2",
+                "planet": "LORD_11",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "EQ",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "V9-BHAVA-02-C04-L3",
+                "planet": "LORD_02",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "EQ",
+                "value": "LORD_11"
+              },
+              {
+                "condition_id": "V9-BHAVA-02-C04-L4",
+                "planet": "LORD_02",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C04-O1",
+          "clause_id": "V9-BHAVA-02-C04",
+          "domain": "finance",
+          "event": "dhana_yoga_exchange",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Mutual exchange between 2nd and 11th lords, or their conjunction in a kendra/trikona, favors significant wealth acquisition.",
+          "hi": "द्वितीयेश और एकादशेश का राशि परिवर्तन अथवा केंद्र-त्रिकोण में युति धन अर्जन के लिए अत्यंत अनुकूल मानी जाती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.4.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C05",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 5,
+        "verse_end": 5
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-02-C05-L1",
+            "planet": "LORD_02",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition_id": "V9-BHAVA-02-C05-L2",
+                "planet": "LORD_11",
+                "reference": "LAGNA",
+                "attribute": "RELATIVE_HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  5,
+                  9
+                ]
+              },
+              {
+                "condition_id": "V9-BHAVA-02-C05-L3",
+                "planet": "LORD_02",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "JU",
+                  "VE"
+                ]
+              },
+              {
+                "condition_id": "V9-BHAVA-02-C05-L4",
+                "planet": "LORD_02",
+                "reference": "LAGNA",
+                "attribute": "ASPECTED_BY_BENEFIC",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C05-O1",
+          "clause_id": "V9-BHAVA-02-C05",
+          "domain": "finance",
+          "event": "benefic_supported_prosperity",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Second lord in a kendra with 11th lord in trine therefrom, or influenced by Jupiter/Venus, supports enduring prosperity.",
+          "hi": "द्वितीयेश के केंद्र में होने तथा एकादशेश के त्रिकोण स्थिति या गुरु-शुक्र के शुभ प्रभाव से स्थायी आर्थिक समृद्धि के योग बनते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.5.",
+      "ambiguities": [
+        "Text reads 'aspected by, or conjunct with Jupiter and Venus' — interpreted as natural benefic support."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C06",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 6,
+        "verse_end": 7
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "all": [
+              {
+                "condition_id": "V9-BHAVA-02-C06-L1",
+                "planet": "LORD_02",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  6,
+                  8,
+                  12
+                ]
+              },
+              {
+                "condition_id": "V9-BHAVA-02-C06-L2",
+                "planet": "LORD_11",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  6,
+                  8,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "V9-BHAVA-02-C06-L3",
+                "planet": "LORD_02",
+                "reference": "LAGNA",
+                "attribute": "COMBUST",
+                "operator": "IS",
+                "value": true
+              },
+              {
+                "condition_id": "V9-BHAVA-02-C06-L4",
+                "planet": "LORD_11",
+                "reference": "LAGNA",
+                "attribute": "COMBUST",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C06-O1",
+          "clause_id": "V9-BHAVA-02-C06",
+          "domain": "finance",
+          "event": "financial_hardship_pattern",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "When both 2nd and 11th lords occupy dusthanas or are combust/afflicted, classical texts caution of severe financial strain and difficulty retaining income.",
+          "hi": "द्वितीयेश और एकादशेश दोनों के दुस्थान भावों में या अस्त/पापी प्रभाव में होने पर पारंपरिक ग्रंथ गंभीर आर्थिक तंगी और आय संचय में बाधा की चेतावनी देते हैं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.6-7: Classical 'poverty yoga' framed safely without absolute fatalism.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C07",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 8,
+        "verse_end": 8
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-02-C07-L1",
+            "planet": "LORD_02",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-02-C07-L2",
+            "planet": "LORD_11",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "V9-BHAVA-02-C07-L3",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 11
+          },
+          {
+            "condition_id": "V9-BHAVA-02-C07-L4",
+            "planet": "RA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C07-O1",
+          "clause_id": "V9-BHAVA-02-C07",
+          "domain": "finance",
+          "event": "loss_via_authority",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Traditional indication of financial loss through regulatory penalties, fines, or disputes with authorities.",
+          "hi": "शासकीय दंड, कर-विवाद या अधिकार-पक्ष से टकराव के कारण धन हानि का पारंपरिक संकेत है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.8: Loss of wealth through the king.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C08",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 9,
+        "verse_end": 9
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "V9-BHAVA-02-C08-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 11
+          },
+          {
+            "condition_id": "V9-BHAVA-02-C08-L2",
+            "planet": "VE",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "EQ",
+            "value": 2
+          },
+          {
+            "condition_id": "V9-BHAVA-02-C08-L3",
+            "planet": "LORD_02",
+            "reference": "LAGNA",
+            "attribute": "BENEFIC_INFLUENCE",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C08-O1",
+          "clause_id": "V9-BHAVA-02-C08",
+          "domain": "expenses",
+          "event": "charitable_religious_expenses",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Supports spending resources on charitable, ethical, or religious pursuits (assuming a benefic also occupies the 12th).",
+          "hi": "धार्मिक, नैतिक और परोपकारी कार्यों में धन व्यय होने का शुभ संकेत (विशेषकर जब बारहवें भाव में शुभ ग्रह हो)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.9 (PDF OCR typo 'ch6thtable' -> 'charitable').",
+      "ambiguities": [
+        "Verse also requires a benefic placed in the 12th house."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C09",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 10,
+        "verse_end": 11
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-02-C09-L1",
+        "planet": "LORD_02",
+        "reference": "LAGNA",
+        "attribute": "DIGNITY",
+        "operator": "IN",
+        "value": [
+          "OWN",
+          "EXALTED"
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C09-O1",
+          "clause_id": "V9-BHAVA-02-C09",
+          "domain": "family",
+          "event": "supports_family_and_others",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Strong 2nd lord in own or exalted sign favors caring for family, generosity toward others, and social reputation.",
+          "hi": "स्वराशि या उच्च राशि में स्थित द्वितीयेश परिवार के पालन-पोषण, परोपकार और सामाजिक यश का समर्थन करता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "V9-BHAVA-02-C09-O2",
+          "clause_id": "V9-BHAVA-02-C09",
+          "domain": "status",
+          "event": "fame_through_stewardship",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Brings recognition for reliability and stewardship of resources.",
+          "hi": "संसाधनों के कुशल प्रबंधन और विश्वसनीयता के कारण सम्मान व ख्याति प्राप्त होने की संभावना रहती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.10-11: v.11 adds higher varga placement (Paravatamsa etc.) yields effortless family wealth.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C10",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 12,
+        "verse_end": 12
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-02-C10-L1",
+        "planet": "LORD_02",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          6,
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C10-O1",
+          "clause_id": "V9-BHAVA-02-C10",
+          "domain": "health",
+          "event": "eye_comfort_vulnerability",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Classical text notes possible sensitivity or discomfort concerning eyesight when the 2nd lord is in dusthana houses; non-diagnostic.",
+          "hi": "द्वितीयेश के दुस्थान भावों में होने पर पारंपरिक ग्रंथ नेत्रों से संबंधित संवेदनशीलता या असुविधा की संभावना बताते हैं; यह चिकित्सकीय निदान नहीं है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.12: Strong 2nd lord denotes attractive eyes; dusthana placement cautions of eye issues.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V9-BHAVA-02-C11",
+      "parent_passage": "BPHS-013-BHAVA-02",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 13,
+        "verse_start": 13,
+        "verse_end": 13
+      },
+      "category": "BHAVA",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 2,
+      "subject_planet": "LORD_02",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "V9-BHAVA-02-C11-L1",
+        "planet": "LORD_02",
+        "reference": "LAGNA",
+        "attribute": "CONJUNCTION",
+        "operator": "EQ",
+        "value": "MALEFIC"
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V9-BHAVA-02-C11-O1",
+          "clause_id": "V9-BHAVA-02-C11",
+          "domain": "temperament",
+          "event": "harsh_or_imprudent_speech",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Malefic affliction to the 2nd house and its lord may incline toward blunt, exaggerated, or imprudent speech.",
+          "hi": "द्वितीय भाव और इसके स्वामी पर पापी प्रभाव होने से कटु, असत्य या अविवेकी वाणी की प्रवृत्ति हो सकती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "V9-BHAVA-02-C11-O2",
+          "clause_id": "V9-BHAVA-02-C11",
+          "domain": "health",
+          "event": "vata_imbalance_tendency",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Classical texts also associate this placement with general vata-related constitutional imbalances; non-diagnostic.",
+          "hi": "शास्त्रीय ग्रंथ इस स्थिति को सामान्य वात-प्रवृत्ति संबंधी असंतुलन से भी जोड़ते हैं; यह चिकित्सकीय निदान नहीं है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 13 v.13.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}
