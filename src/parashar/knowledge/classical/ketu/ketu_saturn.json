@@ -1,0 +1,536 @@
+{
+  "meta": {
+    "period_group": "KE_SA",
+    "passage_id": "BPHS-059-KE-SA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 59,
+      "verse_start": 61,
+      "verse_end": 68
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "KE-SA-C01",
+      "parent_passage": "BPHS-059-KE-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 61,
+        "verse_end": 62
+      },
+      "period": {
+        "md": "KE",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "KE-SA-C01-L1",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "WEAK"
+          },
+          {
+            "condition_id": "KE-SA-C01-L2",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-SA-C01-O1",
+          "clause_id": "KE-SA-C01",
+          "domain": "family",
+          "event": "distress_self_and_kinsmen",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to oneself and kinsmen, and agony.",
+          "hi": "स्वयं और परिजनों को कष्ट व पीड़ा।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C01-O2",
+          "clause_id": "KE-SA-C01",
+          "domain": "property",
+          "event": "cattle_wealth_increase",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increase in cattle wealth (explicitly stated in v. 61 alongside distress).",
+          "hi": "पशुधन में वृद्धि (श्लोक 61 में स्पष्ट उल्लिखित)।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C01-O3",
+          "clause_id": "KE-SA-C01",
+          "domain": "legal_disputes",
+          "event": "government_fines",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth from imposition of government fines.",
+          "hi": "सरकारी दण्ड से धन हानि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C01-O4",
+          "clause_id": "KE-SA-C01",
+          "domain": "career",
+          "event": "resignation_from_post",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Resignation from the existing post.",
+          "hi": "वर्तमान पद से त्यागपत्र।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C01-O5",
+          "clause_id": "KE-SA-C01",
+          "domain": "property",
+          "event": "foreign_travel_thieves",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Journeys to foreign lands and danger of thieves during travel.",
+          "hi": "विदेश यात्रा और यात्रा में चोरों का भय।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 61-62: Saturn deprived of strength and dignity.",
+      "ambiguities": [
+        "v. 61 includes 'increase in cattle wealth' directly inside the weak/undignified Saturn passage; preserved verbatim as SUPPORT pending SME review."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-SA-C02",
+      "parent_passage": "BPHS-059-KE-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 62,
+        "verse_end": 62
+      },
+      "period": {
+        "md": "KE",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "KE-SA-C02-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "HOUSE",
+        "operator": "IN",
+        "value": [
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-SA-C02-O1",
+          "clause_id": "KE-SA-C02",
+          "domain": "finance",
+          "event": "wealth_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth.",
+          "hi": "धन की हानि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C02-O2",
+          "clause_id": "KE-SA-C02",
+          "domain": "health",
+          "event": "lethargy",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Lethargy.",
+          "hi": "आलस्य।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 62: Saturn placed in the 8th or 12th house.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-SA-C03",
+      "parent_passage": "BPHS-059-KE-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 63,
+        "verse_end": 65
+      },
+      "period": {
+        "md": "KE",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "all": [
+              {
+                "condition_id": "KE-SA-C03-L1",
+                "planet": "SA",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  5,
+                  9
+                ]
+              },
+              {
+                "condition_id": "KE-SA-C03-L2",
+                "planet": "SA",
+                "reference": "LAGNA",
+                "attribute": "SIGN",
+                "operator": "EQ",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "condition_id": "KE-SA-C03-L3",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "EQ",
+            "value": 7
+          },
+          {
+            "condition_id": "KE-SA-C03-L4",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "OWN"
+          },
+          {
+            "all": [
+              {
+                "condition_id": "KE-SA-C03-L5",
+                "planet": "SA",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  3,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              },
+              {
+                "condition_id": "KE-SA-C03-L6",
+                "planet": "SA",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "JU",
+                  "VE",
+                  "MO",
+                  "ME"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-SA-C03-O1",
+          "clause_id": "KE-SA-C03",
+          "domain": "business",
+          "event": "success_in_all_ventures",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Success in all ventures.",
+          "hi": "सभी कार्यों में सफलता।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C03-O2",
+          "clause_id": "KE-SA-C03",
+          "domain": "career",
+          "event": "happiness_from_employer",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Happiness from the employer.",
+          "hi": "स्वामी या नियोक्ता से प्रसन्नता।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C03-O3",
+          "clause_id": "KE-SA-C03",
+          "domain": "general",
+          "event": "travel_comforts",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Comforts during journeys.",
+          "hi": "यात्रा में सुख।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C03-O4",
+          "clause_id": "KE-SA-C03",
+          "domain": "property",
+          "event": "property_in_own_village",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Increase in happiness and property in one's own village.",
+          "hi": "अपने ग्राम में सुख और सम्पत्ति की वृद्धि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C03-O5",
+          "clause_id": "KE-SA-C03",
+          "domain": "public_status",
+          "event": "audience_with_king",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Audience with the king.",
+          "hi": "राजदर्शन।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 63-65: Saturn in Trikona in Pisces, in Libra, in own Rasi, or conjunct a benefic in Kendra/Trikona/3rd.",
+      "ambiguities": [
+        "Verse also mentions 'in an auspicious Navamsha' (without specifying exact D9 dignity criteria).",
+        "Parenthetical editorial note in PDF quotes Brihat Jataka on Saturn in Lagna in 7, 9, 10, 11, or 12."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-SA-C04",
+      "parent_passage": "BPHS-059-KE-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 67,
+        "verse_end": 68
+      },
+      "period": {
+        "md": "KE",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "KE-SA-C04-L1",
+            "planet": "SA",
+            "reference": "KE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "KE-SA-C04-L2",
+            "planet": "SA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "RA",
+              "KE"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-SA-C04-O1",
+          "clause_id": "KE-SA-C04",
+          "domain": "health",
+          "event": "distress_agony_lethargy",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress, agony, and lethargy.",
+          "hi": "शारीरिक कष्ट, वेदना और आलस्य।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C04-O2",
+          "clause_id": "KE-SA-C04",
+          "domain": "business",
+          "event": "obstacles_in_ventures",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Obstacles in ventures.",
+          "hi": "कार्यों में बाधाएँ।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C04-O3",
+          "clause_id": "KE-SA-C04",
+          "domain": "public_status",
+          "event": "defamation",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Defamation.",
+          "hi": "अपयश।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-SA-C04-O4",
+          "clause_id": "KE-SA-C04",
+          "domain": "family",
+          "event": "death_of_parents",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss or death of parents.",
+          "hi": "माता-पिता की हानि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 67-68: Saturn associated with a malefic in 6th, 8th, or 12th from Ketu.",
+      "ambiguities": [
+        "Santhanam PDF numbering jumps from v. 63-65 to v. 67-68 (verse number 66 is omitted in the source text)."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-SA-C05",
+      "parent_passage": "BPHS-059-KE-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 68,
+        "verse_end": 68
+      },
+      "period": {
+        "md": "KE",
+        "ad": "SA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "KE-SA-C05-L1",
+        "planet": "SA",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-SA-C05-O1",
+          "clause_id": "KE-SA-C05",
+          "domain": "health",
+          "event": "premature_death_fear",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Fear of premature death (maraka vulnerability).",
+          "hi": "अकाल मृत्यु का भय।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 68: Saturn as lord of the 2nd or 7th house.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Performance of Havan with sesame seeds (Til) and donating a black cow or female buffalo.",
+        "hi": "तिल से हवन और काली गौ या भैंस का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

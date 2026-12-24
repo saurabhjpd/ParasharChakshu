@@ -1,0 +1,444 @@
+{
+  "meta": {
+    "period_group": "KE_JU",
+    "passage_id": "BPHS-059-KE-JU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 59,
+      "verse_start": 51,
+      "verse_end": 60
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "KE-JU-C01",
+      "parent_passage": "BPHS-059-KE-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 51,
+        "verse_end": 54
+      },
+      "period": {
+        "md": "KE",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "KE-JU-C01-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "all": [
+              {
+                "condition_id": "KE-JU-C01-L2",
+                "planet": "JU",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  1,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "condition_id": "KE-JU-C01-L3",
+                    "planet": "JU",
+                    "reference": "LAGNA",
+                    "attribute": "CONJUNCT_HOUSE_LORD",
+                    "operator": "IS",
+                    "value": true,
+                    "house": 1
+                  },
+                  {
+                    "condition_id": "KE-JU-C01-L4",
+                    "planet": "JU",
+                    "reference": "LAGNA",
+                    "attribute": "CONJUNCT_HOUSE_LORD",
+                    "operator": "IS",
+                    "value": true,
+                    "house": 9
+                  },
+                  {
+                    "condition_id": "KE-JU-C01-L5",
+                    "planet": "JU",
+                    "reference": "LAGNA",
+                    "attribute": "CONJUNCT_HOUSE_LORD",
+                    "operator": "IS",
+                    "value": true,
+                    "house": 10
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-JU-C01-O1",
+          "clause_id": "KE-JU-C01",
+          "domain": "finance",
+          "event": "wealth_and_grains",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Increase in wealth and grains.",
+          "hi": "धन और अन्न की वृद्धि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C01-O2",
+          "clause_id": "KE-JU-C01",
+          "domain": "public_status",
+          "event": "royal_beneficence",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Beneficence of the king (government).",
+          "hi": "राजा (शासन) की कृपा।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C01-O3",
+          "clause_id": "KE-JU-C01",
+          "domain": "property",
+          "event": "conveyance_gain",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of conveyances.",
+          "hi": "वाहन लाभ।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C01-O4",
+          "clause_id": "KE-JU-C01",
+          "domain": "children",
+          "event": "birth_of_son",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Celebration such as the birth of a son at home.",
+          "hi": "घर में पुत्र जन्म जैसा उत्सव।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C01-O5",
+          "clause_id": "KE-JU-C01",
+          "domain": "spiritual_growth",
+          "event": "pious_deeds_and_yagyas",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Performance of pious deeds and Yagyas.",
+          "hi": "शुभ कार्य और यज्ञों का अनुष्ठान।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C01-O6",
+          "clause_id": "KE-JU-C01",
+          "domain": "general",
+          "event": "enthusiasm_and_victory",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Enthusiasm, conquest of enemies, and enjoyments.",
+          "hi": "उत्साह, शत्रु विजय और सुख-भोग।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 51-54: Jupiter in exaltation/own, or conjunct Lagna, 9th, or 10th lord in Kendra/Trikona.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-JU-C02",
+      "parent_passage": "BPHS-059-KE-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 55,
+        "verse_end": 56
+      },
+      "period": {
+        "md": "KE",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "KE-JU-C02-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "DEBILITATED"
+          },
+          {
+            "condition_id": "KE-JU-C02-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-JU-C02-O1",
+          "clause_id": "KE-JU-C02",
+          "domain": "health",
+          "event": "thieves_snakes_wounds_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from thieves, snakes, and wounds, and physical distress.",
+          "hi": "चोर, सर्प व घाव से भय और शारीरिक कष्ट।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C02-O2",
+          "clause_id": "KE-JU-C02",
+          "domain": "finance",
+          "event": "destruction_of_wealth",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Destruction of wealth.",
+          "hi": "धन का नाश।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C02-O3",
+          "clause_id": "KE-JU-C02",
+          "domain": "family",
+          "event": "separation_spouse_children",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Separation from wife and children.",
+          "hi": "पत्नी और सन्तान से वियोग।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Ch. 59 v. 56: Some good effects may be felt at the commencement of the Antardasha, followed by only adverse results later.",
+      "source_notes": "Ch. 59 v. 55-56: Jupiter in debilitation or in 6th, 8th, or 12th house.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-JU-C03",
+      "parent_passage": "BPHS-059-KE-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 57,
+        "verse_end": 58
+      },
+      "period": {
+        "md": "KE",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "KE-JU-C03-L1",
+            "planet": "JU",
+            "reference": "KE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              3,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "KE-JU-C03-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "VE",
+              "MO",
+              "ME"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-JU-C03-O1",
+          "clause_id": "KE-JU-C03",
+          "domain": "property",
+          "event": "garments_and_ornaments",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Gains of garments and ornaments by the king's beneficence.",
+          "hi": "राजकृपा से वस्त्र और आभूषण लाभ।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C03-O2",
+          "clause_id": "KE-JU-C03",
+          "domain": "general",
+          "event": "foreign_journeys",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Foreign journeys.",
+          "hi": "विदेश यात्राएँ।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C03-O3",
+          "clause_id": "KE-JU-C03",
+          "domain": "family",
+          "event": "care_of_kinsmen",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Taking care of kinsmen.",
+          "hi": "परिजनों की देखभाल।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "KE-JU-C03-O4",
+          "clause_id": "KE-JU-C03",
+          "domain": "finance",
+          "event": "decent_food",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Availability of decent food.",
+          "hi": "उत्तम भोजन की प्राप्ति।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 57-58: Jupiter associated with a benefic in Kendra, Trikona, 3rd, or 11th from Ketu.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "KE-JU-C04",
+      "parent_passage": "BPHS-059-KE-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 59,
+        "verse_start": 59,
+        "verse_end": 60
+      },
+      "period": {
+        "md": "KE",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "KE-JU-C04-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "KE-JU-C04-O1",
+          "clause_id": "KE-JU-C04",
+          "domain": "health",
+          "event": "premature_death_fear",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Fear of premature death (maraka vulnerability).",
+          "hi": "अकाल मृत्यु का भय।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 59 v. 59-60: Jupiter as lord of the 2nd or 7th house.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Mrityunjaya Japa and recitation of Shiva Sahasranama.",
+        "hi": "मृत्युंजय जप और शिव सहस्रनाम का पाठ।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
