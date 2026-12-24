@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "domain_group": "ASPECTS",
+    "module": "graha_drishti",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 26,
+      "verse_start": 1,
+      "verse_end": 12
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V11A-GDR-C01",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-GEN",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 2,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": null,
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "planet": "SU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 7
+          },
+          {
+            "planet": "MO",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 7
+          },
+          {
+            "planet": "MA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 7
+          },
+          {
+            "planet": "ME",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 7
+          },
+          {
+            "planet": "JU",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 7
+          },
+          {
+            "planet": "VE",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 7
+          },
+          {
+            "planet": "SA",
+            "attribute": "HOUSE",
+            "reference": "LAGNA",
+            "operator": "EQ",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C01-O1",
+          "clause_id": "V11A-GDR-C01",
+          "domain": "general",
+          "event": "full_seventh_aspect",
+          "event_keys": [
+            "graha_drishti",
+            "seventh_aspect"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Every classical planet (Sun through Saturn) casts a full (1 rupa / 60 virupas) aspect upon the 7th house from its placement; the quality of results follows the aspecting planet's natural and functional dignity.",
+          "hi": "प्रत्येक शास्त्रीय ग्रह (सूर्य से शनि तक) अपनी स्थिति से सातवें भाव पर पूर्ण दृष्टि (1 रूप / 60 विरूप) डालता है; परिणाम की गुणवत्ता दृष्टि डालने वाले ग्रह की नैसर्गिक व कार्यात्मक मर्यादा पर निर्भर करती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 vv. 2-5: All planets give a full aspect to the 7th place.",
+      "ambiguities": [
+        "Ch. 26 vv. 2-5 explicitly enumerate the seven classical grahas; Rahu and Ketu are not mentioned in this verse."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C02",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-SLABS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 2,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "FROM_PLANET",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C02-O1",
+          "clause_id": "V11A-GDR-C02",
+          "domain": "general",
+          "event": "graduated_aspect_strength",
+          "event_keys": [
+            "graha_drishti",
+            "aspect_slabs"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Ordinary planetary aspects increase in quarter slabs: 1/4 (15 virupas) on the 3rd and 10th, 1/2 (30 virupas) on the 5th and 9th, 3/4 (45 virupas) on the 4th and 8th, and full (60 virupas) on the 7th.",
+          "hi": "सामान्य ग्रह-दृष्टियाँ चतुर्थांश के क्रम में बढ़ती हैं: तृतीय व दशम भाव पर 1/4 (15 विरूप), पंचम व नवम पर 1/2 (30 विरूप), चतुर्थ व अष्टम पर 3/4 (45 विरूप), तथा सप्तम भाव पर पूर्ण (60 विरूप) दृष्टि होती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 vv. 2-5: Effects are proportionate to the quarter-slab aspect value.",
+      "ambiguities": [
+        "The Santhanam PDF text shows minor OCR symbol corruption for fractions 1/4, 1/2, 3/4 ('i.e ｼ , , ｾ and full'); classical Sanskrit 'pāda' slabs unambiguously mean 1/4, 1/2, 3/4, and 1."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C03",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 2,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "SA",
+        "attribute": "HOUSE",
+        "reference": "LAGNA",
+        "operator": "IN",
+        "value": [
+          4,
+          7,
+          11
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C03-O1",
+          "clause_id": "V11A-GDR-C03",
+          "domain": "general",
+          "event": "saturn_special_aspect",
+          "event_keys": [
+            "graha_drishti",
+            "saturn_aspect"
+          ],
+          "direction": "MIXED",
+          "en": "Saturn casts full special aspects on the 3rd and 10th places (in addition to the 7th), so Saturn placed in house 4, 7, or 11 throws a full aspect onto Lagna. This tends to introduce discipline, delay, endurance, and structural scrutiny to the aspected house.",
+          "hi": "शनि सप्तम के अतिरिक्त अपने से तृतीय और दशम भाव पर पूर्ण विशेष दृष्टि डालता है; अतः चतुर्थ, सप्तम या एकादश भाव में स्थित शनि लग्न पर पूर्ण दृष्टि रखता है। यह दृष्टि संबंधित भाव में अनुशासन, विलंब, धैर्य और गंभीर परीक्षण की प्रवृत्ति बढ़ा सकती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 vv. 2-5: Saturn has special full aspects on the 3rd and 10th places. House 11 -> 3rd onto H1; House 4 -> 10th onto H1; House 7 -> 7th onto H1.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C04",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 2,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "JU",
+        "attribute": "HOUSE",
+        "reference": "LAGNA",
+        "operator": "IN",
+        "value": [
+          5,
+          7,
+          9
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C04-O1",
+          "clause_id": "V11A-GDR-C04",
+          "domain": "general",
+          "event": "jupiter_special_aspect",
+          "event_keys": [
+            "graha_drishti",
+            "jupiter_aspect"
+          ],
+          "direction": "SUPPORT",
+          "en": "Jupiter casts full special aspects on the 5th and 9th places (in addition to the 7th), so Jupiter in house 5, 7, or 9 throws a full aspect onto Lagna. This generally supports wisdom, protection, expansion, and righteous guidance for the aspected matters.",
+          "hi": "बृहस्पति सप्तम के अतिरिक्त अपने से पंचम और नवम भाव पर पूर्ण विशेष दृष्टि डालता है; अतः पंचम, सप्तम या नवम भाव में स्थित गुरु लग्न पर पूर्ण दृष्टि रखता है। यह दृष्टि सामान्यतः संबंधित विषयों में विवेक, संरक्षण, विस्तार और शुभ मार्गदर्शन का समर्थन करती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 vv. 2-5: Jupiter has special full aspects on the 5th and 9th places. House 9 -> 5th onto H1; House 5 -> 9th onto H1; House 7 -> 7th onto H1.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C05",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 2,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": 1,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_LAGNA",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MA",
+        "attribute": "HOUSE",
+        "reference": "LAGNA",
+        "operator": "IN",
+        "value": [
+          6,
+          7,
+          10
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C05-O1",
+          "clause_id": "V11A-GDR-C05",
+          "domain": "general",
+          "event": "mars_special_aspect",
+          "event_keys": [
+            "graha_drishti",
+            "mars_aspect"
+          ],
+          "direction": "MIXED",
+          "en": "Mars casts full special aspects on the 4th and 8th places (in addition to the 7th), so Mars in house 6, 7, or 10 throws a full aspect onto Lagna. This tends to energize the aspected house with drive, assertiveness, and competitive friction.",
+          "hi": "मंगल सप्तम के अतिरिक्त अपने से चतुर्थ और अष्टम भाव पर पूर्ण विशेष दृष्टि डालता है; अतः षष्ठ, सप्तम या दशम भाव में स्थित मंगल लग्न पर पूर्ण दृष्टि रखता है। यह दृष्टि संबंधित भाव में ऊर्जा, सक्रियता और प्रतिस्पर्धात्मक तनाव की प्रवृत्ति बढ़ाती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 vv. 2-5: Mars has special full aspects on the 4th and 8th places. House 10 -> 4th onto H1; House 6 -> 8th onto H1; House 7 -> 7th onto H1.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C06",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-BENEFIC",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_MOON",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MO",
+        "attribute": "ASPECTED_BY_BENEFIC",
+        "operator": "IS",
+        "value": true
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C06-O1",
+          "clause_id": "V11A-GDR-C06",
+          "domain": "wellbeing",
+          "event": "benefic_aspect_on_moon",
+          "event_keys": [
+            "graha_drishti",
+            "benefic_aspect"
+          ],
+          "direction": "SUPPORT",
+          "en": "When the Moon receives a full Parashari aspect from a natural benefic, emotional steadiness, receptivity, and supportive counsel tend to be strengthened.",
+          "hi": "जब चंद्रमा पर किसी नैसर्गिक शुभ ग्रह की पूर्ण पराशरी दृष्टि हो, तब मानसिक स्थिरता, संवेदनशीलता और सहायक मार्गदर्शन को बल मिलने की प्रवृत्ति रहती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Executable Parashari full-aspect check using existing ASPECTED_BY_BENEFIC attribute.",
+      "ambiguities": [
+        "In dasha_clause_evaluator.py, _NATURAL_BENEFICS includes JU, VE, MO, and ME unconditionally; classical BPHS Ch. 34 vv. 8-10 qualifies Mercury as association-dependent and Moon by lunar phase."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C07",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-MALEFIC",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 1,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_MOON",
+      "unconditional": false,
+      "conditions": {
+        "planet": "MO",
+        "attribute": "ASPECTED_BY_MALEFIC",
+        "operator": "IS",
+        "value": true
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C07-O1",
+          "clause_id": "V11A-GDR-C07",
+          "domain": "wellbeing",
+          "event": "malefic_aspect_on_moon",
+          "event_keys": [
+            "graha_drishti",
+            "malefic_aspect"
+          ],
+          "direction": "CAUTION",
+          "en": "When the Moon receives a full Parashari aspect from a natural malefic (Sun, Mars, or Saturn), the chart tends to reflect heightened pressure, restlessness, or tests of resilience unless balanced by benefic influence.",
+          "hi": "जब चंद्रमा पर किसी नैसर्गिक पाप ग्रह (सूर्य, मंगल या शनि) की पूर्ण पराशरी दृष्टि हो, तब शुभ प्रभाव के अभाव में मानसिक दबाव, बेचैनी या धैर्य की परीक्षा की प्रवृत्ति बढ़ सकती है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Executable Parashari full-aspect check using existing ASPECTED_BY_MALEFIC attribute.",
+      "ambiguities": [
+        "dasha_clause_evaluator.py treats Sun, Mars, and Saturn as malefics for ASPECTED_BY_MALEFIC; Rahu and Ketu are excluded because their graha drishti is contested."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C08",
+      "parent_passage": "BPHS-026-DRISHTI-BALA-GEN",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 6,
+        "verse_end": 8
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "LONGITUDE_DIFF",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C08-O1",
+          "clause_id": "V11A-GDR-C08",
+          "domain": "general",
+          "event": "drishti_bala_formula",
+          "event_keys": [
+            "drishti_bala",
+            "continuous_aspect"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Continuous aspectual strength (Drishti Kona) is computed by subtracting the aspecting planet's longitude from the recipient's longitude (in the order stated by Santhanam: recipient minus aspector, mod 360°) and mapping the angular separation through piecewise linear slabs between 30° and 300° up to a maximum of 60 virupas (1 rupa).",
+          "hi": "निरंतर दृष्टि-बल (दृष्टि कोण) की गणना दृष्टि डालने वाले व दृष्टि प्राप्त करने वाले ग्रह के भोगांश अंतर से की जाती है, और 30° से 300° के बीच खंडित रैखिक सूत्रों द्वारा अधिकतम 60 विरूप (1 रूप) तक मान निकाला जाता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 vv. 6-8 piecewise virupa formula across signs 1..10.",
+      "ambiguities": [
+        "Santhanam v. 6 reads 'Deduct the longitude of the Planet (or House), that receives a Aspect, from that of the Planet, which gives the Aspect', which reverses the standard modern Parashari convention (recipient − aspector). Verify sign convention against the Shadbala module before enabling scoring."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C09",
+      "parent_passage": "BPHS-026-DRISHTI-BALA-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 9,
+        "verse_end": 10
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "LONGITUDE_DIFF",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C09-O1",
+          "clause_id": "V11A-GDR-C09",
+          "domain": "general",
+          "event": "saturn_drishti_bala_override",
+          "event_keys": [
+            "drishti_bala",
+            "saturn_aspect"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Saturn's mathematical Drishti Bala overrides the generic curve in the 2nd-3rd sign span (rising to 60 virupas at 60°), 3rd-4th sign span (descending from 60), 9th-10th sign span (rising from 30 to 60), and 10th-11th sign span (descending from 60), peaking full strength at 3rd (60°) and 10th (270°) aspect points.",
+          "hi": "शनि का गणितीय दृष्टि-बल तृतीय (60°) और दशम (270°) बिंदु के आसपास सामान्य वक्र का स्थान लेकर पूर्ण मान (60 विरूप) प्राप्त करता है, तथा अन्य कोणों पर सामान्य सूत्र लागू होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 vv. 9-10 special adjustments for Saturn's 3rd and 10th aspects.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C10",
+      "parent_passage": "BPHS-026-DRISHTI-BALA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 11,
+        "verse_end": 11
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "LONGITUDE_DIFF",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C10-O1",
+          "clause_id": "V11A-GDR-C10",
+          "domain": "general",
+          "event": "mars_drishti_bala_override",
+          "event_keys": [
+            "drishti_bala",
+            "mars_aspect"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Mars's mathematical Drishti Bala adds +15 virupas (peaking at 60) across its special 4th (90°) and 8th (210°) aspect zones and equals 1 rupa (60 virupas) at the exact 7th (180°) opposition.",
+          "hi": "मंगल का गणितीय दृष्टि-बल अपनी विशेष चतुर्थ (90°) व अष्टम (210°) दृष्टि के क्षेत्रों में 15 विरूप की वृद्धि के साथ पूर्ण मान (60 विरूप) प्राप्त करता है और सप्तम (180°) पर 1 रूप होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 v. 11 special adjustments for Mars's 4th and 8th aspects.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C11",
+      "parent_passage": "BPHS-026-DRISHTI-BALA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 12,
+        "verse_end": 12
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "LONGITUDE_DIFF",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C11-O1",
+          "clause_id": "V11A-GDR-C11",
+          "domain": "general",
+          "event": "jupiter_drishti_bala_override",
+          "event_keys": [
+            "drishti_bala",
+            "jupiter_aspect"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Jupiter's mathematical Drishti Bala overrides the generic curve across its special 5th (120°) and 9th (240°) aspect zones (increasing through 3–4 and 7–8 signs and declining from 60 through 4–5 and 8–9 signs).",
+          "hi": "बृहस्पति का गणितीय दृष्टि-बल अपनी विशेष पंचम (120°) व नवम (240°) दृष्टि के क्षेत्रों में सामान्य वक्र का स्थान लेकर पूर्ण मान (60 विरूप) तक पहुँचता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 26 v. 12 special adjustments for Jupiter's 5th and 9th aspects.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-GDR-C12",
+      "parent_passage": "BPHS-026-GRAHA-DRISHTI-NODES",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 26,
+        "verse_start": 2,
+        "verse_end": 5
+      },
+      "category": "ASPECT",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "RA",
+      "reference_frame": "FROM_PLANET",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-GDR-C12-O1",
+          "clause_id": "V11A-GDR-C12",
+          "domain": "general",
+          "event": "rahu_ketu_contested_aspects",
+          "event_keys": [
+            "graha_drishti",
+            "rahu_ketu_aspect",
+            "contested_rule"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Rahu and Ketu are not assigned special Graha Drishti in BPHS Ch. 26 vv. 2-5. Later classical traditions and commentaries differ sharply on nodal aspects; therefore nodal aspects are recorded as contested and must remain ineligible for scoring until a school convention is explicitly chosen.",
+          "hi": "बृहत् पाराशर होरा शास्त्र के अध्याय 26, श्लोक 2-5 में राहु और केतु को कोई विशेष ग्रह-दृष्टि नहीं दी गई है। परवर्ती ग्रंथों व टीकाओं में छाया ग्रहों की दृष्टि पर तीव्र मतभेद हैं; अतः इन्हें विवादास्पद मानकर स्कोरिंग से बाहर रखा गया है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Omission in BPHS Ch. 26 vv. 2-5 verified directly in /tmp/bphs.txt.",
+      "ambiguities": [
+        "School A (strict BPHS Ch. 26): Rahu and Ketu have no Graha Drishti; evaluate them by conjunction, dispositor, and Rashi Drishti (Ch. 8) only.",
+        "School B (popular North Indian / later commentaries): Rahu and Ketu cast 5th, 7th, and 9th full aspects (sometimes also 12th for Rahu in Phaladeepika-derived usages).",
+        "School C (strict 7th-only): Nodes cast only the 7th opposition aspect (which always falls on the other node).",
+        "Do not conflate nodal Graha Drishti with Rashi Drishti until an explicit tradition flag is introduced."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}

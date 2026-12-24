@@ -1,0 +1,526 @@
+{
+  "meta": {
+    "domain_group": "RELATIONSHIPS",
+    "module": "natural",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 3,
+      "verse_start": 55,
+      "verse_end": 55
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "V11A-NAT-C01",
+      "parent_passage": "BPHS-003-NAISARGIKA-RULE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": null,
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-C01-O1",
+          "clause_id": "V11A-NAT-C01",
+          "domain": "general",
+          "event": "naisargika_maitri_rule",
+          "event_keys": [
+            "naisargika_maitri",
+            "natural_relationship"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural friendship (Naisargika Maitri) is derived by taking the lords of the 2nd, 4th, 5th, 8th, 9th, and 12th signs from a planet's Moolatrikona sign plus the lord of its exaltation sign as friends; remaining lords are enemies, and a planet qualifying as both friend and enemy is neutral (sama).",
+          "hi": "नैसर्गिक मैत्री किसी ग्रह की मूलत्रिकोण राशि से 2, 4, 5, 8, 9 और 12वें भाव के स्वामियों तथा उसकी उच्च राशि के स्वामी को मित्र मानकर निकाली जाती है; शेष ग्रह शत्रु होते हैं और दोनों श्रेणी में आने वाला ग्रह सम (तटस्थ) होता है।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 3 v. 55 derivation rule for the seven classical grahas.",
+      "ambiguities": [
+        "Rahu and Ketu are absent from the Ch. 3 v. 55 Moolatrikona/exaltation derivation; later texts assign differing natural friendships to the nodes."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-SU",
+      "parent_passage": "BPHS-003-NAISARGIKA-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SU",
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-SU-O1",
+          "clause_id": "V11A-NAT-SU",
+          "domain": "general",
+          "event": "naisargika_maitri_table",
+          "event_keys": [
+            "naisargika_maitri",
+            "su"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural relationships of Sun (SU): Friends = MO, MA, JU; Neutrals = ME; Enemies = VE, SA.",
+          "hi": "सूर्य (SU) के नैसर्गिक संबंध: मित्र = चंद्रमा, मंगल, गुरु; सम = बुध; शत्रु = शुक्र, शनि।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cross-verified with BPHS Ch. 3 v. 55 and parashar.contracts.dignity.NATURAL_FRIENDS/NATURAL_ENEMIES.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-MO",
+      "parent_passage": "BPHS-003-NAISARGIKA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MO",
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-MO-O1",
+          "clause_id": "V11A-NAT-MO",
+          "domain": "general",
+          "event": "naisargika_maitri_table",
+          "event_keys": [
+            "naisargika_maitri",
+            "mo"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural relationships of Moon (MO): Friends = SU, ME; Neutrals = MA, JU, VE, SA; Enemies = None.",
+          "hi": "चंद्रमा (MO) के नैसर्गिक संबंध: मित्र = सूर्य, बुध; सम = मंगल, गुरु, शुक्र, शनि; शत्रु = कोई नहीं।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cross-verified with BPHS Ch. 3 v. 55 and parashar.contracts.dignity.NATURAL_FRIENDS/NATURAL_ENEMIES.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-MA",
+      "parent_passage": "BPHS-003-NAISARGIKA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "MA",
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-MA-O1",
+          "clause_id": "V11A-NAT-MA",
+          "domain": "general",
+          "event": "naisargika_maitri_table",
+          "event_keys": [
+            "naisargika_maitri",
+            "ma"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural relationships of Mars (MA): Friends = SU, MO, JU; Neutrals = VE, SA; Enemies = ME.",
+          "hi": "मंगल (MA) के नैसर्गिक संबंध: मित्र = सूर्य, चंद्रमा, गुरु; सम = शुक्र, शनि; शत्रु = बुध।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cross-verified with BPHS Ch. 3 v. 55 and parashar.contracts.dignity.NATURAL_FRIENDS/NATURAL_ENEMIES.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-ME",
+      "parent_passage": "BPHS-003-NAISARGIKA-ME",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "ME",
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-ME-O1",
+          "clause_id": "V11A-NAT-ME",
+          "domain": "general",
+          "event": "naisargika_maitri_table",
+          "event_keys": [
+            "naisargika_maitri",
+            "me"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural relationships of Mercury (ME): Friends = SU, VE; Neutrals = MA, JU, SA; Enemies = MO.",
+          "hi": "बुध (ME) के नैसर्गिक संबंध: मित्र = सूर्य, शुक्र; सम = मंगल, गुरु, शनि; शत्रु = चंद्रमा।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cross-verified with BPHS Ch. 3 v. 55 and parashar.contracts.dignity.NATURAL_FRIENDS/NATURAL_ENEMIES.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-JU",
+      "parent_passage": "BPHS-003-NAISARGIKA-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-JU-O1",
+          "clause_id": "V11A-NAT-JU",
+          "domain": "general",
+          "event": "naisargika_maitri_table",
+          "event_keys": [
+            "naisargika_maitri",
+            "ju"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural relationships of Jupiter (JU): Friends = SU, MO, MA; Neutrals = SA; Enemies = ME, VE.",
+          "hi": "बृहस्पति (JU) के नैसर्गिक संबंध: मित्र = सूर्य, चंद्रमा, मंगल; सम = शनि; शत्रु = बुध, शुक्र।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cross-verified with BPHS Ch. 3 v. 55 and parashar.contracts.dignity.NATURAL_FRIENDS/NATURAL_ENEMIES.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-VE",
+      "parent_passage": "BPHS-003-NAISARGIKA-VE",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "VE",
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-VE-O1",
+          "clause_id": "V11A-NAT-VE",
+          "domain": "general",
+          "event": "naisargika_maitri_table",
+          "event_keys": [
+            "naisargika_maitri",
+            "ve"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural relationships of Venus (VE): Friends = ME, SA; Neutrals = MA, JU; Enemies = SU, MO.",
+          "hi": "शुक्र (VE) के नैसर्गिक संबंध: मित्र = बुध, शनि; सम = मंगल, गुरु; शत्रु = सूर्य, चंद्रमा।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cross-verified with BPHS Ch. 3 v. 55 and parashar.contracts.dignity.NATURAL_FRIENDS/NATURAL_ENEMIES.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-SA",
+      "parent_passage": "BPHS-003-NAISARGIKA-SA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 3,
+        "verse_start": 55,
+        "verse_end": 55
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "FROM_MOOLATRIKONA",
+      "unconditional": false,
+      "conditions": null,
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-SA-O1",
+          "clause_id": "V11A-NAT-SA",
+          "domain": "general",
+          "event": "naisargika_maitri_table",
+          "event_keys": [
+            "naisargika_maitri",
+            "sa"
+          ],
+          "direction": "NEUTRAL",
+          "en": "Natural relationships of Saturn (SA): Friends = ME, VE; Neutrals = JU; Enemies = SU, MO, MA.",
+          "hi": "शनि (SA) के नैसर्गिक संबंध: मित्र = बुध, शुक्र; सम = गुरु; शत्रु = सूर्य, चंद्रमा, मंगल।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "Cross-verified with BPHS Ch. 3 v. 55 and parashar.contracts.dignity.NATURAL_FRIENDS/NATURAL_ENEMIES.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-C09",
+      "parent_passage": "BPHS-034-NATURAL-BENEFICS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 34,
+        "verse_start": 8,
+        "verse_end": 10
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "JU",
+      "reference_frame": "GLOBAL",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "JU",
+            "attribute": "NATURAL_NATURE",
+            "operator": "EQ",
+            "value": "BENEFIC"
+          },
+          {
+            "planet": "VE",
+            "attribute": "NATURAL_NATURE",
+            "operator": "EQ",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-C09-O1",
+          "clause_id": "V11A-NAT-C09",
+          "domain": "general",
+          "event": "natural_benefics_hierarchy",
+          "event_keys": [
+            "natural_nature",
+            "natural_benefics"
+          ],
+          "direction": "SUPPORT",
+          "en": "Jupiter and Venus are prime natural benefics; full/waxing Moon is moderate benefic, and Mercury is conditionally benefic when associated with benefics. Ascending benefic strength runs: Full Moon < Mercury < Jupiter < Venus.",
+          "hi": "बृहस्पति और शुक्र प्रमुख नैसर्गिक शुभ ग्रह हैं; पूर्ण/शुक्ल चंद्र मध्यम शुभ है और बुध शुभ साहचर्य में शुभ होता है। शुभ बल का आरोही क्रम: पूर्ण चंद्र < बुध < गुरु < शुक्र।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 34 vv. 8-10: Ascending order of beneficence and Kendradhipati revelation.",
+      "ambiguities": [
+        "dasha_clause_evaluator.py classifies MO and ME as unconditional _NATURAL_BENEFICS; it does not yet dynamically flip Mercury to malefic when conjunct malefics or Moon when waning."
+      ],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    },
+    {
+      "clause_id": "V11A-NAT-C10",
+      "parent_passage": "BPHS-034-NATURAL-MALEFICS",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "chapter": 34,
+        "verse_start": 8,
+        "verse_end": 10
+      },
+      "category": "RELATIONSHIP",
+      "period": {
+        "md": null,
+        "ad": null,
+        "pd": null
+      },
+      "scope": "NATAL",
+      "subject_house": null,
+      "subject_planet": "SA",
+      "reference_frame": "GLOBAL",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "planet": "SU",
+            "attribute": "NATURAL_NATURE",
+            "operator": "EQ",
+            "value": "MALEFIC"
+          },
+          {
+            "planet": "MA",
+            "attribute": "NATURAL_NATURE",
+            "operator": "EQ",
+            "value": "MALEFIC"
+          },
+          {
+            "planet": "SA",
+            "attribute": "NATURAL_NATURE",
+            "operator": "EQ",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "cancellations": [],
+      "outcomes": [
+        {
+          "outcome_id": "V11A-NAT-C10-O1",
+          "clause_id": "V11A-NAT-C10",
+          "domain": "general",
+          "event": "natural_malefics_hierarchy",
+          "event_keys": [
+            "natural_nature",
+            "natural_malefics"
+          ],
+          "direction": "CAUTION",
+          "en": "Sun, Saturn, and Mars are natural malefics (along with weak/waning Moon and malefic-associated Mercury). Ascending order of natural malefic disposition runs: Weak Moon < Sun < Saturn < Mars.",
+          "hi": "सूर्य, शनि और मंगल नैसर्गिक पाप/क्रूर ग्रह हैं (क्षीण चंद्र और पाप-युत बुध सहित)। नैसर्गिक पापत्व का आरोही क्रम: क्षीण चंद्र < सूर्य < शनि < मंगल।",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "source_notes": "BPHS Ch. 34 vv. 8-10: Natural malefics and ascending malefic order.",
+      "ambiguities": [],
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "YELLOW"
+    }
+  ]
+}
