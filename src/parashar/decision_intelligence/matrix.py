@@ -26,6 +26,7 @@ from parashar.knowledge.bphs_dasha_loader import (
     get_mahadasha_passage,
     get_md_ad_passage,
 )
+from parashar.knowledge.dasha_clause_evaluator import evaluate_period_clauses
 from parashar.knowledge.dasha_phala import dasha_lagna_scenario
 from parashar.knowledge.corpus import evaluate_knowledge_bank
 
@@ -177,6 +178,47 @@ def build_predictive_matrix(
             }
         )
 
+    # 1b. V7 clause-level classical BPHS evaluation (drives domain_judgement & event_models!)
+    clause_eval = evaluate_period_clauses(md, ad, pd, planets, lagna_sign=int(k.lagna["sign"]))
+    for cl in clause_eval["clauses"]:
+        outs = cl["activated_outcomes"] if cl["status"] == "MATCH" else cl["withheld_outcomes"]
+        if not outs:
+            rows.append(
+                {
+                    "rule_id": cl["clause_id"],
+                    "group": "bphs_clause_v7",
+                    "source_type": f"BPHS_CH{cl['chapter']}_V{cl['verse_start']}",
+                    "verification": "UNVERIFIED",
+                    "affects_score": False,
+                    "status": cl["status"],
+                    "direction": "NEUTRAL",
+                    "domains": [],
+                    "conditions": [cl["trace"].get("explanation", "")],
+                    "evaluation_trace": cl["trace"],
+                    "en": cl["trace"].get("explanation", ""),
+                    "hi": "",
+                }
+            )
+            continue
+        for o in outs:
+            rows.append(
+                {
+                    "rule_id": o["outcome_id"],
+                    "clause_id": cl["clause_id"],
+                    "group": "bphs_clause_v7",
+                    "source_type": f"BPHS_CH{cl['chapter']}_V{cl['verse_start']}",
+                    "verification": "UNVERIFIED",
+                    "affects_score": False,
+                    "status": cl["status"],
+                    "direction": o["direction"],
+                    "domains": [o["domain"]],
+                    "conditions": [cl["trace"].get("explanation", "")],
+                    "evaluation_trace": cl["trace"],
+                    "en": o["en"],
+                    "hi": o["hi"],
+                }
+            )
+
     # 2. Classical declarative rules (evaluate_knowledge_bank)
     for st in evaluate_knowledge_bank(facts, include_synthesis=True):
         rows.append(
@@ -277,6 +319,11 @@ def build_predictive_matrix(
             "md": get_mahadasha_passage(md),
             "md_ad": get_md_ad_passage(md, ad),
             "ad_pd": get_ad_pd_passage(ad, pd),
+        },
+        "clause_evaluation": {
+            "evaluated_count": clause_eval["evaluated_count"],
+            "matched_count": clause_eval["matched_count"],
+            "activated_outcome_count": len(clause_eval["matched_outcomes"]),
         },
         "summary": {
             "total_evaluated": len(rows),
