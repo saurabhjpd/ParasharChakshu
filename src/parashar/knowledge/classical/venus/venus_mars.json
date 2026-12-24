@@ -1,0 +1,372 @@
+{
+  "meta": {
+    "period_group": "VE_MA",
+    "passage_id": "BPHS-060-VE-MA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 60,
+      "verse_start": 30,
+      "verse_end": 35
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "VE-MA-C01",
+      "parent_passage": "BPHS-060-VE-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 30,
+        "verse_end": 31
+      },
+      "period": {
+        "md": "VE",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-MA-C01-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "VE-MA-C01-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "VE-MA-C01-L3",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 1
+          },
+          {
+            "condition_id": "VE-MA-C01-L4",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 9
+          },
+          {
+            "condition_id": "VE-MA-C01-L5",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-MA-C01-O1",
+          "clause_id": "VE-MA-C01",
+          "domain": "career",
+          "event": "kingdom_gain",
+          "event_keys": [
+            "promotion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of a kingdom",
+          "hi": "राज्य प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C01-O2",
+          "clause_id": "VE-MA-C01",
+          "domain": "property",
+          "event": "property_land",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of property and land",
+          "hi": "सम्पत्ति और भूमि प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C01-O3",
+          "clause_id": "VE-MA-C01",
+          "domain": "property",
+          "event": "clothes_ornaments",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Acquisition of clothes and ornaments",
+          "hi": "वस्त्र और आभूषणों की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C01-O4",
+          "clause_id": "VE-MA-C01",
+          "domain": "general",
+          "event": "desired_objects",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Acquisition of desired objects",
+          "hi": "इच्छित वस्तुओं की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mars in Kendra/Trikona/11th, exaltation/own sign, or with 1st/9th/10th lord (v. 30-31).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-MA-C02",
+      "parent_passage": "BPHS-060-VE-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 32,
+        "verse_end": 34
+      },
+      "period": {
+        "md": "VE",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-MA-C02-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "VE-MA-C02-L2",
+            "planet": "MA",
+            "reference": "VE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-MA-C02-O1",
+          "clause_id": "VE-MA-C02",
+          "domain": "health",
+          "event": "cold_fever",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Fever from cold",
+          "hi": "शीत ज्वर",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C02-O2",
+          "clause_id": "VE-MA-C02",
+          "domain": "family",
+          "event": "parents_disease",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Diseases (like fever) to parents",
+          "hi": "माता-पिता को ज्वर आदि रोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C02-O3",
+          "clause_id": "VE-MA-C02",
+          "domain": "career",
+          "event": "position_loss",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of position",
+          "hi": "पद हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C02-O4",
+          "clause_id": "VE-MA-C02",
+          "domain": "relationships",
+          "event": "quarrels",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels",
+          "hi": "कलह और विवाद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C02-O5",
+          "clause_id": "VE-MA-C02",
+          "domain": "public_status",
+          "event": "official_antagonism",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Antagonism with the king and government officials",
+          "hi": "राजा और अधिकारियों से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C02-O6",
+          "clause_id": "VE-MA-C02",
+          "domain": "finance",
+          "event": "extravagance",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Extravagant expenditure",
+          "hi": "अत्यधिक व्यय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mars in 6th, 8th, or 12th from Lagna or from Venus (v. 32-34).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-MA-C03",
+      "parent_passage": "BPHS-060-VE-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 35,
+        "verse_end": 35
+      },
+      "period": {
+        "md": "VE",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "VE-MA-C03-L1",
+        "planet": "MA",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-MA-C03-O1",
+          "clause_id": "VE-MA-C03",
+          "domain": "longevity_risk",
+          "event": "physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress as 2nd or 7th lord",
+          "hi": "द्वितीय या सप्तम भाव के स्वामी रूप में शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C03-O2",
+          "clause_id": "VE-MA-C03",
+          "domain": "career",
+          "event": "profession_losses",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Losses in profession",
+          "hi": "व्यवसाय में हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-MA-C03-O3",
+          "clause_id": "VE-MA-C03",
+          "domain": "property",
+          "event": "village_land_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of village or land",
+          "hi": "ग्राम या भूमि की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Mars as lord of 2nd or 7th (v. 35).",
+      "ambiguities": [
+        "Traditional Maraka/longevity caution only; never a deterministic mortality forecast."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

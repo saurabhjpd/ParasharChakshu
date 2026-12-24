@@ -1,0 +1,511 @@
+{
+  "meta": {
+    "period_group": "VE_SU",
+    "passage_id": "BPHS-060-VE-SU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 60,
+      "verse_start": 12,
+      "verse_end": 20
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "VE-SU-C01",
+      "parent_passage": "BPHS-060-VE-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 12,
+        "verse_end": 12
+      },
+      "period": {
+        "md": "VE",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "VE-SU-C01-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "DIGNITY",
+        "operator": "NOT_IN",
+        "value": [
+          "EXALTED",
+          "DEBILITATED"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-SU-C01-O1",
+          "clause_id": "VE-SU-C01",
+          "domain": "health",
+          "event": "agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Period of agony",
+          "hi": "मानसिक एवं शारीरिक पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C01-O2",
+          "clause_id": "VE-SU-C01",
+          "domain": "public_status",
+          "event": "royal_wrath",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Wrath of the king",
+          "hi": "राजकोप",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C01-O3",
+          "clause_id": "VE-SU-C01",
+          "domain": "legal_disputes",
+          "event": "coparcener_quarrels",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels with coparceners",
+          "hi": "सहभागियों या बन्धुओं से विवाद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun in any Rashi other than exaltation or debilitation (v. 12).",
+      "ambiguities": [
+        "Santhanam edition explicitly flags v. 12 as likely misworded compared to the Chowkhamba edition, since Sun normally gives good results outside debilitation; preserved verbatim pending SME review."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-SU-C02",
+      "parent_passage": "BPHS-060-VE-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 13,
+        "verse_end": 15
+      },
+      "period": {
+        "md": "VE",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-SU-C02-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "VE-SU-C02-L2",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "VE-SU-C02-L3",
+            "planet": "SU",
+            "reference": "VE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-SU-C02-O1",
+          "clause_id": "VE-SU-C02",
+          "domain": "finance",
+          "event": "kingdom_wealth",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of kingdom and wealth",
+          "hi": "राज्य और धन की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O2",
+          "clause_id": "VE-SU-C02",
+          "domain": "family",
+          "event": "wife_children_joy",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from wife and children",
+          "hi": "पत्नी और सन्तान से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O3",
+          "clause_id": "VE-SU-C02",
+          "domain": "career",
+          "event": "employer_joy",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from employer",
+          "hi": "नियोक्ता या स्वामी से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O4",
+          "clause_id": "VE-SU-C02",
+          "domain": "relationships",
+          "event": "friends_meeting",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Meeting with friends",
+          "hi": "मित्रों से भेंट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O5",
+          "clause_id": "VE-SU-C02",
+          "domain": "family",
+          "event": "parents_joy",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from parents",
+          "hi": "माता-पिता से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O6",
+          "clause_id": "VE-SU-C02",
+          "domain": "marriage",
+          "event": "marriage",
+          "event_keys": [
+            "marriage_opportunity"
+          ],
+          "direction": "SUPPORT",
+          "en": "Marriage",
+          "hi": "विवाह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O7",
+          "clause_id": "VE-SU-C02",
+          "domain": "public_status",
+          "event": "name_fame",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Name and fame",
+          "hi": "यश और कीर्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O8",
+          "clause_id": "VE-SU-C02",
+          "domain": "general",
+          "event": "fortune_rise",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Betterment of fortune",
+          "hi": "भाग्योदय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C02-O9",
+          "clause_id": "VE-SU-C02",
+          "domain": "children",
+          "event": "son_birth",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Birth of a son",
+          "hi": "पुत्र जन्म",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun in exaltation, own Rashi, or Kendra/Trikona/2nd/11th from Lagna or from Venus (v. 13-15).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-SU-C03",
+      "parent_passage": "BPHS-060-VE-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 16,
+        "verse_end": 18
+      },
+      "period": {
+        "md": "VE",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-SU-C03-L1",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "condition_id": "VE-SU-C03-L2",
+            "planet": "SU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-SU-C03-O1",
+          "clause_id": "VE-SU-C03",
+          "domain": "health",
+          "event": "distress_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress and agony",
+          "hi": "पीड़ा और सन्ताप",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O2",
+          "clause_id": "VE-SU-C03",
+          "domain": "family",
+          "event": "family_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to family members",
+          "hi": "परिवारजनों को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O3",
+          "clause_id": "VE-SU-C03",
+          "domain": "relationships",
+          "event": "harsh_language",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Harsh language",
+          "hi": "कटु वाणी",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O4",
+          "clause_id": "VE-SU-C03",
+          "domain": "family",
+          "event": "father_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to father",
+          "hi": "पिता को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O5",
+          "clause_id": "VE-SU-C03",
+          "domain": "family",
+          "event": "kinsmen_loss",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Loss of kinsmen",
+          "hi": "बन्धु-बान्धवों की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O6",
+          "clause_id": "VE-SU-C03",
+          "domain": "public_status",
+          "event": "royal_wrath",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Wrath of the king",
+          "hi": "राजकोप",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O7",
+          "clause_id": "VE-SU-C03",
+          "domain": "family",
+          "event": "home_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger at home",
+          "hi": "घर में भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O8",
+          "clause_id": "VE-SU-C03",
+          "domain": "health",
+          "event": "many_diseases",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Many diseases",
+          "hi": "अनेक रोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-SU-C03-O9",
+          "clause_id": "VE-SU-C03",
+          "domain": "finance",
+          "event": "agricultural_loss",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Destruction of agricultural production",
+          "hi": "कृषि उपज की हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun in 6th, 8th, or 12th, or in debilitation or enemy Rashi (v. 16-18).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-SU-C04",
+      "parent_passage": "BPHS-060-VE-SU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 19,
+        "verse_end": 20
+      },
+      "period": {
+        "md": "VE",
+        "ad": "SU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "VE-SU-C04-L1",
+        "planet": "SU",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-SU-C04-O1",
+          "clause_id": "VE-SU-C04",
+          "domain": "longevity_risk",
+          "event": "evil_influence",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Evil influence of the planets as 2nd or 7th lord (traditional caution)",
+          "hi": "द्वितीय या सप्तम भाव के स्वामी रूप में ग्रहों का अशुभ प्रभाव",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Sun as lord of 2nd or 7th (v. 19-20).",
+      "ambiguities": [
+        "Traditional Maraka/longevity caution only; never a deterministic mortality forecast."
+      ],
+      "remedy": {
+        "en": "Worship of the Sun (Surya Upasana).",
+        "hi": "सूर्य की उपासना।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

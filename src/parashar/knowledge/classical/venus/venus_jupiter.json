@@ -1,0 +1,416 @@
+{
+  "meta": {
+    "period_group": "VE_JU",
+    "passage_id": "BPHS-060-VE-JU",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 60,
+      "verse_start": 45,
+      "verse_end": 51
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "VE-JU-C01",
+      "parent_passage": "BPHS-060-VE-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 45,
+        "verse_end": 48
+      },
+      "period": {
+        "md": "VE",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "VE-JU-C01-L1",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "VE-JU-C01-L2",
+            "planet": "JU",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "condition_id": "VE-JU-C01-L3",
+            "planet": "JU",
+            "reference": "VE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-JU-C01-O1",
+          "clause_id": "VE-JU-C01",
+          "domain": "career",
+          "event": "kingdom_recovery",
+          "event_keys": [
+            "promotion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Recovery of lost kingdom",
+          "hi": "खोए राज्य की पुनः प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C01-O2",
+          "clause_id": "VE-JU-C01",
+          "domain": "property",
+          "event": "grains_clothes_property",
+          "event_keys": [
+            "property_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Acquisition of desired grains, clothes, and property",
+          "hi": "इच्छित अन्न, वस्त्र और सम्पत्ति प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C01-O3",
+          "clause_id": "VE-JU-C01",
+          "domain": "finance",
+          "event": "reverence_wealth",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Reverence from friends and king, and gain of wealth",
+          "hi": "मित्र व राजा से सम्मान तथा धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C01-O4",
+          "clause_id": "VE-JU-C01",
+          "domain": "public_status",
+          "event": "royal_recognition_repute",
+          "event_keys": [
+            "professional_recognition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Recognition from the king and good reputation",
+          "hi": "राजकीय सम्मान और सुयश",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C01-O5",
+          "clause_id": "VE-JU-C01",
+          "domain": "property",
+          "event": "conveyances",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gain of conveyances",
+          "hi": "वाहन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C01-O6",
+          "clause_id": "VE-JU-C01",
+          "domain": "spiritual_growth",
+          "event": "shastra_study",
+          "event_keys": [
+            "spiritual_development"
+          ],
+          "direction": "SUPPORT",
+          "en": "Association with employer and learned men; industrious study of Shastras",
+          "hi": "स्वामी व विद्वानों की संगति और शास्त्रों का अध्ययन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C01-O7",
+          "clause_id": "VE-JU-C01",
+          "domain": "children",
+          "event": "son_birth",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Birth of a son",
+          "hi": "पुत्र जन्म",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C01-O8",
+          "clause_id": "VE-JU-C01",
+          "domain": "family",
+          "event": "parents_son_joy",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Satisfaction, visits of close friends, happiness to parents and son",
+          "hi": "सन्तोष, घनिष्ठ मित्रों का आगमन, माता-पिता और पुत्र को सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Jupiter in exaltation, own Rashi, or Kendra/Trikona from Lagna or from Venus (v. 45-48).",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-JU-C02",
+      "parent_passage": "BPHS-060-VE-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 49,
+        "verse_end": 50
+      },
+      "period": {
+        "md": "VE",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "VE-JU-C02-L1",
+            "planet": "JU",
+            "reference": "VE",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition_id": "VE-JU-C02-L2",
+                "planet": "JU",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "SU",
+                  "MA",
+                  "SA",
+                  "RA",
+                  "KE"
+                ]
+              },
+              {
+                "condition_id": "VE-JU-C02-L3",
+                "planet": "JU",
+                "reference": "LAGNA",
+                "attribute": "ASPECTED_BY_MALEFIC",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-JU-C02-O1",
+          "clause_id": "VE-JU-C02",
+          "domain": "legal_disputes",
+          "event": "king_thieves_danger",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger from the king and thieves",
+          "hi": "राजा और चोरों से भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C02-O2",
+          "clause_id": "VE-JU-C02",
+          "domain": "family",
+          "event": "self_kinsmen_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Distress to oneself and kinsmen",
+          "hi": "स्वयं और बन्धुओं को कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C02-O3",
+          "clause_id": "VE-JU-C02",
+          "domain": "relationships",
+          "event": "quarrels",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Quarrels",
+          "hi": "कलह",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C02-O4",
+          "clause_id": "VE-JU-C02",
+          "domain": "health",
+          "event": "mental_agony",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Mental agony",
+          "hi": "मानसिक पीड़ा",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C02-O5",
+          "clause_id": "VE-JU-C02",
+          "domain": "career",
+          "event": "position_loss",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of position",
+          "hi": "पद हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C02-O6",
+          "clause_id": "VE-JU-C02",
+          "domain": "general",
+          "event": "foreign_exile",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Going away to foreign lands",
+          "hi": "विदेश गमन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "VE-JU-C02-O7",
+          "clause_id": "VE-JU-C02",
+          "domain": "health",
+          "event": "many_diseases",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Danger of many kinds of diseases",
+          "hi": "अनेक प्रकार के रोगों का भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Jupiter in 6th, 8th, or 12th from Venus and associated with a malefic (v. 49-50).",
+      "ambiguities": [
+        "ASPECTED_BY_MALEFIC covers Parashari full aspects of SU, MA, and SA; nodal aspects of RA/KE are excluded by evaluator convention."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "VE-JU-C03",
+      "parent_passage": "BPHS-060-VE-JU",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 60,
+        "verse_start": 51,
+        "verse_end": 51
+      },
+      "period": {
+        "md": "VE",
+        "ad": "JU",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "condition_id": "VE-JU-C03-L1",
+        "planet": "JU",
+        "reference": "LAGNA",
+        "attribute": "OWNS_HOUSE",
+        "operator": "IN",
+        "value": [
+          2,
+          7
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "VE-JU-C03-O1",
+          "clause_id": "VE-JU-C03",
+          "domain": "longevity_risk",
+          "event": "physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Physical distress as 2nd or 7th lord (traditional caution)",
+          "hi": "द्वितीय या सप्तम भाव के स्वामी रूप में शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Jupiter as lord of 2nd or 7th (v. 51).",
+      "ambiguities": [
+        "Traditional Maraka/longevity caution only; never a deterministic mortality forecast."
+      ],
+      "remedy": {
+        "en": "Perform Mrityunjaya Japa.",
+        "hi": "महामृत्युंजय जप।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
