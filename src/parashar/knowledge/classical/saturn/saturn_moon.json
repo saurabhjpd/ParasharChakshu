@@ -1,0 +1,625 @@
+{
+  "meta": {
+    "period_group": "SA_MO",
+    "passage_id": "BPHS-057-SA-MO",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 57,
+      "verse_start": 43,
+      "verse_end": 54
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "SA-MO-C01",
+      "parent_passage": "BPHS-057-SA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 43,
+        "verse_end": 45
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-MO-C01-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "WANING",
+            "operator": "IS",
+            "value": false
+          },
+          {
+            "condition_id": "SA-MO-C01-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "SA-MO-C01-L3",
+            "planet": "MO",
+            "reference": "SA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "SA-MO-C01-L4",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_BENEFIC",
+            "operator": "IS",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MO-C01-O1",
+          "clause_id": "SA-MO-C01",
+          "domain": "property",
+          "event": "conveyances_garments_ornaments",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Gains of conveyance, garments and ornaments",
+          "hi": "वाहन, वस्त्र और आभूषणों की प्राप्ति",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C01-O2",
+          "clause_id": "SA-MO-C01",
+          "domain": "general",
+          "event": "fortune_enjoyments",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Improvement of fortune and enjoyments",
+          "hi": "भाग्योदय और सुख-भोग",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C01-O3",
+          "clause_id": "SA-MO-C01",
+          "domain": "family",
+          "event": "brothers_and_parental_homes",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Care of brothers and happiness in maternal and paternal homes",
+          "hi": "भाइयों का पालन तथा मातृ-पितृ कुल में सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C01-O4",
+          "clause_id": "SA-MO-C01",
+          "domain": "property",
+          "event": "cattle_wealth",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Increase in cattle wealth",
+          "hi": "पशुधन वृद्धि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.43-45: Moon full, exalted, own sign, in Kendra/Trikona/11th from Saturn, or aspected by benefics.",
+      "ambiguities": [
+        "Full Moon is approximated by waxing lunar phase (WANING=false) because exact opposition threshold is not specified."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-MO-C02",
+      "parent_passage": "BPHS-057-SA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 46,
+        "verse_end": 48
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-MO-C02-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "WANING",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "condition_id": "SA-MO-C02-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "SA-MO-C02-L3",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "condition_id": "SA-MO-C02-L4",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "DEBILITATED"
+          },
+          {
+            "condition_id": "SA-MO-C02-L5",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "IN",
+            "value": [
+              1,
+              5,
+              8,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "SA-MO-C02-L6",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "IN",
+            "value": [
+              1,
+              5,
+              8,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MO-C02-O1",
+          "clause_id": "SA-MO-C02",
+          "domain": "health",
+          "event": "distress_wrath_medicines",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Great distress, wrath, irregular meals and administration of medicines",
+          "hi": "महाकष्ट, क्रोध, अनियमित भोजन और औषधि सेवन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C02-O2",
+          "clause_id": "SA-MO-C02",
+          "domain": "family",
+          "event": "separation_parents_child_health",
+          "event_keys": [
+            "family_responsibilities"
+          ],
+          "direction": "CAUTION",
+          "en": "Separation from parents and ill health of children",
+          "hi": "माता-पिता से वियोग और सन्तान का अस्वस्थ होना",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C02-O3",
+          "clause_id": "SA-MO-C02",
+          "domain": "business",
+          "event": "business_losses",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Losses in business",
+          "hi": "व्यवसाय में हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Commencement brings good effects and some gain of wealth (see SA-MO-C03).",
+      "source_notes": "Ch. 57 v.46-48: waning Moon, malefic conjunction/aspect, debilitation, malefic Navamsha or malefic Rashi (Aries/Leo/Scorpio/Capricorn/Aquarius).",
+      "ambiguities": [
+        "Signs of natural malefics (Mars, Sun, Saturn) are encoded as [1, 5, 8, 10, 11]; Gemini/Virgo ruled by afflicted Mercury are excluded."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-MO-C03",
+      "parent_passage": "BPHS-057-SA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 46,
+        "verse_end": 48
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-MO-C03-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "WANING",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "condition_id": "SA-MO-C03-L2",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SU",
+              "MA",
+              "SA",
+              "RA",
+              "KE"
+            ]
+          },
+          {
+            "condition_id": "SA-MO-C03-L3",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "ASPECTED_BY_MALEFIC",
+            "operator": "IS",
+            "value": true
+          },
+          {
+            "condition_id": "SA-MO-C03-L4",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IS",
+            "value": "DEBILITATED"
+          },
+          {
+            "condition_id": "SA-MO-C03-L5",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "NAVAMSHA_SIGN",
+            "operator": "IN",
+            "value": [
+              1,
+              5,
+              8,
+              10,
+              11
+            ]
+          },
+          {
+            "condition_id": "SA-MO-C03-L6",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "SIGN",
+            "operator": "IN",
+            "value": [
+              1,
+              5,
+              8,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MO-C03-O1",
+          "clause_id": "SA-MO-C03",
+          "domain": "finance",
+          "event": "early_wealth_gain",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Good effects and some gain of wealth at commencement of the Antardasha",
+          "hi": "अन्तर्दशा के प्रारम्भ में शुभ फल और कुछ धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Applies strictly at the commencement of the afflicted Moon Antardasha.",
+      "source_notes": "Ch. 57 v.46-48 final sentence.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-MO-C04",
+      "parent_passage": "BPHS-057-SA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 49,
+        "verse_end": 50
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "SA-MO-C04-L1",
+            "planet": "MO",
+            "reference": "SA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MO-C04-O1",
+          "clause_id": "SA-MO-C04",
+          "domain": "property",
+          "event": "conveyances_garments",
+          "event_keys": [
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Enjoyment of conveyances and garments",
+          "hi": "वाहन और वस्त्र सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C04-O2",
+          "clause_id": "SA-MO-C04",
+          "domain": "family",
+          "event": "happiness_kin_parents_employer",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness from kinsmen, parents, wife and employer",
+          "hi": "परिजन, माता-पिता, पत्नी और नियोक्ता से सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.49-50: Moon in Kendra, Trikona, or 11th from Saturn.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-MO-C05",
+      "parent_passage": "BPHS-057-SA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 51,
+        "verse_end": 52
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "condition_id": "SA-MO-C05-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "STRENGTH",
+            "operator": "IS",
+            "value": "WEAK"
+          },
+          {
+            "condition_id": "SA-MO-C05-L2",
+            "planet": "MO",
+            "reference": "SA",
+            "attribute": "RELATIVE_HOUSE",
+            "operator": "IN",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MO-C05-O1",
+          "clause_id": "SA-MO-C05",
+          "domain": "health",
+          "event": "sleepiness_lethargy",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Sleepiness and lethargy",
+          "hi": "निद्राधिक्य और आलस्य",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C05-O2",
+          "clause_id": "SA-MO-C05",
+          "domain": "career",
+          "event": "loss_position_enjoyments",
+          "event_keys": [
+            "career_setbacks"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of position and loss of enjoyments",
+          "hi": "पद हानि और सुख हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MO-C05-O3",
+          "clause_id": "SA-MO-C05",
+          "domain": "relationships",
+          "event": "enemies_kin_antagonism",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Increase in enemies and antagonism with kinsmen",
+          "hi": "शत्रु वृद्धि और परिजनों से विरोध",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.51-52: Moon weak and in 6th, 8th, or 12th from Saturn.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-MO-C06",
+      "parent_passage": "BPHS-057-SA-MO",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 53,
+        "verse_end": 54
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MO",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-MO-C06-L1",
+            "planet": "MO",
+            "reference": "LAGNA",
+            "attribute": "OWNS_HOUSE",
+            "operator": "IN",
+            "value": [
+              2,
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MO-C06-O1",
+          "clause_id": "SA-MO-C06",
+          "domain": "health",
+          "event": "lethargy_physical_distress",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Lethargy and physical distress when Moon is 2nd or 7th lord",
+          "hi": "द्वितीय या सप्तमेश चन्द्र होने पर आलस्य और शारीरिक कष्ट",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.53-54.",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Havan and giving jaggery, ghee, rice mixed with curd, and a cow or female buffalo in charity.",
+        "hi": "हवन तथा गुड़, घी, दही मिश्रित चावल और गाय अथवा भैंस का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}

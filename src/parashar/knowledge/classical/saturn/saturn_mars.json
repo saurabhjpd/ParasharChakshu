@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "period_group": "SA_MA",
+    "passage_id": "BPHS-057-SA-MA",
+    "source": {
+      "book": "Brihat Parashara Hora Shastra",
+      "edition": "BPHS_SANTHANAM_S3_PDF",
+      "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+      "chapter": 57,
+      "verse_start": 55,
+      "verse_end": 62
+    }
+  },
+  "clauses": [
+    {
+      "clause_id": "SA-MA-C01",
+      "parent_passage": "BPHS-057-SA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 55,
+        "verse_end": 57
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-MA-C01-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "DIGNITY",
+            "operator": "IN",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          },
+          {
+            "condition_id": "SA-MA-C01-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCT_HOUSE_LORD",
+            "operator": "IS",
+            "value": true,
+            "house": 1
+          },
+          {
+            "condition_id": "SA-MA-C01-L3",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "CONJUNCTION",
+            "operator": "IN",
+            "value": [
+              "SA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MA-C01-O1",
+          "clause_id": "SA-MA-C01",
+          "domain": "finance",
+          "event": "wealth_enjoyments",
+          "event_keys": [
+            "financial_gain"
+          ],
+          "direction": "SUPPORT",
+          "en": "Enjoyments and gain of wealth from the very commencement",
+          "hi": "प्रारम्भ से ही सुख-भोग और धन लाभ",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MA-C01-O2",
+          "clause_id": "SA-MA-C01",
+          "domain": "career",
+          "event": "commander_reverence",
+          "event_keys": [
+            "promotion"
+          ],
+          "direction": "SUPPORT",
+          "en": "Reverence from the king and position of Commander of the Army",
+          "hi": "राजा से सम्मान और सेनापति पद",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MA-C01-O3",
+          "clause_id": "SA-MA-C01",
+          "domain": "property",
+          "event": "conveyances_clothes_house",
+          "event_keys": [
+            "property_acquisition",
+            "vehicle_acquisition"
+          ],
+          "direction": "SUPPORT",
+          "en": "Conveyances, clothes, ornaments, agricultural/cattle wealth and construction of a new house",
+          "hi": "वाहन, वस्त्र, आभूषण, कृषि-पशुधन और नवीन गृह निर्माण",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MA-C01-O4",
+          "clause_id": "SA-MA-C01",
+          "domain": "family",
+          "event": "happiness_to_kinsmen",
+          "event_keys": [],
+          "direction": "SUPPORT",
+          "en": "Happiness to kinsmen",
+          "hi": "परिजनों को सुख",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "Results are derived from the very commencement of the Mars Antardasha.",
+      "source_notes": "Ch. 57 v.55-57: Mars exalted, own sign, associated with Lagna lord, or with Saturn.",
+      "ambiguities": [],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-MA-C02",
+      "parent_passage": "BPHS-057-SA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 58,
+        "verse_end": 60
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "all": [
+          {
+            "any": [
+              {
+                "condition_id": "SA-MA-C02-L1",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "DIGNITY",
+                "operator": "IS",
+                "value": "DEBILITATED"
+              },
+              {
+                "condition_id": "SA-MA-C02-L2",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "COMBUST",
+                "operator": "IS",
+                "value": true
+              },
+              {
+                "condition_id": "SA-MA-C02-L3",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "HOUSE",
+                "operator": "IN",
+                "value": [
+                  8,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "condition_id": "SA-MA-C02-L4",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "CONJUNCTION",
+                "operator": "IN",
+                "value": [
+                  "SU",
+                  "SA",
+                  "RA",
+                  "KE"
+                ]
+              },
+              {
+                "condition_id": "SA-MA-C02-L5",
+                "planet": "MA",
+                "reference": "LAGNA",
+                "attribute": "ASPECTED_BY_MALEFIC",
+                "operator": "IS",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MA-C02-O1",
+          "clause_id": "SA-MA-C02",
+          "domain": "finance",
+          "event": "wealth_loss_expenditure",
+          "event_keys": [
+            "financial_pressure"
+          ],
+          "direction": "CAUTION",
+          "en": "Loss of wealth and unnecessary expenditure",
+          "hi": "धन हानि और अनावश्यक व्यय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MA-C02-O2",
+          "clause_id": "SA-MA-C02",
+          "domain": "health",
+          "event": "wounds_gout_snakes",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Wounds, snakes, weapons, gout and coarse food",
+          "hi": "घाव, सर्प, शस्त्र, वातरोग और कठोर भोजन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MA-C02-O3",
+          "clause_id": "SA-MA-C02",
+          "domain": "family",
+          "event": "distress_father_brothers_kin",
+          "event_keys": [
+            "relationship_difficulties"
+          ],
+          "direction": "CAUTION",
+          "en": "Distress to father and brothers, quarrels with copartners and loss of kinsmen",
+          "hi": "पिता-भाइयों को कष्ट, साझेदारों से विवाद और बन्धु हानि",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        },
+        {
+          "outcome_id": "SA-MA-C02-O4",
+          "clause_id": "SA-MA-C02",
+          "domain": "foreign_travel",
+          "event": "going_abroad",
+          "event_keys": [
+            "foreign_travel"
+          ],
+          "direction": "CAUTION",
+          "en": "Going away to foreign lands",
+          "hi": "विदेश गमन",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.58-60: Mars debilitated, combust, or in 8th/12th, and associated with or aspected by malefics.",
+      "ambiguities": [
+        "Whether malefic conjunction/aspect modifies all three base conditions (debilitation, combust, 8th/12th) or only 8th/12th is ambiguous in English syntax."
+      ],
+      "remedy": null,
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    },
+    {
+      "clause_id": "SA-MA-C03",
+      "parent_passage": "BPHS-057-SA-MA",
+      "source": {
+        "book": "Brihat Parashara Hora Shastra",
+        "edition": "BPHS_SANTHANAM_S3_PDF",
+        "url": "https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf",
+        "chapter": 57,
+        "verse_start": 61,
+        "verse_end": 62
+      },
+      "period": {
+        "md": "SA",
+        "ad": "MA",
+        "pd": null
+      },
+      "scope": "MD_AD",
+      "unconditional": false,
+      "conditions": {
+        "any": [
+          {
+            "condition_id": "SA-MA-C03-L1",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "HOUSE",
+            "operator": "IS",
+            "value": 2
+          },
+          {
+            "condition_id": "SA-MA-C03-L2",
+            "planet": "MA",
+            "reference": "LAGNA",
+            "attribute": "OWNS_HOUSE",
+            "operator": "IN",
+            "value": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SA-MA-C03-O1",
+          "clause_id": "SA-MA-C03",
+          "domain": "longevity_risk",
+          "event": "distress_dependence_maraka",
+          "event_keys": [],
+          "direction": "CAUTION",
+          "en": "Great distress, dependence on others and fear of premature death",
+          "hi": "महाकष्ट, पराधीनता और अकाल मृत्यु का भय",
+          "expert_review_status": "NOT_REVIEWED",
+          "scoring_eligibility": false
+        }
+      ],
+      "timing_notes": "",
+      "source_notes": "Ch. 57 v.61-62 explicitly says: 'if Mars is in 2nd, or, if Mars is 7th's, or 8th's Lord.'",
+      "ambiguities": [],
+      "remedy": {
+        "en": "Performance of Havan and giving a bull in charity.",
+        "hi": "हवन और बैल का दान।"
+      },
+      "expert_review_status": "NOT_REVIEWED",
+      "scoring_eligibility": false,
+      "status": "IMPLEMENTED_PENDING_SME"
+    }
+  ]
+}
