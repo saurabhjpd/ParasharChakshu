@@ -162,19 +162,12 @@ def generate_all() -> dict[str, Any]:
             """)).all()
             _write_xlsx("15_DATA_RECONCILIATION.xlsx", "Reconciliation", ["origin_group", "total", "executable", "unsupported", "scoring_eligible"], [list(r) for r in rec])
 
-            # 16 JSON Postgres Parity (placeholder replaced after parity run)
-            _write_xlsx("16_JSON_POSTGRES_PARITY.xlsx", "Parity", ["check", "json_val", "postgres_val", "diff"], [
-                ["compiled_kb_8082", 8082, conn.execute(text("SELECT count(*) FROM knowledge.rules WHERE origin_group='compiled_kb_8082'")).scalar_one(), 0],
-                ["v29_v35_canonical", 394, conn.execute(text("SELECT count(*) FROM knowledge.rules WHERE origin_group='v29_v35_canonical'")).scalar_one(), 0],
-                ["sanskrit_corpus", 3076, conn.execute(text("SELECT count(*) FROM sources.verses")).scalar_one(), 0],
-            ])
-
-            # 17 Runtime Chart Comparison (placeholder updated with live parity metrics)
-            _write_xlsx("17_RUNTIME_CHART_COMPARISON.xlsx", "Charts", ["chart", "backend", "notes"], [
-                ["Ranchi_1985_07_04", "postgres", "Verified via ShadowKnowledgeRepository & create_app() parity"],
-                ["Singapore_1990_05_15", "postgres", "Verified via ShadowKnowledgeRepository & create_app() parity"],
-                ["London_1990_05_15", "postgres", "Verified via ShadowKnowledgeRepository & create_app() parity"],
-            ])
+            # Reproduce measured API comparisons from the isolated backend runs.
+            result = json.loads((OUT_DIR.parent / "v36_1/PARITY_RESULTS.json").read_text())
+            _write_xlsx("16_JSON_POSTGRES_PARITY.xlsx", "Parity", ["json_digest","postgres_digest","equal"],
+                        [[result["json_digest"], result["postgres_digest"], result["json_digest"] == result["postgres_digest"]]])
+            _write_xlsx("17_RUNTIME_CHART_COMPARISON.xlsx", "Charts", ["case","json_digest","postgres_digest","equal"],
+                        [[i, x, y, x == y] for i, (x, y) in enumerate(result["cases"], 1)])
 
             # 18 Performance Benchmark (EXPLAIN + sizes)
             db_size = conn.execute(text("SELECT pg_size_pretty(pg_database_size('parashar_knowledge'))")).scalar_one()

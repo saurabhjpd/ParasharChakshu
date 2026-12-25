@@ -1,0 +1,24 @@
+{
+  "test1_json_denial": {
+    "pass": true,
+    "denied_hits": 0,
+    "charts_matched": 11,
+    "charts_total": 11
+  },
+  "test2_db_unavailable": {
+    "pass": true,
+    "error_type": "OperationalError"
+  },
+  "test5_release_isolation": {
+    "pass": true,
+    "rule_id": "BR-AQ-01"
+  },
+  "test3_rule_mutation": {
+    "pass": true,
+    "rule_id": "BR-AQ-01",
+    "mutated_len": 1
+  },
+  "test4_cache_invalidation": {
+    "pass": true
+  }
+}
