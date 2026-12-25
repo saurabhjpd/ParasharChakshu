@@ -140,5 +140,5 @@ def test_v45_all_converted_rules_schema_and_uniqueness() -> None:
             res = eval_condition_tree(r["condition_tree"], {})
             assert res.status in ("UNKNOWN", "NO_MATCH", "UNSUPPORTED", "INVALID"), (r["rule_id"], res)
             total += 1
-    assert total == 944
+    assert total == 1355
 

@@ -1,0 +1,4671 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH16-B02",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 16",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-16B-01-MA-H3-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:133",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 3rd house, benefic Antardasha: comfort in food/clothing, agriculture, ornaments, conveyances",
+      "title_hi": "तृतीयस्थ मंगल की महादशा में शुभ अन्तर्दशा: भोजन-वस्त्र सुख, कृषि, आभूषण व वाहन लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-01-MA-H3-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort of food and clothing, agricultural gains, ornaments, and conveyances.",
+          "hi": "भोजन व वस्त्र का सुख, कृषि लाभ, आभूषण तथा वाहन की प्राप्ति।",
+          "domains": [
+            "finance",
+            "property",
+            "family"
+          ],
+          "events": [
+            "financial_gain",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-02-MA-H4-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:134",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 4th house, malefic Antardasha: loss of home/land and fear from authority, thieves, fire",
+      "title_hi": "चतुर्थस्थ मंगल की महादशा में क्रूर अन्तर्दशा: गृह-भूमि हानि और राज, चोर व अग्नि से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-02-MA-H4-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear, loss of home and fields/land, and affliction from authorities, thieves, and fire.",
+          "hi": "महद्भय, गृह व खेत-भूमि की हानि तथा शासन, चोर व अग्नि से पीड़ा।",
+          "domains": [
+            "property",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "property_loss",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-03-MA-H4-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:135",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 4th house, benefic Antardasha: comfort from land/clothing, cattle, vehicles, ornaments",
+      "title_hi": "चतुर्थस्थ मंगल की महादशा में शुभ अन्तर्दशा: भूमि-वस्त्र सुख, पशु, वाहन व आभूषण प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-03-MA-H4-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort and happiness through land/fields and clothing, along with cattle, vehicles, and ornaments.",
+          "hi": "खेत-भूमि व वस्त्र सुख तथा पशु, वाहन व आभूषण की प्राप्ति।",
+          "domains": [
+            "property",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "property_gain",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-04-MA-H5-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:136",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 5th house, malefic Antardasha: strain/loss affecting agriculture, wealth, spouse, children",
+      "title_hi": "पंचमस्थ मंगल की महादशा में पाप अन्तर्दशा: कृषि-धन-धान्य और दांपत्य-संतान की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-04-MA-H5-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss or adversity affecting agriculture, cattle, wealth, grain, children, and spouse.",
+          "hi": "कृषि, गोधन, धन-धान्य तथा संतान व जीवनसाथी से संबंधित हानि या कष्ट।",
+          "domains": [
+            "children",
+            "marriage",
+            "finance",
+            "property"
+          ],
+          "events": [
+            "wealth_loss",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Compound 'krsi-go-dhana-dhanyartham' is construed with 'suta-dara-vinashanam' as loss across those items."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-05-MA-H5-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:137",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 5th house, benefic Antardasha: royal honor, children, and mantra/counsel attainment",
+      "title_hi": "पंचमस्थ मंगल की महादशा में शुभ अन्तर्दशा: राजसम्मान, संतान प्राप्ति और मंत्र/सन्मंत्रणा लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-05-MA-H5-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Auspicious results: honor from authorities, gain of children, and attainment of mantra or counsel.",
+          "hi": "शुभ फल: शासकीय सम्मान, संतान प्राप्ति और मंत्र/विद्या-सिद्धि।",
+          "domains": [
+            "status",
+            "children",
+            "spirituality"
+          ],
+          "events": [
+            "status_rise",
+            "family_growth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-06-MA-H6-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:138",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 6th house, malefic Antardasha: distress, thief/fire/authority trouble, eruptions/wasting/urinary illness",
+      "title_hi": "षष्ठस्थ मंगल की महादशा में पाप अन्तर्दशा: कष्ट, चोर-अग्नि-राजपीड़ा तथा स्फोटक-क्षय-मेह रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-06-MA-H6-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Distress, trouble from thieves, fire, and authorities; boils/eruptions, wasting disease, and urinary/reproductive complaints.",
+          "hi": "कष्ट, चोर-अग्नि-शासन से पीड़ा तथा स्फोटक, क्षय व प्रमेह/मूत्र विकार।",
+          "domains": [
+            "health",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Source unclear_span: 'पापभुक्ता' (likely 'पापभुक्तौ', malefic Antardasha)."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-07-MA-H6-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:139",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 6th house, benefic Antardasha: royal friendship, kin grief initially, then happiness",
+      "title_hi": "षष्ठस्थ मंगल की महादशा में शुभ अन्तर्दशा: राजमित्रता, बंधु-हानि व मनस्ताप के पश्चात सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-07-MA-H6-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Friendship with authorities, loss of relatives and mental grief initially, followed by happiness later.",
+          "hi": "शासक से मित्रता, आरंभ में बंधु-हानि व मानसिक दुख, और पश्चात सुख की प्राप्ति।",
+          "domains": [
+            "status",
+            "family",
+            "mental_health"
+          ],
+          "events": [
+            "relationship_gain",
+            "family_separation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit explicitly sequences sorrow followed by later happiness ('pashchat saukhyam')."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-08-MA-H7-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:140",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 7th house, malefic Antardasha: fear/trouble regarding spouse, children, and authority",
+      "title_hi": "सप्तमस्थ मंगल की महादशा में पाप अन्तर्दशा: जीवनसाथी, संतान और राज/शासन से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-08-MA-H7-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Anxiety, fear, or adversity involving spouse, children, and authorities.",
+          "hi": "जीवनसाथी, संतान और शासन/उच्चाधिकारियों से भय या कष्ट।",
+          "domains": [
+            "marriage",
+            "children",
+            "legal"
+          ],
+          "events": [
+            "family_conflict",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Verse 13 contains both malefic and benefic Antardasha rules; split into two rules."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-09-MA-H7-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:140",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 7th house, benefic Antardasha: great happiness, authority favor, vehicles, ornaments",
+      "title_hi": "सप्तमस्थ मंगल की महादशा में शुभ अन्तर्दशा: महासुख, राजकृपा, वाहन व आभूषण लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-09-MA-H7-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, royal/authoritative favor, vehicles, and ornaments.",
+          "hi": "महासुख, राजकृपा/सम्मान, वाहन तथा आभूषणों की प्राप्ति।",
+          "domains": [
+            "status",
+            "finance",
+            "marriage"
+          ],
+          "events": [
+            "asset_gain",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Verse 13 contains both malefic and benefic Antardasha rules; split into two rules."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-10-MA-H8-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:141",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 8th house, malefic Antardasha: severe vitality/emaciation risk",
+      "title_hi": "अष्टमस्थ मंगल की महादशा में पाप अन्तर्दशा: गंभीर कृशता और प्राण/स्वास्थ्य संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-10-MA-H8-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Severe physical wasting/emaciation or mortality danger.",
+          "hi": "गंभीर शारीरिक कृशता अथवा मृत्यु-तुल्य स्वास्थ्य संकट।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "vitality_risk",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Verse 14 contains both malefic and benefic Antardasha rules; split into two rules."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-11-MA-H8-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:141",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 8th house, benefic Antardasha: great happiness, agriculture, cattle, royal honor",
+      "title_hi": "अष्टमस्थ मंगल की महादशा में शुभ अन्तर्दशा: महासुख, कृषि-गो लाभ व राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-11-MA-H8-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, agricultural and cattle gains, and honor from authorities.",
+          "hi": "महासुख, कृषि व गोधन का लाभ तथा राजकीय सम्मान।",
+          "domains": [
+            "finance",
+            "property",
+            "status"
+          ],
+          "events": [
+            "financial_gain",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Verse 14 contains both malefic and benefic Antardasha rules; split into two rules."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-12-MA-H9-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:142",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 9th house, malefic Antardasha: loss/harm to parents and guru, loss of dharma, mental distress",
+      "title_hi": "नवमस्थ मंगल की महादशा में पाप अन्तर्दशा: माता-पिता व गुरु की हानि, धर्महानि व मानसिक दुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-12-MA-H9-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss or adversity involving parents and preceptor/guru, decline of dharma/righteousness, and mental distress.",
+          "hi": "माता-पिता व गुरु को कष्ट या हानि, धर्म-आचरण की हानि तथा मानसिक रोग/दुख।",
+          "domains": [
+            "family",
+            "spirituality",
+            "mental_health"
+          ],
+          "events": [
+            "family_separation",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-13-MA-H9-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:143",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 9th house, benefic Antardasha: cattle wealth, marriage, ritual initiation, devotion",
+      "title_hi": "नवमस्थ मंगल की महादशा में शुभ अन्तर्दशा: गोधन, विवाह, यज्ञदीक्षा और देव-ब्राह्मण तर्पण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-13-MA-H9-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth in cattle, marriage, initiation into sacred rituals/yajna, and propitiation of deities and learned brahmins.",
+          "hi": "गोधन-संपदा, विवाह, यज्ञदीक्षा तथा देवताओं व विद्वानों की आराधना/तर्पण।",
+          "domains": [
+            "marriage",
+            "finance",
+            "spirituality"
+          ],
+          "events": [
+            "marriage",
+            "spiritual_growth",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-14-MA-H10-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:144",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 10th house, malefic Antardasha: distress, foreign travel, ill-repute, defeat",
+      "title_hi": "दशमस्थ मंगल की महादशा में पाप अन्तर्दशा: दुख, विदेशगमन, अपयश व पराजय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-14-MA-H10-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, foreign travel, ill-repute, and defeat in undertakings.",
+          "hi": "दुख, विदेश यात्रा, अपयश तथा कार्यों/प्रतिस्पर्धा में पराजय।",
+          "domains": [
+            "career",
+            "travel",
+            "status"
+          ],
+          "events": [
+            "foreign_travel",
+            "reputation_loss",
+            "task_failure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-15-MA-H11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:145",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 11th house, malefic Antardasha: vast authority/kingdom, perfumes, garlands, ornaments",
+      "title_hi": "लाभस्थ मंगल की महादशा में पाप अन्तर्दशा: विपुल राज्य/अधिकार, गंध-माल्य व आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-15-MA-H11-MAL-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers extensive authority/rule along with perfumes, garlands, and ornaments.",
+          "hi": "विपुल राज्य/उच्च अधिकार तथा गंध, माला व आभूषण की प्राप्ति।",
+          "domains": [
+            "status",
+            "finance"
+          ],
+          "events": [
+            "status_rise",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-16-MA-H11-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:146",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 11th house, VE/JU/MO/ME Antardasha: great happiness, charity, dharma accumulation",
+      "title_hi": "लाभस्थ मंगल की महादशा में शुक्र-गुरु-चन्द्र-बुध अन्तर्दशा: महासुख व दान-धर्म संग्रह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 11
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord",
+                "value": "VE"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord",
+                "value": "JU"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord",
+                "value": "MO"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord",
+                "value": "ME"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-16-MA-H11-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "During Antardashas of Venus, Jupiter, Moon, or Mercury: great happiness, charity, dharma, and righteous accumulations.",
+          "hi": "शुक्र, गुरु, चन्द्र या बुध की अन्तर्दशा में महासुख तथा दान-धर्म व पुण्य संग्रह।",
+          "domains": [
+            "spirituality",
+            "finance",
+            "status"
+          ],
+          "events": [
+            "spiritual_growth",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16B-17-MA-H12-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:147",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 12th house, malefic Antardasha: abundant sorrow and confinement/imprisonment",
+      "title_hi": "द्वादशस्थ मंगल की महादशा में पाप अन्तर्दशा: अत्यधिक दुख व कारागृह/बंधन भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-17-MA-H12-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Abundant sorrow and risk of confinement or imprisonment.",
+          "hi": "अत्यधिक दुख और कारावास/बंधन की स्थिति।",
+          "domains": [
+            "legal",
+            "mental_health"
+          ],
+          "events": [
+            "legal_dispute",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-18-MA-H12-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:148",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars Mahadasha in 12th house, benefic Antardasha: happiness initially, royal wrath and fall from position at end",
+      "title_hi": "द्वादशस्थ मंगल की महादशा में शुभ अन्तर्दशा: आरंभ में सुख-वाहन-भूषण, अंत में राजकोप व पदभ्रंश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-18-MA-H12-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Happiness, vehicles, clothing, and ornaments initially; at the end of the sub-period, royal wrath, fall from position, and mental distress.",
+          "hi": "आरंभ में सुख, वाहन, वस्त्र व आभूषण; अंत में राजकोप, पदभ्रंश और मानसिक दुख।",
+          "domains": [
+            "status",
+            "career",
+            "mental_health"
+          ],
+          "events": [
+            "asset_gain",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-19-RA-H1-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:149",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in Lagna, malefic Antardasha: abundant sorrow and affliction from authority, thieves, fire",
+      "title_hi": "लग्नस्थ राहु की महादशा में पाप अन्तर्दशा: अत्यधिक दुख और राज, चोर व अग्नि पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-19-RA-H1-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Abundant sorrow and affliction from authorities, thieves, and fire.",
+          "hi": "अत्यधिक दुख तथा शासन, चोर व अग्नि से पीड़ा।",
+          "domains": [
+            "legal",
+            "finance",
+            "mental_health"
+          ],
+          "events": [
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-20-RA-H1-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:150",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in Lagna, benefic Antardasha: growth of house/land, comfort of food/clothing/ornaments",
+      "title_hi": "लग्नस्थ राहु की महादशा में शुभ अन्तर्दशा: गृह-क्षेत्र वृद्धि तथा भोजन-वस्त्र-भूषण सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-20-RA-H1-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Auspicious results: increase of house and fields/land, and comfort of food, clothing, and ornaments.",
+          "hi": "शुभ फल: गृह व खेत-भूमि की वृद्धि तथा भोजन, वस्त्र व आभूषण की प्राप्ति।",
+          "domains": [
+            "property",
+            "finance"
+          ],
+          "events": [
+            "property_gain",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-21-RA-DUSTH-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:151",
+      "verse_start": "3",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in 6/8/12, malefic Antardasha: quarrel, disease, poison/fire/authority fear, respiratory/wasting/urinary illness",
+      "title_hi": "षडष्टांत्यस्थ राहु की महादशा में पाप अन्तर्दशा: कलह, रोग, विष-अग्नि-राजभय और श्वास-क्षय-प्रमेह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-21-RA-DUSTH-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Quarrels, illness, fire, fear from authorities/thieves/poison/serpents; asthma/respiratory illness, wasting, urinary disorder, colic, sleep disturbance; bad food, poor clothing, loss of place, and fear of authorities.",
+          "hi": "कलह, रोग, अग्नि, राज-चोर-विष-सर्प भय; श्वास, क्षय, प्रमेह, शूल व निद्रा विकार; कुभोजन, कुवस्त्र, स्थानहानि व राजभय।",
+          "domains": [
+            "health",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "health_issue",
+            "conflict",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-22-RA-DUSTH-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:153",
+      "verse_start": "5",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in 6/8/12, benefic Antardasha: royal honor and wealth initially, loss and fear at end",
+      "title_hi": "दुःस्थ राहु की महादशा में शुभ अन्तर्दशा: आरंभ में राजमान व धनागम, अंत में राजभय व धन-बंधु हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-22-RA-DUSTH-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Initially auspicious with great happiness, royal honor, and inflow of wealth; at the end, fear from authorities, loss of position, mental grief, and loss of agriculture, cattle, land, clothing, relatives, children, and wealth.",
+          "hi": "आरंभ में शुभ, महासुख, राजमान व धनागम; अंत में राजभय, स्थानहानि, मानसिक दुख तथा कृषि, गो, भूमि, वस्त्र, बंधु, संतान व धन की हानि।",
+          "domains": [
+            "status",
+            "finance",
+            "property",
+            "family"
+          ],
+          "events": [
+            "financial_gain",
+            "wealth_loss",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-23-RA-KEN3-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:155",
+      "verse_start": "7",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in 4/7/10, malefic Antardasha: fire, eye illness, spouse/child fear, sudden quarrel, displacement",
+      "title_hi": "केन्द्रत्रय (4/7/10) राहु की महादशा में पाप अन्तर्दशा: गृहदाह, नेत्ररोग, दार-पुत्र भय, स्थानच्युति व कलह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-23-RA-KEN3-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "House fire, eye disorders, great fear for spouse and children, loss of position, mental grief, abandonment of conduct, sudden quarrels, and affliction from thieves, fire, and authorities.",
+          "hi": "गृहदाह, नेत्ररोग, जीवनसाथी-संतान भय, स्थानच्युति, मानसिक दुख, आचार-त्याग, आकस्मिक कलह और चोर-अग्नि-राजपीड़ा।",
+          "domains": [
+            "health",
+            "family",
+            "property",
+            "status"
+          ],
+          "events": [
+            "health_issue",
+            "conflict",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit 'kendratraya' refers to the remaining three Kendras (4, 7, 10), since Lagna (1st) was treated separately in verses 1-2."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-24-RA-KEN-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:157",
+      "verse_start": "9",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in Kendra, benefic Antardasha: variable happiness/fame initially, wealth loss and defeat at end",
+      "title_hi": "केन्द्रस्थ राहु की महादशा में शुभ अन्तर्दशा: आरंभ में कभी सुख-कीर्ति, अंत में राजकोप, धनक्षय व पराजय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-24-RA-KEN-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Initially intermittent happiness, fame, and dharma (at times absent); at the end of the sub-period, wealth loss from royal wrath, defeat in conflict, scholarly disputes, and great fear.",
+          "hi": "आरंभ में क्वचित् सुख, कीर्ति व धर्म (कभी अभाव); अंत में राजकोप से धनक्षय, संघर्ष में पराजय, विद्या-विवाद व महद्भय।",
+          "domains": [
+            "status",
+            "finance",
+            "legal",
+            "education"
+          ],
+          "events": [
+            "wealth_loss",
+            "conflict",
+            "task_failure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-25-RA-TRIK-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:159",
+      "verse_start": "11",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in Trikona (5/9), malefic Antardasha: distress, infamy, bad food, agricultural/land loss, authority fear",
+      "title_hi": "त्रिकोणस्थ राहु की महादशा में पाप अन्तर्दशा: महाकष्ट, अपकीर्ति, कृषि-भूमि हानि, राजभय व मानपतन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-25-RA-TRIK-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Great emaciation and distress, improper conduct, infamy, bad food, loss of agriculture, cattle, and land, fear from authorities, and fall in dignity/value (verse also notes boldness/shaurya).",
+          "hi": "अत्यधिक कृशता व कष्ट, पापाचार, अपकीर्ति, कुभोजन, कृषि-गो-भूमि हानि, राजभय और प्रतिष्ठा/मर्यादा पतन (श्लोक में शौर्य का भी उल्लेख है)।",
+          "domains": [
+            "status",
+            "property",
+            "finance",
+            "ethics"
+          ],
+          "events": [
+            "reputation_loss",
+            "property_loss",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-26-RA-TRIK-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:161",
+      "verse_start": "13",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in Trikona (5/9), benefic Antardasha: gains, foreign travel, mantra practice, spouse/child blemish",
+      "title_hi": "त्रिकोणस्थ राहु की महादशा में शुभ अन्तर्दशा: सुत-दार-धन लाभ, विदेशगमन, मंत्रोपासना व दार-सुत दोष",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-26-RA-TRIK-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Auspicious deeds, gain of children, spouse, and wealth; initially modest comfort, foreign travel, mantra practice, and enthusiasm, alongside blemish or friction involving spouse/children.",
+          "hi": "शुभ कार्य, संतान-दार-धन प्राप्ति; आरंभ में किंचित् सुख, विदेशगमन, मंत्रोपासना व उत्साह, साथ ही जीवनसाथी व संतान से संबंधित दोष/चिंता।",
+          "domains": [
+            "family",
+            "finance",
+            "travel",
+            "spirituality"
+          ],
+          "events": [
+            "financial_gain",
+            "foreign_travel",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period.",
+        "Source unclear_span: 'फलमादृशम्' (likely 'फलमीदृशम्', 'such is the result')."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-27-RA-H3-11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:163",
+      "verse_start": "15",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in 3/11, malefic Antardasha: happiness and royal favor initially, distress and sibling harm at end",
+      "title_hi": "तृतीय-लाभस्थ राहु की महादशा में पाप अन्तर्दशा: आरंभ में सुख व राजप्रीति, अंत में कष्ट, चोर-अग्नि-राजपीड़ा व भ्रातृहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "RA.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-27-RA-H3-11-MAL-O01",
+          "polarity": "MIXED",
+          "en": "Initially great happiness and royal favor; at the end, distress, affliction from thieves, fire, and authorities, enmity from relatives, mental grief, and harm to siblings.",
+          "hi": "आरंभ में महासुख व राजप्रीति; अंत में कष्ट, चोर-अग्नि-राजपीड़ा, बंधुद्वेष, मानसिक दुख और भ्रातृवर्ग की हानि।",
+          "domains": [
+            "status",
+            "family",
+            "mental_health"
+          ],
+          "events": [
+            "status_rise",
+            "family_conflict",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-28-RA-H2-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:165",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in 2nd house, malefic Antardasha: wealth loss, mental grief, harm to spouse and children",
+      "title_hi": "द्वितीयस्थ राहु की महादशा में पाप अन्तर्दशा: धननाश, मानसिक दुख व भार्या-पुत्र हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-28-RA-H2-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of wealth, mental grief, and loss or harm involving spouse and children.",
+          "hi": "धनहानि, मानसिक दुख तथा जीवनसाथी व संतान से संबंधित हानि/कष्ट।",
+          "domains": [
+            "finance",
+            "family",
+            "mental_health"
+          ],
+          "events": [
+            "wealth_loss",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-29-RA-H2-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:166",
+      "verse_start": "18",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha in 2nd house, benefic Antardasha: food/clothing/trade gains mixed with speech/trade fault and enterprise disruption",
+      "title_hi": "द्वितीयस्थ राहु की महादशा में शुभ अन्तर्दशा: क्रय-विक्रय से धन व वस्त्र-वाहन-भूषण, साथ ही वाग्दोष व उद्योगभंग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-29-RA-H2-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Gains through buying/selling, food, clothing, vehicles, and ornaments; alongside speech blemishes, commercial faults, disruption of enterprise, bodily pain, and hidden fault.",
+          "hi": "क्रय-विक्रय से धनलाभ, भोजन, वस्त्र, वाहन व आभूषण; साथ ही वाग्दोष, व्यापारिक दोष, उद्योगभंग, देहपीड़ा (दहार्ति) व गूढ़ पाप/दोष।",
+          "domains": [
+            "finance",
+            "career",
+            "communication",
+            "health"
+          ],
+          "events": [
+            "business_activity",
+            "financial_gain",
+            "task_failure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "'दहार्तिं' in verse 19 likely represents 'देहार्तिं' (bodily pain)."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-30-JU-KEN-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:168",
+      "verse_start": "1",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in Kendra, malefic Antardasha: bodily pain, royal wrath, asset loss, good at start and end",
+      "title_hi": "केन्द्रस्थ गुरु की महादशा में पाप अन्तर्दशा: देहपीड़ा, राजकोप, धन-कृषि-भूमि हानि, आरंभ-अंत में शुभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-30-JU-KEN-MAL-O01",
+          "polarity": "MIXED",
+          "en": "Bodily affliction, sorrow, royal wrath, wealth loss, loss of agriculture/cattle/land, opposition from relatives, loss of enthusiasm, and agitation; auspiciousness at the beginning and end.",
+          "hi": "देहपीड़ा, दुख, राजकोप, धनक्षय, कृषि-गो-भूमि हानि, बंधु-विरोध व उत्साहभंग; आरंभ और अंत में शुभ फल।",
+          "domains": [
+            "health",
+            "finance",
+            "property",
+            "family"
+          ],
+          "events": [
+            "wealth_loss",
+            "property_loss",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-31-JU-KEN-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:170",
+      "verse_start": "3",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in Kendra, benefic Antardasha: authority, enthusiasm, vehicles, charity, dharma, royal patronage",
+      "title_hi": "केन्द्रस्थ गुरु की महादशा में शुभ अन्तर्दशा: राज्यलाभ, उत्साह, वाहन-भूषण, दान-धर्म व राजमान्यता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-31-JU-KEN-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of authority/kingdom, enthusiasm, clothing, vehicles, ornaments, charity, homa, japa, dharma, royal patronage and honor, benevolence, welfare, fine garments, and gold.",
+          "hi": "राज्यलाभ, मनोत्साह, वस्त्र-वाहन-आभूषण, दान-होम-जप-धर्म, राजकृपा व सम्मान, सर्वोपकार, कल्याण, सुंदर वस्त्र व सुवर्ण।",
+          "domains": [
+            "status",
+            "finance",
+            "spirituality"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-32-JU-TRIK-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:172",
+      "verse_start": "5",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in Trikona (5/9), benefic Antardasha: great happiness, sacred construction, fame, foreign wealth, learning",
+      "title_hi": "त्रिकोणस्थ गुरु की महादशा में शुभ अन्तर्दशा: महासुख, मंदिर-गोपुर निर्माण, कीर्ति, विदेश से धन व विद्याजय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-32-JU-TRIK-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, construction of sacred walls/gates/temples, deity worship, rising fortune, great fame, wealth of spouse/children, wealth from foreign travel, victory in learning, and happiness.",
+          "hi": "महासुख, प्राकार-गोपुर निर्माण, देवपूजन, भाग्योदय, महाकीर्ति, दार-पुत्र-धन संपत्ति, विदेशगमन से धनलाभ, यश व विद्या में विजय।",
+          "domains": [
+            "spirituality",
+            "status",
+            "finance",
+            "education",
+            "travel"
+          ],
+          "events": [
+            "status_rise",
+            "academic_success",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-33-JU-TRIK-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:174",
+      "verse_start": "7",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in Trikona (5/9), malefic Antardasha: wrath/loss of kin, impaired judgment, fall from position, loss of honor/gems",
+      "title_hi": "त्रिकोणस्थ गुरु की महादशा में पाप अन्तर्दशा: दार-पुत्र-राजकोप, बुद्धिभ्रंश, पदभ्रंश, कार्यविघ्न व मानहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-33-JU-TRIK-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Wrath/trouble from spouse, children, and authorities, death of relatives, impaired judgment, fall from position, work obstacles, affliction from thieves/fire/spouse, abandonment of family conduct, impropriety with another's spouse, fickleness, loss of honor, and loss of gems/coral.",
+          "hi": "जीवनसाथी-संतान-राजकोप, बंधु-मरण, बुद्धिभ्रंश, पदभ्रंश, कार्यविघ्न, चोर-अग्नि-दार पीड़ा, कुलाचार-त्याग, परस्त्री-आसक्ति, चंचलता, मानहानि व मणि-मूंगा नाश।",
+          "domains": [
+            "status",
+            "career",
+            "family",
+            "ethics",
+            "finance"
+          ],
+          "events": [
+            "status_loss",
+            "reputation_loss",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-34-JU-DUSTH-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:177",
+      "verse_start": "10",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in 6/8/12, malefic Antardasha: loss of conduct/wealth, kin loss, land dispute, disease fear, foreign patronage",
+      "title_hi": "षष्ठाष्टमव्ययस्थ गुरु की महादशा में पाप अन्तर्दशा: कुलाचार-राज्य-धन हानि, बंधुमरण, भूमिवाद व रोगभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-34-JU-DUSTH-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Abandonment of family conduct, loss of position and wealth, death of relatives and loss of own wealth, land disputes, mental grief, and fear of disease (alongside patronage from authorities abroad).",
+          "hi": "स्वकुलाचार-त्याग, राज्य व धन हानि, बंधु-मरण, भूमि विवाद, मानसिक दुख व रोगभय (साथ ही विदेश में शासकीय संरक्षण)।",
+          "domains": [
+            "status",
+            "finance",
+            "property",
+            "health",
+            "travel"
+          ],
+          "events": [
+            "wealth_loss",
+            "legal_dispute",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-35-JU-H8-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:179",
+      "verse_start": "12",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in 8th house, benefic Antardasha: great happiness, regional lordship, fame, health, fine food",
+      "title_hi": "अष्टमस्थ गुरु की महादशा में शुभ अन्तर्दशा: महासुख, देश-ग्राम आधिपत्य, महायश, आरोग्य व उत्तम भोजन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-35-JU-H8-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, lordship over region/village, great fame, bodily health, elephants/horses/garments, fine food, joy, and dairy/sweets.",
+          "hi": "महासुख, देश-ग्राम का आधिपत्य, महाकीर्ति, देहारोग्य, गज-अश्व-वस्त्र, उत्तम भोजन, उल्लास व क्षीर-दधि-घृत-शर्करा सुख।",
+          "domains": [
+            "status",
+            "health",
+            "finance"
+          ],
+          "events": [
+            "status_rise",
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Verse 12 explicitly specifies 'nasham' (8th house); unclear whether the classical author intended only 8th or all dusthanas (6/8/12) from verse 10."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-36-JU-H3-11-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:181",
+      "verse_start": "14",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in 3/11, benefic Antardasha: great fame, vehicles, gems/gold, regional lordship, ministerial status",
+      "title_hi": "तृतीय-लाभस्थ गुरु की महादशा में शुभ अन्तर्दशा: महायश, वस्त्र-वाहन-रत्न-सुवर्ण व देशाधिपत्य-मंत्रित्व",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-36-JU-H3-11-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great fame, clothing, vehicles, ornaments, gems, coral, pearls, gold, garments, lordship over a region, and ministerial status.",
+          "hi": "महायश, वस्त्र-वाहन-आभूषण, मणि-मूंगा-मोती-सुवर्ण, देशाधिपत्य और मंत्रिपद की प्राप्ति।",
+          "domains": [
+            "status",
+            "finance",
+            "career"
+          ],
+          "events": [
+            "promotion",
+            "status_rise",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-37-JU-H3-11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:183",
+      "verse_start": "16",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in 3/11, malefic Antardasha: fear, lineage harm, foreign wandering initially, comfort at end of dasha",
+      "title_hi": "तृतीय-लाभस्थ गुरु की महादशा में पाप अन्तर्दशा: महद्भय, आचारहानि, विदेशवास, अंत में सुख-वाहन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-37-JU-H3-11-MAL-O01",
+          "polarity": "MIXED",
+          "en": "Great fear, loss of righteous conduct, harm to one's lineage, foreign residence, distress, and wandering in sorrow initially; happiness, vehicles, and good food at the end of the dasha.",
+          "hi": "आरंभ में महद्भय, आचारहीनता, स्वकुल-हानि, विदेशवास व दुख-परिभ्रम; दशा के अंत में सुख, वाहन व भोजन।",
+          "domains": [
+            "ethics",
+            "family",
+            "travel"
+          ],
+          "events": [
+            "foreign_travel",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-38-JU-H9-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:185",
+      "verse_start": "18",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in 9th house, benefic Antardasha: wealth, learning, victory, spouse/children/royal joy, benevolence",
+      "title_hi": "नवमस्थ गुरु की महादशा में शुभ अन्तर्दशा: धनागम, विद्यालाभ, विजय, दार-पुत्र-राज सुख व सर्वोपकार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-38-JU-H9-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Inflow of wealth, gain of learning, victory, happiness, joy from spouse, children, and authorities, benevolence to all, abundant wealth, nourishing food, and righteous spouse/wealth.",
+          "hi": "धनागम, विद्यालाभ, विजय, सुख, जीवनसाथी-संतान-शासक से आनंद, सर्वोपकार, धनाधिक्य, पौष्टिक भोजन और धर्मयुक्त दार-धन।",
+          "domains": [
+            "finance",
+            "education",
+            "family",
+            "status"
+          ],
+          "events": [
+            "wealth_gain",
+            "academic_success",
+            "victory"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-39-JU-H2-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:187",
+      "verse_start": "20",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter Mahadasha in 2nd house, malefic Antardasha: sorrow, wealth seized by authority, kin enmity, harsh speech, servitude",
+      "title_hi": "द्वितीयस्थ गुरु की महादशा में पाप अन्तर्दशा: राज द्वारा धनहरण, बंधुद्वेष, वाणी-दैन्य व कुत्सित सेवाभाव",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-39-JU-H2-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Abundant sorrow, wealth seized by authorities, hatred from relatives, mental agitation, piteous/harsh speech, bad food, misdeeds, and ignoble servitude.",
+          "hi": "अत्यधिक दुख, राज द्वारा धनहरण, बंधुद्वेष, मानसिक उद्विग्नता, दैन्ययुक्त वाणी, कुभोजन-दुष्कर्म व हीन सेवकभाव।",
+          "domains": [
+            "finance",
+            "family",
+            "communication",
+            "mental_health"
+          ],
+          "events": [
+            "wealth_loss",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-40-SA-KEN-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:189",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in Kendra, malefic Antardasha: loss of position, exile/travel, authority/thief/fire trouble",
+      "title_hi": "केन्द्रस्थ शनि की महादशा में पाप अन्तर्दशा: स्थानच्युति, प्रवास और राज-चोर-अग्नि पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-40-SA-KEN-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of position, exile/prolonged travel, and affliction from authorities, thieves, and fire.",
+          "hi": "स्थानच्युति, प्रवास तथा शासन, चोर व अग्नि से पीड़ा।",
+          "domains": [
+            "status",
+            "travel",
+            "legal"
+          ],
+          "events": [
+            "status_loss",
+            "relocation",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-41-SA-KEN-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:190",
+      "verse_start": "2",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in Kendra, benefic Antardasha: royal honor and wealth initially, illness/defamation/loss at end",
+      "title_hi": "केन्द्रस्थ शनि की महादशा में शुभ अन्तर्दशा: आरंभ में राज्याभिषेक व धन, अंत में रोग, अपवाद व धननाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-41-SA-KEN-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Initially great happiness, royal consecration/honor, wealth gain, and lordship over region/village; at the end of the sub-period, disease, defamation, death of relatives, and wealth loss.",
+          "hi": "आरंभ में महासुख, राज्याभिषेक, धनप्राप्ति व देश-ग्राम आधिपत्य; अंत में रोगपीड़ा, अपवाद, बंधुमरण व धननाश।",
+          "domains": [
+            "status",
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": [
+            "status_rise",
+            "health_issue",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-42-SA-TRIK-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:192",
+      "verse_start": "4",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in Trikona (5/9), malefic Antardasha: harm to father/child, career loss, vata/eye/root disease, grain loss",
+      "title_hi": "त्रिकोणस्थ शनि की महादशा में पाप अन्तर्दशा: पितृ-पुत्र हानि, कर्मनाश, वात-नेत्र-मूलरोग व धान्यनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-42-SA-TRIK-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Harm to father and children, great distress, destruction of work/career, vata/eye/root (hemorrhoid) disorders, quarrels with relatives, disruption of enterprise, sorrow, and loss of fields/grain.",
+          "hi": "पिता-पुत्र को हानि, महाकष्ट, कर्मनाश, वात-नेत्र-मूल रोग, स्वबंधु कलह, उद्योगभंग, दुख व खेत-धान्य नाश।",
+          "domains": [
+            "family",
+            "career",
+            "health",
+            "property"
+          ],
+          "events": [
+            "task_failure",
+            "health_issue",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-43-SA-TRIK-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:194",
+      "verse_start": "6",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in Trikona (5/9), benefic Antardasha: royal honor, agricultural/grain gain, family health, dharma",
+      "title_hi": "त्रिकोणस्थ शनि की महादशा में शुभ अन्तर्दशा: राजपूजन, कृषि-धन-धान्य वृद्धि, परिवार आरोग्य व धर्मसंग्रह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-43-SA-TRIK-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, royal honor, agricultural gains, growth of wealth and grain, health of relatives/spouse/children, ornaments, wealth of servants/friends, and accumulation of dharma.",
+          "hi": "महासुख, राजपूजन, कृषि लाभ, धन-धान्य वृद्धि, बंधु-दार-पुत्र आरोग्य, आभूषण, भृत्य-मित्र संपत्ति व धर्मसंग्रह।",
+          "domains": [
+            "status",
+            "finance",
+            "family",
+            "spirituality"
+          ],
+          "events": [
+            "financial_gain",
+            "status_rise",
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-44-SA-DUSTH-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:196",
+      "verse_start": "8",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in 6/8/12, malefic Antardasha: place/wealth loss, hidden illness, poison/fever/fire/king fear, kin loss",
+      "title_hi": "षष्ठाष्टमव्ययस्थ शनि की महादशा में पाप अन्तर्दशा: स्थान-धन हानि, गुह्यरोग, विष-ज्वर-अग्नि-राजभय व बंधुमरण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-44-SA-DUSTH-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, great distress, loss of position, wealth loss, private/hidden disease, poison affliction, fear of fever/fire/authorities, death of a close relative, and destruction of enterprise.",
+          "hi": "दुख, महाकष्ट, स्थाननाश, धनक्षय, गुह्यरोग, विषपीड़ा, ज्वर-अग्नि-राजभय, अत्यंत आत्मीय बंधु का मरण व उद्योगनाश।",
+          "domains": [
+            "health",
+            "finance",
+            "career",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "wealth_loss",
+            "task_failure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-45-SA-DUSTH-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:198",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in 6/8/12, benefic Antardasha: great happiness, health, luster, regional lordship",
+      "title_hi": "षष्ठाष्टमव्ययस्थ शनि की महादशा में शुभ अन्तर्दशा: महासुख, आरोग्य, कांतिवृद्धि व देश-ग्राम आधिपत्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-45-SA-DUSTH-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, good health, increase of radiance/luster, and lordship over region/village.",
+          "hi": "महासुख, आरोग्य, कांतिवृद्धि और देश-ग्राम का आधिपत्य।",
+          "domains": [
+            "health",
+            "status"
+          ],
+          "events": [
+            "health_recovery",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-46-SA-H3-11-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:199",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in 3/11, benefic Antardasha: auspicious results, royal patronage, ornaments",
+      "title_hi": "तृतीय-लाभस्थ शनि की महादशा में शुभ अन्तर्दशा: शुभफल, राजकृपा व आभूषण लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-46-SA-H3-11-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Auspicious results, royal favor/patronage, and ornaments.",
+          "hi": "शुभ फल, राजकृपा/संरक्षण और आभूषणों की प्राप्ति।",
+          "domains": [
+            "status",
+            "finance"
+          ],
+          "events": [
+            "status_rise",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-47-SA-H3-11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:200",
+      "verse_start": "12",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in 3/11, malefic Antardasha: wealth gain alongside sorrow, sibling harm, foreign travel, quarrels, servitude",
+      "title_hi": "तृतीय-लाभस्थ शनि की महादशा में पाप अन्तर्दशा: धनलाभ के साथ दुख, भ्रातृहानि, विदेशगमन, कलह व परप्रेष्यता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-47-SA-H3-11-MAL-O01",
+          "polarity": "MIXED",
+          "en": "Gain of wealth alongside sorrow and harm to siblings; foreign travel, quarrels, agitation, loss of servants, bad food, servitude to others, and association with improper women.",
+          "hi": "धनप्राप्ति के साथ दुख व भ्रातृवर्ग की हानि; विदेशगमन, कलह, वैकल्य, भृत्यनाश, कुभोजन, पराधीन सेवा व कुस्त्री-संग।",
+          "domains": [
+            "finance",
+            "family",
+            "travel",
+            "social"
+          ],
+          "events": [
+            "financial_gain",
+            "foreign_travel",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-48-SA-H2-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:202",
+      "verse_start": "14",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in 2nd house, malefic Antardasha: royal penalty, imprisonment, fever/diarrhea, status and livestock loss",
+      "title_hi": "द्वितीयस्थ शनि की महादशा में पाप अन्तर्दशा: राजदंड, कारावास, ज्वर-अतिसार, राज्यनाश व वाहनभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-48-SA-H2-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Royal penalty, great obstacles, confinement/imprisonment, loss of enthusiasm, bodily pain, fever/diarrhea, loss of authority/kingdom, loss of cattle/horses, and fear from vehicles.",
+          "hi": "राजदंड, महाविघ्न, कारागृह निरोध, उत्साहभंग, देहपीड़ा, ज्वर-अतिसार, राज्यनाश, गो-अश्व मरण व वाहन से भय।",
+          "domains": [
+            "legal",
+            "health",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "legal_dispute",
+            "health_issue",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Source unclear_span: 'राजदण्डे' (royal penalty/punishment)."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-49-SA-H2-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:204",
+      "verse_start": "16",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn Mahadasha in 2nd house, benefic Antardasha: steadfast mind, benevolence, arts/entertainment, enterprise success, gems/gold",
+      "title_hi": "द्वितीयस्थ शनि की महादशा में शुभ अन्तर्दशा: दृढ़ मन, परोपकार, उद्योगसिद्धि, राज्याप्ति व रत्न-सुवर्ण लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-49-SA-H2-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Steadfast mind, benevolence to others, enjoyment in games/learning/music, food/clothing/ornaments, success in enterprise, attainment of authority, and gems/coral/gold.",
+          "hi": "मनोदृढ़ता, परोपकार, द्यूत-विद्या-गान विनोद, भोजन-वस्त्र-भूषण, उद्योगसिद्धि, राज्याप्ति तथा मणि-मूंगा-सुवर्ण प्राप्ति।",
+          "domains": [
+            "career",
+            "finance",
+            "status",
+            "mental_health"
+          ],
+          "events": [
+            "goal_fulfillment",
+            "status_rise",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-50-ME-KEN-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:206",
+      "verse_start": "1",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in Kendra, malefic Antardasha: work obstacles, restlessness, asset loss, displacement, learning loss",
+      "title_hi": "केन्द्रस्थ बुध की महादशा में पाप अन्तर्दशा: कर्मविघ्न, मनश्चांचल्य, गो-भूमि-सुवर्ण हानि, स्थानच्युति व विद्यानाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-50-ME-KEN-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Obstruction in work, great sorrow, restlessness of mind, loss of enthusiasm, loss of cattle/land/gold/clothing, loss of position, great enmity, and loss of learning.",
+          "hi": "कर्मविघ्न, महादुख, मनश्चांचल्य, उत्साहभंग, गो-भूमि-सुवर्ण-वस्त्र हानि, स्थानच्युति, महाद्वेष व विद्यानाश।",
+          "domains": [
+            "career",
+            "finance",
+            "education",
+            "mental_health"
+          ],
+          "events": [
+            "task_failure",
+            "wealth_loss",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-51-ME-KEN-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:208",
+      "verse_start": "3",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in Kendra, benefic Antardasha: marriage, rituals, knowledge, royal favor, agriculture/gems/vehicles",
+      "title_hi": "केन्द्रस्थ बुध की महादशा में शुभ अन्तर्दशा: विवाह, यज्ञ-दान-धर्म, ज्ञानवृद्धि, राजप्रीति व कृषि-रत्न-वाहन लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-51-ME-KEN-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Marriage, yajna/rituals, charity, dharma, japa, increase of knowledge, royal favor, growth of agriculture/cattle/land, pearls/gems/coral, vehicles, clothing, and ornaments.",
+          "hi": "विवाह, यज्ञकर्म, दान-धर्म-जप, ज्ञानवृद्धि, राजप्रीति, कृषि-गो-भूमि वृद्धि तथा मुक्ता-मणि-प्रवाल-वाहन-वस्त्र-आभूषण।",
+          "domains": [
+            "marriage",
+            "spirituality",
+            "education",
+            "finance"
+          ],
+          "events": [
+            "marriage",
+            "academic_success",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Verse 3 reads 'papakendragatasya' (Mercury in Kendra, possibly associated with malefic/continuing Kendra context from v1-2)."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-52-ME-TRIK-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:210",
+      "verse_start": "5",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in Trikona (5/9), malefic Antardasha: spouse/child/wealth/trade loss, foot injury, kin enmity",
+      "title_hi": "त्रिकोणस्थ बुध की महादशा में पाप अन्तर्दशा: दार-पुत्र-धन व कृषि-वाणिज्य हानि, पादभंग व बंधुद्वेष",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-52-ME-TRIK-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of spouse, children, and wealth, destruction of work, mental grief, loss in agriculture and trade, loss of relatives, foot injury/fracture, and great enmity from relatives.",
+          "hi": "जीवनसाथी-संतान-धन हानि, कर्मनाश, मानसिक दुख, कृषि-वाणिज्य हानि, बंधुनाश, पादभंग और महाबंधुद्वेष।",
+          "domains": [
+            "family",
+            "finance",
+            "career",
+            "health"
+          ],
+          "events": [
+            "wealth_loss",
+            "health_issue",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-53-ME-TRIK-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:212",
+      "verse_start": "7",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in Trikona (5/9), benefic Antardasha: royal favor, health, literary renown/titles, sovereignty",
+      "title_hi": "त्रिकोणस्थ बुध की महादशा में शुभ अन्तर्दशा: राजप्रीति, आरोग्य, स्वनामंकित काव्य/उपाधि, भूषण व नेतृत्व",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-53-ME-TRIK-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Royal favor, good health, great happiness, convivial/ritual enjoyment, literary renown/poems bearing one's name or dual title, food/clothing/ornaments, and leadership/sovereignty.",
+          "hi": "राजप्रीति, आरोग्य, अतिसुख, सोमपानादि सुख, स्वनामंकित काव्य व द्विनामोपाधि, भोजन-वस्त्र-भूषण और नरेशत्व/नेतृत्व।",
+          "domains": [
+            "status",
+            "education",
+            "health"
+          ],
+          "events": [
+            "status_rise",
+            "academic_success"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-54-ME-H6-8-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:214",
+      "verse_start": "9",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in 6/8, malefic Antardasha: thieves/enemies, fever/diarrhea, kin loss, disputes with all relatives",
+      "title_hi": "षष्ठाष्टमस्थ बुध की महादशा में पाप अन्तर्दशा: चोर-शत्रु पीड़ा, ज्वर-अतिसार, बंधुमरण व सर्वबंधु विवाद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-54-ME-H6-8-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Affliction from thieves and enemies, fever and diarrhea, death of relatives, distress, loss of servants/spouse/children, and disputes/conflicts with all relatives.",
+          "hi": "चोर-शत्रु पीड़ा, ज्वर-अतिसार, स्वबंधु मरण, क्लेश, भृत्य-स्त्री-पुत्र हानि और समस्त बंधुओं से विवाद व विग्रह।",
+          "domains": [
+            "health",
+            "family",
+            "legal"
+          ],
+          "events": [
+            "health_issue",
+            "family_conflict",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-55-ME-H6-8-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:216",
+      "verse_start": "11",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in 6/8, benefic Antardasha: fame/health/devotion initially, loss of happiness, harsh speech, authority fear at end",
+      "title_hi": "षष्ठाष्टमस्थ बुध की महादशा में शुभ अन्तर्दशा: आरंभ में महायश व आरोग्य, अंत में सुखनाश, वाक्पारुष्य व राजभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-55-ME-H6-8-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Initially great fame, health, luster, and propitiation of deities/brahmins; at the end of the sub-period, destruction of happiness, distress to cattle/buffaloes, harsh speech, and fear from authorities.",
+          "hi": "आरंभ में महायश, आरोग्य, कांतिलाभ व देव-ब्राह्मण तर्पण; अंत में सुखनाश, गो-महिषी पीड़ा, कठोर वाणी व राजभय।",
+          "domains": [
+            "status",
+            "health",
+            "communication"
+          ],
+          "events": [
+            "health_recovery",
+            "status_loss",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-56-ME-H3-11-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:218",
+      "verse_start": "13",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in 3/11, benefic Antardasha: fortitude, wealth from abroad, victory in learning, royal favor, rituals",
+      "title_hi": "तृतीय-लाभस्थ बुध की महादशा में शुभ अन्तर्दशा: धैर्य-उत्साह, विदेश से धन, विद्याजय, राजप्रीति व यज्ञ-विवाह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-56-ME-H3-11-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Fortitude, enthusiasm, accumulation of wealth from abroad, victory in learning, royal favor, nourishing food, yajna/marriage rituals, and scriptural study (listening to Puranas).",
+          "hi": "मनोधैर्य, उत्साह, विदेश से धनसंचय, विद्याजय, राजप्रीति, पौष्टिक भोजन, यज्ञ-वैवाहिक कार्य व पुराणश्रवण।",
+          "domains": [
+            "finance",
+            "education",
+            "marriage",
+            "spirituality"
+          ],
+          "events": [
+            "financial_gain",
+            "academic_success",
+            "marriage"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-57-ME-H3-11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:220",
+      "verse_start": "15",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in 3/11, malefic Antardasha: sibling harm, authority/thief/fire fear, agricultural and conveyance loss",
+      "title_hi": "तृतीय-लाभस्थ बुध की महादशा में पाप अन्तर्दशा: भ्रातृहानि, राज-चोर-अग्नि भय, कर्महीनता व कृषि-वाहन हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-57-ME-H3-11-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear, harm to siblings, agitation, royal affliction, fear of thieves/enemies/fire, improper associations, lack of productive work, agricultural loss, and affliction to elephants/horses.",
+          "hi": "महद्भय, भ्रातृवर्ग हानि, वैकल्य, राजपीड़ा, चोर-शत्रु-अग्नि भय, कुसंग, कर्महीनता, कृषिनाश व गज-अश्व पीड़ा।",
+          "domains": [
+            "family",
+            "career",
+            "property",
+            "legal"
+          ],
+          "events": [
+            "adversity",
+            "property_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-58-ME-H2-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:222",
+      "verse_start": "17",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in 2nd house, malefic Antardasha: royal penalty/bondage, poison, kin enmity, agricultural loss",
+      "title_hi": "द्वितीयस्थ बुध की महादशा में पाप अन्तर्दशा: राजदंड, बंधन, विषपीड़ा, बंधुद्वेष व कृषि-गो-भूमि हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-58-ME-H2-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Royal punishment, bondage/fetters, poison affliction, hatred of relatives, loss of agriculture/cattle/land, enmity with everyone, and abandonment of daily conduct.",
+          "hi": "राजदंड, बंधन/बेड़ी, विषपीड़ा, बंधुद्वेष, कृषि-गो-भूमि हानि, सबसे शत्रुता व नित्याचार-त्याग।",
+          "domains": [
+            "legal",
+            "family",
+            "property",
+            "ethics"
+          ],
+          "events": [
+            "legal_dispute",
+            "property_loss",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-59-ME-H2-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:224",
+      "verse_start": "19",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury Mahadasha in 2nd house, benefic Antardasha: wealth gain, devotion, rituals, honor among kin, learning",
+      "title_hi": "द्वितीयस्थ बुध की महादशा में शुभ अन्तर्दशा: अर्थलाभ, यज्ञ-दान-होम-जप, बंधुपूजा, उत्साह व विद्यालाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-59-ME-H2-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of wealth, great affection/favor, propitiation of deities/brahmins, great rituals/yajnas, charity, homa, japa, honor among relatives, great enthusiasm, and gain of learning.",
+          "hi": "अर्थलाभ, महाप्रीति, देव-ब्राह्मण तर्पण, यज्ञकर्म, दान-होम-जप, बंधुपूजा, महोत्साह व विद्यालाभ।",
+          "domains": [
+            "finance",
+            "spirituality",
+            "education",
+            "family"
+          ],
+          "events": [
+            "financial_gain",
+            "academic_success",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-60-KE-KEN-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:226",
+      "verse_start": "1",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in Kendra, malefic Antardasha: loss of honor, mother/spouse/child harm, fall from position, sudden quarrel",
+      "title_hi": "केन्द्रस्थ केतु की महादशा में पाप अन्तर्दशा: मानभंग, राज-चोर-अग्नि पीड़ा, मातृ-दार-पुत्र हानि व पदभ्रंश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-60-KE-KEN-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of honor, great enmity, affliction from authorities/thieves/fire, harm to mother or spouse/children, destruction of work, fall from position, and sudden quarrels.",
+          "hi": "मानभंग, महाद्वेष, राज-चोर-अग्नि पीड़ा, माता या जीवनसाथी-संतान की हानि, कर्मनाश, पदभ्रंश व आकस्मिक कलह।",
+          "domains": [
+            "status",
+            "family",
+            "career",
+            "legal"
+          ],
+          "events": [
+            "status_loss",
+            "reputation_loss",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-61-KE-KEN-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:228",
+      "verse_start": "3",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in Kendra, benefic Antardasha: royal favor, health, comforts initially, mental grief and lineage harm at end",
+      "title_hi": "केन्द्रस्थ केतु की महादशा में शुभ अन्तर्दशा: आरंभ में राजप्रीति व आरोग्य-भूषण, अंत में मनोरोग, उद्योगभंग व कुलहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-61-KE-KEN-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Initially royal favor, bodily health, happiness, meeting with relatives, food/clothing/ornaments; at the end, mental grief, disruption of enterprise, sensual affliction, and harm to one's lineage.",
+          "hi": "आरंभ में राजप्रीति, आरोग्य, सुख, बंधु-समागम व भोजन-वस्त्र-भूषण; अंत में मानसिक दुख, उद्योगभंग, कामार्ति व कुलहानि।",
+          "domains": [
+            "status",
+            "health",
+            "mental_health",
+            "career"
+          ],
+          "events": [
+            "health_recovery",
+            "task_failure",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-62-KE-TRIK-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:230",
+      "verse_start": "5",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in Trikona (5/9), malefic Antardasha: mental anguish, calamities, child/parent loss, place/wealth loss",
+      "title_hi": "त्रिकोणस्थ केतु की महादशा में पाप अन्तर्दशा: मनस्ताप, आपदाएं, पुत्र-पितृ हानि, स्थान-धन नाश व बंधुविरोध",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-62-KE-TRIK-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Mental anguish, various calamities, death/loss of children or parents, loss of place and wealth, and opposition from servants and relatives.",
+          "hi": "मनस्ताप, विविध आपदाएं, संतान या माता-पिता की हानि, स्थान व धन का नाश तथा भृत्य-बंधु विरोध।",
+          "domains": [
+            "mental_health",
+            "family",
+            "finance",
+            "status"
+          ],
+          "events": [
+            "family_separation",
+            "wealth_loss",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-63-KE-TRIK-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:232",
+      "verse_start": "7",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in Trikona (5/9), benefic Antardasha: land/learning/kin reunion initially, relocation and sudden quarrel at end",
+      "title_hi": "त्रिकोणस्थ केतु की महादशा में शुभ अन्तर्दशा: आरंभ में कृषि-भूमि-विद्या लाभ, अंत में स्थानचलन व आकस्मिक कलह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-63-KE-TRIK-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Initially gain of agriculture/cattle/land, learning, reunion with relatives, and comfort of food/clothing; at the end of the sub-period, displacement/relocation and sudden quarrels.",
+          "hi": "आरंभ में कृषि-गो-भूमि लाभ, विद्या, बंधुसमागम व भोजन-वस्त्र सुख; अंत में स्थानचलन व आकस्मिक कलह।",
+          "domains": [
+            "property",
+            "education",
+            "family",
+            "travel"
+          ],
+          "events": [
+            "property_gain",
+            "relocation",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-64-KE-DUSTH-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:234",
+      "verse_start": "9",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in 6/8/12, malefic Antardasha: severe risk, exile, urinary/abdominal illness initially, slight comfort at end",
+      "title_hi": "षष्ठाष्टमव्ययस्थ केतु की महादशा में पाप अन्तर्दशा: आरंभ में मृत्युभय/विदेश/प्रमेह-गुल्म, अंत में किंचित् सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-64-KE-DUSTH-MAL-O01",
+          "polarity": "MIXED",
+          "en": "Initially severe mortality risk, foreign exile, or fall from position, along with urinary/abdominal disorders (prameha, mutra, gulma) and affliction from authorities/thieves/fire; at the end, slight increase of happiness.",
+          "hi": "आरंभ में मृत्युतुल्य भय, विदेशगमन या पदभ्रंश, प्रमेह-मूत्र-गुल्म रोग व राज-चोर-अग्नि पीड़ा; अंत में कुछ सुखवृद्धि।",
+          "domains": [
+            "health",
+            "travel",
+            "status",
+            "legal"
+          ],
+          "events": [
+            "vitality_risk",
+            "health_issue",
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-65-KE-DUSTH-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:236",
+      "verse_start": "11",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in 6/8/12, benefic Antardasha: spouse/child/grain/gold gains mixed with deception, kin enmity, head/eye pain",
+      "title_hi": "षष्ठाष्टमव्ययस्थ केतु की महादशा में शुभ अन्तर्दशा: स्त्री-पुत्र-धान्य-रत्न लाभ, साथ ही विप्रलंभ, बंधुशत्रुता व शिर-नेत्र-गुद पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-65-KE-DUSTH-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Growth of spouse/children and gain of grain, clothing, ornaments, gems, and gold; alongside deception, fall of dignity/value, enmity of relatives, and head/eye/rectal affliction (verse also mentions boldness/shaurya).",
+          "hi": "जीवनसाथी-संतान वृद्धि व धान्य-वस्त्र-भूषण-मणि-सुवर्ण प्राप्ति; साथ ही छल/विप्रलंभ, प्रतिष्ठापतन, बंधुशत्रुता और शिर-नेत्र-गुद पीड़ा (शौर्य का भी उल्लेख)।",
+          "domains": [
+            "family",
+            "finance",
+            "health",
+            "status"
+          ],
+          "events": [
+            "wealth_gain",
+            "health_issue",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-66-KE-H3-11-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:238",
+      "verse_start": "13",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in 3/11, benefic Antardasha: supreme happiness, royal favor, vehicles, land, distant revenue, kin respect",
+      "title_hi": "तृतीय-लाभस्थ केतु की महादशा में शुभ अन्तर्दशा: परमसुख, राजप्रीति, वाहन-भूमि लाभ, दूर से धन व बंधुपूजन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-66-KE-H3-11-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme happiness, royal favor, fine garments/ornaments, vehicles, land gain, perfumes/garlands, revenue/tribute from afar, and veneration from relatives.",
+          "hi": "परमसुख, राजप्रीति, सुंदर वस्त्र-आभूषण, वाहन व भूमि लाभ, गंध-माल्य, दूर से कर/धनागम और बंधुओं द्वारा सम्मान।",
+          "domains": [
+            "status",
+            "finance",
+            "property",
+            "family"
+          ],
+          "events": [
+            "status_rise",
+            "property_gain",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-67-KE-H3-11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:240",
+      "verse_start": "15",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in 3/11, malefic Antardasha: misconduct, abandonment, servitude initially, spouse/child/wealth gain at end",
+      "title_hi": "तृतीय-लाभस्थ केतु की महादशा में पाप अन्तर्दशा: आरंभ में पापकर्म, बंधुत्याग व परप्रेष्यता, अंत में सुख व दार-पुत्र-धनागम",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "KE.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-67-KE-H3-11-MAL-O01",
+          "polarity": "MIXED",
+          "en": "Initially improper deeds, obstructing others, abandonment by relatives, servitude, and poor clothing; at the end of the sub-period, happiness and gain of spouse, children, and wealth.",
+          "hi": "आरंभ में पापकर्म, विघ्नकर्तृत्व, बंधुओं द्वारा त्याग, पराधीन सेवा व कुवस्त्र; अंत में सुख और जीवनसाथी-संतान-धनागम।",
+          "domains": [
+            "ethics",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "family_separation",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-68-KE-H2-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:242",
+      "verse_start": "17",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in 2nd house, malefic Antardasha: poverty/begging, grief, loss of family/friends, wealth seized by authority/thief",
+      "title_hi": "द्वितीयस्थ केतु की महादशा में पाप अन्तर्दशा: भिक्षान्न, मनोरोग, पुत्र-मित्र-दारा नाश व राज/चोर द्वारा धनहरण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-68-KE-H2-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Various sorrows, begging for food, mental grief, loss of children/friends/spouse, great calamity, wealth taken by authorities or thieves, and loss of relatives.",
+          "hi": "विविध दुख, भिक्षावृत्ति, मानसिक दुख, संतान-मित्र-पत्नी हानि, महाआपदा, राज या चोर से धनहरण और बंधुनाश।",
+          "domains": [
+            "finance",
+            "family",
+            "mental_health"
+          ],
+          "events": [
+            "wealth_loss",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-69-KE-H2-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:244",
+      "verse_start": "19",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha in 2nd house, benefic Antardasha: wealth, debate victory, charity initially, expenditure and harsh speech at end",
+      "title_hi": "द्वितीयस्थ केतु की महादशा में शुभ अन्तर्दशा: आरंभ में धनाप्ति व विद्यावाद जय, अंत में धनव्यय, वाक्पारुष्य व प्रवृत्तिभंग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-69-KE-H2-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Initially gain of wealth, victory in scholarly debate, benevolence to all, and food/clothing/ornaments; at the end, some wealth expenditure, harsh speech, mental agitation, and disruption of activity.",
+          "hi": "आरंभ में धनाप्ति, विद्या-विवाद में विजय, परोपकार व भोजन-वस्त्र-भूषण; अंत में कुछ धनव्यय, कठोर वाणी, मनौद्वेग व कार्यभंग।",
+          "domains": [
+            "finance",
+            "education",
+            "communication",
+            "mental_health"
+          ],
+          "events": [
+            "financial_gain",
+            "victory",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-70-VE-KEN-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:246",
+      "verse_start": "1",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in Kendra, benefic Antardasha: authority, royal honor, vehicles, fame, family wealth, court leadership",
+      "title_hi": "केन्द्रस्थ शुक्र की महादशा में शुभ अन्तर्दशा: राज्यप्राप्ति, राजसम्मान, वाहन-कीर्ति, स्त्री-पुत्र-धन व राजद्वार आधिपत्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-70-VE-KEN-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Attainment of authority/kingdom, royal honor, vehicles/clothing/ornaments, enthusiasm, fame and wealth, spouse/children/wealth, rising fortune, fortitude, and leadership at the royal court.",
+          "hi": "राज्यप्राप्ति, राजसम्मान, वाहन-वस्त्र-आभूषण, उत्साह, कीर्ति, स्त्री-पुत्र-धन संपत्ति, भाग्योदय, मनोधैर्य व राजदरबार में प्रमुखता।",
+          "domains": [
+            "status",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-71-VE-KEN-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:248",
+      "verse_start": "3",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in Kendra, malefic Antardasha: wealth loss and poor living initially, home/land/distant wealth at end",
+      "title_hi": "केन्द्रस्थ शुक्र की महादशा में पाप अन्तर्दशा: आरंभ में धनक्षय व कुभोजन, अंत में गृह-गो-भूमि व दूरदेश से धनागम",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-71-VE-KEN-MAL-O01",
+          "polarity": "MIXED",
+          "en": "Initially loss of wealth, bad food, poor clothing, and destruction of auspicious deeds; at the end, auspicious results: gain of house/cattle/land and wealth from distant lands.",
+          "hi": "आरंभ में धनक्षय, कुभोजन, कुवस्त्र व शुभकर्म हानि; अंत में शुभ फल: गृह-गो-भूमि लाभ व दूरदेश से धनागम।",
+          "domains": [
+            "finance",
+            "property",
+            "travel"
+          ],
+          "events": [
+            "wealth_loss",
+            "property_gain",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-72-VE-TRIK-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:250",
+      "verse_start": "5",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in Trikona (5/9), benefic Antardasha: devotion, child/spouse growth, rituals, victory, health, desire fulfillment",
+      "title_hi": "त्रिकोणस्थ शुक्र की महादशा में शुभ अन्तर्दशा: देव-ब्राह्मण भक्ति, सुत-दार वृद्धि, यज्ञलाभ, आरोग्य व मनोरथसिद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-72-VE-TRIK-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Auspicious activity, devotion to deities and brahmins, growth of children/spouse, gain from yajna/rituals, cattle/ornaments, victory, health, bodily radiance, and fulfillment of cherished desires.",
+          "hi": "शुभ कार्य, देव-ब्राह्मण भक्ति, संतान-जीवनसाथी वृद्धि, यज्ञलाभ, गो-भूषण, जय, आरोग्य, देहकांति व चिंतित मनोरथ की सिद्धि।",
+          "domains": [
+            "spirituality",
+            "family",
+            "health"
+          ],
+          "events": [
+            "family_growth",
+            "goal_fulfillment",
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-73-VE-TRIK-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:252",
+      "verse_start": "7",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in Trikona (5/9), malefic Antardasha: mental/physical illness, authority/thief/fire trouble, confusion, infamy",
+      "title_hi": "त्रिकोणस्थ शुक्र की महादशा में पाप अन्तर्दशा: मनोरोग, अनारोग्य, राज-चोर-अग्नि पीड़ा, मतिभ्रम, दुःस्वप्न व अपकीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 5
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-73-VE-TRIK-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Mental grief, ill-health, loss of decorum, affliction from authorities/thieves/fire, bad company, bad news, hatred of relatives, mental confusion, bad dreams, fall of dignity, and infamy.",
+          "hi": "मानसिक दुख, अस्वस्थता, अमर्यादा, राज-चोर-अग्नि पीड़ा, कुसंग, बुरी खबर, बंधुद्वेष, मतिभ्रम, दुःस्वप्न, प्रतिष्ठापतन व अपकीर्ति।",
+          "domains": [
+            "health",
+            "mental_health",
+            "status",
+            "social"
+          ],
+          "events": [
+            "health_issue",
+            "reputation_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Source unclear_span: 'दुःस्वप्नं' (bad dreams)."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-74-VE-DUSTH-BEN-1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:254",
+      "verse_start": "9",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in 6/8/12, benefic Antardasha (variant 1): fame, royal honor, family wealth initially, grief and kin/guru loss at end",
+      "title_hi": "दुःस्थ शुक्र की महादशा में शुभ अन्तर्दशा (1): आरंभ में महायश, राजसम्मान व धन, अंत में मनोरोग, बंधुद्वेष व गुरुनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-74-VE-DUSTH-BEN-1-O01",
+          "polarity": "MIXED",
+          "en": "Initially great fame, royal honor, wealth gain, spouse/children/wealth, clothing/vehicles/ornaments; at the end, mental grief, hatred of relatives, loss of guru/preceptor, and harm to one's lineage.",
+          "hi": "आरंभ में महायश, राजसम्मान, धनाप्ति, पुत्र-स्त्री-धन व वस्त्र-वाहन-भूषण; अंत में मानसिक दुख, बंधुद्वेष, गुरुहानि व कुलहानि।",
+          "domains": [
+            "status",
+            "finance",
+            "family",
+            "mental_health"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "family_separation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-75-VE-DUSTH-BEN-2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:256",
+      "verse_start": "11",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in 6/8/12, benefic Antardasha (variant 2): health and silk/luxury initially, thief/enemy/body pain and kin loss at end",
+      "title_hi": "दुःस्थ शुक्र की महादशा में शुभ अन्तर्दशा (2): आरंभ में आरोग्य व पट्टवस्त्र सुख, अंत में चोर-शत्रु-देह पीड़ा व बंधुनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-75-VE-DUSTH-BEN-2-O01",
+          "polarity": "MIXED",
+          "en": "Initially bodily health, great happiness, food from others, silk garments, and perfumes/garlands/ornaments; at the end, distressing affliction from thieves/enemies, bodily pain, and loss of relatives.",
+          "hi": "आरंभ में देहारोग्य, महासुख, परान्न, रेशमी वस्त्र व गंध-माल्य-भूषण; अंत में चोर-शत्रु से देहपीड़ा व स्वबंधु हानि।",
+          "domains": [
+            "health",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "health_recovery",
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division.",
+        "Sanskrit states differing early (adau/bhuktyadau) and late (ante/bhuktyante/dashante) effects within the same sub-period.",
+        "Verses 11-12 restate/supplement benefic Antardasha results for dusthana Venus Mahadasha (following verses 9-10)."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-76-VE-H3-11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:258",
+      "verse_start": "13",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in 3/11, malefic Antardasha: wealth/grain loss, enterprise disruption, land dispute, kin/position harm",
+      "title_hi": "तृतीय-लाभस्थ शुक्र की महादशा में पाप अन्तर्दशा: धन-धान्य नाश, उद्योगभंग, भूमिवाद, बंधुहानि व पदनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-76-VE-H3-11-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, destruction of wealth and grain, disruption of enterprise, distress, affliction from thieves/fire/authorities, land dispute, and harm to relatives and one's own position.",
+          "hi": "दुख, धन-धान्य नाश, उद्योगभंग, क्लेश, चोर-अग्नि-राज पीड़ा, भूमि विवाद तथा बंधुओं व अपने पद की हानि।",
+          "domains": [
+            "finance",
+            "career",
+            "property",
+            "status"
+          ],
+          "events": [
+            "wealth_loss",
+            "task_failure",
+            "legal_dispute",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-77-VE-H3-11-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:260",
+      "verse_start": "15",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in 3/11, benefic Antardasha: royal honor, fortitude, regional lordship, vehicles, public works, dharma",
+      "title_hi": "तृतीय-लाभस्थ शुक्र की महादशा में शुभ अन्तर्दशा: राजपूजा, देश-ग्राम आधिपत्य, वाहन-भूषण व धर्मसंग्रह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 3
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-77-VE-H3-11-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, royal honor, mental fortitude, lordship over region/village, vehicles, ornaments, wealth of children/spouse/servants, construction of water stations/gardens/tanks, and accumulation of dharma.",
+          "hi": "महासुख, राजपूजा, मनोधैर्य, देश-ग्राम आधिपत्य, वाहन-आभूषण, पुत्र-स्त्री-भृत्य संपत्ति, प्रपा-उद्यान-तडाग निर्माण व धर्मसंग्रह।",
+          "domains": [
+            "status",
+            "finance",
+            "family",
+            "spirituality"
+          ],
+          "events": [
+            "status_rise",
+            "asset_gain",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-78-VE-H2-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:262",
+      "verse_start": "17",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in 2nd house, benefic Antardasha: family wealth, kin protection, learning victory, rituals, dual title",
+      "title_hi": "द्वितीयस्थ शुक्र की महादशा में शुभ अन्तर्दशा: दार-पुत्र-अर्थ लाभ, बंधुरक्षा, विद्याजय, यज्ञलाभ व नामद्वय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-78-VE-H2-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great affection/favor, gain of spouse/children/wealth, protection of relatives, victory in learning, mental joy, propitiation of deities/brahmins, gain from yajna/rituals, and attainment of a dual name/title.",
+          "hi": "महाप्रीति, जीवनसाथी-संतान-धन लाभ, बंधुरक्षा, विद्याजय, मनोल्लास, देव-ब्राह्मण तर्पण, यज्ञलाभ व द्विनामोपाधि।",
+          "domains": [
+            "finance",
+            "family",
+            "education",
+            "spirituality"
+          ],
+          "events": [
+            "wealth_gain",
+            "academic_success",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    },
+    {
+      "rule_id": "SC-16B-79-VE-H2-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:264",
+      "verse_start": "19",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus Mahadasha in 2nd house, malefic Antardasha: royal penalty, heart/eye affliction, disputes, agriculture/career/position loss",
+      "title_hi": "द्वितीयस्थ शुक्र की महादशा में पाप अन्तर्दशा: राजदंड, हृद्रोग-नेत्रपीड़ा, विद्याविवाद, कृषि-कर्म हानि व पदभ्रंश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16B-79-VE-H2-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Royal punishment, mental grief, heart disease and severe eye affliction, scholarly disputes, loss of agriculture, loss of work/career, fall from position, and fear of fire/thieves/enemies.",
+          "hi": "राजदंड, मानसिक दुख, हृदय रोग व नेत्रपीड़ा, विद्या-विवाद, कृषिनाश, कर्महानि, पदभ्रंश और अग्नि-चोर-शत्रु भय।",
+          "domains": [
+            "legal",
+            "health",
+            "career",
+            "status"
+          ],
+          "events": [
+            "legal_dispute",
+            "health_issue",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Benefic/malefic Antardasha lord classification (saumya/shubha vs papa/krura) follows the classical natural benefic/malefic division."
+      ]
+    }
+  ]
+}

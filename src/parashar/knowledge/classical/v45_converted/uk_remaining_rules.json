@@ -1,0 +1,2007 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-UK-REM-B01",
+  "book_code": "UTTARA_KALAMRITA",
+  "chapter": "Kanda I, Chapters 1,2,3,5,8",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "UK-K1C1-08-MANDI-HARM",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mandi and Gulika cause harm in the house they occupy",
+      "title_hi": "मान्दि और गुलिक जिस भाव में स्थित होते हैं वहाँ हानिप्रद होते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "MD.house_occupied",
+            "value": "ANY_HOUSE"
+          },
+          {
+            "op": "EQ",
+            "fact": "GK.house_occupied",
+            "value": "ANY_HOUSE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-08-O01",
+          "polarity": "CAUTION",
+          "en": "Per Sage Mandavya, both Mandi and Gulika are strongly malefic and cause harm or loss to the significations of the house they occupy.",
+          "hi": "माण्डव्य मुनि के अनुसार मान्दि और गुलिक दोनों अति क्रूर होते हैं तथा जिस भाव में बैठते हैं उसी भाव के फलों में हानि देते हैं।",
+          "domains": [
+            "health",
+            "longevity",
+            "general"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "This is a general house-level malefic principle; specific house outcome depends on the bhava occupied by Mandi/Gulika."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-09-EAST",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth occurs in the eastern room when stronger of Lagna or Navamsha is Aries, Cancer, Libra, Scorpio, or Aquarius",
+      "title_hi": "बलवान लग्न या नवांश के मेष, कर्क, तुला, वृश्चिक या कुम्भ होने पर पूर्व दिशा के गृह में जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "lagna_stronger.sign",
+            "value": [
+              "ARIES",
+              "CANCER",
+              "LIBRA",
+              "SCORPIO",
+              "AQUARIUS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-09-O01",
+          "polarity": "NEUTRAL",
+          "en": "Delivery takes place in the eastern portion or room of the house, judged from the stronger of the Lagna sign and its Navamsha.",
+          "hi": "लग्न व लग्न नवांश में जो अधिक बलवान हो, उसके मेष, कर्क, तुला, वृश्चिक या कुम्भ होने पर पूर्व दिशा वाले कक्ष में जन्म होता है।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'लग्ननवांशयोर्बलवशात्' requires comparing strength of Rashi Lagna vs Navamsha Lagna."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-09-SOUTH",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth occurs in the southern room when stronger of Lagna or Navamsha is Leo or Capricorn",
+      "title_hi": "बलवान लग्न या नवांश के सिंह या मकर होने पर दक्षिण दिशा के गृह में जन्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna_stronger.sign",
+            "value": [
+              "LEO",
+              "CAPRICORN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-09-O02",
+          "polarity": "NEUTRAL",
+          "en": "Delivery takes place in the southern portion or room of the house.",
+          "hi": "बलवान लग्न या नवांश के सिंह या मकर होने पर दक्षिण दिशा वाले कक्ष में जन्म होता है।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'लग्ननवांशयोर्बलवशात्' requires comparing strength of Rashi Lagna vs Navamsha Lagna."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-09-WEST",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth occurs in the western room when stronger of Lagna or Navamsha is Taurus",
+      "title_hi": "बलवान लग्न या नवांश के वृष होने पर पश्चिम दिशा के गृह में जन्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna_stronger.sign",
+            "value": "TAURUS"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-09-O03",
+          "polarity": "NEUTRAL",
+          "en": "Delivery takes place in the western portion or room of the house.",
+          "hi": "बलवान लग्न या नवांश के वृष होने पर पश्चिम दिशा वाले कक्ष में जन्म होता है।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'लग्ननवांशयोर्बलवशात्' requires comparing strength of Rashi Lagna vs Navamsha Lagna."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-09-NORTH",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth occurs in the northern room when stronger of Lagna or Navamsha is Gemini, Virgo, Sagittarius, or Pisces",
+      "title_hi": "बलवान लग्न या नवांश के मिथुन, कन्या, धनु या मीन होने पर उत्तर दिशा के गृह में जन्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna_stronger.sign",
+            "value": [
+              "GEMINI",
+              "VIRGO",
+              "SAGITTARIUS",
+              "PISCES"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-09-O04",
+          "polarity": "NEUTRAL",
+          "en": "Delivery takes place in the northern portion or room of the house.",
+          "hi": "बलवान लग्न या नवांश के मिथुन, कन्या, धनु या मीन होने पर उत्तर दिशा वाले कक्ष में जन्म होता है।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'लग्ननवांशयोर्बलवशात्' requires comparing strength of Rashi Lagna vs Navamsha Lagna."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-10-MOV",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Movable Lagna unaspected by Moon indicates birth in another village or place",
+      "title_hi": "चर लग्न को चन्द्रमा न देख रहा हो तो परग्राम में जन्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspects_lagna",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "condition": {
+            "op": "IN",
+            "fact": "SU.house",
+            "value": [
+              8,
+              9
+            ]
+          },
+          "effect": "ALTERS_BIRTHPLACE_RESULT"
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-10-O01",
+          "polarity": "NEUTRAL",
+          "en": "When the Moon does not aspect a movable Lagna, birth occurs outside the native village (in another town/place).",
+          "hi": "चर लग्न पर चन्द्र दृष्टि न हो तो बालक का जन्म दूसरे ग्राम/स्थान में होता है।",
+          "domains": [
+            "birth_circumstances",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse states 'अर्के भाग्यगतेऽथवाऽष्टमगते त्वेतद्भवेदन्यथा' — Sun in 8th or 9th reverses/modifies the indication."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-10-FIX",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Fixed Lagna unaspected by Moon indicates birth in one's own village",
+      "title_hi": "स्थिर लग्न को चन्द्रमा न देख रहा हो तो स्वग्राम में जन्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.modality",
+            "value": "FIXED"
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspects_lagna",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "condition": {
+            "op": "IN",
+            "fact": "SU.house",
+            "value": [
+              8,
+              9
+            ]
+          },
+          "effect": "ALTERS_BIRTHPLACE_RESULT"
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-10-O02",
+          "polarity": "NEUTRAL",
+          "en": "When the Moon does not aspect a fixed Lagna, birth occurs in the family's own village/home.",
+          "hi": "स्थिर लग्न पर चन्द्र दृष्टि न हो तो बालक का जन्म अपने ही ग्राम में होता है।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse states Sun in 8th or 9th modifies/reverses this birthplace rule."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-10-DUAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dual Lagna unaspected by Moon indicates birth while the father is travelling/on the road",
+      "title_hi": "द्विस्वभाव लग्न को चन्द्रमा न देख रहा हो तो मार्ग में जन्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.modality",
+            "value": "DUAL"
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspects_lagna",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "condition": {
+            "op": "IN",
+            "fact": "SU.house",
+            "value": [
+              8,
+              9
+            ]
+          },
+          "effect": "ALTERS_BIRTHPLACE_RESULT"
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-10-O03",
+          "polarity": "NEUTRAL",
+          "en": "When the Moon does not aspect a dual Lagna, birth happens on a journey/roadway, or while the father is away.",
+          "hi": "द्विस्वभाव लग्न पर चन्द्र दृष्टि न हो तो जन्म मार्ग में अथवा पिता की यात्रा स्थिति में होता है।",
+          "domains": [
+            "birth_circumstances",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'मार्गे पितुः स्यात् स्थितिः' can mean birth during transit or father away on a journey."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-10-LABOR",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct malefics indicates difficult/strenuous labor for the mother",
+      "title_hi": "पापग्रहों से युक्त चन्द्रमा होने पर माता को प्रसव में कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-10-O04",
+          "polarity": "CAUTION",
+          "en": "When the Moon is conjunct malefic planets, the mother experiences great exertion or difficulty during childbirth.",
+          "hi": "चन्द्रमा यदि क्रूर/पापग्रहों से युक्त हो तो माता को प्रसव के समय विशेष श्रम व कष्ट होता है।",
+          "domains": [
+            "health",
+            "family",
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C1-11-INSIDE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "CONTEXTUALLY_SUPPORTED",
+      "confidence": "HIGH",
+      "title_en": "Planets between Lagna and Moon indicate presence inside the delivery room",
+      "title_hi": "लग्न और चन्द्रमा के मध्य स्थित ग्रह प्रसूतिगृह के भीतर की स्थिति दर्शाते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planet.between_lagna_and_moon",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-11-O01",
+          "polarity": "NEUTRAL",
+          "en": "Planets located in the arc between Lagna and the Moon represent persons/objects situated inside the delivery chamber.",
+          "hi": "लग्न और चन्द्रमा के मध्य स्थित ग्रह प्रसूतिगृह के भीतर उपस्थित व्यक्तियों/वस्तुओं का संकेत देते हैं।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "The second half of verse 11 adds oil/wick/lamp metaphors (Moon/Lagna/Sun) and door direction from the strongest planet in Kendra."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C1-11-OUTSIDE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "CONTEXTUALLY_SUPPORTED",
+      "confidence": "HIGH",
+      "title_en": "Planets outside the arc from Lagna to Moon indicate presence outside the delivery room",
+      "title_hi": "लग्न और चन्द्रमा के मध्य से बाहर स्थित ग्रह प्रसूतिगृह के बाहर की स्थिति दर्शाते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planet.between_lagna_and_moon",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C1-11-O02",
+          "polarity": "NEUTRAL",
+          "en": "Planets lying outside the arc from Lagna to the Moon signify persons/elements positioned outside the delivery room.",
+          "hi": "लग्न व चन्द्रमा के मध्य से बाहर स्थित ग्रह प्रसूतिगृह के बाहर की उपस्थिति दर्शाते हैं।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Directional order (direct vs reverse arc) should be confirmed by SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C2-22-FULL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch02_strength_scan_verified.jsonl:23",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "A benefic planet with full strength confers a highly auspicious ascending Dasha granting all desires",
+      "title_hi": "सुपूर्ण वीर्य से युक्त शुभ ग्रह की दशा आरोहिणी व समस्त अभीष्ट देने वाली होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord.nature",
+            "value": "BENEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord.shadbala_tier",
+            "value": "FULL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C2-22-O01",
+          "polarity": "SUPPORT",
+          "en": "When a benefic planet possesses full strength (exceeding the medium Shadbala threshold), its Dasha is strongly ascending (arohini), highly auspicious, and fulfills all desired objectives.",
+          "hi": "जब शुभ ग्रह पूर्ण बल (दश रूप से अधिक षड्बल) से युक्त होता है, तब उसकी दशा अत्यन्त शुभ, आरोहिणी (उन्नतिशील) तथा समस्त अभीष्ट अर्थों को देने वाली होती है।",
+          "domains": [
+            "career",
+            "finance",
+            "status",
+            "general"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Threshold 'अक्षाल्पकं/दशमितात' in verse 21 defines the Shadbala tiers; confirm exact rupa vs virupa scaling in SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C2-22.5-MED",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch02_strength_scan_verified.jsonl:24",
+      "verse_start": "22.5",
+      "verse_end": "22.5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "A planet of medium strength confers a moderately ascending, comfortable Dasha",
+      "title_hi": "मध्यम वीर्य वाले ग्रह की दशा आरोहिणी व सुखद होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord.shadbala_tier",
+            "value": "MEDIUM"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C2-22.5-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet possessing medium strength produces an ascending Dasha yielding comfort and steady well-being.",
+          "hi": "मध्यम बल वाले ग्रह की दशा आरोहिणी (प्रगतिशील) होकर सुख-सुविधा प्रदान करती है।",
+          "domains": [
+            "general",
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact numeric boundary between low, medium, and full strength depends on verse 21."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C2-22.5-WEAK",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch02_strength_scan_verified.jsonl:24",
+      "verse_start": "22.5",
+      "verse_end": "22.5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "A planet deficient in strength gives a descending, distress-causing Dasha",
+      "title_hi": "हीन बल वाले ग्रह की दशा अवरोहिणी व व्यसन/कष्ट देने वाली होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord.shadbala_tier",
+            "value": "LOW"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C2-22.5-O02",
+          "polarity": "CAUTION",
+          "en": "A planet lacking strength yields a descending (avarohini) Dasha prone to setbacks, trouble, and distress.",
+          "hi": "बलहीन ग्रह की दशा अवरोहिणी (अवनतिशील) तथा व्यसन, बाधा और कष्ट देने वाली होती है।",
+          "domains": [
+            "general",
+            "career",
+            "finance",
+            "health"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse says 'वीर्येन खेटस्य वा' indicating general strength assessment may modify the outcome."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-03-LAGNA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna conjunct or aspected by benefics, its own lord, or an exalted planet grants longevity matching the lord's years",
+      "title_hi": "लग्न के शुभग्रह, स्वस्वामी या उच्चस्थ ग्रह से युत-दृष्ट होने पर स्वामी के समान आयु (मतान्तर)",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.conjunct_or_aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.conjunct_or_aspected_by_own_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.exalted",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-03-O01",
+          "polarity": "SUPPORT",
+          "en": "Some classical authorities hold that when Lagna is conjunct or aspected by benefics, its own lord, or an exalted planet, longevity corresponds to the years contributed by the Lagna lord.",
+          "hi": "कुछ आचार्यों के मत में लग्न यदि शुभग्रहों, अपने स्वामी या उच्च ग्रह से युत/दृष्ट हो तो जातक की आयु लग्न स्वामी की संमित वर्षों के अनुरूप होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text explicitly attributes this to 'एके बुधाः' (some scholars), and 'स्वामिसम्मितसमाः' requires mapping the Lagna lord's longevity contribution convention."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-04-MOKSHA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Four rupas of punya strength from drekkana lords indicates liberation (moksha)",
+      "title_hi": "द्रेक्काणेशों के पुण्य बल के चार रूप होने पर मुक्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "longevity.drekkana_punya_ge_4_rupas",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-04-O01",
+          "polarity": "SUPPORT",
+          "en": "When the net merit (punya) derived from the varga strength of the three drekkana lords reaches four rupas, liberation (moksha) is indicated; otherwise not.",
+          "hi": "तीन द्रेक्काणेशों के वर्गबल से प्राप्त पुण्य यदि चार रूप हो तो मुक्ति (मोक्ष) का योग होता है, अन्यथा नहीं।",
+          "domains": [
+            "spirituality",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact subtraction formula 'तद्वेदच्युतमत्र पापमिति' requires SME verification of drekkana strength scaling."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-06-FULL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Natural benefics Jupiter, Venus, and Mercury in Kendra or Trikona confer full longevity",
+      "title_hi": "केन्द्र या त्रिकोण में गुरु, शुक्र और बुध स्थित होने पर पूर्ण आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "benefics_ju_ve_me.houses",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-06-O01",
+          "polarity": "SUPPORT",
+          "en": "When Mercury, Jupiter, and Venus are placed in Kendra (1, 4, 7, 10) or Trikona (5, 9) houses, full longevity (Purnayu) is conferred.",
+          "hi": "बुध, गुरु और शुक्र यदि केन्द्र (1, 4, 7, 10) या त्रिकोण (5, 9) भावों में स्थित हों तो जातक को पूर्ण आयु प्राप्त होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Whether ALL three must be in Kendra/Trikona or a majority suffices should be confirmed during SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-06-MED",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Natural benefics Jupiter, Venus, and Mercury in houses 2, 3, or 11 confer medium longevity",
+      "title_hi": "धन (2), सहज (3) या लाभ (11) भाव में गुरु, शुक्र और बुध होने पर मध्यायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "benefics_ju_ve_me.houses",
+            "value": [
+              2,
+              3,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-06-O02",
+          "polarity": "NEUTRAL",
+          "en": "When Mercury, Jupiter, and Venus occupy the 2nd, 3rd, or 11th houses, they bestow medium longevity (Madhyayu).",
+          "hi": "बुध, गुरु और शुक्र यदि धन (2), सहज (3) या लाभ (11) भाव में स्थित हों तो मध्यायु प्राप्त होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Confirm whether all three benefics or their predominant placement governs the tier."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-06-SHORT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Natural benefics Jupiter, Venus, and Mercury in Dusthanas (6, 8, 12) indicate short longevity",
+      "title_hi": "षष्ठ, अष्टम या व्यय भाव में गुरु, शुक्र और बुध स्थित होने पर अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "benefics_ju_ve_me.houses",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-06-O03",
+          "polarity": "CAUTION",
+          "en": "When Mercury, Jupiter, and Venus are placed in the 6th, 8th, or 12th houses, short longevity (Alpayu) is indicated.",
+          "hi": "बुध, गुरु और शुक्र यदि छठे, आठवें या बारहवें भाव में स्थित हों तो अल्पायु का संकेत होता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Confirm classical exception handling when benefics are in own/exalted sign or aspected by strong Lagna lord."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-06-MAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics placed in Kendra, Trikona, 8th, or 12th houses are unfavorable for longevity and welfare",
+      "title_hi": "केन्द्र, त्रिकोण, अष्टम या व्यय भाव में पापग्रह सदैव अशुभप्रद होते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "malefics.houses",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              8,
+              9,
+              10,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-06-O04",
+          "polarity": "CAUTION",
+          "en": "Malefic planets occupying Kendra, Trikona, 8th, or 12th houses are consistently declared unfavorable for the native's well-being and longevity.",
+          "hi": "अन्य पापग्रह केन्द्र, त्रिकोण, अष्टम या व्यय भाव में स्थित होकर जातक के लिए शुभफलदायक नहीं होते।",
+          "domains": [
+            "longevity",
+            "health",
+            "general"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Does not specify which single malefic overrides; read in conjunction with benefic aspects in verse 7."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-07-SHORT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Unaspected Lagna lord, its dispositor, and Lagna without benefic aspect indicate short life and hardship",
+      "title_hi": "लग्नेश, उसके राशिपति और लग्न पर शुभग्रह दृष्टि न होने पर अल्पायु व सुखहीनता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.aspected_by_kendra_trikona_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord_dispositor.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-07-O01",
+          "polarity": "CAUTION",
+          "en": "When the Lagna lord is unaspected by benefics in Kendra/Trikona, and neither the Lagna nor the dispositor of the Lagna lord receives benefic aspect, the native suffers short longevity and deprivation of children, spouse, and intellect.",
+          "hi": "यदि लग्नेश को केन्द्र-त्रिकोण स्थित शुभग्रह न देखें और लग्नेश के राशिपति व लग्न को भी शुभग्रह न देखें, तो जातक अल्पायु तथा संतान, जीवनसाथी व बुद्धि सुख से वंचित होता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "children",
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C3-07-LONG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic aspects protecting Lagna, Lagna lord, and its dispositor confer long life, fortune, wealth, and fame",
+      "title_hi": "लग्न, लग्नेश और उसके राशिपति पर शुभग्रह दृष्टि होने पर दीर्घायु, भाग्य, धन व कीर्ति",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.aspected_by_kendra_trikona_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord_dispositor.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-07-O02",
+          "polarity": "SUPPORT",
+          "en": "Conversely ('अन्यथा'), when benefics aspect the Lagna, Lagna lord, or its dispositor, the native enjoys long life, abundant fortune, wealth, sharp intellect, and lasting fame.",
+          "hi": "इसके विपरीत (शुभग्रहों की दृष्टि होने पर) जातक दीर्घायु, अत्यन्त भाग्यवान, धनवान, बुद्धिमान और सदा कीर्तिमान होता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'अन्यथा' is the exact complement of the triple-negative condition; confirm whether all three or any one suffices for full strength."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C3-08-SHORT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th-lord aspect on Lagna/Moon, or Saturn/Mars aspect on 1st/Moon/8th lord without benefic protection, drastically shortens life",
+      "title_hi": "अष्टमेश की लग्न/चन्द्र पर दृष्टि या शनि/मंगल की लग्नेश/चन्द्रेश/अष्टमेश पर दृष्टि (शुभदृष्टि रहित) होने पर अत्यन्त अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "L8.aspects_lagna",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "L8.aspects_moon",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.aspects_L1_MO_or_L8",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspects_L1_MO_or_L8",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C3-08-O01",
+          "polarity": "CAUTION",
+          "en": "Even if the chart otherwise promises Markandeya-like longevity, if the Lagna or Moon Lagna is aspected by the 8th lord—or if the lords of Lagna, Moon sign, or 8th are aspected by Saturn or Mars—and the Lagna lord lacks benefic aspect, the native becomes severely short-lived.",
+          "hi": "यदि लग्न या चन्द्रलग्न को अष्टमेश देखे, अथवा लग्न/चन्द्र/अष्टम के स्वामी को शनि या मंगल देखें और लग्नेशादि पर शुभग्रह दृष्टि न हो, तो मार्कण्डेय समान आयु योग वाला जातक भी अत्यन्त अल्पायु हो जाता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'लग्नेशादि' may require verifying benefic aspects on Moon lord and 8th lord as well as Lagna lord."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-03-REMEDY",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Remedial three-day ritual for delayed menarche past age 16 restores fertility, progeny, and ritual eligibility",
+      "title_hi": "षोडश वर्ष तक रजोधर्म न होने पर तीन दिवसीय मांगलिक उपाय से शीघ्र संतान-सौभाग्य व धार्मिक पात्रता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "remedy.delayed_menarche_age_16_plus",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "remedy.three_day_rite_performed",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-03-O01",
+          "polarity": "SUPPORT",
+          "en": "If a young woman has not attained menarche by age sixteen, performing the prescribed three-day auspicious ceremony (white attire, adornments, saffron-water anointing) followed by union on the fourth day under a pure lagna yields fertility, progeny, and eligibility for sacred dharmic rites.",
+          "hi": "यदि १६ वर्ष की आयु तक रजोधर्म न हुआ हो तो शुभ दिन में तीन दिवस का निर्दिष्ट मांगलिक अनुष्ठान कर चौथे दिन शुद्ध लग्न में समागम करने से स्त्री शीघ्र पुष्पिणी, पुत्रवती तथा देव-पितृ कर्म की अधिकारिणी होती है।",
+          "domains": [
+            "remedy",
+            "health",
+            "children",
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Cultural/ritual remedial verse from classical Muhurta section; recorded strictly as a traditional remedy-effect rule."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-05-ARISHTA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth in Ashlesha or Magha causes arishta to wealth, sibling, mother, father, or child depending on pada",
+      "title_hi": "आश्लेषा या मघा नक्षत्र में जन्म होने पर पादानुसार धन, बंधु, माता, पिता या शिशु को अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.birth_nakshatra",
+            "value": [
+              "ASHLESHA",
+              "MAGHA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-05-O01",
+          "polarity": "CAUTION",
+          "en": "Birth in Ashlesha (Sarpa) or Magha (Pitri) nakshatra brings affliction (arishta) to wealth, siblings, mother, father, or the child according to the birth pada (1st–4th, with order applied singly or combined).",
+          "hi": "आश्लेषा या मघा नक्षत्र में जन्म होने पर क्रमशः पाद भेद (प्रथम, द्वितीय, तृतीय, चतुर्थ) से धन, भाई-बहन, माता, पिता अथवा शिशु के लिए अरिष्ट योग बनता है।",
+          "domains": [
+            "family",
+            "finance",
+            "health",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'व्यस्तं समस्तं भवेत्' reflects differing traditional assignments across the four padas of Ashlesha and Magha."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-05-REMEDY",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Worship of Rudra, Kala, Antaka, and Mrityu pacifies Ashlesha/Magha birth arishta",
+      "title_hi": "आश्लेषा/मघा जनन अरिष्ट शान्ति हेतु रुद्र, काल, अन्तक व मृत्यु की विधिवत पूजा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.birth_nakshatra",
+            "value": [
+              "ASHLESHA",
+              "MAGHA"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "remedy.rudra_kala_antaka_mrityu_puja",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-05-O02",
+          "polarity": "SUPPORT",
+          "en": "Formal ritual worship of Rudra, Kala, Antaka, and Mrityu is prescribed to mitigate the arishta associated with Ashlesha/Magha birth.",
+          "hi": "आश्लेषा/मघा जन्म के अरिष्ट निवारण हेतु रुद्र, काल, अन्तक और मृत्यु का विधिपूर्वक पूजन निर्दिष्ट है।",
+          "domains": [
+            "remedy",
+            "spirituality",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C8-06-RISK",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth in Gandanta junction nakshatras (Jyeshtha-Mula, Revati-Ashwini, Ashlesha-Magha) poses acute early risk to the child",
+      "title_hi": "गण्डान्त (ज्येष्ठा-मूल, रेवती-अश्विनी आदि) में जन्म होने पर शिशु के लिए तत्काल प्राणसंकट की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.birth_in_gandanta",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-06-O01",
+          "polarity": "CAUTION",
+          "en": "Birth during the final or initial ghati of the three Gandanta junctions (Ashlesha-Magha, Jyeshtha-Mula, Revati-Ashwini) indicates severe early danger/arishta to the newborn.",
+          "hi": "तीनों गण्डान्त संधियों (आश्लेषा-मघा, ज्येष्ठा-मूल, रेवती-अश्विनी) की अन्तिम/प्रथम घटी में जन्म होने पर शिशु के लिए तीव्र अरिष्ट की आशंका होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'अन्तिमादिमघटी गण्डान्तरालाभिधा' specifies the critical junction duration as 1 ghati at each side."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-06-KING",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "If a child born in Gandanta survives the early risk, they become an unequalled sovereign/leader",
+      "title_hi": "गण्डान्त में जन्मे शिशु के जीवित बच जाने पर वह अद्वितीय पराक्रमी व उच्च शासक बनता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.birth_in_gandanta",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "native.survived_balarishta",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-06-O02",
+          "polarity": "SUPPORT",
+          "en": "If the child born in Gandanta overcomes the initial danger ('नो चेत्'), they rise to become an exceptionally courageous ruler or sovereign of unmatched stature.",
+          "hi": "यदि गण्डान्त में जन्मा शिशु प्रारंभिक अरिष्ट को पार कर जाता है, तो वह अद्वितीय पराक्रम वाला महान शासक या उच्च पदस्थ बनता है।",
+          "domains": [
+            "status",
+            "career",
+            "leadership"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'नो चेत्' explicitly conditions the royal outcome on surviving the early danger."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-07-RISK",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Menarche occurring in Gandanta warns of severe marital, financial, and family hardship",
+      "title_hi": "गण्डान्त में रजोधर्म होने पर वैधव्य, धन-सुख हानि और कुल कष्ट की चेतावनी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "menarche.in_gandanta",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-07-O01",
+          "polarity": "CAUTION",
+          "en": "First menstruation occurring during Gandanta warns of severe hardship including widowhood risk, loss of wealth/comforts, and strain on both paternal and marital families.",
+          "hi": "गण्डान्त में रजोधर्म होने पर वैधव्य की आशंका, संतान-धन-सुख में कमी और पारिवारिक कष्ट का संकेत है।",
+          "domains": [
+            "marriage",
+            "family",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Directly paired with the remedial pacification rule in the second half of the same verse."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-07-REMEDY",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Japa, homa, graha-yajna, and deity/brahmin worship fully pacify Gandanta menarche dosha",
+      "title_hi": "गण्डान्त रजोधर्म दोष की जप, होम, ग्रहयज्ञ और देव-ब्राह्मण पूजन से शान्ति व सौभाग्य प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "menarche.in_gandanta",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "remedy.japa_homa_grahamakha_performed",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-07-O02",
+          "polarity": "SUPPORT",
+          "en": "Performing prescribed japa, homa, planetary sacrifice (graha-makha), and worship of deities and brahmins swiftly pacifies the dosha and restores happiness, marital fortune (saubhagya), and progeny.",
+          "hi": "शास्त्रोक्त जप, होम, ग्रहयज्ञ एवं देव-ब्राह्मण पूजन से यह दोष शीघ्र शांत होकर समस्त सुख, सौभाग्य व संतान प्राप्ति कराता है।",
+          "domains": [
+            "remedy",
+            "marriage",
+            "children",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C8-08-TYAJYA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Menarche or birth during the four Tyajya ghatis causes affliction to father, mother, wealth, or self",
+      "title_hi": "त्याज्य की चार घटियों में रजोधर्म या जन्म होने पर क्रमशः पिता, माता, धन अथवा स्वयं को कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "event.in_tyajya_ghatis",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-08-O01",
+          "polarity": "CAUTION",
+          "en": "Occurring in the four inauspicious Tyajya ghatis warns of harm respectively to father, mother, wealth, or self; worship of Rudra, Antaka, Agnihotra, and Mrityu is prescribed for pacification.",
+          "hi": "त्याज्य की चार घटियों में रजोधर्म/जन्म होने पर क्रमशः पिता, माता, धन और आत्महानि की आशंका होती है; शान्ति हेतु रुद्र, अन्तक, अग्निहोत्र और मृत्यु की पूजा निर्दिष्ट है।",
+          "domains": [
+            "family",
+            "finance",
+            "health",
+            "remedy"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Each of the four consecutive Tyajya ghatis corresponds sequentially to father, mother, wealth, and self."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-08-SOLAR-ECL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth or event during a solar eclipse warns of harm/loss to the father",
+      "title_hi": "सूर्यग्रहण काल में जन्म/घटना होने पर पिता के लिए अरिष्ट की चेतावनी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "event.during_solar_eclipse",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-08-O02",
+          "polarity": "CAUTION",
+          "en": "Occurrence during a solar eclipse warns of severe affliction or loss concerning the father.",
+          "hi": "सूर्यग्रहण में जन्म होने पर पिता के लिए विशेष अरिष्ट व कष्ट की आशंका होती है।",
+          "domains": [
+            "family",
+            "health",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse places this directly after Tyajya remedies; Rudra/Mrityu shanti is traditionally applied."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-08-LUNAR-ECL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth or event during a lunar eclipse warns of harm/loss to the mother",
+      "title_hi": "चन्द्रग्रहण काल में जन्म/घटना होने पर माता के लिए अरिष्ट की चेतावनी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "event.during_lunar_eclipse",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-08-O03",
+          "polarity": "CAUTION",
+          "en": "Occurrence during a lunar eclipse warns of severe affliction or loss concerning the mother.",
+          "hi": "चन्द्रग्रहण में जन्म होने पर माता के लिए विशेष अरिष्ट व कष्ट की आशंका होती है।",
+          "domains": [
+            "family",
+            "health",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse places this directly after Tyajya remedies; Rudra/Mrityu shanti is traditionally applied."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-39-RIGHT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Nara-chakra placement on the right hand when entering a city brings great profit and prosperity",
+      "title_hi": "नगर प्रवेश के समय नरचक्र में दक्षिण हस्त (दाएँ हाथ) में नक्षत्र होने पर बहुलाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "nara_chakra.body_part",
+            "value": "RIGHT_HAND"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-39-O01",
+          "polarity": "SUPPORT",
+          "en": "In the Nara-chakra used for settling or entering a town/region, placement on the right hand yields abundant gains; choosing auspicious positions grants children, wealth, longevity, and prosperity.",
+          "hi": "किसी नगर या देश में निवास/प्रवेश करते समय नरचक्र के दाएँ हाथ पर पड़ने से अत्यधिक लाभ तथा शुभ स्थानों पर प्रवेश से संतान, धन, आयु और श्री की प्राप्ति होती है।",
+          "domains": [
+            "travel",
+            "finance",
+            "family",
+            "longevity"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Requires the Nara-chakra nakshatra counting procedure defined in verse 38."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-39-LEFT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Nara-chakra placement on the left hand when entering a city brings poverty and loss",
+      "title_hi": "नगर प्रवेश के समय नरचक्र में वाम हस्त (बाएँ हाथ) में नक्षत्र होने पर दारिद्र्य व हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "nara_chakra.body_part",
+            "value": "LEFT_HAND"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-39-O02",
+          "polarity": "CAUTION",
+          "en": "In the Nara-chakra for entering or residing in a town/region, placement on the left hand causes poverty and financial loss.",
+          "hi": "किसी नगर या देश में प्रवेश/निवास हेतु नरचक्र के बाएँ हाथ पर पड़ने से दारिद्र्य एवं आर्थिक हानि होती है।",
+          "domains": [
+            "travel",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Requires the Nara-chakra nakshatra counting procedure defined in verse 38."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-46-PRESENT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:46",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure (nidhi) query, query Moon aspected by planets indicates buried metals/treasure",
+      "title_hi": "निधि प्रश्न में तत्काल चन्द्रमा के ग्रहों से दृष्ट होने पर भूमिगत धन/धातु की उपस्थिति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.aspected_by_any_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-46-O01",
+          "polarity": "SUPPORT",
+          "en": "If the immediate (tatkala) query Moon is aspected by planets (Sun through Saturn/nodes), buried treasure/metal is present; multiple aspecting planets signify multiple items/metals.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा पर ग्रहों की दृष्टि होने से वहाँ धन/धातु उपस्थित है; अनेक ग्रहों की दृष्टि होने पर अनेक वस्तुओं की प्राप्ति का संकेत है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Uses tatkala (immediate/query) Moon computed per verses 44–45."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-46-ABSENT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:46",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure (nidhi) query, query Moon unaspected by any planet means no treasure is present",
+      "title_hi": "निधि प्रश्न में तत्काल चन्द्रमा पर किसी भी ग्रह की दृष्टि न होने पर निधि का अभाव",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.aspected_by_any_planet",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-46-O02",
+          "polarity": "CAUTION",
+          "en": "If the immediate query Moon receives no aspect from any planet, declare unequivocally that no buried treasure exists at the site.",
+          "hi": "यदि तत्काल चन्द्रमा को एक भी ग्रह न देख रहा हो तो उस स्थान पर कोई निधि/खजाना नहीं है ऐसा कहना चाहिए।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C8-47-ALL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon aspected by all planets indicates a grand, auspicious vessel",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के सभी ग्रहों से दृष्ट होने पर श्रीकर महाभाण्ड की प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.aspected_by_all_planets",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-O01",
+          "polarity": "SUPPORT",
+          "en": "When the query Moon is aspected by all planets, the native finds a very large, auspicious vessel bringing prosperity.",
+          "hi": "तत्काल चन्द्रमा के समस्त ग्रहों से दृष्ट होने पर कल्याणकारी एवं अत्यन्त बड़ा धनभाण्ड (पात्र) प्राप्त होता है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C8-47-SU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon in Sun's sign indicates gold vessel/material",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के SUN राशि में होने पर स्वर्णमयी (सोने की) निधि/पात्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.sign_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-OSU",
+          "polarity": "NEUTRAL",
+          "en": "When the immediate query Moon occupies a sign owned by Sun, the buried vessel or treasure material is gold.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा के SU की राशि में स्थित होने पर प्राप्त पात्र/वस्तु स्वर्णमयी (सोने की) होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्थूलेन्दुराशौ' denotes Cancer (Moon's sign) for silver."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-47-MO",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon in Moon's sign indicates silver vessel/material",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के MOON राशि में होने पर रजतमयी (चाँदी की) निधि/पात्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.sign_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-OMO",
+          "polarity": "NEUTRAL",
+          "en": "When the immediate query Moon occupies a sign owned by Moon, the buried vessel or treasure material is silver.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा के MO की राशि में स्थित होने पर प्राप्त पात्र/वस्तु रजतमयी (चाँदी की) होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्थूलेन्दुराशौ' denotes Cancer (Moon's sign) for silver."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-47-MA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon in Mars's sign indicates copper vessel/material",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के MARS राशि में होने पर ताम्रमयी (ताँबे की) निधि/पात्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.sign_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-OMA",
+          "polarity": "NEUTRAL",
+          "en": "When the immediate query Moon occupies a sign owned by Mars, the buried vessel or treasure material is copper.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा के MA की राशि में स्थित होने पर प्राप्त पात्र/वस्तु ताम्रमयी (ताँबे की) होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्थूलेन्दुराशौ' denotes Cancer (Moon's sign) for silver."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-47-ME",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon in Mercury's sign indicates gem-laden/jewelled vessel/material",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के MERCURY राशि में होने पर रत्नजटित निधि/पात्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.sign_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-OME",
+          "polarity": "NEUTRAL",
+          "en": "When the immediate query Moon occupies a sign owned by Mercury, the buried vessel or treasure material is gem-laden/jewelled.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा के ME की राशि में स्थित होने पर प्राप्त पात्र/वस्तु रत्नजटित होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्थूलेन्दुराशौ' denotes Cancer (Moon's sign) for silver."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-47-JU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon in Jupiter's sign indicates stone vessel/material",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के JUPITER राशि में होने पर पाषाणमयी (पत्थर की) निधि/पात्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.sign_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-OJU",
+          "polarity": "NEUTRAL",
+          "en": "When the immediate query Moon occupies a sign owned by Jupiter, the buried vessel or treasure material is stone.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा के JU की राशि में स्थित होने पर प्राप्त पात्र/वस्तु पाषाणमयी (पत्थर की) होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्थूलेन्दुराशौ' denotes Cancer (Moon's sign) for silver."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-47-VE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon in Venus's sign indicates earthen/clay vessel/material",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के VENUS राशि में होने पर मृण्मयी (मिट्टी की) निधि/पात्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.sign_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-OVE",
+          "polarity": "NEUTRAL",
+          "en": "When the immediate query Moon occupies a sign owned by Venus, the buried vessel or treasure material is earthen/clay.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा के VE की राशि में स्थित होने पर प्राप्त पात्र/वस्तु मृण्मयी (मिट्टी की) होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्थूलेन्दुराशौ' denotes Cancer (Moon's sign) for silver."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-47-SA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon in Saturn's sign indicates iron vessel/material",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के SATURN राशि में होने पर लौहमयी (लोहे की) निधि/पात्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.sign_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-47-OSA",
+          "polarity": "NEUTRAL",
+          "en": "When the immediate query Moon occupies a sign owned by Saturn, the buried vessel or treasure material is iron.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा के SA की राशि में स्थित होने पर प्राप्त पात्र/वस्तु लौहमयी (लोहे की) होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्थूलेन्दुराशौ' denotes Cancer (Moon's sign) for silver."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-48-MAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:48",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon conjunct malefics indicates the treasure will not be obtained",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के क्रूर ग्रहों से युक्त होने पर धन की प्राप्ति नहीं होती",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-48-O01",
+          "polarity": "CAUTION",
+          "en": "When the query Moon is conjunct malefic planets, the querent does not obtain the buried wealth.",
+          "hi": "निधि प्रश्न में तत्काल चन्द्रमा यदि पाप/क्रूर ग्रहों से युक्त हो तो वह धन प्राप्त नहीं होता।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C8-48-BEN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:48",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, Moon free from malefics indicates the treasure is obtainable",
+      "title_hi": "निधि प्रश्न में चन्द्रमा के क्रूर ग्रह से रहित होने पर निधि प्राप्ति का संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_MO.conjunct_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-48-O02",
+          "polarity": "SUPPORT",
+          "en": "When the query Moon is free from malefic conjunction, the buried wealth is present and obtainable (depth measured from elapsed degrees of the Moon).",
+          "hi": "तत्काल चन्द्रमा के क्रूर ग्रह से रहित होने पर निधि विद्यमान और प्राप्त होने योग्य होती है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Depth formula 'शशाङ्कभुक्तलवतः खातं कराधं भवेत्' is a measurement rule, not encoded as a boolean condition."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C8-48-EXCH",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:48",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a treasure query, mutual sign exchange between Sun and Moon indicates no treasure is present",
+      "title_hi": "निधि प्रश्न में सूर्य व चन्द्रमा का राशि परिवर्तन होने पर निधि का अभाव",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.query_type",
+            "value": "NIDHI"
+          },
+          {
+            "op": "EQ",
+            "fact": "tatkala_SU_MO.mutual_exchange",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C8-48-O03",
+          "polarity": "CAUTION",
+          "en": "If the immediate Sun and Moon are in mutual exchange (parivartana) in a treasure query, nothing is present there (if only Sun occupies Moon's sign, expect an obstruction/bone instead of treasure).",
+          "hi": "निधि प्रश्न में तत्काल सूर्य और चन्द्रमा का राशि परिवर्तन होने पर वहाँ कुछ भी निधि नहीं होती; केवल सूर्य होने पर शल्य/बाधा का संकेत है।",
+          "domains": [
+            "prasna",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'परिवर्तनेन तु तयोर्नाप्यत्र किं विद्यते' — confirm whether the Sun-Moon exchange applies to Rashi only or also Navamsha."
+      ]
+    }
+  ]
+}

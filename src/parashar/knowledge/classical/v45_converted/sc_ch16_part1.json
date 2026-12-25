@@ -1,0 +1,5681 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH16-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 16",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-16A-001-RA-DUSTHANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 6th, 8th, or 12th house brings hardship during its Mahadasha",
+      "title_hi": "छठे, आठवें या बारहवें भाव में स्थित राहु अपनी दशा में कष्ट देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "IN",
+            "fact": "RA.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-001-RA-DUSTHANA-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu placed in dusthana (6th, 8th, or 12th house) causes distress and hardship during its own Mahadasha.",
+          "hi": "छठे, आठवें अथवा बारहवें भाव में स्थित राहु अपनी महादशा में कष्ट व कठिनाइयाँ देता है।",
+          "domains": [
+            "health",
+            "finance",
+            "career"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "First half of verse defines Ketu's moolatrikona as Sagittarius (7th from Gemini/Aquarius reference); second half states this predictive rule."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-002-RA-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Rahu Mahadasha yields comfort, authority, friendships, and growing wealth and grain",
+      "title_hi": "उच्चस्थ राहु की दशा में सुख, राज्य-अधिकार, मित्रलाभ और धन-धान्य की वृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "RA.dignity",
+            "value": "EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-002-RA-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, acquisition of authority/kingdom, gain of friends, and increase in wealth and grain.",
+          "hi": "सुख, राज्य या उच्च अधिकार, मित्रों की प्राप्ति और धन-धान्य की वृद्धि होती है।",
+          "domains": [
+            "status",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Per verse 1 of this chapter, Rahu's exaltation sign is Taurus (Vrishabha)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-003-RA-DEBIL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Rahu Mahadasha warns of theft, fire, royal/authority anger, hanging, and poison danger",
+      "title_hi": "नीचस्थ राहु की दशा में चोर, अग्नि, राजकोप, बंधन/उद्बंधन तथा विष से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "RA.dignity",
+            "value": "DEBILITATED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-003-RA-DEBIL-O01",
+          "polarity": "CAUTION",
+          "en": "Fear and danger from thieves, fire, royal/state displeasure, hanging/confinement, and poison.",
+          "hi": "चोर, अग्नि, राजकीय कोप, उद्बंधन (फांसी/बंधन) और विष से भय तथा संकट की संभावना।",
+          "domains": [
+            "legal",
+            "health",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-004-RA-GEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "General Rahu Mahadasha brings authority/theft/fire trouble, foreign travel, sorrow, and exile fear",
+      "title_hi": "सामान्य राहु दशा में राज-चोर-अग्नि पीड़ा, विदेश यात्रा, दुःख और वनवास भय",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_lord",
+        "value": "RA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-004-RA-GEN-O01",
+          "polarity": "CAUTION",
+          "en": "Harassment from authorities, thieves, and fire; foreign travel, sorrow, and fear of living in wilderness/exile.",
+          "hi": "राजा/शासन, चोर और अग्नि से पीड़ा, विदेश यात्रा, दुःख और वनवास (निर्वासन) का भय।",
+          "domains": [
+            "travel",
+            "legal",
+            "health",
+            "finance"
+          ],
+          "events": [
+            "foreign_travel",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Generic baseline Rahu Mahadasha statement; modified by dignity, house placement, and aspects."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-005-RA-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in Lagna Mahadasha warns of impaired judgment, poison/fire/weapon harm, loss of kin, and defeat",
+      "title_hi": "लग्नस्थ राहु की दशा में बुद्धिहानि, विष-अग्नि-शस्त्र भय, बंधुनाश और पराजय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-005-RA-H1-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of sound judgment, fear from poison, fire, and weapons, loss/harm to relatives, sorrow, and defeat in conflict.",
+          "hi": "बुद्धि में कमी, विष, अग्नि व शस्त्र आदि से कष्ट, बंधुजनों की हानि, दुःख और संघर्ष में पराजय।",
+          "domains": [
+            "health",
+            "family",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-006-RA-H2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 2nd house Mahadasha erodes authority and wealth, causing poor food, lowly service, and mental distress",
+      "title_hi": "द्वितीयस्थ राहु की दशा में राज्य व धनहानि, कुभोजन, निम्न सेवा, मनोविकार व क्रोध",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-006-RA-H2-O01",
+          "polarity": "CAUTION",
+          "en": "Special loss of authority and wealth, poor-quality food, degrading service to authorities, mental agitation, falsehood, and anger.",
+          "hi": "राज्य व धन की विशेष हानि, कुभोजन, निम्न कोटि की राजकीय सेवा, मनोविकार, असत्य भाषण और अत्यधिक क्रोध।",
+          "domains": [
+            "finance",
+            "career",
+            "health",
+            "status"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-007-RA-H3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 3rd house Mahadasha brings family comfort, agricultural prosperity, authority, foreign travel, and royal respect",
+      "title_hi": "तृतीयस्थ राहु की दशा में संतान-धन-दांपत्य-भ्रातृ सुख, कृषि वृद्धि, आधिपत्य, विदेश यात्रा व राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 3
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-007-RA-H3-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness regarding children, wealth, spouse, and siblings; growth in agriculture, leadership, foreign travel, and honour from rulers.",
+          "hi": "पुत्र, धन, स्त्री और भाइयों का सुख, कृषि व आधिपत्य में वृद्धि, विदेश यात्रा और राजसम्मान की प्राप्ति।",
+          "domains": [
+            "family",
+            "children",
+            "finance",
+            "travel",
+            "status"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain",
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags minor OCR span 'कृषेर्बर्धनमाधिपत्यं' (read as कृषेर्वर्धनमाधिपत्यं, growth of agriculture and authority)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-008-RA-H4",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 4th house Mahadasha warns of maternal hardship, loss of land/wealth, royal anger, and domestic sorrow",
+      "title_hi": "चतुर्थस्थ राहु की दशा में मातृकष्ट, भूमि-धन नाश, राजकोप और पारिवारिक दुःख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-008-RA-H4-O01",
+          "polarity": "CAUTION",
+          "en": "Loss/affliction to mother or her property, destruction of land and wealth, anger of rulers, decline of spouse/household, and multiple sorrows.",
+          "hi": "माता अथवा उनकी संपत्ति की हानि, भूमि-धन का नाश, राजकीय कोप, दांपत्य व गृहस्थ सुख की हानि तथा अनेक दुःख।",
+          "domains": [
+            "family",
+            "property",
+            "finance",
+            "status"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-009-RA-H4-AFFL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 4th house Mahadasha also warns of theft, fire, bondage, mental unrest, and illness of spouse/children",
+      "title_hi": "चतुर्थस्थ राहु की दशा में चोर-अग्नि-बंधन पीड़ा, मनोविकार और स्त्री-संतान को रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-009-RA-H4-AFFL-O01",
+          "polarity": "CAUTION",
+          "en": "Distress from thieves, fire, and confinement, mental disturbance, illness affecting spouse and children, and disrupted domestic life.",
+          "hi": "चोर, अग्नि व बंधन से पीड़ा, मनोविकार, पत्नी व संतान को रोग तथा पारिवारिक जीवन में विघ्न।",
+          "domains": [
+            "family",
+            "health",
+            "children",
+            "marriage",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Second consecutive verse detailing 4th-house Rahu Mahadasha results."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-010-RA-H5",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 5th house Mahadasha warns of mental confusion, loss of food comfort, academic disputes, royal anger, and child distress",
+      "title_hi": "पंचमस्थ राहु की दशा में बुद्धिभ्रम, भोजन सुख हानि, विद्या विवाद, राजकोप और संतान कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-010-RA-H5-O01",
+          "polarity": "CAUTION",
+          "en": "Confusion of intellect, loss of dining comfort, disputes over learning, quarrels, sorrow, royal anger, and loss/affliction to children.",
+          "hi": "बुद्धिभ्रम, भोजन सुख का नाश, विद्या संबंधी विवाद, कलह, दुःख, राजकोप और संतान की हानि।",
+          "domains": [
+            "children",
+            "education",
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-011-RA-H6",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 6th house Mahadasha warns of theft/fire/royal fear, loss of kin, and urinary/tumour/skin/pitta diseases",
+      "title_hi": "षष्ठस्थ राहु की दशा में चोर-अग्नि-राज भय, आप्तनाश और प्रमेह-गुल्म-क्षय-पित्त-त्वग्दोष रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-011-RA-H6-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from thieves, fire, and authorities; loss of close associates; risk of diabetes/urinary disorders, abdominal tumour, wasting, bilious/skin disease, or grave illness.",
+          "hi": "चोर, अग्नि व राजा से भय, आत्मीय जनों की हानि, प्रमेह, गुल्म, क्षय, पित्त, चर्मरोग अथवा मृत्यु तुल्य कष्ट।",
+          "domains": [
+            "health",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-012-RA-H7",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 7th house Mahadasha warns of spousal crisis, foreign travel, agricultural/fortune loss, snake fear, and child/wealth loss",
+      "title_hi": "सप्तमस्थ राहु की दशा में दांपत्य नाश, विदेश यात्रा, कृषि-भाग्य हानि, सर्पभय और संतान-धन क्षति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-012-RA-H7-O01",
+          "polarity": "CAUTION",
+          "en": "Rapid harm/loss concerning spouse, foreign travel, loss of agricultural income and fortune, fear of snakes, and losses involving children and wealth.",
+          "hi": "शीघ्र ही जीवनसाथी को हानि/वियोग, विदेश यात्रा, कृषि व भाग्य की हानि, सर्प से भय और संतान व धन का नाश।",
+          "domains": [
+            "marriage",
+            "travel",
+            "finance",
+            "children"
+          ],
+          "events": [
+            "foreign_travel",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-013-RA-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 8th house Mahadasha warns of grave danger, loss of children/wealth, fear from theft/fire/rulers/kin, and exile sorrow",
+      "title_hi": "अष्टमस्थ राहु की दशा में मृत्यु तुल्य कष्ट, संतान-धन नाश, चोर-अग्नि-राज-स्वजन भय और वनवास दुःख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-013-RA-H8-O01",
+          "polarity": "CAUTION",
+          "en": "Grave life-threatening peril, loss of children and wealth, fear from thieves, fire, authorities, and one's own clan, plus sorrow of exile.",
+          "hi": "गंभीर/मृत्यु तुल्य संकट, संतान व धन की हानि, चोर, अग्नि, शासन और स्वकुल से भय तथा वनवास जैसा दुःख।",
+          "domains": [
+            "health",
+            "finance",
+            "children",
+            "family",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags unclear OCR span 'भृगोर्वा' (contextually uncertain reading before 'वनवासदुःखम्')."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-014-RA-H9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 9th house Mahadasha warns of harm to parents/elders/kin, foreign travel, sea bathing, and loss of children/wealth",
+      "title_hi": "नवमस्थ राहु की दशा में माता-पिता व गुरु-बंधु हानि, विदेश यात्रा, समुद्र स्नान और संतान-धन क्षति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 9
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-014-RA-H9-O01",
+          "polarity": "CAUTION",
+          "en": "Affliction or loss of parents, teachers/elders, and relatives; foreign travel and sea-coast pilgrimage/bathing; loss concerning children and wealth.",
+          "hi": "माता-पिता, गुरु व बंधुजनों की हानि, विदेश यात्रा, समुद्र स्नान (तीर्थ/तटीय गमन) तथा संतान व धन की क्षति।",
+          "domains": [
+            "family",
+            "travel",
+            "children",
+            "finance",
+            "spirituality"
+          ],
+          "events": [
+            "foreign_travel",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-015-RA-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 10th house Mahadasha inclines toward sacred scriptures, dharma discourses, and purification via holy rivers",
+      "title_hi": "दशमस्थ राहु की दशा में पुराण-धर्म श्रवण और गंगा आदि पवित्र नदियों के स्नान में प्रवृत्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-015-RA-H10-O01",
+          "polarity": "SUPPORT",
+          "en": "Inclination toward hearing sacred lore and dharma teachings, and bodily/spiritual purification through holy waters like the Ganga.",
+          "hi": "पुराण व धर्म श्रवण की प्रवृत्ति तथा गंगा आदि पवित्र जलों के स्नान से शुद्धि प्राप्त होती है।",
+          "domains": [
+            "spirituality",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-016-RA-SIGN-EXC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha results reverse based on whether Rahu occupies a benefic or malefic sign",
+      "title_hi": "राहु शुभ राशि में हो या पाप राशि में, तदनुसार दशाफल बदल जाता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.in_benefic_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-016-RA-SIGN-EXC-O01",
+          "polarity": "MIXED",
+          "en": "Exception modifier: Rahu's stated Mahadasha results depend on benefic vs. malefic sign occupancy; benefic sign alters the otherwise harsh effects.",
+          "hi": "अपवाद नियम: राहु का कहा गया संपूर्ण फल शुभ अथवा पाप राशि में स्थित होने के अनुसार बदल जाता है।",
+          "domains": [
+            "status",
+            "finance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse repeats the contrast 'सौम्यर्क्षगश्चेत्फलमेवमेव पापर्क्षगश्चेन्न तथाभवेद्धि' and 'सौम्यर्क्षगश्चेत्फलमन्यथा स्यात्' — likely a slight textual inversion in the second half; overall intent is benefic vs. malefic sign modification."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-017-RA-H10-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 10th house in a malefic sign conjunct a malefic brings accusation and distress to children, spouse, and via fire",
+      "title_hi": "पाप राशि में दशमस्थ व पापयुक्त राहु की दशा में अपवाद/कलंक और पुत्र-स्त्री को अग्नि व अन्य पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.in_malefic_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-017-RA-H10-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Social blame or accusation (abhisasta) and suffering affecting children, spouse, and through fire.",
+          "hi": "कलंक या अभिशप्त स्थिति तथा संतान, जीवनसाथी और अग्नि से पीड़ा।",
+          "domains": [
+            "status",
+            "family",
+            "children",
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-018-RA-H11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 11th house Mahadasha brings royal honour, wealth, marriage/partner gain, house, and landed prosperity",
+      "title_hi": "एकादशस्थ राहु की दशा में राजसम्मान, धनलाभ, दारलाभ और गृह-भूमि संपत्ति की प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-018-RA-H11-O01",
+          "polarity": "SUPPORT",
+          "en": "Honour from rulers, acquisition of wealth, marital/partnership gain, and prosperity in home and landed property.",
+          "hi": "राजकीय सम्मान, धनप्राप्ति, विवाह/दांपत्य लाभ तथा गृह-क्षेत्र आदि की संपत्ति।",
+          "domains": [
+            "finance",
+            "status",
+            "marriage",
+            "property"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion",
+            "marriage",
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-019-RA-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 12th house Mahadasha causes displacement, mental distress, separation from spouse/children, and loss of farm, cattle, and wealth",
+      "title_hi": "द्वादशस्थ राहु की दशा में देशभ्रंश, मानसिक कष्ट, स्त्री-पुत्र वियोग तथा कृषि-पशु-धन-धान्य नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-019-RA-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Expulsion or displacement from one's country, mental distress, separation from spouse and children, and loss of agriculture, cattle, wealth, and grain.",
+          "hi": "देश से विस्थापन/पलायन, मानसिक रोग/कष्ट, पत्नी व संतान से वियोग और कृषि, पशु, धन व धान्य का नाश।",
+          "domains": [
+            "travel",
+            "health",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "foreign_travel",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-020-RA-CN-TA-AR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in Cancer, Taurus, or Aries Mahadasha grants wealth, scholarly delight, royal honour, and happiness from spouse, aides, and self",
+      "title_hi": "कर्क, वृष या मेष राशिगत राहु की दशा में धनलाभ, विद्याविनोद, राजसम्मान और दांपत्य-सेवक-आत्म सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "IN",
+            "fact": "RA.sign",
+            "value": [
+              1,
+              2,
+              4
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-020-RA-CN-TA-AR-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of wealth, enjoyment of learning, royal recognition, and happiness through spouse, attendants, and personal well-being.",
+          "hi": "धनलाभ, विद्या का आनंद, राजसम्मान और पत्नी, सेवकों व स्वयं से सुख की प्राप्ति।",
+          "domains": [
+            "finance",
+            "education",
+            "status",
+            "marriage"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-021-RA-VI-PI-MID",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in Virgo or Pisces Mahadasha grants children, spouse, authority, and conveyances, then loss at the dasha's end",
+      "title_hi": "कन्या या मीन आदि राशिगत राहु की दशा में संतान-स्त्री लाभ, देशाधिपत्य व वाहन, किंतु अंत में सबका नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "IN",
+            "fact": "RA.sign",
+            "value": [
+              6,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-021-RA-VI-PI-MID-O01",
+          "polarity": "MIXED",
+          "en": "Gain of children, spouse, territorial authority, and conveyances during the period, followed by destruction/loss of these at the end of the dasha.",
+          "hi": "दशा में संतान व स्त्री लाभ, देशाधिपत्य और वाहन प्राप्ति, किंतु दशा के अंत में सब कुछ नष्ट होने की आशंका।",
+          "domains": [
+            "children",
+            "marriage",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "promotion",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags OCR span 'मीनाश्चयुतस्य' (read as मीन/कन्या + possibly another sign like मेष/धनु; coded conservatively as Virgo [6] and Pisces [12] from 'पाथोन मीनाश्च')."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-022-RA-MAL-SIGN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in a malefic sign Mahadasha warns of emaciation, clan loss, royal/fraud/enemy fear, and urinary, cough, wasting diseases",
+      "title_hi": "पाप राशिस्थ राहु की दशा में शरीर की दुर्बलता, कुलनाश, राज-वंचन-शत्रु भय तथा प्रमेह-कास-क्षय-मूत्रकृच्छ्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.in_malefic_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-022-RA-MAL-SIGN-O01",
+          "polarity": "CAUTION",
+          "en": "Bodily emaciation, harm to one's clan, fear from rulers, deception, and enemies, plus urinary disorders, cough, wasting, and dysuria.",
+          "hi": "शरीर का कृश होना, स्वकुल की हानि, राजा, धोखे व शत्रुओं से भय तथा प्रमेह, खांसी, क्षय और मूत्रकृच्छ्र रोग।",
+          "domains": [
+            "health",
+            "family",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-023-RA-BEN-ASP-CONJ",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu aspected by or conjunct a benefic yields success, royal honour, and wealth, alongside loss of relatives",
+      "title_hi": "शुभ दृष्टि या युति से युक्त राहु की दशा में कार्यसिद्धि, राजसम्मान व धन, किंतु बंधुजनों की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "BENEFIC_INFLUENCE",
+            "fact": "RA.benefic_influence",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-023-RA-BEN-ASP-CONJ-O01",
+          "polarity": "MIXED",
+          "en": "Successful undertakings, royal honour, and financial gain, accompanied by sorrow/death among relatives.",
+          "hi": "कार्यों में सफलता, राजसम्मान और धनलाभ, परंतु साथ में बंधुजनों की हानि/मरण का संकेत।",
+          "domains": [
+            "career",
+            "status",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-024-RA-MAL-ASP-CONJ",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu aspected by or conjunct a malefic causes loss of work, disrupted enterprise, bodily pain, and theft/fire/royal trouble",
+      "title_hi": "पाप दृष्टि या युति से युक्त राहु की दशा में कर्मनाश, उद्योगभंग, शारीरिक कष्ट व चोर-अग्नि-राज पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.aspected_or_conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-024-RA-MAL-ASP-CONJ-O01",
+          "polarity": "CAUTION",
+          "en": "Destruction of career/work, breakdown of enterprises, bodily suffering, and harassment from thieves, fire, and authorities.",
+          "hi": "कर्म/कार्य का नाश, उद्योग व प्रयासों में विघ्न, शारीरिक पीड़ा तथा चोर, अग्नि व शासन से कष्ट।",
+          "domains": [
+            "career",
+            "health",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-025-RA-CONJ-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu conjunct an exalted planet grants kingdom/authority, spouse, children, wealth, garments, and ornaments",
+      "title_hi": "उच्च ग्रह से युक्त राहु की दशा में राज्यलाभ, स्त्री-पुत्र सुख, धन, वस्त्र व आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.conjunct_exalted",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-025-RA-CONJ-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of authority/kingdom, prosperity with spouse and children, wealth, fine clothing, ornaments, and comforts.",
+          "hi": "राज्य या उच्च अधिकार, स्त्री-पुत्र सुख, धन-संपत्ति, वस्त्र, आभूषण और सुगंध-लेपन आदि भोग।",
+          "domains": [
+            "status",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-026-RA-CONJ-DEBIL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu conjunct a debilitated planet brings lowly livelihood, poor food, and unsatisfactory spouse and children",
+      "title_hi": "नीच ग्रह से युक्त राहु की दशा में निम्न आजीविका, कुभोजन और प्रतिकूल स्त्री-पुत्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.conjunct_debilitated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-026-RA-CONJ-DEBIL-O01",
+          "polarity": "CAUTION",
+          "en": "Livelihood through lowly or degrading means, poor food, and distress/dissatisfaction regarding spouse and children.",
+          "hi": "नीच/निम्न स्तर की आजीविका, अशुद्ध या कुत्सित भोजन तथा प्रतिकूल जीवनसाथी व संतान।",
+          "domains": [
+            "career",
+            "family",
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-027-RA-PHASES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu Mahadasha brings sorrow at the start, happiness and fame in the middle, and displacement/loss of elders or children at the end",
+      "title_hi": "राहु दशा के आरंभ में दुःख, मध्य में सुख व यश, और अंत में स्थाननाश व गुरु-पुत्र हानि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_lord",
+        "value": "RA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-027-RA-PHASES-O01",
+          "polarity": "MIXED",
+          "en": "Beginning of Rahu dasha brings sorrow; middle brings comfort and fame; end brings loss of position and affliction to elders/teachers or children.",
+          "hi": "राहु दशा के प्रारंभ में दुःख, मध्य में सुख व यश, तथा अंत में स्थान की हानि और गुरु-पुत्रादि को संकट।",
+          "domains": [
+            "status",
+            "family",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-028-KE-GEN-1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:29",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted Ketu Mahadasha warns of spouse/child loss, royal trouble, confusion, friendlessness, disease/fire/weapon/fall danger, exile, and strife",
+      "title_hi": "केतु की दशा में स्त्री-पुत्र हानि, राजभय, भ्रांति, धन-बंधु हीनता, रोग-अग्नि-विष-शस्त्र भय, निर्वासन व कलह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_lord",
+        "value": "KE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-028-KE-GEN-1-O01",
+          "polarity": "CAUTION",
+          "en": "Distress to spouse and children, trouble from rulers, delusion, lack of learning/kin/wealth/friends; fear of disease, fire, falling from vehicles, poison, water, weapons; exile and inclination to strife.",
+          "hi": "पत्नी व संतान को कष्ट, राजकोप व भ्रांति, विद्या-बंधु-धन-मित्र से हीनता, रोग-अग्नि-वाहन से पतन-विष-जल-शस्त्र भय, देश-विवासन और कलह में रुचि।",
+          "domains": [
+            "family",
+            "health",
+            "travel",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Chapter verse 1 of the Ketu section; lists severe general Ketu afflictions (modified by dignity, house, and benefic aspects)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-029-KE-GEN-2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:30",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "General Ketu Mahadasha warns of harm to spouse/children, royal anger, mental anguish, and loss via thieves, fire, or agriculture",
+      "title_hi": "सामान्य केतु दशा में स्त्री-पुत्र हानि, राजकोप, मनस्ताप तथा चोर, अग्नि व कृषि नाश",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_lord",
+        "value": "KE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-029-KE-GEN-2-O01",
+          "polarity": "CAUTION",
+          "en": "Distress to spouse and children, displeasure of authorities, mental torment, and losses through theft, fire, and agriculture.",
+          "hi": "पत्नी व संतान की हानि, राजकोप, मानसिक संताप और चोर, अग्नि व कृषि संबंधी नुकसान।",
+          "domains": [
+            "family",
+            "health",
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-030-KE-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:31",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in a Kendra Mahadasha causes failed efforts and loss of authority, wealth, children, and spouse",
+      "title_hi": "केन्द्रस्थ केतु की दशा में कार्य विफलता और राज्य, धन, संतान व स्त्री की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "IN",
+            "fact": "KE.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-030-KE-KENDRA-O01",
+          "polarity": "CAUTION",
+          "en": "Actions fail to bear fruit; loss and calamity affecting authority, wealth, children, and spouse.",
+          "hi": "प्रयास विफल होते हैं तथा राज्य, धन, संतान और जीवनसाथी से संबंधित हानि व विपत्ति आती है।",
+          "domains": [
+            "career",
+            "finance",
+            "children",
+            "marriage"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-031-KE-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:32",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in Lagna Mahadasha warns of great fear, fever, diarrhea, urinary disease, eruptions, and cholera",
+      "title_hi": "लग्नस्थ केतु की दशा में महाभय, ज्वर, अतिसार, प्रमेह, स्फोट और हैजा आदि रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-031-KE-H1-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear and risk of acute illness including fever, diarrhea, urinary disorders, skin eruptions, and severe digestive infections.",
+          "hi": "अत्यधिक भय तथा ज्वर, अतिसार, प्रमेह, फोड़े-फुंसी और विषूचिका (हैजा) जैसे रोगों की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-032-KE-H2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:33",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 2nd house Mahadasha causes loss of wealth, harsh speech, mental grief, bad food, and emotional illness",
+      "title_hi": "द्वितीयस्थ केतु की दशा में धनक्षय, कटु वाणी, मनोदुःख, कुभोजन और मानसिक विकार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-032-KE-H2-O01",
+          "polarity": "CAUTION",
+          "en": "Erosion of wealth, harshness in speech, mental sorrow, poor-quality food, and emotional distress.",
+          "hi": "धन की हानि, वाणी में कठोरता, मानसिक दुःख, कुत्सित भोजन और मनोविकार।",
+          "domains": [
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-033-KE-H3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:34",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 3rd house Mahadasha gives great happiness mixed with mental agitation and enmity with siblings",
+      "title_hi": "तृतीयस्थ केतु की दशा में महान सुख, किंतु मानसिक अशांति और भाइयों से द्वेष",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 3
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-033-KE-H3-O01",
+          "polarity": "MIXED",
+          "en": "Great comfort overall, yet accompanied by mental restlessness and strong discord/hostility with siblings.",
+          "hi": "महान सुख प्राप्त होता है, किंतु मानसिक अस्थिरता और भाइयों से प्रबल मतभेद या द्वेष रहता है।",
+          "domains": [
+            "family",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-034-KE-H4",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:35",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 4th house Mahadasha reduces comfort and strains spouse/children, though grain brings joy at home",
+      "title_hi": "चतुर्थस्थ केतु की दशा में सुखक्षय और स्त्री-पुत्र कष्ट, किंतु घर में धान्य से प्रसन्नता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-034-KE-H4-O01",
+          "polarity": "MIXED",
+          "en": "Loss of comfort and disruption involving spouse and children, alongside some joy from grain/provisions in the household.",
+          "hi": "सुख में कमी तथा स्त्री-पुत्र संबंधी गृहस्थ कष्ट, परंतु घर में अन्न-धान्य से कुछ प्रसन्नता।",
+          "domains": [
+            "family",
+            "marriage",
+            "children",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-035-KE-H5",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:36",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 5th house Mahadasha warns of loss/distress to children, severe mental confusion, royal anger, and wealth loss",
+      "title_hi": "पंचमस्थ केतु की दशा में संतान क्षति, विशेष बुद्धिभ्रम, राजकोप और धनक्षय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-035-KE-H5-O01",
+          "polarity": "CAUTION",
+          "en": "Harm or loss affecting children, marked confusion of intellect, displeasure from authorities, and depletion of wealth.",
+          "hi": "संतान को हानि, विशेष रूप से बुद्धिभ्रम, राजकीय कोप और धन का नाश।",
+          "domains": [
+            "children",
+            "education",
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-036-KE-H6",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:37",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 6th house Mahadasha warns of great fear, danger from thieves, fire, and poison, and ongoing distress",
+      "title_hi": "षष्ठस्थ केतु की दशा में महाभय, चोर-अग्नि-विष से आशंका और कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-036-KE-H6-O01",
+          "polarity": "CAUTION",
+          "en": "Great anxiety, fear from thieves, fire, and poison, and recurring distress during the period.",
+          "hi": "अत्यधिक भय, चोर, अग्नि व विष से संकट तथा निरंतर कष्ट।",
+          "domains": [
+            "health",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-037-KE-H7",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:38",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 7th house Mahadasha warns of great fear, loss of spouse/children/wealth, dysuria, and mental distress",
+      "title_hi": "सप्तमस्थ केतु की दशा में महाभय, स्त्री-पुत्र-धन नाश, मूत्रकृच्छ्र और मानसिक रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-037-KE-H7-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear, losses concerning spouse, children, and wealth, painful urination (dysuria), and emotional distress.",
+          "hi": "महाभय, पत्नी, संतान व धन की हानि, मूत्रकृच्छ्र (मूत्र रोग) और मानसिक पीड़ा।",
+          "domains": [
+            "marriage",
+            "children",
+            "finance",
+            "health"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-038-KE-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:39",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 8th house Mahadasha warns of great fear, paternal loss, and respiratory/digestive/wasting ailments",
+      "title_hi": "अष्टमस्थ केतु की दशा में महाभय, पितृकष्ट और श्वास, कास, ग्रहणी व क्षय रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-038-KE-H8-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear, risk of loss/crisis for father, and asthma, cough, chronic bowel disease (grahani), and wasting illness.",
+          "hi": "महाभय, पिता को संकट/मृत्यु भय तथा श्वास, खांसी, ग्रहणी व क्षय आदि रोग।",
+          "domains": [
+            "health",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-039-KE-H9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:40",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 9th house Mahadasha warns of calamity to father or guru, sorrow, and disruption of auspicious deeds",
+      "title_hi": "नवमस्थ केतु की दशा में पिता या गुरु पर विपत्ति, दुःख और शुभ कार्यों में बाधा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 9
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-039-KE-H9-O01",
+          "polarity": "CAUTION",
+          "en": "Misfortune affecting father or preceptor/elder, sorrow, and obstruction/destruction of auspicious and dharmic works.",
+          "hi": "पिता अथवा गुरु को विपत्ति, मानसिक दुःख और शुभ/धार्मिक कार्यों में विघ्न व हानि।",
+          "domains": [
+            "family",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-040-KE-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:41",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 10th house Mahadasha brings comfort mixed with loss of honour, mental dullness, ill fame, and emotional distress",
+      "title_hi": "दशमस्थ केतु की दशा में सुख के साथ मानहानि, मानसिक जड़ता, अपकीर्ति और मनोविकार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-040-KE-H10-O01",
+          "polarity": "MIXED",
+          "en": "Some comfort is attained, yet accompanied by loss of honour, mental sluggishness, damaged reputation, and emotional distress.",
+          "hi": "कुछ सुख प्राप्त होता है, किंतु मानहानि, मानसिक जड़ता, अपकीर्ति और मानसिक कष्ट भी रहता है।",
+          "domains": [
+            "status",
+            "career",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-041-KE-H11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:42",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 11th house Mahadasha gives comfort, happiness from siblings, and growth in sacred rites and charity",
+      "title_hi": "एकादशस्थ केतु की दशा में सुख, भाइयों से सौख्य और यज्ञ-दान आदि की वृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-041-KE-H11-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, happiness from brothers/siblings, and expansion of charitable and sacred observances.",
+          "hi": "सुख, भ्रातृवर्ग से प्रसन्नता तथा यज्ञ, दान आदि शुभ कार्यों की वृद्धि।",
+          "domains": [
+            "family",
+            "spirituality",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-042-KE-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:43",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 12th house Mahadasha causes severe hardship, loss of position, residence abroad, royal harassment, and eye trouble",
+      "title_hi": "द्वादशस्थ केतु की दशा में अधिक कष्ट, स्थानच्युति, प्रवास, राजपीड़ा और नेत्रहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-042-KE-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Severe hardship, loss of place/position, living away from home, trouble from authorities, and eye affliction.",
+          "hi": "अत्यधिक कष्ट, स्थानच्युति, प्रवास, राजकीय पीड़ा और नेत्र संबंधी क्षति।",
+          "domains": [
+            "travel",
+            "status",
+            "health",
+            "legal"
+          ],
+          "events": [
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-043-KE-PHASES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:44",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu Mahadasha yields comfort at the start, great fear in the middle, and royal fear or bodily lethargy at the end",
+      "title_hi": "केतु दशा के आरंभ में सुख, मध्य में महाभय और अंत में राजभय या शरीर में जड़ता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_lord",
+        "value": "KE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-043-KE-PHASES-O01",
+          "polarity": "MIXED",
+          "en": "Beginning brings comfort; middle brings great fear/crisis; end brings fear from authorities or physical sluggishness.",
+          "hi": "दशा के प्रारंभ में सुख, मध्य में महाभय तथा अंत में राजकीय भय अथवा शारीरिक जड़ता।",
+          "domains": [
+            "health",
+            "legal",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-044-KE-BEN-ASP-CONJ",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:45",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu aspected by or conjunct a benefic confers comfort, authority, wealth, domestic peace, and firm royal honour",
+      "title_hi": "शुभ दृष्ट या शुभयुक्त केतु की दशा में सुख, राज्य-धन, गृहशांति और दृढ़ राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "BENEFIC_INFLUENCE",
+            "fact": "KE.benefic_influence",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-044-KE-BEN-ASP-CONJ-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, authority, wealth, peace in the home, and firm, lasting honour from rulers.",
+          "hi": "सुख, राज्य या अधिकार, धन, घर में शांति और स्थायी राजकीय सम्मान।",
+          "domains": [
+            "status",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-045-KE-MAL-ASP-CONJ",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:46",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu aspected by or conjunct a malefic brings sorrow, fever, diarrhea, urinary/skin disorders, and royal harassment",
+      "title_hi": "पाप दृष्ट या पापयुक्त केतु की दशा में दुःख, ज्वर-अतिसार-प्रमेह-त्वग्दोष और राजपीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "KE.aspected_or_conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-045-KE-MAL-ASP-CONJ-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, risk of fever, diarrhea, urinary disorders, and skin disease, plus harassment from authorities.",
+          "hi": "दुःख, ज्वर, अतिसार, प्रमेह और चर्मरोग की संभावना तथा राजकीय पीड़ा।",
+          "domains": [
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-046-GEN-MD-AD-6-8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:49",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mahadasha and Antardasha lords in mutual 6/8 positions bring royal fear, conflict with aides/spouse, kin loss, and theft/fire distress",
+      "title_hi": "दशा व अंतर्दशा स्वामी परस्पर षडाष्टक हों तो राजभय, सेवक-स्त्री विरोध, संतान-स्त्री हानि और चोर-अग्नि पीड़ा",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_ad_shashtashtaka",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-046-GEN-MD-AD-6-8-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from authorities, conflict with subordinates and spouse, harm to children/spouse, distress from thieves, fire, and relatives, and mental disturbance.",
+          "hi": "शासन से भय, सेवकों व जीवनसाथी से विरोध, संतान-स्त्री की हानि, चोर, अग्नि व बंधुओं से पीड़ा और मानसिक विकार।",
+          "domains": [
+            "career",
+            "marriage",
+            "family",
+            "legal",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-047-GEN-AD-H12-FROM-MD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:50",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a planet in the 12th from the Mahadasha lord causes displacement, kin friction, foreign travel, and foot/eye/heart ailments",
+      "title_hi": "महादशा स्वामी से 12वें भावस्थित ग्रह की अंतर्दशा में स्थानच्युति, बंधु विरोध, विदेश यात्रा और पाद-नेत्र-हृदय रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-047-GEN-AD-H12-FROM-MD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of position, conflict with relatives and close kin, foreign travel, and risk of foot, eye, or heart ailments.",
+          "hi": "स्थानच्युति, बंधु व स्वजनों से विरोध, विदेश यात्रा तथा पैरों, नेत्रों या हृदय संबंधी रोग।",
+          "domains": [
+            "travel",
+            "family",
+            "health",
+            "status"
+          ],
+          "events": [
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-048-GEN-AD-H1-CONJ-MD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:51",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a planet conjunct the Mahadasha lord harms spouse/children/work, triggers kin conflict, and brings sudden blame",
+      "title_hi": "महादशा स्वामी से युत ग्रह की अंतर्दशा में स्त्री-पुत्र-धन-कृषि हानि, उद्योगभंग, स्वजन विरोध व आकस्मिक कलंक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-048-GEN-AD-H1-CONJ-MD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss/strain concerning spouse, children, attendants, wealth, and agriculture; disrupted enterprise, kin friction, and sudden reproach.",
+          "hi": "पत्नी, संतान, सेवक, धन व कृषि की हानि, कामकाज में विघ्न, स्वजनों से विरोध और आकस्मिक दोषारोपण।",
+          "domains": [
+            "family",
+            "career",
+            "finance",
+            "status"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-049-GEN-AD-H2-FROM-MD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:52",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a planet in the 2nd from the Mahadasha lord yields fine food, garments, charity, friendship, and family joy",
+      "title_hi": "महादशा स्वामी से दूसरे भावस्थित ग्रह की अंतर्दशा में उत्तम भोजन-वस्त्र, परोपकार, मित्रता और परिवार सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-049-GEN-AD-H2-FROM-MD-O01",
+          "polarity": "SUPPORT",
+          "en": "Enjoyment of fine food, drink, clothing, garlands, and scents; charity, harmony with kin, and delight with spouse, children, and relatives.",
+          "hi": "उत्तम अन्न-पान, वस्त्र, सुगंध व आभूषण, परोपकार, स्वजनों से मैत्री और स्त्री-पुत्र-बंधुओं के साथ आनंद।",
+          "domains": [
+            "family",
+            "finance",
+            "marriage",
+            "children"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-050-GEN-AD-H3-FROM-MD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:53",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a planet in the 3rd from the Mahadasha lord brings royal wealth, friendship, ornaments, and dining comfort",
+      "title_hi": "महादशा स्वामी से तीसरे भावस्थित ग्रह की अंतर्दशा में राजकीय धन, मित्रता, आभूषण और भोजन सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 3
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-050-GEN-AD-H3-FROM-MD-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth and friendship from authorities, perfumes, garlands, garments, ornaments, and nourishment from friends.",
+          "hi": "राजकीय धन व मित्रता, सुगंध-माला-वस्त्र-आभूषण और मित्रों के माध्यम से उत्तम भोजन व सुख।",
+          "domains": [
+            "finance",
+            "status",
+            "family"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-051-GEN-AD-H4-FROM-MD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:54",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 4th from the Mahadasha lord yields family, wealth, home, dharma, vehicles, and fine comforts",
+      "title_hi": "महादशा स्वामी से चौथे भावस्थित शुभ ग्रह की अंतर्दशा में दांपत्य-संतान-धन-गृह-वाहन और धर्म सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-051-GEN-AD-H4-FROM-MD-O01",
+          "polarity": "SUPPORT",
+          "en": "If the Antardasha lord is a benefic: gains concerning spouse, children, wealth, home, dharma, conveyances, sweet food, garments, and ornaments; otherwise the reverse.",
+          "hi": "यदि अंतर्दशा स्वामी शुभ ग्रह हो तो स्त्री, संतान, धन, गृह, धर्म, वाहन, मिष्टान्न, वस्त्र व आभूषण प्राप्त होते हैं; अन्यथा विपरीत फल।",
+          "domains": [
+            "family",
+            "finance",
+            "property",
+            "spirituality"
+          ],
+          "events": [
+            "property_gain",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-052-GEN-AD-H4-EXC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:55",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strength modifies 4th-from-MD-lord Antardasha: strong malefic turns auspicious, weak benefic turns inauspicious",
+      "title_hi": "दशानाथ से चतुर्थ में बलवान पाप ग्रह भी शुभ और निर्बल शुभ ग्रह भी अशुभ फल देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_house_from_md",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        "Weak benefic (lacking own/exaltation sign and strength) in the 4th from MD lord reverses to CAUTION."
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-052-GEN-AD-H4-EXC-O01",
+          "polarity": "SUPPORT",
+          "en": "Exception: even a malefic in the 4th from the Mahadasha lord gives auspicious results if in own/exaltation sign with strength; conversely, a weak benefic there gives adverse results.",
+          "hi": "अपवाद: दशानाथ से चौथे भाव में स्वक्षेत्री, उच्चस्थ व बलवान पाप ग्रह भी शुभ फल देता है, जबकि बलहीन शुभ ग्रह अशुभ फल देता है।",
+          "domains": [
+            "status",
+            "finance",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-053-GEN-AD-H5-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:56",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 5th from the Mahadasha lord brings joy through children",
+      "title_hi": "महादशा स्वामी से पंचमस्थ शुभ ग्रह की अंतर्दशा में संतान सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-053-GEN-AD-H5-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness and favourable developments concerning children.",
+          "hi": "संतान आदि से सुख व शुभ फल प्राप्त होते हैं।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-054-GEN-AD-H5-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:56",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 5th from the Mahadasha lord brings distress/loss to children",
+      "title_hi": "महादशा स्वामी से पंचमस्थ पाप ग्रह की अंतर्दशा में संतान कष्ट/हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-054-GEN-AD-H5-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss, setback, or distress involving children.",
+          "hi": "संतान संबंधी हानि या कष्ट की संभावना।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-055-GEN-AD-H6-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:57",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 6th from the Mahadasha lord warns of theft, debt, bodily pain, and loss of position",
+      "title_hi": "महादशा स्वामी से छठे भावस्थित पाप ग्रह की अंतर्दशा में चोर, ऋण, शारीरिक पीड़ा और पदभ्रंश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-055-GEN-AD-H6-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Distress from thieves, debt, bodily pain, and confusion or loss regarding position.",
+          "hi": "चोर आदि से कष्ट, ऋणभार, शारीरिक पीड़ा और पद/स्थान में गिरावट या भ्रम।",
+          "domains": [
+            "finance",
+            "health",
+            "career",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-056-GEN-AD-H6-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:58",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a strong benefic in the 6th from the Mahadasha lord increases happiness and brings children and friends",
+      "title_hi": "महादशा स्वामी से छठे स्वोच्च/मूलत्रिकोणस्थ शुभ ग्रह की अंतर्दशा में सुखवृद्धि तथा पुत्र-मित्र लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_house_from_md",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_nature",
+                "value": "BENEFIC"
+              }
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord_dignity",
+            "value": [
+              "OWN",
+              "EXALTED",
+              "MOOLATRIKONA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-056-GEN-AD-H6-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Growth in comfort and gain of children and friends when the benefic in the 6th from the MD lord is in own, exaltation, or moolatrikona sign.",
+          "hi": "दशानाथ से छठे स्वक्षेत्री, उच्च या मूलत्रिकोणस्थ शुभ ग्रह की अंतर्दशा में सुखवृद्धि तथा पुत्र व मित्रों का लाभ।",
+          "domains": [
+            "family",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-057-GEN-AD-H7-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:59",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 7th from the Mahadasha lord harms spouse, wealth, children, kin, and brings royal fear",
+      "title_hi": "महादशा स्वामी से सप्तमस्थ पाप ग्रह की अंतर्दशा में स्त्री-धन-पुत्र-बंधु नाश और राजभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-057-GEN-AD-H7-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Losses affecting spouse, wealth, children, and relatives, along with fear from rulers.",
+          "hi": "पत्नी, धन, संतान व बंधुजनों की हानि तथा शासन से भय।",
+          "domains": [
+            "marriage",
+            "finance",
+            "children",
+            "family",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-058-GEN-AD-H7-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:60",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a non-afflicted benefic in the 7th from the Mahadasha lord brings comfort, gems, garments, and ornaments",
+      "title_hi": "महादशा स्वामी से सप्तमस्थ (नीच-शत्रु रहित) शुभ ग्रह की अंतर्दशा में सुख, रत्न, वस्त्र और आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_house_from_md",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_nature",
+                "value": "BENEFIC"
+              }
+            ]
+          },
+          {
+            "op": "NOT_IN",
+            "fact": "dasha.ad_lord_dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-058-GEN-AD-H7-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort and acquisition of fine gems, garments, and ornaments when the benefic is free from debilitation and enemy signs.",
+          "hi": "नीच व शत्रु राशि से रहित सप्तमस्थ शुभ ग्रह की अंतर्दशा में सुख, श्रेष्ठ रत्न, वस्त्र व आभूषण प्राप्त होते हैं।",
+          "domains": [
+            "finance",
+            "marriage"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-059-GEN-AD-H8-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:61",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 8th from the Mahadasha lord starts favourably but brings hardship at the end",
+      "title_hi": "महादशा स्वामी से अष्टमस्थ शुभ ग्रह की अंतर्दशा के आरंभ में शुभ व अंत में कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-059-GEN-AD-H8-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Auspicious and comfortable at the beginning of the Antardasha, followed by hardship toward the end.",
+          "hi": "अंतर्दशा के प्रारंभ में शुभ फल व सुख मिलता है, किंतु अंत में कष्ट का सामना करना पड़ता है।",
+          "domains": [
+            "health",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-060-GEN-AD-H8-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:62",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 8th from the Mahadasha lord warns of grave peril, poor food, and theft/fire/royal trouble",
+      "title_hi": "महादशा स्वामी से अष्टमस्थ पाप ग्रह की अंतर्दशा में मृत्यु भय, कुभोजन और चोर-अग्नि-राज पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-060-GEN-AD-H8-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Grave fear or danger to life, poor-quality food, and harassment from thieves, fire, and rulers.",
+          "hi": "मृत्यु तुल्य भय, कुत्सित भोजन तथा चोर, अग्नि व राजा से पीड़ा।",
+          "domains": [
+            "health",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-061-GEN-AD-H9-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:63",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 9th from the Mahadasha lord brings inauspicious events, job/status setback, and mental distress",
+      "title_hi": "महादशा स्वामी से नवमस्थ पाप ग्रह की अंतर्दशा में अशुभ, कर्मस्थान भ्रंश और मानसिक कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-061-GEN-AD-H9-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Unfavourable developments, loss of career position/status, and mental anguish.",
+          "hi": "अशुभ घटनाएँ, कार्यस्थल/पद से च्युति और मानसिक कष्ट।",
+          "domains": [
+            "career",
+            "status",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-062-GEN-AD-H9-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:64",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 9th from the Mahadasha lord brings marriage, sacred initiation, and charitable acts",
+      "title_hi": "महादशा स्वामी से नवमस्थ शुभ ग्रह की अंतर्दशा में विवाह, यज्ञदीक्षा और दान-पुण्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-062-GEN-AD-H9-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Marriage, sacred rites or initiation, and performance of charity and pious deeds.",
+          "hi": "विवाह, यज्ञ/दीक्षा और दान-पुण्य आदि शुभ कर्मों की प्राप्ति।",
+          "domains": [
+            "marriage",
+            "spirituality",
+            "family"
+          ],
+          "events": [
+            "marriage"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-063-GEN-AD-H10-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:65",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 10th from the Mahadasha lord causes career setback, ill fame, and varied calamities",
+      "title_hi": "महादशा स्वामी से दशमस्थ पाप ग्रह की अंतर्दशा में कर्मनाश, अपकीर्ति और अनेक आपदाएँ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-063-GEN-AD-H10-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Destruction/setback of work or career, bad reputation, and assorted calamities.",
+          "hi": "कार्य/कर्म की हानि, दुष्कीर्ति और विभिन्न प्रकार की आपदाएँ।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-064-GEN-AD-H10-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:66",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 10th from the Mahadasha lord brings comfort and merit through public works and charity",
+      "title_hi": "महादशा स्वामी से दशमस्थ शुभ ग्रह की अंतर्दशा में सुख और तड़ाग-गोपुर निर्माण आदि पुण्यकर्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-064-GEN-AD-H10-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort and engagement in meritorious public works such as building ponds, gateways/temples, and pious deeds.",
+          "hi": "सुख तथा तालाब, मंदिर-द्वार निर्माण आदि लोककल्याणकारी पुण्यकर्मों में प्रवृत्ति।",
+          "domains": [
+            "spirituality",
+            "status",
+            "property"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-065-GEN-AD-H11-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:67",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 11th from the Mahadasha lord grants wealth, children, friends, and lasting position",
+      "title_hi": "महादशा स्वामी से एकादशस्थ पाप ग्रह की अंतर्दशा में धन, पुत्र-मित्र लाभ और स्थायी पदप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-065-GEN-AD-H11-MAL-O01",
+          "polarity": "SUPPORT",
+          "en": "Acquisition of wealth, children, friends, finances, and a stable, lasting position.",
+          "hi": "धन, संतान, मित्रों का लाभ और स्थायी स्थान/पद की प्राप्ति होती है।",
+          "domains": [
+            "finance",
+            "children",
+            "status"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-066-GEN-AD-H11-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:68",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 11th from the Mahadasha lord yields rising fortune, royal favour, and growth of spouse/children",
+      "title_hi": "महादशा स्वामी से एकादशस्थ शुभ ग्रह की अंतर्दशा में सुख, भाग्योदय, राजप्रीति और दांपत्य-संतान वृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-066-GEN-AD-H11-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, rising fortune, favour from rulers, and prosperity/growth involving spouse and children.",
+          "hi": "सुख, भाग्योदय, राजकीय कृपा तथा पत्नी व संतान संबंधी वृद्धि।",
+          "domains": [
+            "finance",
+            "status",
+            "marriage",
+            "children"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-067-GEN-AD-H12-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:69",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 12th from the Mahadasha lord brings sorrow, wealth loss, royal anger, displacement, and memory lapse",
+      "title_hi": "महादशा स्वामी से द्वादशस्थ पाप ग्रह की अंतर्दशा में दुःख, धननाश, राजकोप, स्थाननाश और स्मृतिभ्रम",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-067-GEN-AD-H12-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, loss of wealth, anger of rulers, loss of position/residence, and confusion of memory.",
+          "hi": "दुःख, धन की हानि, राजकोप, स्थानच्युति और स्मृतिभ्रम।",
+          "domains": [
+            "finance",
+            "legal",
+            "status",
+            "health"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-068-GEN-AD-H12-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:70",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 12th from the Mahadasha lord grants vehicles, enjoyment, fortune, garments, and ornaments",
+      "title_hi": "महादशा स्वामी से द्वादशस्थ शुभ ग्रह की अंतर्दशा में वाहन, भोग-भाग्य, वस्त्र और आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-068-GEN-AD-H12-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of conveyances, comforts, good fortune, fine garments, and ornaments.",
+          "hi": "वाहन, भोग-विलास, सौभाग्य, वस्त्र और आभूषणों की प्राप्ति।",
+          "domains": [
+            "finance",
+            "travel"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-069-GEN-AD-EXC-DIGNITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:71",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exception: house-from-MD-lord Antardasha rules apply unless the planet occupies own, exaltation, benefic varga, or friend's sign",
+      "title_hi": "अपवाद: स्वराशि, उच्च, शुभ वर्ग या मित्र राशिस्थ ग्रहों को छोड़कर उपरोक्त अंतर्दशा नियम लागू होते हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.ad_lord_dignity_exception",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-069-GEN-AD-EXC-DIGNITY-O01",
+          "polarity": "MIXED",
+          "en": "Apply these house-from-MD-lord Antardasha rules across all dashas, except where the planet is strengthened by own sign, exaltation, strong varga, or friend's sign.",
+          "hi": "प्रत्येक महादशा में इन नियमों का संयोजन करें, किंतु स्वक्षेत्र, उच्च, शुभ वर्ग व मित्र राशि आदि बली अवस्थाओं को छोड़कर।",
+          "domains": [
+            "status",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source flags OCR span 'स्वर्क्षोच्चवर्गमित्रादि' (read as own sign, exaltation, varga, friend's sign)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-070-GEN-AD-H123-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:72",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a malefic in the 1st, 2nd, or 3rd from the Mahadasha lord brings sorrow",
+      "title_hi": "महादशा स्वामी से 1, 2 या 3 भावस्थित पाप ग्रह की अंतर्दशा में दुःख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-070-GEN-AD-H123-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "A malefic Antardasha lord placed in the 1st, 2nd, or 3rd from the Mahadasha lord yields sorrow.",
+          "hi": "महादशा स्वामी से लग्न, द्वितीय या तृतीय में स्थित पाप ग्रह की अंतर्दशा दुःख देती है।",
+          "domains": [
+            "health",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-071-GEN-AD-H123-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:72",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha of a benefic in the 1st, 2nd, or 3rd from the Mahadasha lord brings auspicious results",
+      "title_hi": "महादशा स्वामी से 1, 2 या 3 भावस्थित शुभ ग्रह की अंतर्दशा में शुभ फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord_house_from_md",
+            "value": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-071-GEN-AD-H123-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "A benefic Antardasha lord placed in the 1st, 2nd, or 3rd from the Mahadasha lord yields auspicious results.",
+          "hi": "महादशा स्वामी से लग्न, द्वितीय या तृतीय में स्थित शुभ ग्रह की अंतर्दशा शुभ फल देती है।",
+          "domains": [
+            "family",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-072-GEN-MAL-MD-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:73",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic Antardasha within a malefic Mahadasha brings great fear, loss of position/eye/kin/family/wealth, and royal trouble",
+      "title_hi": "पाप महादशा में पाप अंतर्दशा होने पर महाभय, स्थान-नेत्र-बंधु-पुत्र-धन-स्त्री हानि व राजभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_nature",
+            "value": "MALEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-072-GEN-MAL-MD-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear; harm or loss involving position, eyes, relatives, children, wealth, and spouse, plus fear from rulers.",
+          "hi": "महाभय, स्थान, नेत्र, बंधु, संतान, धन व स्त्री की हानि तथा राजकीय भय।",
+          "domains": [
+            "status",
+            "health",
+            "family",
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-073-GEN-BEN-MD-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:74",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic Antardasha within a benefic Mahadasha yields position, conveyances, and ornaments",
+      "title_hi": "शुभ महादशा में शुभ अंतर्दशा होने पर स्थान, वाहन और आभूषण की प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_nature",
+            "value": "BENEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-073-GEN-BEN-MD-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Acquisition of stable position/status, conveyances, and ornaments.",
+          "hi": "शुभ स्थान/पद, वाहन और आभूषणों की प्राप्ति होती है।",
+          "domains": [
+            "status",
+            "finance"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-074-GEN-MAL-MD-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:74",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic Antardasha within a malefic Mahadasha yields initial comfort followed by great fear",
+      "title_hi": "पाप महादशा में शुभ अंतर्दशा होने पर आरंभ में सुख व अंत में महाभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_nature",
+            "value": "MALEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-074-GEN-MAL-MD-BEN-AD-O01",
+          "polarity": "MIXED",
+          "en": "Initial comfort gives way to great fear or anxiety later in the sub-period.",
+          "hi": "प्रारंभ में सुख मिलता है, किंतु बाद में अधिक भय या संकट आता है।",
+          "domains": [
+            "health",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-075-GEN-BEN-MD-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:75",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic Antardasha within a benefic Mahadasha brings initial hardship followed by auspicious results",
+      "title_hi": "शुभ महादशा में पाप अंतर्दशा होने पर आरंभ में कष्ट व बाद में शुभ फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_nature",
+            "value": "BENEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-075-GEN-BEN-MD-MAL-AD-O01",
+          "polarity": "MIXED",
+          "en": "Hardship at the beginning of the sub-period, followed by auspicious outcomes thereafter.",
+          "hi": "प्रारंभ में कष्ट होता है, किंतु उसके पश्चात शुभ फल प्राप्त होते हैं।",
+          "domains": [
+            "health",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Second half of verse mentions Shirshodaya signs giving results early; OCR span 'नृऋक्षगाः' is unclear (likely पृष्ठोदय / Prishthodaya or similar sign-rising class)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-076-SU-H1-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:77",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in Lagna Mahadasha with Mars, Saturn, Ketu, or Rahu Antardasha brings sorrow and loss of authority, wealth, and home",
+      "title_hi": "लग्नस्थ सूर्य दशा में मंगल, शनि, केतु या राहु की अंतर्दशा में दुःख तथा राज्य-धन-गृह नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "MA",
+              "SA",
+              "KE",
+              "RA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-076-SU-H1-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow and loss affecting authority, wealth, and home (when these sub-lords are in unfavourable/agochara positions relative to Sun).",
+          "hi": "दुःख तथा राज्य/अधिकार, धन और गृह की हानि (विशेषकर जब अंतर्दशा स्वामी सूर्य से अगोचर स्थिति में हों)।",
+          "domains": [
+            "status",
+            "finance",
+            "property"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-077-SU-AD-GOCHARA-EXC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:78",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun Mahadasha exception: favourable (gochara) Antardasha lords yield comfort instead of the harsh malefic effects",
+      "title_hi": "सूर्य दशा अपवाद: अंतर्दशा स्वामी गोचरस्थ (शुभ स्थिति) में हों तो सर्वत्र सुखद फल मिलता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_gochara_from_md",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-077-SU-AD-GOCHARA-EXC-O01",
+          "polarity": "SUPPORT",
+          "en": "Exception: adverse results apply when the AD lords are agochara (unfavourable) relative to Sun; when in gochara (own/exalted/trikona/friendly, not 6/8/12, not combust), auspicious comfort results.",
+          "hi": "अपवाद: उपरोक्त अशुभ फल सूर्य से अगोचर स्थित ग्रहों के होते हैं; गोचरस्थ (स्व, उच्च, त्रिकोण, मित्र व 6/8/12 से रहित, अनस्त) होने पर सुखद फल मिलता है।",
+          "domains": [
+            "status",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-078-SU-H1-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:81",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in Lagna Mahadasha with Jupiter, Venus, Moon, or Mercury Antardasha grants cattle, children, spouse, and landed comfort",
+      "title_hi": "लग्नस्थ सूर्य दशा में गुरु, शुक्र, चंद्र या बुध की अंतर्दशा में पशु, संतान, स्त्री और भूमि सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "JU",
+              "VE",
+              "MO",
+              "ME"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-078-SU-H1-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain and comfort concerning cattle, children, spouse, and land (note minor OCR span 'कृशगोसुतदारभूः').",
+          "hi": "गो-पशु, संतान, जीवनसाथी और भूमि से संबंधित सुख व लाभ।",
+          "domains": [
+            "family",
+            "children",
+            "marriage",
+            "property"
+          ],
+          "events": [
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags OCR span 'शशांकसौम्ययोर्भुक्ती' and 'कृशगोसुतदारभूः' (likely कृषिगोसुतदारभूः — agriculture, cattle, children, spouse, land)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-079-SU-H2-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:82",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 2nd house Mahadasha with malefic Antardasha brings wealth loss, harsh speech, mental grief, eye disease, and fear",
+      "title_hi": "द्वितीयस्थ सूर्य दशा में पाप अंतर्दशा होने पर धनक्षय, कटु वाणी, मनोदुःख, नेत्ररोग और महाभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-079-SU-H2-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of wealth, harsh speech, mental sorrow, eye ailment, and great fear.",
+          "hi": "धन की हानि, वाणी में कठोरता, मानसिक दुःख, नेत्ररोग और अत्यधिक भय।",
+          "domains": [
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-080-SU-H2-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:83",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 2nd house Mahadasha with benefic Antardasha yields comfort, learning, royal favour, garments, vehicles, and ornaments",
+      "title_hi": "द्वितीयस्थ सूर्य दशा में शुभ अंतर्दशा होने पर सुख, विद्यालाभ, राजप्रीति, वस्त्र, वाहन व आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-080-SU-H2-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, educational gain, favour from rulers, fine garments, conveyances, and ornaments.",
+          "hi": "महान सुख, विद्या की प्राप्ति, राजकीय कृपा तथा वस्त्र, वाहन और आभूषण।",
+          "domains": [
+            "education",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-081-SU-H3-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:84",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 3rd house Mahadasha with malefic Antardasha gives comfort if gochara, otherwise adverse results",
+      "title_hi": "तृतीयस्थ सूर्य दशा में पाप अंतर्दशा होने पर गोचरस्थ होने से सुख, अन्यथा अशुभ फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-081-SU-H3-MAL-AD-O01",
+          "polarity": "MIXED",
+          "en": "If the malefic Antardasha lord is in gochara (favourable dignity/placement), great happiness ensues; otherwise malefic results prevail.",
+          "hi": "यदि अंतर्दशा स्वामी गोचरस्थ हो तो महान सुख, अन्यथा अशुभ फल होता है।",
+          "domains": [
+            "status",
+            "finance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-082-SU-H3-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:85",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 3rd house Mahadasha with benefic Antardasha grants comfort, courage, wealth, children, and victory",
+      "title_hi": "तृतीयस्थ सूर्य दशा में शुभ अंतर्दशा होने पर सुख, धैर्य, धन, संतान और विजय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-082-SU-H3-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, fortitude/courage, wealth, gain of children, and victory in conflicts.",
+          "hi": "महान सुख, धैर्य/साहस, धन, संतान प्राप्ति और संघर्ष में विजय।",
+          "domains": [
+            "finance",
+            "children",
+            "status"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-083-SU-H4-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:86",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 4th house Mahadasha with malefic Antardasha warns of maternal loss, mental grief, and theft/fire/royal trouble",
+      "title_hi": "चतुर्थस्थ सूर्य दशा में पाप अंतर्दशा होने पर मातृहानि, मनोदुःख और चोर-अग्नि-राज पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-083-SU-H4-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Affliction or loss of mother, mental sorrow, and harassment from thieves, fire, and rulers.",
+          "hi": "माता को संकट/हानि, मानसिक दुःख तथा चोर, अग्नि व शासन से पीड़ा।",
+          "domains": [
+            "family",
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source flags minor OCR span 'त्दृतौ' (read as हृतौ, 'in the bhukti/antardasha')."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-084-SU-H4-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:87",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 4th house Mahadasha with benefic Antardasha confers authority, wealth, children, spouse, garments, and comforts",
+      "title_hi": "चतुर्थस्थ सूर्य दशा में शुभ अंतर्दशा होने पर सुख, राज्य-धन, संतान-स्त्री और वस्त्राभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-084-SU-H4-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, authority, wealth, happiness with children and spouse, garments, garlands, and luxuries.",
+          "hi": "महान सुख, राज्य/अधिकार, धन, संतान व स्त्री सुख तथा वस्त्र-माला-सुगंध आदि भोग।",
+          "domains": [
+            "status",
+            "finance",
+            "family",
+            "children"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-085-SU-H5-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:88",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 5th house Mahadasha with Saturn, Mars, Ketu, or Rahu Antardasha brings child distress and theft/royal/fire trouble",
+      "title_hi": "पंचमस्थ सूर्य दशा में शनि, मंगल, केतु या राहु की अंतर्दशा में संतान कष्ट और चोर-राज-अग्नि पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 5
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "SA",
+              "MA",
+              "KE",
+              "RA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-085-SU-H5-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Suffering or anxiety regarding children and harassment from thieves, rulers, and fire.",
+          "hi": "संतान संबंधी कष्ट तथा चोर, राजा और अग्नि से पीड़ा।",
+          "domains": [
+            "children",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-086-SU-H5-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:89",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 5th house Mahadasha with benefic Antardasha yields children, authority, conveyances, and ornaments",
+      "title_hi": "पंचमस्थ सूर्य दशा में शुभ अंतर्दशा होने पर संतान लाभ, राज्य, वाहन और आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-086-SU-H5-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of children, authority/position, conveyances, and ornaments.",
+          "hi": "संतान प्राप्ति, राज्य/अधिकार, वाहन और आभूषणों का लाभ।",
+          "domains": [
+            "children",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-087-SU-H6-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:90",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 6th house Mahadasha with malefic Antardasha warns of debt, thieves, fire, and royal danger",
+      "title_hi": "षष्ठस्थ सूर्य दशा में पाप अंतर्दशा होने पर ऋण, चोर, अग्नि और राजकीय भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-087-SU-H6-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Certain fear and trouble from debt, thieves, fire, and authorities.",
+          "hi": "ऋण, चोर, अग्नि और राजा से निश्चित रूप से भय व कष्ट।",
+          "domains": [
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags OCR span 'भतिरावश्यकी' (read as भीतिरावश्यकी, 'certain fear')."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-088-SU-H6-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:91",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 6th house Mahadasha with benefic Antardasha brings comfort first, followed by adversity",
+      "title_hi": "षष्ठस्थ सूर्य दशा में शुभ अंतर्दशा होने पर पहले सुख और बाद में कष्ट/अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-088-SU-H6-BEN-AD-O01",
+          "polarity": "MIXED",
+          "en": "Happiness and ease initially, followed by trouble or adversity later in the sub-period.",
+          "hi": "प्रारंभ में सुख मिलता है, किंतु बाद में कष्ट या अरिष्ट की संभावना।",
+          "domains": [
+            "health",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-089-SU-H7-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:92",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 7th house Mahadasha with Venus, Jupiter, Moon, or Mercury Antardasha brings spouse, enthusiasm, vehicles, garments, and ornaments",
+      "title_hi": "सप्तमस्थ सूर्य दशा में शुक्र, गुरु, चंद्र या बुध की अंतर्दशा में स्त्री लाभ, उत्साह, वाहन-वस्त्र-आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 7
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "VE",
+              "JU",
+              "MO",
+              "ME"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-089-SU-H7-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Marriage/partnership gain, enthusiasm of mind, conveyances, fine garments, and ornaments.",
+          "hi": "विवाह/दांपत्य लाभ, मानसिक उत्साह तथा वाहन, वस्त्र और आभूषण।",
+          "domains": [
+            "marriage",
+            "finance"
+          ],
+          "events": [
+            "marriage",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-090-SU-H7-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:93",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 7th house Mahadasha with malefic Antardasha warns of fever, diarrhea, pitta, urinary distress, and enemy harassment",
+      "title_hi": "सप्तमस्थ सूर्य दशा में पाप अंतर्दशा होने पर ज्वर, अतिसार, पित्त, मूत्रकृच्छ्र और शत्रु पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-090-SU-H7-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow and ailments including fever, diarrhea, bilious (pitta) disorders, urinary difficulty, and enemy harassment.",
+          "hi": "दुःख, ज्वर, अतिसार, पित्त विकार, मूत्रकृच्छ्र रोग और शत्रुओं से पीड़ा।",
+          "domains": [
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-091-SU-H8-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:94",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 8th house Mahadasha with benefic Antardasha brings mostly good results with minor sorrow, plus comforts, garments, and ornaments",
+      "title_hi": "अष्टमस्थ सूर्य दशा में शुभ अंतर्दशा होने पर थोड़ा दुःख किंतु अधिक शुभता, शय्या-वस्त्र-आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-091-SU-H8-BEN-AD-O01",
+          "polarity": "MIXED",
+          "en": "A little sorrow accompanied by predominantly auspicious results, including bedding/comforts, garments, and ornaments.",
+          "hi": "थोड़ा दुःख परंतु अधिकतर शुभ फल तथा शय्या सुख, वस्त्र और आभूषण की प्राप्ति।",
+          "domains": [
+            "finance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-092-SU-H8-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:95",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 8th house Mahadasha with malefic Antardasha warns of grave peril, disease, or servitude to others",
+      "title_hi": "अष्टमस्थ सूर्य दशा में पाप अंतर्दशा होने पर मृत्यु भय, रोग पीड़ा या पराधीनता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-092-SU-H8-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear of grave illness/death, affliction from disease, or living in servitude to others.",
+          "hi": "गंभीर/मृत्यु भय, रोग पीड़ा अथवा दूसरों की अधीनता/दास्य स्थिति।",
+          "domains": [
+            "health",
+            "career",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-093-SU-H9-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:96",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 9th house Mahadasha with benefic Antardasha yields pious deeds, charity, sacred rites, and celebrations",
+      "title_hi": "नवमस्थ सूर्य दशा में शुभ अंतर्दशा होने पर शुभकर्म, दान, यज्ञ और महोत्सव",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-093-SU-H9-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Attainment of auspicious works, charity, sacred sacrifices/rites, and great festivities.",
+          "hi": "शुभ कार्यों की सिद्धि, दान, यज्ञ और बड़े उत्सवों का आयोजन/लाभ।",
+          "domains": [
+            "spirituality",
+            "family",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-094-SU-H9-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:97",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 9th house Mahadasha with malefic Antardasha brings abundant sorrow and distress to teachers/elders and father",
+      "title_hi": "नवमस्थ सूर्य दशा में पाप अंतर्दशा होने पर अधिक दुःख और गुरु-पिता आदि को पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-094-SU-H9-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Abundant sorrow and affliction/distress affecting preceptors/elders and father.",
+          "hi": "अधिक दुःख तथा गुरु, पिता आदि पूज्य जनों को पीड़ा।",
+          "domains": [
+            "family",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-095-SU-H10-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:98",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 10th house Mahadasha with malefic Antardasha brings career grief and harassment from thieves, fire, and rulers",
+      "title_hi": "दशमस्थ सूर्य दशा में पाप अंतर्दशा होने पर कर्म शोक तथा चोर, अग्नि व राजा से पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-095-SU-H10-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Distress and grief in career/work, plus trouble from thieves, fire, and authorities.",
+          "hi": "कार्य/व्यवसाय संबंधी शोक तथा चोर, अग्नि और शासन से पीड़ा।",
+          "domains": [
+            "career",
+            "legal",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-096-SU-H10-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:99",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 10th house Mahadasha with benefic Antardasha confers vast authority and enduring fame",
+      "title_hi": "दशमस्थ सूर्य दशा में शुभ अंतर्दशा होने पर विपुल राज्य/अधिकार और चिरस्थायी कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-096-SU-H10-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers expansive authority/kingdom and lasting fame.",
+          "hi": "विशाल राज्य/उच्च अधिकार और दीर्घकाल तक रहने वाली कीर्ति प्राप्त होती है।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-097-SU-H11-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:100",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 11th house Mahadasha with malefic Antardasha brings sorrow initially, followed by comfort",
+      "title_hi": "एकादशस्थ सूर्य दशा में पाप अंतर्दशा होने पर पहले दुःख और बाद में सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-097-SU-H11-MAL-AD-O01",
+          "polarity": "MIXED",
+          "en": "Sorrow and difficulty first, followed by comfort and ease later in the sub-period.",
+          "hi": "प्रारंभ में दुःख, किंतु उसके पश्चात सुख प्राप्त होता है।",
+          "domains": [
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-098-SU-H11-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:101",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 11th house Mahadasha with benefic Antardasha brings wealth, royal honour, and favour from spouse, children, and rulers",
+      "title_hi": "एकादशस्थ सूर्य दशा में शुभ अंतर्दशा होने पर धनलाभ, राजसम्मान तथा स्त्री-पुत्र व राजा से प्रियता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-098-SU-H11-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of wealth, royal honour, and affection/favour from spouse, children, and authorities.",
+          "hi": "धनप्राप्ति, राजसम्मान तथा पत्नी, संतान और शासक से प्रसन्नता व सहयोग।",
+          "domains": [
+            "finance",
+            "status",
+            "family",
+            "children"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-099-SU-H12-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:102",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 12th house Mahadasha with malefic Antardasha warns of great fear, displacement, living abroad, and royal wrath",
+      "title_hi": "द्वादशस्थ सूर्य दशा में पाप अंतर्दशा होने पर महाभय, स्थानच्युति, प्रवास और राजकोप",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-099-SU-H12-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear, loss of position/residence, travel or living away from home, and displeasure/wrath of authorities.",
+          "hi": "महाभय, स्थानच्युति, प्रवास और राजकीय कोप आदि कष्ट।",
+          "domains": [
+            "travel",
+            "status",
+            "legal"
+          ],
+          "events": [
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags OCR span 'नृपकोपादिमानता' (likely नृपकोपादमानता — humiliation/dishonour from royal anger)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-100-SU-H12-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:103",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in the 12th house Mahadasha with benefic Antardasha yields great comfort, cattle, land, garments, grain, and precious gems",
+      "title_hi": "द्वादशस्थ सूर्य दशा में शुभ अंतर्दशा होने पर महान सुख, गो-भूमि-वस्त्र-धान्य और मणि-मूंगा आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-100-SU-H12-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort and gain of cattle, land, garments, grain, gems, coral, and ornaments.",
+          "hi": "महान सुख तथा गाय, भूमि, वस्त्र, धान्य, मणि, मूंगा और आभूषणों की प्राप्ति।",
+          "domains": [
+            "finance",
+            "property"
+          ],
+          "events": [
+            "property_gain",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-101-MO-H1-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:104",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Lagna Mahadasha with Venus, Jupiter, Moon, or Mercury Antardasha yields good health, royal favour, vehicles, garments, and ornaments",
+      "title_hi": "लग्नस्थ चंद्र दशा में शुक्र, गुरु, चंद्र या बुध की अंतर्दशा में आरोग्य, राजप्रीति, वाहन, वस्त्र व आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "VE",
+              "JU",
+              "MO",
+              "ME"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-101-MO-H1-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Physical health, royal favour, conveyances, fine garments, and ornaments.",
+          "hi": "शारीरिक आरोग्य, राजकीय कृपा तथा वाहन, वस्त्र और आभूषण।",
+          "domains": [
+            "health",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-102-MO-H1-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:105",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Lagna Mahadasha with malefic Antardasha brings sorrow and loss of agriculture, cattle, and land",
+      "title_hi": "लग्नस्थ चंद्र दशा में पाप अंतर्दशा होने पर दुःख तथा कृषि, पशु व भूमि की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-102-MO-H1-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow and losses involving agriculture, cattle, and landed property.",
+          "hi": "दुःख तथा कृषि, गाय/पशु और भूमि की हानि।",
+          "domains": [
+            "finance",
+            "property"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-103-MO-H2-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:106",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 2nd house Mahadasha with malefic Antardasha brings fear from rulers affecting spouse, children, and relatives",
+      "title_hi": "द्वितीयस्थ चंद्र दशा में पाप अंतर्दशा होने पर स्त्री, संतान व बंधुओं के संबंध में राजभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-103-MO-H2-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Fear and trouble from authorities concerning spouse, children, and relatives.",
+          "hi": "पत्नी, संतान और बंधुजनों को लेकर शासन से भय।",
+          "domains": [
+            "family",
+            "marriage",
+            "children",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-104-MO-H2-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:107",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 2nd house Mahadasha with benefic Antardasha yields great comfort, fine food/drink/clothing, and enthusiasm",
+      "title_hi": "द्वितीयस्थ चंद्र दशा में शुभ अंतर्दशा होने पर महान सुख, भोजन-वस्त्र-पान और मानसिक उत्साह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-104-MO-H2-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, enjoyment of fine food, beverages, and garments, and mental enthusiasm.",
+          "hi": "महान सुख, उत्तम भोजन-पान व वस्त्र तथा मन में उत्साह।",
+          "domains": [
+            "finance",
+            "family",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-105-MO-H3-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:108",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 3rd house Mahadasha with benefic Antardasha brings great comfort and royal recognition",
+      "title_hi": "तृतीयस्थ चंद्र दशा में शुभ अंतर्दशा होने पर महान सुख और राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-105-MO-H3-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort and honour/recognition from rulers.",
+          "hi": "महान सुख और राजकीय सम्मान की प्राप्ति।",
+          "domains": [
+            "status",
+            "finance"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-106-MO-H3-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:109",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 3rd house Mahadasha with malefic Antardasha causes agitation and loss of siblings and courage",
+      "title_hi": "तृतीयस्थ चंद्र दशा में पाप अंतर्दशा होने पर मानसिक व्याकुलता और भाइयों व धैर्य की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-106-MO-H3-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Mental distress/agitation and loss or strain regarding siblings and courage/fortitude.",
+          "hi": "मानसिक व्याकुलता तथा भाइयों और धैर्य/साहस की हानि।",
+          "domains": [
+            "family",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-107-MO-H4-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:110",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 4th house Mahadasha with benefic Antardasha yields great comfort, royal favour, and domestic happiness",
+      "title_hi": "चतुर्थस्थ चंद्र दशा में शुभ अंतर्दशा होने पर महान सुख, राजप्रीति और गृहसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-107-MO-H4-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, favour from authorities, and happiness within the home.",
+          "hi": "महान सुख, राजकीय कृपा और घर-परिवार का सुख।",
+          "domains": [
+            "family",
+            "status",
+            "property"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-108-MO-H4-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:111",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 4th house Mahadasha with malefic Antardasha warns of severe hardship, loss of home/spouse/wealth, and theft/fire/royal fear",
+      "title_hi": "चतुर्थस्थ चंद्र दशा में पाप अंतर्दशा होने पर महाकष्ट, गृह-स्त्री-धन नाश और चोर-अग्नि-राज भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-108-MO-H4-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Severe hardship, loss involving home, spouse, and wealth, and fear from thieves, fire, and authorities.",
+          "hi": "अत्यधिक कष्ट, घर, पत्नी व धन की हानि तथा चोर, अग्नि व राजा से भय।",
+          "domains": [
+            "property",
+            "marriage",
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-109-MO-H5-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:112",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 5th house Mahadasha with benefic Antardasha yields comfort, spouse, wealth, children, friends, and garments",
+      "title_hi": "पंचमस्थ चंद्र दशा में शुभ अंतर्दशा होने पर महान सुख, स्त्री, धन, संतान, मित्र और वस्त्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-109-MO-H5-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness and gains concerning spouse, wealth, children, friends, and fine garments.",
+          "hi": "महान सुख तथा पत्नी, धन, संतान, मित्र और वस्त्रों की प्राप्ति।",
+          "domains": [
+            "family",
+            "children",
+            "finance",
+            "marriage"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-110-MO-H5-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:113",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 5th house Mahadasha with malefic Antardasha brings mental agitation, anguish, and fear involving children, spouse, and rulers",
+      "title_hi": "पंचमस्थ चंद्र दशा में पाप अंतर्दशा होने पर बुद्धिक्षोभ, मनस्ताप तथा संतान-स्त्री-राज भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-110-MO-H5-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Agitation of intellect, mental torment, and fear concerning children, spouse, and authorities.",
+          "hi": "बुद्धि में क्षोभ, मानसिक संताप तथा संतान, पत्नी और शासन से भय।",
+          "domains": [
+            "children",
+            "marriage",
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-111-MO-H6-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:114",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 6th house Mahadasha with malefic Antardasha warns of farm loss, debt, sorrow, urinary, wasting, and anemia disorders",
+      "title_hi": "षष्ठस्थ चंद्र दशा में पाप अंतर्दशा होने पर कृषिनाश, ऋण, दुःख तथा प्रमेह-क्षय-पाण्डु रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-111-MO-H6-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss in agriculture, entanglement in debt, sorrow, and urinary disorders, wasting illness, or anemia (pandu).",
+          "hi": "कृषि की हानि, ऋणग्रस्तता, दुःख तथा प्रमेह, क्षय और पाण्डु (रक्ताल्पता) जैसे रोग।",
+          "domains": [
+            "finance",
+            "health"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-112-MO-H6-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:115",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 6th house Mahadasha with benefic Antardasha fosters universal friendship and removes fear of thieves and fire",
+      "title_hi": "षष्ठस्थ चंद्र दशा में शुभ अंतर्दशा होने पर सर्वत्र मैत्री और चोर-अग्नि भय का नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-112-MO-H6-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Generates friendship on all sides and removes fear from thieves and fire.",
+          "hi": "सभी ओर मैत्री बढ़ती है और चोर व अग्नि का भय नष्ट होता है।",
+          "domains": [
+            "family",
+            "status",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-113-MO-H7-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:116",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 7th house Mahadasha with benefic Antardasha brings spouse, children, wealth, conveyances, garments, and ornaments",
+      "title_hi": "सप्तमस्थ चंद्र दशा में शुभ अंतर्दशा होने पर स्त्री-पुत्र-संपत्ति तथा वाहन-वस्त्र-आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-113-MO-H7-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Prosperity through spouse and children, wealth, conveyances, fine garments, and ornaments.",
+          "hi": "पत्नी, संतान व संपत्ति का सुख तथा वाहन, वस्त्र और आभूषण।",
+          "domains": [
+            "marriage",
+            "children",
+            "finance"
+          ],
+          "events": [
+            "marriage",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-114-MO-H7-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:117",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 7th house Mahadasha with malefic Antardasha brings foreign travel and loss of children, wealth, spouse, and kin",
+      "title_hi": "सप्तमस्थ चंद्र दशा में पाप अंतर्दशा होने पर विदेश यात्रा और संतान-धन-स्त्री-बंधु हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-114-MO-H7-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Foreign travel accompanied by harm or loss involving children, wealth, spouse, and relatives.",
+          "hi": "विदेश यात्रा तथा संतान, धन, जीवनसाथी और बंधुजनों की हानि।",
+          "domains": [
+            "travel",
+            "children",
+            "finance",
+            "marriage",
+            "family"
+          ],
+          "events": [
+            "foreign_travel",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-115-MO-H8-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:118",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 8th house Mahadasha with malefic Antardasha warns of grave fear, loss to spouse/children, poor food, and defeat",
+      "title_hi": "अष्टमस्थ चंद्र दशा में पाप अंतर्दशा होने पर महाभय, स्त्री-पुत्र को संकट, कुभोजन और पराजय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-115-MO-H8-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear, severe risk to spouse and children, poor-quality food, and defeat.",
+          "hi": "महाभय, पत्नी व संतान पर गंभीर संकट, कुत्सित भोजन और पराजय।",
+          "domains": [
+            "marriage",
+            "children",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-116-MO-H8-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:119",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 8th house Mahadasha with benefic Antardasha yields great comfort, fame, courage, conveyances, and ornaments",
+      "title_hi": "अष्टमस्थ चंद्र दशा में शुभ अंतर्दशा होने पर महान सुख, कीर्ति, धैर्य, वाहन और आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-116-MO-H8-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, high reputation, courage/fortitude, conveyances, and ornaments.",
+          "hi": "महान सुख, यश/कीर्ति, धैर्य, वाहन और आभूषणों की प्राप्ति।",
+          "domains": [
+            "status",
+            "finance"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-117-MO-H9-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:120",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 9th house Mahadasha with benefic Antardasha yields father's comfort, dharma, sacred rites, marriage, authority, and wealth",
+      "title_hi": "नवमस्थ चंद्र दशा में शुभ अंतर्दशा होने पर पितृसुख, धर्म, यज्ञ, विवाह, राज्य, स्त्री और धन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-117-MO-H9-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness of/from father, dharma, sacred rites, marriage, authority, spouse, and wealth.",
+          "hi": "पिता का सुख, धर्म, यज्ञ, विवाह, राज्य/अधिकार, पत्नी और धन-संपत्ति।",
+          "domains": [
+            "family",
+            "spirituality",
+            "marriage",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "marriage",
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-118-MO-H9-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:121",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 9th house Mahadasha with malefic Antardasha brings decline of dharma, mental grief, and loss of authority, wealth, and home",
+      "title_hi": "नवमस्थ चंद्र दशा में पाप अंतर्दशा होने पर धर्महानि, मनोदुःख तथा राज्य, धन और गृह नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-118-MO-H9-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of righteousness/dharma, mental sorrow, and loss of authority, wealth, and home.",
+          "hi": "धर्म की हानि, मानसिक दुःख तथा राज्य, धन और गृह का नाश।",
+          "domains": [
+            "spirituality",
+            "status",
+            "finance",
+            "property"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-119-MO-H10-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:122",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 10th house Mahadasha with benefic Antardasha fosters devotion to duty, scriptures, dharma, and charity",
+      "title_hi": "दशमस्थ चंद्र दशा में शुभ अंतर्दशा होने पर स्वकर्मनिष्ठा तथा शास्त्र, धर्म और दान में प्रवृत्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-119-MO-H10-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Devotion to one's proper work/duty, and dedication to scriptures, dharma, and charity.",
+          "hi": "अपने कर्म में निष्ठा तथा शास्त्र, धर्म और दान में तत्परता।",
+          "domains": [
+            "career",
+            "spirituality",
+            "education"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-120-MO-H10-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:123",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 10th house Mahadasha with malefic Antardasha causes career setback, infamy, and great fear",
+      "title_hi": "दशमस्थ चंद्र दशा में पाप अंतर्दशा होने पर कर्मनाश, अपकीर्ति और महाभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-120-MO-H10-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Destruction/setback of career or work, ill repute, and great fear.",
+          "hi": "कर्म/कार्य की हानि, अपकीर्ति और अत्यधिक भय।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source flags minor OCR span 'कमृस्थित' (read as कर्मस्थित, 10th house)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-121-MO-H11-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:124",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 11th house Mahadasha yields wealth, grain, garments, conveyances, authority, and varied comforts",
+      "title_hi": "एकादशस्थ चंद्र दशा में धन-धान्य, वस्त्र, वाहन, राज्यलाभ और विविध सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-121-MO-H11-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of wealth, grain, garments, conveyances, authority/kingdom, and diverse comforts (verse generally describes benefic/standard Moon 11th dasha-bhukti).",
+          "hi": "धन-धान्य, वस्त्र, वाहन, राज्यलाभ और विविध प्रकार के सुख।",
+          "domains": [
+            "finance",
+            "status"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse does not explicitly state 'शुभभुक्तौ', but the immediately following verse covers 'पापभुक्तौ'."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-122-MO-H11-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:125",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 11th house Mahadasha with malefic Antardasha warns of wealth loss, farm/grain/eye/body pain, and royal/theft trouble",
+      "title_hi": "एकादशस्थ चंद्र दशा में पाप अंतर्दशा होने पर धननाश, कृषि-धान्य-नेत्र-शरीर कष्ट और राज-चोर पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-122-MO-H11-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of wealth, trouble affecting agriculture, grain, eyes, and body, plus harassment from rulers and thieves.",
+          "hi": "धन की हानि, कृषि, धान्य, नेत्र व शरीर संबंधी पीड़ा तथा राजा व चोर से कष्ट।",
+          "domains": [
+            "finance",
+            "health",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-123-MO-H12-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:126",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 12th house Mahadasha with malefic Antardasha causes wealth loss, severe hardship, and enmity with all",
+      "title_hi": "द्वादशस्थ चंद्र दशा में पाप अंतर्दशा होने पर धननाश, महाकष्ट और सबसे शत्रुता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-123-MO-H12-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of wealth, severe hardship, and hostility from everyone.",
+          "hi": "धन का नाश, अत्यधिक कष्ट और सभी के साथ शत्रुता।",
+          "domains": [
+            "finance",
+            "family",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-124-MO-H12-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:127",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 12th house Mahadasha with benefic Antardasha yields garments, ornaments, growth of spouse/wealth/children/friends, and vehicles",
+      "title_hi": "द्वादशस्थ चंद्र दशा में शुभ अंतर्दशा होने पर वस्त्र-आभूषण, स्त्री-धन-पुत्र-मित्र वृद्धि और वाहन सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-124-MO-H12-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Fine garments, garlands, ornaments, growth involving spouse, wealth, children, and friends, plus conveyances and comfort.",
+          "hi": "वस्त्र, माला व आभूषण, पत्नी, धन, संतान व मित्रों की वृद्धि तथा वाहन और सुख।",
+          "domains": [
+            "finance",
+            "family",
+            "marriage",
+            "children"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-125-MA-H1-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:128",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in Lagna Mahadasha with malefic Antardasha warns of wounds, severe hardship, indigestion, and fear",
+      "title_hi": "लग्नस्थ मंगल दशा में पाप अंतर्दशा होने पर घाव/क्षत, महाकष्ट और अजीर्ण आदि से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-125-MA-H1-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Wounds/injuries, severe hardship, and great fear from digestive disorders (indigestion) and related ailments.",
+          "hi": "शरीर पर घाव/चोट, अत्यधिक कष्ट और अजीर्ण (पाचन विकार) आदि से महाभय।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source flags faint left margin on 'लग्नस्थित' (contextually confirmed by sequence before 2nd and 3rd house Mars)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-126-MA-H1-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:129",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in Lagna Mahadasha with benefic Antardasha brings royal favour, sibling happiness, land, and conveyances",
+      "title_hi": "लग्नस्थ मंगल दशा में शुभ अंतर्दशा होने पर राजप्रीति, भ्रातृसुख, भूमि और वाहन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-126-MA-H1-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Favour from rulers, happiness from siblings, and acquisition of land and conveyances.",
+          "hi": "राजकीय कृपा, भाइयों से सुख तथा भूमि और वाहन की प्राप्ति।",
+          "domains": [
+            "status",
+            "family",
+            "property"
+          ],
+          "events": [
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-127-MA-H2-BEN-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:130",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in the 2nd house Mahadasha with benefic Antardasha brings sibling joy, enthusiasm, learning, vehicles, and ornaments",
+      "title_hi": "द्वितीयस्थ मंगल दशा में शुभ अंतर्दशा होने पर भ्रातृसुख, उत्साह, विद्या, वाहन और आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-127-MA-H2-BEN-AD-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness from siblings, mental enthusiasm, learning, conveyances, and ornaments.",
+          "hi": "भाइयों से सुख, मानसिक उत्साह, विद्या, वाहन और आभूषण।",
+          "domains": [
+            "family",
+            "education",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-16A-128-MA-H2-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:131",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in the 2nd house Mahadasha with malefic Antardasha warns of loss of prior wealth, royal anger, fever, and fire fear",
+      "title_hi": "द्वितीयस्थ मंगल दशा में अशुभ अंतर्दशा होने पर संचित धननाश, राजकोप तथा ज्वर व अग्नि भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-128-MA-H2-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of previously accumulated wealth, anger of rulers, and fear of fever and fire.",
+          "hi": "पूर्व अर्जित/संचित धन का नाश, राजकीय कोप तथा ज्वर और अग्नि से भय।",
+          "domains": [
+            "finance",
+            "legal",
+            "health"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR text prints 'शुभाहृतिः' (auspicious bhukti), which contradicts the uniformly adverse outcomes and the preceding verse 'शुभभुक्तिर्यदा तदा'; flagged in source unclear_spans as likely 'अशुभाहृतिः' (inauspicious/malefic bhukti)."
+      ]
+    },
+    {
+      "rule_id": "SC-16A-129-MA-H3-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:132",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in the 3rd house Mahadasha with malefic Antardasha causes mental agitation and harm/loss to siblings",
+      "title_hi": "तृतीयस्थ मंगल दशा में पाप अंतर्दशा होने पर मानसिक व्याकुलता और भ्रातृवर्ग की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_nature",
+            "value": "MALEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-16A-129-MA-H3-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Mental restlessness/disturbance and harm or loss concerning siblings.",
+          "hi": "मानसिक व्याकुलता और भाइयों को कष्ट या हानि।",
+          "domains": [
+            "family",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}
