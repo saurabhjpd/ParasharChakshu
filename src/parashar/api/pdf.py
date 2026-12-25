@@ -268,6 +268,41 @@ def _period_reading_html(
     return "".join(lines)
 
 
+def _render_v27_pdf_section(annual_v27: dict[str, Any] | None, *, lang: Literal["en", "hi"]) -> str:
+    """Render V22 rule-driven monthly Phaladesh and V27 24-section annual summary for PDF."""
+    if not annual_v27:
+        return ""
+    hi = lang == "hi"
+    hdr = (
+        "<h2>खण्ड १४ · समेकित मासिक एवं २४-खण्डीय वार्षिक फलादेश (V22–V27)</h2>"
+        if hi
+        else "<h2>SECTION 14 · UNIFIED MONTHLY &amp; 24-SECTION ANNUAL PHALADESH (V22–V27)</h2>"
+    )
+    monthly = annual_v27.get("monthly_predictions") or []
+    m_cards = "".join(
+        f"<div class='box' style='margin-bottom:6px;'>"
+        f"<strong>{escape(str((m.get('title') or {}).get(lang) or (m.get('title') or {}).get('hi') or ''))}</strong> "
+        f"<span class='muted'>({escape(str((m.get('basis') or {}).get(lang) or (m.get('basis') or {}).get('hi') or ''))})</span>"
+        f"<p style='margin:4px 0 0 0;'>{escape(str((m.get('text') or {}).get(lang) or (m.get('text') or {}).get('hi') or ''))}</p>"
+        f"</div>"
+        for m in monthly
+    )
+    secs = annual_v27.get("sections_24") or {}
+    s_rows = "".join(
+        f"<tr><td><strong>{escape(str(code))}</strong></td>"
+        f"<td>{escape(str(sec.get('title_hi') or ''))}</td>"
+        f"<td>{escape(str(sec.get('content_hi') or ''))}</td></tr>"
+        for code, sec in secs.items()
+        if code != "19"
+    )
+    tbl = (
+        f"<table><thead><tr><th>#</th><th>{'विषय' if hi else 'Section'}</th><th>{'विवरण' if hi else 'Summary'}</th></tr></thead><tbody>{s_rows}</tbody></table>"
+        if s_rows
+        else ""
+    )
+    return f"<div class='page-break'></div>{hdr}{m_cards}{tbl}"
+
+
 def _build_html(
     data: dict[str, Any],
     charts: dict[str, Chart],
@@ -1283,6 +1318,10 @@ def _build_html(
         (not use_filter or "dasha_yogini_chara" in sel_sec or "jaimini" in sel_sec, s9_10_html),
         (not use_filter or "yearly_outlook" in sel_sec, s11_html),
         (not use_filter or "life_profile" in sel_sec, s12_html),
+        (
+            not use_filter or "yearly_outlook" in sel_sec,
+            _render_v27_pdf_section(ext.get("annual_v27"), lang=lang),
+        ),
         (not use_filter or "kp_varshaphal" in sel_sec or len(sel_sec) >= 10, s_kp_sade_vp_html),
         (not use_filter or "provenance" in sel_sec, s13_html),
     ]

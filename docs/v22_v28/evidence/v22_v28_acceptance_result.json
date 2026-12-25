@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "total_checks": 16,
+  "passed_checks": 16,
+  "checks": [
+    {
+      "check": "api_forecast_status",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "v22_12_months",
+      "passed": true,
+      "detail": "months=12"
+    },
+    {
+      "check": "v22_no_static_template_fallback",
+      "passed": true,
+      "detail": "unique_hi=12"
+    },
+    {
+      "check": "v22_intra_month_transitions",
+      "passed": true,
+      "detail": "pd=5, tr=2"
+    },
+    {
+      "check": "v26_zero_hindi_enum_leak",
+      "passed": true,
+      "detail": "leaks=[]"
+    },
+    {
+      "check": "unapproved_scoring_blocked",
+      "passed": true,
+      "detail": "bad_sme=[]"
+    },
+    {
+      "check": "api_v27_status",
+      "passed": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "v27_annual_24_sections",
+      "passed": true,
+      "detail": "24 sections present"
+    },
+    {
+      "check": "v27_lifetime_9_mds",
+      "passed": true,
+      "detail": "9 mahadashas present"
+    },
+    {
+      "check": "v28_80pct_claim_blocked",
+      "passed": true,
+      "detail": "accuracy_80pct_claim_supported=False"
+    },
+    {
+      "check": "v25_ch72_boundaries",
+      "passed": true,
+      "detail": "24/25/30/31 verified"
+    },
+    {
+      "check": "v25_unstable_timing",
+      "passed": true,
+      "detail": "unstable birth time downgrades timing precision"
+    },
+    {
+      "check": "v26a_dict_version",
+      "passed": true,
+      "detail": "count=53"
+    },
+    {
+      "check": "v26b_sensitive_guard",
+      "passed": true,
+      "detail": "deterministic claim blocked"
+    },
+    {
+      "check": "v28_holdout_isolation",
+      "passed": true,
+      "detail": "holdout_subjects=1"
+    },
+    {
+      "check": "direct_engine_12_months",
+      "passed": true,
+      "detail": "direct_months=12"
+    }
+  ]
+}
