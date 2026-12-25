@@ -1,0 +1,1471 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-UK-K1CH7-B01",
+  "book_code": "UTTARA_KALAMRITA",
+  "chapter": "Kanda I, Chapter 7",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "UK-K1C7-06-JIVA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dhruva formula yielding odd remainder (1) indicates a living-being (Jiva) query",
+      "title_hi": "ध्रुवक गणना में विषम शेष (1) आने पर जीव संबंधी प्रश्न",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.dhruva_x2_mod3",
+        "value": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O01",
+          "polarity": "NEUTRAL",
+          "en": "The query pertains to Jiva (a living being — human, animal, or sentient matter).",
+          "hi": "प्रश्न जीव (मनुष्य, पशु या सजीव प्राणी) से संबंधित है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-06-DHATU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dhruva formula yielding even remainder (2) indicates a mineral/metal (Dhatu) query",
+      "title_hi": "ध्रुवक गणना में सम शेष (2) आने पर धातु संबंधी प्रश्न",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.dhruva_x2_mod3",
+        "value": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O02",
+          "polarity": "NEUTRAL",
+          "en": "The query pertains to Dhatu (metals, minerals, coins, or inanimate objects).",
+          "hi": "प्रश्न धातु (धातु, खनिज, धन या निर्जीव वस्तु) से संबंधित है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-06-MULA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dhruva formula yielding zero remainder (0) indicates a plant/root (Mula) query",
+      "title_hi": "ध्रुवक गणना में शून्य शेष (0) आने पर मूल संबंधी प्रश्न",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.dhruva_x2_mod3",
+        "value": 0
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O03",
+          "polarity": "NEUTRAL",
+          "en": "The query pertains to Mula (plants, roots, wood, grains, or vegetable matter).",
+          "hi": "प्रश्न मूल (वनस्पति, जड़, अन्न या काष्ठ आदि) से संबंधित है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-06-AR",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Aries indicates query about bipeds/humans or feet",
+      "title_hi": "मेष प्रश्न राशि में द्विपद/मनुष्य या पाद संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "AR"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O04",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to two-footed beings/humans or matters symbolized by 'pada-yuga' (pair of feet).",
+          "hi": "प्रश्न द्विपद (मनुष्य) अथवा 'पादयुग' से संबंधित विषयों की ओर संकेत करता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'पादयुगं' literally means a pair of feet; commentaries interpret it as bipeds/humans, footwear, or foot/travel-related matters."]
+    },
+    {
+      "rule_id": "UK-K1C7-06-TA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Taurus indicates query about cattle or quadrupeds",
+      "title_hi": "वृषभ प्रश्न राशि में पशुओं संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "TA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O05",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to cattle, livestock, or quadrupeds (pashavah).",
+          "hi": "प्रश्न पशुधन, गाय-बैल या चौपायों से संबंधित है।",
+          "domains": ["prasna", "property"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-06-GE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Gemini indicates query about pregnancy or childbirth",
+      "title_hi": "मिथुन प्रश्न राशि में गर्भ संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "GE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O06",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to pregnancy, conception, or expectant children (garbha-chinta).",
+          "hi": "प्रश्न गर्भ धारण, गर्भावस्था या संतान से संबंधित चिंता दर्शाता है।",
+          "domains": ["prasna", "children"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-06-CN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Cancer indicates query about litigation, dispute, or dealings",
+      "title_hi": "कर्क प्रश्न राशि में व्यवहार, वाद-विवाद या मुकदमे संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "CN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O07",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to legal disputes, litigation, or formal transactions (vyavahriti).",
+          "hi": "प्रश्न विवाद, न्यायालयीय व्यवहार या औपचारिक लेन-देन से संबंधित है।",
+          "domains": ["prasna", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'व्यवहृतिः' covers both judicial dispute/litigation and business/worldly dealings depending on context."]
+    },
+    {
+      "rule_id": "UK-K1C7-06-LE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Leo indicates query about royal, government, or authority matters",
+      "title_hi": "सिंह प्रश्न राशि में राजा, शासन या अधिकार संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "LE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-06-O08",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to the ruler, government, administration, or authority figures (raja-chinta).",
+          "hi": "प्रश्न राजा, शासन, प्रशासन या उच्च अधिकार संबंधी विषय से जुड़ा है।",
+          "domains": ["prasna", "career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-07-VI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Virgo indicates query about another woman or romantic entanglement",
+      "title_hi": "कन्या प्रश्न राशि में परस्त्री संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "VI"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-07-O01",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to another woman or extramarital/female-centered matter (parangana).",
+          "hi": "प्रश्न परस्त्री या किसी अन्य स्त्री से संबंधित विषय की ओर संकेत करता है।",
+          "domains": ["prasna", "marriage"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse closing clause 'गृहान्नवलवात्प्रोचुर्जटाधारिणः' is flagged as unclear in source; standard sense applies to the stronger among Rashi and Navamsha."]
+    },
+    {
+      "rule_id": "UK-K1C7-07-LI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Libra indicates query about trade and commerce",
+      "title_hi": "तुला प्रश्न राशि में वाणिज्य व व्यापार संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "LI"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-07-O02",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to trade, commerce, or merchandise (vanijya).",
+          "hi": "प्रश्न व्यापार, वाणिज्य या क्रय-विक्रय से संबंधित है।",
+          "domains": ["prasna", "finance", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source text prints 'घटगृहे' (normally Aquarius), but it sits in the 7th slot between Virgo and Scorpio while Aquarius appears explicitly as 'कुम्भे' in pada c; mapped to Libra (LI) as a likely scribal variant for 'तुलागृहे'.",
+        "Verse closing clause 'गृहान्नवलवात्प्रोचुर्जटाधारिणः' is flagged as unclear in source; standard sense applies to the stronger among Rashi and Navamsha."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C7-07-SC",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Scorpio indicates fear from wicked persons or hostile danger",
+      "title_hi": "वृश्चिक प्रश्न राशि में दुष्टों से भय या शत्रु आशंका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "SC"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-07-O03",
+          "polarity": "CAUTION",
+          "en": "Fear or threat from wicked persons, adversaries, or harmful forces (dushta-bhaya).",
+          "hi": "दुष्ट व्यक्तियों, शत्रुओं या अनिष्ट शक्तियों से भय व सावधानी का संकेत।",
+          "domains": ["prasna", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse closing clause 'गृहान्नवलवात्प्रोचुर्जटाधारिणः' is flagged as unclear in source; standard sense applies to the stronger among Rashi and Navamsha."]
+    },
+    {
+      "rule_id": "UK-K1C7-07-SG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Sagittarius indicates query about lost wealth or valuables",
+      "title_hi": "धनु प्रश्न राशि में नष्ट धन संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "SG"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-07-O04",
+          "polarity": "CAUTION",
+          "en": "Concern relates to lost money, missing wealth, or financial loss (dhana-nashta).",
+          "hi": "प्रश्न नष्ट धन, खोई वस्तु या आर्थिक हानि से संबंधित है।",
+          "domains": ["prasna", "finance"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Verse closing clause 'गृहान्नवलवात्प्रोचुर्जटाधारिणः' is flagged as unclear in source; standard sense applies to the stronger among Rashi and Navamsha."]
+    },
+    {
+      "rule_id": "UK-K1C7-07-CP",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Capricorn indicates query about quarrel, discord, or conflict",
+      "title_hi": "मकर प्रश्न राशि में कलह या विवाद संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "CP"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-07-O05",
+          "polarity": "CAUTION",
+          "en": "Concern relates to quarrels, strife, or interpersonal conflict (kali).",
+          "hi": "प्रश्न कलह, विवाद या आपसी संघर्ष से संबंधित संकेत देता है।",
+          "domains": ["prasna", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse closing clause 'गृहान्नवलवात्प्रोचुर्जटाधारिणः' is flagged as unclear in source; standard sense applies to the stronger among Rashi and Navamsha."]
+    },
+    {
+      "rule_id": "UK-K1C7-07-AQ",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Aquarius indicates query about work, action, or occupation",
+      "title_hi": "कुंभ प्रश्न राशि में कर्म या कार्य संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "AQ"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-07-O06",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to work, profession, undertakings, or actions (karmasu chintanam).",
+          "hi": "प्रश्न कार्य, व्यवसाय या कर्म संबंधी चिंतन से जुड़ा है।",
+          "domains": ["prasna", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse closing clause 'गृहान्नवलवात्प्रोचुर्जटाधारिणः' is flagged as unclear in source; standard sense applies to the stronger among Rashi and Navamsha."]
+    },
+    {
+      "rule_id": "UK-K1C7-07-PI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Prasna sign Pisces indicates query about place, dwelling, or position",
+      "title_hi": "मीन प्रश्न राशि में स्थान या निवास संबंधी चिंता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.arudha_sign",
+        "value": "PI"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-07-O07",
+          "polarity": "NEUTRAL",
+          "en": "Concern relates to place, residence, location, or position (sthanasya chinta).",
+          "hi": "प्रश्न स्थान, निवास, पद या स्थिति संबंधी चिंता दर्शाता है।",
+          "domains": ["prasna", "property", "travel"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse closing clause 'गृहान्नवलवात्प्रोचुर्जटाधारिणः' is flagged as unclear in source; standard sense applies to the stronger among Rashi and Navamsha."]
+    },
+    {
+      "rule_id": "UK-K1C7-08-SU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in own sign or own navamsha indicates royal/state concerns in Prasna",
+      "title_hi": "सूर्य स्वराशि या स्वनवांश में होने पर राज/राज्य संबंधी चिंता",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "SU.in_own_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.in_own_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-08-O01",
+          "polarity": "NEUTRAL",
+          "en": "Query pertains to ruler, government, or state affairs (nripa-rajya-chintanam).",
+          "hi": "प्रश्न राजा, शासन या राज्य संबंधी विषयों से जुड़ा है।",
+          "domains": ["prasna", "career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-08-MO",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in own sign or own navamsha indicates tanks, ponds, or water bodies",
+      "title_hi": "चन्द्र स्वराशि या स्वनवांश में होने पर तटाक/जलाशय संबंधी प्रश्न",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "MO.in_own_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_own_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-08-O02",
+          "polarity": "NEUTRAL",
+          "en": "Query pertains to ponds, tanks, wells, or water-related matters (tatakadayah).",
+          "hi": "प्रश्न तालाब, कुएँ, जलाशय या जल से संबंधित विषयों की ओर संकेत करता है।",
+          "domains": ["prasna", "property"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-08-MA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in own sign or own navamsha indicates fear from fire, ruler, or enemies",
+      "title_hi": "मंगल स्वराशि या स्वनवांश में होने पर अग्नि, राजा या शत्रु का भय",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "MA.in_own_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.in_own_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-08-O03",
+          "polarity": "CAUTION",
+          "en": "Query involves fear or danger from fire, authorities/ruler, or enemies (vahni-nripa-ari-bhih).",
+          "hi": "प्रश्न अग्नि, राजा/प्रशासन या शत्रुओं से भय व सावधानी का संकेत देता है।",
+          "domains": ["prasna", "legal", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-08-ME",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in own sign or own navamsha indicates trade and agriculture",
+      "title_hi": "बुध स्वराशि या स्वनवांश में होने पर वाणिज्य एवं कृषि संबंधी प्रश्न",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "ME.in_own_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.in_own_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-08-O04",
+          "polarity": "NEUTRAL",
+          "en": "Query pertains to trade, commerce, agriculture, and related livelihoods (vanijya-krishi).",
+          "hi": "प्रश्न व्यापार, वाणिज्य, कृषि आदि से संबंधित विषयों की ओर संकेत करता है।",
+          "domains": ["prasna", "finance", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-08-JU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in own sign or own navamsha indicates friends and rulers/patrons",
+      "title_hi": "गुरु स्वराशि या स्वनवांश में होने पर मित्र एवं राजा संबंधी प्रश्न",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "JU.in_own_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.in_own_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-08-O05",
+          "polarity": "SUPPORT",
+          "en": "Query pertains to friends, supportive allies, rulers, or patrons (mitra-nripadayah).",
+          "hi": "प्रश्न मित्रों, सहयोगियों और राजा/संरक्षकों से संबंधित शुभ विषयों की ओर संकेत करता है।",
+          "domains": ["prasna", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-08-VE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in own sign or own navamsha indicates abundant comfort and happiness",
+      "title_hi": "शुक्र स्वराशि या स्वनवांश में होने पर अत्यधिक सुख का संकेत",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "VE.in_own_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.in_own_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-08-O06",
+          "polarity": "SUPPORT",
+          "en": "Query indicates abundant comfort, pleasure, and happiness (saukhyadhikam).",
+          "hi": "प्रश्न में अत्यधिक सुख, आनंद एवं अनुकूलता के संकेत हैं।",
+          "domains": ["prasna", "family", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-08-SA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in own sign or own navamsha indicates thoughts about people and stable wealth",
+      "title_hi": "शनि स्वराशि या स्वनवांश में होने पर मनुष्य चिंता एवं स्थिर धन का संकेत",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "SA.in_own_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.in_own_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-08-O07",
+          "polarity": "NEUTRAL",
+          "en": "Query concerns people/dependents and fixed/stable wealth (manusha-chintanam, sthira-dhana).",
+          "hi": "प्रश्न मनुष्य/सेवकों की चिंता और स्थिर धन (अचल संपत्ति/संचय) से संबंधित है।",
+          "domains": ["prasna", "finance", "property"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-09-EXALT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Prasna significator doubles the indicated result",
+      "title_hi": "उच्च राशिगत ग्रह होने पर प्रश्न का फल द्विगुणित",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.significator_dignity",
+        "value": "EXALTED"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-09-O01",
+          "polarity": "SUPPORT",
+          "en": "The indicated Prasna result is doubled in magnitude (dvigunitam phalam).",
+          "hi": "प्रश्न का निर्दिष्ट फल द्विगुणित रूप में प्राप्त होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-09-FRIEND",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Friendly-sign Prasna significator gives half the indicated result",
+      "title_hi": "मित्र राशिगत ग्रह होने पर प्रश्न का फल आधा",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.significator_dignity",
+        "value": "FRIEND"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-09-O02",
+          "polarity": "NEUTRAL",
+          "en": "The indicated Prasna result manifests at half strength (arddhamitam phalam).",
+          "hi": "प्रश्न का निर्दिष्ट फल आधे परिमाण में प्राप्त होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-09-NEUTRAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Neutral-sign Prasna significator gives diminished result",
+      "title_hi": "सम राशिगत ग्रह होने पर प्रश्न का फल न्यून/कम",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.significator_dignity",
+        "value": "NEUTRAL"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-09-O03",
+          "polarity": "NEUTRAL",
+          "en": "The indicated Prasna result is reduced/diminished (hinatah).",
+          "hi": "प्रश्न का निर्दिष्ट फल सामान्य से कम/न्यून रूप में प्राप्त होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'स्यादभे' is flagged as unclear in source (possibly a variant for 'स्यादल्पे' or 'स्याच्छुभे'); verify exact reading in SME review."]
+    },
+    {
+      "rule_id": "UK-K1C7-09-DEBIL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Prasna significator yields nil/zero result",
+      "title_hi": "नीच राशिगत ग्रह होने पर प्रश्न का फल शून्य",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.significator_dignity",
+        "value": "DEBILITATED"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-09-O04",
+          "polarity": "CAUTION",
+          "en": "The indicated Prasna result becomes zero/unfruitful (shunyam phalam).",
+          "hi": "नीच राशि में होने पर प्रश्न का निर्दिष्ट फल शून्य या निष्फल होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-10-EXALT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Prasna planet indicates fulfillment within nadikas (ghatikas)",
+      "title_hi": "उच्च राशिगत ग्रह होने पर कार्य की सिद्धि नाड़ियों (घटिकाओं) में",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.significator_dignity",
+        "value": "EXALTED"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-10-O01",
+          "polarity": "SUPPORT",
+          "en": "The queried task fructifies very quickly, within nadikas/ghatikas (approx. hours).",
+          "hi": "प्रस्तुत कार्य अत्यंत शीघ्र कुछ ही नाड़ियों (घटिकाओं) में सिद्ध होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-10-OWN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Own-sign Prasna planet indicates fulfillment within days",
+      "title_hi": "स्वराशिगत ग्रह होने पर कार्य की सिद्धि दिनों में",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.significator_dignity",
+        "value": "OWN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-10-O02",
+          "polarity": "SUPPORT",
+          "en": "The queried task fructifies within days (dinaih).",
+          "hi": "प्रस्तुत कार्य कुछ दिनों में सिद्ध होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-10-FRIEND",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Friendly-sign Prasna planet indicates fulfillment within months",
+      "title_hi": "मित्र राशिगत ग्रह होने पर कार्य की सिद्धि महीनों में",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.significator_dignity",
+        "value": "FRIEND"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-10-O03",
+          "polarity": "NEUTRAL",
+          "en": "The queried task fructifies within months (masatah).",
+          "hi": "प्रस्तुत कार्य महीनों की अवधि में सिद्ध होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-10-OTHER",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Significator in other than exalted, own, or friendly sign indicates fulfillment in a year",
+      "title_hi": "अन्य राशि में ग्रह होने पर कार्य की सिद्धि वर्ष में",
+      "condition_tree": {
+        "op": "NOT_IN",
+        "fact": "prasna.significator_dignity",
+        "value": ["EXALTED", "OWN", "FRIEND"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-10-O04",
+          "polarity": "NEUTRAL",
+          "en": "Otherwise (neutral, enemy, or debilitated sign), the task fructifies in a year (abdah).",
+          "hi": "अन्यथा (सम, शत्रु या नीच राशि में) कार्य की सिद्धि एक वर्ष की अवधि में होती है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-10-MALEFIC-LAGNA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic-aspected Prasna Lagna warns of adverse outcome or delay",
+      "title_hi": "पाप ग्रह से दृष्ट प्रश्न लग्न में विपरीत फल या विलंब की आशंका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "H1.aspected_by_malefic",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-10-O05",
+          "polarity": "CAUTION",
+          "en": "If Lagna is aspected by malefics, the outcome turns adverse or faces obstruction (itaratha).",
+          "hi": "लग्न पर पाप दृष्टि होने पर कार्य में बाधा या विपरीत परिणाम की आशंका रहती है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Pada c–d syntactically joins 'खलेक्षणयुते लग्ने शनौ तुङ्गगे चेच्छीघ्रं' with 'बलवच्छुभेक्षणयुतौ लग्नेशकार्येश्वरौ'; verify whether exalted Saturn acts as an exception or swiftness modifier in SME review."]
+    },
+    {
+      "rule_id": "UK-K1C7-10-STRONG-LORDS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong, benefic-aspected Lagna lord and Karya lord bring swift success",
+      "title_hi": "बलवान व शुभदृष्ट लग्नेश एवं कार्येश से कार्य की शीघ्र सिद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.lagna_lord_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "prasna.karya_lord_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "prasna.lagna_lord_aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "prasna.karya_lord_aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-10-O06",
+          "polarity": "SUPPORT",
+          "en": "When both Lagna lord and Karya lord are strong and aspected by benefics, the matter succeeds quickly.",
+          "hi": "लग्नेश और कार्येश दोनों बलवान व शुभ ग्रहों से दृष्ट हों तो कार्य शीघ्र सिद्ध होता है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse mentions 'शनौ तुङ्गगे चेच्छीघ्रं' immediately prior; confirm whether Saturn exalted is read as an independent speed condition in commentary traditions."]
+    },
+    {
+      "rule_id": "UK-K1C7-12-DIG-BEN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic influence on Dig-Arudha sign indicates auspicious Prasna outcome",
+      "title_hi": "दिगारूढ़ राशि पर शुभ ग्रह दृष्टि या योग से शुभ फल",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.dig_arudha_benefic_influence",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-12-O01",
+          "polarity": "SUPPORT",
+          "en": "Benefic aspects or conjunctions on the Dig-Arudha (directional house occupied by the querent) indicate auspicious results.",
+          "hi": "प्रष्टा जिस दिशा/कोष्ठ (दिगारूढ़) में स्थित हो उस पर शुभ ग्रहों की दृष्टि या युति शुभ परिणाम देती है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse states general benefic/malefic evaluation from aspect/conjunction plus Karya and Tanu lords without enumerating specific planetary combinations."]
+    },
+    {
+      "rule_id": "UK-K1C7-12-DIG-MAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic influence on Dig-Arudha sign indicates inauspicious Prasna outcome",
+      "title_hi": "दिगारूढ़ राशि पर पाप ग्रह दृष्टि या योग से अशुभ फल",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.dig_arudha_malefic_influence",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-12-O02",
+          "polarity": "CAUTION",
+          "en": "Malefic aspects or conjunctions on the Dig-Arudha indicate unfavorable or challenging results.",
+          "hi": "दिगारूढ़ राशि पर पाप ग्रहों की दृष्टि या युति अशुभ या बाधाजनक परिणाम की ओर संकेत करती है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse states general benefic/malefic evaluation from aspect/conjunction plus Karya and Tanu lords without enumerating specific planetary combinations."]
+    },
+    {
+      "rule_id": "UK-K1C7-14-JIVA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra aspected by Sukshma Moon, Mercury, or Jupiter indicates Jiva query",
+      "title_hi": "स्थूल चन्द्रमा पर सूक्ष्म चन्द्र, बुध या गुरु की दृष्टि होने पर जीव चिंता",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_aspectors",
+        "value": ["MO", "ME", "JU"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-14-O01",
+          "polarity": "NEUTRAL",
+          "en": "The query concerns Jiva (a living being).",
+          "hi": "प्रश्न जीव (सजीव प्राणी) से संबंधित है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'अपरेन्दु' refers to the other Moon (Sukshma/panchang Chandra defined in verse 13)."]
+    },
+    {
+      "rule_id": "UK-K1C7-14-DHATU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra aspected by Mars, Rahu, or Saturn indicates Dhatu query",
+      "title_hi": "स्थूल चन्द्रमा पर मंगल, राहु या शनि की दृष्टि होने पर धातु चिंता",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_aspectors",
+        "value": ["MA", "RA", "SA"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-14-O02",
+          "polarity": "NEUTRAL",
+          "en": "The query concerns Dhatu (metal, mineral, or inanimate substance).",
+          "hi": "प्रश्न धातु (धातु, खनिज या निर्जीव वस्तु) से संबंधित है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-14-MULA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra aspected by Venus and Saturn indicates Mula query",
+      "title_hi": "स्थूल चन्द्रमा पर शुक्र व शनि की दृष्टि होने पर मूल चिंता",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_aspectors",
+        "value": ["VE", "SA"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-14-O03",
+          "polarity": "NEUTRAL",
+          "en": "The query concerns Mula (plants, roots, or vegetable matter).",
+          "hi": "प्रश्न मूल (वनस्पति, जड़ या पादप पदार्थ) से संबंधित है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'सितार्केक्षिते' may require either joint aspect by Venus and Saturn or aspect by either; encoded with IN pending SME convention check."]
+    },
+    {
+      "rule_id": "UK-K1C7-14-MISHRA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra aspected by Jupiter, Venus, and Rahu indicates mixed (Mishra) query",
+      "title_hi": "स्थूल चन्द्रमा पर गुरु, शुक्र और राहु की दृष्टि होने पर मिश्र चिंता",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_aspectors",
+        "value": ["JU", "VE", "RA"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-14-O04",
+          "polarity": "NEUTRAL",
+          "en": "The query concerns mixed matter (combining Dhatu, Mula, and/or Jiva).",
+          "hi": "प्रश्न मिश्रित विषय (धातु, मूल व जीव के संयोजन) से संबंधित है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["The planet name 'अगु' in 'जीवसितागुभिः' is traditionally glossed as Rahu (or occasionally as a textual variant for Sun/other); verify in SME review."]
+    },
+    {
+      "rule_id": "UK-K1C7-14-BIPED",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra in Libra, Virgo, or Gemini navamsha indicates biped query",
+      "title_hi": "स्थूल चन्द्रमा के तुला, कन्या या मिथुन नवांश में होने पर द्विपद चिंता",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_navamsha",
+        "value": ["LI", "VI", "GE"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-14-O05",
+          "polarity": "NEUTRAL",
+          "en": "The living subject of the query is two-footed (biped/human, dvyanghri-chinta).",
+          "hi": "प्रश्न का विषय द्विपद (दो पैरों वाला प्राणी/मनुष्य) है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-14-MULTI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra in Cancer, Scorpio, or Pisces navamsha indicates multi-footed query",
+      "title_hi": "स्थूल चन्द्रमा के कर्क, वृश्चिक या मीन नवांश में होने पर बहुपद चिंता",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_navamsha",
+        "value": ["CN", "SC", "PI"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-14-O06",
+          "polarity": "NEUTRAL",
+          "en": "The living subject of the query is multi-footed (insect, crustacean, etc., anghri-bahulam).",
+          "hi": "प्रश्न का विषय बहुपद (अनेक पैरों वाला प्राणी/कीट आदि) है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-15-FOOTLESS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra in Sagittarius or Aquarius navamsha indicates footless creature",
+      "title_hi": "स्थूल चन्द्रमा के धनु या कुंभ नवांश में होने पर चरणहीन प्राणी",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_navamsha",
+        "value": ["SG", "AQ"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-15-O01",
+          "polarity": "NEUTRAL",
+          "en": "The queried living subject is footless/limbless (charana-hina, e.g., reptile, fish, worm).",
+          "hi": "प्रश्न का विषय चरणहीन प्राणी (सर्प, मत्स्य आदि) है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-15-QUADRUPED",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sthula Chandra in Aries, Leo, Capricorn, or Taurus navamsha indicates quadruped",
+      "title_hi": "स्थूल चन्द्रमा के मेष, सिंह, मकर या वृषभ नवांश में होने पर चतुष्पद प्राणी",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sthula_chandra_navamsha",
+        "value": ["AR", "LE", "CP", "TA"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-15-O02",
+          "polarity": "NEUTRAL",
+          "en": "The queried living subject is a quadruped (four-footed animal, chatushpada).",
+          "hi": "प्रश्न का विषय चतुष्पद (चार पैरों वाला पशु) है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-15-BALA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "First drekkana indicates Bala (child/early) age stage in Prasna",
+      "title_hi": "प्रथम द्रेक्काण में बालावस्था (प्रारंभिक अवस्था)",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.sign_drekkana",
+        "value": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-15-O03",
+          "polarity": "NEUTRAL",
+          "en": "The queried subject is in the Bala (child/young/initial) stage.",
+          "hi": "प्रश्न का विषय बाल्यावस्था (युवा/प्रारंभिक अवस्था) में है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-15-YAUVANA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Second drekkana indicates Yauvana (youth/prime) age stage in Prasna",
+      "title_hi": "द्वितीय द्रेक्काण में यौवनावस्था (मध्य अवस्था)",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.sign_drekkana",
+        "value": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-15-O04",
+          "polarity": "NEUTRAL",
+          "en": "The queried subject is in the Yauvana (youth/adult/prime) stage.",
+          "hi": "प्रश्न का विषय यौवनावस्था (वयस्क/मध्य अवस्था) में है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-15-VRIDDHA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Third drekkana indicates Vriddha (old/late) age stage in Prasna",
+      "title_hi": "तृतीय द्रेक्काण में वृद्धावस्था (अंतिम अवस्था)",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.sign_drekkana",
+        "value": 3
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-15-O05",
+          "polarity": "NEUTRAL",
+          "en": "The queried subject is in the Vriddha (old/mature/late) stage.",
+          "hi": "प्रश्न का विषय वृद्धावस्था (परिपक्व/अंतिम अवस्था) में है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C7-16-HAND-R",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mushti-Chinta: movable (Garbha) or fixed (Dvara) sign indicates object in the right hand",
+      "title_hi": "मुष्टि चिंता: चर (गर्भ) या स्थिर (द्वार) राशि में वस्तु दाहिने हाथ में",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "prasna.sign_modality",
+        "value": ["MOVABLE", "FIXED"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-16-O01",
+          "polarity": "NEUTRAL",
+          "en": "In Mushti-Chinta (concealed-object query), the object is held in the right hand (dakshine haste).",
+          "hi": "मुष्टि चिंता विधि में गुप्त वस्तु दाहिने हाथ में होने का संकेत।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'गर्भद्वारभयोस्ततस्त्वितरभे स्याद्दक्षिणे वामके हस्ते' admits two parses: (1) Garbha/Dvara (movable/fixed) = right hand and Itara/Bahya (dual) = left hand; or (2) Garbha = right, Dvara = left, Bahya = elsewhere/outside. SME review recommended."]
+    },
+    {
+      "rule_id": "UK-K1C7-16-HAND-L",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mushti-Chinta: dual (Bahya) sign indicates object in the left hand",
+      "title_hi": "मुष्टि चिंता: द्विस्वभाव (बाह्य) राशि में वस्तु बाएँ हाथ में",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.sign_modality",
+        "value": "DUAL"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-16-O02",
+          "polarity": "NEUTRAL",
+          "en": "In Mushti-Chinta (concealed-object query), the object is held in the left hand (vamake haste).",
+          "hi": "मुष्टि चिंता विधि में गुप्त वस्तु बाएँ हाथ में होने का संकेत।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'गर्भद्वारभयोस्ततस्त्वितरभे स्याद्दक्षिणे वामके हस्ते' admits two parses: (1) Garbha/Dvara (movable/fixed) = right hand and Itara/Bahya (dual) = left hand; or (2) Garbha = right, Dvara = left, Bahya = elsewhere/outside. SME review recommended."]
+    },
+    {
+      "rule_id": "UK-K1C7-17-OBJ-BEN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic planet in query sign indicates auspicious/good quality of concealed object",
+      "title_hi": "प्रश्न राशि में शुभ ग्रह होने पर मुष्टिगत वस्तु का शुभ/उत्तम गुण",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.query_sign_occupied_by_benefic",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-17-O01",
+          "polarity": "SUPPORT",
+          "en": "The concealed object held in the fist has a pleasant, auspicious, or good nature.",
+          "hi": "मुष्टि में स्थित वस्तु शुभ, स्वच्छ या उत्तम गुणवत्ता की होती है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse also states general principles (size from sign measure, appearance/color from navamsha, and earth/sky/water medium) without enumerating explicit sign-to-size or color tables."]
+    },
+    {
+      "rule_id": "UK-K1C7-17-OBJ-MAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic planet in query sign indicates coarse, damaged, or impure object quality",
+      "title_hi": "प्रश्न राशि में पाप ग्रह होने पर मुष्टिगत वस्तु का अशुभ/कठोर गुण",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "prasna.query_sign_occupied_by_malefic",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-17-O02",
+          "polarity": "CAUTION",
+          "en": "The concealed object held in the fist has a harsh, rough, impure, or damaged nature.",
+          "hi": "मुष्टि में स्थित वस्तु कठोर, अशुभ, साधारण या क्षतिग्रस्त प्रकृति की होती है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse also states general principles (size from sign measure, appearance/color from navamsha, and earth/sky/water medium) without enumerating explicit sign-to-size or color tables."]
+    },
+    {
+      "rule_id": "UK-K1C7-19-SUCCESS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch07_prasna_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic, well-placed, mutually aspecting Lagna and Karya lords bring query fulfillment",
+      "title_hi": "शुभ, सुस्थानगत व परस्पर दृष्ट लग्नेश और कार्येश से कार्यसिद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "prasna.lagna_lord_is_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "prasna.karya_lord_is_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "prasna.lagna_lord_well_placed",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "prasna.karya_lord_well_placed",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "prasna.lagna_karya_mutual_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C7-19-O01",
+          "polarity": "SUPPORT",
+          "en": "The queried matter succeeds within the previously indicated timeframe, judged together with the bhava, bhava lord, and karaka.",
+          "hi": "भाव, भावपति और कारक के विचार सहित पूर्वोक्त अवधि के भीतर प्रस्तुत कार्य की सिद्धि होती है।",
+          "domains": ["prasna"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse also references a mediating planet ('मध्यवर्तीवशात्') and orb/aspect triad ('दृष्ट्याधिकारत्रयात्') as alternate fulfillment mechanisms; confirm Tajika/Prasna transfer-of-light convention in SME review."]
+    }
+  ]
+}

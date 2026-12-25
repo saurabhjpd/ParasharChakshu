@@ -1,0 +1,3712 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH21-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 21",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-21-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:577",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Sun Antardasha: ruler honor and wealth alongside heat ailment and paternal strain",
+      "title_hi": "सूर्य महादशा में सूर्य अन्तर्दशा: राजयश और धनागम के साथ ज्वरोष्ण रोग व पिता से वियोग-भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-03-O01",
+          "polarity": "MIXED",
+          "en": "Great fame and honor from authority/ruler, residence in forested or hilly regions, and financial gain; alongside fever or heat-related ailment and anxiety from separation from father.",
+          "hi": "शासक या उच्चाधिकारियों से अधिक यश-मान, वन या पर्वतीय स्थानों में निवास और धनागम; साथ ही ज्वर/उष्णताजनित रोग तथा पिता से वियोगजन्य भय के संकेत।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:578",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Moon Antardasha: enemy decline, wealth, agriculture, home building, and friends",
+      "title_hi": "सूर्य महादशा में चन्द्र अन्तर्दशा: शत्रुक्षय, धनागम, कृषि, गृहनिर्माण और मित्र-संगम",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-04-O01",
+          "polarity": "SUPPORT",
+          "en": "Decline of enemies, relief from distress, financial gain, agricultural activity, home-building/renovation, and pleasant union with friends; minor caution regarding waterborne ailments.",
+          "hi": "शत्रुओं का क्षय, कष्टों की शांति, धनागम, कृषि कार्य, गृहनिर्माण और मित्रों का सहयोग; जलजनित रोगों के प्रति हल्की सावधानी अपेक्षित।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "property",
+            "social",
+            "health"
+          ],
+          "events": [
+            "wealth_gain",
+            "conflict_resolution",
+            "property_activity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Third pada 'क्षयानलप्रतिहतिरकर्दायकं' shows Wikisource OCR corruption; rendered conservatively."
+      ]
+    },
+    {
+      "rule_id": "PH-21-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:579",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Mars Antardasha: illness, loss of status, kin conflict, and wealth loss",
+      "title_hi": "सूर्य महादशा में मंगल अन्तर्दशा: रोग, पदच्युति, स्वकुल विरोध, राजभय और धनहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-05-O01",
+          "polarity": "CAUTION",
+          "en": "Onset of illness, loss of position, trouble from enemies, skin/ulcer or complexion disorder, conflict with one's own kinsmen, fear from ruler/authority, and loss of wealth.",
+          "hi": "रोग का आगमन, पद-हानि, शत्रु-पीड़ा, त्वचा या व्रण/वर्ण विकार, स्वजनों से विरोध, राजभय और धनहानि के संकेत।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "career",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "health_issue",
+            "status_loss",
+            "family_conflict",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Text reads 'वर्णोद्भवः' (skin/complexion change); some editions read 'व्रणोद्भवः' (boils/ulcers)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:580",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Rahu Antardasha: enemies, wealth loss, poison fear, and head/eye trouble",
+      "title_hi": "सूर्य महादशा में राहु अन्तर्दशा: शत्रुवृद्धि, धनहृति, आपत्ति, विषभय व शिरो-नेत्र रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-06-O01",
+          "polarity": "CAUTION",
+          "en": "Rise of enemies, theft or loss of wealth, onset of calamities, fear of poison, sensual delusion or clouded judgment, and severe ailments of the head and eyes.",
+          "hi": "शत्रुओं का उदय, धन की हानि, आपत्तियों का आगमन, विष का भय, विषय-मोह व विवेक-भ्रम तथा सिर और नेत्रों में अधिक पीड़ा के संकेत।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "health",
+            "legal"
+          ],
+          "events": [
+            "wealth_loss",
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:581",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Jupiter Antardasha: enemy decline, diverse wealth, worship, alongside ear/wasting ailment",
+      "title_hi": "सूर्य महादशा में गुरु अन्तर्दशा: शत्रुक्षय, विविध धनलाभ व धर्मकर्म के साथ कर्ण व यक्ष्म रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-07-O01",
+          "polarity": "MIXED",
+          "en": "Decline of enemies, steady gain of diverse wealth, worship of deities and honoring learned elders and relatives; accompanied by ear strain/ailment and susceptibility to wasting/chronic fatigue illness.",
+          "hi": "शत्रुओं का क्षय, प्रतिदिन विविध प्रकार से धनप्राप्ति, देवपूजन व गुरु-ब्राह्मण-बंधु सत्कार; साथ ही कान की पीड़ा और क्षय/दुर्बलताजनित रोग की आशंका।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "spirituality",
+            "health"
+          ],
+          "events": [
+            "wealth_gain",
+            "conflict_resolution",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Fourth pada repeats 'गोपशति' (OCR duplication); clearly refers to Jupiter entering Sun's dasha."
+      ]
+    },
+    {
+      "rule_id": "PH-21-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:582",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Saturn Antardasha: wealth loss, child separation, spouse illness, heavy expenses",
+      "title_hi": "सूर्य महादशा में शनि अन्तर्दशा: धनहानि, संतान विरह, स्त्री रोग, भारी व्यय व कफ पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-08-O01",
+          "polarity": "CAUTION",
+          "en": "Financial loss, separation from children, illness of spouse, heavy expenditure, sudden loss of attendants or possessions, fatigue/impurity, and phlegmatic (kapha) disorders.",
+          "hi": "धन की हानि, संतान से विरह, जीवनसाथी का रोग, अधिक व्यय, सेवकों या साधनों की अचानक हानि, मलिनता और कफजनित पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "family",
+            "health"
+          ],
+          "events": [
+            "wealth_loss",
+            "family_separation",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:583",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Mercury Antardasha: skin ailments, digestive trouble, property loss",
+      "title_hi": "सूर्य महादशा में बुध अन्तर्दशा: चर्मरोग, कामिला, उदर-कटि पीड़ा, भूमि-क्षय व त्रिदोष भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-09-O01",
+          "polarity": "CAUTION",
+          "en": "Skin eruptions, leprosy-like disorders or jaundice, vomiting/digestive disturbance, pain in abdomen and waist, loss of land/property, and risk of tri-dosha illness.",
+          "hi": "खुजली, फुंसी, कुष्ठ या कामिला जैसे रोग, वमन/पाचन विकार, पेट और कमर में पीड़ा, भूमि-हानि और त्रिदोषजनित रोग का भय।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "property"
+          ],
+          "events": [
+            "health_issue",
+            "property_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'विचन्चिका' (for विचर्चिका) and 'विशर्धनं' (for विसर्ग/वमनजनित विकार)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:584",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Ketu Antardasha: friend loss, family strife, status loss, elder's illness",
+      "title_hi": "सूर्य महादशा में केतु अन्तर्दशा: मित्रहानि, कुटुम्ब कलह, धन-पद च्युति व गुरुजन रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-10-O01",
+          "polarity": "CAUTION",
+          "en": "Loss or distress of friends, conflict with kinsmen and family, fear from enemies, loss of wealth and position, illness of an elder/guru, and severe pain in feet and head.",
+          "hi": "मित्रों की हानि, स्वजनों व कुटुम्ब से कलह, शत्रु-भय, धन व पद की हानि, गुरुजन का रोग और पैरों तथा सिर में तीव्र पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "career",
+            "finance",
+            "health"
+          ],
+          "events": [
+            "family_conflict",
+            "status_loss",
+            "wealth_loss",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'सुहृव्द्ययुः' (for सुहृद्व्ययः)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:585",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha / Venus Antardasha: head/abdominal pain, property loss, family discomfort",
+      "title_hi": "सूर्य महादशा में शुक्र अन्तर्दशा: शिरोरुजा, उदर-गुद पीड़ा, गृह-धन हानि व स्त्री-संतान असुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-11-O01",
+          "polarity": "CAUTION",
+          "en": "Headache, stomach and pelvic/rectal pain, engagement in agriculture alongside loss of house, wealth, and grain, and notable discomfort or distress for children and spouse.",
+          "hi": "सिरदर्द, पेट व गुदा संबंधी पीड़ा, कृषि कार्य के साथ गृह-धन-धान्य की हानि तथा संतान व जीवनसाथी को अत्यधिक असुख।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "property",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "wealth_loss",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:586",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Moon Antardasha: spouse/family joy, fine garments, maternal benefit",
+      "title_hi": "चन्द्र महादशा में चन्द्र अन्तर्दशा: स्त्री-संतान सुख, शुभ वस्त्र, सत्संग व मातृपक्ष लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-12-O01",
+          "polarity": "SUPPORT",
+          "en": "Acquisition or joy of spouse and children, clean and fine garments, company of virtuous learned persons, auspicious results for the mother, and marital happiness.",
+          "hi": "जीवनसाथी व संतान सुख की प्राप्ति, स्वच्छ-उत्तम वस्त्रों का लाभ, श्रेष्ठ विद्वानों का समागम, माता को शुभ फल और दाम्पत्य सुख।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "relationships",
+            "social"
+          ],
+          "events": [
+            "relationship_gain",
+            "family_growth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Text reads 'स्त्रीप्रजाप्तिः' (spouse and progeny gain)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:587",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Mars Antardasha: bilious/blood ailments, enemies, thieves, wealth/honor loss",
+      "title_hi": "चन्द्र महादशा में मंगल अन्तर्दशा: पित्त-रक्त रोग, क्लेश, रिपु-चोर पीड़ा व वित्त-मान हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-13-O01",
+          "polarity": "CAUTION",
+          "en": "Bilious, heat/fire, and blood-related ailments, mental distress and sorrow, trouble from enemies and thieves, and loss of wealth and reputation.",
+          "hi": "पित्त, अग्नि व रक्तजनित रोग, क्लेश व दुःख, शत्रु और चोरों से पीड़ा तथा धन और सम्मान की हानि।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "health_issue",
+            "wealth_loss",
+            "reputation_loss"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:588",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Rahu Antardasha: acute illness, rising enemies, wind/lightning fear, fever",
+      "title_hi": "चन्द्र महादशा में राहु अन्तर्दशा: तीव्र दोष, शत्रुवृद्धि, बन्धु रोग, वायु-अशनि भय व ज्वर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-14-O01",
+          "polarity": "CAUTION",
+          "en": "Acute doshic illness, increase of enemies, illness among relatives, fear and pain from wind or lightning/sudden accidents, and fever triggered by food or drink.",
+          "hi": "तीव्र रोगदोष, शत्रुओं की वृद्धि, बंधुओं की बीमारी, वायु व वज्र/अकस्मात दुर्घटना का भय तथा अन्न-पानजनित ज्वर।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "social"
+          ],
+          "events": [
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:589",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Jupiter Antardasha: charity, happiness, garments/friends, royal honor",
+      "title_hi": "चन्द्र महादशा में गुरु अन्तर्दशा: दान-धर्म, सुखोदय, वस्त्र-भूषण, मित्रसंगम व राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-15-O01",
+          "polarity": "SUPPORT",
+          "en": "Devotion to charity and dharma, rise of happiness, gain of garments and ornaments, reunion with friends, and great honor from the ruler or authorities.",
+          "hi": "दान और धर्म में रुचि, सुख का उदय, वस्त्र-आभूषण की प्राप्ति, मित्रों का समागम और शासन/उच्चाधिकारियों से अत्यधिक सम्मान।",
+          "domains": [
+            "dasha_timing",
+            "spirituality",
+            "finance",
+            "social",
+            "career"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:590",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Saturn Antardasha: multiple ailments, distress via loved ones, vitality risk",
+      "title_hi": "चन्द्र महादशा में शनि अन्तर्दशा: अनेक रोग, मित्र-पुत्र-स्त्री रोग से व्यसन व प्राणहानि भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-16-O01",
+          "polarity": "CAUTION",
+          "en": "Affliction from multiple illnesses, severe distress arising from illness of friends, children, and spouse, and serious risk to vitality.",
+          "hi": "अनेक रोगों से कष्ट, मित्र-संतान-जीवनसाथी के रोग से महान व्यथा और जीवन-ऊर्जा/प्राण संकट की आशंका।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text literally mentions 'प्राणहानिः'; rendered cautiously as serious vitality risk."
+      ]
+    },
+    {
+      "rule_id": "PH-21-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:591",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Mercury Antardasha: continuous wealth, vehicles, ornaments, mental clarity",
+      "title_hi": "चन्द्र महादशा में बुध अन्तर्दशा: निरंतर धन, वाहन-पशु, आभूषण, सुख-सम्पत्ति व चित्तबोध",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-17-O01",
+          "polarity": "SUPPORT",
+          "en": "Continuous gain of wealth, conveyances (elephants, horses), and cattle, ornaments, comfort and prosperity, and awakening of mental clarity and intellect.",
+          "hi": "निरंतर धन, हाथी-घोड़े/वाहन और गोधन की प्राप्ति, आभूषण, सुख-सम्पत्ति और चित्त-बुद्धि में निर्मलता/बोध।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "property",
+            "education"
+          ],
+          "events": [
+            "wealth_gain",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Wikisource merged verses 17 and 18 into a single record (uid:591); extracted cleanly as separate rules."
+      ]
+    },
+    {
+      "rule_id": "PH-21-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:591",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Ketu Antardasha: mental unrest, loss of wealth, relatives, water fear",
+      "title_hi": "चन्द्र महादशा में केतु अन्तर्दशा: चित्तहानि, सम्पदा-च्युति, बन्धुहानि, जलभय व भृत्यहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-18-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of mental peace, decline of wealth/prosperity, harm or loss to relatives, fear from water, and loss/affliction of servants or helpers.",
+          "hi": "मानसिक अशांति, धन-सम्पत्ति की हानि, बंधुओं की क्षति, जल से भय और सेवकों की हानि।",
+          "domains": [
+            "dasha_timing",
+            "mental_health",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "wealth_loss",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Wikisource merged verses 17 and 18 into a single record (uid:591); 'सपदश्च्युतिः' read as 'संपदश्च्युतिः'."
+      ]
+    },
+    {
+      "rule_id": "PH-21-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:592",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Venus Antardasha: trade, water transport, ornaments, agriculture, family growth",
+      "title_hi": "चन्द्र महादशा में शुक्र अन्तर्दशा: जलयान-व्यापार, धन-भूषण, कृषि व पुत्र-मित्र-धान्य वृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-19-O01",
+          "polarity": "SUPPORT",
+          "en": "Gains from water transport, wealth, ornaments, women/marital comforts, buying and selling, and agriculture; union and prosperity of children, friends, cattle, and grain.",
+          "hi": "जलयात्रा/नौपरिवहन, धन, आभूषण, स्त्री-सुख, क्रय-विक्रय और कृषि कार्यों से लाभ तथा संतान, मित्र, पशु व धान्य की वृद्धि।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "family",
+            "travel"
+          ],
+          "events": [
+            "wealth_gain",
+            "family_growth",
+            "business_activity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:593",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha / Sun Antardasha: royal honor, valor, healing, enemy decline",
+      "title_hi": "चन्द्र महादशा में सूर्य अन्तर्दशा: राजसम्मान, पराक्रम, रोगशांति व शत्रुपक्ष क्षय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-20-O01",
+          "polarity": "SUPPORT",
+          "en": "Great honor from ruler/authority, valor and courage, pacification of illness, and defeat or decline of enemies; mild susceptibility to bilious and wind ailments.",
+          "hi": "शासक से अत्यधिक सम्मान, पराक्रम, रोगों की शांति और शत्रुपक्ष का पतन; पित्त-वायुजनित रोग के प्रति हल्की सावधानी।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "health"
+          ],
+          "events": [
+            "status_rise",
+            "conflict_resolution",
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:594",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Mars Antardasha: heat/wound risk, sibling separation, land disputes",
+      "title_hi": "मंगल महादशा में मंगल अन्तर्दशा: पित्त-उष्ण रोग, व्रणभय, भ्रातृ-वियोग व भूमि विवाद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-21-O01",
+          "polarity": "CAUTION",
+          "en": "Bilious/heat ailments and fear of wounds, separation from siblings, opposition from kinsmen, fire, enemies, rulers, and thieves; wealth/prosperity may come through land disputes.",
+          "hi": "पित्त व उष्णताजनित रोग, घाव का भय, भाइयों से वियोग, स्वजन-अग्नि-शत्रु-राज-चोर से विरोध; भूमि-विवाद के माध्यम से धनलाभ संभव।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "family",
+            "property",
+            "legal"
+          ],
+          "events": [
+            "health_issue",
+            "family_separation",
+            "legal_dispute"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:595",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Rahu Antardasha: weapon/fire/poison peril, eye/head illness, vitality risk",
+      "title_hi": "मंगल महादशा में राहु अन्तर्दशा: शस्त्र-अग्नि-चोर-राजभय, विषार्ति, नेत्र-शिर रोग व प्राण संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-22-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from weapons, fire, thieves, enemies, and rulers; affliction from poison, dry/eye/head ailments, loss of elders/relatives, and great calamity or severe vitality risk.",
+          "hi": "शस्त्र, अग्नि, चोर, शत्रु व शासन से भय, विषपीड़ा, नेत्र व सिर के रोग, गुरुजनों/बंधुओं की हानि तथा महान आपत्ति या प्राण-संकट की आशंका।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "legal",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'शुक्ष्यक्षिशीर्षजगदो'. Classical text mentions 'प्राणव्ययः'; rendered cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-21-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:596",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Jupiter Antardasha: worship, pilgrimage, children/friends growth, ear/kapha trouble",
+      "title_hi": "मंगल महादशा में गुरु अन्तर्दशा: देव-द्विज अर्चा, तीर्थसेवा, संतान-मित्र वृद्धि व कर्ण/कफ रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-23-O01",
+          "polarity": "MIXED",
+          "en": "Worship of deities and learned, pilgrimage and meritorious deeds, constant hospitality, and growth of children and friends; accompanied by excessive ear pain or phlegm ailment.",
+          "hi": "देव-ब्राह्मण पूजन, तीर्थ व पुण्यकर्मों का सेवन, अतिथि सत्कार और संतान-मित्रों की वृद्धि; साथ ही अत्यधिक कान की पीड़ा या कफ रोग की संभावना।",
+          "domains": [
+            "dasha_timing",
+            "spirituality",
+            "family",
+            "health"
+          ],
+          "events": [
+            "family_growth",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:597",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Saturn Antardasha: setbacks to family, calamities, theft, heat/wind trouble",
+      "title_hi": "मंगल महादशा में शनि अन्तर्दशा: संतान-स्त्री-गुरुजन कष्ट, आपत्ति, धनहरण व अरिभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-24-O01",
+          "polarity": "CAUTION",
+          "en": "Successive setbacks or affliction to children, spouse, and elders, countless calamities and inner grief, financial loss and theft, fear from enemies, and heat/wind/fire troubles.",
+          "hi": "संतान, जीवनसाथी और गुरुजनों को क्रमशः कष्ट, अगणित आपत्तियां व आंतरिक दुःख, धनहानि/चोरी, शत्रुभय और उष्णता-वायु-अग्नि संबंधी पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "finance",
+            "health"
+          ],
+          "events": [
+            "wealth_loss",
+            "family_conflict",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text uses 'विनाशः' for family members; framed cautiously as setbacks/affliction."
+      ]
+    },
+    {
+      "rule_id": "PH-21-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:598",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Mercury Antardasha: enemies, thieves, wealth/cattle loss, authority trouble",
+      "title_hi": "मंगल महादशा में बुध अन्तर्दशा: शत्रुभय, चोर-उपद्रव, धन-पशु हानि व राजपीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-25-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from enemies, severe trouble from thieves, loss of wealth, misfortune to cattle and vehicles, association with hostile persons, trouble from ruler, or rivalry with subordinates.",
+          "hi": "शत्रुभय, चोरों से भारी उपद्रव, धनहानि, पशु-वाहन की क्षति, अमित्र जनों का साथ, शासन से पीड़ा और अधीनस्थों से वैर।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "property",
+            "legal"
+          ],
+          "events": [
+            "wealth_loss",
+            "adversity",
+            "legal_dispute"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:599",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Ketu Antardasha: sudden accident/fire/weapon harm, wealth loss, vitality risk",
+      "title_hi": "मंगल महादशा में केतु अन्तर्दशा: अकस्मात अशनि-अग्नि-शस्त्र पीड़ा, वित्तनाश व प्राण/स्त्री संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-26-O01",
+          "polarity": "CAUTION",
+          "en": "Sudden fear of lightning/accidents, trouble from fire and weapons, bodily displacement or harm, destruction of wealth, and severe vitality risk or affliction to spouse.",
+          "hi": "अचानक वज्र/दुर्घटना का भय, अग्नि व शस्त्र से पीड़ा, देह-कष्ट या धननाश तथा प्राण-संकट या जीवनसाथी को गंभीर कष्ट की आशंका।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "finance",
+            "relationships"
+          ],
+          "events": [
+            "health_issue",
+            "wealth_loss",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text mentions 'अपगमनमसुभ्यो' and 'योषितो वा विनाशः'; rendered cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-21-27-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:600",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Venus Antardasha: conflict humiliation, exile, theft, eye trouble",
+      "title_hi": "मंगल महादशा में शुक्र अन्तर्दशा: विवाद में अपमान, स्वदेश से प्रवास, चोरी, नेत्र व परिजन हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-27-O01",
+          "polarity": "CAUTION",
+          "en": "Humiliation in dispute or conflict, living away from homeland, theft of wealth by thieves, eye affliction (especially left eye), and loss or distress of attendants/dependents.",
+          "hi": "संघर्ष/विवाद में अपमान, स्वदेश से प्रवास, चोरों द्वारा धनहरण, नेत्र (वाम नेत्र) में विकार और परिजनों की हानि।",
+          "domains": [
+            "dasha_timing",
+            "travel",
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": [
+            "relocation",
+            "wealth_loss",
+            "health_issue",
+            "reputation_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'वमनेत्रोपरोधः' (for 'वामनेत्रोपरोधः', left-eye affliction)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-28-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:601",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Sun Antardasha: royal honor, conflict influence, wealth via boldness",
+      "title_hi": "मंगल महादशा में सूर्य अन्तर्दशा: राजसम्मान, युद्धप्रभाव, धन-धान्य-परिजन समृद्धि व साहस से लक्ष्मी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-28-O01",
+          "polarity": "SUPPORT",
+          "en": "Honor from ruler/authority, influence and victory in conflict, prosperity in attendants, wealth, grain, and domestic splendor, and fortune attained through bold enterprise.",
+          "hi": "शासक से सम्मान, संघर्ष में प्रभाव, परिजन-धन-धान्य और गृह-ऐश्वर्य की वृद्धि तथा साहसिक प्रयासों से लक्ष्मी की प्राप्ति।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "finance"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "victory"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'यद्धलब्धप्रभावः' (for 'युद्धलब्धप्रभावः')."
+      ]
+    },
+    {
+      "rule_id": "PH-21-29-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:602",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha / Moon Antardasha: wealth, children, gems, alongside elders' distress and bile/spleen",
+      "title_hi": "मंगल महादशा में चन्द्र अन्तर्दशा: धन-संतान-वस्त्र-रत्न लाभ के साथ गुरुजन पीड़ा व गुल्म-पित्त रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-29-O01",
+          "polarity": "MIXED",
+          "en": "Gain of diverse wealth and children, separation from enemies, gain of clothes, beds, ornaments, gems, and prosperity; alongside distress to elders and abdominal/bilious ailments.",
+          "hi": "विविध धन व संतान की प्राप्ति, शत्रुओं से मुक्ति, वस्त्र-शय्या-आभूषण-रत्न की समृद्धि; साथ ही गुरुजनों को पीड़ा और गुल्म/पित्त संबंधी रोग।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "family",
+            "health"
+          ],
+          "events": [
+            "wealth_gain",
+            "family_growth",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-30-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:603",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Rahu Antardasha: poison/water/serpent peril, illicit ties, harsh speech",
+      "title_hi": "राहु महादशा में राहु अन्तर्दशा: विष-जल-सर्प भय, परस्त्री-संग, इष्ट-च्युति व दुष्टजन व्यथा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-30-O01",
+          "polarity": "CAUTION",
+          "en": "Poison or water-borne ailments and fear/sight of venomous creatures, involvement with another's spouse/illicit ties, loss of desired objects, harsh/inauspicious speech, and distress from wicked people.",
+          "hi": "विष व जलजनित रोग, सर्प-भय, अनैतिक संबंध, इष्ट वस्तु या व्यक्ति का वियोग, अशुभ वाणी और दुष्ट लोगों से कष्ट।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "relationships",
+            "social"
+          ],
+          "events": [
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-31-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:604",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Jupiter Antardasha: comfort, worship, good health, scriptural study",
+      "title_hi": "राहु महादशा में गुरु अन्तर्दशा: सुख, देव-विप्र पूजन, आरोग्यता, स्त्री-संगम व शास्त्रचिंतन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-31-O01",
+          "polarity": "SUPPORT",
+          "en": "Arrival of comfort, worship of deities and learned persons, freedom from illness, company of women/marital harmony, and contemplation of meritorious and scriptural truths.",
+          "hi": "सुख की प्राप्ति, देवताओं व विद्वानों का पूजन, रोगमुक्ति, स्त्री-समागम/दाम्पत्य सौख्य और पुण्य व शास्त्रार्थ के विचार।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "spirituality",
+            "education",
+            "relationships"
+          ],
+          "events": [
+            "health_recovery",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-32-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:605",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Saturn Antardasha: wind/bile harm, family discord, servant and status loss",
+      "title_hi": "राहु महादशा में शनि अन्तर्दशा: वायु-पित्त रोग, पुत्र-स्त्री-भाई कलह, भृत्यनाश व पदच्युति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-32-O01",
+          "polarity": "CAUTION",
+          "en": "Bodily harm from wind and bilious disorders, conflict with children, spouse, and siblings, loss of servants/helpers, and loss of position.",
+          "hi": "वायु व पित्तजनित रोग से शरीर-क्षति, संतान-पत्नी-भाइयों से कलह, सेवकों की हानि और पदच्युति।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "family",
+            "career"
+          ],
+          "events": [
+            "health_issue",
+            "family_conflict",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-33-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:606",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Mercury Antardasha: children, wealth, friends, skills, yet mental censure",
+      "title_hi": "राहु महादशा में बुध अन्तर्दशा: संतान-धन-मित्र लाभ और कौशल के साथ मनोविनिन्द्यत्व",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-33-O01",
+          "polarity": "MIXED",
+          "en": "Attainment of children and wealth, union with friends, and clever skill in undertakings, ornaments, and craftsmanship; yet notable mental disrepute or self-reproach.",
+          "hi": "संतान व धन की सिद्धि, मित्रों का समागम, कार्य-कौशल व आभूषण-शिल्प में निपुणता; परंतु मन में अत्यधिक ग्लानि या निंदा की अनुभूति।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "finance",
+            "career",
+            "mental_health"
+          ],
+          "events": [
+            "wealth_gain",
+            "family_growth",
+            "reputation_loss"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-34-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:607",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Ketu Antardasha: fever/fire/weapon fear, headache, tremors, friend quarrels",
+      "title_hi": "राहु महादशा में केतु अन्तर्दशा: ज्वर-अग्नि-शस्त्र-शत्रु भय, शिरोरुजा, कम्पन व मित्र-कलह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-34-O01",
+          "polarity": "CAUTION",
+          "en": "Fear of fever, fire, weapons, and enemies, headache, trembling of the body, distress to friends and elders, pain from poison or wounds, and quarrels with friends.",
+          "hi": "ज्वर, अग्नि, शस्त्र व शत्रु से भय, सिरदर्द, शरीर में कम्पन, मित्रों व गुरुजनों को कष्ट, विष-व्रण पीड़ा और मित्रों से कलह।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "social"
+          ],
+          "events": [
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-35-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:608",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Venus Antardasha: marriage, luxury, vehicles/land, alongside kapha/wind and kin strife",
+      "title_hi": "राहु महादशा में शुक्र अन्तर्दशा: कलत्र-लाभ, शय्या-सुख, वाहन-भूमि के साथ कफ-वायु रोग व स्वजन विरोध",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-35-O01",
+          "polarity": "MIXED",
+          "en": "Marriage/acquisition of spouse, comfort of beds and luxuries, gain of horses, elephants, and land; accompanied by phlegm and wind disorders and opposition from kinsmen.",
+          "hi": "विवाह/स्त्री-लाभ, शय्या व भोग-सुख, वाहन व भूमि की प्राप्ति; साथ ही कफ-वायुजनित रोग और स्वजनों से विरोध।",
+          "domains": [
+            "dasha_timing",
+            "relationships",
+            "property",
+            "health",
+            "family"
+          ],
+          "events": [
+            "marriage_or_relationship",
+            "asset_gain",
+            "health_issue",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-36-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:609",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Sun Antardasha: enemy/eye/poison/fire peril, family distress, royal fear",
+      "title_hi": "राहु महादशा में सूर्य अन्तर्दशा: अरि-व्यथा, नेत्रपीड़ा, विष-अग्नि-शस्त्र आघात, स्त्री-सुत कष्ट व राजभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-36-O01",
+          "polarity": "CAUTION",
+          "en": "Trouble from enemies, severe affliction to the eyes, injury from poison, fire, or weapons, onset of calamities, distress to spouse and children, and great fear from ruler/authority.",
+          "hi": "शत्रु-व्यथा, नेत्रों में अत्यधिक पीड़ा, विष-अग्नि-शस्त्र से आघात, आपत्तियों का उदय, पत्नी-संतान को कष्ट और शासन से महाभय।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "family",
+            "legal"
+          ],
+          "events": [
+            "health_issue",
+            "adversity",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-37-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:610",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Moon Antardasha: spouse affliction, quarrels, mental anguish, asset loss, water fear",
+      "title_hi": "राहु महादशा में चन्द्र अन्तर्दशा: वधू-कष्ट, कलह, मानसिक व्यथा, कृषि-धन-पशु क्षय व जलभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-37-O01",
+          "polarity": "CAUTION",
+          "en": "Affliction or loss to spouse, quarrels, mental anguish, loss in agriculture, trade, wealth, cattle, and progeny, calamity to friends, and fear from water.",
+          "hi": "जीवनसाथी को गंभीर कष्ट/क्षति, कलह, मानसिक रोग, कृषि-व्यापार-धन-पशु-संतान की हानि, मित्रों पर आपत्ति और जल से भय।",
+          "domains": [
+            "dasha_timing",
+            "relationships",
+            "mental_health",
+            "finance",
+            "social"
+          ],
+          "events": [
+            "wealth_loss",
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text uses 'वधूविनाशः'; framed cautiously as severe affliction/loss to spouse."
+      ]
+    },
+    {
+      "rule_id": "PH-21-38-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:611",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha / Mars Antardasha: ruler/fire/thief/weapon peril, heart/eye trouble, severe illness",
+      "title_hi": "राहु महादशा में मंगल अन्तर्दशा: राज-अग्नि-चोर-शस्त्र भय, महारोग, पदभ्रम व हृदय-नेत्र पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-38-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from ruler, fire, thieves, and weapons, severe illness or serious vitality threat, wandering or fall from position, and distress of the heart and eyes.",
+          "hi": "शासन, अग्नि, चोर व शस्त्र से भय, गंभीर रोग या प्राण-संकट की आशंका, पदच्युति/भ्रम तथा हृदय व नेत्रों में पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "career",
+            "legal"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk",
+            "status_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text mentions 'शरीरनाशः'; rendered cautiously as severe illness/vitality risk."
+      ]
+    },
+    {
+      "rule_id": "PH-21-39-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:612",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Jupiter Antardasha: fortune, honor, worthy children, preceptors, desires met",
+      "title_hi": "गुरु महादशा में गुरु अन्तर्दशा: सौभाग्य, कांति, मान, सत्पुत्र सिद्धि, राजसम्मान व इष्टसिद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-39-O01",
+          "polarity": "SUPPORT",
+          "en": "Rise of good fortune, radiance, great honor, and virtues; birth/gain of worthy children, honor from ruler, company of preceptors and virtuous people, and fulfillment of desires.",
+          "hi": "सौभाग्य, तेज, सम्मान व सद्गुणों का उदय, योग्य संतान की सिद्धि, राजसम्मान, आचार्य-साधुजनों का समागम और अभीष्ट कार्य की सिद्धि।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "family",
+            "spirituality"
+          ],
+          "events": [
+            "status_rise",
+            "family_growth",
+            "goal_fulfillment"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-40-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:613",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Saturn Antardasha: indulgence, family/cattle trouble, expenses, eye/child pain",
+      "title_hi": "गुरु महादशा में शनि अन्तर्दशा: व्यसन-संग, कुटुम्ब-पशु पीड़ा, धनव्यय, भय व नेत्र-संतान कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-40-O01",
+          "polarity": "CAUTION",
+          "en": "Association with vices/intoxicating indulgences (courtesans/alcohol), distress to family and cattle, heavy financial expenditure, great fear, eye ailment, and distress to children.",
+          "hi": "व्यसन व अवांछित संगति (वेश्या/मद्य आदि), कुटुम्ब व पशुओं को पीड़ा, अधिक धनव्यय, बड़ा भय, नेत्ररोग और संतान को कष्ट।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "family",
+            "health"
+          ],
+          "events": [
+            "wealth_loss",
+            "health_issue",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Wikisource verse 40 reads 'दैनकरे' (Sun), which duplicates verse 44 ('अर्के') and breaks Vimshottari order; canonically this position after Jupiter (39) and before Mercury (41) is Saturn (शनैश्चरे)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-41-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:614",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Mercury Antardasha: classical divergence between vices/doshas vs auspicious gains",
+      "title_hi": "गुरु महादशा में बुध अन्तर्दशा: व्यसन-त्रिदोष का मत तथा देव-द्विज अर्चन, संतान-धन-सुख का अपर मत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-41-O01",
+          "polarity": "MIXED",
+          "en": "One classical view warns of major vices (women, gambling, intoxicants) and tri-dosha disorders; the verse explicitly notes other authorities predict solely auspicious results—worship of deities/learned, children, wealth, and comfort.",
+          "hi": "एक मत के अनुसार स्त्री-द्यूत-मद्यजनित व्यसन व त्रिदोष रोग; परंतु श्लोक स्वयं अन्य आचार्यों का मत भी देता है कि केवल मंगल, देव-द्विज पूजन, संतान, धन और सुख की प्राप्ति होती है।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "spirituality",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse explicitly records two conflicting classical opinions ('केचिद्वदन्त्यपि च केवलमङ्गलाप्तिः')."
+      ]
+    },
+    {
+      "rule_id": "PH-21-42-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:615",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Ketu Antardasha: weapon wound, servant strife, family trouble, vitality risk",
+      "title_hi": "गुरु महादशा में केतु अन्तर्दशा: शस्त्रव्रण, भृत्यविरोध, चित्तव्यथा, पुत्र-स्त्री उपद्रव व प्राणभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-42-O01",
+          "polarity": "CAUTION",
+          "en": "Weapon wound/injury, opposition from servants, mental anguish, trouble involving children and spouse, separation from elders and friends, and vitality risk.",
+          "hi": "शस्त्र से चोट/घाव, सेवकों से विरोध, मानसिक व्यथा, संतान-पत्नी संबंधी उपद्रव, गुरुजन-मित्रों से वियोग और प्राण-संकट की आशंका।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "family",
+            "mental_health"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk",
+            "family_separation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text mentions 'प्राणच्युतिः'; rendered cautiously as vitality risk."
+      ]
+    },
+    {
+      "rule_id": "PH-21-43-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:616",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Venus Antardasha: diverse wealth, livestock, grain, family comforts, devotion",
+      "title_hi": "गुरु महादशा में शुक्र अन्तर्दशा: विविध धन-पशु-धान्य, स्त्री-पुत्र सुख, वस्त्र-भूषण व देव-द्विज पूजन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-43-O01",
+          "polarity": "SUPPORT",
+          "en": "Diverse gains of wealth, cattle, grain, attendants, spouse, children, food/drink, beds, garments, and ornaments; devotion to worship of deities and learned persons.",
+          "hi": "अनेक प्रकार के धन, पशु, धान्य, परिजन, स्त्री-संतान, अन्न-पान, शय्या, वस्त्र और आभूषण की प्राप्ति तथा देव-ब्राह्मण पूजन एवं उपासना में तत्परता।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "family",
+            "spirituality"
+          ],
+          "events": [
+            "wealth_gain",
+            "family_growth",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-44-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:617",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Sun Antardasha: victory, royal honor, fame, vehicles, institutional wealth",
+      "title_hi": "गुरु महादशा में सूर्य अन्तर्दशा: शत्रुजय, राजसम्मान, कीर्ति, वाहन-अश्व लाभ व व्यापक समृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-44-O01",
+          "polarity": "SUPPORT",
+          "en": "Victory over enemies, honor from ruler and gain of fame, boldness/intensity, acquisition of followers, horses, and vehicles, and broad prosperity of guilds, estates, towns, or nation.",
+          "hi": "शत्रुओं पर विजय, राजसम्मान व कीर्ति, प्रचण्ड पराक्रम, सेवक-अश्व-वाहन की प्राप्ति तथा श्रेणि, भूमि, नगर व राष्ट्र स्तर की समृद्धि।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "finance",
+            "social"
+          ],
+          "events": [
+            "victory",
+            "status_rise",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-45-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:618",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Moon Antardasha: enemy decline, wealth, agricultural fame, devotion",
+      "title_hi": "गुरु महादशा में चन्द्र अन्तर्दशा: स्त्री-सुख, शत्रुनाश, धनलाभ, कृषि-संपत्ति से कीर्ति व देवपूजन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-45-O01",
+          "polarity": "SUPPORT",
+          "en": "Abundance of women/marital alliances, destruction of enemies, financial gain, lofty fame through agriculture, wealth, and assets, and deep devotion to worship of deities and learned.",
+          "hi": "दाम्पत्य/स्त्री-पक्ष की वृद्धि, शत्रुनाश, धनलाभ, कृषि व संपत्ति से परम उन्नत कीर्ति और देव-ब्राह्मण पूजन में अत्यधिक निष्ठा।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "relationships",
+            "spirituality"
+          ],
+          "events": [
+            "wealth_gain",
+            "conflict_resolution",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-46-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:619",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Mars Antardasha: happy kin, gains from rivals, land honor, slight eye/elder issue",
+      "title_hi": "गुरु महादशा में मंगल अन्तर्दशा: बन्धु-संतोष, शत्रु से धनलाभ, भूमि-सत्कार व ईषत् गुरु/नेत्र पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-46-O01",
+          "polarity": "MIXED",
+          "en": "Satisfaction of relatives, wealth gain from enemy groups, honor for fine land/property, and renowned influence; accompanied by slight affliction to elders or minor eye injury.",
+          "hi": "बंधुओं की प्रसन्नता, शत्रुपक्ष से धनलाभ, उत्तम भूमि से सत्कार और प्रसिद्ध प्रभाव; साथ ही गुरुजन को हल्का कष्ट या नेत्र में थोड़ी क्षति की संभावना।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "property",
+            "family",
+            "health"
+          ],
+          "events": [
+            "wealth_gain",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-47-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:620",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha / Rahu Antardasha: kin distress, mental anguish, thieves, severe/stomach illness",
+      "title_hi": "गुरु महादशा में राहु अन्तर्दशा: बन्धु-कष्ट, मानसिक रोग, चोरभय, गुरु/उदर रोग व राजपीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-47-O01",
+          "polarity": "CAUTION",
+          "en": "Distress to relatives, great mental anguish and illness, fear from thieves, severe or abdominal disease, trouble from ruler/authority, enemy troubles, and severe setback/loss.",
+          "hi": "बंधुओं को संताप, अत्यधिक मानसिक व्यथा व रोग, चोरों से भय, गंभीर या उदरजनित रोग, शासन से पीड़ा, शत्रु-व्यसन और स्व-क्षति के संकेत।",
+          "domains": [
+            "dasha_timing",
+            "mental_health",
+            "health",
+            "legal",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "adversity",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-48-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:621",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Saturn Antardasha: agriculture/livestock rise, labor wealth, alongside wind illness",
+      "title_hi": "शनि महादशा में शनि अन्तर्दशा: कृषि-भृत्य-पशु अभ्युदय के साथ वायुरोग, आलस्य व कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-48-O01",
+          "polarity": "MIXED",
+          "en": "Progress in agriculture, older servants, and buffaloes/livestock, wealth through laboring/working classes, association with an older woman; alongside wind ailments, laziness/lethargy, and distress.",
+          "hi": "कृषि, वृद्ध सेवकों व महिष/पशुओं में उन्नति, श्रमजीवी वर्ग से धनलाभ व वृद्धा स्त्री का साथ; साथ ही वायुरोग, आलस्य और कष्ट।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "health",
+            "relationships"
+          ],
+          "events": [
+            "wealth_gain",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-49-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:622",
+      "verse_start": "49",
+      "verse_end": "49",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Mercury Antardasha: fortune, happy spouse, royal favor, yet tri-dosha/kin illness",
+      "title_hi": "शनि महादशा में बुध अन्तर्दशा: सौभाग्य, स्त्री-सुख, राजकृपा, विजय के साथ त्रिदोष व भाई-पुत्र रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-49-O01",
+          "polarity": "MIXED",
+          "en": "Good fortune/elegance, happiness of spouse, favor from ruler, victory and union with friends; accompanied by tri-dosha illness and ailments affecting siblings and children.",
+          "hi": "सौभाग्य, जीवनसाथी का सुख, शासन की कृपा, विजय और मित्र-संगम; साथ ही त्रिदोषजनित रोग तथा भाई-बहनों व संतान की अस्वस्थता।",
+          "domains": [
+            "dasha_timing",
+            "relationships",
+            "career",
+            "health",
+            "family"
+          ],
+          "events": [
+            "status_rise",
+            "victory",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-50-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:623",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Ketu Antardasha: wind/fire trouble, enemies, family discord, snake fear",
+      "title_hi": "शनि महादशा में केतु अन्तर्दशा: वायु-अग्नि पीड़ा, शत्रु-व्यसन, सुत-दारा कलह व सर्पभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-50-O01",
+          "polarity": "CAUTION",
+          "en": "Trouble from wind and fire, distress from enemies, constant discord with children and spouse, inauspicious sights/omens, and fear from serpents.",
+          "hi": "वायु व अग्नि से पीड़ा, शत्रुओं से व्यसन, संतान व जीवनसाथी से निरंतर कलह, अशुभ दृश्य/शकुन और सर्पभय।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "family",
+            "social"
+          ],
+          "events": [
+            "family_conflict",
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-51-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:624",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Venus Antardasha: family joy, wealth from agriculture/shipping, good fame",
+      "title_hi": "शनि महादशा में शुक्र अन्तर्दशा: मित्र-स्त्री-पुत्र सुख, कृषि-जलयान धनसंचय व शुभ कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-51-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness with friends, spouse, and children, accumulation of wealth from agriculture and water transport/trade, and auspicious fame.",
+          "hi": "मित्र, जीवनसाथी व संतान का सुख, कृषि व जलयात्रा/नौपरिवहन से धनसंचय और शुभ कीर्ति का उदय।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "finance",
+            "career"
+          ],
+          "events": [
+            "wealth_gain",
+            "status_rise",
+            "family_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-52-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:625",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Sun Antardasha: vitality risk, enemies, elder illness, stomach/eye trouble, loss",
+      "title_hi": "शनि महादशा में सूर्य अन्तर्दशा: प्राणभय, शत्रुभय, गुरुजन रोग, उदर-नेत्र पीड़ा व धन-धान्य हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-52-O01",
+          "polarity": "CAUTION",
+          "en": "Severe vitality risk or constant fear of enemies, illness among elders, stomach and eye ailments, and loss of wealth and grain.",
+          "hi": "प्राण-संकट या निरंतर शत्रुभय, गुरुजनों की बीमारी, पेट व नेत्रों के रोग तथा धन-धान्य की हानि।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text literally mentions 'मरणं'; rendered cautiously as severe vitality risk."
+      ]
+    },
+    {
+      "rule_id": "PH-21-53-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:626",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Moon Antardasha: spouse affliction, vitality risk, friend calamity, water/wind fear",
+      "title_hi": "शनि महादशा में चन्द्र अन्तर्दशा: वनिता-कष्ट, प्राण-संकट, मित्र-विपत्ति, रोग व जल-वायु भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-53-O01",
+          "polarity": "CAUTION",
+          "en": "Affliction or harm to spouse, severe vitality risk, calamity to friends, fear of disease, and intense fear from water and wind.",
+          "hi": "जीवनसाथी को गंभीर कष्ट/क्षति, प्राण-संकट की आशंका, मित्रों पर आपत्ति, रोगभय और जल व वायु से अत्यधिक भय।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "relationships",
+            "social"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text literally mentions 'मरणमेव'; rendered cautiously as severe vitality risk."
+      ]
+    },
+    {
+      "rule_id": "PH-21-54-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:627",
+      "verse_start": "54",
+      "verse_end": "54",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Mars Antardasha: status loss, kin strife, fever/fire/weapon/poison, eye risk",
+      "title_hi": "शनि महादशा में मंगल अन्तर्दशा: पदच्युति, स्वजन कलह, ज्वर-अग्नि-शस्त्र-विष, शत्रुवृद्धि व नेत्रभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-54-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of own position, quarrels with kinsmen, illness and fever, peril from fire, weapons, or poison, rise of enemies, internal ailment, and danger to eyes.",
+          "hi": "पदच्युति, स्वजनों से कलह, ज्वर व रोग, अग्नि-शस्त्र-विष से भय, शत्रुओं की वृद्धि, आंतरिक रोग और नेत्रों के लिए जोखिम।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "family",
+            "health"
+          ],
+          "events": [
+            "status_loss",
+            "family_conflict",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-55-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:628",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Rahu Antardasha: wrong path, vitality risk, urinary/abdominal illness, fever",
+      "title_hi": "शनि महादशा में राहु अन्तर्दशा: अपमार्ग-गमन, प्राण-संकट, प्रमेह/गुल्म भय व सतत ज्वर-क्षति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-55-O01",
+          "polarity": "CAUTION",
+          "en": "Straying onto an unrighteous/wrong path, severe vitality risk, fear of urinary/diabetic disorder (prameha) and severe abdominal/spleen mass (gulma), and continuous fever and physical harm.",
+          "hi": "अपमार्ग/गलत मार्ग पर गमन, प्राण-संकट की आशंका, प्रमेह या गंभीर गुल्म रोग का भय और निरंतर ज्वर एवं शारीरिक क्षति।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "ethics"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text literally mentions 'असुभिर्विरहः'; rendered cautiously as severe vitality risk."
+      ]
+    },
+    {
+      "rule_id": "PH-21-56-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:629",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha / Jupiter Antardasha: devotion and abundant wealth/grain, yet home/family affliction",
+      "title_hi": "शनि महादशा में गुरु अन्तर्दशा: देव-द्विज अभिरुचि व अधिक धन-धान्य के साथ गृह-पुत्र-दारा क्षति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-56-O01",
+          "polarity": "MIXED",
+          "en": "Inclination toward worship of deities and learned persons and substantial increase in wealth and grain; yet affliction or harm to house, children, and spouse.",
+          "hi": "देवताओं व विद्वानों के पूजन में रुचि तथा धन-धान्य की अत्यधिक वृद्धि; परंतु घर, संतान और जीवनसाथी को कष्ट या क्षति।",
+          "domains": [
+            "dasha_timing",
+            "spirituality",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "wealth_gain",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-57-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:630",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Mercury Antardasha: dharma, wise company, pure intellect, fame through learning",
+      "title_hi": "बुध महादशा में बुध अन्तर्दशा: धर्मनिष्ठा, विद्वत्संग, निर्मल बुद्धि, विद्या से यश व सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-57-O01",
+          "polarity": "SUPPORT",
+          "en": "Devotion to the path of dharma, company of the wise, pure intellect, wealth from scholars/learned persons, and great fame and lasting happiness through learning.",
+          "hi": "धर्ममार्ग में निष्ठा, विद्वानों की संगति, निर्मल बुद्धि, विद्वानों/ब्राह्मणों से धनलाभ और विद्या के माध्यम से बहुत यश व निरंतर सुख।",
+          "domains": [
+            "dasha_timing",
+            "education",
+            "spirituality",
+            "finance"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "academic_success"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-58-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:631",
+      "verse_start": "58",
+      "verse_end": "58",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Ketu Antardasha: grief/quarrels, trembling, hostile company, land/vehicle loss",
+      "title_hi": "बुध महादशा में केतु अन्तर्दशा: दुःख-शोक-कलह, अंगकम्पन, अमित्र संग व भूमि-वाहन हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-58-O01",
+          "polarity": "CAUTION",
+          "en": "Mind agitated by sorrow, grief, and quarrels, trembling of limbs, association with hostile persons, and loss of land/property and vehicles.",
+          "hi": "दुःख, शोक व कलह से व्याकुल मन, शरीर में कम्पन, अमित्र लोगों की संगति और भूमि व वाहनों की हानि।",
+          "domains": [
+            "dasha_timing",
+            "mental_health",
+            "health",
+            "property"
+          ],
+          "events": [
+            "property_loss",
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-59-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:632",
+      "verse_start": "59",
+      "verse_end": "59",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Venus Antardasha: worship, charity/dharma, garments, ornaments, friends",
+      "title_hi": "बुध महादशा में शुक्र अन्तर्दशा: देव-विप्र-गुरु पूजन, दान-धर्म, वस्त्र-भूषण व मित्र-संगम",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-59-O01",
+          "polarity": "SUPPORT",
+          "en": "Worship of deities, learned persons, and elders, devotion to charity and dharma, and gain of garments, ornaments, and union with friends.",
+          "hi": "देवताओं, विद्वानों व गुरुजनों का पूजन, दान-धर्म में तत्परता तथा वस्त्र, आभूषण और मित्रों के साथ की प्राप्ति।",
+          "domains": [
+            "dasha_timing",
+            "spirituality",
+            "social",
+            "finance"
+          ],
+          "events": [
+            "wealth_gain",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-60-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:633",
+      "verse_start": "60",
+      "verse_end": "60",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Sun Antardasha: wealth, gems, horses/vehicles, abundant food, royal honor",
+      "title_hi": "बुध महादशा में सूर्य अन्तर्दशा: सुवर्ण-रत्न-वाहन-अन्नपान से समृद्ध गृह व राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-60-O01",
+          "polarity": "SUPPORT",
+          "en": "Home enriched with gold, coral, horses, elephants/vehicles, and abundant food and drink, along with honor from the ruler/authority.",
+          "hi": "स्वर्ण, मूंगा/रत्न, घोड़े-हाथी/वाहन और अन्न-पान से परिपूर्ण गृह तथा शासन/राजा से सम्मान की प्राप्ति।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "property",
+            "career"
+          ],
+          "events": [
+            "wealth_gain",
+            "asset_gain",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-61-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:634",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Moon Antardasha: head/eye/throat/skin illness, risk to life",
+      "title_hi": "बुध महादशा में चन्द्र अन्तर्दशा: मस्तक-नेत्र-कण्ठ पीड़ा, कुष्ठ-दद्रु रोग व प्राणसंशय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-61-O01",
+          "polarity": "CAUTION",
+          "en": "Distress/ailment of the head, eye affliction, skin diseases (leprosy-like/ringworm), severe throat affliction, and serious risk to life/vitality.",
+          "hi": "सिर का रोग, नेत्रपीड़ा, कुष्ठ व दाद जैसे चर्मरोग, गले में अत्यधिक पीड़ा और प्राण-संशय की आशंका।",
+          "domains": [
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "health_issue",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text literally mentions 'प्राणसंशययुतिः'; rendered cautiously as serious vitality risk."
+      ]
+    },
+    {
+      "rule_id": "PH-21-62-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:635",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Mars Antardasha: fire/thief fear, eye trouble, grief, displacement, wind illness",
+      "title_hi": "बुध महादशा में मंगल अन्तर्दशा: अग्नि-चोर भय, नेत्ररोग, दुःख, स्थानहानि व वातरोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-62-O01",
+          "polarity": "CAUTION",
+          "en": "Fear of fire, eye ailment, fear of thieves, extreme sorrow, loss of residence or position, and wind (vata) disease.",
+          "hi": "अग्नि का भय, नेत्ररोग, चोरों का भय, अत्यधिक दुःख, निवास या स्थान की हानि और वातजनित रोग।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "property",
+            "career"
+          ],
+          "events": [
+            "health_issue",
+            "relocation",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-63-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:636",
+      "verse_start": "63",
+      "verse_end": "63",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Rahu Antardasha: honor/shelter/wealth loss, fire/poison/water fear, head/eye/stomach pain",
+      "title_hi": "बुध महादशा में राहु अन्तर्दशा: मान-आश्रय-धन हानि, अग्नि-विष-जल भय व शिर-नेत्र-उदर पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-63-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of honor or shelter/patronage, loss of wealth, fear from fire, poison, and water, and affliction of head, eyes, and stomach.",
+          "hi": "सम्मान अथवा आश्रय की हानि, धनक्षय, अग्नि-विष-जल से भय तथा सिर, नेत्र और पेट में पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "finance",
+            "health"
+          ],
+          "events": [
+            "reputation_loss",
+            "wealth_loss",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-64-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:637",
+      "verse_start": "64",
+      "verse_end": "64",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Jupiter Antardasha: end of illness/enemies, supreme knowledge, royal honor, dharma",
+      "title_hi": "बुध महादशा में गुरु अन्तर्दशा: रोग-शत्रु निवृत्ति, ब्रह्मसिद्धि, राजसम्मान व धर्म-तप उदय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-64-O01",
+          "polarity": "SUPPORT",
+          "en": "Cessation of illness and fear of enemies, attainment of supreme knowledge (brahma-siddhi), honor from ruler, and rise of righteousness and austerity.",
+          "hi": "रोग और शत्रुभय का निवारण, ब्रह्मज्ञान/उच्च ज्ञान की सिद्धि, शासन से सत्कार तथा धर्म और तप का उदय।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "spirituality",
+            "education",
+            "career"
+          ],
+          "events": [
+            "health_recovery",
+            "status_rise",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-65-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:638",
+      "verse_start": "65",
+      "verse_end": "65",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha / Saturn Antardasha: severe loss of wealth and dharma, failure of tasks, kapha/wind illness",
+      "title_hi": "बुध महादशा में शनि अन्तर्दशा: अर्थ-धर्म की भारी हानि, सर्वकार्य विफलता व कफ-वात रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-65-O01",
+          "polarity": "CAUTION",
+          "en": "Severe loss of both wealth and dharma/righteousness, failure across undertakings, and illness arising from phlegm and wind.",
+          "hi": "धन और धर्म की भारी हानि, सभी कार्यों में असफलता तथा कफ और वायु से उत्पन्न रोग।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "career",
+            "health"
+          ],
+          "events": [
+            "wealth_loss",
+            "task_failure",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-66-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:639",
+      "verse_start": "66",
+      "verse_end": "66",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Ketu Antardasha: enemy quarrels, friend opposition, bad news, fever, wealth loss",
+      "title_hi": "केतु महादशा में केतु अन्तर्दशा: शत्रु-कलह, मित्र-विरोध, अशुभ समाचार, ज्वर-दाह, प्रवास व वित्तनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-66-O01",
+          "polarity": "CAUTION",
+          "en": "Quarrel with enemies, opposition from friends, hearing inauspicious news, fever and bodily burning, going to another place/abode, and loss of wealth.",
+          "hi": "शत्रुओं से कलह, मित्रों से विरोध, अशुभ समाचार सुनना, ज्वर और शरीर में दाह, अन्य स्थान पर गमन और धननाश।",
+          "domains": [
+            "dasha_timing",
+            "social",
+            "health",
+            "travel",
+            "finance"
+          ],
+          "events": [
+            "wealth_loss",
+            "health_issue",
+            "relocation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-67-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:640",
+      "verse_start": "67",
+      "verse_end": "67",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Venus Antardasha: quarrels with learned/spouse/kin, daughter's birth, humiliation",
+      "title_hi": "केतु महादशा में शुक्र अन्तर्दशा: विप्र-स्त्री-स्वजन विरोध, कन्या-जन्म, अपमान व परोपताप",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-67-O01",
+          "polarity": "CAUTION",
+          "en": "Quarrel with learned persons, discord with spouse and one's own kinsmen, birth of a daughter, humiliation/insult, and distress/torment.",
+          "hi": "विद्वानों से कलह, जीवनसाथी और स्वजनों से विरोध, कन्या का जन्म, अपमान और मानसिक संताप।",
+          "domains": [
+            "dasha_timing",
+            "relationships",
+            "family",
+            "social"
+          ],
+          "events": [
+            "family_conflict",
+            "reputation_loss",
+            "family_growth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse pairs birth of a daughter ('कन्यकाप्रसूतिः') with interpersonal conflicts; neutrally factual."
+      ]
+    },
+    {
+      "rule_id": "PH-21-68-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:641",
+      "verse_start": "68",
+      "verse_end": "68",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Sun Antardasha: elder's loss, fever, kin/ruler conflict, foreign travel, kapha/wind",
+      "title_hi": "केतु महादशा में सूर्य अन्तर्दशा: गुरुजन-कष्ट, ज्वर, स्वजन-राज कलह, विदेश-गमन व कफ-वात रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-68-O01",
+          "polarity": "CAUTION",
+          "en": "Loss or passing of elders, fever distress, opposition from one's own people, foreign travel, conflict with ruler, and phlegm and wind ailments.",
+          "hi": "गुरुजन की हानि/वियोग, ज्वर-पीड़ा, स्वजनों से विरोध, विदेश यात्रा, शासन से कलह और कफ-वायुजनित रोग।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "health",
+            "travel",
+            "legal"
+          ],
+          "events": [
+            "health_issue",
+            "foreign_travel",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text mentions 'गुरुजनमरणं'; rendered cautiously as loss/passing of elders."
+      ]
+    },
+    {
+      "rule_id": "PH-21-69-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:642",
+      "verse_start": "69",
+      "verse_end": "69",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Moon Antardasha: easy wealth then loss, child separation/gain, attendants/women",
+      "title_hi": "केतु महादशा में चन्द्र अन्तर्दशा: सुलभ धनलाभ व हानि, संतान-विरह/दुःख और परिजन-प्रजा प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-69-O01",
+          "polarity": "MIXED",
+          "en": "Easily obtained ample wealth followed by loss, separation from children, sorrowful childbirth/offspring; alongside gain of attendants, women, and progeny.",
+          "hi": "आसानी से बहुत धनप्राप्ति और फिर हानि, संतान से विरह, कष्टप्रद संतान-प्रसूति; साथ ही परिजन, स्त्री और प्रजा/संतान की प्राप्ति।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "wealth_gain",
+            "wealth_loss",
+            "family_separation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse contains internal tension between 'सुतविरहो' (separation) and 'प्रजाप्रलाभः' (gain of progeny)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-70-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:643",
+      "verse_start": "70",
+      "verse_end": "70",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Mars Antardasha: kin quarrels, loss of relatives, serpent/thief/fire/enemy peril",
+      "title_hi": "केतु महादशा में मंगल अन्तर्दशा: स्वकुल-कलह, बन्धुनाश, सर्प-चोर-अग्नि भय व शत्रुपीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-70-O01",
+          "polarity": "CAUTION",
+          "en": "Quarrel with own kinsmen, loss of relatives, fear from serpents and thieves, fear of fire, and trouble from enemies.",
+          "hi": "स्वकुल के लोगों से कलह, बंधुओं की क्षति, सर्प और चोरों का भय, अग्नि-भय और शत्रुओं से पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "health",
+            "social"
+          ],
+          "events": [
+            "family_conflict",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-71-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:644",
+      "verse_start": "71",
+      "verse_end": "71",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Rahu Antardasha: enemy quarrels, ruler/fire/thief/serpent fear, wicked speech",
+      "title_hi": "केतु महादशा में राहु अन्तर्दशा: शत्रु-कलह, राज-अग्नि-चोर-सर्प भय, खलवचन व दुरिष्ट चेष्टा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-71-O01",
+          "polarity": "CAUTION",
+          "en": "Quarrel caused by enemies, fear from ruler, fire, thieves, and serpents, harsh speech from wicked people, and inauspicious deeds/conduct.",
+          "hi": "शत्रुओं से कलह, शासन, अग्नि, चोर व सर्प से भय, दुष्ट लोगों के कटु वचन और अशुभ चेष्टा/कर्म।",
+          "domains": [
+            "dasha_timing",
+            "legal",
+            "social",
+            "ethics"
+          ],
+          "events": [
+            "adversity",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-72-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:645",
+      "verse_start": "72",
+      "verse_end": "72",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Jupiter Antardasha: worthy child, worship, land/wealth/gifts, royal honor",
+      "title_hi": "केतु महादशा में गुरु अन्तर्दशा: उत्तम संतान, देवपूजा, भूमि-धन-उपहार प्राप्ति व राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-72-O01",
+          "polarity": "SUPPORT",
+          "en": "Birth of a worthy child, worship of deities, gain of land and wealth, wealth through gifts/offerings, accumulation of riches, and honor from ruler.",
+          "hi": "उत्तम संतान का जन्म, देवपूजन, भूमि व धन की प्राप्ति, उपहारों से धनसिद्धि, धनसंचय और शासक से सम्मान।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "spirituality",
+            "finance",
+            "property",
+            "career"
+          ],
+          "events": [
+            "family_growth",
+            "wealth_gain",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-73-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:646",
+      "verse_start": "73",
+      "verse_end": "73",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Saturn Antardasha: servant loss, distress, enemy conflict, limb injury, wealth/status loss",
+      "title_hi": "केतु महादशा में शनि अन्तर्दशा: परिजन-हानि, परोपताप, शत्रु-विग्रह, अंगभंग व धन-पद च्युति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-73-O01",
+          "polarity": "CAUTION",
+          "en": "Loss or harm to attendants/servants, distress caused by others, conflict with enemies, physical injury/impairment of limbs, and loss of wealth and position.",
+          "hi": "सेवकों/परिजनों की हानि, दूसरों से संताप, शत्रुओं से विग्रह, अंग-भंग/चोट और धन तथा पद की च्युति।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "career",
+            "finance",
+            "social"
+          ],
+          "events": [
+            "health_issue",
+            "status_loss",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-74-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:647",
+      "verse_start": "74",
+      "verse_end": "74",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha / Mercury Antardasha: child birth, lord's praise, land/wealth, yet enemy/cattle/farm harm",
+      "title_hi": "केतु महादशा में बुध अन्तर्दशा: संतान-जन्म, प्रभु-प्रशंसा, भूमि-धन के साथ शत्रुपीड़ा व पशु-कृषि हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "KE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-74-O01",
+          "polarity": "MIXED",
+          "en": "Praise from lord/ruler, gain of land and wealth (likely also birth of a worthy child); accompanied by trouble from chief enemies and harm to cattle and agriculture.",
+          "hi": "स्वामी/शासक से प्रशंसा, भूमि व धन की सिद्धि (संभवतः उत्तम संतान का जन्म भी); साथ ही प्रमुख शत्रुओं से पीड़ा तथा पशु व कृषि की हानि।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "property",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "wealth_gain",
+            "status_rise",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'सुतवर्जननं'; likely 'सुतवरजननं' (birth of good child, matching v72), though literally 'abandonment of child' if unemended."
+      ]
+    },
+    {
+      "rule_id": "PH-21-75-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:648",
+      "verse_start": "75",
+      "verse_end": "75",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Venus Antardasha: garments, ornaments, vehicles, marital joy, royal wealth",
+      "title_hi": "शुक्र महादशा में शुक्र अन्तर्दशा: वस्त्र-भूषण-वाहन-सुगन्ध, दाम्पत्य सुख, तेज व राजधन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "VE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-75-O01",
+          "polarity": "SUPPORT",
+          "en": "Enjoyment of garments, ornaments, vehicles, and fragrances/sandalwood, marital/romantic happiness and prosperity, radiance/splendor, and gains of wealth from ruler.",
+          "hi": "वस्त्र, आभूषण, वाहन व चंदन/सुगन्ध का सुख, दाम्पत्य/प्रमदा सुख व संपत्ति, तेज की वृद्धि और शासक से धनलाभ।",
+          "domains": [
+            "dasha_timing",
+            "relationships",
+            "finance",
+            "property"
+          ],
+          "events": [
+            "wealth_gain",
+            "relationship_gain",
+            "asset_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-76-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:649",
+      "verse_start": "76",
+      "verse_end": "76",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Sun Antardasha: eye/side/cheek ailments, royal fear, trouble to elders/kin",
+      "title_hi": "शुक्र महादशा में सूर्य अन्तर्दशा: नेत्र-कुक्षि-कपोल रोग, राजभय व गुरु-कुल-बन्धु पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-76-O01",
+          "polarity": "CAUTION",
+          "en": "Onset of ailments affecting eyes, abdomen/sides, and cheeks, fear from ruler/authority, and trouble to elders, family, and kinsmen.",
+          "hi": "आंखों, पेट/पार्श्व और गालों में रोगों का उदय, शासन से भय और गुरुजन, परिवार व बंधुओं को पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "legal",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-77-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:650",
+      "verse_start": "77",
+      "verse_end": "77",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Moon Antardasha: nail/head/tooth injury, wealth loss, digestive/wasting illness",
+      "title_hi": "शुक्र महादशा में चन्द्र अन्तर्दशा: नख-शिर-दन्त क्षति, वायु-पित्त, अर्थनाश व ग्रहणी-गुल्म-यक्ष्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-77-O01",
+          "polarity": "CAUTION",
+          "en": "Severe injuries to nails, head, and teeth, wind and bilious ailments, destruction of wealth, and affliction from chronic digestive (grahani), abdominal mass (gulma), and wasting/tubercular illness (yakshma).",
+          "hi": "नाखून, सिर व दांतों में भारी चोट/क्षति, वायु-पित्त रोग, धननाश तथा ग्रहणी, गुल्म व यक्ष्मा रोगों से पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "health",
+            "finance"
+          ],
+          "events": [
+            "health_issue",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-78-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:651",
+      "verse_start": "78",
+      "verse_end": "78",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Mars Antardasha: gold/copper/land gain, yet blood/bile illness, reproach, lapsed effort",
+      "title_hi": "शुक्र महादशा में मंगल अन्तर्दशा: सुवर्ण-ताम्र-भूमि संग्रह के साथ रक्त-पित्त रोग, दूषण व उद्यम च्युति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "MA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-78-O01",
+          "polarity": "MIXED",
+          "en": "Accumulation of gold, copper, and land; accompanied by blood and bilious ailments, blemish/reproach, and lapse or failure in undertakings.",
+          "hi": "सोना, तांबा और भूमि का संग्रह; साथ ही रक्त-पित्तजनित रोग, अपयश/दूषण और प्रयास/उद्यम में विफलता।",
+          "domains": [
+            "dasha_timing",
+            "property",
+            "finance",
+            "health",
+            "career"
+          ],
+          "events": [
+            "asset_gain",
+            "health_issue",
+            "task_failure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'सुवतिदूषणं' (likely 'युवतिदूषणं' or 'सुत/सुवति दूषणं', reproach/blemish)."
+      ]
+    },
+    {
+      "rule_id": "PH-21-79-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:652",
+      "verse_start": "79",
+      "verse_end": "79",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Rahu Antardasha: treasure, child, honor, enemy restraint, yet fire/thief/poison pain",
+      "title_hi": "शुक्र महादशा में राहु अन्तर्दशा: निधि, संतान, प्रिय वाणी, अरि-बन्धन के साथ अग्नि-चोर-विष पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "RA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-79-O01",
+          "polarity": "MIXED",
+          "en": "Gain of treasure/hidden wealth, birth/gain of child, pleasing/desired speech, honor from own people, and restraint/defeat of enemies; alongside affliction from fire, thieves, and poison.",
+          "hi": "निधि/गुप्त धन का लाभ, संतान की प्राप्ति, अभीष्ट वाणी, स्वजनों से सम्मान और शत्रुओं का बंधन; साथ ही अग्नि, चोर और विष से पीड़ा।",
+          "domains": [
+            "dasha_timing",
+            "finance",
+            "family",
+            "communication",
+            "health"
+          ],
+          "events": [
+            "wealth_gain",
+            "family_growth",
+            "victory",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-80-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:653",
+      "verse_start": "80",
+      "verse_end": "80",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Jupiter Antardasha: dharma, worship, child and spouse, royal comforts",
+      "title_hi": "शुक्र महादशा में गुरु अन्तर्दशा: विविध धर्मकर्म, देवपूजा, संतान-स्त्री आगमन व विविध राज्यसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "JU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-80-O01",
+          "polarity": "SUPPORT",
+          "en": "Diverse religious observances and worship of deities, birth/arrival of child and spouse, and diverse comforts of high/royal status.",
+          "hi": "विविध धर्मकर्म और देवपूजन, संतान तथा जीवनसाथी/स्त्री का आगमन और विविध प्रकार के राज्यसुख।",
+          "domains": [
+            "dasha_timing",
+            "spirituality",
+            "family",
+            "career"
+          ],
+          "events": [
+            "family_growth",
+            "status_rise",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-81-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:654",
+      "verse_start": "81",
+      "verse_end": "81",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Saturn Antardasha: civic/warrior/royal honor, excellent spouse, diverse wealth",
+      "title_hi": "शुक्र महादशा में शनि अन्तर्दशा: नगर-योध-राज सम्मान, उत्तम स्त्री-लाभ व विविध धन-परिच्छद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "SA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-81-O01",
+          "polarity": "SUPPORT",
+          "en": "Honor from townsfolk, warriors, and ruler, acquisition of an excellent spouse, and union with diverse wealth and attendants/possessions.",
+          "hi": "नगरवासियों, योद्धाओं व शासक से सम्मान, श्रेष्ठ जीवनसाथी की प्राप्ति और विविध धन तथा सेवक-साधनों का संयोग।",
+          "domains": [
+            "dasha_timing",
+            "career",
+            "relationships",
+            "finance"
+          ],
+          "events": [
+            "status_rise",
+            "marriage_or_relationship",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-82-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:655",
+      "verse_start": "82",
+      "verse_end": "82",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Mercury Antardasha: child joy, accumulated wealth, authority, fame, enemy decline",
+      "title_hi": "शुक्र महादशा में बुध अन्तर्दशा: संतान सुख, आगम-सम्पत्ति संचय, प्रभुत्व, यश व अरिच्युति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "ME"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-82-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness from children, accumulation of incoming wealth, great authority/lordship, fame, and decline of enemies; mild caution for tri-dosha ailments.",
+          "hi": "संतान सुख, आगमन/आने वाली संपत्ति का संचय, अत्यधिक प्रभुत्व, यश और शत्रुओं का पतन; त्रिदोषजनित पीड़ा के प्रति हल्की सावधानी।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "finance",
+            "career",
+            "health"
+          ],
+          "events": [
+            "wealth_gain",
+            "status_rise",
+            "conflict_resolution"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-21-83-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:656",
+      "verse_start": "83",
+      "verse_end": "83",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha / Ketu Antardasha: separation from family/comforts, fire fear, loss, bodily pain",
+      "title_hi": "शुक्र महादशा में केतु अन्तर्दशा: सुत-सुखादि से वियोग, अग्निभय, विनाश, अंगरुक् व वारवधू-संग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "VE"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord",
+            "value": "KE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-21-83-O01",
+          "polarity": "CAUTION",
+          "en": "Living away from children and comforts, intense fear from fire, loss/destruction, bodily ailment, and association with courtesans.",
+          "hi": "संतान व सुखों से दूर रहना, अग्नि से अत्यधिक भय, हानि/विनाश, शरीर में रोग और वारवधुओं/अवांछित संगति।",
+          "domains": [
+            "dasha_timing",
+            "family",
+            "health",
+            "travel",
+            "ethics"
+          ],
+          "events": [
+            "family_separation",
+            "health_issue",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

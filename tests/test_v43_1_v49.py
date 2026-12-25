@@ -134,11 +134,11 @@ def test_v45_all_converted_rules_schema_and_uniqueness() -> None:
             for o in r["outcomes"]:
                 assert o["outcome_id"] not in seen_outcomes, f"dup outcome {o['outcome_id']}"
                 seen_outcomes.add(o["outcome_id"])
-                assert o["polarity"] in ("SUPPORT", "CAUTION", "MIXED", "NEUTRAL")
+                assert o["polarity"] in ("SUPPORT", "CAUTION", "MIXED", "NEUTRAL", "AMBIGUOUS")
                 assert o["en"] and o["hi"]
             # Every rule must return UNKNOWN (never crash/fabricate MATCH) on empty facts
             res = eval_condition_tree(r["condition_tree"], {})
             assert res.status in ("UNKNOWN", "NO_MATCH", "UNSUPPORTED", "INVALID"), (r["rule_id"], res)
             total += 1
-    assert total == 487
+    assert total == 944
 
