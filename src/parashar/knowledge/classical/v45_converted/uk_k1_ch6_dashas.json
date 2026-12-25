@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-UK-K1CH6-B01",
+  "book_code": "UTTARA_KALAMRITA",
+  "chapter": "Kanda I, Chapter 6",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "UK-K1C6-06-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:6",
+      "verse_start": "6", "verse_end": "6", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Sun Dasha confers children, intellect, authority, wealth, fame, and favour",
+      "title_hi": "सूर्य की उत्कृष्ट दशा में संतान, बुद्धि, अधिकार वृद्धि, धन, यश व अनुकूल कृपा",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "SU.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-06-O01", "polarity": "SUPPORT", "en": "Progress in authority, intellect, reputation, income, and children-related joy.", "hi": "अधिकार वृद्धि, बुद्धि, यशप्राप्ति, धनागमन और संतान सुख के अनुकूल संकेत।", "domains": ["career", "finance", "status", "children"], "events": ["promotion", "financial_gain"]}],
+      "ambiguities": ["'उत्कृष्टदशा' maps to favourable dignity/Avastha; confirm exact strength convention in SME review."]
+    },
+    {
+      "rule_id": "UK-K1C6-06-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:6",
+      "verse_start": "6", "verse_end": "6", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Sun Dasha brings strain, weakened effort, financial loss, health caution, and authority friction",
+      "title_hi": "सूर्य की पाप/अशुभ दशा में कठिनाई, व्यय वृद्धि, आर्थिक दबाव व अधिकारियों से तनाव",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "SU.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-06-O02", "polarity": "CAUTION", "en": "Potential financial strain, reduced initiative, health vulnerability, and friction with superiors.", "hi": "धन हानि की आशंका, कार्यविघ्न, स्वास्थ्य के प्रति सावधानी और उच्चाधिकारियों से मतभेद।", "domains": ["finance", "health", "career"], "events": ["financial_pressure"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-07-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:7",
+      "verse_start": "7", "verse_end": "7", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Moon Dasha supports maternal welfare, property, comforts, and conveyances",
+      "title_hi": "चन्द्र की उत्कृष्ट दशा में मातृ सुख, भूमि-भवन, गृह सुख और वाहन सुख",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "EQ", "fact": "MO.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-07-O01", "polarity": "SUPPORT", "en": "Domestic comfort, property/land improvements, maternal well-being, and pleasant conveyances.", "hi": "मातृ पक्ष से शुभता, भूमि लाभ, गृह सुख और वाहन सुख के संकेत।", "domains": ["property", "family"], "events": ["property_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-07-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:7",
+      "verse_start": "7", "verse_end": "7", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Moon Dasha indicates scarcity, financial loss, health caution, and emotional strain",
+      "title_hi": "चन्द्र की अशुभ दशा में आर्थिक दबाव, मानसिक अस्थिरता, क्रोध व स्वास्थ्य सावधानी",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "EQ", "fact": "MO.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-07-O02", "polarity": "CAUTION", "en": "Financial tightening, impaired judgment, domestic tension, and cold/fever susceptibility.", "hi": "आर्थिक कमी, निर्णय में अस्थिरता, पारिवारिक मतभेद और स्वास्थ्य सावधानी।", "domains": ["finance", "health", "family"], "events": ["financial_pressure"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-08-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:8",
+      "verse_start": "8", "verse_end": "8", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Mars Dasha brings land gains, clear mind, courage, wealth, and sibling support",
+      "title_hi": "मंगल की उत्कृष्ट दशा में भूमि लाभ, पराक्रम वृद्धि, धन व अनुज सहयोग",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MA"}, {"op": "EQ", "fact": "MA.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-08-O01", "polarity": "SUPPORT", "en": "Land/property acquisition, initiative, financial gain, victory over opposition, and sibling well-being.", "hi": "भूमि लाभ, स्पष्ट बुद्धि, पराक्रम वृद्धि, धनागमन और भाई-बहनों से सहयोग।", "domains": ["property", "finance", "siblings"], "events": ["property_gain", "financial_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-08-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:8",
+      "verse_start": "8", "verse_end": "8", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Mars Dasha warns of disputes, sibling stress, property/fire hazards, and conflict",
+      "title_hi": "मंगल की अशुभ दशा में कलह, अनुज कष्ट, भूमि विवाद और शत्रु बाधा की सावधानी",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MA"}, {"op": "EQ", "fact": "MA.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-08-O02", "polarity": "CAUTION", "en": "Friction with siblings or authorities, property disputes, and injury/conflict caution.", "hi": "वाद-विवाद, बंधु तनाव, संपत्ति से जुड़ी सावधानी और अनावश्यक क्रोध से बचाव की सलाह।", "domains": ["siblings", "property", "legal", "health"], "events": []}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-09-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:9",
+      "verse_start": "9", "verse_end": "9", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Mercury Dasha brings wealth, abundance, domestic comfort, and support from kin",
+      "title_hi": "बुध की उत्कृष्ट दशा में धनसंचय, सुख-सुविधा, गृह सुख व बंधु सहयोग",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "ME"}, {"op": "EQ", "fact": "ME.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-09-O01", "polarity": "SUPPORT", "en": "Strong commercial/financial gains, household harmony, and success among relatives.", "hi": "आर्थिक उन्नति, धनसंचय, गृह सुख और परिजनों से सम्मान व सहयोग।", "domains": ["finance", "family", "career"], "events": ["financial_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-09-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:9",
+      "verse_start": "9", "verse_end": "9", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Mercury Dasha warns of relocation, kin strain, trade friction, and financial loss",
+      "title_hi": "बुध की अशुभ दशा में स्थान परिवर्तन, बंधु वियोग, व्यापार बाधा व धन हानि की आशंका",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "ME"}, {"op": "EQ", "fact": "ME.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-09-O02", "polarity": "CAUTION", "en": "Possible unwanted travel/relocation, disputes in trade, strain with kin, and financial loss.", "hi": "विदेश/स्थान परिवर्तन, व्यापारिक मतभेद, बंधु तनाव और आर्थिक सावधानी।", "domains": ["travel", "family", "finance", "career"], "events": ["financial_pressure"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-10-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:10",
+      "verse_start": "10", "verse_end": "10", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Jupiter Dasha confers wide authority, children, fortune, virtue, and comforts",
+      "title_hi": "गुरु की उत्कृष्ट दशा में शासनाधिकार, संतान सुख, भाग्योदय व मानसम्मान",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "JU.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-10-O01", "polarity": "SUPPORT", "en": "Elevation in leadership/authority, children-related happiness, rising fortune, and esteem.", "hi": "शासनाधिकार, पदप्रतिष्ठा, संतान सुख, भाग्योदय और सामाजिक सम्मान के संकेत।", "domains": ["career", "children", "spirituality", "status"], "events": ["promotion"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-10-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:10",
+      "verse_start": "10", "verse_end": "10", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Jupiter Dasha brings mental anxiety, loss of composure, and financial setback",
+      "title_hi": "गुरु की अशुभ दशा में मानसिक चिंता, धैर्य में कमी व धन-संसाधन पर दबाव",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "JU.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-10-O02", "polarity": "CAUTION", "en": "Stress, health caution, reduced patience, and resource setbacks.", "hi": "अनावश्यक चिंता, स्वास्थ्य के प्रति सजगता और आर्थिक निर्णय में संयम आवश्यक।", "domains": ["health", "finance", "spirituality"], "events": ["financial_pressure"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-11-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:11",
+      "verse_start": "11", "verse_end": "11", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Venus Dasha yields comfort, prosperity, dharma, arts, and conveyances",
+      "title_hi": "शुक्र की उत्कृष्ट दशा में सुख, सौभाग्य, वाहन सुख, धर्मबुद्धि व उत्सव",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "VE.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-11-O01", "polarity": "SUPPORT", "en": "Material comfort, artistic/celebratory joys, ethical clarity, and prosperity.", "hi": "सुख-संपन्नता, वाहन सुख, धार्मिक प्रवृत्ति और रचनात्मक आनंद।", "domains": ["finance", "property", "family", "spirituality"], "events": ["financial_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-11-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:11",
+      "verse_start": "11", "verse_end": "11", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Venus Dasha warns of marital/relationship strain, financial loss, and reputation risk",
+      "title_hi": "शुक्र की अशुभ दशा में दांपत्य/संबंध तनाव, धन हानि और मान-हानि से सावधानी",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "VE.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-11-O02", "polarity": "CAUTION", "en": "Relationship anxiety, financial losses, and vulnerability to impropriety or blame.", "hi": "दांपत्य संवाद में सावधानी, अनावश्यक व्यय और प्रतिष्ठा की रक्षा आवश्यक।", "domains": ["marriage", "finance", "status"], "events": ["financial_pressure"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-12-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:12",
+      "verse_start": "12", "verse_end": "12", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Saturn Dasha gives leadership, wisdom, property/village authority, and commercial skill",
+      "title_hi": "शनि की उत्कृष्ट दशा में नेतृत्व, क्षेत्राधिकार, व्यापारिक दक्षता व स्थिर उन्नति",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SA"}, {"op": "EQ", "fact": "SA.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-12-O01", "polarity": "SUPPORT", "en": "Steady authority, wisdom, administrative stewardship, and business expansion.", "hi": "स्थिर वैभव, प्रशासनिक दायित्व और व्यवसाय वृद्धि के अनुकूल संकेत।", "domains": ["career", "finance", "property", "status"], "events": ["promotion", "financial_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-12-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:12",
+      "verse_start": "12", "verse_end": "12", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Saturn Dasha cautions against financial drain, authority friction, and chronic fatigue",
+      "title_hi": "शनि की अशुभ दशा में धन दबाव, शासन/वरिष्ठों से तनाव व स्वास्थ्य सावधानी",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SA"}, {"op": "EQ", "fact": "SA.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-12-O02", "polarity": "CAUTION", "en": "Financial losses, friction with authorities, opposition, and health vulnerability.", "hi": "आर्थिक सावधानी, अधिकारियों से असहमति और दीर्घकालिक स्वास्थ्य देखभाल की आवश्यकता।", "domains": ["finance", "career", "health"], "events": ["financial_pressure"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-13-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:13",
+      "verse_start": "13", "verse_end": "13", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Rahu Dasha confers wide success, authority, income, pilgrimage, and knowledge",
+      "title_hi": "राहु की उत्कृष्ट दशा में पदप्रतिष्ठा, धनागमन, तीर्थयात्रा व ज्ञान वृद्धि",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "RA"}, {"op": "EQ", "fact": "RA.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-13-O01", "polarity": "SUPPORT", "en": "Major professional elevation, income growth, auspicious travel, and learning.", "hi": "व्यापक सफलता, अधिकार प्राप्ति, धनागमन, धार्मिक यात्रा और ज्ञान का विस्तार।", "domains": ["career", "finance", "travel", "spirituality"], "events": ["promotion", "financial_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-13-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:13",
+      "verse_start": "13", "verse_end": "13", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Rahu Dasha warns of health vulnerability, accidents, and intense opposition",
+      "title_hi": "राहु की अशुभ दशा में स्वास्थ्य सावधानी, विरोध व अप्रत्याशित बाधाओं से बचाव",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "RA"}, {"op": "EQ", "fact": "RA.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-13-O02", "polarity": "CAUTION", "en": "Heightened caution regarding health, toxicity/hazards, and adversarial pressure.", "hi": "स्वास्थ्य, दुर्घटना और विरोधियों के प्रति विशेष सतर्कता आवश्यक।", "domains": ["health", "legal"], "events": []}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-14-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:14",
+      "verse_start": "14", "verse_end": "14", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Excellent Ketu Dasha yields victory, income, fortune via foreign/unconventional patrons, and overcoming rivals",
+      "title_hi": "केतु की उत्कृष्ट दशा में विजय, धनागमन, नवीन स्रोतों से भाग्योदय और शत्रु शमन",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "KE"}, {"op": "EQ", "fact": "KE.avastha_favourable", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-14-O01", "polarity": "SUPPORT", "en": "Success over competition, financial inflow, and creative/intellectual openings.", "hi": "प्रतिद्वंद्विता में सफलता, धनागमन और नए क्षेत्रों से अवसर प्राप्त होने के संकेत।", "domains": ["finance", "career", "legal"], "events": ["financial_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-14-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:14",
+      "verse_start": "14", "verse_end": "14", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Afflicted Ketu Dasha cautions against fruitless efforts, bodily discomfort, and friction with elders/mentors",
+      "title_hi": "केतु की अशुभ दशा में कार्यविघ्न, शारीरिक कष्ट व मार्गदर्शकों से मतभेद की सावधानी",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "KE"}, {"op": "EQ", "fact": "KE.avastha_afflicted", "value": true}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "UK-K1C6-14-O02", "polarity": "CAUTION", "en": "Delays or misdirected effort, physical discomfort/fever, and mentor/authority tension.", "hi": "प्रयासों में विलंब, स्वास्थ्य सावधानी और वरिष्ठों के साथ संवाद बनाए रखने की सलाह।", "domains": ["career", "health", "family"], "events": []}],
+      "ambiguities": []
+    }
+  ]
+}

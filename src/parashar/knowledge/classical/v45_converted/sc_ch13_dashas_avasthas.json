@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH13-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 13",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-13-01-SU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:15",
+      "verse_start": "1", "verse_end": "1", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Exalted Sun Mahadasha confers land, wealth, spouse/children happiness, fame, valor, and royal honour",
+      "title_hi": "परमोच्च सूर्य की दशा में भूमि, धन, दांपत्य-संतान सुख, यश, पराक्रम व राजकीय सम्मान",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "DIGNITY", "fact": "SU.dignity", "value": "EXALTED"}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "SC-13-01-SU-O01", "polarity": "SUPPORT", "en": "Gain of land, wealth, domestic joy, recognition, courage, and institutional honour.", "hi": "भूमि लाभ, धनागमन, पारिवारिक सुख, यशप्राप्ति और मानसम्मान के अनुकूल संकेत।", "domains": ["property", "finance", "status", "family"], "events": ["property_gain", "financial_gain", "promotion"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-01-MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:64",
+      "verse_start": "1", "verse_end": "1", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Exalted Moon Mahadasha confers esteem, marital harmony, rising wealth, and joy through children",
+      "title_hi": "अत्युच्च चन्द्र की दशा में प्रतिष्ठा, वैवाहिक सुख, धनागमन और संतान सुख",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "DIGNITY", "fact": "MO.dignity", "value": "EXALTED"}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "SC-13-01-MO-O01", "polarity": "SUPPORT", "en": "Increased stature, partnership gains, income flow, and happiness from children.", "hi": "सामाजिक प्रतिष्ठा, दांपत्य सुख, धनागमन और संतान से प्रसन्नता।", "domains": ["status", "marriage", "finance", "children"], "events": ["financial_gain", "marriage"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-03-MO-AROHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:66",
+      "verse_start": "3", "verse_end": "3", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Ascending (Arohini) Moon Dasha supports family, wealth, reputation, authority, and devotion",
+      "title_hi": "आरोहिणी चन्द्र दशा में परिवार, धन, यश, अधिकार व धार्मिक प्रवृत्ति",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "EQ", "fact": "MO.dasha_direction", "value": "AROHINI"}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "SC-13-03-MO-O01", "polarity": "SUPPORT", "en": "Well-being in family, finances, recognition, status, and spiritual observances.", "hi": "पारिवारिक सुख, आर्थिक उन्नति, यशप्राप्ति, पदप्रतिष्ठा और धार्मिक प्रवृत्ति।", "domains": ["family", "finance", "status", "spirituality"], "events": ["financial_gain"]}],
+      "ambiguities": ["Arohini = moving from debilitation toward exaltation sign."]
+    },
+    {
+      "rule_id": "SC-13-04-SU-AROHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:18",
+      "verse_start": "4", "verse_end": "4", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Ascending (Arohini) Sun Dasha brings greatness, comfort, philanthropy, family, and land prosperity",
+      "title_hi": "आरोहिणी सूर्य दशा में पदप्रतिष्ठा, सुख, परोपकार, परिवार व भूमि समृद्धि",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "SU.dasha_direction", "value": "AROHINI"}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "SC-13-04-SU-O01", "polarity": "SUPPORT", "en": "Expansion in prestige, comfort, service, domestic joy, and landed assets.", "hi": "महत्त्व व मानसम्मान, सुख, परोपकार और भूमि-परिवार में समृद्धि।", "domains": ["status", "family", "property"], "events": ["promotion", "property_gain"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-04-MO-AVAROHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:67",
+      "verse_start": "4", "verse_end": "4", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Descending (Avarohini) Moon Dasha warns of domestic strain, mental unrest, and kin conflict",
+      "title_hi": "अवरोहिणी चन्द्र दशा में पारिवारिक सुख में कमी, मानसिक तनाव व स्वजनों से मतभेद",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "EQ", "fact": "MO.dasha_direction", "value": "AVAROHINI"}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "SC-13-04-MO-O01", "polarity": "CAUTION", "en": "Heightened caution for emotional balance, domestic harmony, and loss prevention.", "hi": "पारिवारिक मतभेद, मानसिक अशांति और धन-संपत्ति सुरक्षा की सावधानी।", "domains": ["family", "health", "finance"], "events": []}],
+      "ambiguities": ["Avarohini = moving from exaltation toward debilitation sign."]
+    },
+    {
+      "rule_id": "SC-13-05-SU-AVAROHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:19",
+      "verse_start": "5", "verse_end": "5", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Descending (Avarohini) Sun Dasha cautions of financial/home strain, disputes, authority friction, and relocation",
+      "title_hi": "अवरोहिणी सूर्य दशा में धन-गृह दबाव, विवाद, शासन से असहमति और स्थान परिवर्तन",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "SU.dasha_direction", "value": "AVAROHINI"}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "SC-13-05-SU-O01", "polarity": "CAUTION", "en": "Caution regarding expenses, disputes, friction with authorities, and relocation.", "hi": "आर्थिक दबाव, विवाद, अधिकारियों से मतभेद और स्थान परिवर्तन की संभावना।", "domains": ["finance", "career", "travel", "legal"], "events": ["financial_pressure"]}],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-05-MO-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:68",
+      "verse_start": "5", "verse_end": "5", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
+      "title_en": "Moon in debilitated Navamsha (D9) brings financial pressure, mental unrest, and unsatisfactory service",
+      "title_hi": "नीच नवांशस्थ चन्द्र की दशा में आर्थिक हानि, मानसिक तनाव व असंतोषजनक कार्यस्थिति",
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "VARGA_SIGN", "fact": "MO.d9_sign", "value": 8}]},
+      "exceptions": [],
+      "outcomes": [{"outcome_id": "SC-13-05-MO-O01", "polarity": "CAUTION", "en": "Financial setbacks, unsatisfactory working conditions, and restless sleep/mind.", "hi": "आर्थिक दबाव, कार्यस्थल पर असंतोष और मानसिक विश्राम में कमी।", "domains": ["finance", "career", "health"], "events": ["financial_pressure"]}],
+      "ambiguities": ["Moon debilitated Navamsha = Scorpio (sign 8)."]
+    }
+  ]
+}

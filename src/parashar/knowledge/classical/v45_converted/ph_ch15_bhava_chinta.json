@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH15-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 15",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-15-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:377",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "House supported by benefics or own lord and free of malefics gives full fruit",
+      "title_hi": "शुभ ग्रह या स्वस्वामी से युत/दृष्ट और पाप-दृष्टि/योग रहित भाव पूर्ण फल देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "BENEFIC_INFLUENCE", "fact": "bhava.benefic_association_or_aspect", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_associates_or_aspects", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "bhava.malefic_association_or_aspect", "value": false}
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "bhava_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "bhava_lord.combust", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-01-O01",
+          "polarity": "SUPPORT",
+          "en": "The evaluated house yields strong, constructive results across its significations.",
+          "hi": "विचाराधीन भाव अपने सभी कारकत्वों में अनुकूल और सशक्त फल देने के संकेत देता है।",
+          "domains": ["bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Wikisource MEDIUM confidence; scan proofread pending."]
+    },
+    {
+      "rule_id": "PH-15-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:378",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "House fortified by benefics in trines/kendras/2nd from it and its lord prospers",
+      "title_hi": "भाव से त्रिकोण, द्वितीय, चतुर्थ, सप्तम व दशम में शुभ ग्रह तथा भावेश-युति भाव को पुष्ट करती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "bhava.support_houses_benefic_occupied", "value": true},
+          {"op": "EQ", "fact": "bhava.malefic_aspect", "value": false},
+          {"op": "EQ", "fact": "bhava.lord_associated", "value": true},
+          {"op": "EQ", "fact": "bhava.malefic_conjunct", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-02-O01",
+          "polarity": "SUPPORT",
+          "en": "The house gains nourishment, stability, and auspicious growth.",
+          "hi": "संबंधित भाव में पुष्टि, स्थिरता और शुभ वृद्धि के संकेत बनते हैं।",
+          "domains": ["bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Relative houses counted from the target bhava: 1, 2, 4, 5, 7, 9, 10."]
+    },
+    {
+      "rule_id": "PH-15-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:379",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted house lord (8th, combust, debilitated, or enemy sign) without benefic support weakens the house",
+      "title_hi": "अष्टमगत, अस्त, नीच या शत्रुराशिस्थ भावेश यदि शुभ-दृष्टि/योग रहित हो तो भाव कमजोर होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "EQ", "fact": "bhava_lord.house_from_lagna", "value": 8},
+              {"op": "EQ", "fact": "bhava_lord.combust", "value": true},
+              {"op": "IN", "fact": "bhava_lord.dignity", "value": ["DEBILITATED", "ENEMY"]}
+            ]
+          },
+          {"op": "EQ", "fact": "bhava_lord.benefic_association_or_aspect", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-03-O01",
+          "polarity": "CAUTION",
+          "en": "The evaluated house faces obstacles, reduced fruitfulness, or delay.",
+          "hi": "विचाराधीन भाव के फलों में बाधा, कमी या विलंब की संभावना रहती है।",
+          "domains": ["bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Text uses 'विनाशनं' classically; presented cautiously as reduced fruit/delay."]
+    },
+    {
+      "rule_id": "PH-15-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:380",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natural malefics in 6, 8, or 12 from a house diminish that house's results",
+      "title_hi": "किसी भाव से छठे, आठवें या बारहवें स्थान में पाप ग्रह उस भाव के शुभ फल घटाते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "HOUSE_CATEGORY", "fact": "planet.house_from_target_bhava", "value": "DUSTHANA"},
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_MALEFIC"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-04-O01",
+          "polarity": "CAUTION",
+          "en": "Stress or hindrance acts on the house from dusthana positions.",
+          "hi": "दुःस्थान (6, 8, 12) में स्थित पाप ग्रह भाव के फलों पर दबाव या रुकावट डालते हैं।",
+          "domains": ["bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Requires natural benefic/malefic classification (distinguished from functional)."]
+    },
+    {
+      "rule_id": "PH-15-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:381",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "House lord in dusthana (6/8/12) or dusthana lord in the house weakens it unless benefic-aspected",
+      "title_hi": "भावेश 6/8/12 में हो या दुःस्थान स्वामी भाव में हो तो भाव क्षीण होता है; शुभ दृष्टि से राहत मिलती है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "HOUSE_CATEGORY", "fact": "bhava_lord.house_from_lagna", "value": "DUSTHANA"},
+              {"op": "EQ", "fact": "bhava.occupied_by_dusthana_lord", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "bhava.benefic_aspect", "value": false}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "bhava.benefic_aspect", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-05-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability or friction affects the matters of this house.",
+          "hi": "इस भाव से जुड़े विषयों में अस्थिरता या अतिरिक्त प्रयास की आवश्यकता रहती है।",
+          "domains": ["bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-15-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:385",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Conjunction of Lagna lord with a house lord links self/vitality with that house's results",
+      "title_hi": "लग्नेश जिस भावेश के साथ स्थित हो, जातक को उस भाव के शुभ फल (और दुःखस्थान में अशुभ) देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna_lord.conjunct_with_bhava_lord", "value": true},
+          {"op": "NOT_IN", "fact": "bhava_lord.house_from_lagna", "value": [6, 8, 12]}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "bhava_lord.weak", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-09-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong personal connection and constructive activation of the linked house's themes.",
+          "hi": "लग्नेश के योग से संबंधित भाव के विषय व्यक्तिगत जीवन में अनुकूल रूप से सक्रिय होते हैं।",
+          "domains": ["bhava_strength", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-15-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:388",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in a 0-bindu Ashtakavarga sign or in a house lord's bitter enemy weakens results in its Dasha",
+      "title_hi": "शून्य बिंदु राशि में स्थित ग्रह या भावेश का अधिशत्रु अपनी दशा में भाव-फल घटाता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "planet.bhinnashtakavarga_bindus", "value": 0},
+          {"op": "EQ", "fact": "planet.compound_relationship_to_bhava_lord", "value": "ADHI_SHATRU"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-12-O01",
+          "polarity": "CAUTION",
+          "en": "During its Dasha period, this planet tends to under-deliver or obstruct the house's matters.",
+          "hi": "अपनी दशा अवधि में ऐसा ग्रह संबंधित भाव के शुभ परिणाम देने में असमर्थ या बाधक हो सकता है।",
+          "domains": ["dasha_timing", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse uses 'बिन्दुशून्यर्क्षयुक्तः'; clarify BAV vs SAV bindu convention in SME review."]
+    },
+    {
+      "rule_id": "PH-15-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:389",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Even an exalted/strong planet placed at a Rashi/Bhava Sandhi fails to deliver full results",
+      "title_hi": "उच्च, स्वक्षेत्री या षड्बल युक्त ग्रह भी संधि पर स्थित होने पर पूर्ण फल नहीं देता",
+      "condition_tree": {
+        "op": "EQ", "fact": "planet.in_sandhi", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-13-O01",
+          "polarity": "CAUTION",
+          "en": "Planetary capacity is attenuated near sign/house boundaries even when dignity or Shadbala is high.",
+          "hi": "उच्च राशि या बल होने के बावजूद संधि के कारण ग्रह की फलदान क्षमता कम हो जाती है।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Exact Sandhi degree orb (e.g. 0-1° / 29-30° vs Bhava cusp) requires canonical convention."]
+    },
+    {
+      "rule_id": "PH-15-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:394",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planets in friend, own, or exaltation signs support occupied houses (except benefics/malefics reversal in 6/8/12)",
+      "title_hi": "मित्र, स्व या उच्च राशि में स्थित ग्रह भाव को पुष्ट करते हैं (6/8/12 में विपरीत फल का ध्यान रखें)",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+          {"op": "NOT_IN", "fact": "planet.house_from_lagna", "value": [6, 8, 12]}
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "planet.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-18-O01",
+          "polarity": "SUPPORT",
+          "en": "Well-dignified planets outside dusthanas contribute positively to the houses they occupy.",
+          "hi": "दुःस्थान के बाहर शुभ स्थिति (मित्र/स्व/उच्च) में ग्रह अपने स्थित भाव को सहयोग प्रदान करते हैं।",
+          "domains": ["bhava_strength", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-15-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:395",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefics in 6/8/12 intensify dusthana harm; benefics in 6/8/12 weaken those dusthanas (mitigating enemies/obstacles)",
+      "title_hi": "6/8/12 में पाप ग्रह दुःस्थान के दोष बढ़ाते हैं जबकि शुभ ग्रह उन दुःस्थान भावों को क्षीण करते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.house_from_lagna", "value": [6, 8, 12]},
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_BENEFIC"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-15-19-O01",
+          "polarity": "SUPPORT",
+          "en": "Natural benefics in 6/8/12 tend to soften adversarial themes (opposition, hardship, excessive loss).",
+          "hi": "दुःस्थान (6/8/12) में शुभ ग्रह शत्रुता, बाधा या अनावश्यक हानि के प्रभाव को हल्का करने के संकेत देते हैं।",
+          "domains": ["legal", "health", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Classic Harsha/Sarala/Vimala contrast; preserved with natural benefic distinction."]
+    }
+  ]
+}
