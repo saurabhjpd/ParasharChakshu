@@ -26,7 +26,21 @@ def main():
         if "--previews" not in sys.argv:
             for line in (OUT / (name + ".jsonl")).read_text().splitlines():
                 row = json.loads(line)
-                data.append([name, row["pdf_page"], row["text"], row["confidence"], row["flags"]])
+                other = Path("alternatives", name, f"{row['pdf_page']:04}.json")
+                alt = json.loads(other.read_text()) if other.exists() else {}
+                if alt and (alt["version"] != row["version"] or alt["page_id"] != row["page_id"]):
+                    raise ValueError(other)
+                data.append(
+                    [
+                        name,
+                        row["pdf_page"],
+                        row["text"],
+                        row["confidence"],
+                        row["flags"],
+                        alt.get("text", ""),
+                        alt.get("confidence"),
+                    ]
+                )
     if data:
         template = Path(__file__).with_name("classical_book_reader.html").read_text()
         safe = json.dumps(data, ensure_ascii=False).replace("<", r"\u003c")

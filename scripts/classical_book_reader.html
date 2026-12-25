@@ -10,7 +10,7 @@
 <span id="count"></span></nav></header>
 <section><button id="prev">←</button><button id="next">→</button>
 <label>PDF page <input id="page" type="number" min="1"></label>
-<a id="pdf" target="_blank" rel="noopener">Open original PDF</a><small id="info"></small></section>
+<a id="pdf" target="_blank" rel="noopener">Open original PDF</a><button id="swap" hidden>Compare OCR</button><small id="info"></small></section>
 <main><aside><img id="scan" alt="Scanned page"></aside><article id="ocr"></article></main>
 <script type="application/json" id="data">__CORPUS__</script>
 <script>
@@ -19,7 +19,8 @@ const edition=el('edition'),query=el('query'),page=el('page'),scan=el('scan'),oc
 const names=['Bhavartha Ratnakara','Phaladeepika','Dashaphal Darpan 1–12','Dashaphal Darpan 13–27','Sarvartha Chintamani','Uttara Kalamrita'];
 const books=[...new Set(rows.map(r=>r[0]))];
 books.forEach((id,i)=>edition.add(new Option(names[i],id)));
-let pos=0,hits=[];
+let pos=0,hits=[],alternative=false;
+el('swap').onclick=()=>{alternative=!alternative;show()};
 function filter(){
  const q=query.value.normalize().trim().toLowerCase();
  hits=rows.filter(([id,n,t,c,f])=>(!edition.value||edition.value===id)&&(!el('flagged').checked||f.length)&&t.toLowerCase().includes(q));
@@ -31,7 +32,11 @@ function show(){
  document.querySelector('section').style.display=hits.length?'flex':'none';
  ocr.replaceChildren();scan.removeAttribute('src');
  if(!hits.length)return;
- const [id,n,t,c,f]=hits[pos];page.value=n;
+ const [id,n,first,score,f,second,other]=hits[pos];page.value=n;
+ el('swap').hidden=!second;
+ const useAlt=alternative&&second;
+ const t=useAlt?second:first,c=useAlt?other:score;
+ el('swap').textContent=useAlt?'Show original OCR':'Show second OCR';
  el('pdf').href='../pdf/'+id+'.pdf#page='+n;
  el('info').textContent=names[books.indexOf(id)]+' · OCR '+c+'/100 · Unreviewed '+f.join(' ');
  scan.src='scans/'+id+'/'+n+'.jpg';scan.className='';
