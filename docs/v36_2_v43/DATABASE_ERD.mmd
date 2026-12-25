@@ -1,0 +1,13 @@
+erDiagram
+    BOOKS ||--o{ SOURCE_DOCUMENTS : contains
+    BOOKS ||--o{ VERSES : provides
+    VERSES ||--o{ AMBIGUITIES : flags
+    ORIGINAL_RECORDS ||--o{ RULES : grounds
+    RULES ||--o{ RULE_VERSIONS : versions
+    RULE_VERSIONS ||--o{ RULE_OUTCOMES : produces
+    RULE_VERSIONS ||--o{ RULE_EXCEPTIONS : excepts
+    RULE_VERSIONS ||--o{ RULE_CANCELLATIONS : cancels
+    KNOWLEDGE_RELEASES ||--o{ RELEASE_MEMBERS : includes
+    RULE_VERSIONS ||--o{ RELEASE_MEMBERS : belongs_to
+    RULES ||--o{ RULE_EQUIVALENCES : duplicates
+    RULES ||--o{ RULE_RELATIONSHIPS : relates

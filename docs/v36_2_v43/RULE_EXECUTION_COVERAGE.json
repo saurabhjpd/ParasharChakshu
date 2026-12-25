@@ -1,0 +1,22 @@
+{
+  "release_code": "v36.0.0",
+  "total_rules": 10632,
+  "flagged_executable": 1268,
+  "unsupported_legacy": 30,
+  "universal_engine_operators": {
+    "logic": ["ALL", "ANY", "NOT"],
+    "comparison_count": 10,
+    "jyotish_count": 38,
+    "three_valued_statuses": ["MATCH", "NO_MATCH", "PARTIAL", "UNKNOWN", "NOT_APPLICABLE", "UNSUPPORTED", "INVALID", "DISABLED"]
+  },
+  "core_runtime_loaders_postgres_only": {
+    "dasha_passages": 171,
+    "bphs_waves": 819,
+    "dasha_clauses": 262,
+    "v9_v11_clauses": 583,
+    "v35_canonical_rules": 394,
+    "json_reads_in_postgres_mode": 0
+  },
+  "scoring_eligible": 0,
+  "expert_approved": 0
+}

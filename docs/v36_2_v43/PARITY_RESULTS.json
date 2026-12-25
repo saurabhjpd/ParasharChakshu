@@ -1,0 +1,62 @@
+{
+  "endpoints": {
+    "predictive_matrix": {
+      "path": "/v1/kundali/predictive-matrix",
+      "status_json": 200,
+      "status_postgres": 200,
+      "semantic_equal": true,
+      "latency_ms_json": 2077.7,
+      "latency_ms_postgres": 945.2
+    },
+    "predict": {
+      "path": "/v1/kundali/predict",
+      "status_json": 200,
+      "status_postgres": 200,
+      "semantic_equal": false,
+      "latency_ms_json": 664.8,
+      "latency_ms_postgres": 647.5
+    },
+    "dasha_reading": {
+      "path": "/v1/kundali/dasha-reading",
+      "status_json": 422,
+      "status_postgres": 422,
+      "semantic_equal": false,
+      "latency_ms_json": 9.3,
+      "latency_ms_postgres": 7.4
+    },
+    "predictions_v27_hi": {
+      "path": "/v1/kundali/predictions/v27?lang=hi",
+      "status_json": 200,
+      "status_postgres": 200,
+      "semantic_equal": true,
+      "latency_ms_json": 20249.9,
+      "latency_ms_postgres": 20507.4
+    },
+    "predictions_v27_en": {
+      "path": "/v1/kundali/predictions/v27?lang=en",
+      "status_json": 200,
+      "status_postgres": 200,
+      "semantic_equal": true,
+      "latency_ms_json": 20564.4,
+      "latency_ms_postgres": 20411.9
+    }
+  },
+  "pdfs": {
+    "en": {
+      "status": 200,
+      "is_pdf": true,
+      "size_bytes": 1321864,
+      "sha256": "fb65f9e2e3da6868f39147a37588c8fe88e7c3377ec00eca2f0c860a433ef00c",
+      "latency_ms": 30975.6,
+      "output_path": "/tmp/pc_v36_pdfs/ranchi_2026_en.pdf"
+    },
+    "hi": {
+      "status": 200,
+      "is_pdf": true,
+      "size_bytes": 1530188,
+      "sha256": "97cda77fae3596f1d5a4fe2807633db151166668ff40092f2ee8a35afdda230e",
+      "latency_ms": 30458.2,
+      "output_path": "/tmp/pc_v36_pdfs/ranchi_2026_hi.pdf"
+    }
+  }
+}

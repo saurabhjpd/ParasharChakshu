@@ -1,0 +1,34 @@
+{
+  "blockers": [
+    {
+      "id": "BLK-001",
+      "area": "Governance / SME Approval",
+      "severity": "HIGH",
+      "detail": "0 / 10,632 rules are human-expert approved; scoring_eligibility remains FALSE on all rules by DB constraint."
+    },
+    {
+      "id": "BLK-002",
+      "area": "V43 Empirical Validation",
+      "severity": "HIGH",
+      "detail": "0 independently documented historical subjects loaded; empirical predictive accuracy is honestly NOT_MEASURED."
+    },
+    {
+      "id": "BLK-003",
+      "area": "V37 Unsupported Legacy Rules",
+      "severity": "MEDIUM",
+      "detail": "30 UNSUPPORTED_LEGACY rules remain preserved verbatim pending SME policy sign-off on ad.nature and functional benefic/malefic classification."
+    },
+    {
+      "id": "BLK-004",
+      "area": "V38 Sanskrit Rule Conversion",
+      "severity": "MEDIUM",
+      "detail": "3,076 Sanskrit verses are indexed and dispositioned, awaiting classical Jyotish SME review for conversion into executable rules."
+    },
+    {
+      "id": "BLK-005",
+      "area": "V36.2 Specialist Engine",
+      "severity": "LOW",
+      "detail": "src/parashar/knowledge/specialist_engine.py still reads legacy/experimental JSON files; core 9/9 predictive loaders run with 0 JSON reads in postgres mode."
+    }
+  ]
+}

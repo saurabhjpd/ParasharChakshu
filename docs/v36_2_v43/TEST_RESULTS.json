@@ -1,0 +1,24 @@
+{
+  "suite": "full_repository_pytest",
+  "junit_xml": "/tmp/pytest-v36-2-v43-full.xml",
+  "collected": 1696,
+  "passed": 1696,
+  "failed": 0,
+  "skipped": 0,
+  "warnings": 3,
+  "duration_seconds": 1175.4,
+  "mypy": "Success: no issues found in 163 source files",
+  "ruff_new_files": "All checks passed!",
+  "lint_imports": "Contracts: 1 kept, 0 broken",
+  "acceptance_guards": {
+    "verify_v36_2_completion.py": "PASS (10 checks)",
+    "verify_v37_rule_engine.py": "PASS (11 checks)",
+    "verify_v38_knowledge_conversion.py": "PASS (13 checks)",
+    "verify_v39_natal_judgement.py": "PASS (16 checks)",
+    "verify_v40_timing_engine.py": "PASS (9 checks)",
+    "verify_v41_evidence_graph.py": "PASS (8 checks)",
+    "verify_v42_user_experience.py": "PASS (5 checks)",
+    "verify_v43_empirical_validation.py": "PASS (8 checks)",
+    "verify_v43_master_acceptance.py": "PASS (8 checks)"
+  }
+}
