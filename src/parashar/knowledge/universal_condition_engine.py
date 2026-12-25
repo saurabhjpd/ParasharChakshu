@@ -1,0 +1,249 @@
+"""V37 Universal three-valued condition engine and dependency graph.
+
+Pure deterministic Python — zero eval(), zero arbitrary code execution.
+"""
+
+from __future__ import annotations
+
+from collections import deque
+from dataclasses import dataclass
+from typing import Any, Literal
+
+EvalStatus = Literal[
+    "MATCH",
+    "NO_MATCH",
+    "PARTIAL",
+    "UNKNOWN",
+    "NOT_APPLICABLE",
+    "UNSUPPORTED",
+    "INVALID",
+    "DISABLED",
+]
+
+LOGIC_OPERATORS: frozenset[str] = frozenset({"ALL", "ANY", "NOT"})
+COMPARISON_OPERATORS: frozenset[str] = frozenset(
+    {"EQ", "NEQ", "IN", "NOT_IN", "GT", "GTE", "LT", "LTE", "BETWEEN", "EXISTS"}
+)
+JYOTISH_OPERATORS: frozenset[str] = frozenset(
+    {
+        "HOUSE_FROM",
+        "SIGN",
+        "SIGN_CATEGORY",
+        "HOUSE_CATEGORY",
+        "OWNS_HOUSE",
+        "LORD_OF",
+        "OCCUPIES",
+        "CONJUNCT",
+        "ASPECTS",
+        "ASPECTED_BY",
+        "BENEFIC_INFLUENCE",
+        "MALEFIC_INFLUENCE",
+        "EXCHANGE",
+        "NATURAL_RELATIONSHIP",
+        "TEMPORARY_RELATIONSHIP",
+        "COMPOUND_RELATIONSHIP",
+        "FUNCTIONAL_NATURE",
+        "YOGAKARAKA",
+        "MARAKA",
+        "DIGNITY",
+        "COMBUST",
+        "RETROGRADE",
+        "PLANETARY_WAR",
+        "VARGA_SIGN",
+        "VARGA_HOUSE",
+        "VARGOTTAMA",
+        "SHADBALA",
+        "BHAVABALA",
+        "VIMSHOPAKA_BALA",
+        "AVASTHA",
+        "HAS_YOGA",
+        "HAS_CANCELLATION",
+        "ASHTAKAVARGA",
+        "DASHA_ACTIVE",
+        "DASHA_RELATIONSHIP",
+        "PERIOD_SUBDIVISION",
+        "TRANSIT_POSITION",
+        "TRANSIT_ASPECT",
+    }
+)
+DYNAMIC_REFS: frozenset[str] = frozenset(
+    {
+        "LAGNA",
+        "MOON",
+        "SUN",
+        "MD_LORD",
+        "AD_LORD",
+        "PD_LORD",
+        "SUKSHMA_LORD",
+        "PRANA_LORD",
+        *[f"LORD_{i:02d}" for i in range(1, 13)],
+        "KARAKA",
+        "REFERENCE_PLANET",
+        "DISPOSITOR",
+    }
+)
+HOUSE_CATEGORIES: dict[str, frozenset[int]] = {
+    "KENDRA": frozenset({1, 4, 7, 10}),
+    "TRIKONA": frozenset({1, 5, 9}),
+    "DUSTHANA": frozenset({6, 8, 12}),
+    "UPACHAYA": frozenset({3, 6, 10, 11}),
+    "MARAKA": frozenset({2, 7}),
+    "PANAPHARA": frozenset({2, 5, 8, 11}),
+    "APOKLIMA": frozenset({3, 6, 9, 12}),
+    "TRISHADAYA": frozenset({3, 6, 11}),
+}
+SIGN_CATEGORIES: dict[str, frozenset[int]] = {
+    "MOVABLE": frozenset({1, 4, 7, 10}),
+    "FIXED": frozenset({2, 5, 8, 11}),
+    "DUAL": frozenset({3, 6, 9, 12}),
+    "FIRE": frozenset({1, 5, 9}),
+    "EARTH": frozenset({2, 6, 10}),
+    "AIR": frozenset({3, 7, 11}),
+    "WATER": frozenset({4, 8, 12}),
+}
+
+
+def combine_all(statuses: list[EvalStatus]) -> EvalStatus:
+    if not statuses:
+        return "INVALID"
+    if any(s == "INVALID" for s in statuses):
+        return "INVALID"
+    if any(s == "NO_MATCH" for s in statuses):
+        return "NO_MATCH"
+    if all(s == "MATCH" for s in statuses):
+        return "MATCH"
+    if any(s == "UNSUPPORTED" for s in statuses):
+        return "UNSUPPORTED"
+    return "UNKNOWN"
+
+
+def combine_any(statuses: list[EvalStatus]) -> EvalStatus:
+    if not statuses:
+        return "INVALID"
+    if any(s == "MATCH" for s in statuses):
+        return "MATCH"
+    if any(s == "INVALID" for s in statuses):
+        return "INVALID"
+    if all(s == "NO_MATCH" for s in statuses):
+        return "NO_MATCH"
+    if any(s == "UNSUPPORTED" for s in statuses):
+        return "UNSUPPORTED"
+    return "UNKNOWN"
+
+
+def combine_not(status: EvalStatus) -> EvalStatus:
+    if status == "MATCH":
+        return "NO_MATCH"
+    if status == "NO_MATCH":
+        return "MATCH"
+    return status
+
+
+def _eval_comparison(op: str, actual: Any, expected: Any) -> EvalStatus:
+    if op == "EXISTS":
+        return "MATCH" if (actual is not None) == bool(expected) else "NO_MATCH"
+    if actual is None:
+        return "UNKNOWN"
+    try:
+        if op == "EQ":
+            return "MATCH" if actual == expected else "NO_MATCH"
+        if op == "NEQ":
+            return "MATCH" if actual != expected else "NO_MATCH"
+        if op == "IN":
+            return "MATCH" if actual in expected else "NO_MATCH"
+        if op == "NOT_IN":
+            return "MATCH" if actual not in expected else "NO_MATCH"
+        if op == "GT":
+            return "MATCH" if actual > expected else "NO_MATCH"
+        if op == "GTE":
+            return "MATCH" if actual >= expected else "NO_MATCH"
+        if op == "LT":
+            return "MATCH" if actual < expected else "NO_MATCH"
+        if op == "LTE":
+            return "MATCH" if actual <= expected else "NO_MATCH"
+        if op == "BETWEEN":
+            lo, hi = expected
+            return "MATCH" if lo <= actual <= hi else "NO_MATCH"
+    except TypeError:
+        return "INVALID"
+    return "UNSUPPORTED"
+
+
+@dataclass(frozen=True)
+class EvalResult:
+    status: EvalStatus
+    operator: str
+    fact: str | None = None
+    actual: Any = None
+    expected: Any = None
+    explanation: str = ""
+
+
+def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResult:
+    """Evaluate a canonical nested condition tree using exact three-valued logic."""
+    if not isinstance(node, dict) or not node:
+        return EvalResult(status="INVALID", operator="EMPTY", explanation="Empty condition node")
+    if "all" in node:
+        items = node["all"]
+        if not isinstance(items, list):
+            return EvalResult(status="INVALID", operator="ALL")
+        subs = [eval_condition_tree(c, facts) for c in items]
+        return EvalResult(status=combine_all([s.status for s in subs]), operator="ALL")
+    if "any" in node:
+        items = node["any"]
+        if not isinstance(items, list):
+            return EvalResult(status="INVALID", operator="ANY")
+        subs = [eval_condition_tree(c, facts) for c in items]
+        return EvalResult(status=combine_any([s.status for s in subs]), operator="ANY")
+    if "not" in node:
+        sub = eval_condition_tree(node["not"], facts)
+        return EvalResult(status=combine_not(sub.status), operator="NOT")
+
+    op = str(node.get("operator") or node.get("op") or "EQ").upper()
+    fact_key = node.get("fact") or node.get("key")
+    expected = node.get("value")
+    if op == "UNSUPPORTED_LEGACY" or op not in (COMPARISON_OPERATORS | JYOTISH_OPERATORS):
+        return EvalResult(status="UNSUPPORTED", operator=op, fact=str(fact_key or ""), expected=expected)
+    if not fact_key:
+        return EvalResult(status="INVALID", operator=op, explanation="Missing fact key")
+    actual = facts.get(str(fact_key))
+    if op == "HOUSE_CATEGORY":
+        cat = HOUSE_CATEGORIES.get(str(expected).upper())
+        if actual is None:
+            return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
+        if cat is None:
+            return EvalResult(status="INVALID", operator=op, fact=str(fact_key), expected=expected)
+        return EvalResult(status="MATCH" if actual in cat else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+    if op == "SIGN_CATEGORY":
+        cat = SIGN_CATEGORIES.get(str(expected).upper())
+        if actual is None:
+            return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
+        if cat is None:
+            return EvalResult(status="INVALID", operator=op, fact=str(fact_key), expected=expected)
+        return EvalResult(status="MATCH" if actual in cat else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+    if op in COMPARISON_OPERATORS:
+        return EvalResult(status=_eval_comparison(op, actual, expected), operator=op, fact=str(fact_key), actual=actual, expected=expected)
+    if actual is None:
+        return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
+    return EvalResult(status="MATCH" if actual == expected else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+
+
+def topological_order(nodes: list[str], edges: list[tuple[str, str]]) -> tuple[list[str], list[str]]:
+    """Return (ordered_nodes, cycle_nodes) using Kahn's algorithm."""
+    adj: dict[str, list[str]] = {n: [] for n in nodes}
+    indeg: dict[str, int] = {n: 0 for n in nodes}
+    for u, v in edges:
+        if u in adj and v in indeg:
+            adj[u].append(v)
+            indeg[v] += 1
+    q = deque(sorted(n for n, d in indeg.items() if d == 0))
+    order: list[str] = []
+    while q:
+        cur = q.popleft()
+        order.append(cur)
+        for nxt in sorted(adj[cur]):
+            indeg[nxt] -= 1
+            if indeg[nxt] == 0:
+                q.append(nxt)
+    cycles = sorted(n for n in nodes if n not in order)
+    return order, cycles
