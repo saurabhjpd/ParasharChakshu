@@ -1,7 +1,7 @@
 {
   "status": "PASS",
-  "total_checks": 16,
-  "passed_checks": 16,
+  "total_checks": 20,
+  "passed_checks": 20,
   "checks": [
     {
       "check": "api_forecast_status",
@@ -82,6 +82,26 @@
       "check": "direct_engine_12_months",
       "passed": true,
       "detail": "direct_months=12"
+    },
+    {
+      "check": "v23_measured_cohort",
+      "passed": true,
+      "detail": "V21 evidence cohort"
+    },
+    {
+      "check": "v25_intervals",
+      "passed": true,
+      "detail": "20 timing states per interval"
+    },
+    {
+      "check": "v27_translation",
+      "passed": true,
+      "detail": "English and Hindi content"
+    },
+    {
+      "check": "v28_person_isolation",
+      "passed": true,
+      "detail": "Repeated participant rejected"
     }
   ]
 }

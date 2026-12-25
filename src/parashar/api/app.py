@@ -250,6 +250,14 @@ class ChatRequest(BaseModel):
 
 class ForecastRequest(BirthRequest):
     start_utc: datetime | None = None
+
+    @field_validator("start_utc")
+    @classmethod
+    def normalize_start(cls, value: datetime | None) -> datetime | None:
+        if value is None:
+            return None
+        return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
+
     days: int = Field(default=365, ge=1, le=3660)
     include_aspects: bool = True
 
@@ -704,6 +712,9 @@ def create_app(
             ks = karma_synthesis(sb, av_ak["sav"], asc_sign, yogas, doshas, k.dasha.birth_lord)
             cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
             report_instant = as_of_utc or datetime.now(UTC)
+            if report_instant.tzinfo is None:
+                report_instant = report_instant.replace(tzinfo=UTC)
+            report_year = report_instant.astimezone(ZoneInfo(req.zone or "UTC")).year
             pred = predict_comprehensive(
                 k,
                 engine(),
@@ -812,14 +823,14 @@ def create_app(
                     float(julian_day_ut(k.birth_utc)),
                     req.latitude,
                     req.longitude,
-                    datetime.now(UTC).year,
+                    report_year,
                     req.local.year,
                 ),
                 "annual_v27": build_unified_annual_v27(
                     k,
                     engine(),
                     cfg,
-                    year=datetime.now(UTC).year,
+                    year=report_year,
                     latitude=req.latitude,
                     longitude=req.longitude,
                     zone=req.zone or "UTC",
@@ -1028,7 +1039,7 @@ def create_app(
             "kp": kp_table(k.planets, asc_lon),
             "tribhagi_dasha": build_tribhagi_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
             "sudarshan_svg": render_sudarshan_chakra_svg(
-                k.planets, asc_sign, int(moon["sign"]), int(round(plons["SU"] // 30)) + 1
+                k.planets, asc_sign, int(moon["sign"]), int(plons["SU"] // 30) + 1
             ),
             "sensitive_points": sensitive_points(k.planets, asc_lon),
             "balarishta": balarishta_check(k.planets, asc_sign),
@@ -1915,6 +1926,7 @@ def create_app(
         )
         m_start = req.start_utc or max(k.birth_utc, datetime.now(UTC))
         m_zone = req.zone or "UTC"
+        m_start = m_start.astimezone(ZoneInfo(m_zone))
         rep["monthly_phaladesh"] = generate_rule_driven_monthly(
             k,
             engine(),
@@ -1935,11 +1947,13 @@ def create_app(
         cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
         ref_dt = req.start_utc or max(k.birth_utc, datetime.now(UTC))
         m_zone = req.zone or "UTC"
+        if ref_dt < k.birth_utc:
+            raise PredictionDateError("The prediction instant precedes birth.")
         annual = build_unified_annual_v27(
             k,
             engine(),
             cfg,
-            year=ref_dt.year,
+            year=ref_dt.astimezone(ZoneInfo(m_zone)).year,
             latitude=req.latitude,
             longitude=req.longitude,
             zone=m_zone,

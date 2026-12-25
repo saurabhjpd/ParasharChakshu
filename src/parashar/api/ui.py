@@ -2800,13 +2800,13 @@ function renderAll() {
       (V27 ? (() => {
         const dSec = V27.daily || {};
         const secs = Object.entries((V27.annual_24 && V27.annual_24.sections_24) || {}).map(([code, s]) =>
-          `<div class="rule-card" style="margin-bottom:6px;"><b>${esc(code)} · ${esc(s.title_hi || "")}</b><div style="margin-top:3px; line-height:1.5;">${esc(s.content_hi || "")}</div></div>`
+          `<div class="rule-card" style="margin-bottom:6px;"><b>${esc(code)} · ${esc(s["title_"+LANG] || "")}</b><div style="margin-top:3px; line-height:1.5;">${esc(s["content_"+LANG] || "")}</div></div>`
         ).join("");
         const mds = ((V27.lifetime && V27.lifetime.mahadashas) || []).map(md =>
           `<tr><td><b>${esc(planetName(md.lord))}</b></td><td>${fmtDigits(String(md.start || "").slice(0, 10))}</td><td>${fmtDigits(String(md.end || "").slice(0, 10))}</td></tr>`
         ).join("");
         return `<h3 style="margin-top:18px;">${T("Unified Annual Report (24 Sections)", "समेकित वार्षिक फलादेश (२४ खण्ड)")}</h3>` +
-          (dSec.summary ? `<div class="rule-card"><b>${T("Daily Note", "दैनिक संकेत")} (${fmtDigits(dSec.date_utc || "")})</b><div>${esc(dSec.summary[LANG] || dSec.summary.hi || "")}</div></div>` : "") +
+          (dSec.summary ? `<div class="rule-card"><b>${T("Daily Note", "दैनिक संकेत")} (${fmtDigits(dSec.date_local || dSec.date_utc || "")})</b><div>${esc(dSec.summary[LANG] || dSec.summary.hi || "")}</div></div>` : "") +
           secs +
           (mds ? `<h3 style="margin-top:14px;">${T("Lifetime Mahadasha Horizon", "आजीवन महादशा क्रम")}</h3><div class="table-wrap"><table><thead><tr><th>${T("Lord", "स्वामी")}</th><th>${T("Start", "आरम्भ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${mds}</tbody></table></div>` : "");
       })() : "");
