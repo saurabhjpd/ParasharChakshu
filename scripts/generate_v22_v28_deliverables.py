@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import json
 import zipfile
-from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 from fastapi.testclient import TestClient
@@ -48,6 +48,24 @@ def _col(i: int) -> str:
         s = chr(65 + (i % 26)) + s
         i = i // 26 - 1
     return s
+
+
+def evidence_only_audit() -> list[dict[str, str]]:
+    """Use the measured V21 fixture classes, never infer contribution from a missing map."""
+    path = ROOT / "docs/v21/06_RULE_REAL_CONTRIBUTION.xlsx"
+    with zipfile.ZipFile(path) as workbook:
+        sheet = ElementTree.fromstring(workbook.read("xl/worksheets/sheet1.xml"))
+    rows = [[cell.findtext(".//{*}t") or "" for cell in row] for row in sheet.findall(".//{*}row")]
+    if rows[0][0] != "Clause_ID" or rows[0][3] != "Material_Class":
+        raise ValueError("Unexpected V21 columns")
+    classes = {row[0]: row[3] for row in rows[1:]}
+    if len(classes) != len(rows)-1:
+        raise ValueError("Duplicate V21 clause")
+    ids = {cid for cid, label in classes.items() if label == "EVIDENCE_ONLY"}
+    subset = [cl for cl in load_v9_v11_clauses() if cl["clause_id"] in ids]
+    if len(ids) != 461 or len(subset) != len(ids):
+        raise ValueError("V21 cohort changed. Review the snapshot before regenerating.")
+    return classify_461_evidence_only(subset, {cid: {"Material_Class": classes[cid]} for cid in ids})
 
 
 def write_xlsx(path: Path, sheet_name: str, rows: list[list[Any]]) -> None:
@@ -135,9 +153,9 @@ def main() -> None:
         "zone": "Asia/Kolkata",
     }
     for lang in ("en", "hi"):
-        r_pdf = client.post(f"/v1/kundali/report.pdf?lang={lang}", json=pdf_payload)
-        if r_pdf.status_code == 200:
-            (EV_DIR / f"ranchi_2026_{lang}.pdf").write_bytes(r_pdf.content)
+        r_pdf = client.post(f"/v1/kundali/report.pdf?lang={lang}&as_of_utc=2026-07-01T00:00:00Z", json=pdf_payload)
+        r_pdf.raise_for_status()
+        (EV_DIR / f"ranchi_2026_{lang}.pdf").write_bytes(r_pdf.content)
 
     # 11_DASHA_729_PATHWAYS.xlsx (ALL 729 rows)
     rows_729: list[list[Any]] = [["Pathway_Index", "MD", "AD", "PD", "Pathway_Code", "Status"]]
@@ -187,8 +205,8 @@ def main() -> None:
     write_xlsx(WB_DIR / "18_V25_CH72_ASHTAKAVARGA.xlsx", "Ch72_Bands", ch72_rows)
 
     # V23 real clause audit across all V9-V11 clauses
-    v23_real = classify_461_evidence_only(load_v9_v11_clauses(), {})
-    v23_counts = Counter(r["v23_code"] for r in v23_real)
+    v23_real = evidence_only_audit()
+
 
     # V28 real historical validation data (ADB documented_life_events + first_marriage pilot)
     ev_doc = json.loads((ROOT / "validation_suite" / "documented_life_events" / "events.json").read_text(encoding="utf-8"))
@@ -205,10 +223,7 @@ def main() -> None:
         "combined_minus_age_pp": fm_res.get("combined_minus_age_pp"),
         "decision": fm_res.get("decision"),
         "accuracy_80pct_claim_supported": False,
-        "holdout_guard_check": compute_v28_research_metrics([
-            {"subject_id": sid, "split": "HOLDOUT", "predicted_label": 0, "actual_label": 1}
-            for sid in adb_subjects[:16]
-        ]),
+        "holdout_guard_check": compute_v28_research_metrics([]),
     }
 
     # Remaining workbooks (02..10, 13..17, 19, 21..33)
@@ -216,7 +231,7 @@ def main() -> None:
         ("02_RANCHI_2026_BEFORE_AFTER.xlsx", [["Metric", "Before_V22", "After_V22"], ["Unique_HI_Months", 1, len({m["text"]["hi"] for m in ranchi_months})], ["PD_Transitions_Captured", 0, sum(len(m["intra_month_transitions"]) for m in ranchi_months)]]),
         ("03_V22_INTRA_MONTH_SUBINTERVALS.xlsx", [["Month", "Start_UTC", "End_UTC_Exclusive", "MD", "AD", "PD", "Ju_House", "Sa_House"]] + [[m["month"], ap["start_utc"], ap["end_utc_exclusive"], ap["md"], ap["ad"], ap["pd"], ap["ju_house"], ap["sa_house"]] for m in ranchi_months for ap in m["active_periods"]]),
         ("04_SINGAPORE_VS_LONDON_V27.xlsx", [["Chart", "Month", "MD", "AD", "PD", "Sup", "Cau"]] + [["Singapore", m["month"], m["md"], m["ad"], m["pd"], len(m["supporting_evidence"]), len(m["opposing_evidence"])] for m in sg_months] + [["London", m["month"], m["md"], m["ad"], m["pd"], len(m["supporting_evidence"]), len(m["opposing_evidence"])] for m in lon_months]),
-        ("05_V23_461_EVIDENCE_ONLY_AUDIT.xlsx", [["Category", "Count"]] + [[k, v] for k, v in sorted(v23_counts.items())] + [["TOTAL_CLASSIFIED", len(v23_real)]]),
+        ("05_V23_461_EVIDENCE_ONLY_AUDIT.xlsx", [["Clause_ID","Category","Reason"]] + [[r["clause_id"],r["v23_code"],r["reason"]] for r in v23_real]),
         ("06_V23_RAHU_6TH_CONFLICTS.xlsx", [["Rule", "Direction", "Preserved"], ["BPHS-CH47-RAHU-6H", "MIXED_CONFLICTING", "YES"]]),
         ("07_V24_CLASSICAL_BOOK_INVENTORY.xlsx", [["Book", "Status"], ["BPHS (Santhanam)", "PRIMARY_ACTIVE"], ["Phaladeepika", "SUPPORTING_REFERENCED"], ["Saravali", "SUPPORTING_REFERENCED"], ["Uttara Kalamrita", "SUPPORTING_REFERENCED"]]),
         ("08_V24_DIVISONS_D1_D60_WIRING.xlsx", [["Varga", "Integrated"], ["D1", "YES"], ["D9", "YES"], ["D10", "YES"], ["D7", "YES"], ["D12", "YES"]]),

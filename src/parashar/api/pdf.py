@@ -290,8 +290,8 @@ def _render_v27_pdf_section(annual_v27: dict[str, Any] | None, *, lang: Literal[
     secs = annual_v27.get("sections_24") or {}
     s_rows = "".join(
         f"<tr><td><strong>{escape(str(code))}</strong></td>"
-        f"<td>{escape(str(sec.get('title_hi') or ''))}</td>"
-        f"<td>{escape(str(sec.get('content_hi') or ''))}</td></tr>"
+        f"<td>{escape(str(sec.get('title_' + lang) or ''))}</td>"
+        f"<td>{escape(str(sec.get('content_' + lang) or ''))}</td></tr>"
         for code, sec in secs.items()
         if code != "19"
     )

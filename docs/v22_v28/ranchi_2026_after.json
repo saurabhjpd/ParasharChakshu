@@ -175,6 +175,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -183,6 +184,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -193,6 +195,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -201,6 +204,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -209,6 +213,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -220,6 +225,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -231,6 +237,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -239,6 +246,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -247,6 +255,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -255,6 +264,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -263,6 +273,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -271,6 +282,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -279,6 +291,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -287,6 +300,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -295,6 +309,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -303,6 +318,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -314,6 +330,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -322,6 +339,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -335,6 +353,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -347,6 +366,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -354,6 +374,90 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -760,9 +864,9 @@
     "active_periods": [
       {
         "start_utc": "2026-01-31T18:30:00+00:00",
-        "end_utc_exclusive": "2026-02-02T00:51:01.010743+00:00",
+        "end_utc_exclusive": "2026-02-02T00:51:00.421617+00:00",
         "start_local": "2026-02-01T00:00:00+05:30",
-        "end_local_exclusive": "2026-02-02T06:21:01.010743+05:30",
+        "end_local_exclusive": "2026-02-02T06:21:00.421617+05:30",
         "md": "JU",
         "ad": "ME",
         "pd": "VE",
@@ -772,9 +876,9 @@
         "sa_house": 8
       },
       {
-        "start_utc": "2026-02-02T00:51:01.010743+00:00",
+        "start_utc": "2026-02-02T00:51:00.421617+00:00",
         "end_utc_exclusive": "2026-02-28T18:30:00+00:00",
-        "start_local": "2026-02-02T06:21:01.010743+05:30",
+        "start_local": "2026-02-02T06:21:00.421617+05:30",
         "end_local_exclusive": "2026-03-01T00:00:00+05:30",
         "md": "JU",
         "ad": "ME",
@@ -787,7 +891,7 @@
     ],
     "intra_month_transitions": [
       {
-        "at_utc": "2026-02-02T00:51:01.010743+00:00",
+        "at_utc": "2026-02-02T00:51:00.421617+00:00",
         "from": {
           "md": "JU",
           "ad": "ME",
@@ -949,6 +1053,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -957,6 +1062,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -967,6 +1073,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -975,6 +1082,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -983,6 +1091,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -994,6 +1103,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1005,6 +1115,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1013,6 +1124,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1021,6 +1133,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1029,6 +1142,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1037,6 +1151,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1045,6 +1160,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1053,6 +1169,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1061,6 +1178,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1069,6 +1187,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1077,6 +1196,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1088,6 +1208,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1096,6 +1217,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1109,6 +1231,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1121,6 +1244,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1128,6 +1252,172 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      },
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -1536,9 +1826,9 @@
     "active_periods": [
       {
         "start_utc": "2026-02-28T18:30:00+00:00",
-        "end_utc_exclusive": "2026-03-15T10:19:49.379884+00:00",
+        "end_utc_exclusive": "2026-03-15T10:19:48.421617+00:00",
         "start_local": "2026-03-01T00:00:00+05:30",
-        "end_local_exclusive": "2026-03-15T15:49:49.379884+05:30",
+        "end_local_exclusive": "2026-03-15T15:49:48.421617+05:30",
         "md": "JU",
         "ad": "ME",
         "pd": "SU",
@@ -1548,9 +1838,9 @@
         "sa_house": 8
       },
       {
-        "start_utc": "2026-03-15T10:19:49.379884+00:00",
+        "start_utc": "2026-03-15T10:19:48.421617+00:00",
         "end_utc_exclusive": "2026-03-31T18:30:00+00:00",
-        "start_local": "2026-03-15T15:49:49.379884+05:30",
+        "start_local": "2026-03-15T15:49:48.421617+05:30",
         "end_local_exclusive": "2026-04-01T00:00:00+05:30",
         "md": "JU",
         "ad": "ME",
@@ -1563,7 +1853,7 @@
     ],
     "intra_month_transitions": [
       {
-        "at_utc": "2026-03-15T10:19:49.379884+00:00",
+        "at_utc": "2026-03-15T10:19:48.421617+00:00",
         "from": {
           "md": "JU",
           "ad": "ME",
@@ -1729,6 +2019,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1737,6 +2028,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1747,6 +2039,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1755,6 +2048,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1763,6 +2057,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1775,6 +2070,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1786,6 +2082,7 @@
       },
       "marriage_opportunity": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1796,6 +2093,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1804,6 +2102,7 @@
       },
       "property_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1814,6 +2113,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1822,6 +2122,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1830,6 +2131,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1838,6 +2140,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1846,6 +2149,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1854,6 +2158,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1862,6 +2167,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1874,6 +2180,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1882,6 +2189,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1895,6 +2203,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -1907,6 +2216,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -1914,6 +2224,172 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      },
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -2493,6 +2969,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2501,6 +2978,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -2511,6 +2989,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2519,6 +2998,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2527,6 +3007,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -2539,6 +3020,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2550,6 +3032,7 @@
       },
       "marriage_opportunity": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -2560,6 +3043,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2568,6 +3052,7 @@
       },
       "property_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -2578,6 +3063,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2586,6 +3072,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2594,6 +3081,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2602,6 +3090,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2610,6 +3099,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2618,6 +3108,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2626,6 +3117,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -2638,6 +3130,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2646,6 +3139,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -2659,6 +3153,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -2671,6 +3166,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -2678,6 +3174,90 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -3090,9 +3670,9 @@
     "active_periods": [
       {
         "start_utc": "2026-04-30T18:30:00+00:00",
-        "end_utc_exclusive": "2026-05-23T10:07:49.555665+00:00",
+        "end_utc_exclusive": "2026-05-23T10:07:48.421617+00:00",
         "start_local": "2026-05-01T00:00:00+05:30",
-        "end_local_exclusive": "2026-05-23T15:37:49.555665+05:30",
+        "end_local_exclusive": "2026-05-23T15:37:48.421617+05:30",
         "md": "JU",
         "ad": "ME",
         "pd": "MO",
@@ -3102,9 +3682,9 @@
         "sa_house": 8
       },
       {
-        "start_utc": "2026-05-23T10:07:49.555665+00:00",
+        "start_utc": "2026-05-23T10:07:48.421617+00:00",
         "end_utc_exclusive": "2026-05-31T18:30:00+00:00",
-        "start_local": "2026-05-23T15:37:49.555665+05:30",
+        "start_local": "2026-05-23T15:37:48.421617+05:30",
         "end_local_exclusive": "2026-06-01T00:00:00+05:30",
         "md": "JU",
         "ad": "ME",
@@ -3117,7 +3697,7 @@
     ],
     "intra_month_transitions": [
       {
-        "at_utc": "2026-05-23T10:07:49.555665+00:00",
+        "at_utc": "2026-05-23T10:07:48.421617+00:00",
         "from": {
           "md": "JU",
           "ad": "ME",
@@ -3285,6 +3865,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3293,6 +3874,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -3303,6 +3885,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3311,6 +3894,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3319,6 +3903,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -3331,6 +3916,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3342,6 +3928,7 @@
       },
       "marriage_opportunity": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -3352,6 +3939,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3360,6 +3948,7 @@
       },
       "property_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -3370,6 +3959,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3378,6 +3968,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3386,6 +3977,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3394,6 +3986,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3402,6 +3995,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3410,6 +4004,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3418,6 +4013,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -3429,6 +4025,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3437,6 +4034,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -3450,6 +4048,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -3463,6 +4062,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -3470,6 +4070,172 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      },
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -3886,9 +4652,9 @@
     "active_periods": [
       {
         "start_utc": "2026-05-31T18:30:00+00:00",
-        "end_utc_exclusive": "2026-06-01T20:20:16.845704+00:00",
+        "end_utc_exclusive": "2026-06-01T20:20:16.813028+00:00",
         "start_local": "2026-06-01T00:00:00+05:30",
-        "end_local_exclusive": "2026-06-02T01:50:16.845704+05:30",
+        "end_local_exclusive": "2026-06-02T01:50:16.813028+05:30",
         "md": "JU",
         "ad": "ME",
         "pd": "MA",
@@ -3898,9 +4664,9 @@
         "sa_house": 8
       },
       {
-        "start_utc": "2026-06-01T20:20:16.845704+00:00",
+        "start_utc": "2026-06-01T20:20:16.813028+00:00",
         "end_utc_exclusive": "2026-06-30T18:30:00+00:00",
-        "start_local": "2026-06-02T01:50:16.845704+05:30",
+        "start_local": "2026-06-02T01:50:16.813028+05:30",
         "end_local_exclusive": "2026-07-01T00:00:00+05:30",
         "md": "JU",
         "ad": "ME",
@@ -3915,7 +4681,7 @@
     "transit_changes": [
       {
         "planet": "JU",
-        "at_utc": "2026-06-01T20:20:16.845704+00:00",
+        "at_utc": "2026-06-01T20:20:16.813028+00:00",
         "from_sign": 3,
         "to_sign": 4
       }
@@ -4070,6 +4836,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4078,6 +4845,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4088,6 +4856,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4096,6 +4865,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4104,6 +4874,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4116,6 +4887,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4127,6 +4899,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4135,6 +4908,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4143,6 +4917,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4151,6 +4926,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4159,6 +4935,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4167,6 +4944,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4175,6 +4953,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4183,6 +4962,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4191,6 +4971,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4199,6 +4980,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4210,6 +4992,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4218,6 +5001,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4231,6 +5015,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4244,6 +5029,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4251,6 +5037,172 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      },
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -4662,9 +5614,9 @@
     "active_periods": [
       {
         "start_utc": "2026-06-30T18:30:00+00:00",
-        "end_utc_exclusive": "2026-07-10T17:11:25.546875+00:00",
+        "end_utc_exclusive": "2026-07-10T17:11:24.421617+00:00",
         "start_local": "2026-07-01T00:00:00+05:30",
-        "end_local_exclusive": "2026-07-10T22:41:25.546875+05:30",
+        "end_local_exclusive": "2026-07-10T22:41:24.421617+05:30",
         "md": "JU",
         "ad": "ME",
         "pd": "MA",
@@ -4674,9 +5626,9 @@
         "sa_house": 8
       },
       {
-        "start_utc": "2026-07-10T17:11:25.546875+00:00",
+        "start_utc": "2026-07-10T17:11:24.421617+00:00",
         "end_utc_exclusive": "2026-07-31T18:30:00+00:00",
-        "start_local": "2026-07-10T22:41:25.546875+05:30",
+        "start_local": "2026-07-10T22:41:24.421617+05:30",
         "end_local_exclusive": "2026-08-01T00:00:00+05:30",
         "md": "JU",
         "ad": "ME",
@@ -4689,7 +5641,7 @@
     ],
     "intra_month_transitions": [
       {
-        "at_utc": "2026-07-10T17:11:25.546875+00:00",
+        "at_utc": "2026-07-10T17:11:24.421617+00:00",
         "from": {
           "md": "JU",
           "ad": "ME",
@@ -4853,6 +5805,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4861,6 +5814,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4871,6 +5825,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4879,6 +5834,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4887,6 +5843,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4898,6 +5855,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4909,6 +5867,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4917,6 +5876,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4925,6 +5885,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4933,6 +5894,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4941,6 +5903,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4949,6 +5912,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4957,6 +5921,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4965,6 +5930,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4973,6 +5939,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -4981,6 +5948,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -4992,6 +5960,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5000,6 +5969,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -5013,6 +5983,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -5025,6 +5996,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5032,6 +6004,172 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      },
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -5604,6 +6742,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5612,6 +6751,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -5622,6 +6762,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5630,6 +6771,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5638,6 +6780,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -5649,6 +6792,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5660,6 +6804,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5668,6 +6813,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5676,6 +6822,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5684,6 +6831,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5692,6 +6840,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5700,6 +6849,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5708,6 +6858,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5716,6 +6867,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5724,6 +6876,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5732,6 +6885,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -5743,6 +6897,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5751,6 +6906,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -5764,6 +6920,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -5776,6 +6933,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -5783,6 +6941,90 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -6352,6 +7594,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6360,6 +7603,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -6370,6 +7614,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6378,6 +7623,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6386,6 +7632,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -6397,6 +7644,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6408,6 +7656,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6416,6 +7665,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6424,6 +7674,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6432,6 +7683,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6440,6 +7692,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6448,6 +7701,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6456,6 +7710,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6464,6 +7719,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6472,6 +7728,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6480,6 +7737,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -6491,6 +7749,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6499,6 +7758,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -6512,6 +7772,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -6524,6 +7785,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -6531,6 +7793,90 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -6938,9 +8284,9 @@
     "active_periods": [
       {
         "start_utc": "2026-09-30T18:30:00+00:00",
-        "end_utc_exclusive": "2026-10-31T06:32:43.472779+00:00",
+        "end_utc_exclusive": "2026-10-31T06:32:43.413632+00:00",
         "start_local": "2026-10-01T00:00:00+05:30",
-        "end_local_exclusive": "2026-10-31T12:02:43.472779+05:30",
+        "end_local_exclusive": "2026-10-31T12:02:43.413632+05:30",
         "md": "JU",
         "ad": "ME",
         "pd": "RA",
@@ -6950,9 +8296,9 @@
         "sa_house": 8
       },
       {
-        "start_utc": "2026-10-31T06:32:43.472779+00:00",
+        "start_utc": "2026-10-31T06:32:43.413632+00:00",
         "end_utc_exclusive": "2026-10-31T18:30:00+00:00",
-        "start_local": "2026-10-31T12:02:43.472779+05:30",
+        "start_local": "2026-10-31T12:02:43.413632+05:30",
         "end_local_exclusive": "2026-11-01T00:00:00+05:30",
         "md": "JU",
         "ad": "ME",
@@ -6967,7 +8313,7 @@
     "transit_changes": [
       {
         "planet": "JU",
-        "at_utc": "2026-10-31T06:32:43.472779+00:00",
+        "at_utc": "2026-10-31T06:32:43.413632+00:00",
         "from_sign": 4,
         "to_sign": 5
       }
@@ -7120,6 +8466,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7128,6 +8475,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -7138,6 +8486,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7146,6 +8495,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7154,6 +8504,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -7165,6 +8516,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7176,6 +8528,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7184,6 +8537,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7192,6 +8546,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7200,6 +8555,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7208,6 +8564,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7216,6 +8573,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7224,6 +8582,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7232,6 +8591,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7240,6 +8600,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7248,6 +8609,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -7259,6 +8621,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7267,6 +8630,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -7280,6 +8644,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -7292,6 +8657,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7299,6 +8665,172 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      },
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -7706,9 +9238,9 @@
     "active_periods": [
       {
         "start_utc": "2026-10-31T18:30:00+00:00",
-        "end_utc_exclusive": "2026-11-11T21:37:49.335938+00:00",
+        "end_utc_exclusive": "2026-11-11T21:37:48.421617+00:00",
         "start_local": "2026-11-01T00:00:00+05:30",
-        "end_local_exclusive": "2026-11-12T03:07:49.335938+05:30",
+        "end_local_exclusive": "2026-11-12T03:07:48.421617+05:30",
         "md": "JU",
         "ad": "ME",
         "pd": "RA",
@@ -7718,9 +9250,9 @@
         "sa_house": 8
       },
       {
-        "start_utc": "2026-11-11T21:37:49.335938+00:00",
+        "start_utc": "2026-11-11T21:37:48.421617+00:00",
         "end_utc_exclusive": "2026-11-30T18:30:00+00:00",
-        "start_local": "2026-11-12T03:07:49.335938+05:30",
+        "start_local": "2026-11-12T03:07:48.421617+05:30",
         "end_local_exclusive": "2026-12-01T00:00:00+05:30",
         "md": "JU",
         "ad": "ME",
@@ -7733,7 +9265,7 @@
     ],
     "intra_month_transitions": [
       {
-        "at_utc": "2026-11-11T21:37:49.335938+00:00",
+        "at_utc": "2026-11-11T21:37:48.421617+00:00",
         "from": {
           "md": "JU",
           "ad": "ME",
@@ -7896,6 +9428,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7904,6 +9437,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -7914,6 +9448,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7922,6 +9457,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7930,6 +9466,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -7941,6 +9478,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7952,6 +9490,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7960,6 +9499,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7968,6 +9508,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7976,6 +9517,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7984,6 +9526,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -7992,6 +9535,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8000,6 +9544,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8008,6 +9553,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8016,6 +9562,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8024,6 +9571,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8035,6 +9583,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8043,6 +9592,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8057,6 +9607,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8069,6 +9620,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8076,6 +9628,172 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      },
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",
@@ -8649,6 +10367,7 @@
     "event_predictions": {
       "employment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8657,6 +10376,7 @@
       },
       "promotion": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8667,6 +10387,7 @@
       },
       "job_change": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8675,6 +10396,7 @@
       },
       "career_setbacks": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8683,6 +10405,7 @@
       },
       "financial_gain": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8694,6 +10417,7 @@
       },
       "financial_pressure": {
         "state": "CAUTIONARY_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8705,6 +10429,7 @@
       },
       "marriage_opportunity": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8713,6 +10438,7 @@
       },
       "relationship_difficulties": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8721,6 +10447,7 @@
       },
       "property_acquisition": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8729,6 +10456,7 @@
       },
       "foreign_travel": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8737,6 +10465,7 @@
       },
       "business_establishment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8745,6 +10474,7 @@
       },
       "business_expansion": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8753,6 +10483,7 @@
       },
       "debt_repayment": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8761,6 +10492,7 @@
       },
       "higher_education": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8769,6 +10501,7 @@
       },
       "foreign_settlement": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8777,6 +10510,7 @@
       },
       "vehicle_acquisition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8788,6 +10522,7 @@
       },
       "family_responsibilities": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8796,6 +10531,7 @@
       },
       "professional_recognition": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8810,6 +10546,7 @@
       },
       "spiritual_development": {
         "state": "SUPPORTED_ACTIVE_PERIOD",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "ACTIVE_PERIOD_EVIDENCE",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [
@@ -8822,6 +10559,7 @@
       },
       "relocation": {
         "state": "INSUFFICIENT_EVIDENCE",
+        "timing_state": "INSUFFICIENT_DATA",
         "activation_state": "TIMING_UNCONFIRMED",
         "varga": "STABILITY_UNAVAILABLE",
         "supporting_evidence": [],
@@ -8829,6 +10567,90 @@
         "synthesis_tier": "INSUFFICIENT_DATA"
       }
     },
+    "interval_events": [
+      {
+        "employment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "promotion": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "job_change": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "career_setbacks": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_gain": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "financial_pressure": {
+          "state": "CAUTIONARY_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "marriage_opportunity": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relationship_difficulties": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "property_acquisition": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_travel": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_establishment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "business_expansion": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "debt_repayment": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "higher_education": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "foreign_settlement": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "vehicle_acquisition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "family_responsibilities": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "professional_recognition": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "spiritual_development": {
+          "state": "SUPPORTED_ACTIVE_PERIOD",
+          "timing_state": "INSUFFICIENT_DATA"
+        },
+        "relocation": {
+          "state": "INSUFFICIENT_EVIDENCE",
+          "timing_state": "INSUFFICIENT_DATA"
+        }
+      }
+    ],
     "varga_confirmation": {
       "D1": {
         "varga": "D1",

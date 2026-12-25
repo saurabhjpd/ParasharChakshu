@@ -1,11 +1,4 @@
-"""V28: Independent Historical Validation & Research-Only Benchmark Metrics.
-
-Strict safeguards:
-- Never mixes development subjects into holdout metrics.
-- Reports F1, balanced accuracy, precision, recall, specificity, abstention rate,
-  Brier score, and person-level bootstrap confidence intervals.
-- Explicitly blocks any unsupported 80% accuracy claim.
-"""
+"""Research-only binary holdout evaluation with subject-clustered resampling."""
 
 from __future__ import annotations
 
@@ -13,69 +6,82 @@ import random
 from typing import Any
 
 
+def _balanced(tp: int, tn: int, fp: int, fn: int) -> float | None:
+    if not (tp + fn and tn + fp):
+        return None
+    return (tp / (tp + fn) + tn / (tn + fp)) / 2
+
+
 def compute_v28_research_metrics(
-    records: list[dict[str, Any]],
-    *,
-    seed: int = 42,
-    n_boot: int = 1000,
+    records: list[dict[str, Any]], *, seed: int = 42, n_boot: int = 1000
 ) -> dict[str, Any]:
-    """Evaluate strictly held-out records grouped by subject_id (no person-level leakage)."""
-    holdout = [r for r in records if str(r.get("split") or "").upper() == "HOLDOUT"]
-    total_holdout = len(holdout)
-    abstained = [r for r in holdout if r.get("abstained") is True or r.get("predicted_label") is None]
-    scored = [r for r in holdout if r.get("abstained") is not True and r.get("predicted_label") in (0, 1) and r.get("actual_label") in (0, 1)]
+    """Reject overlapping subjects. Resample people with all their observations."""
+    if n_boot < 1:
+        raise ValueError("Positive bootstrap count required")
+    cohorts: dict[str, bool] = {}
+    counts: dict[str, list[int]] = {}
+    total = skipped = 0
+    errors: list[float] = []
+    for record in records:
+        raw = record.get("subject_id")
+        sid = str(raw).strip().casefold() if raw is not None else ""
+        if not sid:
+            raise ValueError("Missing subject_id")
+        held = str(record.get("split", "")).strip().upper() == "HOLDOUT"
+        if cohorts.setdefault(sid, held) != held:
+            raise ValueError("A holdout subject also appears outside the holdout")
+        if not held:
+            continue
+        total += 1
+        y, pred = record.get("actual_label"), record.get("predicted_label")
+        if record.get("abstained") is True or pred is None:
+            skipped += 1
+            continue
+        if y not in (0, 1) or pred not in (0, 1):
+            raise ValueError("Scored observations require binary labels")
+        counts.setdefault(sid, [0] * 4)[{(1, 1): 0, (0, 0): 1, (0, 1): 2, (1, 0): 3}[y, pred]] += 1
+        probability = record.get("predicted_probability")
+        if probability is not None:
+            prob = float(probability)
+            if not 0 <= prob <= 1:
+                raise ValueError("Invalid predicted_probability")
+            errors.append((prob - y) ** 2)
 
-    if not scored:
-        return {
-            "status": "NOT_MEASURED",
-            "research_only": True,
-            "holdout_total": total_holdout,
-            "scored": 0,
-            "abstention_rate": 1.0 if total_holdout else None,
-            "accuracy_80pct_claim_supported": False,
-        }
-
-    tp = sum(1 for r in scored if r["predicted_label"] == 1 and r["actual_label"] == 1)
-    tn = sum(1 for r in scored if r["predicted_label"] == 0 and r["actual_label"] == 0)
-    fp = sum(1 for r in scored if r["predicted_label"] == 1 and r["actual_label"] == 0)
-    fn = sum(1 for r in scored if r["predicted_label"] == 0 and r["actual_label"] == 1)
-
-    prec = tp / (tp + fp) if (tp + fp) else 0.0
-    rec = tp / (tp + fn) if (tp + fn) else 0.0
-    spec = tn / (tn + fp) if (tn + fp) else 0.0
-    bal_acc = (rec + spec) / 2.0
-    f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
-
-    # Person-level bootstrap over subject_id
-    by_subj: dict[str, list[dict[str, Any]]] = {}
-    for r in scored:
-        by_subj.setdefault(str(r.get("subject_id") or "ANON"), []).append(r)
-    sids = sorted(by_subj.keys())
-    rng = random.Random(seed)
-    boot_accs: list[float] = []
-    if len(sids) >= 2:
-        for _ in range(n_boot):
-            pick = [rng.choice(sids) for _ in sids]
-            pts = [row for sid in pick for row in by_subj[sid]]
-            acc_b = sum(1 for x in pts if x["predicted_label"] == x["actual_label"]) / len(pts)
-            boot_accs.append(acc_b)
-        boot_accs.sort()
-        ci = [round(boot_accs[int(0.025 * len(boot_accs))], 4), round(boot_accs[int(0.975 * len(boot_accs))], 4)]
-    else:
-        ci = [round(bal_acc, 4), round(bal_acc, 4)]
-
-    return {
-        "status": "MEASURED_RESEARCH_ONLY",
+    report: dict[str, Any] = {
+        "status": "NOT_MEASURED",
         "research_only": True,
-        "holdout_total": total_holdout,
-        "scored": len(scored),
-        "unique_subjects": len(sids),
-        "abstention_rate": round(len(abstained) / total_holdout, 4),
-        "precision": round(prec, 4),
-        "recall": round(rec, 4),
-        "specificity": round(spec, 4),
-        "balanced_accuracy": round(bal_acc, 4),
-        "f1": round(f1, 4),
-        "person_level_bootstrap_ci": ci,
-        "accuracy_80pct_claim_supported": bool(bal_acc >= 0.80 and len(sids) >= 100 and ci[0] >= 0.70),
+        "holdout_total": total,
+        "scored": total - skipped,
+        "unique_subjects": len(counts),
+        "abstention_rate": round(skipped / total, 4) if total else None,
+        "accuracy_80pct_claim_supported": False,
     }
+    if not counts:
+        return report
+    clusters = [counts[k] for k in sorted(counts)]
+    tp, tn, fp, fn = (sum(col) for col in zip(*clusters))
+    balanced = _balanced(tp, tn, fp, fn)
+    rng = random.Random(seed)
+    samples: list[float] = []
+    if balanced is not None and len(clusters) > 1:
+        for _ in range(n_boot):
+            draw = [rng.choice(clusters) for _ in clusters]
+            a, b, c, d = (sum(col) for col in zip(*draw))
+            value = _balanced(a, b, c, d)
+            if value is not None:
+                samples.append(value)
+    samples.sort()
+    ci = [round(samples[int(q * len(samples))], 4) for q in (0.025, 0.975)] if samples else None
+    report.update(
+        status="MEASURED_RESEARCH_ONLY",
+        precision=round(tp / (tp + fp), 4) if tp + fp else None,
+        recall=round(tp / (tp + fn), 4) if tp + fn else None,
+        specificity=round(tn / (tn + fp), 4) if tn + fp else None,
+        balanced_accuracy=round(balanced, 4) if balanced is not None else None,
+        f1=round(2 * tp / (2 * tp + fp + fn), 4) if 2 * tp + fp + fn else None,
+        brier_score=round(sum(errors) / len(errors), 6) if len(errors) == total - skipped else None,
+        person_level_bootstrap_ci=ci,
+        bootstrap_metric="balanced_accuracy",
+        valid_bootstrap_samples=len(samples),
+    )
+    return report

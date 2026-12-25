@@ -66,7 +66,9 @@ def run_acceptance() -> dict[str, Any]:
     # Verify intra-month transitions & transit changes are real
     p_trans = sum(len(m.get("intra_month_transitions", [])) for m in m_list)
     t_trans = sum(len(m.get("transit_changes", [])) for m in m_list)
-    _rec("v22_intra_month_transitions", p_trans >= 5 and t_trans >= 2, f"pd={p_trans}, tr={t_trans}")
+    _rec(
+        "v22_intra_month_transitions", p_trans >= 5 and t_trans >= 2, f"pd={p_trans}, tr={t_trans}"
+    )
 
     # Verify zero forbidden internal enum leaks in customer prose
     leaks = [
@@ -81,7 +83,8 @@ def run_acceptance() -> dict[str, Any]:
     bad_sme = [
         m["month"]
         for m in m_list
-        if m["confidence_basis"]["sme_approved"] != 0 or m["confidence_basis"]["affects_score"] is not False
+        if m["confidence_basis"]["sme_approved"] != 0
+        or m["confidence_basis"]["affects_score"] is not False
     ]
     _rec("unapproved_scoring_blocked", len(bad_sme) == 0, f"bad_sme={bad_sme}")
 
@@ -89,7 +92,9 @@ def run_acceptance() -> dict[str, Any]:
     r_v27 = client.post("/v1/kundali/predictions/v27", json=payload)
     _rec("api_v27_status", r_v27.status_code == 200, f"status={r_v27.status_code}")
     v27 = r_v27.json()
-    _rec("v27_annual_24_sections", len(v27["annual_24"]["sections_24"]) == 24, "24 sections present")
+    _rec(
+        "v27_annual_24_sections", len(v27["annual_24"]["sections_24"]) == 24, "24 sections present"
+    )
     _rec("v27_lifetime_9_mds", len(v27["lifetime"]["mahadashas"]) == 9, "9 mahadashas present")
     _rec(
         "v28_80pct_claim_blocked",
@@ -121,15 +126,21 @@ def run_acceptance() -> dict[str, Any]:
     )
 
     # 4. Verify Hindi dictionary & sensitive guard
-    _rec("v26a_dict_version", DICT_VERSION == "V26A.1" and len(JYOTISH_VOCAB) >= 53, f"count={len(JYOTISH_VOCAB)}")
+    _rec(
+        "v26a_dict_version",
+        DICT_VERSION == "V26A.1" and len(JYOTISH_VOCAB) >= 53,
+        f"count={len(JYOTISH_VOCAB)}",
+    )
     _, blocked = sanitize_sensitive_narrative("100% certain death in 2026")
     _rec("v26b_sensitive_guard", blocked is True, "deterministic claim blocked")
 
     # 5. Verify V28 holdout leakage guard rejects DEV records
-    m_v28 = compute_v28_research_metrics([
-        {"subject_id": "DEV1", "split": "DEV", "predicted_label": 1, "actual_label": 1},
-        {"subject_id": "H1", "split": "HOLDOUT", "predicted_label": 0, "actual_label": 1},
-    ])
+    m_v28 = compute_v28_research_metrics(
+        [
+            {"subject_id": "DEV1", "split": "DEV", "predicted_label": 1, "actual_label": 1},
+            {"subject_id": "H1", "split": "HOLDOUT", "predicted_label": 0, "actual_label": 1},
+        ]
+    )
     _rec(
         "v28_holdout_isolation",
         m_v28["unique_subjects"] == 1 and m_v28["accuracy_80pct_claim_supported"] is False,
@@ -137,14 +148,65 @@ def run_acceptance() -> dict[str, Any]:
     )
 
     # 6. Verify Ranchi direct engine run also works cleanly
-    inp = BirthInput(local=datetime(1985, 7, 4, 9, 10), latitude=23.3432, longitude=85.3094, zone="Asia/Kolkata")
+    inp = BirthInput(
+        local=datetime(1985, 7, 4, 9, 10), latitude=23.3432, longitude=85.3094, zone="Asia/Kolkata"
+    )
     k = compute_kundali(inp, eph, cfg)
     direct = generate_rule_driven_monthly(
-        k, eph, cfg, latitude=23.3432, longitude=85.3094, zone="Asia/Kolkata", start_year=2026, start_month=1, months=12
+        k,
+        eph,
+        cfg,
+        latitude=23.3432,
+        longitude=85.3094,
+        zone="Asia/Kolkata",
+        start_year=2026,
+        start_month=1,
+        months=12,
     )
     _rec("direct_engine_12_months", len(direct) == 12, f"direct_months={len(direct)}")
 
-    summary = {"status": "PASS", "total_checks": len(checks), "passed_checks": len(checks), "checks": checks}
+    measured = json.loads((DOCS / "v23_evidence_only_461.json").read_text())
+    _rec(
+        "v23_measured_cohort",
+        len(measured) == len({r["clause_id"] for r in measured}) == 461,
+        "V21 evidence cohort",
+    )
+    _rec(
+        "v25_intervals",
+        all(
+            len(m["interval_events"]) == len(m["active_periods"])
+            and all(
+                len(interval) == 20 and all(ev["timing_state"] for ev in interval.values())
+                for interval in m["interval_events"]
+            )
+            for m in direct
+        ),
+        "20 timing states per interval",
+    )
+    _rec(
+        "v27_translation",
+        all(
+            section.get("content_en") and section.get("content_hi")
+            for section in v27["annual_24"]["sections_24"].values()
+        ),
+        "English and Hindi content",
+    )
+    try:
+        compute_v28_research_metrics(
+            [{"subject_id": "A", "split": "DEV"}, {"subject_id": "A", "split": "HOLDOUT"}]
+        )
+    except ValueError:
+        blocked_overlap = True
+    else:
+        blocked_overlap = False
+    _rec("v28_person_isolation", blocked_overlap, "Repeated participant rejected")
+
+    summary = {
+        "status": "PASS",
+        "total_checks": len(checks),
+        "passed_checks": len(checks),
+        "checks": checks,
+    }
     return summary
 
 
