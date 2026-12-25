@@ -97,7 +97,8 @@ def check_source_availability(local_books_dir: Path | None = None) -> dict[str, 
     pdf_dir = root / "pdf"
     inv_path = root / "review" / "inventory.json"
     inv: dict[str, Any] = {}
-    if inv_path.is_file():
+    from parashar.knowledge.pg_backend_bridge import active_backend_mode
+    if active_backend_mode() != "postgres" and inv_path.is_file():
         inv = json.loads(inv_path.read_text(encoding="utf-8"))
 
     statuses: dict[str, dict[str, Any]] = {}

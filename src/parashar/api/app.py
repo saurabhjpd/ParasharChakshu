@@ -1194,10 +1194,8 @@ def create_app(
         b2 = ask_question_endpoint(req2)
         k1 = run(req)
         k2 = run(req2)
-        sources_path = Path(__file__).resolve().parents[1] / "knowledge" / "sources.json"
-        sources_reg = (
-            json.loads(sources_path.read_text(encoding="utf-8")) if sources_path.exists() else {}
-        )
+        from parashar.knowledge.corpus import load_sources_registry
+        sources_reg = {row["source_id"]: row for row in load_sources_registry()}
         citations = retrieve_classical_citations(b1.get("evidence_trace", []), sources_reg)
         return {
             "base": format_response_mode(b1, mode=mode, lang=lang),

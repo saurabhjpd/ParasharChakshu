@@ -37,6 +37,16 @@ V9_V11_GROUPS: tuple[str, ...] = (
 @lru_cache(maxsize=1)
 def load_v9_v11_clauses() -> list[dict[str, Any]]:
     """Load all V9-V11 classical clauses with flattened source metadata."""
+    from parashar.knowledge.pg_backend_bridge import (
+        active_backend_mode,
+        active_release_code,
+        pg_load_v9_v11_clauses,
+        record_shadow_diff,
+    )
+
+    mode = active_backend_mode()
+    if mode == "postgres":
+        return list(pg_load_v9_v11_clauses(active_release_code()))
     out: list[dict[str, Any]] = []
     for group in V9_V11_GROUPS:
         gdir = _CLASSICAL_ROOT / group
@@ -60,6 +70,9 @@ def load_v9_v11_clauses() -> list[dict[str, Any]]:
                         "pd": period.get("pd"),
                     }
                 )
+    if mode == "shadow":
+        pg_out = pg_load_v9_v11_clauses(active_release_code())
+        record_shadow_diff("classical_v9_v11.load_v9_v11_clauses", len(out), len(pg_out))
     return out
 
 

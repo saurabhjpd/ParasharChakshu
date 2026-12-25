@@ -22,7 +22,20 @@ _REGISTER_PATH = Path(__file__).parent / "dasha_passage_register.json"
 
 @lru_cache(maxsize=1)
 def load_dasha_register() -> dict[str, Any]:
+    from parashar.knowledge.pg_backend_bridge import (
+        active_backend_mode,
+        active_release_code,
+        pg_load_dasha_passages,
+        record_shadow_diff,
+    )
+
+    mode = active_backend_mode()
+    if mode == "postgres":
+        return pg_load_dasha_passages(active_release_code())
     data: dict[str, Any] = json.loads(_REGISTER_PATH.read_text(encoding="utf-8"))
+    if mode == "shadow":
+        pg_data = pg_load_dasha_passages(active_release_code())
+        record_shadow_diff("bphs_dasha_loader.load_dasha_register", len(data.get("passages", [])), len(pg_data.get("passages", [])))
     return data
 
 

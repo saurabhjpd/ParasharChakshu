@@ -241,8 +241,12 @@ class CompiledKnowledgeBank:
 def load_compiled_kb(bundle_path: str | None = None) -> CompiledKnowledgeBank:
     """Load and cache the compiled knowledge bank bundle once per process."""
     path = Path(bundle_path) if bundle_path else DEFAULT_BUNDLE_PATH
-    with gzip.open(path, "rt", encoding="utf-8") as fh:
-        data = json.load(fh)
+    from parashar.knowledge.pg_backend_bridge import active_backend_mode, pg_load_compiled
+    if bundle_path is None and active_backend_mode() == "postgres":
+        data = pg_load_compiled()
+    else:
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            data = json.load(fh)
     idx = data["indexes"]
     return CompiledKnowledgeBank(
         meta=data["meta"],

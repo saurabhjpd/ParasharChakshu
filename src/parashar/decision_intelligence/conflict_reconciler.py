@@ -17,7 +17,11 @@ _TIER_RANK = {"PRIMARY": 3, "CLASSICAL_COMPANION": 2, "SECONDARY_COMMENTARY": 1}
 
 @lru_cache(maxsize=1)
 def load_classical_source_registry() -> dict[str, dict[str, Any]]:
-    data = json.loads(_REGISTRY_PATH.read_text(encoding="utf-8"))
+    from parashar.knowledge.pg_backend_bridge import active_backend_mode, pg_load_corpus_file
+    if active_backend_mode() == "postgres":
+        data = pg_load_corpus_file(_REGISTRY_PATH.name)[0]
+    else:
+        data = json.loads(_REGISTRY_PATH.read_text(encoding="utf-8"))
     return {str(s["source_id"]): s for s in data.get("sources", [])}
 
 

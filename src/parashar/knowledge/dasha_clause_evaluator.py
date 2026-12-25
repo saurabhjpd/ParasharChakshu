@@ -59,9 +59,7 @@ def _parashari_full_aspect(pid: str, from_sign: int, to_sign: int) -> bool:
         return True
     if pid == "JU" and rel in (5, 9):
         return True
-    if pid == "SA" and rel in (3, 10):
-        return True
-    return False
+    return bool(pid == "SA" and rel in (3, 10))
 
 
 def _is_yogakaraka(oid: str, pdata: dict[str, Any], lagna_sign: int | None) -> bool | None:
@@ -101,39 +99,57 @@ def _d9_from_lon(lon: float) -> int:
 @lru_cache(maxsize=9)
 def load_classical_clauses(md: str) -> list[dict[str, Any]]:
     """Load the ten source period groups for a graha, without scoring them."""
-    directory = Path(__file__).parent / "classical" / CLASSICAL_DIRS[md]
+    from parashar.knowledge.pg_backend_bridge import (
+        active_backend_mode,
+        active_release_code,
+        pg_load_classical_planet_clauses,
+        record_shadow_diff,
+    )
+
+    mode = active_backend_mode()
+    raw_clauses: list[dict[str, Any]] = []
+    if mode == "postgres":
+        raw_clauses = list(pg_load_classical_planet_clauses(CLASSICAL_DIRS[md], active_release_code()))
+    else:
+        directory = Path(__file__).parent / "classical" / CLASSICAL_DIRS[md]
+        for path in sorted(directory.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for cl in data["clauses"]:
+                raw_clauses.append(cl)
+        if mode == "shadow":
+            pg_raw = pg_load_classical_planet_clauses(CLASSICAL_DIRS[md], active_release_code())
+            record_shadow_diff(f"dasha_clause_evaluator.load_classical_clauses({md})", len(raw_clauses), len(pg_raw))
+
     out: list[dict[str, Any]] = []
-    for path in sorted(directory.glob("*.json")):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        for cl in data["clauses"]:
-            period = cl["period"]
-            source = cl["source"]
-            if period["md"] != md or period.get("pd") is not None:
-                raise ValueError(f"Incorrect period in {path.name}")
-            # One passage may express both support and caution. Retain its
-            # source ID for ablation while giving each direction a unique ID.
-            by_direction: dict[str, list[dict[str, Any]]] = {}
-            for outcome in cl["outcomes"]:
-                by_direction.setdefault(outcome["direction"], []).append(outcome)
-            if not by_direction:
-                raise ValueError(f"Empty classical clause in {path.name}")
-            for direction, outcomes in by_direction.items():
-                cid = cl["clause_id"]
-                if len(by_direction) > 1:
-                    cid = f"{cid}-{direction}"
-                out.append(
-                    {
-                        **cl,
-                        **{key: source[key] for key in ("chapter", "verse_start", "verse_end")},
-                        "source_clause_id": cl["clause_id"],
-                        "clause_id": cid,
-                        "outcomes": [{**o, "clause_id": cid} for o in outcomes],
-                        "md": md,
-                        "ad": period.get("ad"),
-                        "pd": None,
-                        "production_enabled": True,
-                    }
-                )
+    for cl in raw_clauses:
+        period = cl["period"]
+        source = cl["source"]
+        if period["md"] != md or period.get("pd") is not None:
+            raise ValueError(f"Incorrect period for {md}")
+        # One passage may express both support and caution. Retain its
+        # source ID for ablation while giving each direction a unique ID.
+        by_direction: dict[str, list[dict[str, Any]]] = {}
+        for outcome in cl["outcomes"]:
+            by_direction.setdefault(outcome["direction"], []).append(outcome)
+        if not by_direction:
+            raise ValueError(f"Empty classical clause for {md}")
+        for direction, outcomes in by_direction.items():
+            cid = cl["clause_id"]
+            if len(by_direction) > 1:
+                cid = f"{cid}-{direction}"
+            out.append(
+                {
+                    **cl,
+                    **{key: source[key] for key in ("chapter", "verse_start", "verse_end")},
+                    "source_clause_id": cl["clause_id"],
+                    "clause_id": cid,
+                    "outcomes": [{**o, "clause_id": cid} for o in outcomes],
+                    "md": md,
+                    "ad": period.get("ad"),
+                    "pd": None,
+                    "production_enabled": True,
+                }
+            )
     if {c["ad"] for c in out} != {None, *CLASSICAL_DIRS}:
         raise ValueError(f"Incomplete classical coverage for {md}")
     return out
@@ -149,7 +165,20 @@ def load_sun_classical_clauses() -> list[dict[str, Any]]:
 
 @lru_cache(maxsize=1)
 def load_dasha_clauses() -> dict[str, Any]:
+    from parashar.knowledge.pg_backend_bridge import (
+        active_backend_mode,
+        active_release_code,
+        pg_load_dasha_clauses,
+        record_shadow_diff,
+    )
+
+    mode = active_backend_mode()
+    if mode == "postgres":
+        return pg_load_dasha_clauses(active_release_code())
     data: dict[str, Any] = json.loads(_CLAUSES_PATH.read_text(encoding="utf-8"))
+    if mode == "shadow":
+        pg_data = pg_load_dasha_clauses(active_release_code())
+        record_shadow_diff("dasha_clause_evaluator.load_dasha_clauses", len(data.get("clauses", [])), len(pg_data.get("clauses", [])))
     return data
 
 
@@ -169,9 +198,7 @@ def load_applicable_clauses(
     overridden_parents = {c["parent_passage"] for c in override}
     for cl in override:
         scope = cl.get("scope")
-        if scope == "MD_ONLY" and cl.get("md") == md:
-            out.append(cl)
-        elif scope == "MD_AD" and cl.get("md") == md and cl.get("ad") == ad:
+        if scope == "MD_ONLY" and cl.get("md") == md or scope == "MD_AD" and cl.get("md") == md and cl.get("ad") == ad:
             out.append(cl)
     for cl in load_dasha_clauses().get("clauses", []):
         if cl.get("parent_passage") in overridden_parents:
@@ -179,11 +206,7 @@ def load_applicable_clauses(
         if not include_staging and cl.get("production_enabled") is False:
             continue
         scope = cl.get("scope")
-        if scope == "MD_ONLY" and cl.get("md") == md:
-            out.append(cl)
-        elif scope == "MD_AD" and cl.get("md") == md and cl.get("ad") == ad:
-            out.append(cl)
-        elif scope == "AD_PD" and pd is not None and cl.get("ad") == ad and cl.get("pd") == pd:
+        if scope == "MD_ONLY" and cl.get("md") == md or scope == "MD_AD" and cl.get("md") == md and cl.get("ad") == ad or scope == "AD_PD" and pd is not None and cl.get("ad") == ad and cl.get("pd") == pd:
             out.append(cl)
     return out
 
@@ -260,9 +283,7 @@ def evaluate_condition(
         subs = [
             evaluate_condition(c, planets, lagna_sign=lagna_sign, md=md, ad=ad) for c in cond["all"]
         ]
-        if not subs:
-            res = "INVALID"
-        elif any(s["result"] == "INVALID" for s in subs):
+        if not subs or any(s["result"] == "INVALID" for s in subs):
             res = "INVALID"
         elif any(s["result"] == "NO_MATCH" for s in subs):
             res = "NO_MATCH"
@@ -348,9 +369,7 @@ def evaluate_condition(
             )
         base_res = evaluate_condition(base_node, planets, lagna_sign=lagna_sign, md=md, ad=ad)
         exc_res = evaluate_condition(cond[exc_key], planets, lagna_sign=lagna_sign, md=md, ad=ad)
-        if base_res["result"] == "NO_MATCH":
-            res = "NO_MATCH"
-        elif exc_res["result"] == "MATCH":
+        if base_res["result"] == "NO_MATCH" or exc_res["result"] == "MATCH":
             res = "NO_MATCH"
         elif base_res["result"] == "MATCH" and exc_res["result"] == "NO_MATCH":
             res = "MATCH"
@@ -501,7 +520,7 @@ def evaluate_condition(
     if attr == "RELATIVE_HOUSE":
         ref = resolve_target(ref)
     if attr == "SIGN" and isinstance(expected, list):
-        zodiac = "ARIES TAURUS GEMINI CANCER LEO VIRGO LIBRA SCORPIO SAGITTARIUS CAPRICORN AQUARIUS PISCES".split()
+        zodiac = ["ARIES", "TAURUS", "GEMINI", "CANCER", "LEO", "VIRGO", "LIBRA", "SCORPIO", "SAGITTARIUS", "CAPRICORN", "AQUARIUS", "PISCES"]
         expected = [zodiac.index(v) + 1 if v in zodiac else v for v in expected]
     if attr == "CONJUNCTION":
         if isinstance(expected, str) and op == "EQ":

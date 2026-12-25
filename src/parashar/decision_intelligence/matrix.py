@@ -27,15 +27,33 @@ from parashar.knowledge.bphs_dasha_loader import (
     get_md_ad_passage,
 )
 from parashar.knowledge.classical_v9_v11 import evaluate_v9_v11_natal
+from parashar.knowledge.corpus import evaluate_knowledge_bank
 from parashar.knowledge.dasha_clause_evaluator import evaluate_period_clauses
 from parashar.knowledge.dasha_phala import dasha_lagna_scenario
-from parashar.knowledge.corpus import evaluate_knowledge_bank
 
 _BPHS_WAVES_DIR = Path(__file__).resolve().parent.parent / "knowledge" / "bphs_waves"
 
 
-@lru_cache(maxsize=1)
 def _load_bphs_wave_rules() -> tuple[dict[str, Any], ...]:
+    from parashar.knowledge.pg_backend_bridge import (
+        active_backend_mode,
+        active_release_code,
+        pg_load_bphs_wave_rules,
+        record_shadow_diff,
+    )
+
+    mode = active_backend_mode()
+    if mode == "postgres":
+        return pg_load_bphs_wave_rules(active_release_code())
+    rows = _load_json_waves()
+    if mode == "shadow":
+        pg_rows = pg_load_bphs_wave_rules(active_release_code())
+        record_shadow_diff("matrix._load_bphs_wave_rules", len(rows), len(pg_rows))
+    return rows
+
+
+@lru_cache(maxsize=1)
+def _load_json_waves() -> tuple[dict[str, Any], ...]:
     rows: list[dict[str, Any]] = []
     if _BPHS_WAVES_DIR.exists():
         for p in sorted(_BPHS_WAVES_DIR.glob("*.json")):

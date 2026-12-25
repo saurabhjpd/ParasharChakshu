@@ -266,6 +266,14 @@ def load_corpus(
 ) -> tuple[list[Rule], str]:
     """Load, validate, and policy-lint the Knowledge Bank; return (rules, release_sha256)."""
     target = path or (Path(__file__).parent / "rules_bphs.json")
+    from parashar.knowledge.pg_backend_bridge import active_backend_mode, pg_load_corpus_file
+
+    mode = active_backend_mode()
+    if mode == "postgres" and target.name in RULE_FILES:
+        data, release_hash = pg_load_corpus_file(target.name)
+        rules = apply_tier_gate(load_rules(data, registry))
+        return rules, release_hash
+
     raw_bytes = target.read_bytes()
     release_hash = hashlib.sha256(raw_bytes).hexdigest()
     data = json.loads(raw_bytes.decode("utf-8"))
@@ -405,6 +413,10 @@ def load_subjects_corpus(
 
 def load_sources_registry() -> list[dict[str, Any]]:
     """Load the structured classical Provenance Registry (sources.json)."""
+    from parashar.knowledge.pg_backend_bridge import active_backend_mode, pg_load_corpus_file
+    if active_backend_mode() == "postgres":
+        rows: list[dict[str, Any]] = pg_load_corpus_file("sources.json")[0]
+        return rows
     raw = (Path(__file__).parent / "sources.json").read_text(encoding="utf-8")
     data: list[dict[str, Any]] = json.loads(raw)
     return data

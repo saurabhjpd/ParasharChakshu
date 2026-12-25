@@ -13,7 +13,18 @@ _CACHE: dict[str, tuple[str, dict[str, Any]]] = {}
 
 
 def load_rule_bundle(bundle_path: Path | None = None) -> dict[str, Any]:
-    """Load and validate a JSON rule bundle with SHA-256 cache invalidation."""
+    """Load and validate a rule bundle from PostgreSQL or JSON with cache invalidation."""
+    from parashar.knowledge.pg_backend_bridge import (
+        active_backend_mode,
+        active_release_code,
+        pg_load_v35_rules,
+        record_shadow_diff,
+    )
+
+    mode = active_backend_mode()
+    if mode == "postgres" and bundle_path is None:
+        return pg_load_v35_rules(active_release_code())
+
     path = bundle_path if bundle_path is not None else Path(".local-books/v29_v35/canonical_rules.json")
     if not path.is_file():
         return {
@@ -42,6 +53,9 @@ def load_rule_bundle(bundle_path: Path | None = None) -> dict[str, Any]:
         "validation": val,
     }
     _CACHE[key] = (digest, result)
+    if mode == "shadow" and bundle_path is None:
+        pg_res = pg_load_v35_rules(active_release_code())
+        record_shadow_diff("classical_engine.load_rule_bundle", len(rules), len(pg_res.get("rules", [])))
     return result
 
 
