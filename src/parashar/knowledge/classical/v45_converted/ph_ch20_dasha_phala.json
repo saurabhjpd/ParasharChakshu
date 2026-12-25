@@ -1,0 +1,2147 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH20-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 20",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-20-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:513",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 1st lord (Lagna lord) Dasha grants authority, vitality, radiance, and progressive rise",
+      "title_hi": "बली लग्नेश की दशा प्रभुत्व, सुख, देहबल, तेज और निरंतर उन्नति देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 1},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-02-O01",
+          "polarity": "SUPPORT",
+          "en": "Worldly authority, comfortable living, bodily strength, luster, and steady growth like the waxing Moon.",
+          "hi": "संसार में प्रभुत्व, सुखमय स्थिति, शारीरिक बल, सुतेज और शुक्ल पक्ष के चंद्रमा के समान निरंतर अभ्युदय के संकेत।",
+          "domains": ["dasha_timing", "personality", "health", "career"],
+          "events": ["status_rise", "vitality_boost"]
+        }
+      ],
+      "ambiguities": ["Strength criteria drawn from Adhyaya 20 v14 (retrograde, exalted, friend's sign, good house)."]
+    },
+    {
+      "rule_id": "PH-20-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:514",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 2nd lord Dasha brings family prosperity, wealth through speech, and praised eloquence",
+      "title_hi": "बली धनेश की दशा कुटुम्ब सिद्धि, वाणी से धनागम और सभा में प्रशंसित वाक्पटुता देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 2},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-03-O01",
+          "polarity": "SUPPORT",
+          "en": "Family welfare, birth or gain of good daughter/child, pleasant food, income through speech-based work, and respected eloquence in assemblies.",
+          "hi": "कुटुम्ब की समृद्धि, उत्तम संतान/पुत्री प्राप्ति, सुखद भोजन, वाणी-आधारित आजीविका से धनलाभ और सभा में प्रशंसित वाक्पटुता।",
+          "domains": ["dasha_timing", "finance", "family", "communication"],
+          "events": ["wealth_gain", "family_growth"]
+        }
+      ],
+      "ambiguities": ["Strength criteria drawn from v14; verse literally specifies 'सत्पुत्रिकाप्तिं' (good daughter/child)."]
+    },
+    {
+      "rule_id": "PH-20-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:515",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 3rd lord Dasha grants sibling support, valor, pleasing news, and leadership",
+      "title_hi": "बली तृतीयेश की दशा भाई-बहनों का सहयोग, शुभ समाचार, पराक्रम, नेतृत्व और जनसमर्थन देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 3},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-04-O01",
+          "polarity": "SUPPORT",
+          "en": "Harmony with siblings, pleasing news, courage, command/leadership, self-respect, public support, and noble conduct.",
+          "hi": "सहोदरों की अनुकूलता, संतोषजनक समाचार, पराक्रम, सेनापतित्व/नेतृत्व, स्वाभिमान, जनसमर्थन और सद्गुणों की वृद्धि।",
+          "domains": ["dasha_timing", "family", "career", "courage"],
+          "events": ["leadership_role", "sibling_support"]
+        }
+      ],
+      "ambiguities": ["OCR variant 'सण्तोषवातश्रिवणं' read as 'संतोषवार्ताश्रवणं' (hearing pleasing news)."]
+    },
+    {
+      "rule_id": "PH-20-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:516",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 4th lord Dasha yields help from kin, land, new home, vehicles, and prestigious position",
+      "title_hi": "बली चतुर्थेश की दशा बन्धु-सहयोग, कृषि सिद्धि, वाहन, नवीन गृह-भूमि, धन और उत्तम पद देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 4},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-05-O01",
+          "polarity": "SUPPORT",
+          "en": "Support from relatives, agricultural success, companionship, gain of vehicles, land and new home, financial progress, and honorable station.",
+          "hi": "बन्धुओं का उपकार, कृषि कार्य में सफलता, दाम्पत्य/स्त्री सुख, वाहन लाभ, भूमि व नए गृह की प्राप्ति, धन सिद्धि और प्रशस्त स्थान।",
+          "domains": ["dasha_timing", "property", "finance", "family"],
+          "events": ["property_acquisition", "vehicle_gain"]
+        }
+      ],
+      "ambiguities": ["Wikisource MEDIUM confidence; OCR variant 'सुखेश्दाये' read as 'सुखेशदाये'."]
+    },
+    {
+      "rule_id": "PH-20-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:517",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 5th lord Dasha grants children, advisory role, high honor, and virtuous deeds",
+      "title_hi": "बली पंचमेश की दशा संतान प्राप्ति, मंत्रिपद/परामर्श, सम्मान, उत्तम भोजन और श्रेयस्कर कार्य देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 5},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-06-O01",
+          "polarity": "SUPPORT",
+          "en": "Birth or joy of children, pleasant association with kin, ministerial or advisory status, great honor, rich fare, charity, and virtuous undertakings.",
+          "hi": "पुत्र/संतान प्राप्ति, बन्धुओं के साथ सुख, राजाओं/अधिकारियों का सचिवत्व, बहुमान, स्वादिष्ट भोजन-दान और सज्जन-प्रशंसित शुभ कार्य।",
+          "domains": ["dasha_timing", "children", "career", "reputation"],
+          "events": ["childbirth_or_joy", "honor_recognition"]
+        }
+      ],
+      "ambiguities": ["Strength criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:518",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 6th lord Dasha gives victory over enemies, health, generosity, and great wealth",
+      "title_hi": "बली षष्ठेश की दशा साहस से शत्रुविजय, आरोग्य, उदारता, अजेयता और अधिक समृद्धि देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 6},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-07-O01",
+          "polarity": "SUPPORT",
+          "en": "Overcoming opponents through daring, good health, magnanimity, invincibility, and abundant prosperity.",
+          "hi": "साहस से शत्रुओं पर विजय, आरोग्य, उदारता, अपराजेय स्थिति और विपुल श्री की प्राप्ति।",
+          "domains": ["dasha_timing", "health", "legal", "finance"],
+          "events": ["enemy_defeat", "health_recovery"]
+        }
+      ],
+      "ambiguities": ["Note classic tension with v24/v27 where dusthana lords placed poorly cause distress."]
+    },
+    {
+      "rule_id": "PH-20-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:519",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 7th lord Dasha brings fine attire, marital happiness, auspicious celebrations, and pleasant travel",
+      "title_hi": "बली सप्तमेश की दशा वस्त्राभूषण, दाम्पत्य सुख, मांगलिक उत्सव और सुखद यात्रा देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 7},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-08-O01",
+          "polarity": "SUPPORT",
+          "en": "Acquisition of fine clothes, ornaments, and comforts; joyful companionship; auspicious ceremonies/festivals; and pleasant journeys.",
+          "hi": "वस्त्र, आभूषण व शय्या सुख की प्राप्ति, जीवनसाथी के साथ आनंद, मांगलिक उत्सव और संतोषप्रद यात्राएं।",
+          "domains": ["dasha_timing", "relationships", "lifestyle", "travel"],
+          "events": ["celebration_or_marriage", "pleasant_travel"]
+        }
+      ],
+      "ambiguities": ["Strength criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:520",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 8th lord Dasha brings freedom from debt, personal uplift, end of disputes, and livestock/attendants",
+      "title_hi": "बली अष्टमेश की दशा ऋणमुक्ति, आत्मोन्नति, कलह निवृत्ति तथा पशुधन व सेवकों की प्राप्ति देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 8},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-09-O01",
+          "polarity": "SUPPORT",
+          "en": "Relief from debts, personal elevation, cessation of conflicts, and gain of cattle/livestock and helpers.",
+          "hi": "ऋण से मुक्ति, आत्मोन्नति, विवादों व झगड़ों की समाप्ति और पशुधन तथा भृत्यों का लाभ।",
+          "domains": ["dasha_timing", "finance", "legal"],
+          "events": ["debt_relief", "dispute_resolution"]
+        }
+      ],
+      "ambiguities": ["Applies strictly when 8th lord is strong; contrast with v18/v22/v40/v55."]
+    },
+    {
+      "rule_id": "PH-20-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:521",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 9th lord Dasha grants sustained fortune, family harmony, royal favor, and devotion",
+      "title_hi": "बली नवमेश की दशा परिवार सहित निरंतर सौभाग्य, शुभ कर्म, राजसम्मान और देव-द्विज भक्ति देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 9},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-10-O01",
+          "polarity": "SUPPORT",
+          "en": "Continuous good fortune and prosperity with spouse, children, grandchildren, and relatives; righteous works; honor from rulers; devotion to elders/deities.",
+          "hi": "स्त्री, पुत्र, पौत्र व बन्धुओं सहित निरंतर भाग्योदय व समृद्धि, श्रेष्ठ कार्य, राजसम्मान और देव-ब्राह्मण भक्ति।",
+          "domains": ["dasha_timing", "spirituality", "family", "fortune"],
+          "events": ["fortune_rise", "religious_merit"]
+        }
+      ],
+      "ambiguities": ["OCR variant 'विजदेवभक्तिम्' read as 'द्विजदेवभक्तिम्'."]
+    },
+    {
+      "rule_id": "PH-20-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:522",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 10th lord Dasha ensures success in undertakings, fame, prestige, and elevated status",
+      "title_hi": "बली दशमेश की दशा आरब्ध कार्य में सिद्धि, सुखद जीवन, कीर्ति, प्रतिष्ठा और मानोन्नति देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 10},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Completion of initiated projects, comfortable livelihood, fame, prestige, skillful endeavor, and rise in honor.",
+          "hi": "आरंभ किए गए कार्यों की सिद्धि, सुखमय जीवन, यश, प्रतिष्ठा, कुशल कार्यप्रवृत्ति और सम्मान में उन्नति।",
+          "domains": ["dasha_timing", "career", "reputation"],
+          "events": ["career_success", "status_rise"]
+        }
+      ],
+      "ambiguities": ["Strength criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:523",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 11th lord Dasha grants unimpeded prosperity, dear reunions, helpers, and great good fortune",
+      "title_hi": "बली लाभेश की दशा निर्बाध ऐश्वर्य, प्रिय बन्धु समागम, सेवक सुख और सांसारिक सौभाग्य देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 11},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-12-O01",
+          "polarity": "SUPPORT",
+          "en": "Uninterrupted wealth/opulence, reunion with cherished kin, attendants/servants, and major rise in worldly fortune.",
+          "hi": "निर्बाध ऐश्वर्य, प्रिय बन्धुओं से मिलन, भृत्यों व सहायकों की प्राप्ति और सांसारिक सौभाग्य का महोदय।",
+          "domains": ["dasha_timing", "finance", "family", "fortune"],
+          "events": ["wealth_gain", "fortune_rise"]
+        }
+      ],
+      "ambiguities": ["Strength criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:524",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong 12th lord Dasha brings heavy expenditure on virtuous causes, purifying acts, and royal honor",
+      "title_hi": "बली व्ययेश की दशा सज्जनों पर अधिक व्यय, पापनाशक शुभ कर्म और राजसम्मान देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 12},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "OWN", "MOOLATRIKONA", "FRIEND"]},
+              {"op": "EQ", "fact": "dasha_lord.retrograde", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.in_good_house", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-13-O01",
+          "polarity": "MIXED",
+          "en": "High spending directed toward virtuous/noble people, auspicious acts that erase demerits, and recognition from authorities.",
+          "hi": "सज्जनों के निमित्त अधिक व्यय, पापनाशक शुभ क्रियाएं और शासकों से सम्मान।",
+          "domains": ["dasha_timing", "finance", "spirituality", "reputation"],
+          "events": ["charitable_expenditure", "honor_recognition"]
+        }
+      ],
+      "ambiguities": ["Marked MIXED because the verse combines heavy expenditure ('अतिव्ययं') with noble/auspicious outcomes."]
+    },
+    {
+      "rule_id": "PH-20-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:526",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 1st lord Dasha causes confinement, obscurity, illness, loss of place, and calamity",
+      "title_hi": "दुःस्थानस्थ या निर्बल लग्नेश की दशा बन्धन, अज्ञातवास, भय, रोग, स्थानच्युति और विपत्ति देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 1},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-15-O01",
+          "polarity": "CAUTION",
+          "en": "Confinement or restriction, living in obscurity, fear, illness or dependence on others, displacement from position, and adversity.",
+          "hi": "निरोध/बन्धन, अज्ञातवास, भय, रोगग्रस्तता व पराधीनता, स्थानच्युति और आपदा की आशंका।",
+          "domains": ["dasha_timing", "health", "career", "legal"],
+          "events": ["displacement", "illness_risk"]
+        }
+      ],
+      "ambiguities": ["Ill-placement criteria drawn from v14 (enemy, debilitated, combust, 6/8/12)."]
+    },
+    {
+      "rule_id": "PH-20-15-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:526",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 2nd lord Dasha brings faltering speech, family instability, eye trouble, and financial loss",
+      "title_hi": "दुःस्थानस्थ या निर्बल धनेश की दशा सभा में वाक्जड़ता, कुटुम्ब अस्थिरता, नेत्ररोग, धनव्यय और राजभय देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 2},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-15-O02",
+          "polarity": "CAUTION",
+          "en": "Tongue-tiedness in assemblies, family upheaval, trouble involving children, eye ailment, speech faults, wealth drain, and fear of authority.",
+          "hi": "सभा में वाणी की जड़ता, कुटुम्ब में अस्थिरता, संतान से कष्ट, नेत्र रोग, वाग्दोष, धनहानि और राजभय।",
+          "domains": ["dasha_timing", "finance", "family", "health", "communication"],
+          "events": ["wealth_loss", "eye_trouble"]
+        }
+      ],
+      "ambiguities": ["OCR variant 'दुष्पत्रिकां' read as 'दुष्पुत्रिकां' (troublesome child/daughter)."]
+    },
+    {
+      "rule_id": "PH-20-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:527",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 3rd lord Dasha causes sibling loss/distress, poor counsel, internal enmity, and humiliation",
+      "title_hi": "दुर्बल तृतीयेश की दशा सहोदर कष्ट, कार्य में कुविचार, गुप्त शत्रुपीड़ा, अपमान और मानभंग देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 3},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-16-O01",
+          "polarity": "CAUTION",
+          "en": "Distress or loss concerning siblings, faulty planning in work, harassment by internal enemies, humiliation, and loss of pride.",
+          "hi": "सहोदर के प्रति शोक या कष्ट, कार्यों में दुरालोचना, आंतरिक शत्रुओं से पीड़ा, परिभव और गर्वभंग।",
+          "domains": ["dasha_timing", "family", "reputation", "courage"],
+          "events": ["sibling_distress", "humiliation"]
+        }
+      ],
+      "ambiguities": ["Classically says 'सहोदरमृतिं'; rendered carefully as distress or loss concerning siblings."]
+    },
+    {
+      "rule_id": "PH-20-16-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:527",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 4th lord Dasha brings maternal distress, property damage, loss of livestock, and water hazard",
+      "title_hi": "दुर्बल चतुर्थेश की दशा मातृक्लेश, मित्र संकट, भूमि-गृह हानि, पशुनाश और जलभय देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 4},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-16-O02",
+          "polarity": "CAUTION",
+          "en": "Distress to mother, trouble for close friends, damage to land or house, loss of livestock/vehicles, and hazard from water.",
+          "hi": "माता को क्लेश, प्रिय मित्रों को अरिष्ट, खेत-गृह पर विपत्ति, पशु-अश्व आदि का नाश और जल से भय।",
+          "domains": ["dasha_timing", "family", "property", "safety"],
+          "events": ["property_loss", "water_hazard"]
+        }
+      ],
+      "ambiguities": ["Ill-placement criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:528",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 5th lord Dasha causes child distress, confusion, stomach ailment, royal wrath, and fatigue",
+      "title_hi": "वीर्यहीन पंचमेश की दशा संतान कष्ट, बुद्धिभ्रम, वंचना, उदर रोग, राजकोप और शक्ति क्षय देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 5},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-17-O01",
+          "polarity": "CAUTION",
+          "en": "Distress or loss concerning children, mental confusion, deception, tiring travel, stomach disorder, anger of authorities, and decline in personal strength.",
+          "hi": "संतान को कष्ट/शोक, बुद्धि में भ्रम, वंचना, व्यर्थ यात्रा, उदर रोग, राजकोप और आत्मबल में कमी।",
+          "domains": ["dasha_timing", "children", "health", "mental"],
+          "events": ["child_distress", "digestive_issue"]
+        }
+      ],
+      "ambiguities": ["OCR variant 'पञ्चना-' likely 'वञ्चना-' (deception). Classically says 'सुतमृतिर्', phrased cautiously."]
+    },
+    {
+      "rule_id": "PH-20-17-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:528",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 6th lord Dasha brings fear of thieves, illness, servitude, dishonor, and wounds",
+      "title_hi": "दुर्बल षष्ठेश की दशा चोरभय, अनर्थ, अनेक रोग, पराधीनता, अपमान, अपयश और व्रण/घाव देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 6},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-17-O02",
+          "polarity": "CAUTION",
+          "en": "Fear from thieves, misfortune, oppression, multiple ailments, misdeeds, servitude, insult, disrepute, and wounds/ulcers.",
+          "hi": "चोर से भय, अनर्थ, दमन, बहु रोग, दुष्कर्म, दास्य/पराधीनता, अपमान, अपयश और घाव/व्रण।",
+          "domains": ["dasha_timing", "health", "safety", "reputation"],
+          "events": ["illness_risk", "theft_risk"]
+        }
+      ],
+      "ambiguities": ["Ill-placement criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:529",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 7th lord Dasha brings marital separation, private ailments, and wandering",
+      "title_hi": "निर्बल सप्तमेश की दशा जामाता को कष्ट, कलत्र विरह, स्त्रीनिमित्त अनर्थ, गुह्य रोग और भ्रमण देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 7},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-18-O01",
+          "polarity": "CAUTION",
+          "en": "Trouble for son-in-law, separation from spouse, misfortunes through women/partners, inclination toward falsehood, private/hidden ailments, and wandering.",
+          "hi": "दामाद को व्यसन/कष्ट, जीवनसाथी से वियोग, स्त्री के कारण अनर्थ, असत्य में रुचि, गुप्त रोग और निरर्थक भ्रमण।",
+          "domains": ["dasha_timing", "relationships", "health", "travel"],
+          "events": ["marital_separation", "wandering"]
+        }
+      ],
+      "ambiguities": ["Ill-placement criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-18-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:529",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 8th lord Dasha brings grief, poverty, disrepute, disease, and severe life risk",
+      "title_hi": "निर्बल अष्टमेश की दशा शोक, मोह, दरिद्रता, भ्रमण, अपयश, रोग, अवज्ञा और मृत्युभय देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 8},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-18-O02",
+          "polarity": "CAUTION",
+          "en": "Sorrow, delusion, jealousy, fainting, poverty, wandering, disgrace, illness, disrespect, and grave mortality risk.",
+          "hi": "शोक, मोह, ईर्ष्या-मद, मूर्च्छा, दरिद्रता, भ्रमण, अपयश, व्याधि, अपमान और गंभीर जीवन-संकट।",
+          "domains": ["dasha_timing", "health", "finance", "reputation", "longevity"],
+          "events": ["severe_health_risk", "financial_hardship"]
+        }
+      ],
+      "ambiguities": ["Classically states 'मृतिम्'; treated cautiously as severe health/longevity risk."]
+    },
+    {
+      "rule_id": "PH-20-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:530",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 9th lord Dasha brings trouble to spouse, children, father, and preceptor",
+      "title_hi": "दुर्बल नवमेश की दशा देवकोप, अशुभ, स्त्री-पुत्र आपदा, गुरु व पिता को कष्ट और दीनता देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 9},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-19-O01",
+          "polarity": "CAUTION",
+          "en": "Spiritual displeasure, misfortune, calamity to spouse and children, improper deeds, distress or loss concerning preceptor and father, and wretchedness.",
+          "hi": "पूर्वोपासित देव का कोप, अशुभ, स्त्री व संतान पर विपत्ति, दुष्कर्म, गुरु व पिता का कष्ट/निधन और दीनता।",
+          "domains": ["dasha_timing", "family", "spirituality", "fortune"],
+          "events": ["paternal_distress", "fortune_decline"]
+        }
+      ],
+      "ambiguities": ["Classically states 'निधनं' for guru/father; framed cautiously as severe distress or loss."]
+    },
+    {
+      "rule_id": "PH-20-19-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:530",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 10th lord Dasha causes fruitless efforts, loss of honor, exile, and adversity",
+      "title_hi": "दुर्बल दशमेश की दशा कर्मों की निष्फलता, मानभंग, दुर्गुण, प्रवास और विपत्ति देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 10},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-19-O02",
+          "polarity": "CAUTION",
+          "en": "Every undertaking becomes fruitless, loss of honor/reputation, rise of bad traits, displacement/stay abroad, misconduct, and distress.",
+          "hi": "जो भी कार्य किया जाए वह निष्फल होता है, मानभंग, दुर्गुण, प्रवास, दुर्वृत्ति और आपन्नता।",
+          "domains": ["dasha_timing", "career", "reputation", "travel"],
+          "events": ["career_setback", "loss_of_honor"]
+        }
+      ],
+      "ambiguities": ["Ill-placement criteria drawn from v14."]
+    },
+    {
+      "rule_id": "PH-20-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:531",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ill-placed/weak 12th lord Dasha brings bad news, ear trouble, illness, bondage, and loss of wealth",
+      "title_hi": "दुर्बल व्ययेश की दशा अशुभ समाचार, भ्रातृ-सुत कष्ट, कर्णरोग, बहुव्याधि, बन्धन और सर्वसम्पत् क्षय देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 12},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 8, 12]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-20-O01",
+          "polarity": "CAUTION",
+          "en": "Hearing inauspicious news, trouble to siblings and children, misery, deception, ear disease, many illnesses, insult, confinement, and loss of wealth.",
+          "hi": "अशुभ वचन सुनना, भाई व संतान को कष्ट, दीनता, धोखा, कान का रोग, अनेक रोग, अपमान, बन्धन और समस्त संपत्ति का क्षय।",
+          "domains": ["dasha_timing", "finance", "health", "family", "legal"],
+          "events": ["wealth_loss", "confinement_risk"]
+        }
+      ],
+      "ambiguities": ["Note: Weak 11th lord is omitted between v19 and v20 in this chapter. OCR variant 'भवपवयसि' unclear."]
+    },
+    {
+      "rule_id": "PH-20-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:533",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Vargottama planet Dasha gives auspicious results (mixed if combust or debilitated)",
+      "title_hi": "वर्गोत्तमांश में स्थित ग्रह की दशा शुभ होती है (अस्त या नीच होने पर मिश्र फल)",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.vargottama", "value": true},
+          {"op": "NOT_IN", "fact": "dasha_lord.house_lord_of", "value": [6, 8, 12]}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "dasha_lord.combust", "value": true},
+        {"op": "EQ", "fact": "dasha_lord.dignity", "value": "DEBILITATED"}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-22-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet occupying Vargottama navamsha delivers auspicious results during its dasha; if combust or debilitated, the results become mixed.",
+          "hi": "वर्गोत्तम नवमांश में स्थित ग्रह अपनी दशा में शुभ फल देता है; अस्त या नीच होने पर फल मिश्रित हो जाता है।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-22-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:533",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dusthana lord (6/8/12) gives inauspicious results even if Vargottama",
+      "title_hi": "6, 8 या 12 का स्वामी वर्गोत्तम होने पर भी दशा-अंतर्दशा में अशुभ फल देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha_lord.house_lord_of", "value": [6, 8, 12]},
+          {"op": "EQ", "fact": "dasha_lord.vargottama", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-22-O02",
+          "polarity": "CAUTION",
+          "en": "Even when Vargottama, the lord of the 6th, 8th, or 12th house yields inauspicious outcomes in its dasha or antardasha.",
+          "hi": "छठे, आठवें या बारहवें भाव का स्वामी वर्गोत्तम स्थिति में भी अपनी दशा व अंतर्दशा में अशुभ फल देता है।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:534",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dasha/antardasha of malefic, 3rd/5th/7th tara lord, or 8th lord causes trouble and distress",
+      "title_hi": "क्रूर ग्रह, 3री/5वीं/7वीं तारा के स्वामी या अष्टमेश की दशा-भुक्ति में चोर-शत्रु पीड़ा और दुख होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "dasha_lord.natural_nature", "value": "NATURAL_MALEFIC"},
+          {"op": "IN", "fact": "dasha_lord.tara_from_janma_nakshatra", "value": [3, 5, 7]},
+          {"op": "EQ", "fact": "antardasha_lord.house_lord_of", "value": 8}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-23-O01",
+          "polarity": "CAUTION",
+          "en": "Harassment from thieves and enemies and severe mental or physical distress.",
+          "hi": "चोर और शत्रुओं से पीड़ा तथा अत्यधिक दुख की संभावना।",
+          "domains": ["dasha_timing", "safety", "legal"],
+          "events": ["enemy_trouble", "theft_risk"]
+        }
+      ],
+      "ambiguities": ["'त्रिपञ्चसप्तर्क्षपतेः' interpreted as the lords of the 3rd (Vipat), 5th (Pratyari), and 7th (Vadha/Naidhana) nakshatra from Janma Nakshatra."]
+    },
+    {
+      "rule_id": "PH-20-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:535",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "4th Saturn, 6th Jupiter, 5th Mars/Rahu dasha, Rashi-end planet, or dusthana lord brings hardship",
+      "title_hi": "शनि की चौथी, गुरु की छठी, मंगल/राहु की पांचवीं दशा, राश्यन्तगत ग्रह और दुःस्थानपति की दशा कष्टप्रद होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "EQ", "fact": "dasha_lord.planet", "value": "SATURN"},
+              {"op": "EQ", "fact": "dasha.sequence_number", "value": 4}
+            ]
+          },
+          {
+            "all": [
+              {"op": "EQ", "fact": "dasha_lord.planet", "value": "JUPITER"},
+              {"op": "EQ", "fact": "dasha.sequence_number", "value": 6}
+            ]
+          },
+          {
+            "all": [
+              {"op": "IN", "fact": "dasha_lord.planet", "value": ["MARS", "RAHU"]},
+              {"op": "EQ", "fact": "dasha.sequence_number", "value": 5}
+            ]
+          },
+          {"op": "EQ", "fact": "dasha_lord.in_rashi_end_sandhi", "value": true},
+          {"op": "IN", "fact": "dasha_lord.house_lord_of", "value": [6, 8, 12]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-24-O01",
+          "polarity": "CAUTION",
+          "en": "The dasha period proves difficult and prone to hardship.",
+          "hi": "ऐसी दशा कष्टप्रद और कठिन परिणाम देने वाली मानी जाती है।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": ["period_hardship"]
+        }
+      ],
+      "ambiguities": ["Specific sequence numbers refer to Vimshottari dasha order counted from birth dasha."]
+    },
+    {
+      "rule_id": "PH-20-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:536",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Exalted Mars in 10th or 11th house grants royal status, victory, retinue, and charity in its Dasha",
+      "title_hi": "दशम या एकादश में उच्च का मंगल अपनी दशा में राज्य, शत्रुविजय, वाहन-सेना, श्री और अन्नदान देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.planet", "value": "MARS"},
+          {"op": "EQ", "fact": "dasha_lord.dignity", "value": "EXALTED"},
+          {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [10, 11]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-25-O01",
+          "polarity": "SUPPORT",
+          "en": "High authority/kingdom, victory over enemies, ample vehicles and retinue, prosperity, and generous food charity.",
+          "hi": "राज्य/उच्च अधिकार, शत्रुओं पर विजय, विपुल वाहन व सेना, राज्यश्री और अत्यधिक अन्नदान।",
+          "domains": ["dasha_timing", "career", "finance", "reputation"],
+          "events": ["status_rise", "enemy_defeat"]
+        }
+      ],
+      "ambiguities": ["The epithet 'उर्ध्वास्य' likely qualifies Capricorn or exalted Mars's rising strength; confirm in commentary."]
+    },
+    {
+      "rule_id": "PH-20-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:537",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Unafflicted exalted Venus in 10th, 11th, or 12th yields vast wealth, wisdom, and victory in its Dasha",
+      "title_hi": "अस्त व पाप-युति रहित उच्च का शुक्र 10, 11 या 12वें भाव में दशाकाल में रत्न, बुद्धि और विशाल वैभव देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.planet", "value": "VENUS"},
+          {"op": "EQ", "fact": "dasha_lord.dignity", "value": "EXALTED"},
+          {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [10, 11, 12]},
+          {"op": "EQ", "fact": "dasha_lord.combust", "value": false},
+          {"op": "EQ", "fact": "dasha_lord.malefic_conjunct", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-26-O01",
+          "polarity": "SUPPORT",
+          "en": "Abundance of gems/wealth, sharp intelligence, vast prosperity, victory, and renown during Venus dasha.",
+          "hi": "बहुमूल्य रत्नों व धन की समृद्धि, बुद्धिमानी, विशाल वैभव, विजय और प्रशंसा।",
+          "domains": ["dasha_timing", "finance", "career", "reputation"],
+          "events": ["wealth_gain", "status_rise"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-27-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:538",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planets in debilitation, enemy sign, 6th, or 12th give adverse Dasha results (worse for malefics)",
+      "title_hi": "नीच, शत्रु, छठे या बारहवें में स्थित शुभ ग्रह अशुभ और पाप ग्रह अमोघ दुख देते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+          {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [6, 12]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-27-O01",
+          "polarity": "CAUTION",
+          "en": "Natural benefics placed thus deliver inauspicious results in their dashas, while natural malefics inflict unfailing severe distress.",
+          "hi": "शुभ ग्रह इन स्थितियों में अपनी दशा में अशुभ फल देते हैं और पाप ग्रह निश्चित रूप से गंभीर दुख देते हैं।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": ["period_hardship"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-28-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:539",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Antardasha of enemy of Mahadasha lord or Lagna lord causes enmity and loss of position",
+      "title_hi": "दशेश या लग्नेश के शत्रु की अंतर्दशा में शत्रुभय, स्थानहानि और मित्रों का विरोध होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "antardasha_lord.relationship_to_md_lord", "value": "ENEMY"},
+          {"op": "EQ", "fact": "antardasha_lord.dignity", "value": "ENEMY"},
+          {"op": "EQ", "fact": "antardasha_lord.relationship_to_lagna_lord", "value": "ENEMY"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-28-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from enemies, loss of position, and even close friends turning hostile.",
+          "hi": "शत्रुओं से भय, स्थान की हानि और स्नेही व्यक्ति भी शत्रुवत् व्यवहार करते हैं।",
+          "domains": ["dasha_timing", "relationships", "career", "legal"],
+          "events": ["enmity_rise", "loss_of_position"]
+        }
+      ],
+      "ambiguities": ["Verse specifies 'दशेशत्रोररिगेहभाजो' — clarify whether natural, temporary, or compound enmity is primary."]
+    },
+    {
+      "rule_id": "PH-20-29-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:540",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Antardasha lord in 6th, 8th, or 12th from Mahadasha lord yields distress",
+      "title_hi": "अंतर्दशा स्वामी यदि महादशा स्वामी से 6, 8 या 12वें भाव में हो तो दुख देता है",
+      "condition_tree": {
+        "op": "IN", "fact": "antardasha_lord.house_from_md_lord", "value": [6, 8, 12]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-29-O01",
+          "polarity": "CAUTION",
+          "en": "Distress and friction regarding the matters of the house occupied from the Mahadasha lord.",
+          "hi": "महादशेश से 6/8/12 में स्थित अंतर्दशेश दुख और उस भाव के विषयों में बाधा देता है।",
+          "domains": ["dasha_timing"],
+          "events": ["period_hardship"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-29-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:540",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Antardasha lord outside 6/8/12 from Mahadasha lord gives comfort and that house's fruits",
+      "title_hi": "अंतर्दशा स्वामी महादशेश से 6/8/12 के बाहर हो तो सुख और उस भाव का फल देता है",
+      "condition_tree": {
+        "op": "NOT_IN", "fact": "antardasha_lord.house_from_md_lord", "value": [6, 8, 12]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-29-O02",
+          "polarity": "SUPPORT",
+          "en": "Comfort and manifestation of results pertaining to the house occupied from the Mahadasha lord.",
+          "hi": "सुख की प्राप्ति तथा महादशेश से जिस भाव में अंतर्दशेश हो उसके अनुकूल फल मिलते हैं।",
+          "domains": ["dasha_timing"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-30-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:541",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dasha auspiciousness scales by dignity; combust planet yields results like debilitation",
+      "title_hi": "उच्च से नीच तक दशा का शुभ फल क्रमशः घटता है; अस्त ग्रह का फल नीच के समान होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "dasha_lord.dignity", "value": ["EXALTED", "MOOLATRIKONA", "OWN", "FRIEND", "ENEMY", "DEBILITATED"]},
+          {"op": "EQ", "fact": "dasha_lord.combust", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-30-O01",
+          "polarity": "MIXED",
+          "en": "Auspicious results scale as full (exalted), 3/4 (moolatrikona), 1/2 (own), 1/4 (friend), slight (enemy), zero (debilitated); reversed for malefic results; combustion equals debilitation.",
+          "hi": "शुभ फल क्रमशः पूर्ण (उच्च), तीन-चौथाई (त्रिकोण), आधा (स्व), चौथाई (मित्र), अल्प (शत्रु) व शून्य (नीच) होते हैं; अशुभ फल विपरीत क्रम से और अस्त ग्रह नीच समान फल देता है।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Encodes classical proportional scaling table; downstream scoring should use numeric weights."]
+    },
+    {
+      "rule_id": "PH-20-31-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:542",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Weak dasha of Saturn/Mandi/Gulika/22nd-drekkana/8th-lord or their navamsha lords during adverse Saturn transit",
+      "title_hi": "शनि, मांदी, गुलिक, खरेश, अष्टमेश या उनके नवमांशपति की निर्बल दशा व कष्टप्रद शनि गोचर में मृत्युतुल्य कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha_lord.planet", "value": "SATURN"},
+              {"op": "EQ", "fact": "dasha_lord.is_mandi_or_gulika_dispositor", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.is_khara_drekkana_lord", "value": true},
+              {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 8},
+              {"op": "EQ", "fact": "dasha_lord.is_navamsha_lord_of_longevity_afflictors", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "dasha_lord.weak", "value": true},
+          {"op": "EQ", "fact": "transit.saturn_in_difficult_sign", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-31-O01",
+          "polarity": "CAUTION",
+          "en": "Severe danger to health or longevity when a weak dasha among these longevity-afflicting lords coincides with difficult Saturn transit.",
+          "hi": "शनि के कष्टप्रद गोचर में उपर्युक्त ग्रहों या उनके नवमांशपति की निर्बल दशा गंभीर स्वास्थ्य/आयु संकट दे सकती है।",
+          "domains": ["dasha_timing", "longevity", "health", "transit"],
+          "events": ["severe_health_risk"]
+        }
+      ],
+      "ambiguities": ["Classically says 'मृतिप्रदा'; rendered cautiously as severe health/longevity risk. 'कष्टभे' definition requires convention."]
+    },
+    {
+      "rule_id": "PH-20-32-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:543",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Bodily decline when stronger of 8th-navamsha or 22nd-drekkana lord runs and Jupiter transits trine to Mrityu navamsha",
+      "title_hi": "अष्टमेश के नवमांशपति और खरेश में बली की दशा में मृत्युभांशक त्रिकोण पर गुरु गोचर से तनुक्षय",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.is_stronger_of_8th_navamsha_or_khara_lord", "value": true},
+          {"op": "EQ", "fact": "transit.jupiter_in_trine_to_mrityu_navamsha", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-32-O01",
+          "polarity": "CAUTION",
+          "en": "Significant physical decline or health vulnerability during the combined dasha and Jupiter transit trigger.",
+          "hi": "उपर्युक्त दशा आरंभ और गुरु के गोचर योग से शारीरिक क्षीणता या स्वास्थ्य संकट।",
+          "domains": ["dasha_timing", "longevity", "health", "transit"],
+          "events": ["health_decline"]
+        }
+      ],
+      "ambiguities": ["Exact computational definition of 'मृत्युयुक्तभांशक' requires SME verification."]
+    },
+    {
+      "rule_id": "PH-20-33-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:544",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Timing of results by Kendra placement and sign rising type (Shirshodaya/Ubhayodaya/Prishthodaya)",
+      "title_hi": "केंद्रस्थ गुरु/चन्द्रेश/लग्नेश मध्य आयु में और पृष्ठोदय, उभयोदय, शीर्षोदय स्थित ग्रह दशा के अंत, मध्य, प्रारंभ में फल देते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "EQ", "fact": "planet.is_jupiter_or_moon_lord_or_lagna_lord", "value": true},
+              {"op": "IN", "fact": "planet.house_from_lagna", "value": [1, 4, 7, 10]}
+            ]
+          },
+          {"op": "IN", "fact": "dasha_lord.sign_rising_type", "value": ["SHIRSHODAYA", "UBHAYODAYA", "PRISHTHODAYA"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-33-O01",
+          "polarity": "SUPPORT",
+          "en": "Jupiter, Moon-sign lord, and Lagna lord in kendras give comfort in middle age; dasha lords in Shirshodaya, Ubhayodaya, and Prishthodaya signs deliver results in the first, middle, and final third of their dasha respectively.",
+          "hi": "केंद्रस्थ गुरु, चंद्रराशिपति व लग्नेश मध्य आयु में सुख देते हैं; शीर्षोदय, उभयोदय व पृष्ठोदय राशियों के ग्रह दशा के आरंभ, मध्य व अंत में क्रमशः फल देते हैं।",
+          "domains": ["dasha_timing", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-34-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:545",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natally strong Dasha lord transiting exaltation/friendly sign nourishes that house from Lagna",
+      "title_hi": "जन्म में बली दशेश गोचर में उच्च या मित्र राशि में लग्न से जिस भाव में हो उसकी पुष्टि करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.strong_natal", "value": true},
+          {"op": "IN", "fact": "transit.dasha_lord_dignity", "value": ["EXALTED", "FRIEND"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-34-O01",
+          "polarity": "SUPPORT",
+          "en": "Strengthens and flourishes the significations of the house (from Lagna) through which the dasha lord transits.",
+          "hi": "गोचर में लग्न से जिस भाव में दशेश स्थित होता है उस भाव के विषयों की पुष्टि करता है।",
+          "domains": ["dasha_timing", "transit", "bhava_strength"],
+          "events": ["house_nourishment"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-35-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:546",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natally weak Dasha lord transiting combustion/debilitation/enemy sign harms that transited house",
+      "title_hi": "जन्म में निर्बल दशेश गोचर में अस्त, नीच या शत्रु राशि में जिस भाव में जाए उसकी हानि करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.weak_natal", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "transit.dasha_lord_combust", "value": true},
+              {"op": "IN", "fact": "transit.dasha_lord_dignity", "value": ["DEBILITATED", "ENEMY"]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-35-O01",
+          "polarity": "CAUTION",
+          "en": "Weakens or harms the matters of the house through which the dasha lord is transiting.",
+          "hi": "गोचरवश जिस भाव से गुजरता है, उस भाव के फलों में हानि या बाधा उत्पन्न करता है।",
+          "domains": ["dasha_timing", "transit", "bhava_strength"],
+          "events": ["house_affliction"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-36-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:547",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Transit Moon in Dasha lord's exaltation/friend sign or 3/6/10/11/5/9/7 from Dasha lord brings good results",
+      "title_hi": "गोचर चन्द्रमा दशेश की उच्च/मित्र राशि में या दशेश से 3,6,10,11,5,9,7वें हो तो शुभ फल देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "transit.moon_sign_dignity_vs_md_lord", "value": ["MD_EXALTATION_SIGN", "MD_FRIEND_SIGN"]},
+          {"op": "IN", "fact": "transit.moon_house_from_md_lord", "value": [3, 5, 6, 7, 9, 10, 11]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-36-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces auspicious results during that Moon transit; other placements produce adverse outcomes.",
+          "hi": "गोचर में इस स्थिति पर चंद्रमा शुभ फल देता है; अन्य स्थानों में होने पर अरिष्ट/कष्टप्रद हो सकता है।",
+          "domains": ["dasha_timing", "transit"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["OCR variant 'हुभं' read as 'शुभं' and 'त्रिषत्' as 'त्रिषट्'."]
+    },
+    {
+      "rule_id": "PH-20-37-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:548",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dasha lord transiting debilitation, combustion, or enemy sign causes distress",
+      "title_hi": "दशापति गोचर में नीच, अस्त या शत्रु राशि में हो तो कष्ट देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "transit.dasha_lord_dignity", "value": ["DEBILITATED", "ENEMY"]},
+          {"op": "EQ", "fact": "transit.dasha_lord_combust", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-37-O01",
+          "polarity": "CAUTION",
+          "en": "Causes hardship and difficult experiences while in that transit condition.",
+          "hi": "इस गोचर अवधि के दौरान कष्ट और प्रतिकूल अनुभव प्रदान करता है।",
+          "domains": ["dasha_timing", "transit"],
+          "events": ["period_hardship"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-37-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:548",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dasha lord transiting own sign, exaltation, or retrograde motion yields comfort",
+      "title_hi": "दशापति गोचर में स्वगृह, उच्च या वक्री हो तो सुखद फल देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "transit.dasha_lord_dignity", "value": ["OWN", "EXALTED"]},
+          {"op": "EQ", "fact": "transit.dasha_lord_retrograde", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-37-O02",
+          "polarity": "SUPPORT",
+          "en": "Bestows comfort and favorable results during that transit.",
+          "hi": "इस गोचर काल में सुख और अनुकूल फल प्राप्त होते हैं।",
+          "domains": ["dasha_timing", "transit"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-38-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:549",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun or Jupiter transiting own/exaltation sign of an auspicious Dasha lord triggers its results",
+      "title_hi": "शुभ दशापति के स्वगृह या उच्च राशि में सूर्य अथवा गुरु के गोचर पर उस दशा का फल सिद्ध होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.is_auspicious", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "transit.sun_in_md_lord_own_or_exaltation_sign", "value": true},
+              {"op": "EQ", "fact": "transit.jupiter_in_md_lord_own_or_exaltation_sign", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-38-O01",
+          "polarity": "SUPPORT",
+          "en": "Triggers the fruition of the auspicious dasha lord's promised positive results.",
+          "hi": "शुभ दशेश के अनुकूल फलों की सिद्धि और प्रकटीकरण होता है।",
+          "domains": ["dasha_timing", "transit"],
+          "events": ["result_manifestation"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-38-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:549",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun transiting debilitation/enemy sign of an adverse Dasha lord triggers difficult results",
+      "title_hi": "अशुभ दशापति की नीच या शत्रु राशि में सूर्य के गोचर पर उसके कष्टप्रद फल प्राप्त होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.is_auspicious", "value": false},
+          {"op": "EQ", "fact": "transit.sun_in_md_lord_debil_or_enemy_sign", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-38-O02",
+          "polarity": "CAUTION",
+          "en": "Activates the difficult or adverse outcomes associated with the afflicted dasha lord.",
+          "hi": "कष्टप्रद दशानाथ के प्रतिकूल और कठिन फल इस गोचर काल में सामने आते हैं।",
+          "domains": ["dasha_timing", "transit"],
+          "events": ["period_hardship"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-39-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:550",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet conjunct Rahu gives distress especially at the end of its Dasha",
+      "title_hi": "राहु से युत शुभ ग्रह भी अपनी दशा के अंत में विशेष कष्ट और दुख देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.conjunct_rahu", "value": true},
+          {"op": "EQ", "fact": "dasha.phase", "value": "END"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-39-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu delivers the merits and flaws of any planet it joins; even an auspicious planet joined with Rahu produces distress, especially at the close of its dasha.",
+          "hi": "राहु जिस ग्रह से युत हो उसके गुण-दोष देता है; शुभ ग्रह भी राहुयुत होने पर विशेषतः दशा के अंत में कष्ट और दुख देता है।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": ["period_hardship"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-40-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:551",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Maraka lords (2nd/7th) or extremely weak 8th/12th lords pose severe longevity risk in their Dashas",
+      "title_hi": "बली 2/7 भाव के स्वामी (मारकेश) या अत्यंत निर्बल 8/12 स्वामी अपनी दशा में मारक फल दे सकते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "IN", "fact": "dasha_lord.house_lord_of", "value": [2, 7]},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [2, 7]},
+              {"op": "EQ", "fact": "dasha_lord.strong_natal", "value": true}
+            ]
+          },
+          {
+            "all": [
+              {"op": "IN", "fact": "dasha_lord.house_lord_of", "value": [8, 12]},
+              {"op": "EQ", "fact": "dasha_lord.very_weak", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-40-O01",
+          "polarity": "CAUTION",
+          "en": "Classically designated maraka periods carrying elevated health and longevity vulnerability.",
+          "hi": "मारक संज्ञक दशा काल, जिसमें स्वास्थ्य और आयु से संबंधित गंभीर संकट की संभावना रहती है।",
+          "domains": ["dasha_timing", "longevity", "health"],
+          "events": ["severe_health_risk"]
+        }
+      ],
+      "ambiguities": ["Classically states 'हन्ति'; interpreted strictly as elevated health/longevity vulnerability."]
+    },
+    {
+      "rule_id": "PH-20-41-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:552",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Parashari functional lordship: trine lords are auspicious; 8th lord as Lagna lord or luminaries are favorable",
+      "title_hi": "पराशर मत: त्रिकोणपति सदा शुभ होते हैं; लग्नेश होने पर अष्टमेश तथा सूर्य/चंद्र अष्टमेश दोषमुक्त होते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "dasha_lord.house_lord_of", "value": [1, 5, 9]},
+          {
+            "all": [
+              {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 8},
+              {
+                "any": [
+                  {"op": "EQ", "fact": "dasha_lord.house_lord_of_also", "value": 1},
+                  {"op": "IN", "fact": "dasha_lord.planet", "value": ["SUN", "MOON"]}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-41-O01",
+          "polarity": "SUPPORT",
+          "en": "All trine lords bestow auspicious dasha results; even the 8th lord acts beneficially if it also rules the Lagna or is the Sun/Moon (whereas 3/6/11 lords are malefic).",
+          "hi": "त्रिकोणपति (1,5,9) सदा शुभफल देते हैं; यदि अष्टमेश लग्नेश भी हो या सूर्य/चन्द्र हो तो वह भी शुभद होता है (जबकि 3,6,11 स्वामी अनर्थप्रद हैं)।",
+          "domains": ["dasha_timing", "functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Explicitly attributed to Parashara ('पराशरमतं')."]
+    },
+    {
+      "rule_id": "PH-20-42-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:553",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Kendra lord in trine and trine lord in kendra mutually give yoga results in their Dasha/Antardasha",
+      "title_hi": "केंद्रेश त्रिकोण में और त्रिकोणेश केंद्र में हों तो परस्पर दशा-अंतर्दशा में योगफल देते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "IN", "fact": "dasha_lord.house_lord_of", "value": [1, 5, 9]},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [1, 4, 7, 10]},
+              {"op": "IN", "fact": "antardasha_lord.house_lord_of", "value": [1, 4, 7, 10]}
+            ]
+          },
+          {
+            "all": [
+              {"op": "IN", "fact": "dasha_lord.house_lord_of", "value": [1, 4, 7, 10]},
+              {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [1, 5, 9]},
+              {"op": "IN", "fact": "antardasha_lord.house_lord_of", "value": [1, 5, 9]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-42-O01",
+          "polarity": "SUPPORT",
+          "en": "Both planets act as yoga-givers and mutually support elevation and success during each other's dasha and antardasha.",
+          "hi": "दोनों ग्रह योगकारक होते हैं और परस्पर दशा-भुक्ति में सहायक एवं योगप्रद फल देते हैं।",
+          "domains": ["dasha_timing", "yoga", "career"],
+          "events": ["yoga_activation"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-43-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:554",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planets do not deliver their own house-based results in their own Antardasha (sva-bhukti)",
+      "title_hi": "ग्रह अपनी महादशा में स्वयं की अंतर्दशा (स्वभुक्ति) में अपने भाव के अनुसार शुभ/अशुभ फल नहीं देते",
+      "condition_tree": {
+        "op": "EQ", "fact": "dasha.is_sva_bhukti", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-43-O01",
+          "polarity": "MIXED",
+          "en": "During a planet's own antardasha within its own mahadasha, it withholds the direct delivery of its own auspicious or inauspicious house results.",
+          "hi": "स्वयं की दशा में स्वयं की भुक्ति के समय ग्रह अपने भाव के अनुरूप शुभ या अशुभ फल प्रदान नहीं करते।",
+          "domains": ["dasha_timing"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Classical principle paired directly with v44 (delegation to related planets' antardashas)."]
+    },
+    {
+      "rule_id": "PH-20-44-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:555",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "A planet delivers its Dasha results in the Antardashas of related or like-natured planets",
+      "title_hi": "ग्रह अपनी दशा का फल अपने सम्बन्धी तथा समान धर्म वाले ग्रहों की अंतर्दशा में ही देते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "antardasha_lord.has_sambandha_with_md_lord", "value": true},
+          {"op": "EQ", "fact": "antardasha_lord.same_functional_nature_as_md_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-44-O01",
+          "polarity": "MIXED",
+          "en": "The Mahadasha lord channels its promised auspicious or inauspicious results through the sub-periods of planets connected to it or sharing its nature.",
+          "hi": "महादशेश अपने फल उन ग्रहों की अंतर्दशा में देता है जो उससे संबद्ध हों या समान स्वभाव/धर्म रखते हों।",
+          "domains": ["dasha_timing"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["OCR variant 'निजसर्धामिणः' read as 'निजसधर्माणः' (sharing own nature/qualities)."]
+    },
+    {
+      "rule_id": "PH-20-45-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:556",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Kendra and trine lords connected by sambandha become strong yogakarakas even if blemished",
+      "title_hi": "केंद्र और त्रिकोण के स्वामी स्वयं दोषयुक्त होने पर भी परस्पर सम्बन्ध मात्र से बली योगकारक बन जाते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "pair.has_kendra_lord", "value": true},
+          {"op": "EQ", "fact": "pair.has_trikona_lord", "value": true},
+          {"op": "EQ", "fact": "pair.has_sambandha", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-45-O01",
+          "polarity": "SUPPORT",
+          "en": "Mere mutual connection empowers a kendra lord and a trine lord as strong yogakarakas despite individual flaws.",
+          "hi": "व्यक्तिगत दोष होते हुए भी केंद्रेश व त्रिकोणेश का परस्पर सम्बन्ध उन्हें बली योगकारक बना देता है।",
+          "domains": ["dasha_timing", "yoga", "career"],
+          "events": ["yoga_activation"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-47-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:558",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Single planet ruling both kendra and trine is yogakaraka (stronger if connected to another trine lord)",
+      "title_hi": "एक ही ग्रह केंद्र व त्रिकोण दोनों का स्वामी हो तो योगकारक है; अन्य त्रिकोणेश से सम्बन्ध होने पर और भी श्रेष्ठ",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.is_kendra_lord", "value": true},
+          {"op": "EQ", "fact": "planet.is_trikona_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-47-O01",
+          "polarity": "SUPPORT",
+          "en": "Functions as a primary yogakaraka, amplified further if linked with another trine lord.",
+          "hi": "यह ग्रह स्वयं योगकारक बनता है और अन्य त्रिकोणपति से सम्बन्ध होने पर इसका फल और बढ़ जाता है।",
+          "domains": ["dasha_timing", "yoga"],
+          "events": ["yoga_activation"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-48-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:559",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Even natural malefics deliver yoga results in their Antardashas through sambandha with a yogakaraka",
+      "title_hi": "योगकारक से सम्बन्ध रखने पर पाप ग्रह भी अपनी भुक्ति में यौगिक शुभ फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "antardasha_lord.natural_nature", "value": "NATURAL_MALEFIC"},
+          {"op": "EQ", "fact": "antardasha_lord.has_sambandha_with_yogakaraka", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-48-O01",
+          "polarity": "SUPPORT",
+          "en": "Association with a yogakaraka lifts even a natural malefic to bestow yoga-like favorable outcomes in its sub-period.",
+          "hi": "योगकारक ग्रह से सम्बन्ध के कारण पाप ग्रह भी अपनी अंतर्दशा में योगफल प्रदान करता है।",
+          "domains": ["dasha_timing", "yoga"],
+          "events": ["yoga_activation"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-49-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:560",
+      "verse_start": "49",
+      "verse_end": "49",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Unconnected kendra lord in trine lord's Dasha (or vice versa) can give adverse results",
+      "title_hi": "यदि सम्बन्ध न हो तो त्रिकोणेश की दशा में केंद्रेश (अथवा विपरीत) अशुभ फल भी दे सकता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {"op": "EQ", "fact": "dasha_lord.is_trikona_lord", "value": true},
+                  {"op": "EQ", "fact": "antardasha_lord.is_kendra_lord", "value": true}
+                ]
+              },
+              {
+                "all": [
+                  {"op": "EQ", "fact": "dasha_lord.is_kendra_lord", "value": true},
+                  {"op": "EQ", "fact": "antardasha_lord.is_trikona_lord", "value": true}
+                ]
+              }
+            ]
+          },
+          {"op": "EQ", "fact": "pair.has_sambandha", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-49-O01",
+          "polarity": "CAUTION",
+          "en": "Without mutual relationship (sambandha), a kendra lord and trine lord running together may yield adverse results instead of yoga.",
+          "hi": "परस्पर सम्बन्ध न होने पर त्रिकोणेश और केंद्रेश की दशा-भुक्ति अशुभ/पाप फल दे सकती है।",
+          "domains": ["dasha_timing", "yoga"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Complements v42/v45 which cover the connected auspicious case."]
+    },
+    {
+      "rule_id": "PH-20-50-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:561",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Kendradhipati dosha is strongest for Jupiter and Venus, intensified if placed in maraka houses",
+      "title_hi": "केंद्राधिपत्य दोष गुरु व शुक्र के लिए बलवान होता है; मारक स्थान (2/7) में होने से यह दोष और बढ़ता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.name", "value": ["JUPITER", "VENUS"]},
+          {"op": "EQ", "fact": "planet.is_kendra_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-50-O01",
+          "polarity": "CAUTION",
+          "en": "Jupiter and Venus incur the strongest kendradhipati dosha; occupying maraka houses (2nd or 7th) heightens their maraka potency.",
+          "hi": "गुरु व शुक्र में केंद्राधिपत्य दोष सर्वाधिक होता है और मारक स्थान में स्थित होने पर उनका मारकत्व बढ़ जाता है।",
+          "domains": ["dasha_timing", "functional_nature", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-51-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:562",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natural malefics ruling kendras become progressively auspicious (while Mercury/Moon carry milder dosha)",
+      "title_hi": "बुध व चन्द्रमा में केंद्राधिपत्य दोष क्रमशः कम होता है; पाप ग्रह केंद्रेश होकर शुभदायी होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_MALEFIC"},
+          {"op": "EQ", "fact": "planet.is_kendra_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-51-O01",
+          "polarity": "SUPPORT",
+          "en": "Natural malefics gain beneficence as kendra lords (increasingly so in classical order), while Mercury and then Moon have progressively milder kendradhipati dosha than Jupiter/Venus.",
+          "hi": "पाप ग्रह केंद्र के स्वामी होने पर उत्तरोत्तर शुभफलदाता होते हैं, जबकि बुध व चन्द्रमा में केंद्राधिपत्य दोष क्रमशः अल्प होता है।",
+          "domains": ["dasha_timing", "functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-52-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:563",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu/Ketu in kendra or trine connected to lord of the opposite category act as yogakarakas",
+      "title_hi": "राहु या केतु केंद्र या त्रिकोण में हों और विपरीत वर्ग के स्वामी से संबद्ध हों तो योगकारक होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha_lord.planet", "value": ["RAHU", "KETU"]},
+          {
+            "any": [
+              {
+                "all": [
+                  {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [1, 4, 7, 10]},
+                  {"op": "EQ", "fact": "dasha_lord.sambandha_with_trikona_lord", "value": true}
+                ]
+              },
+              {
+                "all": [
+                  {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [1, 5, 9]},
+                  {"op": "EQ", "fact": "dasha_lord.sambandha_with_kendra_lord", "value": true}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-52-O01",
+          "polarity": "SUPPORT",
+          "en": "The nodal planets become yogakarakas in their dasha/antardasha when placed in a kendra/trine and linked to the corresponding trine/kendra lord.",
+          "hi": "केंद्र या त्रिकोण में स्थित राहु/केतु यदि क्रमशः त्रिकोणेश या केंद्रेश से संबद्ध हों तो योगकारक फल देते हैं।",
+          "domains": ["dasha_timing", "yoga"],
+          "events": ["yoga_activation"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-53-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:564",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Even unconnected Rahu/Ketu in auspicious houses act as yogakarakas per their Antardasha",
+      "title_hi": "शुभ भाव (केंद्र/त्रिकोण) में असंबद्ध राहु/केतु भी अपनी अंतर्दशा के अनुरूप योगकारक होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.name", "value": ["RAHU", "KETU"]},
+          {"op": "IN", "fact": "planet.house_from_lagna", "value": [1, 4, 5, 7, 9, 10]},
+          {"op": "EQ", "fact": "planet.sambandha_with_kendra_or_trikona_lord", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-53-O01",
+          "polarity": "SUPPORT",
+          "en": "Deliver yoga-like outcomes modulated by the running antardasha lord.",
+          "hi": "अंतर्दशा के अनुरूप राहु व केतु योगकारक जैसा शुभ फल प्रदान करते हैं।",
+          "domains": ["dasha_timing", "yoga"],
+          "events": ["yoga_activation"]
+        }
+      ],
+      "ambiguities": ["'शुभारूढौ' interpreted as placed in auspicious houses (kendra/trine) following v52 context."]
+    },
+    {
+      "rule_id": "PH-20-54-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:565",
+      "verse_start": "54",
+      "verse_end": "54",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Raja Yoga begins in maraka antardashas and expands gradually through subsequent malefic antardashas",
+      "title_hi": "राजयोग का आरंभ मारक ग्रहों की भुक्ति में होता है और क्रमशः पाप भुक्तियां उसे विस्तार देती हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "chart.has_raja_yoga", "value": true},
+          {"op": "EQ", "fact": "antardasha_lord.is_maraka", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-54-O01",
+          "polarity": "MIXED",
+          "en": "A Raja Yoga starts manifesting in maraka sub-periods, and subsequent malefic sub-periods progressively broaden its effect.",
+          "hi": "राजयोग का आरंभ मारक भुक्ति में होता है और उसके बाद पाप ग्रहों की भुक्तियां उसे क्रमशः फैलाती हैं।",
+          "domains": ["dasha_timing", "yoga"],
+          "events": ["yoga_activation"]
+        }
+      ],
+      "ambiguities": ["Striking classical timing nuance; preserve without over-generalizing."]
+    },
+    {
+      "rule_id": "PH-20-55-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:566",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th-house occupant, aspector, 8th lord, 22nd-drekkana lord, and Mandi dispositor bring distress (weakest causes ruin)",
+      "title_hi": "अष्टमस्थ, अष्टमदृष्ट, अष्टमेश, खरेश व मांदी-राशिपति दुख देते हैं; इनमें सबसे निर्बल दशा-भुक्ति में नाशकारी होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "dasha_lord.house_from_lagna", "value": 8},
+          {"op": "EQ", "fact": "dasha_lord.aspects_house_8", "value": true},
+          {"op": "EQ", "fact": "dasha_lord.house_lord_of", "value": 8},
+          {"op": "EQ", "fact": "dasha_lord.is_khara_drekkana_lord", "value": true},
+          {"op": "EQ", "fact": "dasha_lord.is_mandi_dispositor", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-55-O01",
+          "polarity": "CAUTION",
+          "en": "All five categories yield distress in their dashas/antardashas, and the weakest among them can prove severely destructive.",
+          "hi": "ये सभी ग्रह दुखप्रद होते हैं और इनमें जो सबसे निर्बल हो वह अपनी दशा-अंतर्दशा में अत्यधिक हानिकारक/नाशकारी होता है।",
+          "domains": ["dasha_timing", "longevity", "health"],
+          "events": ["severe_hardship"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-56-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:567",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Avarohi (falling from exaltation) dasha is medium in good navamsha; Arohi (rising from debilitation) is low in bad navamsha",
+      "title_hi": "उच्च से उतरता (अवरोही) ग्रह मित्र/उच्च नवांश में मध्यम फल देता है; नीच से चढ़ता (आरोही) नीच/शत्रु नवांश में अधम फल देता है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "EQ", "fact": "dasha_lord.motion_from_exaltation", "value": "AVAROHI"},
+              {"op": "IN", "fact": "dasha_lord.navamsha_dignity", "value": ["FRIEND", "EXALTED"]}
+            ]
+          },
+          {
+            "all": [
+              {"op": "EQ", "fact": "dasha_lord.motion_from_exaltation", "value": "AROHI"},
+              {"op": "IN", "fact": "dasha_lord.navamsha_dignity", "value": ["DEBILITATED", "ENEMY"]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-56-O01",
+          "polarity": "MIXED",
+          "en": "Avarohi dasha in friend/exaltation navamsha yields medium results; Arohi dasha in debilitation/enemy navamsha yields inferior results.",
+          "hi": "अवरोही दशा शुभ नवांश में मध्यम और आरोही दशा नीच/शत्रु नवांश में अधम परिणाम देती है।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-57-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:568",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mixed dignity (good rashi/navamsha with debilitation/enemy/combustion) yields mixed results in second half of Dasha",
+      "title_hi": "शुभ राशि/नवांश में नीच, शत्रु या अस्त ग्रह मिश्र फल देता है और उसका फल दशा के उत्तरार्ध में मिलता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.has_auspicious_sign_or_navamsha", "value": true},
+          {
+            "any": [
+              {"op": "IN", "fact": "dasha_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "dasha_lord.combust", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-57-O01",
+          "polarity": "MIXED",
+          "en": "Produces mixed outcomes, manifesting chiefly during the second half of the dasha period.",
+          "hi": "ऐसे ग्रह की दशा मिश्र फल देती है और मुख्य रूप से दशा के उत्तरार्ध (दूसरे भाग) में फलित होती है।",
+          "domains": ["dasha_timing", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-58-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:569",
+      "verse_start": "58",
+      "verse_end": "58",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Weak planet in 12th from a house or lord of 12th from it harms/destroys that house's matters in its Dasha",
+      "title_hi": "किसी भाव से बारहवें में स्थित निर्बल ग्रह या उस द्वादश भाव का स्वामी अपनी दशा में उस भाव की गंभीर हानि करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha_lord.weak", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha_lord.house_from_target_bhava", "value": 12},
+              {"op": "EQ", "fact": "dasha_lord.is_lord_of_12th_from_target_bhava", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-58-O01",
+          "polarity": "CAUTION",
+          "en": "Severe loss or end concerning the significations/relative represented by that target house during the dasha.",
+          "hi": "संबंधित भाव के विषय अथवा कारक संबंधी जन की गंभीर हानि या नाश की आशंका।",
+          "domains": ["dasha_timing", "bhava_strength", "longevity"],
+          "events": ["house_loss"]
+        }
+      ],
+      "ambiguities": ["Classically states 'मृत्युमवाप्नुयात्'; scoped carefully to the specific bhava's signification/relative."]
+    },
+    {
+      "rule_id": "PH-20-59-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:570",
+      "verse_start": "59",
+      "verse_end": "59",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dasha is auspicious if Dasha lord is in 1/3/6/10/11 from Lagna, its friend/saptavarga, or benefic occupies Lagna",
+      "title_hi": "दशापति लग्न से 1,3,6,10,11 में हो, अपने सप्तवर्ग/मित्र राशि में हो या लग्न में शुभ ग्रह हो तो दशा शुभ होती है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "dasha_lord.house_from_lagna", "value": [1, 3, 6, 10, 11]},
+          {"op": "EQ", "fact": "dasha_lord.in_own_saptavarga", "value": true},
+          {"op": "EQ", "fact": "dasha_lord.dignity", "value": "FRIEND"},
+          {"op": "EQ", "fact": "lagna.occupied_by_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-59-O01",
+          "polarity": "SUPPORT",
+          "en": "The dasha period tends to produce favorable and auspicious outcomes.",
+          "hi": "ऐसी स्थिति में दशाकाल शुभ और अनुकूल फल प्रदान करता है।",
+          "domains": ["dasha_timing", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-20-62-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:573",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Transit Moon in auspicious dasha-relative sign nourishes the corresponding natal house (otherwise declines it)",
+      "title_hi": "उक्त शुभ राशियों में गोचर चंद्रमा जन्मकाल के जिस भाव में पड़ता है उसकी वृद्धि करता है; अन्यथा हानि करता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "transit.moon_in_auspicious_md_position", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-20-62-O01",
+          "polarity": "SUPPORT",
+          "en": "The natal house (1st, 2nd, etc.) corresponding to the Moon's transited sign flourishes; when the Moon transits non-auspicious signs relative to the dasha lord, that house faces decline.",
+          "hi": "उक्त शुभ राशियों में स्थित गोचर चंद्रमा जिस जन्मभाव पर हो उसकी वृद्धि करता है; इतर राशियों में होने पर उस भाव की हानि होती है।",
+          "domains": ["dasha_timing", "transit", "bhava_strength"],
+          "events": ["house_nourishment"]
+        }
+      ],
+      "ambiguities": ["Refers directly back to the auspicious Moon positions listed in v36/v61 (exaltation, friend, 3/5/6/7/9/10/11 from dasha lord)."]
+    }
+  ]
+}

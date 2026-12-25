@@ -1,0 +1,1594 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH16-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 16",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-16-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:407",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Body build and complexion correspond to Lagna Navamsha lord, strongest planet, and Moon Navamsha lord",
+      "title_hi": "शरीर-गठन लग्न-नवांशेश या बलवान ग्रह के तुल्य तथा वर्ण चन्द्र-नवांशेश के अनुरूप होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "lagna_navamsha_lord.present", "value": true},
+          {"op": "EQ", "fact": "chart.strongest_planet.present", "value": true},
+          {"op": "EQ", "fact": "moon_navamsha_lord.present", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-01-O01",
+          "polarity": "MIXED",
+          "en": "Physical build resembles the Lagna Navamsha lord or strongest planet; complexion resembles the Moon's Navamsha lord; limbs correspond to the Kalapurusha divisions from Aries/Lagna.",
+          "hi": "शारीरिक गठन लग्न-नवांश स्वामी अथवा सर्वाधिक बलवान ग्रह के समान, वर्ण चन्द्र-स्थित नवांशेश के अनुसार तथा अंग-विभाग कालपुरुष (कादि/मेषादि) क्रम से विचारणीय हैं।",
+          "domains": ["personality", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor Wikisource OCR ('नवंशप' for 'नवांशप', 'वीर्ययुत्त' for 'वीर्ययुत')."]
+    },
+    {
+      "rule_id": "PH-16-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:408",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Bright Lagna lord in Kendra/Trikona in own/exaltation, 8th lord outside Kendra, benefic in Lagna yields longevity and prosperity",
+      "title_hi": "केन्द्र/कोण में स्व/उच्चस्थ व तेजस्वी लग्नेश, केन्द्र से बाहर अष्टमेश तथा लग्न में शुभ ग्रह दीर्घायु व समृद्धि देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "HOUSE_CATEGORY", "fact": "lagna_lord.house_from_lagna", "value": "KENDRA_OR_TRIKONA"},
+          {"op": "IN", "fact": "lagna_lord.dignity", "value": ["EXALTED", "OWN"]},
+          {"op": "EQ", "fact": "lagna_lord.combust", "value": false},
+          {"op": "HOUSE_CATEGORY", "fact": "eighth_lord.house_from_lagna", "value": "NON_KENDRA"},
+          {"op": "EQ", "fact": "house_1.benefic_associated", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-03-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life, wealth, honored virtues, favor from authorities, prosperity, attractive appearance, strong body, fearlessness, righteousness, and a good family.",
+          "hi": "दीर्घायु, धन-सम्पत्ति, सम्मानित गुण, शासन-प्रशंसा, लक्ष्मी, सुन्दर व दृढ शरीर, निर्भयता, धार्मिकता तथा श्रेष्ठ कुटुम्ब का सुख मिलता है।",
+          "domains": ["longevity", "wealth", "personality", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Source uid 408 merges Adhyaya 16 verses 2 and 3; this rule corresponds to verse 2."]
+    },
+    {
+      "rule_id": "PH-16-03-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:408",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna lord associated with benefics or strong planet gives noble company or royal patronage",
+      "title_hi": "लग्नेश शुभ-संबंध में हो तो सज्जनों का संग या श्रेष्ठ वास, तथा प्रबल ग्रह से युत हो तो उच्चाश्रय देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "lagna_lord.benefic_association_or_aspect", "value": true},
+          {"op": "EQ", "fact": "lagna_lord.conjunct_strong_planet", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-03-O02",
+          "polarity": "SUPPORT",
+          "en": "Residence in a good locality, virtuous companionship, or patronage from influential/renowned authorities.",
+          "hi": "श्रेष्ठ स्थान में निवास, सज्जनों की संगति अथवा प्रसिद्ध/प्रभावशाली आश्रय प्राप्त होता है।",
+          "domains": ["status", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-03-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:408",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Exalted Lagna lord confers sovereign-like status",
+      "title_hi": "उच्चस्थ लग्नेश स्वयं राजा/उच्च पद के समान स्थिति देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "lagna_lord.dignity", "value": "EXALTED"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-03-O03",
+          "polarity": "SUPPORT",
+          "en": "High leadership, autonomy, or sovereign-like stature.",
+          "hi": "उच्च नेतृत्व, अधिकार अथवा राजसमान प्रतिष्ठा के संकेत बनते हैं।",
+          "domains": ["status", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-03-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:408",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna lord in own sign favors settling in birthplace",
+      "title_hi": "स्वराशिस्थ लग्नेश जन्मभूमि में निवास का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "lagna_lord.dignity", "value": "OWN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-03-O04",
+          "polarity": "MIXED",
+          "en": "Stability and continued residence in one's native place or birthplace.",
+          "hi": "अपनी जन्मभूमि या मूल स्थान में स्थिर निवास रहता है।",
+          "domains": ["residence", "relocation"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-03-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:408",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Modality of Lagna lord's sign indicates travel vs settled residence",
+      "title_hi": "लग्नेश की चर/स्थिर/द्विस्वभाव राशि भ्रमण, स्थिर वास या मिश्रित फल दर्शाती है",
+      "condition_tree": {
+        "op": "IN", "fact": "lagna_lord.sign_modality", "value": ["MOVABLE", "FIXED", "DUAL"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-03-O05",
+          "polarity": "MIXED",
+          "en": "Movable sign indicates frequent travel/movement, fixed sign indicates settled residence, and dual sign yields a mixed pattern.",
+          "hi": "चर राशि में भ्रमण/यात्रा, स्थिर राशि में एक स्थान पर स्थिरता तथा द्विस्वभाव राशि में दोनों का मिश्रित फल मिलता है।",
+          "domains": ["travel", "residence"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse uses 'द्वद्वं' (OCR for 'द्वन्द्वं', dual sign)."]
+    },
+    {
+      "rule_id": "PH-16-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:409",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Bright, well-placed Lagna lord brings fame, happiness, and growth",
+      "title_hi": "तेजस्वी और सुस्थ लग्नेश प्रसिद्धि, सुख और वृद्धि देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna_lord.combust", "value": false},
+          {"op": "EQ", "fact": "lagna_lord.well_placed", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-04-O01",
+          "polarity": "SUPPORT",
+          "en": "Fame, happiness, and steady personal prosperity.",
+          "hi": "जातक प्रसिद्ध, सुखी और उत्तरोत्तर उन्नति करने वाला होता है।",
+          "domains": ["status", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-04-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:409",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna lord in dusthana, enemy, or debilitated sign causes distress and inferior dwelling",
+      "title_hi": "दुःस्थान, शत्रु या नीच राशि में लग्नेश दुःख और निकृष्ट स्थान में निवास देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "HOUSE_CATEGORY", "fact": "lagna_lord.house_from_lagna", "value": "DUSTHANA"},
+          {"op": "IN", "fact": "lagna_lord.dignity", "value": ["ENEMY", "DEBILITATED"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-04-O02",
+          "polarity": "CAUTION",
+          "en": "Personal hardship, unhappiness, and residence in a less favorable or inferior environment.",
+          "hi": "दुःख, कठिनाइयाँ तथा अपेक्षाकृत निकृष्ट या प्रतिकूल स्थान पर वास की संभावना रहती है।",
+          "domains": ["residence", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["OCR 'असदृक्ष' likely represents 'असत्-अक्ष/शत्रु-नीचभवने'; enemy/debilitated context is clear."]
+    },
+    {
+      "rule_id": "PH-16-04-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:409",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Lagna confers healthy, progressive, and energetic life",
+      "title_hi": "शक्तिशाली लग्न स्वस्थ, प्रगतिशील और ऊर्जावान जीवन देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "lagna.strong", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-04-O03",
+          "polarity": "SUPPORT",
+          "en": "Good health, vigor, and progressive growth.",
+          "hi": "स्वास्थ्य, ऊर्जा और जीवन में निरंतर उन्नति के संकेत मिलते हैं।",
+          "domains": ["health", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-04-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:409",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Weak Lagna brings repeated troubles, despondency, and ill health",
+      "title_hi": "निर्बल लग्न बार-बार विपत्ति, खिन्नता और रोग देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "lagna.weak", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-04-O04",
+          "polarity": "CAUTION",
+          "en": "Vulnerability to repeated setbacks, dejection, and health complaints.",
+          "hi": "बार-बार संकट, मानसिक खिन्नता तथा अस्वस्थता की प्रवृत्ति रह सकती है।",
+          "domains": ["health", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:410",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Well-placed 2nd lord with benefic influence gives family prosperity, wealth, and foresight",
+      "title_hi": "शुभ-संबंध में मुख्य भावस्थ द्वितीयेश कुटुम्ब-श्री, धन, उत्तम गुण और दूरदर्शिता देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "second_lord.well_placed", "value": true},
+          {"op": "EQ", "fact": "second_lord.benefic_association_or_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-05-O01",
+          "polarity": "SUPPORT",
+          "en": "Family prosperity, wealth, distinguished qualities, pleasant demeanor, and foresight.",
+          "hi": "कुटुम्ब की समृद्धि, धन, सर्वोत्कृष्ट गुण, सौम्य वाणी/मुखश्री और दूरदर्शिता प्राप्त होती है।",
+          "domains": ["wealth", "family", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-05-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:410",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord related to Sun grants learning and wealth",
+      "title_hi": "द्वितीयेश का सूर्य से संबंध विद्या और धन प्राप्ति देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "second_lord.related_to_sun", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-05-O02",
+          "polarity": "SUPPORT",
+          "en": "Acquisition of knowledge and wealth (and capacity for public/beneficial service).",
+          "hi": "विद्या और धन की प्राप्ति होती है।",
+          "domains": ["wealth", "education"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["OCR text 'लोपकारक्षमाण्' likely reads 'लोकोपकारक्षमः' (capable of benefiting people)."]
+    },
+    {
+      "rule_id": "PH-16-05-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:410",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord related to Saturn inclines toward limited or ordinary learning",
+      "title_hi": "द्वितीयेश का शनि से संबंध सीमित या साधारण विद्या में रुचि दर्शाता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "second_lord.related_to_saturn", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-05-O03",
+          "polarity": "CAUTION",
+          "en": "Engagement in modest, narrow, or limited branches of learning.",
+          "hi": "जातक सीमित या साधारण स्तर की विद्या में संलग्न रह सकता है।",
+          "domains": ["education", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:411",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord linked to Jupiter gives mastery of Vedic and ethical scriptures",
+      "title_hi": "द्वितीयेश का गुरु से संबंध वैदिक और धर्मशास्त्र में निपुणता देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "second_lord.related_to_jupiter", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-06-O01",
+          "polarity": "SUPPORT",
+          "en": "Proficiency in Vedic lore, dharma, and ethical/traditional sciences.",
+          "hi": "वैदिक ज्ञान और धर्मशास्त्र में निपुणता होती है।",
+          "domains": ["education", "spirituality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-06-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:411",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord linked to Mercury gives skill in statecraft and economics",
+      "title_hi": "द्वितीयेश का बुध से संबंध अर्थशास्त्र व व्यवहार-नीति में निपुणता देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "second_lord.related_to_mercury", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-06-O02",
+          "polarity": "SUPPORT",
+          "en": "Skill in Arthashastra (economics, commerce, and governance).",
+          "hi": "अर्थशास्त्र, व्यापार और व्यावहारिक नीति में दक्षता होती है।",
+          "domains": ["education", "finance", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["OCR 'अर्थशस्त्रे पदुः' clearly represents 'अर्थशास्त्रे पटुः'."]
+    },
+    {
+      "rule_id": "PH-16-06-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:411",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord linked to Venus gives eloquence in refined or romantic expression",
+      "title_hi": "द्वितीयेश का शुक्र से संबंध शृंगार/कलात्मक वाणी में निपुणता देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "second_lord.related_to_venus", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-06-O03",
+          "polarity": "SUPPORT",
+          "en": "Skill in charming, poetic, or aesthetic speech.",
+          "hi": "शृंगारयुक्त, मधुर और कलात्मक वाक्-पटुता प्राप्त होती है।",
+          "domains": ["speech", "education"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'शृ~गरोक्ति' for 'शृङ्गारोक्ति'."]
+    },
+    {
+      "rule_id": "PH-16-06-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:411",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord linked to Moon gives modest knowledge of fine arts",
+      "title_hi": "द्वितीयेश का चन्द्र से संबंध कुछ कलाओं का ज्ञान दर्शाता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "second_lord.related_to_moon", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-06-O04",
+          "polarity": "MIXED",
+          "en": "Moderate or partial proficiency in the fine arts.",
+          "hi": "कला-कौशल का आंशिक या साधारण ज्ञान होता है।",
+          "domains": ["education", "speech"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-06-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:411",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord linked to Mars inclines toward harsh skills and sharp/tattling speech",
+      "title_hi": "द्वितीयेश का मंगल से संबंध कठोर कला में दक्षता व चुगली/तीक्ष्ण वाणी की प्रवृत्ति देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "second_lord.related_to_mars", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-06-O05",
+          "polarity": "CAUTION",
+          "en": "Aptitude for harsh/aggressive arts and tendency toward tale-bearing or sharp speech.",
+          "hi": "क्रूर/कठोर कार्यों में दक्षता तथा पिशुनता (चुगलखोरी/तीखी वाणी) की प्रवृत्ति रह सकती है।",
+          "domains": ["speech", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-06-R06",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:411",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd lord afflicted by Rahu, Ketu, or malefics impairs speech, intellect, or wealth",
+      "title_hi": "द्वितीयेश पर राहु, केतु या पाप ग्रहों का प्रभाव वाणी, बुद्धि और धन की हानि करता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "second_lord.related_to_rahu", "value": true},
+          {"op": "EQ", "fact": "second_lord.related_to_ketu", "value": true},
+          {"op": "EQ", "fact": "second_lord.malefic_association_or_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-06-O06",
+          "polarity": "CAUTION",
+          "en": "Speech defects (Rahu: 'lohala'/lisping), faltering/untruthful speech and wealth decline (Ketu), or dullness and poverty (malefics).",
+          "hi": "राहु से अस्पष्ट वाणी (लोहल), केतु से लड़खड़ाती/असत्य वाणी व धन-क्षय तथा पाप ग्रहों से मूढ़ता और निर्धनता के संकेत हैं।",
+          "domains": ["speech", "wealth", "education"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Classical term 'लोहलः' conventionally denotes lisping/indistinct speech; scan proofread recommended."]
+    },
+    {
+      "rule_id": "PH-16-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:412",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mutual exchange of strong Lagna lord and strong 3rd lord grants courage and sibling harmony",
+      "title_hi": "बलवान लग्नेश और तृतीयेश का राशि-परिवर्तन धैर्य, शौर्य और भ्रातृ-अनुकूलता देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna_lord_third_lord.mutual_exchange", "value": true},
+          {"op": "EQ", "fact": "lagna_lord.strong", "value": true},
+          {"op": "EQ", "fact": "third_lord.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-07-O01",
+          "polarity": "SUPPORT",
+          "en": "Steadfastness, valor, harmonious support from siblings, and success in bold undertakings.",
+          "hi": "धैर्य, पराक्रम, भाइयों/सहयोगियों की अनुकूलता तथा साहसिक कार्यों में संलग्नता प्राप्त होती है।",
+          "domains": ["siblings", "personality", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'तनुशौर्यनाथगो-रन्योन्यराशिस्थतयोः' for 'तनुशौर्यनाथयो-रन्योन्यराशिस्थितयोः'."]
+    },
+    {
+      "rule_id": "PH-16-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:413",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong benefic-linked 3rd lord and well-placed Mars indicate flourishing siblings",
+      "title_hi": "बलवान व शुभयुत तृतीयेश और शुभभावस्थ कारक (मंगल) भ्रातृ-वृद्धि करते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "third_lord.strong", "value": true},
+          {"op": "EQ", "fact": "third_lord.benefic_associated", "value": true},
+          {"op": "EQ", "fact": "mars.in_auspicious_house", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-08-O01",
+          "polarity": "SUPPORT",
+          "en": "Prosperity and increase in matters concerning siblings.",
+          "hi": "भाई-बहनों की वृद्धि, सुख और समृद्धि के संकेत मिलते हैं।",
+          "domains": ["siblings"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-08-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:413",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Weak 3rd lord in dusthana causes hardship regarding siblings",
+      "title_hi": "निर्बल और दुःस्थानगत तृतीयेश सहोदर-कष्ट/हानि दर्शाता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "third_lord.weak", "value": true},
+          {"op": "HOUSE_CATEGORY", "fact": "third_lord.house_from_lagna", "value": "DUSTHANA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-08-O02",
+          "polarity": "CAUTION",
+          "en": "Loss, separation, or difficulties concerning siblings.",
+          "hi": "भाई-बहनों के संदर्भ में कष्ट, दूरी या हानि की आशंका रहती है।",
+          "domains": ["siblings"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'दुःस्थने' for 'दुःस्थाने'."]
+    },
+    {
+      "rule_id": "PH-16-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:414",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "3rd house, 3rd lord, and Mars in odd signs aspected by Jupiter/Sun/Mars indicate brothers",
+      "title_hi": "विषम राशि में तृतीय भाव, तृतीयेश व मंगल पर गुरु/सूर्य/मंगल की दृष्टि पुरुष सहोदर दर्शाती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "house_3.is_odd_sign", "value": true},
+          {"op": "EQ", "fact": "third_lord.in_odd_sign", "value": true},
+          {"op": "EQ", "fact": "mars.in_odd_sign", "value": true},
+          {"op": "EQ", "fact": "third_lord_and_mars.aspected_by_jupiter_sun_or_mars", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-09-O01",
+          "polarity": "MIXED",
+          "en": "Classical indication of male siblings, further refined by Navamsha divisions.",
+          "hi": "पुरुष सहोदरों (भाइयों) के योग बनते हैं; संख्या/विवेचन नवांश के अनुसार किया जाता है।",
+          "domains": ["siblings"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'स्याददि' for 'स्याद्यदि'; 'पुंभ्रातरस्त्वंशवशाद्' refers to navamsha assessment."]
+    },
+    {
+      "rule_id": "PH-16-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:415",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted 4th lord and Moon in dusthana without benefic support endanger mother's well-being",
+      "title_hi": "दुःस्थान में शुभ-दृष्टि/योग रहित व पाप-प्रभावित चतुर्थेश व चन्द्र मातृ-संकट दर्शाते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "HOUSE_CATEGORY", "fact": "fourth_lord.house_from_lagna", "value": "DUSTHANA"},
+          {"op": "HOUSE_CATEGORY", "fact": "moon.house_from_lagna", "value": "DUSTHANA"},
+          {"op": "EQ", "fact": "fourth_lord_and_moon.benefic_association_or_aspect", "value": false},
+          {
+            "any": [
+              {"op": "EQ", "fact": "fourth_lord_and_moon.hemmed_by_malefics", "value": true},
+              {"op": "EQ", "fact": "fourth_lord_and_moon.malefic_association_or_aspect", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-10-O01",
+          "polarity": "CAUTION",
+          "en": "Serious adversity or longevity risk concerning the mother.",
+          "hi": "माता के स्वास्थ्य या जीवन के संदर्भ में गंभीर कष्ट की आशंका रहती है।",
+          "domains": ["mother", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Text states 'जनन्या मृतिः' classically; presented cautiously as serious adversity/longevity risk."]
+    },
+    {
+      "rule_id": "PH-16-10-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:415",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong benefic-supported 4th lord and Moon with benefics in 4th bring maternal happiness",
+      "title_hi": "बलवान, शुभयुत/दृष्ट चतुर्थेश व चन्द्र तथा चतुर्थ में शुभ ग्रह मातृ-सुख देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "fourth_lord.strong", "value": true},
+          {"op": "EQ", "fact": "moon.strong", "value": true},
+          {"op": "EQ", "fact": "fourth_lord_and_moon.benefic_association_or_aspect", "value": true},
+          {"op": "EQ", "fact": "house_4.benefic_occupied", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-10-O02",
+          "polarity": "SUPPORT",
+          "en": "Happiness, comfort, and well-being for the mother (also judged from the 4th counted from Moon).",
+          "hi": "माता को सुख, आरोग्य और अनुकूलता प्राप्त होती है; चन्द्र से चतुर्थ में शुभ ग्रह होने पर भी यही फल विचारणीय है।",
+          "domains": ["mother", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:416",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Link between Lagna lord and 4th lord (or Moon) indicates performing mother's final rites",
+      "title_hi": "लग्नेश व चतुर्थेश का स्थान-विनिमय, योग या दृष्टि होने पर जातक माता की अन्त्येष्टि-क्रिया करता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "lagna_lord.house_from_lagna", "value": 4},
+          {"op": "EQ", "fact": "fourth_lord.house_from_lagna", "value": 1},
+          {"op": "EQ", "fact": "lagna_lord_fourth_lord.conjunct_or_mutual_aspect", "value": true},
+          {"op": "EQ", "fact": "lagna_lord_moon.conjunct_or_mutual_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-11-O01",
+          "polarity": "MIXED",
+          "en": "The native fulfills final filial duties/rites for the mother.",
+          "hi": "जातक अपनी माता की अंतिम सेवा और अन्त्येष्टि-क्रिया संपन्न करता है।",
+          "domains": ["mother", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-11-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:416",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mutual enemy/debilitated or 6/8 placement of Lagna lord and 4th lord distances native from mother's final care",
+      "title_hi": "लग्नेश और चतुर्थेश परस्पर शत्रु/नीच राशि में या षडाष्टक हों तो जातक अंतिम समय में माता की सेवा नहीं कर पाता",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "EQ", "fact": "lagna_lord_fourth_lord.in_mutual_enemy_or_debilitated_sign", "value": true},
+              {"op": "EQ", "fact": "lagna_lord_fourth_lord.mutual_shadashtaka", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "lagna_lord_fourth_lord.conjunct_or_mutual_aspect", "value": false}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "lagna_lord_fourth_lord.conjunct_or_mutual_aspect", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-11-O02",
+          "polarity": "CAUTION",
+          "en": "Lack of direct service or presence during the mother's final days unless linked by conjunction/aspect.",
+          "hi": "परस्पर संबंध न होने पर माता के अंतिम समय में सेवा या सान्निध्य न मिल पाने के संकेत रहते हैं।",
+          "domains": ["mother", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'षष्ठाष्ठमे' for 'षष्ठाष्टमे', 'नाशसगये' for 'नाशसमये'."]
+    },
+    {
+      "rule_id": "PH-16-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:418",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Well-placed 4th lord and Venus linked to Lagna/4th bring conveyances, wealth, and royal comforts",
+      "title_hi": "सुस्थ चतुर्थेश व शुक्र लग्न या चतुर्थ से युत हों तो वाहन, उच्च पद, स्वर्ण-मणि व सुख-साधन देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "fourth_lord.well_placed", "value": true},
+          {"op": "EQ", "fact": "venus.well_placed", "value": true},
+          {"op": "EQ", "fact": "fourth_lord_and_venus.linked_to_lagna_or_4th", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-13-O01",
+          "polarity": "SUPPORT",
+          "en": "Conveyances, authority/high status, gold, priceless ornaments, luxurious furnishings, comforts, cattle, and noble mounts/vehicles.",
+          "hi": "पालकी/उत्तम वाहन, प्रशासनिक/राजसी ऐश्वर्य, स्वर्ण, रत्न-आभूषण, सुखद शय्या, भोग-सामग्री, पशुधन और उत्तम वाहन प्राप्त होते हैं।",
+          "domains": ["wealth", "property", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'स्वर्णद्यनर्ध्य' for 'स्वर्णाद्यनर्घ्य'."]
+    },
+    {
+      "rule_id": "PH-16-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:419",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "4th lord in dusthana or 4th house conjunct Mars and Sun indicates fire risk to residence",
+      "title_hi": "दुःस्थानस्थ चतुर्थेश या चतुर्थ भाव पर मंगल-सूर्य की युति गृह में अग्नि-भय दर्शाती है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "HOUSE_CATEGORY", "fact": "fourth_lord.house_from_lagna", "value": "DUSTHANA"},
+              {"op": "EQ", "fact": "house_4.targeted", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "mars_sun.conjunct_target", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-14-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of fire damage to the ancestral/birth dwelling.",
+          "hi": "जन्मगृह या निवास स्थान को अग्नि से क्षति की आशंका रहती है।",
+          "domains": ["property", "residence"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'कुजसूर्यक्ते' for 'कुजसूर्ययुक्ते'."]
+    },
+    {
+      "rule_id": "PH-16-14-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:419",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "4th lord/house conjunct Rahu and Saturn indicates dilapidated dwelling",
+      "title_hi": "चतुर्थेश या चतुर्थ भाव राहु-शनि से युत हो तो घर जीर्ण-शीर्ण होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "fourth_lord.conjunct_rahu_and_saturn", "value": true},
+          {"op": "EQ", "fact": "house_4.occupied_by_rahu_and_saturn", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-14-O02",
+          "polarity": "CAUTION",
+          "en": "Aged, worn, or poorly maintained dwelling.",
+          "hi": "निवास या पैतृक घर जीर्ण-शीर्ण अवस्था में रह सकता है।",
+          "domains": ["property", "residence"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-14-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:419",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "4th lord/house linked with 6th lord indicates loss of land, cattle, or vehicles to rivals",
+      "title_hi": "चतुर्थेश या चतुर्थ भाव का षष्ठेश/शत्रु से योग भूमि, पशु या वाहन की पर-हरण/हानि दर्शाता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "fourth_lord.conjunct_sixth_lord", "value": true},
+          {"op": "EQ", "fact": "house_4.occupied_by_sixth_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-14-O03",
+          "polarity": "CAUTION",
+          "en": "Loss or appropriation of cattle, land, or vehicles through rivals or disputes.",
+          "hi": "पशुधन, भूमि या वाहन आदि दूसरों द्वारा हर लिए जाने या विवाद में हानि की आशंका रहती है।",
+          "domains": ["property", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'अरियुक्ते' may denote either enemy-sign placement or conjunction with 6th lord (Ari-pati)."]
+    },
+    {
+      "rule_id": "PH-16-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:420",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th house or lord in benefic sign/navamsha or Vaisheshikamsha grants intelligence and sincerity",
+      "title_hi": "शुभ राशि/नवांश, शुभयुत या वैशेषिकांश में पंचम भाव या पंचमेश बुद्धिमान व निष्कपट स्वभाव देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "house_5.in_benefic_sign_or_navamsha", "value": true},
+          {"op": "EQ", "fact": "fifth_lord.in_benefic_sign_or_navamsha", "value": true},
+          {"op": "EQ", "fact": "fifth_lord.benefic_associated", "value": true},
+          {"op": "EQ", "fact": "fifth_lord.in_vaisheshikamsha", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-15-O01",
+          "polarity": "SUPPORT",
+          "en": "Intelligent, discerning, and straightforward/guileless disposition.",
+          "hi": "जातक बुद्धिमान, विवेकशील और निष्कपट स्वभाव का होता है।",
+          "domains": ["education", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:421",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted 6th/Lagna-lord configurations cause intense trouble from enemies",
+      "title_hi": "षष्ठ में पाप ग्रह, षष्ठगत/षष्ठेशयुत लग्नेश या केन्द्रस्थ पापयुत षष्ठेश प्रबल शत्रु-पीड़ा देते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "house_6.malefic_occupied", "value": true},
+          {"op": "EQ", "fact": "lagna_lord.house_from_lagna", "value": 6},
+          {"op": "EQ", "fact": "lagna_lord.linked_to_strong_sixth_lord", "value": true},
+          {
+            "all": [
+              {"op": "HOUSE_CATEGORY", "fact": "sixth_lord.house_from_lagna", "value": "KENDRA"},
+              {"op": "EQ", "fact": "sixth_lord.malefic_association_or_aspect", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-16-O01",
+          "polarity": "CAUTION",
+          "en": "Swift, severe, and hard-to-avoid distress from opponents or enemies.",
+          "hi": "शत्रुओं या विरोधियों से शीघ्र, गंभीर और कठिन पीड़ा की संभावना रहती है।",
+          "domains": ["legal", "conflict"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:422",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna lord stronger than 6th lord with benefic support and strong 4th lord brings health and fortune",
+      "title_hi": "षष्ठेश से अतिबलवान व शुभयुत लग्नेश तथा केन्द्र/कोण में सबल चतुर्थेश आरोग्य, भाग्य और दृढ़ शरीर देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna_lord.stronger_than_sixth_lord", "value": true},
+          {"op": "EQ", "fact": "lagna_lord.in_benefic_navamsha", "value": true},
+          {"op": "EQ", "fact": "lagna_lord.benefic_association_or_aspect", "value": true},
+          {"op": "EQ", "fact": "fourth_lord.strong", "value": true},
+          {"op": "HOUSE_CATEGORY", "fact": "fourth_lord.house_from_lagna", "value": "KENDRA_OR_TRIKONA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-17-O01",
+          "polarity": "SUPPORT",
+          "en": "Good health, good fortune, and a strong, resilient physical constitution.",
+          "hi": "उत्तम स्वास्थ्य, सौभाग्य और सुदृढ़ शारीरिक गठन प्राप्त होता है।",
+          "domains": ["health", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'आरोग्यमाग्यसहितो' for 'आरोग्यभाग्यसहितो'."]
+    },
+    {
+      "rule_id": "PH-16-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:423",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Weak/dusthana 6th lord with stronger Lagna lord overcomes enemies",
+      "title_hi": "दुःस्थान, नीच, अस्त या शत्रुराशिस्थ षष्ठेश और उससे बलवान लग्नेश शत्रु-नाश करते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "HOUSE_CATEGORY", "fact": "sixth_lord.house_from_lagna", "value": "DUSTHANA"},
+          {
+            "any": [
+              {"op": "IN", "fact": "sixth_lord.dignity", "value": ["DEBILITATED", "ENEMY"]},
+              {"op": "EQ", "fact": "sixth_lord.combust", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "lagna_lord.stronger_than_sixth_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-18-O01",
+          "polarity": "SUPPORT",
+          "en": "Victory over or neutralization of enemies and adversaries.",
+          "hi": "शत्रुओं और विरोधियों पर विजय अथवा उनका प्रभाव क्षीण होने के संकेत हैं।",
+          "domains": ["legal", "conflict"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["OCR 'टस्माद्बलाध्येलग्नेशे' for 'तस्माद्बलाढ्ये लग्नेशे'; final phrase 'रवौ शुभे' may indicate an auspicious Sun condition or OCR variant."]
+    },
+    {
+      "rule_id": "PH-16-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:424",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Houses linked with 6th lord or whose lords occupy the 6th turn adversarial",
+      "title_hi": "षष्ठेश जिस भावेश से युत हो, जिस भाव में हो या जिस भावेश की षष्ठ में स्थिति हो, उन भावों से शत्रुता होती है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "bhava_lord.conjunct_sixth_lord", "value": true},
+          {"op": "EQ", "fact": "bhava.occupied_by_sixth_lord", "value": true},
+          {"op": "EQ", "fact": "bhava_lord.house_from_lagna", "value": 6}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-19-O01",
+          "polarity": "CAUTION",
+          "en": "Relations or significations represented by the linked house tend to turn inimical or conflict-prone.",
+          "hi": "संबंधित भाव के विषय या संबंधों में विरोध, तनाव या शत्रुता उत्पन्न होने के संकेत रहते हैं।",
+          "domains": ["conflict", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:425",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Benefic-supported 7th house and strong 7th lord bring a virtuous spouse and children",
+      "title_hi": "शुभ-संबंध में सप्तम भाव और बलवान सप्तमेश होने पर गुणवती, साध्वी भार्या व संतान सुख मिलता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "house_7.benefic_associated", "value": true},
+          {"op": "EQ", "fact": "seventh_lord.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-20-O01",
+          "polarity": "SUPPORT",
+          "en": "A virtuous, devoted spouse endowed with all good qualities and blessed with children.",
+          "hi": "समस्त सद्गुणों से युक्त साध्वी पत्नी और संतान सुख के संकेत मिलते हैं।",
+          "domains": ["marriage", "children", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'षढ्वी' for 'साध्वी', 'सर्क्गुणैर्वृता' for 'सर्वगुणैर्वृता'."]
+    },
+    {
+      "rule_id": "PH-16-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:426",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th lord outside Kendra and weaker than Lagna lord gives freedom from obstacles and long life",
+      "title_hi": "केन्द्र से बाहर तथा लग्नेश से निर्बल अष्टमेश आधि, विघ्न और क्लेश से रक्षा व दीर्घायु देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "HOUSE_CATEGORY", "fact": "eighth_lord.house_from_lagna", "value": "NON_KENDRA"},
+          {"op": "EQ", "fact": "eighth_lord.weaker_than_lagna_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-21-O01",
+          "polarity": "SUPPORT",
+          "en": "Freedom from mental anguish, obstacles, and hardship, accompanied by long life.",
+          "hi": "मानसिक चिंता, विघ्न और क्लेश का अभाव रहता है तथा दीर्घायु प्राप्त होती है।",
+          "domains": ["longevity", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'रध्रेशे' for 'रन्ध्रेशे'."]
+    },
+    {
+      "rule_id": "PH-16-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:427",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars or Sun in 9th with dusthana/papakartari 9th lord signals risk to father",
+      "title_hi": "नवम में मंगल/सूर्य तथा दुःस्थानस्थ या पापमध्यगत नवमेश होने पर पिता के लिए संकट होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "house_9.occupied_by_mars_or_sun", "value": true},
+          {
+            "any": [
+              {"op": "HOUSE_CATEGORY", "fact": "ninth_lord.house_from_lagna", "value": "DUSTHANA"},
+              {"op": "EQ", "fact": "ninth_lord.hemmed_by_malefics", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-22-O01",
+          "polarity": "CAUTION",
+          "en": "Serious adversity or longevity risk concerning the father.",
+          "hi": "पिता के स्वास्थ्य या जीवन के संदर्भ में गंभीर कष्ट की आशंका रहती है।",
+          "domains": ["father", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Text states 'पितुर्मरणमादिशेत्' classically; presented cautiously as adversity/longevity risk."]
+    },
+    {
+      "rule_id": "PH-16-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:428",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Well-placed benefic-aspected Sun (day) or Saturn (night) with strong 9th lord gives long life to father",
+      "title_hi": "दिन में सूर्य और रात्रि में शनि सुस्थ व शुभदृष्ट हो तथा नवमेश बलवान हो तो पिता दीर्घायु होते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {"op": "EQ", "fact": "birth.is_day", "value": true},
+                  {"op": "EQ", "fact": "sun.well_placed", "value": true},
+                  {"op": "EQ", "fact": "sun.benefic_aspect", "value": true}
+                ]
+              },
+              {
+                "all": [
+                  {"op": "EQ", "fact": "birth.is_day", "value": false},
+                  {"op": "EQ", "fact": "saturn.well_placed", "value": true},
+                  {"op": "EQ", "fact": "saturn.benefic_aspect", "value": true}
+                ]
+              }
+            ]
+          },
+          {"op": "EQ", "fact": "ninth_lord.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-23-O01",
+          "polarity": "SUPPORT",
+          "en": "The native's father enjoys longevity and well-being.",
+          "hi": "जातक के पिता दीर्घायु होते हैं।",
+          "domains": ["father", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:429",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn-Mars with Sun-Moon in trine signals separation from parents; Jupiter's aspect grants happiness and longevity",
+      "title_hi": "शनि-मंगल के साथ चन्द्र-सूर्य त्रिकोण में हों तो माता-पिता से त्याग; गुरु-दृष्टि से सुख और दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "sun_moon_saturn_mars.in_trine_configuration", "value": true}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "configuration.aspected_by_jupiter", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-24-O01",
+          "polarity": "CAUTION",
+          "en": "Separation from or abandonment by parents; however, if aspected by Jupiter, the child becomes happy and long-lived.",
+          "hi": "माता-पिता से वियोग या त्याग की स्थिति बनती है; परंतु गुरु की दृष्टि होने पर जातक सुखी और दीर्घायु होता है।",
+          "domains": ["family", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'त्यत्को' for 'त्यक्तो'; exact geometry of 'मन्दारयोः शीतरुचौ च सूर्ये त्रिकोणगे' varies slightly among commentators."]
+    },
+    {
+      "rule_id": "PH-16-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:430",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn as 9th lord in movable sign without benefic aspect and Sun in dusthana indicates foster/step-father",
+      "title_hi": "नवमेश शनि चर राशि में शुभ-दृष्टि रहित हो और सूर्य दुःस्थान में हो तो जातक अन्य पिता का आश्रय पाता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "ninth_lord.planet", "value": "SATURN"},
+          {"op": "EQ", "fact": "saturn.sign_modality", "value": "MOVABLE"},
+          {"op": "EQ", "fact": "saturn.benefic_aspect", "value": false},
+          {"op": "HOUSE_CATEGORY", "fact": "sun.house_from_lagna", "value": "DUSTHANA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-25-O01",
+          "polarity": "MIXED",
+          "en": "The native is raised by or depends upon a foster/step-father.",
+          "hi": "जातक अन्य/पालक पिता के आश्रय में रहता है।",
+          "domains": ["father", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'भग्याधिपः' for 'भाग्याधिपः'."]
+    },
+    {
+      "rule_id": "PH-16-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:431",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "9th house/lord in movable sign linked with Saturn and strong 12th lord indicates adoption",
+      "title_hi": "चर राशिस्थ नवम भाव/नवमेश पर शनि का योग या दृष्टि और बलवान व्ययेश होने पर दत्तक-योग बनता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "EQ", "fact": "house_9.movable_and_saturn_linked", "value": true},
+              {"op": "EQ", "fact": "ninth_lord.movable_and_saturn_linked", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "twelfth_lord.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-26-O01",
+          "polarity": "MIXED",
+          "en": "Strong classical indication that the native is adopted.",
+          "hi": "जातक के दत्तक (गोद लिए जाने) के संकेत बनते हैं।",
+          "domains": ["family", "father"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-27-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:432",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Benefic in 10th or strong own/exalted 10th lord in Kendra/Trikona gives fame, virtue, fortune, and longevity",
+      "title_hi": "दशम में शुभ ग्रह या केन्द्र/कोण में स्व/उच्चस्थ बलवान दशमेश यश, धर्म-कर्म, राजसमान भाग्य व दीर्घायु देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "house_10.benefic_occupied", "value": true},
+          {
+            "all": [
+              {"op": "EQ", "fact": "tenth_lord.strong", "value": true},
+              {"op": "HOUSE_CATEGORY", "fact": "tenth_lord.house_from_lagna", "value": "KENDRA_OR_TRIKONA"},
+              {"op": "IN", "fact": "tenth_lord.dignity", "value": ["OWN", "EXALTED"]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-27-O01",
+          "polarity": "SUPPORT",
+          "en": "Widespread renown, engagement in righteous deeds, royal-like fortune, and long life.",
+          "hi": "विशाल यश, धर्म-कर्म में प्रवृत्ति, राजसमान सौभाग्य और दीर्घायु प्राप्त होती है।",
+          "domains": ["career", "status", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'प्रदृत्तः' for 'प्रवृत्तः', 'लग्नपि' for 'लग्नेऽपि'."]
+    },
+    {
+      "rule_id": "PH-16-28-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:433",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun or Mars in 10th with well-placed 10th lord grants energy, popularity, and great accomplishments",
+      "title_hi": "दशम में सूर्य या मंगल और सुस्थ दशमेश होने पर जातक ऊर्जस्वी, लोकप्रिय व प्रतापी कार्य करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "house_10.occupied_by_sun_or_mars", "value": true},
+          {"op": "EQ", "fact": "tenth_lord.well_placed", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-28-O01",
+          "polarity": "SUPPORT",
+          "en": "Vigorous, popular, and accomplishes great, influential deeds.",
+          "hi": "जातक ऊर्जावान, जनप्रिय होता है और बड़े तथा प्रतापी कार्य सिद्ध करता है।",
+          "domains": ["career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-28-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:433",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Benefics in 10th favor honorable commerce and good character",
+      "title_hi": "दशम में शुभ ग्रह सद्ध्यापार और सच्चरित्रता प्रदान करते हैं",
+      "condition_tree": {
+        "op": "EQ", "fact": "house_10.benefic_occupied", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-28-O02",
+          "polarity": "SUPPORT",
+          "en": "Engages in honorable trade/work and displays noble character.",
+          "hi": "सद्व्यापार, उत्तम कर्म और सच्चरित्रता की प्रवृत्ति रहती है।",
+          "domains": ["career", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'सव्द्यापारव्तीं' for 'सद्व्यापारवतीं', 'सच्छलाधितां' for 'सच्छीलताम्'."]
+    },
+    {
+      "rule_id": "PH-16-28-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:433",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu, Saturn, or Ketu in 10th inclines toward improper actions",
+      "title_hi": "दशम में राहु, शनि या केतु होने पर अनुचित/दुष्कर्म की प्रवृत्ति हो सकती है",
+      "condition_tree": {
+        "op": "EQ", "fact": "house_10.occupied_by_rahu_saturn_or_ketu", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-28-O03",
+          "polarity": "CAUTION",
+          "en": "Risk of involvement in unethical, improper, or difficult actions unless mitigated.",
+          "hi": "कर्मक्षेत्र में अनुचित या कठोर/दुष्कर्म की प्रवृत्ति की सावधानी अपेक्षित है।",
+          "domains": ["career", "ethics"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'दुषर्मकारी' for 'दुष्कर्मकारी'."]
+    },
+    {
+      "rule_id": "PH-16-29-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:434",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gains derive from the house linked with the 11th lord or planets in the 11th",
+      "title_hi": "लाभेश जिस भावेश से युत हो या जिस भाव में हो (तथा लाभगत ग्रहों के भावानुसार), उसी विषय से लाभ होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "eleventh_lord.conjunct_bhava_lord", "value": true},
+          {"op": "EQ", "fact": "eleventh_lord.in_target_bhava", "value": true},
+          {"op": "EQ", "fact": "house_11.occupied_by_bhava_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-29-O01",
+          "polarity": "SUPPORT",
+          "en": "Gains and income arise through matters and objects corresponding to the linked house.",
+          "hi": "संबंधित भाव के अनुरूप विषयों या वस्तुओं से लाभ और आय होती है।",
+          "domains": ["wealth", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'भावं' for 'लाभं'."]
+    },
+    {
+      "rule_id": "PH-16-30-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:435",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "House lord in 12th or house occupied by 12th lord brings loss/expense of that house's matters",
+      "title_hi": "व्ययस्थ भावेश या व्ययेश जिस भाव में स्थित हो, उस भाव के अनुरूप वस्तु की हानि/व्यय होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "bhava_lord.house_from_lagna", "value": 12},
+          {"op": "EQ", "fact": "twelfth_lord.in_target_bhava", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-30-O01",
+          "polarity": "CAUTION",
+          "en": "Loss, depletion, or expenditure relating to the significations of the affected house.",
+          "hi": "संबंधित भाव से जुड़े विषयों या वस्तुओं की हानि या व्यय की संभावना रहती है।",
+          "domains": ["finance", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-31-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:436",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mutual positional, navamsha, trinal, conjunction, or aspect link between Lagna lord and house lord brings fulfillment",
+      "title_hi": "लग्नेश और भावेश का परस्पर भाव, नवांश, त्रिकोण, युति या दृष्टि-संबंध उस भाव की सिद्धि करता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "lagna_lord.in_bhava_lord_sign_navamsha_or_trine", "value": true},
+          {"op": "EQ", "fact": "bhava_lord.in_lagna_lord_sign_navamsha_or_trine", "value": true},
+          {"op": "EQ", "fact": "lagna_lord_bhava_lord.conjunct_or_mutual_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-31-O01",
+          "polarity": "SUPPORT",
+          "en": "Achievement/fulfillment of the linked house's significations (similarly assessed via karaka and Moon).",
+          "hi": "संबंधित भाव के फलों की सिद्धि होती है; यही विचार कारक, लग्न और चन्द्र से भी किया जाना चाहिए।",
+          "domains": ["bhava_strength", "dasha_timing"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'भंशकोण' for 'भांशकोण'."]
+    },
+    {
+      "rule_id": "PH-16-32-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:437",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting the sign, navamsha, or trine of a house lord activates that house's results",
+      "title_hi": "गोचर गुरु जब किसी भावेश की स्थित राशि, नवांश या त्रिकोण में आता है तब उस भाव के फल प्राप्त होते हैं",
+      "condition_tree": {
+        "op": "EQ", "fact": "transit_jupiter.in_bhava_lord_sign_navamsha_or_trine", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-32-O01",
+          "polarity": "SUPPORT",
+          "en": "Transit timing activation delivering the fruits of the corresponding house.",
+          "hi": "गोचर में संबंधित भाव के फलों की प्राप्ति का समय सक्रिय होता है।",
+          "domains": ["transit_timing", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-33-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:438",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "When Lagna lord links with a weaker 6th lord, enemies come under the native's control",
+      "title_hi": "लग्नेश व षष्ठेश के योग में यदि षष्ठेश निर्बल हो तो शत्रु जातक के वश में होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna_lord_sixth_lord.connected", "value": true},
+          {"op": "EQ", "fact": "sixth_lord.weaker_than_lagna_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-33-O01",
+          "polarity": "SUPPORT",
+          "en": "Opponents submit to or fall under the native's influence.",
+          "hi": "शत्रु और विरोधी जातक के वश में अथवा अधीन रहते हैं।",
+          "domains": ["conflict", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Minor OCR 'वीपरितमतो' for 'विपरीतमतो'."]
+    },
+    {
+      "rule_id": "PH-16-33-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:438",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "When Lagna lord links with a stronger 6th lord, enemies gain the upper hand",
+      "title_hi": "लग्नेश व षष्ठेश के योग में यदि षष्ठेश बलवान हो तो विपरीत फल (शत्रु की प्रबलता) होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna_lord_sixth_lord.connected", "value": true},
+          {"op": "EQ", "fact": "sixth_lord.stronger_than_lagna_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-33-O02",
+          "polarity": "CAUTION",
+          "en": "The reverse outcome: adversaries hold the advantage over the native.",
+          "hi": "विपरीत परिणामस्वरूप शत्रु या विरोधी अधिक प्रभावी रह सकते हैं।",
+          "domains": ["conflict", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-16-34-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:439",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Enmity or 6/8 placement between house lord and Lagna lord creates rivalry; friendship yields harmony",
+      "title_hi": "भावेश व लग्नेश में नैसर्गिक/तात्कालिक शत्रुता या 6/8 स्थिति स्पर्धा लाती है; मित्रता/योग सौहार्द देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "bhava_lord_lagna_lord.is_enemy_relationship", "value": true},
+          {"op": "IN", "fact": "bhava_lord.house_from_lagna", "value": [6, 8]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-34-O01",
+          "polarity": "CAUTION",
+          "en": "Rivalry or friction arises with the corresponding house's matters (conversely, friendship or conjunction produces amity).",
+          "hi": "संबंधित भाव के साथ स्पर्धा या विरोध की स्थिति बनती है; इसी प्रकार मित्रता और युति से सौहार्द/मित्रता का विचार करें।",
+          "domains": ["conflict", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["OCR 'नेत च' appears corrupt; classical context refers to transit/natal activation of rivalry vs friendship."]
+    },
+    {
+      "rule_id": "PH-16-35-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:440",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Timing and quality of a house's fruit depend on Lagna-lord/house-lord yoga and house-lord strength",
+      "title_hi": "लग्नेश व भावेश का योग फलसिद्धि का काल दर्शाता है; बलवान भावेश शुभ व निर्बल अशुभ फल देता है",
+      "condition_tree": {
+        "op": "EQ", "fact": "lagna_lord_bhava_lord.yoga_active", "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-16-35-O01",
+          "polarity": "MIXED",
+          "en": "Marks the timing for manifestation of that house's results; strong house lord yields auspicious fruit and weak yields adverse (evaluate from both Lagna and Moon).",
+          "hi": "यह योग संबंधित भाव के फल मिलने का समय बताता है; भावेश बलवान हो तो शुभ और अन्यथा विपरीत फल देता है (लग्न व चन्द्र दोनों से विचारणीय)।",
+          "domains": ["dasha_timing", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

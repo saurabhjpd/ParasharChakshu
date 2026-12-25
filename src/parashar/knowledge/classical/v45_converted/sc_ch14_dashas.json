@@ -1,0 +1,4293 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH14-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 14",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-14-MA-DEEP-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:1",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Deeply exalted Mars Mahadasha confers land, wealth, victory, royal honour, and domestic eloquence",
+      "title_hi": "परमोच्च मंगल की दशा में भूमि-धन लाभ, विजय, राजकीय सम्मान और पारिवारिक सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "DEEP_EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-DEEP-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of land and wealth, victory in conflict, pre-eminence, royal honour, and harmony/eloquence with siblings, spouse, and children.",
+          "hi": "भूमि व धन लाभ, विवाद/संघर्ष में विजय, प्रधानता, राजकीय सम्मान तथा भाई, जीवनसाथी व संतान से सुख व वाग्विलास।",
+          "domains": [
+            "property",
+            "finance",
+            "status",
+            "family"
+          ],
+          "events": [
+            "property_gain",
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Mars Mahadasha grants high authority, royal wealth, land, family union, vehicles, and foreign travel",
+      "title_hi": "उच्चस्थ मंगल की दशा में उच्च पद, राजकीय धन, भूमि, परिवार सुख, वाहन और विदेश यात्रा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Attainment of high authority or wealth from rulers, union with land/spouse/children/kin, conveyance, and notable foreign travel.",
+          "hi": "उच्च अधिकार या शासन से धन, भूमि-जीवनसाथी-संतान-बंधुओं का समागम, वाहन लाभ और विशेष विदेश यात्रा।",
+          "domains": [
+            "status",
+            "finance",
+            "property",
+            "family",
+            "travel"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain",
+            "property_gain",
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-AROHINI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ascending (Arohini) Mars Mahadasha brings royal esteem, leadership, fortitude, fulfilled desires, and rising fortune",
+      "title_hi": "आरोहिणी मंगल दशा में सुख, राजकीय सम्मान, नेतृत्व, धैर्य, मनोकामना पूर्ति और भाग्योदय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.dasha_direction",
+            "value": "AROHINI"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-AROHINI-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, reverence from rulers, leadership, courage, fulfillment of desires, rising fortune, and growth in livestock/assets.",
+          "hi": "सुख, शासकों से सम्मान, नेतृत्व क्षमता, धैर्य, मनोभिलाष पूर्ति, भाग्योदय और पशुधन/संपत्ति में वृद्धि।",
+          "domains": [
+            "status",
+            "finance",
+            "property"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Arohini = moving from debilitation sign toward exaltation sign."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-AVAROHINI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Descending (Avarohini) Mars Mahadasha cautions of loss of position/wealth, disputes, foreign stay, and peril",
+      "title_hi": "अवरोहिणी मंगल दशा में पद-धन हानि, कलह, विदेशवास, स्वजन विरोध और भय की चेतावनी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.dasha_direction",
+            "value": "AVAROHINI"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-AVAROHINI-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of position or wealth, sorrow from quarrel and anger, residence abroad, opposition from kin, and fear of thieves, fire, or authorities.",
+          "hi": "पद या धन की हानि, कलह व क्रोध से दुःख, विदेशवास, स्वजनों से विरोध तथा चोर, अग्नि व शासन से भय।",
+          "domains": [
+            "career",
+            "finance",
+            "family",
+            "travel",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Avarohini = moving from exaltation sign toward debilitation sign.",
+        "Term स्थानाथनाशं is likely a minor OCR variant of स्थानार्थनाशं (loss of position/wealth)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-DEBIL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Mars Mahadasha brings base livelihood, poor sustenance, asset/kin loss, and peril from fire/thieves/rulers",
+      "title_hi": "नीचस्थ मंगल की दशा में हीन वृत्ति, कुभोजन, संपत्ति-बंधु हानि और अग्नि-चोर-शासन से कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "DEBILITATED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-DEBIL-O01",
+          "polarity": "CAUTION",
+          "en": "Mean livelihood, poor food, loss of livestock/vehicles and kin, and distress from rulers, fire, or theft.",
+          "hi": "कुत्सित/हीन आजीविका, असंतोषजनक भोजन, पशु/वाहन व स्वजनों की हानि तथा शासन, अग्नि व चोरों से कष्ट।",
+          "domains": [
+            "finance",
+            "career",
+            "family",
+            "property"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "First half contains स्वजनादिरक्षा (protecting kin?) while second half explicitly warns स्वबन्धुनाशं (loss of kin)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-MOOLTRIKONA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moolatrikona Mars Mahadasha yields fine food, garments, dharma listening, sibling joy, and agricultural gain",
+      "title_hi": "मूलत्रिकोणस्थ मंगल दशा में उत्तम भोजन-वस्त्र-आभूषण, धर्म-श्रवण, भ्रातृसुख और कृषि लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "MOOLTRIKONA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-MOOLTRIKONA-O01",
+          "polarity": "SUPPORT",
+          "en": "Pleasing food, drink, clothing, and ornaments, listening to sacred lore/dharma, happiness from siblings, and agricultural gains.",
+          "hi": "मिष्टान्न, पेय, वस्त्र व आभूषणों की प्राप्ति, पुराण-धर्म श्रवण, भाइयों से सुख और कृषि से लाभ।",
+          "domains": [
+            "finance",
+            "family",
+            "spirituality",
+            "property"
+          ],
+          "events": [
+            "financial_gain",
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-OWN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Own-sign Mars Mahadasha confers wealth, land, authority over a place, vehicles, titles, and sibling happiness",
+      "title_hi": "स्वक्षेत्रस्थ मंगल दशा में धन-भूमि लाभ, स्थान-अधिकार, वाहन, प्रतिष्ठा और भ्रातृसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "OWN"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-OWN-O01",
+          "polarity": "SUPPORT",
+          "en": "Acquisition of wealth and land, authority over an estate or office, comfortable conveyance, two names/titles, and joy from siblings.",
+          "hi": "धन व भूमि की प्राप्ति, स्थान का आधिपत्य, सुखद वाहन, दो नाम/पदवी तथा भाइयों से सुख।",
+          "domains": [
+            "property",
+            "finance",
+            "status",
+            "family"
+          ],
+          "events": [
+            "property_gain",
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-GREAT-ENEMY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in great-enemy sign brings quarrels, authority wrath, kin opposition, and illness/affliction in family assets",
+      "title_hi": "अतिशत्रुराशिस्थ मंगल दशा में कलह, शासन क्रोध, स्वजन विरोध तथा परिवार-संपत्ति कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "GREAT_ENEMY"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-GREAT-ENEMY-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow from quarrels, ruler's anger, opposition from relatives, and trouble or illness affecting land, wealth, spouse, children, or friends.",
+          "hi": "कलह से दुःख, अधिकारियों/शासन का कोप, स्वजनों से विरोध तथा भूमि, धन, जीवनसाथी, संतान व मित्रों को कष्ट/रोग।",
+          "domains": [
+            "family",
+            "finance",
+            "health",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-ENEMY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in enemy sign cautions of conflict distress, fire/poison/ruler perils, and rectal/eye ailments",
+      "title_hi": "शत्रुराशिस्थ मंगल दशा में संघर्ष पीड़ा, अग्नि-विष-शासन भय तथा गुदा व नेत्र रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "ENEMY"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-ENEMY-O01",
+          "polarity": "CAUTION",
+          "en": "Suffering in conflict, peril from grief, fire, rulers, or poison, and severe rectal or eye disease.",
+          "hi": "संघर्ष में पीड़ा, शोक, अग्नि, शासन या विष से कष्ट तथा गुदा एवं नेत्र संबंधी रोग।",
+          "domains": [
+            "health",
+            "legal",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Term प्रमादं may indicate carelessness/mishap or bodily peril."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-FRIEND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in friend's sign yields reconciliation with rivals yet warns of agricultural loss, fire/theft, and digestive/eye strain",
+      "title_hi": "मित्रराशिस्थ मंगल दशा में विरोधियों से मित्रता, किंतु कृषि हानि, अग्नि-चोर व रोग की चेतावनी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "FRIEND"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-FRIEND-O01",
+          "polarity": "MIXED",
+          "en": "Reconciliation with rivals, but also warnings of theft, fire, weak digestion, eye trouble, agricultural loss, and quarrel-borne sorrow.",
+          "hi": "विरोधियों से मित्रता संभव, परंतु चोर, अग्नि, मंदाग्नि, नेत्र/भूमि कष्ट, कृषि हानि और कलह से दुःख।",
+          "domains": [
+            "property",
+            "health",
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classically a friend's sign is favorable; this verse unusually lists predominantly adverse effects alongside reconciliation with enemies."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-GREAT-FRIEND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in great-friend sign grants royal wealth and land, auspicious rites, and fortune in another region",
+      "title_hi": "अतिमित्रराशिस्थ मंगल दशा में शासन से धन-भूमि, मांगलिक कार्य और अन्य देश से भाग्य लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "GREAT_FRIEND"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-GREAT-FRIEND-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth and land obtained through rulers, garments, sacrifices, marriage initiation, and fortune gained away from homeland.",
+          "hi": "शासन से धन व भूमि, वस्त्र, यज्ञ व विवाह आदि मांगलिक कार्य तथा देशांतर से भाग्योदय।",
+          "domains": [
+            "property",
+            "finance",
+            "marriage",
+            "travel",
+            "spirituality"
+          ],
+          "events": [
+            "property_gain",
+            "financial_gain",
+            "marriage",
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-NEUTRAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in neutral sign gives modest household utility but brings domestic enmity and ruler/fire trouble",
+      "title_hi": "समराशिस्थ मंगल दशा में सीमित गृह लाभ, किंतु परिवार में विरोध व शासन-अग्नि पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "NEUTRAL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-NEUTRAL-O01",
+          "polarity": "CAUTION",
+          "en": "Only modest domestic utility according to limited means, accompanied by enmity with spouse, children, servants, or siblings, and trouble from ruler/fire.",
+          "hi": "सीमित साधनों में गृहकार्य मात्र, तथा जीवनसाथी, संतान, सेवकों व भाइयों से शत्रुता और शासन-अग्नि से पीड़ा।",
+          "domains": [
+            "family",
+            "finance",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-CONJ-DEBIL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars conjunct debilitated planet brings mental distress, servitude, family loss, and authority/fire/theft peril",
+      "title_hi": "नीच ग्रह युक्त मंगल दशा में मानसिक विकार, दासत्व, परिवार हानि व शासन-अग्नि-चोर कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.conjunct_debilitated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-CONJ-DEBIL-O01",
+          "polarity": "CAUTION",
+          "en": "Severe mental disturbance, servitude, dependence on others' food, harm to spouse/children, and troubles from rulers, fire, or thieves.",
+          "hi": "अत्यधिक मानसिक तनाव, प्रेष्यता/पराधीनता, परान्न, जीवनसाथी-संतान कष्ट तथा शासन, अग्नि व चोरों से क्षति।",
+          "domains": [
+            "health",
+            "career",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags नीचग्रहेणापि समन्वितस्य (conjunct a debilitated planet) as an unclear span, though grammatically plain."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-CONJ-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars conjunct exalted planet gives modest comfort and royal regard alongside difficult livelihood and family distress",
+      "title_hi": "उच्च ग्रह युक्त मंगल दशा में सामान्य सुख-सम्मान, कठिन आजीविका और संतान-दांपत्य पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.conjunct_exalted",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-CONJ-EXALT-O01",
+          "polarity": "MIXED",
+          "en": "Modest comfort in food and clothing and recognition from rulers, yet livelihood earned with difficulty and distress to spouse and children.",
+          "hi": "भोजन-वस्त्र में सामान्य सुख और राजकीय सम्मान, परंतु कष्ट से आजीविका तथा संतान व जीवनसाथी को पीड़ा।",
+          "domains": [
+            "finance",
+            "status",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-CONJ-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars conjunct malefic promotes harmful deeds and conflict with elders, sacred duties, and siblings",
+      "title_hi": "पाप ग्रह युक्त मंगल दशा में अशुभ कर्म, कुमार्ग वृत्ति तथा देव-द्विज व भाइयों को कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-CONJ-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Inclination toward harmful or unethical deeds and harming sacred duties, learned persons, and siblings through errant conduct.",
+          "hi": "अशुभ/पाप कर्मों की प्रवृत्ति तथा कुमार्ग के कारण देव-द्विजों व सहोदरों को अपकार/कष्ट।",
+          "domains": [
+            "family",
+            "spirituality",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-CONJ-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars conjunct benefic yields victory and slight comfort alongside emaciation, ruler disputes, and relocation",
+      "title_hi": "शुभ ग्रह युक्त मंगल दशा में सामान्य सुख व विजय, परंतु रोग, शासन विवाद और परदेशवास",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.conjunct_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-CONJ-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Modest comfort and victory in conflict, but also bodily emaciation/illness, disputes with authorities or scholars, and living abroad.",
+          "hi": "किंचित सुख व संघर्ष में विजय, किंतु शारीरिक दुर्बलता/रोग, शासन व विद्या विवाद तथा परदेशवास।",
+          "domains": [
+            "health",
+            "career",
+            "travel",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-ASP-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars aspected by benefic risks land/wealth loss unless strongly placed in transit",
+      "title_hi": "शुभदृष्ट मंगल दशा में भूमि-धन हानि, किंतु अनुकूल गोचर होने पर अत्यंत शुभ फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-ASP-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Loss of land and wealth indicated generally, yet becomes exceedingly auspicious when supported by favourable transit (gochara).",
+          "hi": "सामान्यतः भूमि व धन की हानि, परंतु गोचर अनुकूल होने पर अत्यंत शुभ परिणाम।",
+          "domains": [
+            "property",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unusually states loss under benefic aspect unless gochara is strong; text flags शुभेक्षितधरासूनोर्दाये as an unclear span."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-ASP-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars aspected by malefic brings severe distress, separation from family/friends, and exile due to authority wrath",
+      "title_hi": "पापदृष्ट मंगल दशा में गंभीर दुःख, परिवार-मित्र वियोग और शासन कोप से देशांतरवास",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-ASP-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Heavy suffering and hardship, separation from spouse and friends, and living in another region due to anger of authorities.",
+          "hi": "अत्यधिक दुःख-कष्ट, जीवनसाथी व मित्रों से वियोग तथा शासन के कोप से देशांतरवास।",
+          "domains": [
+            "family",
+            "travel",
+            "career",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source OCR reads भारस्य instead of भौमस्य (Mars)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in Kendra (1, 4, 7, 10) cautions of theft/poison peril, quarrels, and relocation",
+      "title_hi": "केंद्रस्थ मंगल दशा में चोर-विष पीड़ा, कलह/विरोध और देशांतर गमन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "MA.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "MA.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "MA.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "MA.house",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-KENDRA-O01",
+          "polarity": "CAUTION",
+          "en": "Distress from thieves or poison, quarrels and opposition, and relocation to another region.",
+          "hi": "चोर या विष से पीड़ा, कलह व विरोध तथा देशांतर गमन।",
+          "domains": [
+            "travel",
+            "legal",
+            "health",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Minor OCR spelling दुःखाति (likely दुःखार्ति / दुःखानि)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-H4",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 4th house causes loss of position, kin opposition, theft/fire peril, and distant relocation",
+      "title_hi": "चतुर्थस्थ मंगल दशा में स्थानच्युति, स्वजन विरोध, चोर-अग्नि पीड़ा और दुर्गम स्थान गमन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H4-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of position, opposition from kin, trouble from thieves or fire, fear from rulers, and relocation to a distant or difficult place.",
+          "hi": "स्थानच्युति, स्वजनों से विरोध, चोर व अग्नि पीड़ा, शासन से भय तथा दूरस्थ स्थान को जाना।",
+          "domains": [
+            "property",
+            "career",
+            "family",
+            "travel"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-H7",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 7th house warns of spouse affliction and rectal/urinary trouble",
+      "title_hi": "सप्तमस्थ मंगल दशा में जीवनसाथी को कष्ट और गुदा-मूत्र संबंधी रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H7-O01",
+          "polarity": "CAUTION",
+          "en": "Harm or distress affecting the spouse and rectal/urinary ailments; results alter if transit is favourable.",
+          "hi": "जीवनसाथी को हानि/कष्ट और गुदा-मूत्र संबंधी पीड़ा; गोचर भिन्न होने पर फल बदलता है।",
+          "domains": [
+            "marriage",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Second line notes अगोचरस्थस्य (afflicted transit) produces the same result, otherwise different."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 10th house cautions of career failure, infamy, and broad losses",
+      "title_hi": "दशमस्थ मंगल दशा में कार्य-वैफल्य, उद्योग भंग, अपकीर्ति और विविध हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H10-O01",
+          "polarity": "CAUTION",
+          "en": "Disruption in career and enterprise, disrepute, and loss of learning, children, spouse, wealth, or honour.",
+          "hi": "कर्म व उद्योग में विफलता, अपयश तथा विद्या, संतान, जीवनसाथी, धन और सम्मान की हानि।",
+          "domains": [
+            "career",
+            "status",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-COMBUST",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Combust Mars Mahadasha brings grief, spousal discord, fall from power, and adversarial relocation",
+      "title_hi": "अस्तंगत मंगल दशा में शोक, दांपत्य विरोध, पदच्युति और देशांतरवास",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.combust",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-COMBUST-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, conflict with spouse, fall from authority/position, and relocation away from adversaries.",
+          "hi": "शोक, जीवनसाथी से विरोध, अधिकार/पद से च्युति तथा विरोधियों के कारण देशांतर गमन।",
+          "domains": [
+            "marriage",
+            "career",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Minor OCR tokens दध्याति (likely दद्याति/ददाति) and विपक्षाद्देशातरं (विपक्षाद्देशांतरं)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-H2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 2nd house boosts wealth and royal favour yet cautions of mouth/face and eye disease",
+      "title_hi": "द्वितीयस्थ मंगल दशा में धन-कुल वृद्धि और शासन अनुग्रह, किंतु मुख-नेत्र रोग की चेतावनी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H2-O01",
+          "polarity": "MIXED",
+          "en": "Increase in wealth and family prosperity with favourable attention from rulers, alongside mouth/face and eye ailments.",
+          "hi": "धन व कुल की समृद्धि तथा शासन की अनुकूलता, परंतु मुख व नेत्र संबंधी रोग।",
+          "domains": [
+            "finance",
+            "status",
+            "health"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-H3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 3rd house defeats enemies and brings fortitude, family union, and royal honour",
+      "title_hi": "तृतीयस्थ मंगल दशा में शत्रु-विजय, धैर्य, पारिवारिक सुख और राजकीय सम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 3
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H3-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, defeat of enemies, fortitude, harmony with wealth/children/spouse/siblings, and honour from rulers.",
+          "hi": "सुख, शत्रुओं का नाश, धैर्य, धन-संतान-जीवनसाथी-भाइयों से संगम तथा शासकों से सम्मान।",
+          "domains": [
+            "status",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-H5-A",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 5th house warns of harm to children, mental confusion, and dullness",
+      "title_hi": "पंचमस्थ मंगल दशा में संतान कष्ट, बुद्धि भ्रम और जड़ता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H5-A-O01",
+          "polarity": "CAUTION",
+          "en": "Severe distress or loss involving children, confusion of intellect, and mental sluggishness.",
+          "hi": "संतान संबंधी गंभीर कष्ट/हानि, बुद्धिभ्रम और जड़ता।",
+          "domains": [
+            "children",
+            "health",
+            "education"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Composite verse v.25 also covers 3rd and 6th houses; compare with v.26 (SC-14-MA-H5-B) for a milder 5th-house reading."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-H6",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 6th house brings sorrow regarding land/siblings and severe illness",
+      "title_hi": "षष्ठस्थ मंगल दशा में भूमि-भाइयों से दुःख और गंभीर रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H6-O01",
+          "polarity": "CAUTION",
+          "en": "Distress connected to land and siblings and susceptibility to serious illness.",
+          "hi": "भूमि व भाइयों से दुःख तथा गंभीर रोग की संभावना।",
+          "domains": [
+            "health",
+            "property",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-H5-B",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 5th house (variant reading) mixes fame/discernment with eye strain, wealth loss, or quarrel",
+      "title_hi": "पंचमस्थ मंगल दशा (अन्य मत): कीर्ति-विवेक के साथ नेत्र रोग, धन हानि या कलह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H5-B-O01",
+          "polarity": "MIXED",
+          "en": "Fame and discernment alongside eye disease, financial loss, or quarrels.",
+          "hi": "कीर्ति व विवेक के साथ नेत्र रोग, आर्थिक हानि अथवा कलह।",
+          "domains": [
+            "status",
+            "health",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Term कीर्तिविवेकताम् is flagged unclear; verse differs in tone from the 5th-house clause in v.25."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 8th house warns of sorrow, boils/eruptions, loss of place, and foreign travel",
+      "title_hi": "अष्टमस्थ मंगल दशा में दुःख, महाभय, स्फोटक रोग, स्थान नाश और विदेश यात्रा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H8-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, great fear, skin eruptions/boils, food-related trouble, loss of position, and travel abroad.",
+          "hi": "दुःख, अत्यधिक भय, स्फोटक/चर्म रोग, अन्न विरोध, स्थान नाश और विदेश यात्रा।",
+          "domains": [
+            "health",
+            "career",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-H9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 9th house cautions of fall from position, distress to mentors, and spiritual obstacles",
+      "title_hi": "नवमस्थ मंगल दशा में पदच्युति, गुरुजनों को कष्ट और तप/धर्म में विघ्न",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 9
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H9-O01",
+          "polarity": "CAUTION",
+          "en": "Fall from position, hardship affecting gurus/elders, obstacles to spiritual practice, and great fear.",
+          "hi": "पदच्युति, गुरुजनों/बड़ों को कष्ट, साधना/तप में विघ्न और महाभय।",
+          "domains": [
+            "career",
+            "spirituality",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-H11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 11th house bestows authority wealth, royal honour, victory, eloquence, and fame",
+      "title_hi": "एकादशस्थ मंगल दशा में राज्य-धन, शासकीय सम्मान, विजय, वाणी का लाभ और यश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H11-O01",
+          "polarity": "SUPPORT",
+          "en": "Gains of authority and wealth, esteem from rulers, victory and valor in conflict, helpful speech, and fame.",
+          "hi": "अधिकार व धन लाभ, शासकों से सम्मान, संघर्ष में विजय-प्रताप, वाणी की प्रभावशीलता और यश।",
+          "domains": [
+            "finance",
+            "status",
+            "career"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 12th house warns of wealth loss, ruler fear, family hardship, and siblings abroad",
+      "title_hi": "द्वादशस्थ मंगल दशा में धन हानि, शासन भय, परिवार कष्ट और भाइयों का परदेशवास",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of wealth, fear of authorities, loss of position/children/spouse, and siblings living in another region.",
+          "hi": "धन हानि, शासन से भय, स्थान-संतान-जीवनसाथी कष्ट तथा भाइयों का अन्य देश में वास।",
+          "domains": [
+            "finance",
+            "family",
+            "travel"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Compound व्ययगतभौमदशायां is flagged unclear in OCR metadata though clearly reads 'Mars in 12th house'."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in exalted Navamsha (D9 = Capricorn) brings fulfillment, victory, comfort, and righteous fame",
+      "title_hi": "उच्च नवांशस्थ मंगल दशा में मनोभिलाष पूर्ति, विजय, सुख, प्रधानता और धर्म-कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "MA.d9_sign",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-EXALT-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Fulfilled desires, victory, comfort, high standing with rulers, and righteous renown.",
+          "hi": "मनोकामना पूर्ति, विजय, सुख, शासन में प्रधानता और धर्ममय यश।",
+          "domains": [
+            "status",
+            "career",
+            "spirituality"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Mars exalted Navamsha = Capricorn (sign 10)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-DEB-D9-CONJ-DEB",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:32",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in debilitated Navamsha (D9 = Cancer) conjunct debilitated planet causes failure, loss, and penalty",
+      "title_hi": "नीच नवांशस्थ व नीचयुत मंगल दशा में कर्म-वैफल्य, धन हानि और राजकीय दंड",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "MA.d9_sign",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.conjunct_debilitated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-DEB-D9-CONJ-DEB-O01",
+          "polarity": "CAUTION",
+          "en": "Failure in work, financial loss, penalty from authorities, and undisciplined/sensual conduct.",
+          "hi": "कार्य में विफलता, धन हानि, शासन से दंड और असंयमित/अशिष्ट आचरण।",
+          "domains": [
+            "career",
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Mars debilitated Navamsha = Cancer (sign 4)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-PHASE-BEG-MID",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:33",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Beginning of Mars dasha brings wealth/honour loss; middle brings fire, authority, and theft fear",
+      "title_hi": "मंगल दशा के आरंभ में धन-मान हानि तथा मध्य में अग्नि, शासन और चोर से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "dasha.md_phase",
+                "value": "BEGINNING"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.md_phase",
+                "value": "MIDDLE"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-PHASE-BEG-MID-O01",
+          "polarity": "CAUTION",
+          "en": "At the start of Mars Mahadasha, varied loss of wealth and honour; in the middle portion, fear from fire, rulers, and thieves.",
+          "hi": "मंगल दशा के आरंभ में विविध धन व सम्मान हानि तथा मध्य भाग में अग्नि, शासन व चोरों से भय।",
+          "domains": [
+            "finance",
+            "status",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-PHASE-END",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:34",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "End of Mars dasha warns of sibling separation and fire/abdominal/urinary distress unless transit helps",
+      "title_hi": "मंगल दशा के अंत में भ्रातृवियोग तथा संतान-जीवनसाथी को अग्नि/गुल्म/मूत्र कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_phase",
+            "value": "END"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-PHASE-END-O01",
+          "polarity": "CAUTION",
+          "en": "Separation from siblings and fire, abdominal, or urinary troubles affecting spouse/children; mitigated if transit is favourable.",
+          "hi": "भाइयों से वियोग तथा जीवनसाथी-संतान को अग्नि, गुल्म या मूत्र रोग; अनुकूल गोचर होने पर कष्ट नहीं होता।",
+          "domains": [
+            "family",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-STHANA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars with Sthana Bala confers wealth, marital joy, position, fame, valor, and enterprise success",
+      "title_hi": "स्थानबली मंगल दशा में धन, दांपत्य सुख, पद लाभ, यश, शौर्य और उद्योग सिद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.sthana_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-STHANA-BALA-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth, marital happiness, gain of position, comfort, fame, courage, and success in undertakings.",
+          "hi": "धन, दांपत्य सुख, पद/स्थान लाभ, सुख, यश, पराक्रम और कार्यों में सफलता।",
+          "domains": [
+            "finance",
+            "marriage",
+            "career",
+            "status"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-NO-STHANA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:36",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars lacking Sthana Bala causes fall from position and reliance on moneylending/usury",
+      "title_hi": "स्थानबलहीन मंगल दशा में पदच्युति और ब्याज/कुसीद वृत्ति से आजीविका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.sthana_bala",
+            "value": "WEAK"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-NO-STHANA-BALA-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of position and livelihood sustained through moneylending/interest-based trade.",
+          "hi": "अपने पद से च्युति तथा कुसीद (ब्याज/साहूकारी) वृत्ति से आजीविका।",
+          "domains": [
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source flags स्थानवीर्यविहीनस्तु as an unclear span, though it clearly contrasts with v.35 (स्थानबलान्वित)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-DIG-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:37",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars with Dig Bala grants wealth from ruler, battle prowess, land/assets, vehicles, and wide fame",
+      "title_hi": "दिग्बली मंगल दशा में शासन से धन, प्रताप, पशु-भूमि-स्वर्ण-वाहन लाभ और व्यापक यश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.dig_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-DIG-BALA-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth easily obtained from rulers, valor in conflict, gain of cattle/land/gold/clothes/vehicles, and far-reaching fame.",
+          "hi": "शासन से सहज धन लाभ, पराक्रम, पशु, भूमि, स्वर्ण, वस्त्र व वाहन लाभ तथा दूर-दूर तक कीर्ति।",
+          "domains": [
+            "finance",
+            "property",
+            "status"
+          ],
+          "events": [
+            "financial_gain",
+            "property_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-KALA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars with Kala Bala fulfills desires and brings fine silk, gems, agriculture, cattle, and comfort",
+      "title_hi": "कालबली मंगल दशा में मनोकामना पूर्ति, सुख, रेशमी वस्त्र, रत्न, कृषि व पशु लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.kala_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-KALA-BALA-O01",
+          "polarity": "SUPPORT",
+          "en": "Fulfillment of desires, deep comfort, gain of fine garments, gems/pearls, agriculture, cattle, and elephants.",
+          "hi": "वांछित प्राप्ति, अतिसुख, पट्टवस्त्र, मणि-मोती, चित्रवस्त्र, कृषि और पशुधन लाभ।",
+          "domains": [
+            "finance",
+            "property"
+          ],
+          "events": [
+            "financial_gain",
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-NAISARGIKA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars with Naisargika Bala brings ruler's grace, full fortune, family joy, and land/ornament comfort",
+      "title_hi": "नैसर्गिक बली मंगल दशा में शासन कृपा, सौभाग्य, संतान-मित्र सुख और भूमि-आभूषण लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.naisargika_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-NAISARGIKA-BALA-O01",
+          "polarity": "SUPPORT",
+          "en": "Grace of rulers, full fortune, harmony with children/friends/kin, and gain of cattle, land, ornaments, clothes, and bodily comfort.",
+          "hi": "शासकों का अनुग्रह, पूर्ण भाग्योदय, संतान-मित्र-बंधु सुख तथा पशु, भूमि, आभूषण, वस्त्र व देहसुख।",
+          "domains": [
+            "status",
+            "family",
+            "property",
+            "health"
+          ],
+          "events": [
+            "promotion",
+            "property_gain",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-WEAK-NAISARGIKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars lacking natural strength brings loss of place/wealth, pitta excess, and harm to father/siblings",
+      "title_hi": "नैसर्गिक बलहीन/पीड़ित मंगल दशा में पद-धन हानि, पित्त विकार और पिता-भाइयों को कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.naisargika_bala",
+            "value": "WEAK"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-WEAK-NAISARGIKA-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of position and wealth, excess pitta, poor food, nail disorders, hostility/harm toward father, and bodily pain to siblings.",
+          "hi": "स्थान व धन की हानि, पित्त की अधिकता, कुभोजन, नख विकार तथा पिता व भाइयों के लिए कष्ट/पीड़ा।",
+          "domains": [
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Negative condition is implicit by contrast with v.39 (निसर्गवीर्यान्वित).",
+        "पितृघ्नः is classical hyperbole indicating severe conflict with or loss of father."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-RETROGRADE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Retrograde Mars Mahadasha cautions of great fear, theft/fire/serpent peril, exile, and fall from position",
+      "title_hi": "वक्री मंगल दशा में महाभय, चोर-अग्नि-सर्प पीड़ा, वनवास/पलायन और पदच्युति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.retrograde",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-RETROGRADE-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear, trouble from thieves, fire, or serpents, exile/remote dwelling, and loss of position.",
+          "hi": "अत्यधिक भय, चोर, अग्नि व सर्प पीड़ा, वनवास/दूरवास तथा पदच्युति।",
+          "domains": [
+            "career",
+            "health",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-CRUEL-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in cruel Shashtyamsha (D60) brings severe torment, confinement, and total prosperity loss",
+      "title_hi": "क्रूर षष्ट्यंशस्थ मंगल दशा में घोर पीड़ा, कारावास/बंधन और समस्त वैभव क्षय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.shashtyamsha",
+            "value": "CRUEL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-CRUEL-D60-O01",
+          "polarity": "CAUTION",
+          "en": "Acute distress, confinement/imprisonment, and exhaustion of all prosperity.",
+          "hi": "अत्यधिक पीड़ा, कारागृह/बंधन की स्थिति और समस्त वैभव का क्षय।",
+          "domains": [
+            "legal",
+            "finance",
+            "career"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-BENEFIC-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in benefic Shashtyamsha (D60) grants great comfort, land, wealth, spouse joy, and vehicles",
+      "title_hi": "सौम्य षष्ट्यंशस्थ मंगल दशा में महासुख, भूमि-धन-दांपत्य समृद्धि, वाहन और उत्तम भोजन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.shashtyamsha",
+            "value": "BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-BENEFIC-D60-O01",
+          "polarity": "SUPPORT",
+          "en": "Great happiness, prosperity in land/wealth/spouse, vehicles, and fine food.",
+          "hi": "महासुख, भूमि, धन व जीवनसाथी की समृद्धि तथा वाहन और उत्तम भोजन लाभ।",
+          "domains": [
+            "property",
+            "finance",
+            "marriage"
+          ],
+          "events": [
+            "property_gain",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-PARAVATADI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:45",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in Paravatadi Varga brings auspiciousness, marriage, initiation, sacrifice, and benevolence",
+      "title_hi": "पारावतादि वर्गस्थ मंगल दशा में शुभता, विवाह, दीक्षा, यज्ञ और सर्व-परोपकार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.varga_status",
+            "value": "PARAVATADI"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-PARAVATADI-O01",
+          "polarity": "SUPPORT",
+          "en": "Auspicious outcomes, marriage, initiation, sacrificial rites, and benevolence toward all.",
+          "hi": "शुभ फल, विवाह, दीक्षा, यज्ञ और सभी के प्रति उपकार की प्रवृत्ति।",
+          "domains": [
+            "marriage",
+            "spirituality",
+            "family"
+          ],
+          "events": [
+            "marriage"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-CRUEL-D3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:46",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in cruel Drekkana (D3) warns of mental anguish, restraint/fetters, poison fear, and bondage",
+      "title_hi": "क्रूर द्रेष्काणस्थ मंगल दशा में मानसिक व्यथा, बंधन और विष भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.drekkana",
+            "value": "CRUEL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-CRUEL-D3-O01",
+          "polarity": "CAUTION",
+          "en": "Mental anguish, physical restraint or fetters, fear of poison, and bondage.",
+          "hi": "मानसिक व्यथा, निगड/पाश बंधन और विष से भय।",
+          "domains": [
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-MA-EXALT-D1-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars exalted in D1 but debilitated in D9 brings harm to brother and fear from ruler, fire, and poison",
+      "title_hi": "उच्च राशि परंतु नीच नवांशस्थ मंगल दशा में भ्रातृहानि तथा शासन-अग्नि-विष भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "MA.d9_sign",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-EXALT-D1-DEB-D9-O01",
+          "polarity": "CAUTION",
+          "en": "Harm or loss affecting a brother and fear from rulers, fire, and poison.",
+          "hi": "भाई को हानि/कष्ट तथा शासन, अग्नि और विष से भय।",
+          "domains": [
+            "family",
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Mars debilitated Navamsha = Cancer (sign 4)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-MA-DEB-D1-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:48",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars debilitated in D1 but exalted in D9 multiplies land, spouse, wealth, children, and friends",
+      "title_hi": "नीच राशि परंतु उच्च नवांशस्थ मंगल दशा में भूमि, दांपत्य, धन, संतान और मित्र वृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "MA.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "MA.d9_sign",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-MA-DEB-D1-EXALT-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Growth and prosperity in land, spouse, wealth, children, and friends.",
+          "hi": "भूमि, जीवनसाथी, धन, संतान और मित्रों में वृद्धि।",
+          "domains": [
+            "property",
+            "marriage",
+            "finance",
+            "children",
+            "family"
+          ],
+          "events": [
+            "property_gain",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Mars exalted Navamsha = Capricorn (sign 10)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-DEEP-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:49",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Deeply exalted Mercury Mahadasha brings wealth, fame, comfort, knowledge, leadership, and family celebrations",
+      "title_hi": "परमोच्च बुध दशा में धन, यश, सुख, ज्ञान, जननेतृत्व और परिवार-भूमि महोत्सव",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "DEEP_EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-DEEP-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth, fame, comfort, wisdom, public leadership, and celebratory gains involving spouse, children, land, and wealth.",
+          "hi": "धन, ख्याति, सुख, ज्ञान, जननायकत्व तथा जीवनसाथी, संतान, भूमि व धन का महोत्सव।",
+          "domains": [
+            "finance",
+            "status",
+            "education",
+            "family",
+            "property"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion",
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:50",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Mercury Mahadasha bestows prestige, wealth, vitality, grains, children, and festive assets",
+      "title_hi": "उच्चस्थ बुध दशा में प्रतिष्ठा, धनसुख, देहपुष्टि, संतान और वैभव वृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Prestige, financial comfort, bodily vigor, wealth, grains, children, livestock/vehicles, and festive celebrations.",
+          "hi": "महत्त्व/प्रतिष्ठा, आर्थिक सुख, शरीर पुष्टि, धन-धान्य, संतान तथा पशु/वाहन व उत्सव।",
+          "domains": [
+            "status",
+            "finance",
+            "health",
+            "children"
+          ],
+          "events": [
+            "financial_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Compound गोवाजिमत्तेभ (cattle, horses, rutting elephants) is flagged as an unclear span in OCR metadata."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-AROHINI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:51",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ascending (Arohini) Mercury Mahadasha grants festivities, fine food/ornaments, vehicles, trade, land, and charity",
+      "title_hi": "आरोहिणी बुध दशा में उत्सव, उत्तम भोजन-आभूषण-वाहन, वाणिज्य, भूमि लाभ व परोपकार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.dasha_direction",
+            "value": "AROHINI"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-AROHINI-O01",
+          "polarity": "SUPPORT",
+          "en": "Sacrificial celebrations, livestock/horses, fine food/ornaments/clothes/vehicles, commerce, land/wealth gains, and philanthropy.",
+          "hi": "यज्ञोत्सव, पशुधन, उत्तम अन्न-आभूषण-वस्त्र-वाहन लाभ, व्यापार, भूमि-धन व परोपकार।",
+          "domains": [
+            "finance",
+            "property",
+            "career",
+            "spirituality"
+          ],
+          "events": [
+            "financial_gain",
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Arohini = moving from debilitation sign toward exaltation sign."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-AVAROHINI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:52",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Descending (Avarohini) Mercury Mahadasha warns of hardship, impaired discernment, illicit ties, and peril",
+      "title_hi": "अवरोहिणी बुध दशा में महाकष्ट, ज्ञानहीनता, परदार प्रसंग और शासन-अग्नि-चोर भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.dasha_direction",
+            "value": "AVAROHINI"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-AVAROHINI-O01",
+          "polarity": "CAUTION",
+          "en": "Severe hardship and sorrow, loss of discernment, improper relationships, and fear from rulers, fire, or thieves.",
+          "hi": "अत्यधिक कष्ट व दुःख, विवेकहीनता, अनुचित संबंध तथा शासन, अग्नि व चोरों से भय।",
+          "domains": [
+            "health",
+            "marriage",
+            "legal",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Avarohini = moving from exaltation sign toward debilitation sign."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-DEBIL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:53",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Mercury Mahadasha brings lack of knowledge, kin separation, fall from office, and exile",
+      "title_hi": "नीचस्थ बुध दशा में ज्ञानहीनता, स्वजन वियोग, पदच्युति, बंधु विरोध और विदेश/वनवास",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "DEBILITATED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-DEBIL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of knowledge, separation from kin, fall from position, opposition from relatives, foreign travel, and exile-like hardship.",
+          "hi": "ज्ञान से हीनता, स्वजनों से वियोग, पदच्युति, बंधु विरोध, विदेश यात्रा और वनवास जैसा दुःख।",
+          "domains": [
+            "education",
+            "family",
+            "career",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-MOOLTRIKONA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:54",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moolatrikona Mercury Mahadasha confers authority, great comfort, fame, scholarship, and dharmic purity",
+      "title_hi": "मूलत्रिकोणस्थ बुध दशा में राज्य/अधिकार, सुख, कीर्ति, विद्याविलास और धर्मश्रवण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "MOOLTRIKONA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-MOOLTRIKONA-O01",
+          "polarity": "SUPPORT",
+          "en": "High authority, great comfort, renown, scholarly enjoyment, scriptural inclination, and spiritual purification.",
+          "hi": "अधिकार/राज्य, महासुख, कीर्ति, विद्याविलास तथा वेद-पुराण व धर्म श्रवण।",
+          "domains": [
+            "status",
+            "education",
+            "spirituality"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-OWN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:55",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Own-sign Mercury Mahadasha grants wealth, grains, trade, cattle, land, family joy, and luxuries",
+      "title_hi": "स्वक्षेत्रस्थ बुध दशा में धन-धान्य, व्यापार, पशु-भूमि, संतान-दांपत्य सुख व वस्त्र-आभूषण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "OWN"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-OWN-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth and grains, commerce, cattle, land, children, spouse, and enjoyment of fine food, drink, clothes, and ornaments.",
+          "hi": "धन-धान्य समृद्धि, वाणिज्य, पशु, भूमि, संतान, जीवनसाथी तथा उत्तम अन्न-वस्त्र-आभूषण।",
+          "domains": [
+            "finance",
+            "property",
+            "career",
+            "family"
+          ],
+          "events": [
+            "financial_gain",
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-ENEMY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:56",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in enemy sign brings enemy fear, ruler wrath, loss of learning, low service, and family/wealth loss",
+      "title_hi": "शत्रुराशिस्थ बुध दशा में शत्रु भय, शासन कोप, विद्याहीनता, नीच सेवा और परिवार-धन हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "ENEMY"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-ENEMY-O01",
+          "polarity": "CAUTION",
+          "en": "Fear of enemies, ruler's wrath, loss of learning, servitude to lowly people, poor food, and loss of spouse/children/wealth.",
+          "hi": "शत्रुओं से भय, शासन का कोप, विद्या से हीनता, हीन सेवा, कुभोजन तथा जीवनसाथी-संतान-धन हानि।",
+          "domains": [
+            "career",
+            "education",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-GREAT-ENEMY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:57",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in great-enemy sign causes calamity, enterprise failure, kin opposition, and obstructed rites",
+      "title_hi": "अतिशत्रुराशिस्थ बुध दशा में विपत्ति, उद्योग भंग, स्वजन विरोध और शुभ कार्यों में विघ्न",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "GREAT_ENEMY"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-GREAT-ENEMY-O01",
+          "polarity": "CAUTION",
+          "en": "Calamity and sorrow, breakdown of enterprise, opposition from kin, and obstacles to sacrifices and auspicious deeds.",
+          "hi": "विपत्ति व दुःख, उद्योग/कार्य भंग, स्वजनों से विरोध तथा यज्ञ व शुभ कर्मों में विघ्न।",
+          "domains": [
+            "career",
+            "family",
+            "spirituality"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-FRIEND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:58",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in friend's sign brings wealth, comfort, two titles, and authored prose/poetry",
+      "title_hi": "मित्रराशिस्थ बुध दशा में धनागमन, सुख, दो नाम/उपाधि और स्वयं के नाम से साहित्य रचना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "FRIEND"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-FRIEND-O01",
+          "polarity": "SUPPORT",
+          "en": "Income and comfort, attainment of two names/titles, and authoring prose and poetry under one's own name.",
+          "hi": "धनागमन, सुख, दो नाम/पदवी की प्राप्ति और अपने नाम से गद्य-पद्य रचना।",
+          "domains": [
+            "finance",
+            "status",
+            "education"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-GREAT-FRIEND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:59",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in great-friend sign brings prestige, royal friendship, wealth, children, spouse, and kin honour",
+      "title_hi": "अतिमित्रराशिस्थ बुध दशा में प्रतिष्ठा, शासन मित्रता, धन-संतान-दांपत्य सुख व सम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "GREAT_FRIEND"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-GREAT-FRIEND-O01",
+          "polarity": "SUPPORT",
+          "en": "High stature, friendship with rulers, comfort, wealth, children, spouse, and honour from relatives.",
+          "hi": "महत्त्व/प्रतिष्ठा, शासकों से मित्रता, सुख, धन, संतान, जीवनसाथी और बंधु सम्मान।",
+          "domains": [
+            "status",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-NEUTRAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:60",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in neutral sign gives comfort, grain, and clothes yet warns of fall from status, obstacles, and boils",
+      "title_hi": "समराशिस्थ बुध दशा में सुख व अन्न-वस्त्र लाभ, किंतु पदच्युति, विघ्न, विवेकहीनता व पिडका रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "NEUTRAL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-NEUTRAL-O01",
+          "polarity": "MIXED",
+          "en": "Comfort with grains and garments, yet also fall from authority, obstacles, lack of discernment, and skin eruptions/boils.",
+          "hi": "सुख, धान्य व वस्त्र लाभ, परंतु अधिकार से च्युति, विघ्न, ज्ञानहीनता और पिडका (फोड़े-फुंसी) रोग।",
+          "domains": [
+            "finance",
+            "career",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Term धान्ययुतांबरणि is flagged unclear (clearly धान्ययुतांबराणि = garments along with grains)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-CONJ-DEBIL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:61",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury conjunct debilitated planet brings extreme hardship, loss of position/kin, work ruin, and mental pain",
+      "title_hi": "नीच ग्रह युक्त बुध दशा में अतिकष्ट, पदभ्रम, बंधु-कर्म नाश और मानसिक पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.conjunct_debilitated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-CONJ-DEBIL-O01",
+          "polarity": "CAUTION",
+          "en": "Extreme distress, loss of position, loss of kin, ruin of work, and mental suffering.",
+          "hi": "अत्यधिक कष्ट, पदच्युति, बंधु नाश, कार्य हानि और मानसिक पीड़ा।",
+          "domains": [
+            "career",
+            "family",
+            "health"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-CONJ-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:62",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury conjunct exalted planet yields great comfort, rising fortune, learning, trade, and farming",
+      "title_hi": "उच्च ग्रह युक्त बुध दशा में महासुख, भाग्योदय, सुविद्या, वाणिज्य और कृषि-पशु कार्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.conjunct_exalted",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-CONJ-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, rising fortune, fine learning, commerce, cattle, and agricultural activity.",
+          "hi": "महासुख, भाग्योदय, उत्तम विद्या, वाणिज्य तथा पशु व कृषि कार्य।",
+          "domains": [
+            "finance",
+            "education",
+            "career",
+            "property"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-CONJ-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:63",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury conjunct malefic causes loss of land, wealth, spouse, children, farming, and cattle",
+      "title_hi": "पाप ग्रह युक्त बुध दशा में अशुभ फल तथा भूमि, धन, परिवार, कृषि व पशु नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-CONJ-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Adverse/sinful outcomes and loss affecting land, wealth, spouse, children, farming, and cattle.",
+          "hi": "पाप/अशुभ परिणाम तथा भूमि, धन, जीवनसाथी, संतान, कृषि व पशुधन का नाश।",
+          "domains": [
+            "property",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-CONJ-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:64",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury conjunct benefic bestows great comfort, Raja Yoga effects, fame, and family/royal joy",
+      "title_hi": "शुभ ग्रह युक्त बुध दशा में महासुख, राजयोग, कीर्ति तथा परिवार-शासन से सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.conjunct_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-CONJ-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, Raja Yoga elevation, fame, and happiness from spouse, children, and rulers.",
+          "hi": "महासुख, राजयोग फल, कीर्ति तथा जीवनसाथी, संतान व शासन से सुख।",
+          "domains": [
+            "status",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-ASP-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:65",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury aspected by benefic brings great fame, scholarly royal honour, radiance, and valor",
+      "title_hi": "शुभदृष्ट बुध दशा में महान कीर्ति, विद्या से राजकीय सम्मान, कांति और प्रताप",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-ASP-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Great fame, royal honour born of learning/scholarship, radiance, and prestige.",
+          "hi": "महान कीर्ति, विद्या के कारण राजकीय सम्मान, तेज, प्रताप और यश।",
+          "domains": [
+            "status",
+            "education"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-ASP-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:66",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury aspected by malefic brings grain loss, kin separation, foreign travel, fall from office, and servitude",
+      "title_hi": "पापदृष्ट बुध दशा में धान्य क्षय, बंधु वियोग, विदेश यात्रा, पदच्युति व कलह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-ASP-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of crops/grains, separation from relatives, foreign travel, fall from position, servitude, and quarrels.",
+          "hi": "अन्न/धान्य क्षय, बंधुओं से वियोग, विदेश यात्रा, पदच्युति, पराधीनता और कलह।",
+          "domains": [
+            "finance",
+            "family",
+            "travel",
+            "career"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:67",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in Kendra (1, 4, 7, 10) brings royal friendship, wealth, family joy, sacrifices, honour, and comforts",
+      "title_hi": "केंद्रस्थ बुध दशा में शासन मित्रता, धन-धान्य-परिवार सुख, यज्ञ, सम्मान और ऐश्वर्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 4
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Friendship with rulers, wealth, grains, spouse, children, sacrifices, royal honour, fame, and fine food/bed/clothes/ornaments.",
+          "hi": "शासकों से मित्रता, धन-धान्य, जीवनसाथी व संतान सुख, यज्ञ, राजकीय सम्मान, यश और उत्तम भोग।",
+          "domains": [
+            "status",
+            "finance",
+            "family",
+            "spirituality"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:68",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in Lagna (1st) brings royal honour, agriculture, vehicles, celebratory fortune, and wide renown",
+      "title_hi": "लग्नस्थ बुध दशा में राजकीय सम्मान, कृषि-वाहन-भाग्य लाभ और विश्वव्यापी प्रसिद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H1-O01",
+          "polarity": "SUPPORT",
+          "en": "Royal honour, gains from agriculture and vehicles, celebratory procession, pilgrimage, or worldwide renown.",
+          "hi": "राजकीय सम्मान, कृषि व वाहन से भाग्योदय, उत्सवपूर्ण यात्रा, तीर्थस्नान अथवा जगत में प्रसिद्धि।",
+          "domains": [
+            "status",
+            "property",
+            "travel",
+            "spirituality"
+          ],
+          "events": [
+            "promotion",
+            "property_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-H2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:69",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 2nd house grants learning, great fame, king-like fortune, and official pre-eminence",
+      "title_hi": "द्वितीयस्थ बुध दशा में विद्या प्राप्ति, महान कीर्ति, राजतुल्य भाग्य और उच्च प्रधानता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H2-O01",
+          "polarity": "SUPPORT",
+          "en": "Attainment of learning, great fame, fortune equal to a ruler, and pre-eminence in royal/official circles.",
+          "hi": "विद्या प्राप्ति, महान कीर्ति, राजतुल्य भाग्य और राजदरबार/शासन में प्रधानता।",
+          "domains": [
+            "education",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Term महत्प्रकीर्तिं is flagged unclear (clearly 'great fame')."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-H3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:70",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 3rd house mixes dullness and abdominal/food trouble with honour from rulers",
+      "title_hi": "तृतीयस्थ बुध दशा में जड़ता और गुल्म/उदर रोग, किंतु शासकों से सम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 3
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H3-O01",
+          "polarity": "MIXED",
+          "en": "Mental dullness, abdominal/spleen illness (gulma), and food-related distress alongside honour from rulers.",
+          "hi": "जड़ता, गुल्म (उदर) रोग व अन्न-कष्ट, परंतु शासकों से सम्मान।",
+          "domains": [
+            "health",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Token उद्गानमा is flagged unclear/corrupted in the OCR text."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-H4",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:71",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 4th house cautions of home/grain loss, declining comfort, enterprise failure, and fall from office",
+      "title_hi": "चतुर्थस्थ बुध दशा में गृह-धान्य नाश, सुख हानि, उद्योग भंग, पदच्युति और गंभीर भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H4-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of home and grains, decline of comfort, failure of enterprise, fall from position, and severe danger.",
+          "hi": "गृह व धान्य नाश, सुख हानि, उद्योग भंग, पदच्युति और गंभीर संकट।",
+          "domains": [
+            "property",
+            "career",
+            "finance",
+            "health"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Contrasts sharply with the general favourable Kendra rule in v.19 (SC-14-ME-KENDRA).",
+        "OCR token हिंबुके is flagged unclear (for हिबुके = in the 4th house)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-H5",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:72",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 5th house warns of harsh intellect and hardship yet grants wealth through service",
+      "title_hi": "पंचमस्थ बुध दशा में क्रूर बुद्धि व कष्ट, परंतु सेवा से कठिनार्जित धन और समृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H5-O01",
+          "polarity": "MIXED",
+          "en": "Harsh intellect, considerable hardship, and humble livelihood, yet hard-earned wealth and prosperity attained through service.",
+          "hi": "क्रूर बुद्धि, अत्यधिक कष्ट व हीन वृत्ति, परंतु सेवा के माध्यम से कष्टसाध्य धन व संपदा।",
+          "domains": [
+            "career",
+            "finance",
+            "education"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR token रासेवया is likely राजसेवया (through royal/official service)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-DUSTHANA-6-8-12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:73",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 6th, 8th, or 12th house warns of skin/bilious diseases, emaciation, and ruler/fire/theft peril",
+      "title_hi": "षष्ठ, अष्टम या द्वादशस्थ बुध दशा में त्वचा-पित्त-पांडु रोग, दुर्बलता और शासन-अग्नि-चोर भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 6
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 8
+              },
+              {
+                "op": "HOUSE",
+                "fact": "ME.house",
+                "value": 12
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-DUSTHANA-6-8-12-O01",
+          "polarity": "CAUTION",
+          "en": "Skin disorders, eczema, bilious anemia/jaundice, bodily emaciation, and severe peril from rulers, fire, or thieves.",
+          "hi": "त्वचा दोष, विचर्चिका (दाद/खुजली), पैत्तिक पांडु रोग, कृशता तथा शासन, अग्नि व चोरों से गंभीर भय।",
+          "domains": [
+            "health",
+            "legal",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:74",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 12th house warns of bodily impairment, family hostility, ruler wrath, and sudden fear of death",
+      "title_hi": "द्वादशस्थ बुध दशा में अंग वैकल्य, परिवार विद्वेष, शासन कोप और आकस्मिक मृत्युभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Bodily defect/impairment, hostility with spouse and kin, ruler's anger, and sudden fear of death.",
+          "hi": "शारीरिक वैकल्य, जीवनसाथी व बंधुओं से विद्वेष, शासन का कोप और आकस्मिक मृत्युभय।",
+          "domains": [
+            "health",
+            "marriage",
+            "family",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Word प्रसादं (grace/favour) appears anomalously alongside otherwise severe afflictions in this verse."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-H7",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:75",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 7th house grants family, wealth, scholarly joy, fine clothes, two titles, and royal friendship",
+      "title_hi": "सप्तमस्थ बुध दशा में संतान-दांपत्य-धन सुख, विद्याविनोद, वस्त्र, उपाधि और शासन मित्रता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H7-O01",
+          "polarity": "SUPPORT",
+          "en": "Joy of children, spouse, and wealth, scholarly enjoyment, fine garments, two names/titles, and friendship with rulers.",
+          "hi": "संतान, जीवनसाथी व धन लाभ, विद्या विनोद, उत्तम वस्त्र, दो नाम/पदवी और शासकों से मित्रता।",
+          "domains": [
+            "marriage",
+            "children",
+            "finance",
+            "education",
+            "status"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-H9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:76",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 9th house brings rising fortune, family/wealth gain, pilgrimage, and spiritual practices",
+      "title_hi": "नवमस्थ बुध दशा में भाग्योदय, दांपत्य-संतान-धन लाभ, तीर्थस्नान और जप-होम-दान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 9
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H9-O01",
+          "polarity": "SUPPORT",
+          "en": "Rising fortune, gain of spouse, children, and wealth, pilgrimage, mantra recitation, offerings, charity, and sacrifices.",
+          "hi": "भाग्योदय, जीवनसाथी, संतान व धन लाभ, तीर्थस्नान, जप-होम-दान और यज्ञ आदि शुभ कर्म।",
+          "domains": [
+            "spirituality",
+            "family",
+            "finance",
+            "travel"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:77",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 10th house confers ruler-like stature, comfort, authorship, two titles, and family/wealth gain",
+      "title_hi": "दशमस्थ बुध दशा में राजतुल्य पद, सुख, साहित्य रचना, दो उपाधियाँ और परिवार-धन लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H10-O01",
+          "polarity": "SUPPORT",
+          "en": "Stature equal to a ruler, comfort, prose/poetry authored under one's own name, two titles, and gain of spouse, children, and wealth.",
+          "hi": "राजतुल्य प्रतिष्ठा, सुख, अपने नाम से गद्य-पद्य रचना, दो नाम/पदवी तथा जीवनसाथी, संतान व धन लाभ।",
+          "domains": [
+            "career",
+            "status",
+            "education",
+            "family",
+            "finance"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-H11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:79",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 11th house (Upantya) brings varied wealth via charity, royal honour, farming, or trade",
+      "title_hi": "एकादशस्थ (उपांत्य) बुध दशा में दान, शासन सम्मान, कृषि या वाणिज्य से अनेक धन लाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-H11-O01",
+          "polarity": "SUPPORT",
+          "en": "Manifold wealth acquired through charity/gifts, honour from rulers, agriculture, or thoughtful commerce.",
+          "hi": "दान, राजकीय सम्मान, कृषि अथवा वाणिज्य कौशल से अनेक प्रकार का धन लाभ।",
+          "domains": [
+            "finance",
+            "career",
+            "status"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:80",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in exalted Navamsha (D9 = Virgo) brings children, ornaments, delight, courage, and sacred bathing",
+      "title_hi": "उच्च नवांशस्थ बुध दशा में संतान-आभूषण लाभ, आनंद, उत्साह, धैर्य और पवित्र स्नान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "ME.d9_sign",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-EXALT-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of children and ornaments, mental delight, charm, enthusiasm, fortitude, and auspicious/sacred bathing.",
+          "hi": "संतान व आभूषण लाभ, मनोविलास, उत्साह, धैर्य और पवित्र स्नान।",
+          "domains": [
+            "children",
+            "finance",
+            "spirituality"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Mercury exalted Navamsha = Virgo (sign 6)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:81",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in debilitated Navamsha (D9 = Pisces) leads to lowly livelihood, servitude, and neglect",
+      "title_hi": "नीच नवांशस्थ बुध दशा में नीच वृत्ति, दासत्व और अपमान/उपेक्षा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "ME.d9_sign",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-DEB-D9-O01",
+          "polarity": "CAUTION",
+          "en": "Livelihood through lowly means, servitude, and avoidance/humiliation.",
+          "hi": "नीच वृत्ति से आजीविका, पराधीनता और परिहार/उपेक्षा।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Mercury debilitated Navamsha = Pisces (sign 12)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-PHASE-START",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:82",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Beginning of Mercury dasha brings wealth and grain prosperity",
+      "title_hi": "बुध दशा के आरंभ में धन-धान्य की समृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_phase",
+            "value": "BEGINNING"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-PHASE-START-O01",
+          "polarity": "SUPPORT",
+          "en": "Prosperity in wealth and grains during the beginning phase of Mercury Mahadasha.",
+          "hi": "बुध दशा के आरंभ भाग में धन-धान्य की समृद्धि।",
+          "domains": [
+            "finance"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-PHASE-MID",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:82",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Middle of Mercury dasha confers honour from rulers",
+      "title_hi": "बुध दशा के मध्य भाग में राजकीय सम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_phase",
+            "value": "MIDDLE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-PHASE-MID-O01",
+          "polarity": "SUPPORT",
+          "en": "Honour and recognition from rulers during the middle phase of Mercury Mahadasha.",
+          "hi": "बुध दशा के मध्य भाग में शासकों से सम्मान।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-PHASE-END",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:82",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "End of Mercury dasha warns of opposition from kin",
+      "title_hi": "बुध दशा के अंत में स्वजनों से विरोध",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_phase",
+            "value": "END"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-PHASE-END-O01",
+          "polarity": "CAUTION",
+          "en": "Opposition or conflict with relatives during the final phase of Mercury Mahadasha.",
+          "hi": "बुध दशा के अंत भाग में स्वजनों से विरोध।",
+          "domains": [
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR spelling स्वजंनविरोधं (स्वजनविरोधं) is flagged unclear."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-COMBUST",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:83",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Combust Mercury Mahadasha brings calamities, mental sorrow, kin opposition, reproach, and eye/ear disease",
+      "title_hi": "अस्तंगत बुध दशा में विविध विपत्ति, मानसिक दुःख, कुल-विरोध, निंदा और नेत्र-कर्ण रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.combust",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-COMBUST-O01",
+          "polarity": "CAUTION",
+          "en": "Varied calamities, mental sorrow, opposition from family/kin, reproach or fear, and eye and ear ailments.",
+          "hi": "विविध विपत्तियाँ, मानसिक दुःख, कुलजनों से विरोध, निंदा/भय तथा नेत्र व कान के रोग।",
+          "domains": [
+            "health",
+            "family",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-STHANA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:84",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury with Sthana Bala confers fame, authority, fortitude, enthusiasm, and auspicious rites",
+      "title_hi": "स्थानबली बुध दशा में कीर्ति, राज्य/अधिकार, धैर्य, उत्साह और यज्ञ दीक्षा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.sthana_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-STHANA-BALA-O01",
+          "polarity": "SUPPORT",
+          "en": "Fame, authority/kingdom, mental fortitude, enthusiasm, and auspicious sacrificial initiation.",
+          "hi": "कीर्ति, अधिकार/राज्य, मानसिक धैर्य, उत्साह और यज्ञ-दीक्षा आदि शुभ फल।",
+          "domains": [
+            "status",
+            "career",
+            "spirituality"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-NO-STHANA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:85",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury lacking Sthana Bala warns of fear for position/spouse/children, exile, sorrow, and humiliation",
+      "title_hi": "स्थानबलहीन बुध दशा में पद-दांपत्य-संतान भय, विदेशवास, दुःख और अपमान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.sthana_bala",
+            "value": "WEAK"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-NO-STHANA-BALA-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear regarding position, spouse, and children, living abroad, sorrow, and repeated humiliation.",
+          "hi": "स्थान, जीवनसाथी व संतान संबंधी महाभय, विदेशवास, दुःख और अनेक प्रकार के अपमान।",
+          "domains": [
+            "career",
+            "family",
+            "travel",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-DIG-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:86",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury with Dig Bala brings wealth from all directions, wisdom, noble friendship, and refinements",
+      "title_hi": "दिग्बली बुध दशा में चारों दिशाओं से धन लाभ, बुद्धिमत्ता, राजमित्रता और सुख-साधन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.dig_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-DIG-BALA-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth from all quarters, wisdom, friendship with rulers/nobles, and enjoyment of fine scents and garlands.",
+          "hi": "सभी दिशाओं से धन लाभ, बुद्धिमत्ता, सामंत/राजाओं से मित्रता और गंध-माल्य आदि सुख।",
+          "domains": [
+            "finance",
+            "status",
+            "education"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-KALA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:87",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury with Kala Bala brings incomparable comfort, loss of enemies, family/royal honour, and purity",
+      "title_hi": "कालबली बुध दशा में अतुलनीय देहसुख, शत्रु हानि, परिवार-शासन सम्मान और पवित्रता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.kala_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-KALA-BALA-O01",
+          "polarity": "SUPPORT",
+          "en": "Incomparable bodily comfort, decline of enemies, honour from spouse/children/rulers, and purity akin to Ganga bathing.",
+          "hi": "अतुलनीय शारीरिक सुख, शत्रुओं का नाश, जीवनसाथी-संतान-शासन से सम्मान और पवित्रता।",
+          "domains": [
+            "health",
+            "status",
+            "family",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Compound गांगतोयपरिपूततनुः (body purified as by Ganga water) is flagged unclear in OCR metadata."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-NAISARGIKA-BALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:88",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury with Naisargika Bala fosters auspicious deeds yet mixes scholarly disputes, kin friction, and maternal distress",
+      "title_hi": "नैसर्गिक बली बुध दशा में शुभ कर्म, किंतु विद्या विवाद, स्वजन विरोध और मातृकष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.naisargika_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-NAISARGIKA-BALA-O01",
+          "polarity": "MIXED",
+          "en": "Natural inclination toward auspicious deeds, alongside scholarly disputes, kin opposition, and separation or distress involving the mother.",
+          "hi": "स्वाभाविक शुभ कर्म, परंतु विद्या विवाद, स्वजनों से विरोध और माता से वियोग या कष्ट।",
+          "domains": [
+            "spirituality",
+            "education",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-RETROGRADE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:89",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Retrograde Mercury Mahadasha brings fortune, spouse, children, wealth, Puranic charity, and pilgrimage",
+      "title_hi": "वक्री बुध दशा में भाग्य, दांपत्य-संतान-धन लाभ, दान और समुद्र-तीर्थ स्नान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.retrograde",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-RETROGRADE-O01",
+          "polarity": "SUPPORT",
+          "en": "Fortune, spouse, children, wealth, charitable acts inspired by sacred lore, and pilgrimage bathing.",
+          "hi": "भाग्योदय, जीवनसाथी, संतान व धन लाभ, पुराण-दानादि और समुद्र स्नान/तीर्थयात्रा।",
+          "domains": [
+            "finance",
+            "family",
+            "spirituality",
+            "travel"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-DIG-BALA-B",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:90",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury with Dig Bala (variant) fosters gentleness toward all beings, conjugal joy, and royal fortune",
+      "title_hi": "दिग्बली बुध दशा (अन्य फल): सर्वभूत सौम्यता, दांपत्य सुख और राजभाग्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.dig_bala",
+            "value": "STRONG"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-DIG-BALA-B-O01",
+          "polarity": "SUPPORT",
+          "en": "Gentleness toward all beings, conjugal delight, and fortune connected with authority/rulers.",
+          "hi": "सभी प्राणियों के प्रति सौम्यता, दांपत्य आनंद और राजभाग्य की प्राप्ति।",
+          "domains": [
+            "marriage",
+            "status"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-CRUEL-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:91",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in cruel Shashtyamsha (D60) without benefic aspect/conjunction brings fear of thieves, fire, and rulers",
+      "title_hi": "शुभदृष्टि-योग रहित क्रूर षष्ट्यंशस्थ बुध दशा में चोर, अग्नि और शासन से महाभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.shashtyamsha",
+            "value": "CRUEL"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.conjunct_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-CRUEL-D60-O01",
+          "polarity": "CAUTION",
+          "en": "Great fear from thieves, fire, and rulers when Mercury occupies a cruel Shashtyamsha devoid of benefic aspect or conjunction.",
+          "hi": "शुभ दृष्टि या युति के बिना क्रूर षष्ट्यंशस्थ बुध होने पर चोर, अग्नि और शासन से महाभय।",
+          "domains": [
+            "legal",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-MRIDU-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:92",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in Mridu/soft Shashtyamsha (D60) brings authority, comfort, gentleness, farming, children, and wealth",
+      "title_hi": "मृदु षष्ट्यंशस्थ बुध दशा में राज्य लाभ, महासुख, सौम्यता, कृषि, संतान और धन समृद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.shashtyamsha",
+            "value": "MRIDU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-MRIDU-D60-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of authority/kingdom, great comfort, gentleness toward all beings, and prosperity in agriculture, children, and wealth.",
+          "hi": "राज्य लाभ, महासुख, सबके प्रति मृदुता तथा कृषि, संतान और धन की समृद्धि।",
+          "domains": [
+            "status",
+            "finance",
+            "children",
+            "property"
+          ],
+          "events": [
+            "promotion",
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-VAISHESHIKAMSHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:93",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in Vaisheshikamsha grants special royal honour, fragrant garments/garlands, and mastery of scholarly counsel",
+      "title_hi": "वैशेषिकांशस्थ बुध दशा में विशेष राजकीय सम्मान, सुगंधित वस्त्र-माल्य और विद्यागोष्ठी निपुणता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.varga_status",
+            "value": "VAISHESHIKAMSHA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-VAISHESHIKAMSHA-O01",
+          "polarity": "SUPPORT",
+          "en": "Special reverence from rulers, fragrant garments and garlands, and eminence in confidential scholarly assemblies.",
+          "hi": "विशेष राजकीय सम्मान, सुगंधित वस्त्र व मालाएँ तथा विद्यागोष्ठी के रहस्यों में प्रवीणता।",
+          "domains": [
+            "status",
+            "education"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Compound विशेषाद्राज्यपूज्यताम् is flagged unclear in OCR metadata though clearly means 'special royal honour'."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-CRUEL-D3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:94",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in cruel Drekkana (D3) warns of fear from thieves, fire, and rulers, and loss of position",
+      "title_hi": "क्रूर द्रेष्काणस्थ बुध दशा में चोर-अग्नि-शासन भय और स्थान नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.drekkana",
+            "value": "CRUEL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-CRUEL-D3-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from thieves, fire, and rulers, loss of position, and great anxiety.",
+          "hi": "चोर, अग्नि व शासन से भय, स्थान नाश और महाभय।",
+          "domains": [
+            "career",
+            "legal",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-14-ME-EXALT-D1-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:95",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury exalted in D1 but debilitated in D9 swiftly destroys authority, comfort, and fame",
+      "title_hi": "उच्च राशि परंतु नीच नवांशस्थ बुध दशा में राज्य, सुख और कीर्ति का शीघ्र नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "ME.d9_sign",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-EXALT-D1-DEB-D9-O01",
+          "polarity": "CAUTION",
+          "en": "Rapid loss of authority/kingdom, comfort, and fame when exalted in Rashi yet debilitated in Navamsha.",
+          "hi": "राशि में उच्च होते हुए भी नीच नवांशस्थ होने पर राज्य, सुख और कीर्ति का शीघ्र नाश।",
+          "domains": [
+            "status",
+            "career",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Mercury debilitated Navamsha = Pisces (sign 12)."
+      ]
+    },
+    {
+      "rule_id": "SC-14-ME-DEB-D1-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch14_scan_verified.jsonl:96",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury debilitated in D1 but exalted in D9 gives inauspicious results initially and auspicious results at the end",
+      "title_hi": "नीच राशि परंतु उच्च नवांशस्थ बुध दशा में आरंभ में अशुभ और अंत में शुभ फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "ME"
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "VARGA_SIGN",
+            "fact": "ME.d9_sign",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-14-ME-DEB-D1-EXALT-D9-O01",
+          "polarity": "MIXED",
+          "en": "Inauspicious results in the beginning followed by auspicious results at the end of the dasha.",
+          "hi": "दशा के आरंभ में अशुभ फल और अंत में शुभ फल प्रदान करता है।",
+          "domains": [
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Mercury exalted Navamsha = Virgo (sign 6)."
+      ]
+    }
+  ]
+}

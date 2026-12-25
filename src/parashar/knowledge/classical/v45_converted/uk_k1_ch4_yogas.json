@@ -1,0 +1,1599 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-UK-K1CH4-B01",
+  "book_code": "UTTARA_KALAMRITA",
+  "chapter": "Kanda I, Chapter 4",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "UK-K1C4-01-RAJAYOGA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:1",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Well-dignified Kendra and Trikona lords in mutual relation form supreme Raja Yoga",
+      "title_hi": "बलवान केन्द्र व त्रिकोणेश का परस्पर सम्बन्ध श्रेष्ठ राजयोग बनाता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "yoga.kendra_trikona_mutual_relation", "value": true},
+          {"op": "EQ", "fact": "yoga.kendra_trikona_lords_dignified", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "yoga.kendra_trikona_benefic_support", "value": true},
+              {"op": "EQ", "fact": "yoga.kendra_trikona_bhavarohana", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-01-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers high fame, sovereign authority, and leadership excellence.",
+          "hi": "उत्कृष्ट यश, उच्च अधिकार और नेतृत्व क्षमता प्रदान करता है।",
+          "domains": ["status", "career", "finance"],
+          "events": ["promotion", "recognition"]
+        }
+      ],
+      "ambiguities": [
+        "Dignity includes exaltation, own sign, friend's sign, trikona, moolatrikona, kendra/uttama navamsha, and bhavarohana; confirm exact composite threshold in SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-02-BHANGA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted, weak, or dusthana-linked Kendra-Trikona lords cancel Raja Yoga",
+      "title_hi": "निर्बल, पीड़ित या षष्ठाष्टव्ययेश युक्त केन्द्र-त्रिकोणेश राजयोग भंग करते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "yoga.kendra_trikona_lords_afflicted", "value": true},
+          {"op": "EQ", "fact": "yoga.kendra_trikona_lords_in_bhavasandhi", "value": true},
+          {"op": "EQ", "fact": "yoga.kendra_trikona_conjunct_dusthana_lords", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-02-O01",
+          "polarity": "CAUTION",
+          "en": "Weakens or cancels Raja Yoga outcomes when lords are debilitated, defeated in war, in enemy sign, malefic-afflicted, retrograde/Rahu-linked, at house-end, or conjoined with 6th/8th/12th lords.",
+          "hi": "नीच, पराजित, शत्रुगृही, पाप-पीड़ित, राहु-संसर्ग, भावान्तगत, निर्बल अथवा 6/8/12 भाव के स्वामियों से युक्त होने पर राजयोग का फल भंग होता है।",
+          "domains": ["status", "career"],
+          "events": ["yoga_cancellation"]
+        }
+      ],
+      "ambiguities": [
+        "Verse combines both general planetary affliction conditions and 6/8/12 lord conjunction; confirm whether any single factor or conjunction of factors triggers cancellation."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-03-DKA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dharma-Karmadhipati Yoga: 9th and 10th lords in mutual relation",
+      "title_hi": "धर्म-कर्माधिपति राजयोग: नवमेश व दशमेश का परस्पर सम्बन्ध",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "H9_H10.lords_conjunct_in_9_or_10", "value": true},
+          {"op": "EQ", "fact": "H9_H10.lords_parivartana", "value": true},
+          {"op": "EQ", "fact": "H9_H10.lords_mutual_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-03-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong Dharma-Karmadhipati Raja Yoga granting rise in status, authority, and fortune.",
+          "hi": "प्रबल धर्म-कर्माधिपति राजयोग से पद-प्रतिष्ठा, अधिकार और भाग्योदय के अनुकूल संकेत।",
+          "domains": ["career", "status", "spirituality"],
+          "events": ["promotion", "recognition"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-03-EXT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th and 10th lords linked with 1st/4th/5th/7th lords confer wealth and comfort",
+      "title_hi": "लग्न, सुख, पंचम व सप्तमेश से युक्त नवम-दशमेश धन व सुख प्रदान करते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "H9_H10.connected_with_H1_H4_H5_H7_lords", "value": true},
+          {"op": "EQ", "fact": "H9_H10.lords_free_from_11th_lordship", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-03-O02",
+          "polarity": "SUPPORT",
+          "en": "Association of 9th/10th lords with lords of 1st, 4th, 5th, or 7th (or occupation of their houses) brings wealth and happiness.",
+          "hi": "नवम-दशमेश का पंचम, सप्तम, लग्न या चतुर्थेश से सम्बन्ध अथवा उनके भावों में स्थिति से संपत्ति और सुख की प्राप्ति।",
+          "domains": ["finance", "family", "status"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Final clause 'तयोर्निधनकृल्लाभाधिपत्यं विना' is a noted Uttara Kalamrita subtlety regarding 11th-house (and/or 8th-house) lordship disrupting the yoga; SME review should confirm exact exception semantics."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-04-RAJA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong 9th and 10th lords in mutual kendra with Lagna and Moon-sign lords",
+      "title_hi": "लग्नेश व चन्द्रराशिपति युक्त बलवान नवम-दशमेश से धन व शासन सुख",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "H9_H10.lords_strong", "value": true},
+          {"op": "EQ", "fact": "H9_H10.lords_in_mutual_kendra", "value": true},
+          {"op": "EQ", "fact": "H9_H10.lords_threefold_sambandha", "value": true},
+          {"op": "EQ", "fact": "H9_H10.connected_with_L1_and_Moon_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-04-O01",
+          "polarity": "SUPPORT",
+          "en": "Makes the native wealthy and an authoritative leader/ruler.",
+          "hi": "जातक को धनवान और उच्च अधिकार संपन्न शासक/नेता बनाता है।",
+          "domains": ["finance", "status", "career"],
+          "events": ["promotion", "financial_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Verse also grades 9th/10th lords from Lagna, from 9th/10th, and from 10th as superior, medium, and modest authority respectively."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-05-WEALTH",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dignified key house lords in mutual conjunction or exchange yield prosperity and comforts",
+      "title_hi": "प्रमुख भावेशों की शुभ स्थिति व परस्पर सम्बन्ध से वाहन, सुख, संतान और धन वृद्धि",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "chart.key_lords_dignified_in_friend_own_exalt", "value": true},
+          {"op": "EQ", "fact": "chart.key_lords_mutually_linked", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-05-O01",
+          "polarity": "SUPPORT",
+          "en": "Bestows growth in conveyances, domestic comforts, children, and wealth.",
+          "hi": "वाहन सुख, गृह सुख, संतान सुख और धन-संपत्ति में वृद्धि के अनुकूल संकेत।",
+          "domains": ["finance", "property", "children", "family"],
+          "events": ["financial_gain", "property_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'श्चर्थायर्क्षपती' parsed as च + अर्थायर्क्षपती (2nd and 11th house lords) alongside Moon-sign, Navamsha-lagna, Lagna, 10th, 9th, 5th, 3rd, 4th, and 7th lords."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-06-BHAVANASHA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "House lord in 8th, combust, debilitated, or enemy sign without benefic link harms that house",
+      "title_hi": "अष्टमगत, अस्त, नीच या शत्रुराशिस्थ भावेश शुभ दृष्टि/युति रहित होने पर भावहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "EQ", "fact": "bhava.lord_in_H8", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_combust", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_debilitated_or_enemy_sign", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "bhava.lord_has_benefic_conj_or_aspect", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-06-O01",
+          "polarity": "CAUTION",
+          "en": "Severe weakening or destruction of the affected house's significations; even benefic conjunction yields reduced results.",
+          "hi": "संबंधित भाव के फलों की हानि या नाश; शुभ ग्रहों की युति होने पर भी फल पूर्ण रूप से नहीं मिलता।",
+          "domains": ["status", "health", "finance"],
+          "events": ["bhava_weakening"]
+        }
+      ],
+      "ambiguities": [
+        "Generic house-level rule applying sequentially across houses 1–12 ('तन्वादिभानां क्रमात्'); 'नाशस्थान' refers to the 8th house (and by some commentators dusthanas generally)."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-07-L1-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in first, middle, or last portion of Lagna confers tiered authority",
+      "title_hi": "लग्न के आदि, मध्य या अन्त भाग में लग्नेश की स्थिति से क्रमिक अधिकार प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "L1.in_house", "value": 1},
+          {"op": "EQ", "fact": "L1.drekkana_portion_evaluated", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-07-O01",
+          "polarity": "SUPPORT",
+          "en": "First portion confers commander/magistrate rank (dandapati), middle portion regional leadership (mandalapati), and final portion local/village authority (gramadhipa).",
+          "hi": "प्रथम भाग में दण्डपति (प्रशासक), मध्य भाग में मण्डलपति और अंतिम भाग में ग्रामाधिप अथवा अधीनस्थ स्तर का अधिकार मिलता है।",
+          "domains": ["career", "status"],
+          "events": ["promotion"]
+        }
+      ],
+      "ambiguities": [
+        "Word 'तच्छिशुम्' at the end of pada 2 is variantly interpreted as subordinate/younger chief or diminished rank at the very end of the lagna sign."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-07-L1-SUPREME",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted or benefic-varga Lagna lord linked with Venus, Jupiter, and Mercury grants supreme rank",
+      "title_hi": "उच्च या शुभवर्गस्थ लग्नेश का शुक्र, गुरु व बुध से सम्बन्ध उच्चतम प्रतिष्ठा देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "L1.connected_with_VE_JU_ME", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "L1.exalted", "value": true},
+              {"op": "EQ", "fact": "L1.in_benefic_vargas", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-07-O02",
+          "polarity": "SUPPORT",
+          "en": "Elevates the native to supreme authority honored even by rulers.",
+          "hi": "जातक को सर्वोत्कृष्ट पद-प्रतिष्ठा और उच्च शासकों से सम्मान प्राप्त होता है।",
+          "domains": ["status", "career"],
+          "events": ["promotion", "recognition"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-08-MOON-YOGA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong full Moon in 4/7/9/10 with Jupiter-Venus link and dignified Mars-Saturn",
+      "title_hi": "गुरु-शुक्र युक्त पूर्ण बलवान चन्द्र (4/7/9/10 में) व स्वस्थानस्थ मंगल-शनि योग",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "MO.full_and_strong", "value": true},
+          {"op": "IN", "fact": "MO.house", "value": [4, 7, 9, 10]},
+          {"op": "EQ", "fact": "MO.dignity_exalt_own_friend", "value": true},
+          {"op": "EQ", "fact": "MO.linked_with_JU_VE", "value": true},
+          {"op": "EQ", "fact": "MA_SA.in_own_places_from_lagna", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-08-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers abundant comforts, vast learning, virtue, public praise, and great generosity.",
+          "hi": "भोग-सुख, सर्वज्ञता, सद्गुण, लोकप्रशंसा और महान दानशीलता प्रदान करता है।",
+          "domains": ["status", "education", "finance", "family"],
+          "events": ["recognition", "financial_gain"]
+        }
+      ],
+      "ambiguities": [
+        "'स्वास्पदगौ कुजार्कतनयौ' may mean Mars and Saturn in their own signs or in their own directional/assigned houses from Lagna; SME review should confirm."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-09-JU-YOGA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter as 3rd/12th or 8th lord placed in 8th still creates yoga",
+      "title_hi": "गुरु की तृतीय/व्यय अथवा अष्टमेशता व अष्टम स्थिति भी योगकारक होती है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "JU.lord_of_H3_or_H12", "value": true},
+          {
+            "all": [
+              {"op": "EQ", "fact": "JU.lord_of_H8", "value": true},
+              {"op": "EQ", "fact": "JU.house", "value": 8}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-09-O01",
+          "polarity": "SUPPORT",
+          "en": "Uniquely grants auspicious yoga effects despite dusthana lordship or 8th-house placement.",
+          "hi": "दुःस्थान स्वामित्व या अष्टम स्थिति के बावजूद गुरु शुभ योगफल प्रदान करने में समर्थ होता है।",
+          "domains": ["status", "spirituality", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse contains unclear span 'स्मरगृहज्ञानाय' later in line 3 relating to Venus/7th house/Mercury; this rule captures only the clear Jupiter clause."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-09-VE-H6",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus placed in the 6th house yields auspicious results",
+      "title_hi": "छठे भाव में स्थित शुक्र शुभफलदायक होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "VE.house", "value": 6}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-09-O02",
+          "polarity": "SUPPORT",
+          "en": "Classical Uttara Kalamrita exception: Venus in the 6th house confers beneficial results.",
+          "hi": "उत्तरकालामृत का विशिष्ट सिद्धांत: षष्ठ भावस्थ शुक्र शुभ फल देता है।",
+          "domains": ["status", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Span 'स्मरगृहज्ञानाय' following 'षष्ठस्थः शुभकृत्कविः' is unclear in OCR/scan; confirm whether it adds a qualification regarding 7th house or Mercury."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-09-RA-H10",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in the 10th house acts as a yoga-karaka",
+      "title_hi": "दशम भाव में स्थित राहु योगकारक होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "RA.house", "value": 10}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-09-O03",
+          "polarity": "SUPPORT",
+          "en": "Produces auspicious yoga effects in career, status, and worldly achievement.",
+          "hi": "कर्म, प्रतिष्ठा और सांसारिक उपलब्धियों में योगकारक शुभ फल प्रदान करता है।",
+          "domains": ["career", "status"],
+          "events": ["promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-09-KE-H3",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in the 3rd house gives yoga results",
+      "title_hi": "तृतीय भाव में स्थित केतु योगप्रद होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "KE.house", "value": 3}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-09-O04",
+          "polarity": "SUPPORT",
+          "en": "Confers yoga benefits supporting initiative, enterprise, and courage.",
+          "hi": "पराक्रम, उद्यम और साहस से जुड़े क्षेत्रों में शुभ योगफल देता है।",
+          "domains": ["career", "siblings", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-10-BHAVA-DESTRUCT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Severely afflicted and unsupported house lord destroys that house's results",
+      "title_hi": "अशुभ, अस्त, नीच, पराजित व शुभदृष्टिहीन भावेश अपने भाव का नाश करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "EQ", "fact": "bhava.lord_in_dusthana_or_sandhi", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_debilitated_or_enemy_sign", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_combust", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_defeated_in_war", "value": true}
+            ]
+          },
+          {"op": "EQ", "fact": "bhava.lord_has_benefic_conj_or_aspect", "value": false},
+          {"op": "EQ", "fact": "bhava.lord_afflicted_by_malefics_or_enemies", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-10-O01",
+          "polarity": "CAUTION",
+          "en": "Causes destruction or severe loss of the corresponding house's significations (applied to Lagna onwards).",
+          "hi": "लग्नादि संबंधित भाव के शुभ फलों का नाश अथवा भारी कमी होती है।",
+          "domains": ["status", "health", "finance"],
+          "events": ["bhava_weakening"]
+        }
+      ],
+      "ambiguities": [
+        "Contains minor unclear span 'भिर्निद्युतिः' (= पापिभिः निद्युतिः, rendered lustreless by malefics)."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-11-BHAVA-GROWTH",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Well-placed, dignified, and benefic-supported house lord quickly prospers its house",
+      "title_hi": "केन्द्र/त्रिकोण/3/11 में बलवान व शुभयुक्त भावेश भावफल में शीघ्र वृद्धि करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "bhava.lord_house", "value": [1, 3, 4, 5, 7, 9, 10, 11]},
+          {"op": "EQ", "fact": "bhava.lord_dignity_exalt_own_friend_rashi_or_d9", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "bhava.lord_hemmed_by_strong_benefics", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_dispositor_exalted", "value": true},
+              {"op": "EQ", "fact": "bhava.lord_has_benefic_conj_or_aspect", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Brings swift, incomparable growth and flourishing of that house's significations.",
+          "hi": "उस भाव से संबंधित फलों में शीघ्र और अतुलनीय वृद्धि होती है।",
+          "domains": ["status", "finance", "career"],
+          "events": ["bhava_prosperity"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-12-BHAVA-HANI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "House, lord, and karaka afflicted and hemmed by malefics cause house loss",
+      "title_hi": "भाव, भावेश और कारक के पापमध्य व निर्बल होने पर भावहानि होती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "bhava.triple_factor_hemmed_by_malefics", "value": true},
+          {"op": "EQ", "fact": "bhava.triple_factor_weak_without_benefic_aspect", "value": true},
+          {"op": "EQ", "fact": "bhava.malefics_in_9_4_8_5_12_from_them", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-12-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates marked loss or damage to the affairs of that house.",
+          "hi": "उस भाव के विषयों में हानि अथवा प्रतिकूलता का संकेत देता है।",
+          "domains": ["status", "health", "finance"],
+          "events": ["bhava_weakening"]
+        }
+      ],
+      "ambiguities": [
+        "Source has minor unclear span 'सौम्यैरयुग्वीक्षिताः' (understood as सौम्यैरयुक्-अवीक्षिताः, neither conjoined nor aspected by benefics)."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-13-DIGNITY-AUSP",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Own/exaltation/friend/trikona/vargottama dignity makes even malefics auspicious",
+      "title_hi": "स्वोच्च, स्वक्ष, मित्र, त्रिकोण या वर्गोत्तम में पापग्रह भी शुभफल देते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "planet.in_own_exalt_friend_trikona", "value": true},
+          {"op": "EQ", "fact": "planet.vargottama_in_rashi_navamsha", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-13-O01",
+          "polarity": "SUPPORT",
+          "en": "Benefics yield comfort and even natural malefics turn auspicious; strong rashi/navamsha dispositors reinforce gains and wealth.",
+          "hi": "शुभ ग्रह सुखदायक तथा पाप ग्रह भी शुभफलदायक बन जाते हैं; बलवान राशि व नवांश स्वामी लाभ एवं अर्थ सिद्धि देते हैं।",
+          "domains": ["finance", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-14-DUSTHANA-MOD",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dignified benefics in dusthanas or weak dusthana lords mitigate harm and yield comfort",
+      "title_hi": "मित्र/उच्च/स्वक्षेत्रस्थ शुभग्रह 6/8/12 में हों या दुःस्थानेश निर्बल हों तो शुभफल",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "IN", "fact": "planet.code", "value": ["VE", "ME", "JU"]},
+              {"op": "IN", "fact": "planet.house", "value": [6, 8, 12]},
+              {
+                "any": [
+                  {"op": "EQ", "fact": "planet.dignity_exalt_own_friend", "value": true},
+                  {"op": "EQ", "fact": "planet.has_benefic_aspect", "value": true}
+                ]
+              }
+            ]
+          },
+          {"op": "EQ", "fact": "dusthana.lords_enemy_debilitated_combust_defeated", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-14-O01",
+          "polarity": "SUPPORT",
+          "en": "Venus, Mercury, and Jupiter well-dignified or benefic-aspected in 6th/8th/12th yield comfort; weakened dusthana lords render occupants of those houses auspicious.",
+          "hi": "शुक्र, बुध व गुरु 6/8/12 भाव में बलवान या शुभदृष्ट होने पर सुख देते हैं; दुःस्थानेश निर्बल होने पर उन भावों में स्थित ग्रह शुभफल देते हैं।",
+          "domains": ["status", "health", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-16-SA-LAGNA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in Lagna in exaltation, own sign, or Jupiter's sign gives desired results",
+      "title_hi": "उच्च, स्वक्षेत्र या गुरु की राशि में लग्नस्थ शनि इष्टफलदायक होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "SA.house", "value": 1},
+          {
+            "any": [
+              {"op": "EQ", "fact": "SA.exalted", "value": true},
+              {"op": "EQ", "fact": "SA.own_sign", "value": true},
+              {"op": "IN", "fact": "SA.sign", "value": ["SG", "PI"]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-16-O01",
+          "polarity": "SUPPORT",
+          "en": "Saturn placed in Lagna in Libra, Capricorn, Aquarius, Sagittarius, or Pisces yields favourable, desired results.",
+          "hi": "तुला, मकर, कुम्भ, धनु अथवा मीन लग्न में स्थित शनि अनुकूल व इष्ट फल प्रदान करता है।",
+          "domains": ["status", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-16-VE-H12",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in the 12th house is auspicious unless in Saturn's sign or navamsha",
+      "title_hi": "शनि की राशि व नवांश को छोड़कर द्वादशस्थ शुक्र शुभफल देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "VE.house", "value": 12},
+          {"op": "NOT_IN", "fact": "VE.sign", "value": ["CP", "AQ"]},
+          {"op": "NOT_IN", "fact": "VE.d9_sign", "value": ["CP", "AQ"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-16-O02",
+          "polarity": "SUPPORT",
+          "en": "Even in the 12th house, Venus confers auspicious results when free of Saturn's rashi and navamsha.",
+          "hi": "बारहवें भाव में भी शुक्र, शनि की राशि और नवांश से मुक्त होने पर शुभ फल देता है।",
+          "domains": ["finance", "property", "marriage"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-16-ME-H8",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 8th house and Sun-Saturn in 9th are noted as auspicious",
+      "title_hi": "अष्टम में बुध तथा नवम में सूर्य-शनि की शुभ स्थिति",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "ME.house", "value": 8},
+          {
+            "all": [
+              {"op": "EQ", "fact": "SU.house", "value": 9},
+              {"op": "EQ", "fact": "SA.house", "value": 9}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-16-O03",
+          "polarity": "SUPPORT",
+          "en": "Classical placement exception favouring Mercury in the 8th and Sun/Saturn in the 9th.",
+          "hi": "विशिष्ट स्थान सिद्धांत: अष्टम में बुध तथा नवम में सूर्य व शनि शुभ माने गए हैं।",
+          "domains": ["status", "spirituality", "education"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Confirm whether 'रविशनी धर्मस्थितौ' requires both Sun and Saturn together in 9th or either individually."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-22-VRY",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Viparita Raja Yoga: 6th, 8th, and 12th lords confined to dusthanas without outside influence",
+      "title_hi": "विपरीत राजयोग: 6, 8, 12 के स्वामी परस्पर दुःस्थान में अन्य ग्रहों से अयुक्तादृष्ट",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "L8.house", "value": [6, 12]},
+          {"op": "IN", "fact": "L6.house", "value": [8, 12]},
+          {"op": "IN", "fact": "L12.house", "value": [6, 8]},
+          {"op": "EQ", "fact": "VRY.dusthana_lords_mutual_exchange_or_aspect", "value": true},
+          {"op": "EQ", "fact": "VRY.free_from_non_dusthana_conj_or_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-22-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers extraordinary rise to prominence, vast prosperity, and supreme authority.",
+          "hi": "असाधारण उन्नति, प्रशस्त वैभव और उच्च राजसत्ता/प्रतिष्ठा प्रदान करता है।",
+          "domains": ["status", "career", "finance"],
+          "events": ["promotion", "financial_gain", "recognition"]
+        }
+      ],
+      "ambiguities": [
+        "Classical Uttara Kalamrita strictly notes the non-association/non-aspect condition with other planets ('अन्यैरयुक्तेक्षिता'); confirm partial VRY handling in SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-23-RAJA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated malefics, strong benefics in kendra/trikona, and 9th/10th lords in 9th or 10th",
+      "title_hi": "नीच पापग्रह, केन्द्र-त्रिकोण में बलवान शुभग्रह व स्वस्थानस्थ नवम-दशमेश से राजयोग",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "chart.malefics_debilitated", "value": true},
+          {"op": "EQ", "fact": "chart.strong_benefics_in_kendra_trikona", "value": true},
+          {"op": "IN", "fact": "L9.house", "value": [9, 10]},
+          {"op": "IN", "fact": "L10.house", "value": [9, 10]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-23-O01",
+          "polarity": "SUPPORT",
+          "en": "Bestows royal status, keen intellect, immense wealth, fame, valor, longevity, and high learning.",
+          "hi": "उच्च पद, तीक्ष्ण बुद्धि, महाधन, यश, प्रताप, दीर्घायु और विद्वता प्रदान करता है।",
+          "domains": ["status", "finance", "education", "health"],
+          "events": ["promotion", "financial_gain", "recognition"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-26-ADHI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Chandra Adhi Yoga: benefics only in 6th, 7th, and 8th from the Moon",
+      "title_hi": "चन्द्र अधियोग: चन्द्र से 6, 7 व 8 वें भाव में केवल शुभग्रहों की स्थिति",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "yoga.benefics_in_6_7_8_from_moon", "value": true},
+          {"op": "EQ", "fact": "yoga.malefics_in_6_7_8_from_moon", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-26-O01",
+          "polarity": "SUPPORT",
+          "en": "Makes the native a ruler or equal, enjoying great happiness, longevity, victory, fame, learning, family bliss, and conveyances.",
+          "hi": "राजा या उसके समान वैभव, दीर्घायु, विजय, यश, विद्या, दांपत्य-संतान सुख और वाहन सुख प्रदान करता है।",
+          "domains": ["status", "health", "education", "family", "property"],
+          "events": ["promotion", "recognition"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-27-INDU-BEN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Pure benefic in Indu Lagna creates immense wealth (Kotishvara)",
+      "title_hi": "इन्दु लग्न में शुद्ध शुभग्रह की स्थिति करोड़पति योग (महाधन) बनाती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "indu_lagna.occupied_by_unafflicted_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-27-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers vast wealth of the highest tier (Kotishvara).",
+          "hi": "अत्यधिक धन-संपत्ति (कोटीश्वर तुल्य समृद्धि) के प्रबल संकेत।",
+          "domains": ["finance", "status"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-27-INDU-MAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic in Indu Lagna yields moderate wealth, or immense wealth if exalted",
+      "title_hi": "इन्दु लग्न में पापग्रह होने पर मध्यम धन, पर उच्चस्थ होने पर महाधन",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "indu_lagna.occupied_by_malefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-27-O02",
+          "polarity": "MIXED",
+          "en": "Ordinary malefic yields modest wealth (thousands); if exalted, even a malefic yields immense wealth (Kotishvara).",
+          "hi": "साधारण पापग्रह से मध्यम धनलाभ, किन्तु उच्चस्थ पापग्रह से कोटीश्वर तुल्य समृद्धि होती है।",
+          "domains": ["finance"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Split into separate sub-rules for exalted vs non-exalted malefic once Indu Lagna engine fact is finalized."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-28-DEBT-DASHA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Wealth-related lords linked with 6th/8th/12th lords bring loss, debt, and rivalry in their dasha",
+      "title_hi": "धन-आय-भाग्येश का 6/8/12 भाव के स्वामियों से सम्बन्ध दशा में हानि, ऋण व शत्रु भय देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "chart.wealth_lords_connected_with_dusthana_lords", "value": true},
+          {"op": "EQ", "fact": "dasha.running_linked_planet", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-28-O01",
+          "polarity": "CAUTION",
+          "en": "During the dasha of those linked planets, cautions against financial erosion, debt, and fear from adversaries.",
+          "hi": "संबंधित ग्रहों की दशा में धनक्षय, ऋण और शत्रु भय के प्रति सावधानी अपेक्षित है।",
+          "domains": ["finance", "legal"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": [
+        "Source has unclear span 'द्वेष्यायाङ्कगृहेश्वराः' (likely referencing 2nd, 11th, and 9th house lords in threefold sambandha)."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-29-KENDRA-PANAPHARA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets occupying Kendras and Panapharas only (none in Apoklimas) confer royal status",
+      "title_hi": "समस्त ग्रह केन्द्र व पणफर में हों (आपोक्लिम में नहीं) तो राजयोग व समृद्धि",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "chart.all_planets_in_kendra_or_panaphara", "value": true},
+          {"op": "EQ", "fact": "chart.any_planet_in_apoklima", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-29-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers high status; if benefics are unafflicted and Moon is full with strong planets, brings wealth and respect from virtuous people (reduced otherwise).",
+          "hi": "उच्च पद-प्रतिष्ठा प्रदान करता है; शुभग्रह अपीड़ित व पूर्ण चन्द्र बलवान होने पर धन व सज्जनों से सम्मान मिलता है।",
+          "domains": ["status", "finance"],
+          "events": ["promotion", "recognition"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-30-MIDNIGHT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth within two ghatis after midnight produces victorious, virtuous leadership",
+      "title_hi": "मध्यरात्रि के उपरान्त दो घटी के भीतर जन्म होने पर विजेता, सदाचारी व विद्वान",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "birth.within_two_ghatis_after_midnight", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-30-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates sovereign bearing, victory over adversaries, righteous conduct, and learning.",
+          "hi": "नेतृत्व क्षमता, शत्रुओं पर विजय, सदाचार और विद्या प्राप्ति के संकेत।",
+          "domains": ["status", "education", "legal"],
+          "events": ["recognition"]
+        }
+      ],
+      "ambiguities": [
+        "'रात्र्यर्द्धाद्युदलात्परं' refers to the two-ghati (~48 min) window past midnight (and by some commentaries midday as well)."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-30-DHANA-EXALT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted planet in 2nd house aspected by exalted or own-sign planet yields great wealth",
+      "title_hi": "धनभाव में उच्चग्रह पर उच्च या स्वक्षेत्री ग्रह की दृष्टि से महाधन योग",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "H2.has_exalted_planet", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "H2.aspected_by_exalted_planet", "value": true},
+              {"op": "EQ", "fact": "H2.aspected_by_own_sign_planet", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-30-O02",
+          "polarity": "SUPPORT",
+          "en": "Aspected by an exalted planet produces immense wealth (Kotishvara); aspected by an own-sign planet yields strong wealth and happiness (Lakshadhikari).",
+          "hi": "उच्चग्रह की दृष्टि से महाधन (कोटीश्वर) तथा स्वक्षेत्री ग्रह की दृष्टि से धनी (लक्षाधिकारी) एवं सुखी बनाता है।",
+          "domains": ["finance", "status"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-35-AL-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic influence on Arudha Lagna and its kendra/trikona grants comforts, authority, and scholarship",
+      "title_hi": "आरूढ़ लग्न व उससे केन्द्र/त्रिकोण में शुभग्रह होने पर भोग, भाग्य, अधिकार व विद्वता",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "arudha_lagna.conjunct_benefic", "value": true},
+          {"op": "EQ", "fact": "arudha_lagna.benefic_in_kendra_or_trikona", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-35-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers enjoyment, fortune, high status, and deep scholarship (applied analogously to other Arudha Padas).",
+          "hi": "भोग-सुख, भाग्योदय, उच्च अधिकार और महान पाण्डित्य प्रदान करता है।",
+          "domains": ["status", "education", "finance"],
+          "events": ["recognition", "promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-35-AL-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 6th/8th/12th or kendra/trikona from Arudha Lagna give adverse results",
+      "title_hi": "आरूढ़ लग्न से 6/8/12 या केन्द्र/त्रिकोण में क्रूरग्रह होने पर विपरीत फल",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "arudha_lagna.malefic_in_kendra_or_trikona", "value": true},
+          {"op": "EQ", "fact": "arudha_lagna.malefic_in_6_8_12", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-35-O02",
+          "polarity": "CAUTION",
+          "en": "Reverses the favourable promise of the Arudha Lagna (and similarly for other Padas).",
+          "hi": "आरूढ़ लग्न (तथा अन्य पदों) के शुभ फल में कमी अथवा विपरीत परिणाम मिलते हैं।",
+          "domains": ["status", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-36-PROGENY",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:36",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic links to key Padas, Jupiter, Lagna lord, and Upapada favour progeny",
+      "title_hi": "पुत्र/कुटुम्ब/भाग्य पद, गुरु, लग्नेश व उपपद पर शुभ सम्बन्ध संतान सुख देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "progeny_padas.benefic_conj_or_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-36-O01",
+          "polarity": "SUPPORT",
+          "en": "Supports birth of children when 5th/2nd/9th padas, Jupiter, Lagna lord, and Upapada receive benefic conjunction or aspect.",
+          "hi": "पुत्र, कुटुम्ब व भाग्य पद, गुरु, लग्नेश तथा उपपद से शुभग्रहों का योग/दृष्टि संतान प्राप्ति में सहायक है।",
+          "domains": ["children", "family"],
+          "events": ["childbirth"]
+        }
+      ],
+      "ambiguities": [
+        "Source contains unclear span 'स्यात्पुत्रबाहुल्यता' in the second half; commentators diverge on whether malefic aspect limits progeny or indicates gender/number via odd/even planets."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-37-PROGENY-LOSS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:37",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury, Saturn, Mars, or Saturn-Jupiter affliction on progeny padas warns of child-related sorrow",
+      "title_hi": "पुत्र आदि पदों पर बुध-शनि-मंगल अथवा शनि-गुरु योग से संतान कष्ट का संकेत",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "progeny_padas.linked_with_ME_SA_MA_mutual", "value": true},
+          {"op": "EQ", "fact": "progeny_padas.linked_with_SA_JU_conj", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-37-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indication of severe progeny hardship or loss of a child.",
+          "hi": "संतान संबंधी गंभीर कष्ट अथवा हानि के प्रति शास्त्रीय सावधानी।",
+          "domains": ["children", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact Jaimini/UK reading maps these combinations to 'मृतपुत्रकः'; avoid fatalistic phrasing in user-facing output."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-37-ADOPTION",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:37",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn conjoining or aspecting the relevant house and its lord indicates adoption",
+      "title_hi": "शनि द्वारा संबंधित भाव/पद व भावेश पर युति या दृष्टि दत्तक संतान का संकेत देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "progeny_reference.conj_or_aspected_by_SA", "value": true},
+          {"op": "EQ", "fact": "progeny_reference_lord.conj_or_aspected_by_SA", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-37-O02",
+          "polarity": "NEUTRAL",
+          "en": "Indicates the possibility of an adopted child ('svikrita-putraka').",
+          "hi": "स्वीकृत/दत्तक संतान होने का संकेत मिलता है।",
+          "domains": ["children", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'खभतदीशौ' refers to the relevant house/sign/pada under Saturn's influence; SME review should confirm whether 'खभ' means 10th or the previously stated 5th/progeny pada."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-38-JU-PROTECT",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics and Jupiter in/aspecting 8th from Lagna protect marital continuity and foster virtue",
+      "title_hi": "लग्न से अष्टम में शुभग्रह व गुरु की युति/दृष्टि दांपत्य सुरक्षा व सद्गुण देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "H8.occupied_by_benefics", "value": true},
+          {"op": "EQ", "fact": "H8.conj_or_aspected_by_JU", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-38-O01",
+          "polarity": "SUPPORT",
+          "en": "Prevents malefic disruption of marriage and supports virtuous conduct and children.",
+          "hi": "दांपत्य जीवन की सुरक्षा तथा सदाचार व संतान गुणों में शुभता प्रदान करता है।",
+          "domains": ["marriage", "children", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-39-UL-BEN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in Upapada Lagna indicates a graceful, virtuous, long-lived spouse",
+      "title_hi": "उपपद लग्न में शुभग्रह होने पर रूपवान, गुणवती व दीर्घायु जीवनसाथी",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upapada.occupied_by_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-39-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates a beautiful, virtuous, and long-lived spouse.",
+          "hi": "सुरुचिपूर्ण/सुरूप, गुणवान और दीर्घायु जीवनसाथी की प्राप्ति के संकेत।",
+          "domains": ["marriage", "family"],
+          "events": ["marriage"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-39-UL-MAL-DEB",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated malefic in Upapada Lagna warns of severe marital loss",
+      "title_hi": "उपपद लग्न में नीच पापग्रह होने पर दांपत्य हानि की सावधानी",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upapada.occupied_by_debilitated_malefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-39-O02",
+          "polarity": "CAUTION",
+          "en": "Classical warning of loss or severe difficulty across two marriages; an exalted malefic with Jupiter/benefic aspect shifts the reading toward multiple marriages.",
+          "hi": "दो विवाहों में बाधा/हानि का शास्त्रीय संकेत; उच्चस्थ पापग्रह पर गुरु/शुभ दृष्टि होने पर बहुविवाह का उल्लेख है।",
+          "domains": ["marriage", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-40-UL-A7-BEN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Predominant benefic influence on Darapada and Upapada brings a prosperous, supportive spouse",
+      "title_hi": "दारापद व उपपद पर शुभ प्रभाव अधिक होने पर कुलवर्धनी, सुखदा व दीर्घायु जीवनसाथी",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upapada_darapada.benefic_predominates", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-40-O01",
+          "polarity": "SUPPORT",
+          "en": "Spouse elevates the family, brings happiness, longevity, and comfort.",
+          "hi": "जीवनसाथी कुल की वृद्धि करने वाली, सुखदायक, दीर्घायु व सौभाग्यशाली होती है।",
+          "domains": ["marriage", "family"],
+          "events": ["marriage"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-42-AK-SU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun connected with Atmakaraka indicates state/administrative execution",
+      "title_hi": "आत्मकारक से युक्त सूर्य राजकार्य/प्रशासनिक दायित्व का संकेत देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_SU", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-42-O01",
+          "polarity": "SUPPORT",
+          "en": "Native carries out administrative, ministerial, or state affairs.",
+          "hi": "जातक शासन/राजदरबार में प्रशासनिक या प्रबंधन कार्य करने वाला होता है।",
+          "domains": ["career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-42-AK-MO-VE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Full Moon or Venus with Atmakaraka brings wealth, learning, and comfort",
+      "title_hi": "आत्मकारक से युक्त पूर्ण चन्द्र या शुक्र बहुधन, विद्वता व महाभोग देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_full_MO", "value": true},
+          {"op": "EQ", "fact": "atmakaraka.conjunct_VE", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-42-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers abundant wealth, scholarship, and luxurious comfort.",
+          "hi": "प्रचुर धन, विद्वता और उत्कृष्ट सुख-भोग की प्राप्ति।",
+          "domains": ["finance", "education", "status"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-42-AK-MA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars with Atmakaraka indicates martial, leadership, metallurgical, or sharp traits",
+      "title_hi": "आत्मकारक से युक्त मंगल शस्त्रधारक, नेतृत्व, धातुविद्या या कठोर स्वभाव देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_MA", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-42-O03",
+          "polarity": "MIXED",
+          "en": "Inclination toward arms/defense, command, metallurgy/alchemy, alongside risk of harshness or deceit.",
+          "hi": "शस्त्र/सुरक्षा, नेतृत्व अथवा धातुविज्ञान में दक्षता, साथ ही कठोरता या छल से बचाव की आवश्यकता।",
+          "domains": ["career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-43-AK-ME",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury with Atmakaraka indicates skill in fine arts, crafts, and trade",
+      "title_hi": "आत्मकारक से युक्त बुध शिल्प, कला और व्यापार में दक्षता देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_ME", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-43-O01",
+          "polarity": "SUPPORT",
+          "en": "Skill in craftsmanship, artistry, commerce, and mercantile trade.",
+          "hi": "शिल्प-चमत्कार, कलात्मक कौशल और क्रय-विक्रय व्यापार में निपुणता।",
+          "domains": ["career", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-43-AK-JU",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter with Atmakaraka indicates Vedic ritual and scriptural scholarship",
+      "title_hi": "आत्मकारक से युक्त गुरु वैदिक कर्म व शास्त्रज्ञान प्रदान करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_JU", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-43-O02",
+          "polarity": "SUPPORT",
+          "en": "Devoted to dharmic/Vedic duties and learned in classical sciences.",
+          "hi": "वैदिक/धार्मिक कर्मों में निष्ठा तथा वेद-वेदांग एवं शास्त्रों का ज्ञान।",
+          "domains": ["spirituality", "education"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-43-AK-VE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus with Atmakaraka grants longevity and romantic inclination",
+      "title_hi": "आत्मकारक से युक्त शुक्र दीर्घायु और प्रेम/भोग प्रवृत्ति देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_VE", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-43-O03",
+          "polarity": "SUPPORT",
+          "en": "Long life accompanied by strong interest in romantic/sensual pleasures.",
+          "hi": "दीर्घायु तथा प्रेम-प्रसंग एवं सांसारिक सुखों के प्रति रुचि।",
+          "domains": ["health", "marriage"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-43-AK-SA-RA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn or Rahu with Atmakaraka indicates wide-ranging enterprise",
+      "title_hi": "आत्मकारक से युक्त शनि या राहु व्यापक कार्यक्षेत्र व प्रभाव देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_SA", "value": true},
+          {"op": "EQ", "fact": "atmakaraka.conjunct_RA", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-43-O04",
+          "polarity": "NEUTRAL",
+          "en": "Indicates broad, far-reaching activities and wide worldly reach ('akhila-vyapaka').",
+          "hi": "व्यापक स्तर पर विभिन्न कार्यों और संसार में विस्तृत प्रभाव का संकेत।",
+          "domains": ["career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-43-AK-KE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu with Atmakaraka indicates skill in toxicology, medicine, and metalwork",
+      "title_hi": "आत्मकारक से युक्त केतु विष-चिकित्सा, औषधि व धातुकार्य में निपुणता देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka.conjunct_KE", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-43-O05",
+          "polarity": "SUPPORT",
+          "en": "Skilled in poison/remedial medicine, chemicals, and metallurgical work.",
+          "hi": "विष-चिकित्सा, रसायन/औषधि विज्ञान तथा धातुकर्म में दक्षता।",
+          "domains": ["career", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-44-AK2-SUVE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "2nd from Atmakaraka aspected/conjoined by Sun and Venus indicates government service",
+      "title_hi": "आत्मकारक से द्वितीय भाव पर सूर्य-शुक्र दृष्टि/युति राजकीय सेवा देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka_H2.linked_with_SU_VE", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-44-O01",
+          "polarity": "SUPPORT",
+          "en": "Native serves in royal/government administration.",
+          "hi": "जातक राजभृत्य अथवा राजकीय सेवा में कार्यरत होता है।",
+          "domains": ["career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-44-AK3-MAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic in 3rd from Atmakaraka confers courage",
+      "title_hi": "आत्मकारक से तृतीय भाव में पापग्रह पराक्रम देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka_H3.occupied_by_malefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-44-O02",
+          "polarity": "SUPPORT",
+          "en": "Bestows courage, boldness, and fighting spirit.",
+          "hi": "जातक पराक्रमी, साहसी और उद्यमी होता है।",
+          "domains": ["career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-44-AK3-BEN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in 3rd from Atmakaraka indicates timidity or excessive caution",
+      "title_hi": "आत्मकारक से तृतीय भाव में शुभग्रह भीरुता/अत्यधिक सतर्कता देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "atmakaraka_H3.occupied_by_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-44-O03",
+          "polarity": "CAUTION",
+          "en": "Indicates timid temperament and hesitation in bold confrontation.",
+          "hi": "अत्यधिक संकोच या भीरु स्वभाव के कारण साहसिक निर्णय में झिझक हो सकती है।",
+          "domains": ["career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C4-44-AK4-VE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "4th from Atmakaraka with watery/Moon-Venus link confers maritime skill or mansion comforts",
+      "title_hi": "आत्मकारक से चतुर्थ भाव में जलीय/चन्द्र-शुक्र योग से नौकायन या प्रासाद सुख",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "atmakaraka_H4.watery_planet_aspected_by_VE", "value": true},
+          {"op": "EQ", "fact": "atmakaraka_H4.linked_with_MO_VE", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-44-O04",
+          "polarity": "SUPPORT",
+          "en": "Watery planet aspected by Venus points to a great mariner/navigator; Moon-Venus link gives fine mansions and domestic comforts.",
+          "hi": "जलीय ग्रह पर शुक्र दृष्टि महान नाविक/समुद्री कार्य तथा चन्द्र-शुक्र युति/दृष्टि सुंदर भवन व गृहसुख देती है।",
+          "domains": ["property", "travel", "career"],
+          "events": ["property_gain"]
+        }
+      ],
+      "ambiguities": [
+        "'जलधिजे' literally means sea-born/watery planet (commonly Moon or watery-sign planet); confirm mapping in SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K1C4-45-AL4-MANSION",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:45",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "4th from Arudha Lagna with exalted or benefic link confers grand residences",
+      "title_hi": "आरूढ़ लग्न से चतुर्थ भाव में शुभ या उच्चग्रह योग से विशाल भवन सुख",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "arudha_lagna_H4.occupied_or_aspected_by_benefic", "value": true},
+          {"op": "EQ", "fact": "arudha_lagna_H4.has_exalted_planet", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C4-45-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates ownership and enjoyment of grand mansions/residences.",
+          "hi": "भव्य भवन/प्रासाद एवं आवासीय सुख की प्राप्ति के संकेत।",
+          "domains": ["property", "family"],
+          "events": ["property_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Verse line 2 also adds a health clause 'श्वेतादिकुष्ठार्दितः' (afflicted by leucoderma/skin condition) when an exalted planet is placed there; kept in ambiguities for SME review before encoding as a health caution."
+      ]
+    }
+  ]
+}
