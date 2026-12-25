@@ -41,6 +41,53 @@ _EN_MONTHS = (
     "", "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December",
 )
+_PD_PRIMARY_DOM: dict[str, str] = {
+    "SU": "career",
+    "MO": "health",
+    "MA": "property",
+    "ME": "education",
+    "JU": "wealth",
+    "VE": "relationships",
+    "SA": "career",
+    "RA": "siblings",
+    "KE": "general",
+}
+_HOUSE_DOMAIN_MAP: dict[int, str] = {
+    1: "health",
+    2: "wealth",
+    3: "siblings",
+    4: "property",
+    5: "education",
+    6: "health",
+    7: "relationships",
+    8: "health",
+    9: "general",
+    10: "career",
+    11: "wealth",
+    12: "general",
+}
+_PD_UPAYA_HI: dict[str, tuple[str, str]] = {
+    "SU": ("प्रातः सूर्य को अर्घ्य दें और पिता/वरिष्ठों का सम्मान करें।", "Offer morning water (Arghya) to the Sun and respect elders."),
+    "MO": ("सोमवार को श्वेत वस्तु या जल का दान करें और मन शांत रखें।", "Donate white items on Monday and maintain emotional calm."),
+    "MA": ("मंगलवार को हनुमान चालीसा पाठ करें और वाणी में संयम रखें।", "Recite Hanuman Chalisa on Tuesday and avoid hasty reactions."),
+    "ME": ("बुधवार को हरी मूँग/पौधे की सेवा करें और दस्तावेज़ ध्यान से पढ़ें।", "Donate green moong on Wednesday and verify documents carefully."),
+    "JU": ("गुरुवार को पीली वस्तु या चने की दाल का दान करें।", "Donate yellow items or chana dal on Thursday."),
+    "VE": ("शुक्रवार को स्वच्छता व श्वेत मिष्ठान का दान करें।", "Maintain harmony and donate white sweets on Friday."),
+    "SA": ("शनिवार को तिल/तेल का दान करें और परिश्रम में निरंतरता रखें।", "Donate sesame/oil on Saturday and stay disciplined in work."),
+    "RA": ("अनावश्यक जोखिम व भ्रम से बचें; शनिवार को पक्षियों को दाना डालें।", "Avoid speculative risks and feed birds on Saturdays."),
+    "KE": ("ध्यान/प्रार्थना का अभ्यास करें और बुजुर्गों की सेवा करें।", "Practice quiet meditation and serve elders."),
+}
+_PD_PRACTICAL_GUIDE: dict[str, tuple[str, str]] = {
+    "SU": ("वरिष्ठों के साथ स्पष्ट संवाद रखें और निर्णय अहंकार से नहीं, तथ्यों से लें।", "Communicate clearly with seniors and base decisions on facts."),
+    "MO": ("नींद, दिनचर्या और मानसिक संतुलन पर ध्यान दें; भावुक होकर बड़ा वादा न करें।", "Protect rest and routine; avoid emotional commitments."),
+    "MA": ("जल्दबाजी, बहस और जोखिमभरे कदमों से बचें; ऊर्जा को व्यवस्थित काम में लगाएँ।", "Avoid haste or conflict; channel energy into structured execution."),
+    "ME": ("अनुबंध, ईमेल, दस्तावेज़ और हिसाब-किताब दो बार जाँचकर ही सहमति दें।", "Double-check contracts, documents, and accounting before signing."),
+    "JU": ("दीर्घकालिक लक्ष्य तय करें और अनुभवी मार्गदर्शक से सलाह लेकर कदम बढ़ाएँ।", "Focus on long-term priorities and consult an experienced mentor."),
+    "VE": ("संबंधों, कार्य-संतुलन और बजट में मधुरता व संयम बनाए रखें।", "Maintain harmony in relationships, work-life balance, and budgets."),
+    "SA": ("लंबित कार्य चरणबद्ध ढंग से निपटाएँ और धैर्यपूर्वक नियमित परिश्रम जारी रखें।", "Clear pending work methodically with steady, patient discipline."),
+    "RA": ("सट्टा, अपुष्ट जानकारी और जल्द मुनाफे के प्रस्तावों से दूरी रखें।", "Avoid speculation, unverified offers, and shortcut schemes."),
+    "KE": ("अनावश्यक दिखावे से बचकर आत्म-मंथन, शोध व जरूरी सुधारों पर ध्यान दें।", "Step back from noise and focus on research and essentials."),
+}
 
 
 def _dasha_lords_at(k: Kundali, dt_utc: datetime) -> tuple[str, str, str]:
@@ -236,12 +283,34 @@ def generate_rule_driven_monthly(
         ap_last = v20_last["active_period"]
         md, ad, pd = ap_last["md"], ap_last["ad"], ap_last["pd"]
 
-        # Identify domains with strongest support/caution
+        # Identify domains dynamically weighted by active PD lord, natal house, and net evidence
         doms = v20_last["domains"]
-        dom_sup_hi = [d["label"]["hi"] for d in doms.values() if d["evidence_balance"]["net_evidence_delta"] >= 2][:3]
-        dom_cau_hi = [d["label"]["hi"] for d in doms.values() if "CAUTION" in d["confidence"] or d["evidence_balance"]["caution_count"] >= 3][:3]
-        dom_sup_en = [d["label"]["en"] for d in doms.values() if d["evidence_balance"]["net_evidence_delta"] >= 2][:3]
-        dom_cau_en = [d["label"]["en"] for d in doms.values() if "CAUTION" in d["confidence"] or d["evidence_balance"]["caution_count"] >= 3][:3]
+        pd_planet = next((p for p in k.planets if p["id"] == pd), None)
+        pd_house = whole_sign_house(int(pd_planet["sign"]), lagna_sign) if pd_planet else 1
+        pd_dom_pref = _HOUSE_DOMAIN_MAP.get(pd_house, _PD_PRIMARY_DOM.get(pd, "career"))
+        focus_key = pd_dom_pref if pd_dom_pref in doms else _PD_PRIMARY_DOM.get(pd, next(iter(doms.keys())))
+        if focus_key not in doms:
+            focus_key = next(iter(doms.keys()))
+
+        sup_candidates = [
+            (k_dom, d) for k_dom, d in doms.items() if d["evidence_balance"]["net_evidence_delta"] >= 2
+        ]
+        sup_candidates.sort(
+            key=lambda kv: (0 if kv[0] in (focus_key, _PD_PRIMARY_DOM.get(pd)) else 1, -kv[1]["evidence_balance"]["net_evidence_delta"])
+        )
+        cau_candidates = [
+            (k_dom, d)
+            for k_dom, d in doms.items()
+            if "CAUTION" in d["confidence"] or d["evidence_balance"]["caution_count"] >= 3
+        ]
+        cau_candidates.sort(
+            key=lambda kv: (0 if kv[0] in (focus_key, _HOUSE_DOMAIN_MAP.get(primary["sa_h"])) else 1, -kv[1]["evidence_balance"]["caution_count"])
+        )
+
+        dom_sup_hi = [d["label"]["hi"] for _, d in sup_candidates[:3]]
+        dom_cau_hi = [d["label"]["hi"] for _, d in cau_candidates[:3]]
+        dom_sup_en = [d["label"]["en"] for _, d in sup_candidates[:3]]
+        dom_cau_en = [d["label"]["en"] for _, d in cau_candidates[:3]]
 
         sup_themes_hi = [f"इस माह {', '.join(dom_sup_hi)} से जुड़े विषयों में प्रगति के अवसर प्रबल हैं।"] if dom_sup_hi else []
         sup_themes_en = [f"Favourable momentum is indicated across {', '.join(dom_sup_en)}."] if dom_sup_en else []
@@ -292,19 +361,31 @@ def generate_rule_driven_monthly(
                 cont_en = "The same period and transit trend continues steadily from the prior month."
         prev_sig = cur_sig
 
-        # Pull practical guidance & optional upaya from domain_judgements
-        first_dom = next(iter(doms.values()))
-        prac_hi = first_dom["remedy_advisory"]["practical"]["hi"]
-        prac_en = first_dom["remedy_advisory"]["practical"]["en"]
-        up_hi = first_dom["remedy_advisory"]["traditional"]["hi"]
-        up_en = first_dom["remedy_advisory"]["traditional"]["en"]
+        # Pull practical guidance & optional upaya from the active PD lord + focus domain
+        focus_dom_obj = doms[focus_key]
+        prac_hi, prac_en = _PD_PRACTICAL_GUIDE.get(
+            pd,
+            (
+                focus_dom_obj["remedy_advisory"]["practical"]["hi"],
+                focus_dom_obj["remedy_advisory"]["practical"]["en"],
+            ),
+        )
+        up_hi, up_en = _PD_UPAYA_HI.get(
+            pd,
+            (
+                focus_dom_obj["remedy_advisory"]["traditional"]["hi"],
+                focus_dom_obj["remedy_advisory"]["traditional"]["en"],
+            ),
+        )
 
         lords_ctx_hi = (
+            f"प्रत्यन्तर स्वामी {GRAHA_NAMES_HI.get(pd, pd)} जन्मकुंडली के भाव {pd_house} में स्थित हैं; "
             f"गोचर में गुरु {_SIGN_HI[primary['ju_s']]} (भाव {primary['ju_h']}) तथा "
             f"शनि {_SIGN_HI[primary['sa_s']]} (भाव {primary['sa_h']}) में संचरण कर रहे हैं।"
         )
         lords_ctx_en = (
-            f"In transit, Jupiter occupies {_SIGN_EN[primary['ju_s']]} (H{primary['ju_h']}) and "
+            f"Pratyantardasha lord {GRAHA_NAMES_EN.get(pd, pd)} occupies natal house {pd_house}; "
+            f"in transit, Jupiter occupies {_SIGN_EN[primary['ju_s']]} (H{primary['ju_h']}) and "
             f"Saturn occupies {_SIGN_EN[primary['sa_s']]} (H{primary['sa_h']})."
         )
 

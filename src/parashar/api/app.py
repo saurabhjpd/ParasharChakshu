@@ -815,6 +815,17 @@ def create_app(
                     datetime.now(UTC).year,
                     req.local.year,
                 ),
+                "annual_v27": build_unified_annual_v27(
+                    k,
+                    engine(),
+                    cfg,
+                    year=datetime.now(UTC).year,
+                    latitude=req.latitude,
+                    longitude=req.longitude,
+                    zone=req.zone or "UTC",
+                    gender=req.gender,
+                    varga_stability=stab_pdf,
+                ),
                 "yogini_all": build_yogini_dasha(plons["MO"], k.birth_utc, YEAR_DAYS_365_25),
                 "chara_all": chara_dasha(
                     psigns_all, asc_sign, k.birth_utc, planet_longitudes=plons

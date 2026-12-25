@@ -1357,7 +1357,7 @@ let DEV_DIGITS = LANG === "hi", CHART = "D1", MODE = "standard";
 let THEME = (localStorage.getItem("parashar_theme") === "dark" ? "dark" : "light");
 if (THEME === "dark") document.documentElement.setAttribute("data-theme", "dark");
 let ACTIVE_MOD = "kundali";
-let DATA = null, KB = null, PRED = null, ANALYSIS = null, MASTER = null, FORECAST = null, UNCERTAINTY = null;
+let DATA = null, KB = null, PRED = null, ANALYSIS = null, MASTER = null, FORECAST = null, V27 = null, UNCERTAINTY = null;
 let SVGS = {}, PLACES_CACHE = [];
 let SELECTED_MD = 0, SELECTED_AD = 0;
 let INSPECTOR_MODE = "bhava", SELECTED_HOUSE = 1, SELECTED_PLANET = "SU";
@@ -2796,7 +2796,20 @@ function renderAll() {
     document.getElementById("sub-dasha-forecast").innerHTML =
       (mCards ? mHeading + mCards : "") +
       `<p class="muted" style="margin-top:14px;">${T("Events", "घटनाएँ")}: ${fmtDigits(FORECAST.events.length)} | ${T("Sade Sati", "साढ़ेसाती")}: ${fmtDigits(FORECAST.sade_sati_intervals.length)} | ${T("Double transit", "दोहरा गोचर")}: ${fmtDigits(FORECAST.double_transit_windows.length)}</p>` +
-      `<div class="table-wrap"><table><thead><tr><th>${esc(t("thUtc"))}</th><th>${esc(t("thBody"))}</th><th>${esc(t("thType"))}</th><th>${esc(t("thSign"))}</th><th>${esc(t("thHouse"))}</th></tr></thead><tbody>${evRows}</tbody></table></div>`;
+      `<div class="table-wrap"><table><thead><tr><th>${esc(t("thUtc"))}</th><th>${esc(t("thBody"))}</th><th>${esc(t("thType"))}</th><th>${esc(t("thSign"))}</th><th>${esc(t("thHouse"))}</th></tr></thead><tbody>${evRows}</tbody></table></div>` +
+      (V27 ? (() => {
+        const dSec = V27.daily || {};
+        const secs = Object.entries((V27.annual_24 && V27.annual_24.sections_24) || {}).map(([code, s]) =>
+          `<div class="rule-card" style="margin-bottom:6px;"><b>${esc(code)} · ${esc(s.title_hi || "")}</b><div style="margin-top:3px; line-height:1.5;">${esc(s.content_hi || "")}</div></div>`
+        ).join("");
+        const mds = ((V27.lifetime && V27.lifetime.mahadashas) || []).map(md =>
+          `<tr><td><b>${esc(planetName(md.lord))}</b></td><td>${fmtDigits(String(md.start || "").slice(0, 10))}</td><td>${fmtDigits(String(md.end || "").slice(0, 10))}</td></tr>`
+        ).join("");
+        return `<h3 style="margin-top:18px;">${T("Unified Annual Report (24 Sections)", "समेकित वार्षिक फलादेश (२४ खण्ड)")}</h3>` +
+          (dSec.summary ? `<div class="rule-card"><b>${T("Daily Note", "दैनिक संकेत")} (${fmtDigits(dSec.date_utc || "")})</b><div>${esc(dSec.summary[LANG] || dSec.summary.hi || "")}</div></div>` : "") +
+          secs +
+          (mds ? `<h3 style="margin-top:14px;">${T("Lifetime Mahadasha Horizon", "आजीवन महादशा क्रम")}</h3><div class="table-wrap"><table><thead><tr><th>${T("Lord", "स्वामी")}</th><th>${T("Start", "आरम्भ")}</th><th>${T("End", "समाप्ति")}</th></tr></thead><tbody>${mds}</tbody></table></div>` : "");
+      })() : "");
   }
 
   if (PRED && PRED.yearly_outlook) {
@@ -3435,9 +3448,23 @@ async function loadMaster() {
 }
 async function loadForecast() {
   document.getElementById("sub-dasha-forecast").innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
-  const res = await fetch("/v1/forecast", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()) });
-  FORECAST = res.ok ? await res.json() : null;
-  renderAll();
+  const hdr = { "Content-Type": "application/json" };
+  const body = JSON.stringify(payload());
+  try {
+    const [res, v27Res] = await Promise.all([
+      fetch("/v1/forecast", { method: "POST", headers: hdr, body }),
+      fetch("/v1/kundali/predictions/v27", { method: "POST", headers: hdr, body }),
+    ]);
+    FORECAST = res.ok ? await res.json() : null;
+    V27 = v27Res.ok ? await v27Res.json() : null;
+    if (!res.ok) {
+      document.getElementById("sub-dasha-forecast").innerHTML = `<p class="err">${T("Forecast failed", "फलादेश गणना विफल रही")}</p>`;
+      return;
+    }
+    renderAll();
+  } catch (e) {
+    document.getElementById("sub-dasha-forecast").innerHTML = `<p class="err">${esc(String(e))}</p>`;
+  }
 }
 async function loadUncertainty() {
   document.getElementById("tab-uncertainty").innerHTML = `<p class="muted">${I18N[LANG].computing}</p>`;
@@ -3463,7 +3490,7 @@ async function computeAll() {
   IS_DIRTY = false;
   st.textContent = I18N[LANG].computing;
   updateCalcPill("warn", I18N[LANG].computing);
-  FORECAST = null; UNCERTAINTY = null; ANALYSIS = null; MASTER = null; window.ASK_DATA = null;
+  FORECAST = null; V27 = null; UNCERTAINTY = null; ANALYSIS = null; MASTER = null; window.ASK_DATA = null;
   const body = JSON.stringify(payload());
   const hdr = { "Content-Type": "application/json" };
   try {

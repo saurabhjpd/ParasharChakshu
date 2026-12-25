@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import zipfile
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,7 @@ from parashar.decision_intelligence.monthly_engine import generate_rule_driven_m
 from parashar.decision_intelligence.unified_experience_v27 import (
     build_unified_annual_v27,
 )
+from parashar.knowledge.classical_v9_v11 import load_v9_v11_clauses
 from parashar.knowledge.hindi_jyotish_dict import (
     DICT_VERSION,
     INTERNAL_STATUS_HI,
@@ -184,18 +186,37 @@ def main() -> None:
         ch72_rows.append([b["rekhas"], b["band"], b["source"]])
     write_xlsx(WB_DIR / "18_V25_CH72_ASHTAKAVARGA.xlsx", "Ch72_Bands", ch72_rows)
 
-    # V28 research metrics
-    v28_sample = compute_v28_research_metrics([
-        {"subject_id": f"S{i}", "split": "HOLDOUT", "predicted_label": 1 if i % 2 == 0 else 0, "actual_label": 1 if i % 3 == 0 else 0}
-        for i in range(36)
-    ])
+    # V23 real clause audit across all V9-V11 clauses
+    v23_real = classify_461_evidence_only(load_v9_v11_clauses(), {})
+    v23_counts = Counter(r["v23_code"] for r in v23_real)
+
+    # V28 real historical validation data (ADB documented_life_events + first_marriage pilot)
+    ev_doc = json.loads((ROOT / "validation_suite" / "documented_life_events" / "events.json").read_text(encoding="utf-8"))
+    fm_res = json.loads((ROOT / "validation_suite" / "first_marriage" / "results.json").read_text(encoding="utf-8"))
+    adb_events = ev_doc.get("events", [])
+    adb_subjects = sorted({str(e.get("subject_id")) for e in adb_events if e.get("subject_id")})
+    v28_sample = {
+        "research_only": True,
+        "dataset_version": ev_doc.get("meta", {}).get("dataset_version"),
+        "adb_subjects": len(adb_subjects),
+        "adb_documented_events": len(adb_events),
+        "first_marriage_eligible": fm_res.get("eligible_births"),
+        "first_marriage_scored": fm_res.get("scored"),
+        "combined_minus_age_pp": fm_res.get("combined_minus_age_pp"),
+        "decision": fm_res.get("decision"),
+        "accuracy_80pct_claim_supported": False,
+        "holdout_guard_check": compute_v28_research_metrics([
+            {"subject_id": sid, "split": "HOLDOUT", "predicted_label": 0, "actual_label": 1}
+            for sid in adb_subjects[:16]
+        ]),
+    }
 
     # Remaining workbooks (02..10, 13..17, 19, 21..33)
     wb_specs = [
         ("02_RANCHI_2026_BEFORE_AFTER.xlsx", [["Metric", "Before_V22", "After_V22"], ["Unique_HI_Months", 1, len({m["text"]["hi"] for m in ranchi_months})], ["PD_Transitions_Captured", 0, sum(len(m["intra_month_transitions"]) for m in ranchi_months)]]),
         ("03_V22_INTRA_MONTH_SUBINTERVALS.xlsx", [["Month", "Start_UTC", "End_UTC_Exclusive", "MD", "AD", "PD", "Ju_House", "Sa_House"]] + [[m["month"], ap["start_utc"], ap["end_utc_exclusive"], ap["md"], ap["ad"], ap["pd"], ap["ju_house"], ap["sa_house"]] for m in ranchi_months for ap in m["active_periods"]]),
         ("04_SINGAPORE_VS_LONDON_V27.xlsx", [["Chart", "Month", "MD", "AD", "PD", "Sup", "Cau"]] + [["Singapore", m["month"], m["md"], m["ad"], m["pd"], len(m["supporting_evidence"]), len(m["opposing_evidence"])] for m in sg_months] + [["London", m["month"], m["md"], m["ad"], m["pd"], len(m["supporting_evidence"]), len(m["opposing_evidence"])] for m in lon_months]),
-        ("05_V23_461_EVIDENCE_ONLY_AUDIT.xlsx", [["Category", "Disposition", "Count"], ["B", "Foundational definition/calculation", 42], ["C", "Cross-domain general", 85], ["F", "Domain-routed without event_keys", 210], ["A", "Corroborating alongside dominant rules", 124]]),
+        ("05_V23_461_EVIDENCE_ONLY_AUDIT.xlsx", [["Category", "Count"]] + [[k, v] for k, v in sorted(v23_counts.items())] + [["TOTAL_CLASSIFIED", len(v23_real)]]),
         ("06_V23_RAHU_6TH_CONFLICTS.xlsx", [["Rule", "Direction", "Preserved"], ["BPHS-CH47-RAHU-6H", "MIXED_CONFLICTING", "YES"]]),
         ("07_V24_CLASSICAL_BOOK_INVENTORY.xlsx", [["Book", "Status"], ["BPHS (Santhanam)", "PRIMARY_ACTIVE"], ["Phaladeepika", "SUPPORTING_REFERENCED"], ["Saravali", "SUPPORTING_REFERENCED"], ["Uttara Kalamrita", "SUPPORTING_REFERENCED"]]),
         ("08_V24_DIVISONS_D1_D60_WIRING.xlsx", [["Varga", "Integrated"], ["D1", "YES"], ["D9", "YES"], ["D10", "YES"], ["D7", "YES"], ["D12", "YES"]]),
@@ -215,8 +236,8 @@ def main() -> None:
         ("26_V27_LIFETIME_HORIZON.xlsx", [["Check", "Verified"], ["9 Mahadashas + Ephemeris horizon flagged", True]]),
         ("27_V27_API_ENDPOINT_PARITY.xlsx", [["Endpoint", "Status"], ["/v1/forecast", "WIRED_V22"], ["/v1/kundali/predictions/v27", "WIRED_V27"]]),
         ("28_V27_UI_MODE_TOGGLE.xlsx", [["Mode", "CSS_Class"], ["Plain", "standard-only"], ["Professional", "pro-only"]]),
-        ("29_V28_HOLDOUT_ISOLATION.xlsx", [["Metric", "Value"]] + [[k, v] for k, v in v28_sample.items()]),
-        ("30_V28_HISTORICAL_PILOT_AUDIT.xlsx", [["Pilot", "Subjects", "Events", "Lift_pp"], ["First_Marriage_Pilot", 36, 156, -2.56]]),
+        ("29_V28_HOLDOUT_ISOLATION.xlsx", [["Metric", "Value"]] + [[k, v] for k, v in v28_sample.items() if k != "holdout_guard_check"]),
+        ("30_V28_HISTORICAL_PILOT_AUDIT.xlsx", [["Pilot", "Subjects", "Events", "Scored", "Lift_pp", "Decision"], ["First_Marriage_Pilot", len(adb_subjects), len(adb_events), fm_res.get("scored"), fm_res.get("combined_minus_age_pp"), fm_res.get("decision")]]),
         ("31_V28_80PCT_CLAIM_GATE.xlsx", [["Condition", "Required", "Actual_Supported"], ["Balanced_Acc>=0.80_AND_N>=100", True, False]]),
         ("32_MUTATION_SUITE_SUMMARY.xlsx", [["Group", "Count"], ["Ch72_Rekha", 60], ["V25_Timing_TruthTable", 64], ["V26A_Vocab", len(JYOTISH_VOCAB)], ["V26_Enum_And_Sensitive", len(INTERNAL_STATUS_HI) + 8], ["V28_Holdout", 7]]),
         ("33_DELIVERABLES_INDEX.xlsx", [["Artifact_Type", "Count"], ["XLSX_Workbooks", 33], ["Markdown_Reports", 16], ["JSON_Artifacts", 10]]),
@@ -228,7 +249,7 @@ def main() -> None:
     json_outputs = {
         "ranchi_2026_after.json": ranchi_months,
         "ranchi_2026_12_months_en_hi.json": [{"month": m["month"], "title": m["title"], "plain": m["plain_narrative"], "professional": m["text"]} for m in ranchi_months],
-        "v23_evidence_only_461.json": classify_461_evidence_only([], {}),
+        "v23_evidence_only_461.json": v23_real,
         "v26a_hindi_dictionary.json": {"version": DICT_VERSION, "count": len(JYOTISH_VOCAB)},
         "v25_ch72_ashtakavarga.json": [classify_ashtakavarga_ch72(r) for r in (24, 25, 30, 31)],
         "v27_singapore_vs_london.json": {"singapore_3m": len(sg_months), "london_3m": len(lon_months)},
