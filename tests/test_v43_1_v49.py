@@ -115,3 +115,30 @@ def test_v43_1_dasha_reading_endpoint_returns_200_json_and_postgres() -> None:
             os.environ.pop("KNOWLEDGE_BACKEND", None)
         else:
             os.environ["KNOWLEDGE_BACKEND"] = prev
+
+
+def test_v45_all_216_converted_rules_schema_and_uniqueness() -> None:
+    seen_rules: set[str] = set()
+    seen_outcomes: set[str] = set()
+    total = 0
+    for p in sorted(V45_DIR.glob("*.json")):
+        batch = json.loads(p.read_text(encoding="utf-8"))
+        assert batch["scoring_eligibility"] is False
+        assert batch["expert_review_status"] == "PENDING"
+        for r in batch["rules"]:
+            assert r["rule_id"] not in seen_rules, f"dup rule_id {r['rule_id']}"
+            seen_rules.add(r["rule_id"])
+            assert r["verse_uid"]
+            assert isinstance(r["condition_tree"], dict) and r["condition_tree"]
+            assert r["outcomes"]
+            for o in r["outcomes"]:
+                assert o["outcome_id"] not in seen_outcomes, f"dup outcome {o['outcome_id']}"
+                seen_outcomes.add(o["outcome_id"])
+                assert o["polarity"] in ("SUPPORT", "CAUTION", "MIXED")
+                assert o["en"] and o["hi"]
+            # Every rule must return UNKNOWN (never crash/fabricate MATCH) on empty facts
+            res = eval_condition_tree(r["condition_tree"], {})
+            assert res.status in ("UNKNOWN", "NO_MATCH", "UNSUPPORTED", "INVALID"), (r["rule_id"], res)
+            total += 1
+    assert total == 216
+

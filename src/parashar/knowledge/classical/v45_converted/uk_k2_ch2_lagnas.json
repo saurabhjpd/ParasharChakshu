@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-UK-K2CH2-B01",
+  "book_code": "UTTARA_KALAMRITA",
+  "chapter": "Kanda II, Chapter 2",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "UK-K2C2-03-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All trine lords confer welfare and act as functional benefics",
+      "title_hi": "सभी त्रिकोण स्वामी (पंचम व नवम भाव के स्वामी) कल्याणकारी एवं कार्यात्मक शुभ होते हैं",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "planet.lords_house",
+        "value": [5, 9]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-03-O01",
+          "polarity": "SUPPORT",
+          "en": "Lords of the 5th and 9th houses act as functional benefics and promote welfare.",
+          "hi": "पंचम और नवम भाव के स्वामी कार्यात्मक शुभ होकर कल्याण और उन्नति प्रदान करते हैं।",
+          "domains": ["functional_nature", "fortune"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'त्यर्थाय हस्ते' (likely refers to 3rd/6th/11th house lords being non-benefic; confirm in SME review)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-03-R02",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Natural benefic owning a kendra loses auspiciousness (Kendradhipati Dosha)",
+      "title_hi": "केंद्राधिपत्य दोष: केंद्र का स्वामी होने पर नैसर्गिक शुभ ग्रह शुभ फल नहीं देता",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.is_natural_benefic", "value": true},
+          {"op": "IN", "fact": "planet.lords_house", "value": [4, 7, 10]}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "planet.lords_house", "value": 1}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-03-O02",
+          "polarity": "CAUTION",
+          "en": "A natural benefic owning an angular house (4, 7, or 10) ceases to deliver pure auspicious results.",
+          "hi": "चतुर्थ, सप्तम या दशम भाव का स्वामी नैसर्गिक शुभ ग्रह विशुद्ध शुभ फल देने में असमर्थ हो जाता है।",
+          "domains": ["functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Sanskrit 'चोत्तरम्' indicates successively stronger effect in higher kendras (4 < 7 < 10). Preserved unclear_span: 'त्यर्थाय हस्ते'."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-03-R03",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Natural malefic owning a kendra ceases to give inauspicious results",
+      "title_hi": "केंद्र का स्वामी होने पर नैसर्गिक पाप ग्रह अशुभ फल नहीं देता",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.is_natural_malefic", "value": true},
+          {"op": "IN", "fact": "planet.lords_house", "value": [4, 7, 10]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-03-O03",
+          "polarity": "SUPPORT",
+          "en": "A natural malefic owning an angular house (4, 7, or 10) loses its natural maleficence.",
+          "hi": "केंद्र भावों (4, 7, 10) का स्वामी नैसर्गिक पाप ग्रह अपना अशुभत्व त्याग देता है।",
+          "domains": ["functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Effect intensifies in higher kendras ('चोत्तरम्': 4 < 7 < 10)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-03-R04",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "2nd and 12th lords act according to their association and other house lordship",
+      "title_hi": "द्वितीय और द्वादश भाव के स्वामी अपने सहचर व अन्य स्वामित्व के अनुसार फल देते हैं",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "planet.lords_house",
+        "value": [2, 12]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-03-O04",
+          "polarity": "MIXED",
+          "en": "The 2nd and 12th lords are neutral by themselves and deliver results shaped by their associates and second house lordship.",
+          "hi": "द्वितीयेश और व्ययेश तटस्थ होते हैं; वे अपने साथ जुड़े ग्रह तथा दूसरे स्वामित्व वाले भाव के अनुसार फल देते हैं।",
+          "domains": ["functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Concluding phrase 'अष्टमेशशुभदो भाग्यं व्ययाधीश्वरः' has minor textual ambiguity regarding the 8th/12th lord interplay; confirm in SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-04-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter or Venus as kendra lords become inauspicious and turn maraka if placed in a maraka house",
+      "title_hi": "केंद्रेश गुरु व शुक्र अशुभ होते हैं और मारक स्थान में स्थित होने पर प्रबल मारक बन जाते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.code", "value": ["JU", "VE"]},
+          {"op": "IN", "fact": "planet.lords_house", "value": [4, 7, 10]},
+          {"op": "IN", "fact": "planet.house", "value": [2, 7]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-04-O01",
+          "polarity": "CAUTION",
+          "en": "Jupiter or Venus owning a kendra and occupying a maraka house (2nd or 7th) acquires strong maraka potential.",
+          "hi": "केंद्राधिपति गुरु या शुक्र यदि मारक भाव (2 या 7) में स्थित हों तो प्रबल मारक प्रभाव देते हैं।",
+          "domains": ["longevity", "health", "functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse adds 'ज्ञस्तादृक् च तथा विधुश्च': Mercury and the Moon behave similarly, though with decreasing intensity compared to Jupiter and Venus."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-04-R02",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th lord is auspicious only if it also owns a trine, not by 8th lordship alone",
+      "title_hi": "अष्टमेश केवल त्रिकोण स्वामित्व के साथ ही शुभ होता है, एकाकी रूप से नहीं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.lords_house", "value": 8},
+          {"op": "IN", "fact": "planet.lords_house", "value": [5, 9]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-04-O02",
+          "polarity": "SUPPORT",
+          "en": "An 8th lord gains functional auspiciousness when it also rules a trine, rather than through 8th lordship alone.",
+          "hi": "अष्टमेश तभी शुभ फलकारी होता है जब वह त्रिकोण भाव का भी स्वामी हो।",
+          "domains": ["functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'भूजारस्य पतिस्त्रिकोणपतिताभाक्त्वे' (likely textual variant referring to the 8th/trine dual lordship rule; verify against standard edition)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-05-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu and Ketu strongly deliver results of the house occupied and associated lord",
+      "title_hi": "राहु और केतु जिस भाव में हों तथा जिस भावेश के साथ युत हों, उसके बलपूर्वक फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.code", "value": ["RA", "KE"]},
+          {"op": "EQ", "fact": "planet.is_associated_with_house_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-05-O01",
+          "polarity": "MIXED",
+          "en": "The lunar nodes strongly manifest the significations of the house they occupy and the house lord associated with them.",
+          "hi": "तमोग्रह (राहु-केतु) अपने स्थित भाव तथा युत भावेश के फल प्रबलता से प्रदान करते हैं।",
+          "domains": ["functional_nature", "dasha"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K2C2-05-R02",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Kendra and trikona lords in mutual relationship become auspicious yoga-makers even if otherwise tainted",
+      "title_hi": "केंद्र और त्रिकोण के स्वामियों का परस्पर संबंध उन्हें अन्य दोष होने पर भी शुभ योगकारक बनाता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "yoga.kendra_trikona_lord_relation", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-05-O02",
+          "polarity": "SUPPORT",
+          "en": "Mutual connection between a kendra lord and a trikona lord generates auspicious Rajayoga potential even if either carries secondary blemish.",
+          "hi": "केंद्रेश और त्रिकोणेश के मात्र संबंध से ही वे दोषयुक्त होने पर भी शुभ योगकारक बन जाते हैं।",
+          "domains": ["yoga", "status", "career"],
+          "events": ["promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K2C2-06-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th and 10th lords conjunct or in exchange form auspicious Dharma-Karmadhipati yoga",
+      "title_hi": "नवम और दशम के स्वामियों की युति या परस्पर परिवर्तन से धर्म-कर्माधिपति राजयोग बनता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "yoga.lords_9_10_conjunct", "value": true},
+          {"op": "EQ", "fact": "yoga.lords_9_10_exchange", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-06-O01",
+          "polarity": "SUPPORT",
+          "en": "Conjunction or mutual sign exchange between the 9th and 10th lords creates a happiness- and success-giving yoga maturing in their dashas.",
+          "hi": "धर्मेश और कर्मेश की युति अथवा व्यत्यास (परिवर्तन) से उनकी दशाओं में सुख, उन्नति व राजयोग फल मिलते हैं।",
+          "domains": ["yoga", "career", "status", "dasha"],
+          "events": ["promotion", "financial_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Verse notes that bhuktis of associated malefics during such yoga dashas bring inauspicious yoga-born effects."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-07-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu in kendra or trikona connected with a kendra or trikona lord becomes auspicious",
+      "title_hi": "केंद्र या त्रिकोण में स्थित राहु/केतु यदि केंद्रेश या त्रिकोणेश से युत हों तो शुभफलदायी होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.code", "value": ["RA", "KE"]},
+          {"op": "IN", "fact": "planet.house", "value": [1, 4, 5, 7, 9, 10]},
+          {
+            "any": [
+              {"op": "EQ", "fact": "planet.conjunct_kendra_lord", "value": true},
+              {"op": "EQ", "fact": "planet.conjunct_trikona_lord", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-07-O01",
+          "polarity": "SUPPORT",
+          "en": "The nodal planet acts as a yogakaraka and delivers auspicious outcomes.",
+          "hi": "तमोग्रह योगकारक होकर शुभ फल प्रदान करते हैं।",
+          "domains": ["yoga", "functional_nature", "dasha"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'धर्मेष्टकर्मपती' (clause likely states that 9th/10th lords should not be linked with the 8th/11th lord for pure yoga)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-08-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Maraka house lords, occupants, and associates bring affliction/danger during their dashas",
+      "title_hi": "मारक भाव (2 व 7) के स्वामी, उनमें स्थित पापी तथा उनसे संबद्ध ग्रह अपनी दशा में कष्ट देते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "dasha.md_lord_is_maraka_occupant_malefic", "value": true},
+          {"op": "EQ", "fact": "dasha.md_lord_is_maraka_lord", "value": true},
+          {"op": "EQ", "fact": "dasha.md_lord_associated_with_maraka", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-08-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened vulnerability and health/longevity caution during the dasha of a maraka factor (2nd house stronger than 7th; malefic occupant stronger than lord).",
+          "hi": "मारक ग्रहों की दशा में स्वास्थ्य एवं आयु के प्रति विशेष सावधानी अपेक्षित है (सप्तम से द्वितीय प्रबल, स्वामी से स्थित पापी प्रबल)।",
+          "domains": ["longevity", "health", "dasha"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse also defines longevity houses (8th and 3rd = 8th from 8th) and their 12th houses (7th and 2nd) as maraka places."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-09-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn connected with a maraka becomes the foremost killer during malefic dashas",
+      "title_hi": "पाप ग्रहों की दशाओं में मारक ग्रह से युक्त शनि अन्य सभी ग्रहों की अपेक्षा प्रमुख मारक होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord_is_malefic", "value": true},
+          {"op": "EQ", "fact": "SA.associated_with_maraka", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-09-O01",
+          "polarity": "CAUTION",
+          "en": "When Saturn associates with a maraka lord/occupant, it supersedes all other planets in maraka potency during malefic dashas.",
+          "hi": "मारक से संबद्ध शनि, पाप ग्रहों की दशाओं में अन्य ग्रहों को पीछे छोड़कर प्रमुख मारक/कष्टकारक बन जाता है।",
+          "domains": ["longevity", "health", "dasha"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Also notes that planets of similar nature ('सधर्मिणः') deliver the corresponding result in their own bhuktis."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-10-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In a trine lord's dasha, an unconnected kendra lord's bhukti does not give auspicious results",
+      "title_hi": "त्रिकोणेश की दशा में असंबद्ध केंद्रेश की भुक्ति शुभ फल नहीं देती",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord_houses", "value": [5, 9]},
+          {"op": "IN", "fact": "dasha.ad_lord_houses", "value": [4, 7, 10]},
+          {"op": "EQ", "fact": "dasha.md_ad_lords_related", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-10-O01",
+          "polarity": "CAUTION",
+          "en": "Without mutual relationship, a kendra lord's sub-period inside a trine lord's major period fails to deliver auspiciousness.",
+          "hi": "परस्पर संबंध के अभाव में त्रिकोणेश की महादशा के अंतर्गत केंद्रेश की अंतर्दशा शुभ फल देने में असमर्थ रहती है।",
+          "domains": ["dasha", "yoga"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'विमतानामानुगुण्येन'."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-11-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu and Ketu in good houses connected with their dispositor and benefics yield auspicious results",
+      "title_hi": "शुभ भावस्थ राहु-केतु यदि भावेश और शुभ ग्रहों से संबद्ध हों तो अपनी भुक्ति में शुभ फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "planet.code", "value": ["RA", "KE"]},
+          {"op": "EQ", "fact": "planet.in_good_house", "value": true},
+          {"op": "EQ", "fact": "planet.related_to_dispositor_and_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-11-O01",
+          "polarity": "SUPPORT",
+          "en": "The nodes yield favourable, yoga-supportive effects in their bhuktis when well placed and connected with their dispositor and benefics.",
+          "hi": "राहु-केतु शुभ भाव में स्थित होकर अपने राशीश और शुभ ग्रहों से संबद्ध होने पर शुभ फल देते हैं।",
+          "domains": ["dasha", "yoga"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'पापक्षगस्य'."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-12-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "During a malefic dasha, an unconnected malefic's bhukti yields severely adverse results",
+      "title_hi": "पाप ग्रह की महादशा में असंबद्ध पापी की भुक्ति अत्यंत अशुभ फल देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord_is_malefic", "value": true},
+          {"op": "EQ", "fact": "dasha.ad_lord_is_malefic", "value": true},
+          {"op": "EQ", "fact": "dasha.ad_lord_related_to_yoga", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-12-O01",
+          "polarity": "CAUTION",
+          "en": "Strong caution is indicated when an unconnected malefic sub-period runs within a malefic major period.",
+          "hi": "पाप दशा में योग से असंबद्ध पाप ग्रह की भुक्ति अत्यंत अशुभ परिणाम देती है।",
+          "domains": ["dasha", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Opening word 'आरूढौ' likely resumes reference to Rahu/Ketu from v.11."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-13-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn and its paired planet (Mars/Venus) deliver each other's results in mutual bhuktis",
+      "title_hi": "शनि और पार्थिव (मंगल/शुक्र) परस्पर भुक्तियों में एक-दूसरे के फल प्रदान करते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["SA", "MA"]},
+          {"op": "IN", "fact": "dasha.ad_lord", "value": ["SA", "MA"]},
+          {"op": "NEQ", "fact": "dasha.md_lord", "value": "dasha.ad_lord"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-13-O01",
+          "polarity": "MIXED",
+          "en": "In mutual dasha-bhukti, Saturn and 'parthiva' swap and deliver each other's results ('व्यत्यासतः स्वं फलं').",
+          "hi": "परस्पर दशा-भुक्ति में शनि और पार्थिव व्यत्यास (परिवर्तन) से एक-दूसरे का फल देते हैं।",
+          "domains": ["dasha"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'पार्थिव' literally denotes Mars (son of Earth), whereas the parallel Laghu Parashari verse states Saturn-Venus ('शनिशुक्रौ') swap results. Confirm intended pair in SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-13-R02",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mutual exchange between Lagna/sign lords and 9th/10th lords produces Rajayoga",
+      "title_hi": "लग्न/राशि स्वामियों अथवा नवम-दशम स्वामियों का परस्पर परिवर्तन राजयोगप्रद होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "yoga.lagna_sign_lord_exchange", "value": true},
+          {"op": "EQ", "fact": "yoga.lords_9_10_exchange", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-13-O02",
+          "polarity": "SUPPORT",
+          "en": "Mutual house exchange or conjunction between Dharma (9th) and Karma (10th) lords, or Lagna and sign lords, generates Rajayoga.",
+          "hi": "परस्पर आश्रय/स्थिति से धर्म-कर्माधिपति अथवा राश्यङ्गाधिपति राजयोग प्रदान करते हैं।",
+          "domains": ["yoga", "status", "career"],
+          "events": ["promotion"]
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'धर्मद्कर्मपती' (OCR for 'धर्मकर्मपती')."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-14-AR",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Aries Lagna: functional nature, Yogakaraka, and Maraka summary",
+      "title_hi": "मेष लग्न: शुभ, अशुभ, योगकारक व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "ARIES"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-14-AR-O01",
+          "polarity": "MIXED",
+          "en": "For Aries Ascendant: Mercury is malefic; Sun and Jupiter are benefic; Saturn and Jupiter form an auspicious yoga (Jupiter carries slight blemish); Venus is the maraka; Saturn etc. are not primary killers by themselves unless malefic.",
+          "hi": "मेष लग्न में बुध पापी; सूर्य व गुरु शुभ; शनि-गुरु योग शुभकारक (गुरु में किंचित् पापत्व); शुक्र मारक; शनि आदि स्वयं मारक नहीं होते जब तक पापसंयुक्त न हों।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Aries clause runs v.14a–c concluding at 'मेषोद्भवे'."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-14-TA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Taurus Lagna: functional nature, Yogakaraka Saturn, and Maraka summary",
+      "title_hi": "वृष लग्न: शुभ, अशुभ, योगकारक शनि व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "TAURUS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-14-TA-O01",
+          "polarity": "MIXED",
+          "en": "For Taurus Ascendant: Jupiter, Venus, and Moon are listed as inauspicious; Saturn and Sun are auspicious; Saturn is the supreme Yogakaraka/happiness-giver; Jupiter etc. do not kill alone unless acting as marakas.",
+          "hi": "वृष लग्न में गुरु, शुक्र और चन्द्र अशुभ; शनि व सूर्य शुभ; शनि परम योगकारक (राशिसुखप्रद); गुरु आदि अकेले मारक नहीं होते जब तक मारक-योग न हो।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Taurus clause spans v.14d ('जीवो भार्गवशीतगू...') through v.15b ('वृषभुवां')."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-15-GE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Gemini Lagna: functional nature, Yoga, and Maraka summary",
+      "title_hi": "मिथुन लग्न: शुभ, अशुभ, योग व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "GEMINI"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-15-GE-O01",
+          "polarity": "MIXED",
+          "en": "For Gemini Ascendant: Mars, Jupiter, and Sun are malefics; yoga is as stated before (Saturn-Jupiter conjunction); the Moon alone is not capable of killing, whereas others may.",
+          "hi": "मिथुन लग्न में मंगल, गुरु व सूर्य शत्रु/पापी; पूर्ववत् (शनि-गुरु) योग; चन्द्रमा अकेले मारक नहीं होता, अन्य ग्रह मारक हो सकते हैं।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Gemini clause runs v.15b–d concluding at 'एवं द्वन्द्वभवस्य'. 'योगः पूर्ववदेव' refers back to the Saturn-Jupiter yoga."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-15-CN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Cancer Lagna: functional nature, Yogakaraka Mars, and Maraka summary",
+      "title_hi": "कर्क लग्न: शुभ, अशुभ, योगकारक मंगल व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "CANCER"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-15-CN-O01",
+          "polarity": "MIXED",
+          "en": "For Cancer Ascendant: Venus and Mercury are malefics; Mars and Jupiter are benefics; Mars gives Rajayoga; Sun does not kill, while others may act as marakas.",
+          "hi": "कर्क लग्न में शुक्र व बुध पापी; मंगल व गुरु शुभ; मंगल योगकारक; सूर्य मारक नहीं होता, अन्य ग्रह मारक हो सकते हैं।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Cancer clause spans v.15d ('भार्गवबुधौ पापौ...') through v.16b ('कौलीरे')."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-16-LE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Leo Lagna: functional nature, Yoga, and Maraka summary",
+      "title_hi": "सिंह लग्न: शुभ, अशुभ, योग व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "LEO"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-16-LE-O01",
+          "polarity": "MIXED",
+          "en": "For Leo Ascendant: text reads Mercury and Venus as 'शुभदौ' (see ambiguity); Mars and Jupiter are benefic; Jupiter+Venus conjunction is not auspicious; Mercury etc. are marakas.",
+          "hi": "सिंह लग्न में मंगल व गुरु शुभ; गुरु-शुक्र योग शुभ नहीं है; बुध आदि मारक होते हैं। (मूल पाठ में 'बुधभार्गवौ च शुभदौ' लिखा है, देखें टिप्पणी)।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Leo clause runs v.16b–d concluding at 'एवं सिंहभुवः'.",
+        "CRITICAL OCR/MANUSCRIPT VARIANT: Text prints 'बुधभार्गवौ च शुभदौ' (Mercury & Venus benefic), whereas standard Laghu Parashari reads 'अशुभदौ' (malefic) for Leo Lagna. Flagged for SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-16-VI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Virgo Lagna: functional nature, Yoga, and Maraka summary",
+      "title_hi": "कन्या लग्न: शुभ, अशुभ, योग व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "VIRGO"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-16-VI-O01",
+          "polarity": "MIXED",
+          "en": "For Virgo Ascendant: Mars, Jupiter, and Moon are malefics; Venus is benefic; 'भृग्विन्दू' (Venus+Moon in text) listed as yoga-givers; Venus ('सितो') listed as maraka rather than others.",
+          "hi": "कन्या लग्न में मंगल, गुरु व चन्द्र पापी; शुक्र शुभ; पाठानुसार शुक्र-चन्द्र योगकारक तथा शुक्र मारक (अन्य नहीं)।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Virgo clause spans v.16d ('कुजेज्यशशिनः पापाः...') through v.17b ('एवं स्त्री जनुषो').",
+        "Text prints 'भृग्विन्दू' (Venus+Moon) and 'हन्ता सितो'; standard Laghu Parashari expects Venus+Mercury ('भृगुबुधौ') as yoga-givers and Mars/Jupiter rather than Venus as maraka. Flagged for SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-17-LI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Libra Lagna: functional nature, Moon-Mercury Rajayoga, and Maraka summary",
+      "title_hi": "तुला लग्न: शुभ, अशुभ, चन्द्र-बुध राजयोग व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "LIBRA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-17-LI-O01",
+          "polarity": "MIXED",
+          "en": "For Libra Ascendant: Jupiter, Sun, and Mars are malefics; Saturn and Mercury are benefics; Moon (10th) with its son Mercury (9th) forms Rajayoga; Mars/Jupiter-Sun are maraka factors.",
+          "hi": "तुला लग्न में गुरु, सूर्य व मंगल पापी; शनि व बुध शुभ; चन्द्र-बुध युति राजयोगप्रद; मंगल व गुरु-सूर्य मारक।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Libra clause runs v.17b–d concluding at 'तुलाजन्मनः'.",
+        "Preserved unclear_span: 'गुरुस्त्वनकुजौ' (OCR for 'गुरुर्दिनकरकुजौ' / Jupiter, Sun, Mars)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-18-SC",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Scorpio Lagna: functional nature, Sun-Moon Rajayoga, and Maraka summary",
+      "title_hi": "वृश्चिक लग्न: शुभ, अशुभ, सूर्य-चन्द्र राजयोग व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "SCORPIO"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-18-SC-O01",
+          "polarity": "MIXED",
+          "en": "For Scorpio Ascendant: Mercury, Mars, and Venus are inauspicious; Moon alone is auspicious; Sun and Moon produce special yoga results; Jupiter does not kill by itself; Mercury etc. are marakas.",
+          "hi": "वृश्चिक लग्न में बुध, मंगल व शुक्र अशुभ; अकेला चन्द्र शुभ; सूर्य-चन्द्र विशेष राजयोगफलदायी; गुरु स्वयं मारक नहीं, बुध आदि मारक।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Scorpio clause runs v.18a–c concluding at 'वृश्चिके जन्मनः'."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-18-SG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sagittarius Lagna: functional nature, Sun-Mercury yoga, and Maraka summary",
+      "title_hi": "धनु लग्न: शुभ, अशुभ, सूर्य-बुध योग व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "SAGITTARIUS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-18-SG-O01",
+          "polarity": "MIXED",
+          "en": "For Sagittarius Ascendant: Venus is inauspicious; Mars and Sun are auspicious; Sun and Mercury form yoga; Mercury does not kill alone, while Venus etc. act as marakas.",
+          "hi": "धनु लग्न में शुक्र अशुभ; मंगल व सूर्य शुभ; सूर्य-बुध योगकारक; बुध अकेले मारक नहीं, शुक्र आदि मारक।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Sagittarius clause spans v.18d ('शुक्रोऽप्येवमितोऽशुभः...') through v.19b ('एवं चापभुवः').",
+        "Syntax of 'योगो भास्करसौम्ययोर्निधनकृद् ज्ञो नैव भृग्वादयः' warrants SME confirmation regarding whether 'निधनकृद्' negates Mercury alone."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-19-CP",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Capricorn Lagna: functional nature, Yogakaraka Venus, and Maraka summary",
+      "title_hi": "मकर लग्न: शुभ, अशुभ, योगकारक शुक्र व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "CAPRICORN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-19-CP-O01",
+          "polarity": "MIXED",
+          "en": "For Capricorn Ascendant: Mars, Jupiter, and Sun (text reads 'सौख्यदा' — see ambiguity); Venus and Mercury are benefics; Venus is the Yogakaraka; Saturn does not kill by itself; Mars etc. are chief marakas.",
+          "hi": "मकर लग्न में शुक्र व बुध शुभ; शुक्र योगकारक; शनि स्वयं मारक नहीं; मंगल आदि मुख्य मारक। (मंगल, गुरु, सूर्य के लिए पाठ में 'सौख्यदा' है — देखें टिप्पणी)।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Capricorn clause runs v.19b–d concluding at 'मृगभूयोगंकरोऽस्य स्मृतः'.",
+        "Preserved unclear_span: 'करोत्यारतो'.",
+        "CRITICAL OCR/MANUSCRIPT VARIANT: Text prints 'कुजाङ्गिरसभासः सौख्यदा' where standard Laghu Parashari reads 'पापाः' (Mars, Jupiter, Sun are malefic for Capricorn)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-20-AQ",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Aquarius Lagna: functional nature, Yogakaraka Venus, and Maraka summary",
+      "title_hi": "कुंभ लग्न: शुभ, अशुभ, योगकारक शुक्र व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "AQUARIUS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-20-AQ-O01",
+          "polarity": "MIXED",
+          "en": "For Aquarius Ascendant: Jupiter, Moon, and Mars are inauspicious; Venus is auspicious (Mars also mentioned near yoga); Jupiter does not kill; Mars and Sun are marakas.",
+          "hi": "कुंभ लग्न में गुरु, चन्द्र व मंगल अशुभ; शुक्र शुभ; गुरु मारक नहीं; मंगल व सूर्य मारक।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Aquarius clause runs v.20a–b concluding at 'घटे'."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-20-PI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Pisces Lagna: functional nature, Mars-Jupiter yoga, and Maraka summary",
+      "title_hi": "मीन लग्न: शुभ, अशुभ, मंगल-गुरु योग व मारक ग्रह",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.sign",
+        "value": "PISCES"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-20-PI-O01",
+          "polarity": "MIXED",
+          "en": "For Pisces Ascendant: Mars and Jupiter form yoga; Mars does not kill by itself; Saturn etc. act as marakas when endowed with maraka traits. (Text has 'शुभौ'/'पातौ' variants for Saturn-Venus / Mars-Moon; see ambiguities.)",
+          "hi": "मीन लग्न में मंगल और गुरु योगकारक; मंगल स्वयं मारक नहीं, शनि आदि मारक लक्षण होने पर मारक होते हैं। (शनि-शुक्र व मंगल-चन्द्र के संदर्भ में पाठभेद संभव — देखें टिप्पणी)।",
+          "domains": ["functional_nature", "yoga", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse boundary: Pisces clause spans v.20c ('मन्दः शुक्रकविः...') through v.21a ('एवं मीनभुवः').",
+        "Preserved unclear_span: 'पातौ'.",
+        "CRITICAL OCR/MANUSCRIPT VARIANT: 'मन्दः शुक्रकविः शुभौ कुजविधू पातौ' appears inverted/corrupt vs standard Laghu Parashari (Saturn/Venus malefic, Mars/Moon benefic for Pisces). Flagged for SME review."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-21-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic planets deliver auspicious results for children, spouse, father, and gains in their dashas and bhuktis",
+      "title_hi": "शुभ ग्रह अपनी दशा-भुक्तियों में संतान, दांपत्य, पिता और लाभ से संबंधित शुभ फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.lord_is_functional_benefic", "value": true},
+          {"op": "EQ", "fact": "dasha.lord_has_stable_association", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-21-O01",
+          "polarity": "SUPPORT",
+          "en": "Functional benefics, assessed by association and stability, confer auspicious results concerning children, spouse, father, and gains in their own dashas and bhuktis.",
+          "hi": "साहचर्य और स्थिरता के विचार से शुभ ग्रह अपनी दशा-भुक्तियों में संतान, दांपत्य, पितृत्व और लाभ संबंधी श्रेष्ठ फल देते हैं।",
+          "domains": ["dasha", "children", "marriage", "family", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K2C2-23-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn in Lagna in Capricorn, Aquarius, or Sagittarius confers wealth and prosperity",
+      "title_hi": "मकर, कुंभ या धनु लग्न में स्थित शनि लक्ष्मी/संपत्ति प्रदान करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "SA.house", "value": 1},
+          {"op": "IN", "fact": "lagna.sign", "value": ["CAPRICORN", "AQUARIUS", "SAGITTARIUS"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-23-O01",
+          "polarity": "SUPPORT",
+          "en": "Saturn posited in the Ascendant in Capricorn, Aquarius, or Sagittarius bestows wealth and prosperity.",
+          "hi": "मकर, कुंभ अथवा धनु लग्न में लग्नस्थ शनि धन व समृद्धि प्रदान करता है।",
+          "domains": ["finance", "status"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'असिघटीचापेषु' ('असि' likely OCR for Capricorn/Makara alongside 'घटी'=Aquarius and 'चाप'=Sagittarius; confirm in SME review)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-24-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn in the 8th from the 9th lord in an odd navamsha indicates loss of fortune",
+      "title_hi": "भाग्येश से अष्टम में विषम नवांशगत शनि भाग्योन्नति में बाधा/च्युति देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "SA.house_from_lord_9", "value": 8},
+          {"op": "EQ", "fact": "SA.navamsha_parity", "value": "ODD"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-24-O01",
+          "polarity": "CAUTION",
+          "en": "Saturn placed in the 8th house from the 9th lord while occupying an odd navamsha signals setback or loss of fortune.",
+          "hi": "भाग्येश से अष्टम भाव में स्थित शनि यदि विषम नवांश में हो तो भाग्य-च्युति की आशंका बनती है।",
+          "domains": ["fortune", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'पापद्वचये' (from the earlier longevity clause in the same verse)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-25-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct Venus with its dispositor in a kendra or trikona grants steady growth of vehicles and prosperity",
+      "title_hi": "चन्द्र-शुक्र युति और उनके भावेश की केंद्र या त्रिकोण में स्थिति से स्थिर वाहन सुख व समृद्धि बढ़ती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "MO.conjunct_VE", "value": true},
+          {"op": "IN", "fact": "MO.dispositor_house", "value": [1, 4, 5, 7, 9, 10]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-25-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates steady growth in conveyances/vehicles and enduring material prosperity.",
+          "hi": "वाहनों में स्थिर अभिवृद्धि एवं सुस्थिर श्री/संपन्नता के संकेत देता है।",
+          "domains": ["property", "finance"],
+          "events": ["property_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'चेद्वाङ्मृति' (from the final longevity clause of v.25)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-26-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus or 8th lord from 9th conjunct Rahu/Ketu indicates loss of fortune",
+      "title_hi": "भाग्य से अष्टमेश या शुक्र यदि राहु-केतु से युत हों तो भाग्य व्यय/हानि की आशंका",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "EQ", "fact": "VE.conjunct_nodes", "value": true}
+            ]
+          },
+          {
+            "all": [
+              {"op": "EQ", "fact": "house_lord_from_9_8th.conjunct_nodes", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-26-O01",
+          "polarity": "CAUTION",
+          "en": "Caution regarding erosion or setback of fortune ('भाग्यव्ययं') when Venus or the 8th lord from the 9th associates with the lunar nodes.",
+          "hi": "राहु-केतु से संबद्ध शुक्र अथवा भाग्य से अष्टमेश (चतुर्थेश) के कारण भाग्य व्यय/हानि के प्रति सावधानी।",
+          "domains": ["fortune", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Preserved unclear_span: 'आयुर्न्हैंन्यमुता' (from the concluding line of v.26)."
+      ]
+    },
+    {
+      "rule_id": "UK-K2C2-29-R01",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 4th/8th from Venus and 7th lord/Venus hemmed by malefics without benefic aspect warn of severe hazard",
+      "title_hi": "शुक्र से 4/8 में पाप ग्रह, पापकर्मरी में सप्तमेश व शुक्र तथा शुभ दृष्टि का अभाव हो तो अग्नियोग/दुर्घटना से सावधानी",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "VE.malefics_in_4_8_from", "value": true},
+          {"op": "EQ", "fact": "lord_7_and_VE.papakartari", "value": true},
+          {"op": "EQ", "fact": "lord_7_and_VE.benefic_aspect", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K2C2-29-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of fire or sudden hazard affecting the couple when Venus and the 7th lord are severely afflicted without benefic aspect.",
+          "hi": "शुभ दृष्टि के बिना शुक्र व सप्तमेश के गंभीर पाप-प्रभाव में होने पर वधू-वर के लिए अग्नि/दुर्घटना से विशेष सावधानी।",
+          "domains": ["marriage", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

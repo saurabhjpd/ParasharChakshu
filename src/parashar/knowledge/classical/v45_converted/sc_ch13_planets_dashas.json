@@ -1,0 +1,1128 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH13-B02",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 13",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-13-GEN-AV-DIPTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dipta (exalted) Mahadasha lord confers authority, courage, wealth, vehicles, domestic joy, and royal honour",
+      "title_hi": "दीप्त (उच्चस्थ) ग्रह की दशा में अधिकार, उत्साह, धन, वाहन, दांपत्य-संतान सुख व राजकीय सम्मान",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "DIPTA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-DIPTA-O01",
+          "polarity": "SUPPORT",
+          "en": "Authority over land, enthusiasm, valor, wealth, vehicles, spouse and children happiness, respect from kin, royal honour, and learning.",
+          "hi": "भूमि व अधिकार, उत्साह, पराक्रम, धन, वाहन, जीवनसाथी-संतान सुख, स्वजनों में सम्मान, राजकीय मान और विद्या लाभ।",
+          "domains": ["status", "property", "finance", "family", "education"],
+          "events": ["promotion", "property_gain", "financial_gain"]
+        }
+      ],
+      "ambiguities": ["Per v.3, Dipta = exalted planet (उच्चस्थः खेचरो दीप्तः)."]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-SVASTHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Svastha Mahadasha lord supports health, wealth, learning, fame, property, family, and dharma",
+      "title_hi": "स्वस्थ ग्रह की दशा में स्वास्थ्य, धन, विद्या, यश, भूमि, परिवार व धर्म सुख",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "SVASTHA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-SVASTHA-O01",
+          "polarity": "SUPPORT",
+          "en": "Good health, wealth and comfort, learning, fame, affection, prestige, spouse, land, children, and dharmic conduct.",
+          "hi": "स्वास्थ्य, धन-सुख, विद्या, यश, स्नेह, महत्त्व, जीवनसाथी, भूमि, संतान और धर्म की प्राप्ति।",
+          "domains": ["health", "finance", "education", "status", "family"],
+          "events": ["financial_gain", "property_gain"]
+        }
+      ],
+      "ambiguities": [
+        "Per v.3, Svastha is defined with the phrase स्वक्षेत्रमित्रभे (own or friendly sign).",
+        "Compound नृपात्कृभ्य is slightly corrupted (likely नृपात्कृपा/लभ्य, favour from ruler)."
+      ]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-MUDITA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mudita (friend's sign) Mahadasha lord grants clothes, land, children, wealth, dharma, charity, and ornaments",
+      "title_hi": "मुदित (मित्रराशिस्थ) ग्रह की दशा में वस्त्र, भूमि, संतान, धन, धैर्य, धर्म-श्रवण व दान लाभ",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "MUDITA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-MUDITA-O01",
+          "polarity": "SUPPORT",
+          "en": "Gains of fine clothes, land, fragrances, children, wealth, fortitude, sacred discourse, charity, vehicles, and ornaments.",
+          "hi": "वस्त्र, भूमि, सुगंध, संतान, धन, धैर्य, पुराण-धर्म श्रवण, दान, वाहन और आभूषणों की प्राप्ति।",
+          "domains": ["finance", "property", "family", "spirituality"],
+          "events": ["financial_gain", "property_gain"]
+        }
+      ],
+      "ambiguities": ["Per v.3, Mudita = planet in a friend's sign (मुदितो मित्रभे)."]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-SHANTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Shanta Mahadasha lord bestows comfort, courage, land, family, scriptural learning, wealth, and royal regard",
+      "title_hi": "शांत ग्रह की दशा में सुख, धैर्य, भूमि, परिवार, विद्या, धर्मशास्त्र, धन व राजकीय सम्मान",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "SHANTA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-SHANTA-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, fortitude, land, children, spouse, learning, dharmashastra study, ample wealth, and esteem from rulers.",
+          "hi": "सुख, धैर्य, भूमि, संतान, जीवनसाथी, विद्या, धर्मशास्त्र में रुचि, प्रचुर धन और शासकों से सम्मान।",
+          "domains": ["family", "property", "education", "finance", "status"],
+          "events": ["financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": ["Definition of Shanta in v.3 is terse (शांतस्त्वपरो — generally benefic varga/auspicious neutral state)."]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-HINA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Hina Mahadasha lord warns of displacement, kin opposition, low livelihood, alienation, and illness",
+      "title_hi": "हीन ग्रह की दशा में स्थानच्युति, स्वजन विरोध, हीन वृत्ति, जन-परित्याग व रोग पीड़ा",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "HINA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-HINA-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of position/place, opposition from relatives, diminished livelihood, social isolation, and vulnerability to illness.",
+          "hi": "स्थानच्युति, स्वजनों से विरोध, हीन आजीविका, समाज से अलगाव और रोगों से पीड़ा।",
+          "domains": ["career", "family", "health", "status"],
+          "events": ["career_setback"]
+        }
+      ],
+      "ambiguities": ["Text does not explicitly define Hina in v.3–4 beyond distinguishing it from Shanta/Duhkhita."]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-DUHKHITA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Duhkhita (enemy sign) Mahadasha lord brings manifold sorrows, foreign travel, kin separation, and fear of authorities/theft",
+      "title_hi": "दुःखान्वित (शत्रुराशिस्थ) ग्रह की दशा में विविध दुःख, विदेशवास, स्वजन वियोग व चोर-शासक भय",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "DUHKHITA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-DUHKHITA-O01",
+          "polarity": "CAUTION",
+          "en": "Recurring distress, foreign stay, separation from relatives, fear of theft or authorities, and risk of blame/accusation.",
+          "hi": "नित्य विविध दुःख, विदेशगमन, बंधु-वियोग, चोर व शासकों से भय तथा लांछन का जोखिम।",
+          "domains": ["travel", "family", "legal", "finance"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Per v.4, Duhkhita = planet in an enemy's sign (शत्रुभे दुःख संयुत्तो)."]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-VIKALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Vikala (malefic-conjunct) Mahadasha lord brings mental anguish, elder bereavement risk, and loss of possessions",
+      "title_hi": "विकल (पापयुक्त) ग्रह की दशा में मानसिक विकार, पित्रादि कष्ट तथा स्त्री-पुत्र-वाहन-वस्त्र की पीड़ा",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "VIKALA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-VIKALA-O01",
+          "polarity": "CAUTION",
+          "en": "Distress, mental agitation, serious setback to father/elders, and loss or trouble involving spouse, children, vehicles, clothes, and theft.",
+          "hi": "विकलता, मनोविकार, पिता या गुरुजनों को कष्ट/वियोग तथा परिवार, वाहन व वस्त्रों को चोर-पीड़ा।",
+          "domains": ["health", "family", "finance"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Per v.4, Vikala = planet conjunct a malefic (विकलः पापसंयुतः)."]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-KHALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Khala (defeated in planetary war) Mahadasha lord warns of quarrels, separation from father, wealth/land loss, and censure",
+      "title_hi": "खल (युद्ध में पराजित) ग्रह की दशा में कलह, पितृ-वियोग, धन-भूमि नाश व स्वजनों से निंदा",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "KHALA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-KHALA-O01",
+          "polarity": "CAUTION",
+          "en": "Quarrels, separation from father, public enmity, loss of wealth and land, and criticism from relatives.",
+          "hi": "कलह, पिता से वियोग, लोगों से शत्रुता, धन-भूमि की हानि और स्वजनों से निंदा।",
+          "domains": ["family", "finance", "property", "status"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Per v.4, Khala = planet defeated in planetary war (खलः पराजितो ज्ञेयः)."]
+    },
+    {
+      "rule_id": "SC-13-GEN-AV-KOPI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Kopi (conjunct Sun/combust) Mahadasha lord warns of loss of learning, fame, spouse, wealth, and land",
+      "title_hi": "कोपी (सूर्ययुक्त/अस्त) ग्रह की दशा में विविध कष्ट तथा विद्या, यश, स्त्री, धन व भूमि की हानि",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.avastha", "value": "KOPI"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-GEN-AV-KOPI-O01",
+          "polarity": "CAUTION",
+          "en": "Manifold hardships, erosion of learning, fame, domestic well-being, wealth, and land, with risk of institutional financial loss.",
+          "hi": "अनेक प्रकार के कष्ट, विद्या, यश, स्त्री, धन व भूमि की हानि तथा शासकीय आर्थिक जोखिम।",
+          "domains": ["finance", "property", "status", "family", "education"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Per v.4, Kopi = planet conjunct the Sun (कोपी स्यादर्कसंयुतः)."]
+    },
+    {
+      "rule_id": "SC-13-SU-DEB",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:20",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Sun Mahadasha cautions of loss of honor/wealth, authority wrath, and family disrepute",
+      "title_hi": "नीचस्थ सूर्य की दशा में राजकोप से मान-धन हानि तथा बंधु-पित्रादि कष्ट व अपकीर्ति",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "DIGNITY", "fact": "SU.dignity", "value": "DEBILITATED"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-DEB-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of honour and wealth through displeasure of authorities, strain to kin, children, friends, spouse, and disrepute affecting parents/elders.",
+          "hi": "राजकोप से मान-धन हानि, बंधुओं व संतान-मित्र-स्त्री पक्ष में कष्ट तथा पिता/पूर्वजों की अपकीर्ति।",
+          "domains": ["status", "finance", "family", "career"],
+          "events": ["financial_pressure", "career_setback"]
+        }
+      ],
+      "ambiguities": ["Sun debilitation sign = Libra (sign 7)."]
+    },
+    {
+      "rule_id": "SC-13-SU-MT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:22",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moolatrikona Sun Mahadasha grants land, wealth, family joy, royal patronage, vehicles, and authority",
+      "title_hi": "मूलत्रिकोणस्थ सूर्य की दशा में भूमि, धन, परिवार सुख, राजाश्रय, वाहन व अधिकार प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "DIGNITY", "fact": "SU.dignity", "value": "MOOLATRIKONA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-MT-O01",
+          "polarity": "SUPPORT",
+          "en": "Prosperity in land, wealth, spouse, children, and kin; patronage of authorities, livestock/friend gains, home comfort, vehicles, and authority.",
+          "hi": "भूमि, धन, जीवनसाथी, संतान व बंधु सुख, राजाश्रय, गोधन-मित्र लाभ, स्वस्थान-वाहन और अधिकार।",
+          "domains": ["property", "finance", "family", "status"],
+          "events": ["property_gain", "financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-OWN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:23",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Own-sign Sun Mahadasha confers kin harmony, agriculture/wealth, fame, learning, royal honor, and land",
+      "title_hi": "स्वक्षेत्रस्थ सूर्य की दशा में स्वजन सुख, कृषि-धन, कीर्ति, विद्या, राजपूजा व भूमि लाभ",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "DIGNITY", "fact": "SU.dignity", "value": "OWN_SIGN"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-OWN-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness with relatives, agricultural and financial growth, fame, learning, coveted royal honour, and acquisition of one's own land.",
+          "hi": "स्वजनों का सुख, कृषि-धन व यश की वृद्धि, विद्या प्राप्ति, राजसम्मान और स्वभूमि का लाभ।",
+          "domains": ["family", "finance", "status", "property", "education"],
+          "events": ["financial_gain", "property_gain", "promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-ENEMY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:25",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Enemy-sign Sun Mahadasha brings sorrow, family/wealth setbacks, disputes, and parental friction",
+      "title_hi": "शत्रुराशिस्थ सूर्य की दशा में दुःख, संतान-धन-स्त्री हानि, राज-अग्नि-चोर भय, विवाद व पितृ विरोध",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "DIGNITY", "fact": "SU.dignity", "value": "ENEMY_SIGN"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-ENEMY-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, setbacks to children/wealth/spouse, hazards from authorities/fire/theft, disputes, and conflict with parents through the Dasha.",
+          "hi": "दुःख, संतान-धन-जीवनसाथी की हानि, राज-अग्नि-चोर से संकट, विवाद और माता-पिता से विरोध।",
+          "domains": ["family", "finance", "legal"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-CONJ-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:31",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun conjunct malefic Mahadasha causes mental distress, poor lifestyle, and financial depletion",
+      "title_hi": "पापयुक्त सूर्य की दशा में मानसिक क्लेश, कुभोजन-कुवस्त्र तथा कुशीलता से धन क्षय",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "EQ", "fact": "SU.conjunct_malefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-CONJ-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Persistent mental strain, unwholesome diet/attire, and depletion of personal wealth through poor conduct.",
+          "hi": "नित्य मानसिक पीड़ा, खराब खानपान-वस्त्र तथा अनुचित आचरण से धन की हानि।",
+          "domains": ["health", "finance"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-CONJ-BENEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:32",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun conjunct benefic Mahadasha grants comfort, land, wealth, clothes, and joyful gatherings",
+      "title_hi": "शुभयुक्त सूर्य की दशा में सुख, भूमि, धन, वस्त्र तथा इष्टजनों संग आनंदगोष्ठी",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "EQ", "fact": "SU.conjunct_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-CONJ-BENEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, land, wealth, fine clothes, joy with loved ones, social harmony with relatives, and auspicious speech.",
+          "hi": "सुख, भूमि, धन, वस्त्र लाभ, प्रियजनों संग आनंद, स्वजनों की संगति और मंगलमय संवाद।",
+          "domains": ["property", "finance", "family"],
+          "events": ["property_gain", "financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:37",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in exalted Navamsha (D9) brings valor-driven livelihood and prosperity, with caution for paternal side",
+      "title_hi": "उच्च नवांशस्थ सूर्य की दशा में प्रतापजनित आजीविका व श्रीवृद्धि, पर पितृपक्ष में कष्ट संकेत",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "VARGA_SIGN", "fact": "SU.d9_sign", "value": 1}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-EXALT-D9-O01",
+          "polarity": "MIXED",
+          "en": "Livelihood earned through vigor, great prosperity, pleasures, and gains of clothes/spouse; accompanied by caution regarding the paternal side.",
+          "hi": "पराक्रम से आजीविका, महान समृद्धि, सुख-विलास तथा स्त्री-वस्त्र लाभ; किंतु पितृपक्ष के प्रति सावधानी।",
+          "domains": ["career", "finance", "family"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": ["Sun exalted Navamsha = Aries (sign 1)."]
+    },
+    {
+      "rule_id": "SC-13-SU-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:38",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in debilitated Navamsha (D9) warns of family/land loss, foreign travel, alienation, and fever/urinary ailments",
+      "title_hi": "नीच नवांशस्थ सूर्य की दशा में स्त्री-धन-भूमि हानि, विदेशगमन, जन-परित्याग व ज्वर-मेहरोग",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "VARGA_SIGN", "fact": "SU.d9_sign", "value": 7}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-DEB-D9-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of spouse/wealth/land, foreign travel, alienation and criticism by relatives, mental unrest, fever, and urinary disorders.",
+          "hi": "स्त्री-धन-भूमि की हानि, विदेशगमन, समाज-बंधुओं से निंदा, मनोविकार तथा ज्वर/मूत्ररोग का भय।",
+          "domains": ["finance", "property", "travel", "health", "family"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Sun debilitated Navamsha = Libra (sign 7)."]
+    },
+    {
+      "rule_id": "SC-13-SU-H6",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:40",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th-house Sun Mahadasha warns of wealth loss, distress, abdominal/wasting illness, and urinary ailments",
+      "title_hi": "षष्ठस्थ सूर्य की दशा में धनहानि, अति दुःख, गुल्म-क्षय तथा मूत्रकृच्छ्र/प्रमेह रोग",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "HOUSE", "fact": "SU.house", "value": 6}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-H6-O01",
+          "polarity": "CAUTION",
+          "en": "Financial loss, heavy distress, abdominal/wasting ailments, and difficulty with urinary disorders (prameha).",
+          "hi": "धन की हानि, अत्यधिक दुःख, गुल्म/क्षय जैसे रोग और मूत्रकृच्छ्र या प्रमेह की संभावना।",
+          "domains": ["finance", "health"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-H7",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:46",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "7th-house Sun Mahadasha warns of spouse health strain and unwholesome diet",
+      "title_hi": "सप्तमस्थ सूर्य की दशा में जीवनसाथी को रोग/कष्ट तथा रूक्ष-कुत्सित भोजन",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "HOUSE", "fact": "SU.house", "value": 7}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-H7-O01",
+          "polarity": "CAUTION",
+          "en": "Health vulnerability or severe setback to the spouse, along with poor, unwholesome diet lacking dairy/ghee.",
+          "hi": "जीवनसाथी के स्वास्थ्य में कष्ट/संकट तथा दूध-दही-घी रहित असंतुलित व खराब भोजन।",
+          "domains": ["marriage", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:41",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th-house Sun Mahadasha warns of bodily distress, fire fear, fevers, eye/cough trouble, and loss of position",
+      "title_hi": "अष्टमस्थ सूर्य की दशा में शारीरिक कष्ट, अग्निभय, ज्वर, नेत्रविकार, कास व पदच्युति",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "HOUSE", "fact": "SU.house", "value": 8}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-H8-O01",
+          "polarity": "CAUTION",
+          "en": "Physical hardship, fire hazard, quartan/intermittent fever, eye disorders, cough, digestive fever, and loss of status/position.",
+          "hi": "देहिक कष्ट, अग्निभय, चातुर्थिक ज्वर, नेत्रविकार, खाँसी, अतिसार और पदच्युति।",
+          "domains": ["health", "career", "status"],
+          "events": ["career_setback"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:47",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th-house Sun Mahadasha confers authority, wealth, courage, career success, fame, victory, and royal honor",
+      "title_hi": "दशमस्थ सूर्य की दशा में राज्यार्थ लाभ, धैर्य, उद्योग सिद्धि, यश, विवाद विजय व राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "HOUSE", "fact": "SU.house", "value": 10}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-H10-O01",
+          "polarity": "SUPPORT",
+          "en": "Gain of position and wealth, fortitude, successful undertakings, fame, victory in disputes, and honour from authorities.",
+          "hi": "राज्य/पद व धन लाभ, धैर्य, कार्यसिद्धि, यश, विवादों में विजय और राजकीय सम्मान।",
+          "domains": ["career", "status", "finance", "legal"],
+          "events": ["promotion", "financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-H11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:48",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "11th-house Sun Mahadasha grants wealth, auspicious deeds, enterprise success, family joy, and comforts",
+      "title_hi": "एकादशस्थ सूर्य की दशा में धनलाभ, शुभकर्म, उद्योगसिद्धि, स्त्री-पुत्र सुख व वाहन-भूषण लाभ",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "HOUSE", "fact": "SU.house", "value": 11}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-H11-O01",
+          "polarity": "SUPPORT",
+          "en": "Financial inflow, auspicious actions, success in ventures, happiness with spouse and children, vehicles, ornaments, clothes, and physical comfort.",
+          "hi": "धनागमन, शुभ कर्मों का लाभ, उद्योग में सफलता, दांपत्य-संतान सुख, वाहन, आभूषण, वस्त्र और देहसुख।",
+          "domains": ["finance", "career", "family", "health"],
+          "events": ["financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-SU-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:42",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th-house Sun Mahadasha warns of wealth loss, wandering, family/parental strain, quarrels, and foot ailments",
+      "title_hi": "द्वादशस्थ सूर्य की दशा में क्लेश, धनहानि, स्थान-परिवर्तन, स्वजन-पितृ कष्ट, राजभय, पादरोग व कलह",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "HOUSE", "fact": "SU.house", "value": 12}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Distress, financial loss, weakening, trouble to spouse/kin/children/land/parents, wandering from place to place, fear of poison/authorities, foot ailments, and quarrels.",
+          "hi": "क्लेश, धनहानि, कृशता, स्त्री-बंधु-संतान-भूमि-पितृ पीड़ा, स्थान-परिवर्तन, विष/राजभय, पादरोग व विवाद।",
+          "domains": ["finance", "family", "travel", "health", "legal"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Minor OCR uncertainty on पादरुग्विवावाद (foot ailment and disputation)."]
+    },
+    {
+      "rule_id": "SC-13-SU-EXALT-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:62",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Sun in debilitated Navamsha (D9) warns of spouse/wealth loss and kin/paternal conflict",
+      "title_hi": "उच्चस्थ परंतु नीच नवांशस्थ सूर्य की दशा में स्त्री-धन हानि तथा कुल-बंधु व पितृ पक्ष से विरोध",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "DIGNITY", "fact": "SU.dignity", "value": "EXALTED"},
+          {"op": "VARGA_SIGN", "fact": "SU.d9_sign", "value": 7}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-EXALT-DEB-D9-O01",
+          "polarity": "CAUTION",
+          "en": "Despite D1 exaltation, loss of spouse and wealth, and opposition from relatives and the paternal side.",
+          "hi": "राशि में उच्च होने पर भी नीच नवांश के कारण स्त्री-धन की हानि और स्वजनों व पितृपक्ष से विरोध।",
+          "domains": ["marriage", "finance", "family"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Sun debilitated Navamsha = Libra (sign 7)."]
+    },
+    {
+      "rule_id": "SC-13-SU-DEB-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:63",
+      "verse_start": "49",
+      "verse_end": "49",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Sun in exalted Navamsha (D9) yields comfort and authority, with setbacks at Dasha end",
+      "title_hi": "नीचस्थ परंतु उच्च नवांशस्थ सूर्य की दशा में महान सुख व राज्यभार, पर दशांत में विपत्ति संकेत",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "DIGNITY", "fact": "SU.dignity", "value": "DEBILITATED"},
+          {"op": "VARGA_SIGN", "fact": "SU.d9_sign", "value": 1}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-SU-DEB-EXALT-D9-O01",
+          "polarity": "MIXED",
+          "en": "Great comfort and executive/royal responsibility during the Dasha, followed by minor adversity/depletion toward the end of the Dasha.",
+          "hi": "दशा के दौरान बड़ा सुख और शासन/जिम्मेदारी की प्राप्ति, किंतु दशा के अंत में कठिनाई व कृशता।",
+          "domains": ["status", "career", "finance"],
+          "events": ["promotion"]
+        }
+      ],
+      "ambiguities": ["Sun exalted Navamsha = Aries (sign 1)."]
+    },
+    {
+      "rule_id": "SC-13-MO-MT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:69",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moolatrikona Moon Mahadasha grants royal wealth, land, family joy, ornaments, honour, and maternal happiness",
+      "title_hi": "मूलत्रिकोणस्थ चन्द्र की दशा में राजधन, भूमि-संतान-स्त्री सुख, भूषण-वस्त्र-मान व मातृसुख",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "DIGNITY", "fact": "MO.dignity", "value": "MOOLATRIKONA"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-MT-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth from authorities, gains of land/children/spouse, ornaments, fine clothes, esteem, and happiness from mother.",
+          "hi": "शासकों से धन, भूमि-संतान-स्त्री लाभ, आभूषण-वस्त्र-मान की प्राप्ति और माता से सुख।",
+          "domains": ["finance", "property", "family", "status"],
+          "events": ["financial_gain", "property_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-OWN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:70",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Own-sign Moon Mahadasha bestows wealth from authorities, comfort, royal honour, and family joy",
+      "title_hi": "स्वक्षेत्रस्थ चन्द्र की दशा में राजधन, सुख, शासकीय सम्मान व स्त्री-पुत्र-बंधु सुख",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "DIGNITY", "fact": "MO.dignity", "value": "OWN_SIGN"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-OWN-O01",
+          "polarity": "SUPPORT",
+          "en": "Financial gain from authorities, comfort, institutional honour, and happiness with spouse, children, and relatives.",
+          "hi": "शासकीय माध्यम से धनलाभ, सुख, सम्मान तथा जीवनसाथी, संतान और बंधुओं का सुख।",
+          "domains": ["finance", "status", "family"],
+          "events": ["financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-DEB",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:76",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Moon Mahadasha warns of severe misfortune, seclusion, confinement risk, and theft/fire/ruler fear",
+      "title_hi": "नीचस्थ चन्द्र की दशा में भारी विपत्ति, क्लेश, एकांतवास, बंधन व चोर-अग्नि-राजभय",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "DIGNITY", "fact": "MO.dignity", "value": "DEBILITATED"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-DEB-O01",
+          "polarity": "CAUTION",
+          "en": "Severe distress, financial hardship, seclusion/exile, risk of confinement, and hazards from theft, fire, and authorities affecting domestic life.",
+          "hi": "महती विपत्ति, आर्थिक कष्ट, वनवास/एकांत, कारागार या बंधन का भय तथा चोर-अग्नि-राजभय से परिवार संकट।",
+          "domains": ["finance", "legal", "family"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Moon debilitation sign = Scorpio (sign 8)."]
+    },
+    {
+      "rule_id": "SC-13-MO-KSHINA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:77",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning/weak Moon (Kshina Chandra) Mahadasha warns of status/wealth loss, agitation, kin opposition, and debt",
+      "title_hi": "क्षीण चन्द्र की दशा में पद-धन-भूमि-परिवार हानि, चित्त की अशांति, स्वजन विरोध व ऋण",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "EQ", "fact": "MO.paksha_strength", "value": "WEAK"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-KSHINA-O01",
+          "polarity": "CAUTION",
+          "en": "Diminished vitality/grace, setbacks to authority, wealth, land, children, spouse, and friends; mental agitation, kin opposition, and indebtedness.",
+          "hi": "तेज में कमी, राज/पद-धन-भूमि-संतान-स्त्री-मित्र हानि, मानसिक उद्वेग, स्वजन विरोध और ऋणभार।",
+          "domains": ["finance", "status", "family", "health"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Kshina Chandra conventionally denotes a dark/waning Moon close to the Sun."]
+    },
+    {
+      "rule_id": "SC-13-MO-PURNA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:78",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Full Moon (Purna Chandra) Mahadasha brings fulfillment, learning, royal honor, domestic joy, and auspicious deeds",
+      "title_hi": "पूर्ण चन्द्र की दशा में पूर्ण सिद्धि, विद्या, राजपूजा, स्त्री-पुत्र-धन सुख व शुभकर्म लाभ",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "EQ", "fact": "MO.paksha_strength", "value": "STRONG"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-PURNA-O01",
+          "polarity": "SUPPORT",
+          "en": "Complete fulfillment, learning, enjoyment, royal honour, happiness of spouse, children, staff, and wealth, and engagement in auspicious deeds.",
+          "hi": "पूर्ण सफलता, विद्या, राजसम्मान, स्त्री-पुत्र-भृत्य-धन सुख और विशेष रूप से शुभ कर्मों की प्राप्ति।",
+          "domains": ["education", "status", "family", "finance"],
+          "events": ["financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": ["Purna Chandra conventionally denotes a bright/full Moon well separated from the Sun."]
+    },
+    {
+      "rule_id": "SC-13-MO-CONJ-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:80",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct malefic Mahadasha warns of fire/theft/authority hazards, family sorrow, and foreign travel",
+      "title_hi": "पापयुक्त चन्द्र की दशा में अग्नि-चोर-राजभय, संतान-स्त्री-बंधु सुख की हानि व विदेशगमन",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "EQ", "fact": "MO.conjunct_malefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-CONJ-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Hazards from fire, theft, and authorities; sorrow, reduced happiness with children/spouse/kin, foreign travel, and inauspicious actions.",
+          "hi": "अग्नि, चोर व शासक के कोप से भय, दुःख, संतान-स्त्री-बंधु सुख में कमी, विदेशगमन और अशुभ कर्म।",
+          "domains": ["family", "travel", "legal"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-CONJ-BENEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:81",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct benefic Mahadasha confers auspicious deeds, land/cattle/gold/ornaments, and pilgrimage",
+      "title_hi": "शुभयुक्त चन्द्र की दशा में शुभकर्म लाभ, गो-भूमि-स्वर्ण-आभूषण प्राप्ति व तीर्थाभिषेक",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "EQ", "fact": "MO.conjunct_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-CONJ-BENEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "Gains from auspicious deeds, cattle, land, gold, fine ornaments, and sacred bathing/pilgrimage.",
+          "hi": "शुभ कर्मों से लाभ, गो, भूमि, स्वर्ण, श्रेष्ठ आभूषणों की प्राप्ति और तीर्थाभिषेक।",
+          "domains": ["property", "finance", "spirituality"],
+          "events": ["property_gain", "financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-H2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:94",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "2nd-house Moon Mahadasha grants wealth, children/spouse joy, fine food/clothes, and sacred bathing",
+      "title_hi": "द्वितीयस्थ चन्द्र की दशा में धन, संतान-स्त्री सुख, मिष्टान्न-वस्त्र, धनागमन व पुण्यजलाभिषेक",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "HOUSE", "fact": "MO.house", "value": 2}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-H2-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth, happiness with children and spouse, enjoyable food/drink/attire, financial inflow, and sacred bathing.",
+          "hi": "धन, संतान व जीवनसाथी का सुख, उत्तम खानपान-वस्त्र, धनागमन और पुण्य-स्नान।",
+          "domains": ["finance", "family", "spirituality"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-H6",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:91",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th-house Moon Mahadasha warns of sorrow, quarrels, separation, theft/fire/water fear, urinary trouble, and wealth loss",
+      "title_hi": "षष्ठस्थ चन्द्र की दशा में दुःख, कलह, वियोग, चोर-अग्नि-राज-जल भय, मूत्रकृच्छ्र व धननाश",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "HOUSE", "fact": "MO.house", "value": 6}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-H6-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, disputes, separation, fear of thieves, fire, authorities, and water; urinary difficulty and financial loss.",
+          "hi": "दुःख, कलह, वियोग, चोर-अग्नि-शासक-जल से भय, मूत्रकृच्छ्र और धन की हानि।",
+          "domains": ["finance", "health", "legal"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:92",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th-house Moon Mahadasha warns of emaciation, water fear, foreign travel, broad opposition, and maternal strain",
+      "title_hi": "अष्टमस्थ चन्द्र की दशा में कृशता, जलभय, विदेशगमन, सब से विरोध, कुभोजन व मातृपक्ष में कष्ट",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "HOUSE", "fact": "MO.house", "value": 8}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-H8-O01",
+          "polarity": "CAUTION",
+          "en": "Physical weakening, fear of water, sorrow, foreign travel, widespread opposition, poor food, and hardship on the maternal side.",
+          "hi": "शरीर की कृशता, जलभय, दुःख, विदेशगमन, सभी से विरोध, खराब भोजन और मातृपक्ष को कष्ट।",
+          "domains": ["health", "travel", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:87",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th-house Moon Mahadasha confers fame, good learning, auspicious rites, comfort, and respect from kin",
+      "title_hi": "दशमस्थ चन्द्र की दशा में कीर्ति, सुविद्या, यज्ञ-शुभकर्म, अनेक सुख, भूमि-पुत्र-वाहन व बंधुपूज्यता",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "HOUSE", "fact": "MO.house", "value": 10}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-H10-O01",
+          "polarity": "SUPPORT",
+          "en": "Fame, refined learning, auspicious rites/sacrifices, manifold comfort, land/children/vehicles/clothes, and respect from relatives.",
+          "hi": "यश, अच्छी विद्या, यज्ञ/शुभ कर्म, विविध सुख, भूमि-संतान-वाहन-वस्त्र और स्वजनों में सम्मान।",
+          "domains": ["career", "status", "education", "family", "property"],
+          "events": ["promotion", "property_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-H11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:96",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "11th-house Moon Mahadasha grants varied wealth gains, fine food/clothes, spouse/children joy, and delight",
+      "title_hi": "एकादशस्थ चन्द्र की दशा में विविध धनलाभ, उत्तम खानपान-वस्त्र, स्त्री-पुत्र लाभ व मनःप्रसन्नता",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "HOUSE", "fact": "MO.house", "value": 11}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-H11-O01",
+          "polarity": "SUPPORT",
+          "en": "Diverse financial gains, fine food and attire, joy through spouse and children, and emotional delight.",
+          "hi": "विविध प्रकार के धनलाभ, उत्तम भोजन-वस्त्र, जीवनसाथी व संतान का सुख और मानसिक आनंद।",
+          "domains": ["finance", "family"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-13-MO-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:93",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th-house Moon Mahadasha warns of loss of livelihood/maintenance, position setback, and deep distress",
+      "title_hi": "द्वादशस्थ चन्द्र की दशा में भृतिनाश (आजीविका हानि), स्थान-विनाश व भारी दुःख",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "HOUSE", "fact": "MO.house", "value": 12}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of maintenance/livelihood, setbacks involving position or fortune from authorities, and significant distress.",
+          "hi": "आजीविका/भृति की हानि, राज-धन-स्थान में क्षति और गहरा दुःख।",
+          "domains": ["career", "finance", "status"],
+          "events": ["career_setback", "financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Phrase राज्ञोनृतधनभाग्यं is slightly opaque; likely refers to loss/deception regarding royal wealth and fortune."]
+    },
+    {
+      "rule_id": "SC-13-MO-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:89",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in exalted Navamsha (D9) yields great happiness, varied wealth, royal honour, and good nourishment",
+      "title_hi": "उच्च नवांशस्थ चन्द्र की दशा में महान सुख, विविध धनलाभ, राजसम्मान व सुपुष्टि",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "VARGA_SIGN", "fact": "MO.d9_sign", "value": 2}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-EXALT-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Great comfort, diverse financial gains, honour from authorities, and good bodily nourishment/health.",
+          "hi": "महान सुख, अनेक प्रकार के धनलाभ, शासकीय सम्मान और अच्छा स्वास्थ्य/पुष्टि।",
+          "domains": ["finance", "status", "health"],
+          "events": ["financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": ["Moon exalted Navamsha = Taurus (sign 2)."]
+    },
+    {
+      "rule_id": "SC-13-MO-COMBUST",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch13_scan_verified.jsonl:97",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Combust Moon (afflicted by Sun) Mahadasha warns of sorrow, kin opposition, spouse/maternal strain, and crop loss",
+      "title_hi": "सूर्य से आहत/अस्त चन्द्र की दशा में दुःख, स्वजन विरोध, स्त्री-मातृ कष्ट, राज-अग्नि-चोर भय व कृषि हानि",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "MO"},
+          {"op": "EQ", "fact": "MO.combust", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-13-MO-COMBUST-O01",
+          "polarity": "CAUTION",
+          "en": "Sorrow, opposition from relatives, setback to spouse, fear of authorities/fire/theft, separation from mother, and agricultural loss.",
+          "hi": "दुःख, स्वजनों से विरोध, जीवनसाथी पक्ष में हानि, राज-अग्नि-चोर भय, माता से वियोग और कृषि-धान्य की हानि।",
+          "domains": ["family", "marriage", "finance"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Sanskrit: दिनेश्वरस्याहतचंद्रदाये (lit. Moon struck/overpowered by the Sun, i.e. combust / Amavasya vicinity)."]
+    }
+  ]
+}

@@ -1,0 +1,1567 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-UK-K1CH6-B02",
+  "book_code": "UTTARA_KALAMRITA",
+  "chapter": "Kanda I, Chapter 6",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "UK-K1C6-15-TRINE-MARAKA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu in a trine linked with 2nd or 7th lord indicates maraka danger in their dasha",
+      "title_hi": "त्रिकोण में स्थित राहु/केतु का द्वितीय या सप्तमेश से संबंध होने पर उनकी दशा में मारक कष्ट",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "IN", "fact": "dasha.md_lord.house", "value": [1, 5, 9]},
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 2},
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 7}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-15-O01",
+          "polarity": "CAUTION",
+          "en": "Severe maraka/longevity crisis warning during the node's own dasha period.",
+          "hi": "अपनी दशा में गंभीर मारक एवं आयु-संबंधी संकट की चेतावनी।",
+          "domains": ["health", "longevity"],
+          "events": ["health_crisis"]
+        }
+      ],
+      "ambiguities": ["Classical text states 'मृत्युप्रदौ'; operationalize as severe maraka/longevity caution rather than deterministic death."]
+    },
+    {
+      "rule_id": "UK-K1C6-15-2H7H-TRINE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu in 2nd or 7th house linked with a trine lord grants wealth and longevity",
+      "title_hi": "द्वितीय या सप्तम भाव में स्थित राहु/केतु का त्रिकोणेश से संबंध धन और आयु देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "IN", "fact": "dasha.md_lord.house", "value": [2, 7]},
+          {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_trikona_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-15-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers wealth accumulation and longevity support.",
+          "hi": "धन लाभ और दीर्घायु के अनुकूल संकेत।",
+          "domains": ["finance", "longevity", "health"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-15-MALEFIC-MARAKA-LORD",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "A malefic conjoined with the 2nd or 7th lord indicates maraka danger",
+      "title_hi": "द्वितीय या सप्तमेश से युत पाप ग्रह मारक संकट का सूचक होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.is_natural_malefic", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "planet.conjoined_with_house_lord", "value": 2},
+              {"op": "EQ", "fact": "planet.conjoined_with_house_lord", "value": 7}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-15-O03",
+          "polarity": "CAUTION",
+          "en": "Heightened maraka/longevity vulnerability during the afflicted planet's active period.",
+          "hi": "संबंधित पाप ग्रह की अवधि में गंभीर स्वास्थ्य एवं मारक संकट की सावधानी।",
+          "domains": ["health", "longevity"],
+          "events": ["health_crisis"]
+        }
+      ],
+      "ambiguities": ["Verse says 'तद्भावेश्वरयुक्तपापखचरो मृत्युं विधत्ते नृणाम्'; timing is contextually tied to its dasha."]
+    },
+    {
+      "rule_id": "UK-K1C6-16-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu in dual sign with Kendra/Trikona lordship or conjunction grants wealth and authority",
+      "title_hi": "द्विस्वभाव राशि में राहु/केतु केन्द्र-त्रिकोणेश से युत होने पर दशा में धन व राज्य सुख",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "EQ", "fact": "dasha.md_lord.sign_modality", "value": "DUAL"},
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_with_kendra_or_trikona_lord", "value": true},
+              {"op": "EQ", "fact": "dasha.md_lord.is_kendra_or_trikona_lord", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-16-O01",
+          "polarity": "SUPPORT",
+          "en": "Bestows wealth and authority/status during the node's dasha.",
+          "hi": "राहु या केतु की दशा में धनलाभ और अधिकार/राजयोग तुल्य प्रतिष्ठा।",
+          "domains": ["finance", "career", "status"],
+          "events": ["financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": ["'तदधीश्वरौ' assigns Kendra/Trikona lordship to nodes, which lack standard 7-planet lordship unless using the Aquarius/Scorpio convention of verse 20 or dispositor substitution."]
+    },
+    {
+      "rule_id": "UK-K1C6-16-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dual-sign nodes linked with 6th, 8th, or 12th lords give meager results and maternal affliction",
+      "title_hi": "द्विस्वभाव राशिस्थ राहु/केतु का ६, ८, १२ के स्वामियों से संबंध अल्पफल व मातृकष्ट देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "EQ", "fact": "dasha.md_lord.sign_modality", "value": "DUAL"},
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 6},
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 8},
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 12}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-16-O02",
+          "polarity": "CAUTION",
+          "en": "Yields meager results and cautions of severe hardship/loss affecting the mother and maternal lineage.",
+          "hi": "दशा में अल्पफल तथा माता एवं मातृ पक्ष के प्रति गंभीर कष्ट की चेतावनी।",
+          "domains": ["family", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'जननीं तद्वर्गसंहारकौ' classically warns of harm to mother and her lineage; treat as family/maternal caution."]
+    },
+    {
+      "rule_id": "UK-K1C6-17-MAHABHAGYA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "CONTEXTUALLY_SUPPORTED",
+      "confidence": "HIGH",
+      "title_en": "Nodes in fixed or movable signs with Kendra/Trikona lords grant great fortune via benefic tie",
+      "title_hi": "स्थिर या चर राशिस्थ राहु/केतु केन्द्र-त्रिकोणेश व शुभ ग्रह संयोग से महाभाग्य देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "IN", "fact": "dasha.md_lord.sign_modality", "value": ["FIXED", "MOVABLE"]},
+          {"op": "EQ", "fact": "dasha.md_lord.conjoined_with_kendra_or_trikona_lord", "value": true},
+          {"op": "EQ", "fact": "dasha.md_lord.in_benefic_sign_or_association", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-17-O01",
+          "polarity": "SUPPORT",
+          "en": "Whichever node holds benefic placement/association acts as a giver of great fortune.",
+          "hi": "दोनों में से शुभ ग्रह/राशि से संबद्ध छाया ग्रह महाभाग्य प्रदान करता है।",
+          "domains": ["status", "finance", "career"],
+          "events": ["promotion", "financial_gain"]
+        }
+      ],
+      "ambiguities": ["Text reads 'यः शुभग्रहे' (grammatically irregular, often read as 'शुभगृहे' benefic sign or benefic association)."]
+    },
+    {
+      "rule_id": "UK-K1C6-17-MALEFIC-SIGN",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu in a malefic sign gives fruitless results (with minority view of comfort)",
+      "title_hi": "पाप राशि में स्थित राहु/केतु निष्फल होते हैं (कुछ आचार्यों के मत में सुखदायी)",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "EQ", "fact": "dasha.md_lord.in_malefic_sign", "value": true},
+          {"op": "EQ", "fact": "dasha.md_lord.conjoined_with_benefic", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-17-O02",
+          "polarity": "MIXED",
+          "en": "Generally fruitless/unproductive results; some classical authorities dissent and view it as granting comfort.",
+          "hi": "सामान्यतः निष्फल परिणाम; किंतु कुछ आचार्यों के मत में सुखदायी भी माने गए हैं।",
+          "domains": ["career", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Explicit doctrinal split in the verse: 'विफलदौ' vs 'केचिज्जगुः सौख्यदौ'."]
+    },
+    {
+      "rule_id": "UK-K1C6-17-MALEFIC-SIGN-BENEFIC-CONJ",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu in a malefic sign/house conjoined with a benefic act as strong marakas",
+      "title_hi": "पाप राशि/भाव में स्थित राहु/केतु शुभ ग्रह से युत हों तो महामारक बन जाते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "EQ", "fact": "dasha.md_lord.in_malefic_sign_or_house", "value": true},
+          {"op": "EQ", "fact": "dasha.md_lord.conjoined_with_benefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-17-O03",
+          "polarity": "CAUTION",
+          "en": "Acts as a potent maraka indicator requiring strong health and longevity caution.",
+          "hi": "महामारक योग के कारण स्वास्थ्य एवं आयु के प्रति विशेष सावधानी।",
+          "domains": ["health", "longevity"],
+          "events": ["health_crisis"]
+        }
+      ],
+      "ambiguities": ["'पापगृहस्थितौ' can denote either a malefic-owned sign or a dusthana house."]
+    },
+    {
+      "rule_id": "UK-K1C6-18-DUSTHANA-HOSTILE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Nodes in 6th, 8th, or 12th linked with dusthana lords are harmful; with marakas indicate crisis",
+      "title_hi": "६, ८, १२ भावस्थ राहु/केतु उन्हीं के स्वामियों से संबद्ध होने पर हिंसक एवं मारकयुत होने पर घातक",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "IN", "fact": "dasha.md_lord.house", "value": [6, 8, 12]},
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 6},
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 8},
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 12}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-18-O01",
+          "polarity": "CAUTION",
+          "en": "Harmful/injurious effects; if additionally conjoined with maraka lords (2nd/7th), severe longevity crisis warning.",
+          "hi": "पीड़ादायक एवं हिंसक फल; यदि मारक ग्रहों या स्वामियों से भी युत हों तो गंभीर संकट की चेतावनी।",
+          "domains": ["health", "longevity", "legal"],
+          "events": ["health_crisis"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-18-DUSTHANA-KENDRA-TRIKONA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Nodes in 6th, 8th, or 12th with Kendra/Trikona lords give mixed comfort and serious hazard caution",
+      "title_hi": "६, ८, १२ में स्थित राहु/केतु केन्द्र-त्रिकोणेश से युत हों तो किंचित् सुख के साथ गंभीर संकट का भय",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "IN", "fact": "dasha.md_lord.house", "value": [6, 8, 12]},
+          {"op": "EQ", "fact": "dasha.md_lord.conjoined_with_kendra_or_trikona_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-18-O02",
+          "polarity": "MIXED",
+          "en": "Occasional comfort alongside serious caution for disease, injury, distress, weapons, water, or strangulation hazards.",
+          "hi": "कभी-कभी सुख के साथ-साथ रोग, घाव, दुःख, शस्त्र, जल या घातक दुर्घटना के प्रति गंभीर सावधानी।",
+          "domains": ["health", "longevity"],
+          "events": ["health_crisis"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-19-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Nodes in 3rd, 11th, or Kendras with strong yogakarakas grant wealth, children, authority, and vehicles",
+      "title_hi": "३, ११ या केन्द्र भाव में बली योगकारक ग्रहों के साथ राहु/केतु संपत्ति, संतान, राजसुख और वाहन देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {"op": "IN", "fact": "dasha.md_lord.house", "value": [1, 3, 4, 7, 10, 11]},
+          {"op": "EQ", "fact": "dasha.md_lord.conjoined_with_strong_yogakaraka", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-19-O01",
+          "polarity": "SUPPORT",
+          "en": "Prosperity, happiness, children, wealth, authority, and fine conveyances.",
+          "hi": "संपत्ति, सुख, संतान, धन, राजसत्ता और उत्कृष्ट वाहनों की प्राप्ति।",
+          "domains": ["finance", "children", "career", "status", "property"],
+          "events": ["financial_gain", "promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-19-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Nodes linked with 2nd or 7th lord destroy wealth and act as strong marakas",
+      "title_hi": "द्वितीय या सप्तमेश से युत/दृष्ट राहु/केतु धनहर्ता और महामारक होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.md_lord", "value": ["RA", "KE"]},
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 2},
+              {"op": "EQ", "fact": "dasha.md_lord.conjoined_or_aspected_by_house_lord", "value": 7}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-19-O02",
+          "polarity": "CAUTION",
+          "en": "Erodes wealth and functions as a potent maraka caution.",
+          "hi": "धन हानि तथा महामारक संकट के प्रति गंभीर चेतावनी।",
+          "domains": ["finance", "health", "longevity"],
+          "events": ["financial_pressure", "health_crisis"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-23-KENDRA-TRIKONA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dashas and Antardashas of Kendra and Trikona lords are auspicious",
+      "title_hi": "केन्द्र और त्रिकोण भावों के स्वामियों की दशा-अंतर्दशा शुभ फल देती है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "dasha.md_lord.owned_houses", "value": [1, 4, 5, 7, 9, 10]},
+          {"op": "IN", "fact": "dasha.ad_lord.owned_houses", "value": [1, 4, 5, 7, 9, 10]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-23-O01",
+          "polarity": "SUPPORT",
+          "en": "Generally auspicious and supportive period.",
+          "hi": "दशा एवं अंतर्दशा सामान्यतः शुभ एवं प्रगतिदायक रहती है।",
+          "domains": ["career", "finance", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Verse directs checking the lagna too ('नेतुर्लग्नमपीक्ष्य') for exact functional nature."]
+    },
+    {
+      "rule_id": "UK-K1C6-23-2-3-11",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dashas of 2nd, 3rd, and 11th house lords give ordinary/moderate results",
+      "title_hi": "द्वितीय, तृतीय और एकादशेश की दशा सामान्य फल प्रदान करती है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "dasha.md_lord.owned_houses", "value": [2, 3, 11]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-23-O02",
+          "polarity": "MIXED",
+          "en": "Moderate/ordinary outcomes depending on overall strength and lagna context.",
+          "hi": "लग्न और ग्रहबल के अनुसार सामान्य/मध्यम परिणाम।",
+          "domains": ["finance", "siblings", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-23-DUSTHANA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dashas of 6th, 8th, and 12th house lords are always troublesome",
+      "title_hi": "षष्ठ, अष्टम और व्यय भाव के स्वामियों की दशा सदैव कष्टदायक होती है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "dasha.md_lord.owned_houses", "value": [6, 8, 12]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-23-O03",
+          "polarity": "CAUTION",
+          "en": "Difficult, strained period unless tempered by lagna/strength exceptions.",
+          "hi": "चुनौतीपूर्ण व कष्टदायक अवधि; लग्न व ग्रहबल की विशेष समीक्षा अपेक्षित।",
+          "domains": ["health", "finance", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-24-ADVERSE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha lord in 6th, 8th, or 12th from Mahadasha lord acts adversely",
+      "title_hi": "महादशेश से ६, ८ या १२ भाव में स्थित अंतर्दशेश शत्रुवत प्रतिकूल फल देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.ad_house_from_md", "value": [6, 8, 12]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-24-O01",
+          "polarity": "CAUTION",
+          "en": "The sub-period lord acts as an enemy to the Mahadasha lord, causing friction and setbacks.",
+          "hi": "अंतर्दशेश महादशेश के प्रतिकूल रहकर तनाव व अवरोध उत्पन्न कर सकता है।",
+          "domains": ["career", "health", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-24-FAVOURABLE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Antardasha lord in 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th, or 11th from Mahadasha lord is auspicious",
+      "title_hi": "महादशेश से १, २, ३, ४, ५, ७, ९, १० या ११ भाव में स्थित अंतर्दशेश शुभ फल देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.ad_house_from_md", "value": [1, 2, 3, 4, 5, 7, 9, 10, 11]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-24-O02",
+          "polarity": "SUPPORT",
+          "en": "Supportive and auspicious sub-period relative to the Mahadasha lord (houses 1, 7 also explicitly noted).",
+          "hi": "महादशेश के सापेक्ष शुभ व सहयोगी अंतर्दशा अवधि।",
+          "domains": ["career", "finance", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'तत्कामान्वितखेचरश्च' refers to 7th from MD lord; 'पाकेशयुक्त' refers to conjunction (1st from MD lord)."]
+    },
+    {
+      "rule_id": "UK-K1C6-25-ASSOC-NATURE",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Unassociated malefic or malefic-dominant MD lord yields hardship and distress",
+      "title_hi": "अयुत पाप ग्रह या पाप-प्रधान संयोग वाला महादशेश दीनता व अशुभ फल देता है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "EQ", "fact": "dasha.md_lord.is_functional_malefic", "value": true},
+              {"op": "EQ", "fact": "dasha.md_lord.has_planetary_association", "value": false}
+            ]
+          },
+          {"op": "EQ", "fact": "dasha.md_lord.malefic_association_predominant", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-25-O01",
+          "polarity": "CAUTION",
+          "en": "Produces adverse results or wretchedness/distress when malefic influence dominates.",
+          "hi": "पाप प्रभाव की प्रधानता होने पर दीनता व अशुभ परिणाम।",
+          "domains": ["finance", "status", "health"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": ["Complementary clause states an unassociated benefic gives auspicious results and balanced mixed association gives mixed results."]
+    },
+    {
+      "rule_id": "UK-K1C6-25-YOGA-BEFORE-MARAKA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planet capable of both yoga and maraka delivers great yoga first in its own Bhukti",
+      "title_hi": "योग और मारक दोनों देने में सक्षम ग्रह अपनी स्वभुक्ति में पहले महान योग देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.is_yogakaraka", "value": true},
+          {"op": "EQ", "fact": "dasha.md_lord.is_maraka", "value": true},
+          {"op": "EQ", "fact": "dasha.md_lord_eq_ad_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-25-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers its great yoga/elevation first during its own Antardasha before any maraka tendency manifests.",
+          "hi": "मारक प्रभाव से पूर्व अपनी स्व-अंतर्दशा में सर्वप्रथम महान योग प्रदान करता है।",
+          "domains": ["career", "status", "finance"],
+          "events": ["promotion", "financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-26-GOOD-MD-PROTECTS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "A thoroughly auspicious Mahadasha turns malefic Bhuktis beneficial and wards off death",
+      "title_hi": "पूर्णतः शुभ महादशा में पाप अंतर्दशाएं भी शुभ फल देती हैं और मरण भय दूर करती हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord.mahadasha_fully_auspicious", "value": true},
+          {"op": "EQ", "fact": "dasha.ad_lord.is_malefic", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-26-O01",
+          "polarity": "SUPPORT",
+          "en": "Even malefic Antardashas yield auspicious results and push longevity danger far away.",
+          "hi": "पाप ग्रहों की अंतर्दशा भी शुभदायी होती है तथा गंभीर संकट/मरण भय दूर रहता है।",
+          "domains": ["longevity", "health", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["Second half of verse 26 ('अन्यत्र द्युचरः शुभा शुभफलं...') is an elliptical doctrinal remark stating a planet unproductive elsewhere gives a fruitless dasha; not separately encoded."]
+    },
+    {
+      "rule_id": "UK-K1C6-27-JU-VE-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Jupiter-Venus mutual Dasha-Bhukti in good mutual houses grants royalty, wealth, and family joy",
+      "title_hi": "शुभ व बली गुरु-शुक्र की परस्पर दशा-अंतर्दशा राजसत्ता, धन, संतान व विवाहादि उत्सव देती है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "JU"}]}
+            ]
+          },
+          {"op": "EQ", "fact": "dasha.md_ad_in_mutual_good_houses", "value": true},
+          {"op": "EQ", "fact": "JU.is_strong", "value": true},
+          {"op": "EQ", "fact": "VE.is_strong", "value": true},
+          {"op": "EQ", "fact": "dasha.md_ad_benefic_associated_or_aspected", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-27-O01",
+          "polarity": "SUPPORT",
+          "en": "Royal/ministerial status, abundant wealth, happiness from spouse and children, virtuous rites, childbirth, and marriage celebrations.",
+          "hi": "राजा/मंत्री तुल्य पद, विपुल धन, स्त्री-पुत्र सुख, धार्मिक अनुष्ठान, संतानोदय और विवाहादि उत्सव।",
+          "domains": ["status", "career", "finance", "marriage", "children", "spirituality"],
+          "events": ["promotion", "financial_gain", "marriage"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-28-JU-VE-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Jupiter-Venus mutual Dasha-Bhukti in 6/8/12 causes family separation, enmity, and health fear",
+      "title_hi": "६, ८, १२ में निर्बल व पापदृष्ट गुरु-शुक्र की परस्पर दशा में परिवार वियोग, विरोध व रोगभय",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "JU"}]}
+            ]
+          },
+          {"op": "IN", "fact": "dasha.ad_house_from_md", "value": [6, 8, 12]},
+          {"op": "EQ", "fact": "dasha.md_ad_weak_positional_strength", "value": true},
+          {
+            "any": [
+              {"op": "EQ", "fact": "dasha.md_ad_linked_with_dusthana_lords", "value": true},
+              {"op": "EQ", "fact": "dasha.md_ad_aspected_by_malefic", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-28-O01",
+          "polarity": "CAUTION",
+          "en": "Separation/distress concerning spouse and children, enmity with learned elders, relationship distress, fear of authorities, and epilepsy/neurological health fear.",
+          "hi": "दांपत्य व संतान वियोग, विद्वान/ब्राह्मण विरोध, संबंधजनित कष्ट, राजभय और स्वास्थ्य/अपस्मार भय।",
+          "domains": ["marriage", "children", "health", "legal"],
+          "events": ["health_crisis"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-29-VE-SU-EQUAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Equally strong exalted/own/Vargottama Venus and Sun in mutual Dasha-Bhukti cause severe downfall",
+      "title_hi": "समान रूप से बली, तुंग/स्वगृही/वर्गोत्तम शुक्र-सूर्य की परस्पर दशा में धनहीनता व निष्फलता",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]}
+            ]
+          },
+          {"op": "EQ", "fact": "VE.in_exalt_own_or_vargottama", "value": true},
+          {"op": "EQ", "fact": "SU.in_exalt_own_or_vargottama", "value": true},
+          {"op": "EQ", "fact": "VE.is_yogakaraka", "value": true},
+          {"op": "EQ", "fact": "SU.is_yogakaraka", "value": true},
+          {"op": "EQ", "fact": "VE_SU.equal_strength", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-29-O01",
+          "polarity": "CAUTION",
+          "en": "Even a king or Kubera-like wealthy person suffers severe loss, poverty, and fruitlessness.",
+          "hi": "राजा या कुबेर समान धनी भी दरिद्रता और निष्फलता का सामना कर सकता है।",
+          "domains": ["finance", "status", "career"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-29-VE-SU-UNEQUAL",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "In Venus-Sun mutual Dasha-Bhukti with unequal strength, the stronger planet confers yoga",
+      "title_hi": "शुक्र-सूर्य की परस्पर दशा में एक बली और एक निर्बल होने पर बली ग्रह योग देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]}
+            ]
+          },
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "VE.is_strong", "value": true}, {"op": "EQ", "fact": "SU.is_strong", "value": false}]},
+              {"all": [{"op": "EQ", "fact": "SU.is_strong", "value": true}, {"op": "EQ", "fact": "VE.is_strong", "value": false}]}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-29-O02",
+          "polarity": "SUPPORT",
+          "en": "The stronger of the two planets delivers yoga/fortunate outcomes.",
+          "hi": "दोनों में से अधिक बलवान ग्रह की अवधि में शुभ योग एवं उन्नति।",
+          "domains": ["career", "status", "finance"],
+          "events": ["promotion", "financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-30-VE-SU-WEAK-DUSTHANA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Both Venus and Sun weak in/owning dusthanas paradoxically give auspicious comfort and enjoyment",
+      "title_hi": "शुक्र और सूर्य दोनों निर्बल होकर दुस्थानस्थ/दुस्थानप हों तो शुभता, सुख व भोग देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]}
+            ]
+          },
+          {"op": "EQ", "fact": "VE.is_strong", "value": false},
+          {"op": "EQ", "fact": "SU.is_strong", "value": false},
+          {"op": "EQ", "fact": "VE_SU.in_or_owning_or_linked_dusthana", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-30-O01",
+          "polarity": "SUPPORT",
+          "en": "Exceptionally yields auspiciousness, comfort, and material enjoyment.",
+          "hi": "विपरीत नियम के अनुसार शुभ फल, सुख और भोग-विलास प्रदान करते हैं।",
+          "domains": ["finance", "property", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-30-VE-SU-MIXED-LORDS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus-Sun owning one good and one bad house (or both very malefic) grant strong yoga/happiness",
+      "title_hi": "शुक्र-सूर्य में एक शुभेश व एक दुस्थानप (अथवा दोनों अतिखल) होने पर महासुख व सुयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]}
+            ]
+          },
+          {
+            "any": [
+              {"op": "EQ", "fact": "VE_SU.one_good_one_dusthana_lord", "value": true},
+              {"op": "EQ", "fact": "VE_SU.both_severely_malefic", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-30-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers good yoga, and if both are very malefic, great happiness.",
+          "hi": "सुयोगकारक फल तथा दोनों के अतिखल होने पर महासुख की प्राप्ति।",
+          "domains": ["status", "finance", "career"],
+          "events": ["promotion"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-31-SA-SU-SU-BHUKTI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Well-dignified Kendra/Trikona Saturn MD with Sun AD grants royal favour and gains",
+      "title_hi": "स्व/तुंग राशि या नवांशस्थ केन्द्र-त्रिकोण शनि की महादशा में सूर्य की अंतर्दशा राजकृपा व लाभ देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SA"},
+          {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"},
+          {"op": "EQ", "fact": "SA.in_own_exalt_or_navamsa", "value": true},
+          {"op": "EQ", "fact": "SU.in_own_exalt_or_navamsa", "value": true},
+          {"op": "EQ", "fact": "SA_SU.in_or_owning_kendra_or_trikona", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-31-O01",
+          "polarity": "SUPPORT",
+          "en": "Consistent favour from rulers/authorities and steady gains.",
+          "hi": "सदैव शासन/अधिकारियों की कृपा और धनादि लाभ।",
+          "domains": ["career", "finance", "status"],
+          "events": ["promotion", "financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-31-SU-SA-SA-BHUKTI",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Well-dignified Kendra/Trikona Sun MD with Saturn AD grants happiness, wealth, and victory",
+      "title_hi": "स्व/तुंग राशि या नवांशस्थ केन्द्र-त्रिकोण सूर्य की महादशा में शनि की अंतर्दशा सुख, धन व विजय देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.md_lord", "value": "SU"},
+          {"op": "EQ", "fact": "dasha.ad_lord", "value": "SA"},
+          {"op": "EQ", "fact": "SA.in_own_exalt_or_navamsa", "value": true},
+          {"op": "EQ", "fact": "SU.in_own_exalt_or_navamsa", "value": true},
+          {"op": "EQ", "fact": "SA_SU.in_or_owning_kendra_or_trikona", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-31-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers happiness, wealth, and victory.",
+          "hi": "सुख, धन और विजय की प्राप्ति।",
+          "domains": ["finance", "status", "career"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-31-SA-SU-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted/malefic Saturn and Sun in mutual Dasha-Bhukti cause loss",
+      "title_hi": "शनि और सूर्य दोनों अशुभ/खल होने पर परस्पर दशा-अंतर्दशा में हानि होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SA"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SA"}]}
+            ]
+          },
+          {"op": "EQ", "fact": "SA.is_afflicted", "value": true},
+          {"op": "EQ", "fact": "SU.is_afflicted", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-31-O03",
+          "polarity": "CAUTION",
+          "en": "Indicates loss and setbacks during the mutual period.",
+          "hi": "परस्पर दशा-अंतर्दशा में आर्थिक व पद-संबंधी हानि की सावधानी।",
+          "domains": ["finance", "career"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-32-MA-JU-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:32",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong well-placed Mars-Jupiter mutual Dasha-Bhukti grants Rajayoga, children, and marriage",
+      "title_hi": "बली व शुभस्थानस्थ मंगल-गुरु की परस्पर दशा राजयोग, भोग, सुपुत्र व विवाहादि शुभ फल देती है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MA"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "JU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "MA"}]}
+            ]
+          },
+          {"op": "EQ", "fact": "MA.is_strong", "value": true},
+          {"op": "EQ", "fact": "JU.is_strong", "value": true},
+          {"op": "EQ", "fact": "MA_JU.well_placed", "value": true},
+          {"op": "EQ", "fact": "dasha.md_ad_benefic_associated_or_aspected", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-32-O01",
+          "polarity": "SUPPORT",
+          "en": "Rajayoga, joy, all comforts, happiness, virtuous living children, and auspicious events like marriage.",
+          "hi": "राजयोग, आनंद, सर्वभोग, सुख, जीवित सुपुत्र तथा विवाहादि मांगलिक कार्य।",
+          "domains": ["status", "career", "children", "marriage", "finance"],
+          "events": ["promotion", "marriage"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-32-MA-JU-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:32",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak or afflicted Mars-Jupiter mutual Dasha-Bhukti reverses the promised benefits",
+      "title_hi": "अन्यथा (निर्बल/अशुभ) मंगल-गुरु की परस्पर दशा में विपरीत फल प्राप्त होते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MA"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "JU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "MA"}]}
+            ]
+          },
+          {
+            "not": {
+              "all": [
+                {"op": "EQ", "fact": "MA.is_strong", "value": true},
+                {"op": "EQ", "fact": "JU.is_strong", "value": true},
+                {"op": "EQ", "fact": "MA_JU.well_placed", "value": true}
+              ]
+            }
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-32-O02",
+          "polarity": "CAUTION",
+          "en": "Produces contrary/adverse outcomes to those promised by the strong configuration.",
+          "hi": "शुभ स्थिति के विपरीत प्रतिकूल परिणामों की आशंका।",
+          "domains": ["status", "children", "marriage", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-33-JU-ME-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:33",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Jupiter-Mercury mutual Dasha-Bhukti grants learning, virtuous deeds, trade skill, and family joy",
+      "title_hi": "बली गुरु-बुध की परस्पर दशा में सत्कर्म, विद्या, व्यापार दक्षता व स्त्री-पुत्र सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "ME"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "ME"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "JU"}]}
+            ]
+          },
+          {"op": "EQ", "fact": "JU.is_strong", "value": true},
+          {"op": "EQ", "fact": "ME.is_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-33-O01",
+          "polarity": "SUPPORT",
+          "en": "Virtuous deeds, learning/knowledge, commercial acumen in buying and selling, and happiness from spouse and children.",
+          "hi": "सत्कर्म, विद्या, क्रय-विक्रय व व्यापार में निपुणता तथा स्त्री-पुत्र सुख।",
+          "domains": ["education", "career", "finance", "marriage", "children"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-33-OTHER-PAIRS-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:33",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong mutual Dasha-Bhukti of VE-ME, JU-MO, MO-VE, JU-SU, SU-MA, or SU-ME matches JU-ME benefits",
+      "title_hi": "बली शुक्र-बुध, गुरु-चन्द्र, चन्द्र-शुक्र, गुरु-सूर्य, सूर्य-मंगल व सूर्य-बुध की परस्पर दशा में गुरु-बुध सम शुभ फल",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "ME"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "ME"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "MO"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "JU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "VE"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "VE"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "MO"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "JU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "JU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "MA"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MA"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "ME"}]},
+              {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "ME"}, {"op": "EQ", "fact": "dasha.ad_lord", "value": "SU"}]}
+            ]
+          },
+          {"op": "EQ", "fact": "dasha.md_lord.is_strong", "value": true},
+          {"op": "EQ", "fact": "dasha.ad_lord.is_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-33-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers results parallel to Jupiter-Mercury: virtuous action, learning, trade acumen, and spouse/children happiness.",
+          "hi": "गुरु-बुध के समान सत्कर्म, विद्या, व्यापार कुशलता और स्त्री-पुत्र सुख।",
+          "domains": ["education", "career", "finance", "marriage", "children"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": ["'चन्द्रासुरेज्यौ' literally reads Moon-Venus (Asurejya = Shukra/Venus)."]
+    },
+    {
+      "rule_id": "UK-K1C6-38-SU-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Sun in annual dasha brings wealth accumulation, ornaments, and garments",
+      "title_hi": "वार्षिक दशा में बली सूर्य धनसंचय, आभूषण व वस्त्र लाभ देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "SU"},
+          {"op": "EQ", "fact": "SU.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-38-O01",
+          "polarity": "SUPPORT",
+          "en": "Accumulation of wealth, ornaments, fine garments, and steady prosperity.",
+          "hi": "धन वृद्धि, आभूषण, वस्त्र लाभ और समृद्धि के संकेत।",
+          "domains": ["finance", "status"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": ["Varshaphala (annual) dasha context per verses 34–37."]
+    },
+    {
+      "rule_id": "UK-K1C6-38-SU-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Sun in annual dasha brings strife, increased enemies, financial loss, and affliction",
+      "title_hi": "वार्षिक दशा में निर्बल सूर्य कलह, शत्रु वृद्धि, धन क्षय व पीड़ा देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "SU"},
+          {"op": "EQ", "fact": "SU.strength_weak", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-38-O02",
+          "polarity": "CAUTION",
+          "en": "Quarrels, rising opposition, financial drain, and affliction.",
+          "hi": "विवाद, शत्रु वृद्धि, धन हानि और कष्ट की आशंका।",
+          "domains": ["finance", "legal", "health"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-38-MO-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Moon in annual dasha grants authority favour, abundant wealth, and honour",
+      "title_hi": "वार्षिक दशा में बली चन्द्रमा राजसम्मान, प्रचुर धन और प्रतिष्ठा देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "MO"},
+          {"op": "EQ", "fact": "MO.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-38-O03",
+          "polarity": "SUPPORT",
+          "en": "Constant favour from authorities, abundant wealth, and honour/esteem.",
+          "hi": "अधिकारियों से सम्मान, प्रचुर धन लाभ और सामाजिक प्रतिष्ठा।",
+          "domains": ["finance", "status", "career"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-38-MO-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Moon in annual dasha brings enemies, disease, displacement, and conflict with kin",
+      "title_hi": "वार्षिक दशा में निर्बल चन्द्रमा शत्रुवृद्धि, रोग, अस्थिरता और स्वजनों से विरोध देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "MO"},
+          {"op": "EQ", "fact": "MO.strength_weak", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-38-O04",
+          "polarity": "CAUTION",
+          "en": "Rising opposition, illness, restlessness/travel, discomfort, and friction with one's own people.",
+          "hi": "विरोधियों की वृद्धि, रोग सावधानी, अस्थिरता व परिजनों से मतभेद।",
+          "domains": ["health", "family", "travel"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-39-MA-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Mars in annual dasha gives authority favour, victory, and happiness",
+      "title_hi": "वार्षिक दशा में बली मंगल राजकृपा, विजय और सुख प्रदान करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "MA"},
+          {"op": "EQ", "fact": "MA.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-39-O01",
+          "polarity": "SUPPORT",
+          "en": "Favour from authorities/public, victory over opposition, and happiness.",
+          "hi": "शासन व जन-सम्मान, प्रतिद्वंद्विता में विजय और सुख।",
+          "domains": ["career", "status", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-39-MA-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Mars in annual dasha warns of authority fear, child/spouse strife, and financial loss",
+      "title_hi": "वार्षिक दशा में निर्बल मंगल राजभय, संतान कलह, स्त्री विरोध व धन हानि देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "MA"},
+          {"op": "EQ", "fact": "MA.strength_weak", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-39-O02",
+          "polarity": "CAUTION",
+          "en": "Friction with authorities, quarrels involving children, hostility with spouse/women, and wealth loss.",
+          "hi": "अधिकारियों से भय/तनाव, संतान से विवाद, दांपत्य कलह और आर्थिक हानि की आशंका।",
+          "domains": ["career", "children", "marriage", "finance"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-39-ME-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Mercury in annual dasha brings valour, abundant fortune, happiness, and gains",
+      "title_hi": "वार्षिक दशा में पूर्ण बली बुध प्रताप, शुभता, सुख अधिकता व लाभ देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "ME"},
+          {"op": "EQ", "fact": "ME.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-39-O03",
+          "polarity": "SUPPORT",
+          "en": "Prominence/valour, auspicious happiness, and financial/commercial gains.",
+          "hi": "प्रताप वृद्धि, शुभ सुखों का विस्तार और लाभ।",
+          "domains": ["finance", "career", "status"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-39-ME-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Mercury in annual dasha warns of sibling enmity, poor choices, and mentor friction",
+      "title_hi": "वार्षिक दशा में निर्बल बुध भाई-बहनों से वैर, कुपथ प्रवृत्ति और गुरुजनों से विरोध कराता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "ME"},
+          {"op": "EQ", "fact": "ME.strength_weak", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-39-O04",
+          "polarity": "CAUTION",
+          "en": "Enmity with siblings, misguided paths, and conflict with learned elders/brahmins.",
+          "hi": "सहज/भाई-बहनों से मतभेद, गलत निर्णय और वरिष्ठों/विद्वानों से तनाव।",
+          "domains": ["siblings", "family", "spirituality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-40-JU-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Jupiter in annual dasha gives conveyances, intellect growth, and wealth",
+      "title_hi": "वार्षिक दशा में पूर्ण बली गुरु वाहन सुख, बुद्धि वृद्धि और धन देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "JU"},
+          {"op": "EQ", "fact": "JU.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-40-O01",
+          "polarity": "SUPPORT",
+          "en": "Conveyances/vehicles, sharpened intellect, and financial prosperity.",
+          "hi": "रथाश्व/वाहन सुख, बुद्धि विकास और धनलाभ।",
+          "domains": ["property", "education", "finance"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-40-JU-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Jupiter in annual dasha brings instability, financial loss, and bad company",
+      "title_hi": "वार्षिक दशा में निर्बल गुरु अस्थिरता, धन हानि और कुसंगति देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "JU"},
+          {"op": "EQ", "fact": "JU.strength_weak", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-40-O02",
+          "polarity": "CAUTION",
+          "en": "Wandering/instability, financial depletion, and harmful/unvirtuous company.",
+          "hi": "स्थान परिवर्तन/अस्थिरता, धन क्षय और अनुचित संगति से सावधानी।",
+          "domains": ["finance", "travel", "spirituality"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-40-VE-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Venus in annual dasha grants wealth, fame, fine garments, and relationship joy",
+      "title_hi": "वार्षिक दशा में पूर्ण बली शुक्र धनागम, यश, श्वेत वस्त्र और स्त्री सुख देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "VE"},
+          {"op": "EQ", "fact": "VE.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-40-O03",
+          "polarity": "SUPPORT",
+          "en": "Inflow of wealth, fame, clean/white garments, and happiness with spouse/women.",
+          "hi": "धनलाभ, कीर्ति, सुंदर वस्त्र और दांपत्य/स्त्री सुख।",
+          "domains": ["finance", "status", "marriage"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-40-VE-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Venus in annual dasha warns of wealth loss, enemy fear, relationship illness, and disrepute",
+      "title_hi": "वार्षिक दशा में हीनबल शुक्र धननाश, शत्रुभय, स्त्री-रोग और अपयश देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "VE"},
+          {"op": "EQ", "fact": "VE.strength_weak", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-40-O04",
+          "polarity": "CAUTION",
+          "en": "Loss of wealth, fear of enemies, relationship-related health vulnerability, and loss of reputation.",
+          "hi": "धन हानि, शत्रु भय, स्वास्थ्य सावधानी और प्रतिष्ठा पर आँच की आशंका।",
+          "domains": ["finance", "marriage", "health", "status"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-41-SA-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Saturn in annual dasha grants home comfort and authority over labour/marginal groups",
+      "title_hi": "वार्षिक दशा में पूर्ण बली शनि गृह सुख और श्रमजीवी/वनवासी वर्ग पर अधिकार देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "SA"},
+          {"op": "EQ", "fact": "SA.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-41-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort of home/property and leadership over subordinate/rural/tribal communities.",
+          "hi": "गृहादि सुख और अधीनस्थ/श्रमजीवी वर्ग पर नेतृत्व।",
+          "domains": ["property", "career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'भिल्लाधिपत्यं' literally means lordship over Bhillas/forest dwellers; modernly contextualized as leadership over labour, rural, or marginalized groups."]
+    },
+    {
+      "rule_id": "UK-K1C6-41-SA-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Saturn in annual dasha causes wealth loss, physical weakness, disease, and ill repute",
+      "title_hi": "वार्षिक दशा में न्यूनबल शनि धन हानि, शरीर कृशता, रोग और अपकीर्ति देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "SA"},
+          {"op": "EQ", "fact": "SA.strength_weak", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-41-O02",
+          "polarity": "CAUTION",
+          "en": "Financial loss, emaciation/fatigue, illness, and damage to reputation.",
+          "hi": "धन क्षय, शारीरिक कमजोरी, रोग और अपयश की सावधानी।",
+          "domains": ["finance", "health", "status"],
+          "events": ["financial_pressure"]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "UK-K1C6-41-RA-POS",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Favourable Rahu in annual dasha grants merit, virtuous deeds, gains, and enterprise growth",
+      "title_hi": "वार्षिक दशा में शुभ राहु पुण्य, सत्कर्म, लाभ और उद्योग वृद्धि देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "RA"},
+          {"op": "EQ", "fact": "RA.strength_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-41-O03",
+          "polarity": "SUPPORT",
+          "en": "Virtuous deeds, gains, auspiciousness, and growth in initiative/enterprise.",
+          "hi": "पुण्य कार्य, लाभ, शुभता और उद्यम में उन्नति।",
+          "domains": ["career", "finance", "spirituality"],
+          "events": ["financial_gain"]
+        }
+      ],
+      "ambiguities": ["Verse omits the explicit adjective for positive Rahu and contrasts it with 'पापत्वे सति' (when afflicted/malefic)."]
+    },
+    {
+      "rule_id": "UK-K1C6-41-RA-NEG",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted/malefic Rahu in annual dasha warns of paternal crisis and hostile/base company",
+      "title_hi": "वार्षिक दशा में पापत्व युक्त राहु अशुभता, पितृ कष्ट/हानि और नीच शत्रु संगति देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "annual_dasha.lord", "value": "RA"},
+          {"op": "EQ", "fact": "RA.is_afflicted", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-41-O04",
+          "polarity": "CAUTION",
+          "en": "Inauspiciousness, severe crisis regarding the father, and association with base or hostile company.",
+          "hi": "अशुभ फल, पिता के प्रति गंभीर कष्ट/हानि की चेतावनी और अनुचित शत्रु संगति।",
+          "domains": ["family", "health", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'पितृमृतिः' literally denotes father's death; operationalize as severe paternal health/longevity caution."]
+    },
+    {
+      "rule_id": "UK-K1C6-42-ANNUAL-LAGNA-DREKKANA",
+      "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "CONTEXTUALLY_SUPPORTED",
+      "confidence": "HIGH",
+      "title_en": "Three decanates of annual Lagna indicate auspicious, middling, and difficult yearly results",
+      "title_hi": "वार्षिक लग्न के तीनों द्रेक्काण क्रमशः शुभ, मध्यम और कष्टदायक फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "annual_lagna.drekkana_index", "value": [1, 2, 3]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "UK-K1C6-42-O01",
+          "polarity": "MIXED",
+          "en": "1st, 2nd, and 3rd decanates of the annual Lagna correlate sequentially with auspicious, middling, and difficult results, moderated by the decanate lord's relationships.",
+          "hi": "वार्षिक लग्न के प्रथम, द्वितीय और तृतीय द्रेक्काण क्रमशः शुभ, मध्यम और कष्टफल के सूचक हैं; द्रेक्काण स्वामी के संबंधानुसार अंतिम विवेचन करें।",
+          "domains": ["status", "health", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": ["'तदधिपात्सम्बन्धयोगाद्वदेत्' requires weighting the Lagna/drekkana lord's conjunctions and aspects; second half of verse 42 is a closing colophon summary."]
+    }
+  ]
+}

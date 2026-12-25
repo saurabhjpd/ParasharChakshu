@@ -1,0 +1,2688 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH06-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 6",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-06-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:108",
+      "verse_start": "1",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ruchaka Yoga: Mars in own sign or exaltation in a kendra",
+      "title_hi": "रुचक योग: मंगल स्वराशि या उच्च राशि में केंद्रस्थ हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.mars.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.mars.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.mars.house_from_moon",
+                "value": "KENDRA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-01-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers courage, wealth gained through boldness, victory over rivals, renown, virtue, leadership or command, and a proud, strong bearing.",
+          "hi": "साहस से धन-प्राप्ति, शौर्य, शत्रु-विजय, बल, प्रसिद्ध गुण, सेनापतित्व/नेतृत्व क्षमता और स्वाभिमानी व्यक्तित्व प्रदान करता है।",
+          "domains": [
+            "personality",
+            "career",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 1 defines from kendra; verse 4 clarifies Pancha Mahapurusha may be counted from Lagna or Moon.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-01-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:108",
+      "verse_start": "1",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Bhadraka Yoga: Mercury in own sign or exaltation in a kendra",
+      "title_hi": "भद्रक योग: बुध स्वराशि या उच्च राशि में केंद्रस्थ हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.mercury.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.mercury.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.mercury.house_from_moon",
+                "value": "KENDRA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-01-O02",
+          "polarity": "SUPPORT",
+          "en": "Grants longevity, sharp intellect, purity, praise from scholars, great wealth, and authority in assemblies.",
+          "hi": "दीर्घायु, कुशाग्र बुद्धि, निर्मल स्वभाव, विद्वानों से प्रशंसा, उच्च पद/वैभव और सभा में प्रभावशाली वाणी देता है।",
+          "domains": [
+            "intellect",
+            "longevity",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 1 defines from kendra; verse 4 clarifies counting from Lagna or Moon.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-01-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:108",
+      "verse_start": "1",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Hamsa Yoga: Jupiter in own sign or exaltation in a kendra",
+      "title_hi": "हंस योग: बृहस्पति स्वराशि या उच्च राशि में केंद्रस्थ हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.jupiter.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.jupiter.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.jupiter.house_from_moon",
+                "value": "KENDRA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-01-O03",
+          "polarity": "SUPPORT",
+          "en": "Brings respect from the virtuous, royal/high stature, auspicious physical marks, enjoyment of fine food, and a dharmic disposition.",
+          "hi": "सज्जनों द्वारा सम्मान, उच्च पद, शुभ शरीर-लक्षण, उत्तम भोजन-सुख और धार्मिक स्वभाव प्रदान करता है।",
+          "domains": [
+            "status",
+            "dharma",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 3 OCR reads 'सद्भिरभ्रष्टुतः' (likely 'सद्भिरभिष्टुतः'); scan proofread pending.",
+        "Verse 4 clarifies counting from Lagna or Moon."
+      ]
+    },
+    {
+      "rule_id": "PH-06-01-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:108",
+      "verse_start": "1",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malavya Yoga: Venus in own sign or exaltation in a kendra",
+      "title_hi": "मालव्य योग: शुक्र स्वराशि या उच्च राशि में केंद्रस्थ हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.venus.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.venus.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.venus.house_from_moon",
+                "value": "KENDRA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-01-O04",
+          "polarity": "SUPPORT",
+          "en": "Produces a sturdy build, fortitude, wealth, fortune through spouse and children, prosperity, comforts, fine vehicles, fame, learning, and refined senses.",
+          "hi": "पुष्ट शरीर, धैर्य, धन, संतान व जीवनसाथी का सौभाग्य, सुख-वैभव, उत्तम वाहन, यश, विद्वता और प्रसन्न इंद्रियाँ देता है।",
+          "domains": [
+            "finance",
+            "marriage",
+            "comforts",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 4 clarifies counting from Lagna or Moon.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-01-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:108",
+      "verse_start": "1",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shasha Yoga: Saturn in own sign or exaltation in a kendra",
+      "title_hi": "शश योग: शनि स्वराशि या उच्च राशि में केंद्रस्थ हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.saturn.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.saturn.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.saturn.house_from_moon",
+                "value": "KENDRA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-01-O05",
+          "polarity": "MIXED",
+          "en": "Grants general esteem, loyal retainers, leadership over a village or realm, and comforts, alongside a classical caution regarding questionable conduct or coveting others' resources.",
+          "hi": "सर्वजन-सम्मान, अच्छे सेवक, ग्राम/क्षेत्र का नेतृत्व और सुख देता है, परंतु शास्त्रीय चेतावनी के रूप में आचरण या पर-धन/पर-स्त्री संबंधी दोष भी कहा गया है।",
+          "domains": [
+            "status",
+            "career",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 4 notes both positive leadership/comfort and negative conduct ('दुर्वृत्तः', 'अन्यवनितावित्तः').",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch06_v06_v08_scan_verified.jsonl:1",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sunapha Yoga: planet(s) other than the Sun in the 2nd house from Moon",
+      "title_hi": "सुनफा योग: चंद्र से द्वितीय भाव में सूर्य को छोड़कर कोई ग्रह स्थित हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_2nd_excluding_sun",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_12th_excluding_sun",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-06-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces self-earned wealth, kingly or equivalent status, intelligence, prosperity, and fame.",
+          "hi": "स्वयं अर्जित धन, राजा या उसके समान प्रतिष्ठा, बुद्धि, समृद्धि और ख्याति प्रदान करता है।",
+          "domains": [
+            "finance",
+            "status",
+            "intellect"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse is v.5 (W+112, MEDIUM); result verse v.6 is scan-verified HIGH.",
+        "Rahu/Ketu exclusion follows standard classical convention; clarify in SME review."
+      ]
+    },
+    {
+      "rule_id": "PH-06-06-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch06_v06_v08_scan_verified.jsonl:1",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Anapha Yoga: planet(s) other than the Sun in the 12th house from Moon",
+      "title_hi": "अनफा योग: चंद्र से द्वादश भाव में सूर्य को छोड़कर कोई ग्रह स्थित हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_12th_excluding_sun",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_2nd_excluding_sun",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-06-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers authority, good health, noble character, wide renown, worldly comforts, fine attire, and inner contentment.",
+          "hi": "प्रभुत्व, निरोगी शरीर, शीलवान स्वभाव, प्रसिद्ध कीर्ति, विषय-सुख, सुंदर वेशभूषा और मानसिक संतोष प्रदान करता है।",
+          "domains": [
+            "status",
+            "health",
+            "comforts",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse is v.5 (W+112, MEDIUM); result verse v.6 is scan-verified HIGH.",
+        "Rahu/Ketu exclusion follows standard classical convention; clarify in SME review."
+      ]
+    },
+    {
+      "rule_id": "PH-06-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch06_v06_v08_scan_verified.jsonl:2",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Durudhara Yoga: planet(s) other than the Sun in both 2nd and 12th from Moon",
+      "title_hi": "धुरुधुरा योग: चंद्र से द्वितीय और द्वादश दोनों भावों में सूर्य को छोड़कर ग्रह हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_2nd_excluding_sun",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_12th_excluding_sun",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-07-O01",
+          "polarity": "SUPPORT",
+          "en": "Brings enjoyment of abundant pleasures, wealth, vehicles, generosity, and loyal attendants.",
+          "hi": "प्रचुर भोग-सुख, धन, वाहन, दानशीलता और सेवकों का सहयोग प्राप्त होता है।",
+          "domains": [
+            "finance",
+            "comforts",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse is v.5 (W+112, MEDIUM); result verse v.7 is scan-verified HIGH."
+      ]
+    },
+    {
+      "rule_id": "PH-06-07-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch06_v06_v08_scan_verified.jsonl:2",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Kemadruma Yoga: no planets (excluding Sun) in 2nd or 12th from Moon, uncancelled",
+      "title_hi": "केमद्रुम योग: चंद्र से द्वितीय व द्वादश में सूर्य को छोड़कर कोई ग्रह न हो (अभंग)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_2nd_excluding_sun",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.planets_in_12th_excluding_sun",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "lunar_yoga.kemadruma_cancelled",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "moon.in_kendra_with_planet",
+          "value": true
+        },
+        {
+          "op": "EQ",
+          "fact": "lunar_yoga.planet_in_kendra_from_moon",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-07-O02",
+          "polarity": "CAUTION",
+          "en": "Classically indicates hardship, distress, lack of resources, dependence, or low status even if born into a prominent family.",
+          "hi": "शास्त्रीय रूप से दरिद्रता, दुख, अपमान, पराश्रितता या कठिन परिस्थितियों के संकेत देता है, चाहे उच्च कुल में जन्म हो।",
+          "domains": [
+            "finance",
+            "status",
+            "mental_wellbeing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Cancellation clauses are in v.5 (W+112): Moon in a kendra with a planet, or planets in kendras from Moon.",
+        "Result verse v.7 is scan-verified HIGH."
+      ]
+    },
+    {
+      "rule_id": "PH-06-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:116",
+      "verse_start": "8",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shubha Veshi Yoga: benefic(s) other than Moon in 2nd from Sun",
+      "title_hi": "शुभ वेसि योग: सूर्य से द्वितीय भाव में चंद्र को छोड़कर शुभ ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.benefic_in_2nd_excluding_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.any_planet_in_12th_excluding_moon",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-09-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces a fortunate, happy, virtuous, steady, kingly, and righteous person.",
+          "hi": "सौभाग्यशाली, सुखी, गुणवान, धीर, प्रभावशाली और धार्मिक व्यक्ति बनाता है।",
+          "domains": [
+            "personality",
+            "status",
+            "dharma"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.9 is Wikisource MEDIUM.",
+        "Mixed benefic/malefic occupancy in 2nd from Sun is not explicitly distinguished here."
+      ]
+    },
+    {
+      "rule_id": "PH-06-09-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:116",
+      "verse_start": "8",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shubha Voshi Yoga: benefic(s) other than Moon in 12th from Sun",
+      "title_hi": "शुभ वासि योग: सूर्य से द्वादश भाव में चंद्र को छोड़कर शुभ ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.benefic_in_12th_excluding_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.any_planet_in_2nd_excluding_moon",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-09-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers renown, popularity, great good fortune, generosity, and favor from rulers or authorities.",
+          "hi": "प्रसिद्ध, सर्वप्रिय, अत्यंत भाग्यशाली, दानी और राज-कृपा प्राप्त व्यक्ति बनाता है।",
+          "domains": [
+            "status",
+            "social",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.9 is Wikisource MEDIUM."
+      ]
+    },
+    {
+      "rule_id": "PH-06-09-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:116",
+      "verse_start": "8",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shubha Ubhayachari Yoga: benefic(s) other than Moon in both 2nd and 12th from Sun",
+      "title_hi": "शुभ उभयचरी योग: सूर्य से द्वितीय व द्वादश दोनों में चंद्र को छोड़कर शुभ ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.benefic_in_2nd_excluding_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.benefic_in_12th_excluding_moon",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-09-O03",
+          "polarity": "SUPPORT",
+          "en": "Grants attractive physique, pleasant speech, wit, eloquence, fame, and wealth.",
+          "hi": "सुंदर शरीर, प्रिय वाणी, रसिक स्वभाव, वाक्पटुता, यश और धन प्रदान करता है।",
+          "domains": [
+            "personality",
+            "communication",
+            "status",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.9 is Wikisource MEDIUM."
+      ]
+    },
+    {
+      "rule_id": "PH-06-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:117",
+      "verse_start": "8",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ashubha (Papa) Veshi Yoga: malefic(s) other than Moon in 2nd from Sun",
+      "title_hi": "अशुभ/पाप वेसि योग: सूर्य से द्वितीय भाव में चंद्र को छोड़कर पाप ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.malefic_in_2nd_excluding_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.any_planet_in_12th_excluding_moon",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-10-O01",
+          "polarity": "CAUTION",
+          "en": "Tends toward unfair criticism, lack of refinement, fondness for inferior company, and harsh or unruly tendencies.",
+          "hi": "अन्यायपूर्ण निंदा, रुचि-हानि, हीन संगति और दुर्जन प्रवृत्ति की ओर झुकाव के संकेत देता है।",
+          "domains": [
+            "character",
+            "social"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.10 is Wikisource MEDIUM."
+      ]
+    },
+    {
+      "rule_id": "PH-06-10-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:117",
+      "verse_start": "8",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ashubha (Papa) Voshi Yoga: malefic(s) other than Moon in 12th from Sun",
+      "title_hi": "अशुभ/पाप वासि योग: सूर्य से द्वादश भाव में चंद्र को छोड़कर पाप ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.malefic_in_12th_excluding_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.any_planet_in_2nd_excluding_moon",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-10-O02",
+          "polarity": "CAUTION",
+          "en": "Tends toward deceitfulness, blaming others, association with harmful companions, and misguided or improper practices.",
+          "hi": "मायावी स्वभाव, पर-निंदा, कुसंगति और अनुचित आचरण या शास्त्र-विरोध की प्रवृत्ति दर्शाता है।",
+          "domains": [
+            "character",
+            "social"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.10 is Wikisource MEDIUM."
+      ]
+    },
+    {
+      "rule_id": "PH-06-10-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:117",
+      "verse_start": "8",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ashubha (Papa) Ubhayachari Yoga: malefic(s) other than Moon in both 2nd and 12th from Sun",
+      "title_hi": "अशुभ/पाप उभयचरी योग: सूर्य से द्वितीय व द्वादश दोनों में चंद्र को छोड़कर पाप ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.malefic_in_2nd_excluding_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "solar_yoga.malefic_in_12th_excluding_moon",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-10-O03",
+          "polarity": "CAUTION",
+          "en": "Brings disrepute, mental distress, and setbacks in learning, wealth, and fortune.",
+          "hi": "अपकीर्ति, मानसिक दुख तथा विद्या, धन और भाग्य में कमी या बाधा के संकेत देता है।",
+          "domains": [
+            "status",
+            "finance",
+            "education",
+            "mental_wellbeing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.10 is Wikisource MEDIUM."
+      ]
+    },
+    {
+      "rule_id": "PH-06-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch06_v06_v08_scan_verified.jsonl:3",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sushubha Yoga: natural benefics in the 2nd house from Lagna unaspected by malefics",
+      "title_hi": "सुशुभ योग: लग्न से द्वितीय भाव में शुभ ग्रह हों और पाप ग्रहों से दृष्ट न हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "bhava.2.occupied_by_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.2.malefic_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-08-O01",
+          "polarity": "SUPPORT",
+          "en": "Forms the auspicious Sushubha Yoga, conferring positive results analogous to Sunapha (per v.13) across wealth, speech, and support.",
+          "hi": "सुशुभ योग बनता है जो (श्लोक 13 के अनुसार) सुनफा आदि की भाँति धन, वाणी व शुभता के अनुकूल फल देता है।",
+          "domains": [
+            "finance",
+            "communication",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition from scan-verified v.8 (HIGH); qualitative cross-reference appears in v.13 (MEDIUM)."
+      ]
+    },
+    {
+      "rule_id": "PH-06-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:118",
+      "verse_start": "8",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shubhakartari Yoga: Lagna hemmed between benefics in the 2nd and 12th houses",
+      "title_hi": "शुभकर्तरी योग: लग्न के दोनों ओर (द्वितीय व द्वादश भाव में) शुभ ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "bhava.2.occupied_by_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.12.occupied_by_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.2.occupied_by_natural_malefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.12.occupied_by_natural_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Grants longevity, freedom from fear, illness, and enemies, happiness, wealth, and prosperity.",
+          "hi": "दीर्घायु, भय-रोग-शत्रु से मुक्ति, सुख, धन और ऐश्वर्य प्रदान करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "finance",
+            "wellbeing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.11 is Wikisource MEDIUM.",
+        "Verse 11 OCR has minor typo 'उखी' for 'सुखी'."
+      ]
+    },
+    {
+      "rule_id": "PH-06-11-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:118",
+      "verse_start": "8",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Papakartari Yoga: Lagna hemmed between malefics in the 2nd and 12th houses",
+      "title_hi": "पापकर्तरी योग: लग्न के दोनों ओर (द्वितीय व द्वादश भाव में) पाप ग्रह स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "bhava.2.occupied_by_natural_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.12.occupied_by_natural_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.2.occupied_by_natural_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.12.occupied_by_natural_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-11-O02",
+          "polarity": "CAUTION",
+          "en": "Classically indicates poverty, impurity, marital/progeny distress, physical vulnerability, and shortened longevity.",
+          "hi": "शास्त्रीय रूप से निर्धनता, अशुचिता, दांपत्य व संतान संबंधी कष्ट, शारीरिक कमजोरी और अल्पायु की आशंका बताता है।",
+          "domains": [
+            "finance",
+            "health",
+            "marriage",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Definition verse v.8 is scan-verified HIGH (SV+3); result verse v.11 is Wikisource MEDIUM."
+      ]
+    },
+    {
+      "rule_id": "PH-06-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:121",
+      "verse_start": "14",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mahabhagya Yoga (Male): daytime birth with Sun, Moon, and Lagna in odd signs",
+      "title_hi": "महाभाग्य योग (पुरुष): दिन में जन्म तथा सूर्य, चंद्र और लग्न तीनों विषम राशियों में हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "MALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.is_daytime",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.sun.sign_parity",
+            "value": "ODD"
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.moon.sign_parity",
+            "value": "ODD"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.sign_parity",
+            "value": "ODD"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-14-O01",
+          "polarity": "SUPPORT",
+          "en": "Brings charm, generosity, fame, ruler-like stature, long life (traditionally ~80 years), and spotless character.",
+          "hi": "सबकी आँखों को प्रिय, दानी, प्रसिद्ध, उच्च पद/राजतुल्य, दीर्घायु (शास्त्रीय उल्लेख: 80 वर्ष) और निर्मल स्वभाव देता है।",
+          "domains": [
+            "status",
+            "longevity",
+            "personality",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-14-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:121",
+      "verse_start": "14",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mahabhagya Yoga (Female): nighttime birth with Sun, Moon, and Lagna in even signs",
+      "title_hi": "महाभाग्य योग (स्त्री): रात्रि में जन्म तथा सूर्य, चंद्र और लग्न तीनों सम राशियों में हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.is_daytime",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.sun.sign_parity",
+            "value": "EVEN"
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.moon.sign_parity",
+            "value": "EVEN"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.sign_parity",
+            "value": "EVEN"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-14-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers wealth, auspiciousness, lasting family happiness with children and grandchildren, and noble conduct.",
+          "hi": "धन, सौभाग्य, दीर्घकाल तक संतान व पौत्रों के साथ सुख और सद्चरित्र प्रदान करता है।",
+          "domains": [
+            "family",
+            "finance",
+            "marriage",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-14-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:121",
+      "verse_start": "14",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gajakesari (Kesari) Yoga: Jupiter in a kendra from the Moon",
+      "title_hi": "गजकेसरी (केसरी) योग: चंद्र से बृहस्पति केंद्र भाव (1, 4, 7, 10) में स्थित हो",
+      "condition_tree": {
+        "op": "HOUSE_CATEGORY",
+        "fact": "planet.jupiter.house_from_moon",
+        "value": "KENDRA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-14-O03",
+          "polarity": "SUPPORT",
+          "en": "Makes the native lion-like in overcoming opposition, eloquent in assemblies, regal in bearing, long-lived, famous, sharp-witted, and radiant.",
+          "hi": "शत्रुओं पर सिंह की भाँति विजय, सभा में प्रौढ़ वाणी, राजसी आचरण, दीर्घायु, अत्यधिक यश, कुशाग्र बुद्धि और तेजस्विता देता है।",
+          "domains": [
+            "status",
+            "intellect",
+            "longevity",
+            "communication"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Phaladeepika states 'शशिनि सुरगुरोः केन्द्रगे' (equivalent mutual kendra between Moon and Jupiter).",
+        "Verse 16 OCR reads 'पटिबुद्धिस्तेजसा' for 'पटुबुद्धिस्तेजसा'."
+      ]
+    },
+    {
+      "rule_id": "PH-06-14-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:121",
+      "verse_start": "14",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shakata Yoga: Moon in 6th or 8th from Jupiter, not in a kendra from Lagna",
+      "title_hi": "शकट योग: चंद्र बृहस्पति से षष्ठ या अष्टम में हो और लग्न से केंद्र में न हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.moon.house_from_jupiter",
+            "value": [
+              6,
+              8
+            ]
+          },
+          {
+            "op": "NOT_IN",
+            "fact": "planet.moon.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "HOUSE_CATEGORY",
+          "fact": "planet.moon.house_from_lagna",
+          "value": "KENDRA"
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-14-O04",
+          "polarity": "CAUTION",
+          "en": "Causes fluctuating fortune—losing and regaining prosperity repeatedly—with limited renown and persistent inner distress.",
+          "hi": "भाग्य में बार-बार उतार-चढ़ाव (हानि और पुनः प्राप्ति), कम प्रसिद्धि और आंतरिक मानसिक पीड़ा के संकेत देता है।",
+          "domains": [
+            "finance",
+            "status",
+            "mental_wellbeing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Explicitly cancelled if Moon is in a kendra from Lagna ('केन्द्रगे नास्ति लग्नात्').",
+        "Verse 17 OCR reads 'अतिःउखी' for 'अतिदुःखी'."
+      ]
+    },
+    {
+      "rule_id": "PH-06-14-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:121",
+      "verse_start": "14",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Adhama Yoga (Lunar-Solar): Moon in a kendra (1, 4, 7, 10) from the Sun",
+      "title_hi": "अधम योग: चंद्र सूर्य से केंद्र स्थान (1, 4, 7, 10) में स्थित हो",
+      "condition_tree": {
+        "op": "HOUSE_CATEGORY",
+        "fact": "planet.moon.house_from_sun",
+        "value": "KENDRA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-14-O05",
+          "polarity": "CAUTION",
+          "en": "Lower tier of wealth, conveyances, fame, comfort, knowledge, humility, skill, learning, generosity, and enjoyment.",
+          "hi": "धन, वाहन, यश, सुख, ज्ञान, बुद्धि, विनय, निपुणता, विद्या, त्याग और भोग के फल निम्न/अल्प मात्रा में मिलते हैं।",
+          "domains": [
+            "finance",
+            "comforts",
+            "intellect",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Inverse relationship to traditional waxing/full-moon strength is a known classical nuance in Phaladeepika v.14."
+      ]
+    },
+    {
+      "rule_id": "PH-06-14-R06",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:121",
+      "verse_start": "14",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sama Yoga (Lunar-Solar): Moon in a panaphara (2, 5, 8, 11) from the Sun",
+      "title_hi": "सम योग: चंद्र सूर्य से पणफर स्थान (2, 5, 8, 11) में स्थित हो",
+      "condition_tree": {
+        "op": "HOUSE_CATEGORY",
+        "fact": "planet.moon.house_from_sun",
+        "value": "PANAPHARA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-14-O06",
+          "polarity": "MIXED",
+          "en": "Moderate tier of wealth, conveyances, fame, comfort, knowledge, humility, skill, learning, generosity, and enjoyment.",
+          "hi": "धन, वाहन, यश, सुख, ज्ञान, बुद्धि, विनय, निपुणता, विद्या, त्याग और भोग के फल मध्यम मात्रा में मिलते हैं।",
+          "domains": [
+            "finance",
+            "comforts",
+            "intellect",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Follows classical sequence kendra/panaphara/apoklima implied by 'केन्द्रादिगे' in v.14."
+      ]
+    },
+    {
+      "rule_id": "PH-06-14-R07",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:121",
+      "verse_start": "14",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Varishtha Yoga (Lunar-Solar): Moon in an apoklima (3, 6, 9, 12) from the Sun",
+      "title_hi": "वरिष्ठ योग: चंद्र सूर्य से आपोक्लिम स्थान (3, 6, 9, 12) में स्थित हो",
+      "condition_tree": {
+        "op": "HOUSE_CATEGORY",
+        "fact": "planet.moon.house_from_sun",
+        "value": "APOKLIMA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-14-O07",
+          "polarity": "SUPPORT",
+          "en": "Superior tier of wealth, conveyances, fame, comfort, knowledge, humility, skill, learning, generosity, and enjoyment.",
+          "hi": "धन, वाहन, यश, सुख, ज्ञान, बुद्धि, विनय, निपुणता, विद्या, त्याग और भोग के फल श्रेष्ठ/प्रचुर मात्रा में मिलते हैं।",
+          "domains": [
+            "finance",
+            "comforts",
+            "intellect",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Follows classical sequence kendra/panaphara/apoklima implied by 'केन्द्रादिगे' in v.14."
+      ]
+    },
+    {
+      "rule_id": "PH-06-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:126",
+      "verse_start": "19",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Vasuman Yoga: all natural benefics placed in upachaya houses (3, 6, 10, 11) from Moon or Lagna",
+      "title_hi": "वसुमान योग: सभी शुभ ग्रह चंद्र से या लग्न से उपचय स्थानों (3, 6, 10, 11) में स्थित हों",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "yoga.all_benefics_in_upachaya_from_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "yoga.all_benefics_in_upachaya_from_lagna",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-19-O01",
+          "polarity": "SUPPORT",
+          "en": "Ensures abundant and enduring wealth residing steadily in the native's home.",
+          "hi": "जातक के घर में सदैव प्रचुर धन-संपत्ति और स्थिर समृद्धि बनी रहती है।",
+          "domains": [
+            "finance",
+            "stability"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Clarify whether 'benefics' means natural benefics (Jupiter, Venus, Mercury, waxing Moon) or excludes combust/afflicted benefics."
+      ]
+    },
+    {
+      "rule_id": "PH-06-19-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:126",
+      "verse_start": "12",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Amala Yoga: natural benefic(s) in the 10th house from Moon or Lagna",
+      "title_hi": "अमला योग: चंद्र से या लग्न से दशम भाव में शुभ ग्रह स्थित हों",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "bhava.10_from_moon.occupied_by_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.10.occupied_by_natural_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-19-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers righteous conduct, dharma-mindedness, cheerfulness, fortune, honor from rulers, gentle nature, wealth, progeny, fame, and sound policy (combining v.12 and v.20).",
+          "hi": "सदाचार, धर्मबुद्धि, प्रसन्नता, सौभाग्य, राजसम्मान, मृदु स्वभाव, धन, संतान, यश, संपत्ति और नीतिज्ञता प्रदान करता है (श्लोक 12 व 20 का सम्मिलित फल)।",
+          "domains": [
+            "career",
+            "status",
+            "dharma",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 12 gives Amala results; verse 19 gives the definition and verse 20 adds further results."
+      ]
+    },
+    {
+      "rule_id": "PH-06-19-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:126",
+      "verse_start": "19",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Pushkala Yoga: Moon's sign lord with Lagna lord in a kendra or great-friend sign, with a strong planet aspecting Lagna",
+      "title_hi": "पुष्कल योग: चंद्र राशि स्वामी लग्नेश के साथ केंद्र या अधिमित्र राशि में हो और कोई बलवान ग्रह लग्न को देखे",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon_lord.conjunct_with_lagna_lord",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "lagna_lord.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna_lord.dignity",
+                "value": "ADHI_MITRA"
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_strong_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-19-O03",
+          "polarity": "SUPPORT",
+          "en": "Grants prosperity, honor from rulers, wide fame, fine attire and ornaments, pleasant speech, and preeminent leadership.",
+          "hi": "श्री-संपत्ति, राजसम्मान, प्रसिद्धि, उत्तम वस्त्र-आभूषण, मधुर वाणी और श्रेष्ठ प्रभुत्व देता है।",
+          "domains": [
+            "status",
+            "finance",
+            "communication"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Phrase 'लग्नं पश्यति कश्चिदत्र बलवान्' can mean either 'a strong planet aspects Lagna' or specifically the Moon-lord/Lagna-lord pair aspecting Lagna."
+      ]
+    },
+    {
+      "rule_id": "PH-06-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:128",
+      "verse_start": "21",
+      "verse_end": "22",
+      "interpretation_class": "CONTEXTUALLY_SUPPORTED",
+      "confidence": "MEDIUM",
+      "title_en": "Shubha Malika (Sumala) Yoga: all benefics consecutively placed in 5, 6, or 7 houses",
+      "title_hi": "शुभ मालिका (सुमाला) योग: सभी शुभ ग्रह क्रमशः 5, 6 या 7 भावों में पंक्तिबद्ध हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.benefics_consecutive_houses",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "yoga.benefics_span_house_count",
+            "value": [
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-21-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces a person of authority, praised by rulers, enjoying comforts, generous, helpful to others, beloved by kin, blessed with good family, and steady.",
+          "hi": "अधिकारी, राज-प्रशंसित, भोगी, दानी, परोपकारी, बंधु-प्रिय, उत्तम संतान-जीवनसाथी युक्त और धीर बनाता है।",
+          "domains": [
+            "status",
+            "family",
+            "comforts",
+            "social"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 21 phrasing leaves exact starting house open in traditional commentaries; marked CONTEXTUALLY_SUPPORTED."
+      ]
+    },
+    {
+      "rule_id": "PH-06-21-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:128",
+      "verse_start": "21",
+      "verse_end": "23",
+      "interpretation_class": "CONTEXTUALLY_SUPPORTED",
+      "confidence": "MEDIUM",
+      "title_en": "Ashubha Malika Yoga: planets consecutively arrayed starting across dusthana houses (6, 8, 12)",
+      "title_hi": "अशुभ मालिका योग: ग्रह 6, 8, 12 आदि दुःस्थानों से क्रमशः 5, 6 या 7 भावों में स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.planets_consecutive_from_dusthana",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "yoga.dusthana_span_house_count",
+            "value": [
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-21-O02",
+          "polarity": "CAUTION",
+          "en": "Classically indicates wayward conduct, sorrow, harm to others, ingratitude, timidity, lack of reverence, disrepute, and quarrelsomeness.",
+          "hi": "कुमार्ग, दुख, हिंसावृत्ति, कृतघ्नता, कायरता, भक्तिहीनता, लोकनिंदा और कलहप्रियता के संकेत देता है।",
+          "domains": [
+            "character",
+            "social",
+            "mental_wellbeing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 21 reads 'मृतिषड्व्ययादिषुगृहेष्वत्राशुभाख्याः'; exact subset of planets (all vs malefics) requires SME confirmation."
+      ]
+    },
+    {
+      "rule_id": "PH-06-21-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:128",
+      "verse_start": "21",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lakshmi Yoga: 9th lord and Venus both in own/exaltation signs and in kendra/trikona",
+      "title_hi": "लक्ष्मी योग: नवमेश और शुक्र दोनों स्वराशि या उच्च राशि में हों तथा केंद्र या त्रिकोण में स्थित हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "bhava_lord.9.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.venus.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "bhava_lord.9.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "bhava_lord.9.house_from_lagna",
+                "value": "TRIKONA"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.venus.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.venus.house_from_lagna",
+                "value": "TRIKONA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-21-O03",
+          "polarity": "SUPPORT",
+          "en": "Bestows auspiciousness, marital harmony, good health, great wealth, radiance, protection of kin, noble conveyances, public joy, rulership, and generosity.",
+          "hi": "नित्य सौभाग्य, उत्तम दांपत्य सुख, आरोग्य, विपुल धन, तेज, स्वजनों की रक्षा, श्रेष्ठ वाहन, यश, उच्च पद और दानशीलता देता है।",
+          "domains": [
+            "finance",
+            "status",
+            "marriage",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-21-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:128",
+      "verse_start": "21",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gauri Yoga: Moon in own/exaltation sign in kendra/trikona and aspected by Jupiter",
+      "title_hi": "गौरी योग: चंद्र स्वराशि या उच्च राशि में केंद्र या त्रिकोण में हो तथा बृहस्पति से दृष्ट हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.moon.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.moon.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "planet.moon.house_from_lagna",
+                "value": "TRIKONA"
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.moon.aspected_by_jupiter",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-21-O04",
+          "polarity": "SUPPORT",
+          "en": "Confers physical grace, honored lineage, friendship with rulers, virtuous children, pleasant countenance, praiseworthy character, and prominence.",
+          "hi": "सुंदर देह, सम्मानित कुल, राजमित्रता, सद्गुणी संतान, सौम्य मुख, प्रशंसनीय चरित्र और गौरव प्रदान करता है।",
+          "domains": [
+            "personality",
+            "family",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 21 OCR reads 'जिवेक्षिते' for 'जीवेक्षिते'; verse 25 reads 'पङ्खजवक्त्रः' for 'पङ्कजवक्त्रः' and 'संस्तुतर्जत्रो' for 'संस्तुतचरित्रो'."
+      ]
+    },
+    {
+      "rule_id": "PH-06-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:133",
+      "verse_start": "26",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saraswati Yoga: Jupiter, Venus, and Mercury in kendras/trikonas/2nd, with Jupiter strong in own/exaltation/friend sign",
+      "title_hi": "सरस्वती योग: शुक्र, बृहस्पति व बुध केंद्र, त्रिकोण या द्वितीय में हों तथा बृहस्पति स्व/उच्च/मित्र राशि में बली हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.jupiter.house_from_lagna",
+            "value": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.venus.house_from_lagna",
+            "value": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.mercury.house_from_lagna",
+            "value": [
+              1,
+              2,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.jupiter.dignity",
+            "value": [
+              "OWN",
+              "EXALTED",
+              "FRIEND"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-26-O01",
+          "polarity": "SUPPORT",
+          "en": "Grants keen intellect, mastery of drama, prose, poetry, mathematics, poetics, and shastras, wide fame, abundant wealth, family happiness, and royal honor.",
+          "hi": "तीव्र बुद्धि, नाटक-गद्य-पद्य-गणित-अलंकार-शास्त्रों में निपुणता, रचनात्मक प्रतिभा, विश्वव्यापी कीर्ति, धन, परिवार सुख और राजसम्मान देता है।",
+          "domains": [
+            "intellect",
+            "education",
+            "fame",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Standard classical definition; 'वीर्यगे' indicates Jupiter should also possess general strength."
+      ]
+    },
+    {
+      "rule_id": "PH-06-28-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:135",
+      "verse_start": "28",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shrikantha Yoga: Lagna lord, Sun, and Moon in kendra/trikona and in exaltation/own/friend signs",
+      "title_hi": "श्रीकण्ठ योग: लग्नेश, सूर्य और चंद्र केंद्र/त्रिकोण में हों तथा उच्च/स्व/मित्र राशिगत हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "bhava_lord.1.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.sun.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.moon.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "bhava_lord.1.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.sun.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.moon.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-28-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces a noble, disciplined, spiritually inclined devotee of Shiva who helps the virtuous, harbors no envy toward other faiths, and possesses quiet radiance.",
+          "hi": "महात्मा, संयमी, शिव-भक्ति में लीन, साधुओं का उपकारी, अन्य मतों से द्वेष-रहित और तेजस्वी व्यक्तित्व देता है।",
+          "domains": [
+            "spirituality",
+            "dharma",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-28-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:135",
+      "verse_start": "28",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shrinatha Yoga: Venus, 9th lord, and Mercury in kendra/trikona and in exaltation/own/friend signs",
+      "title_hi": "श्रीनाथ योग: शुक्र, नवमेश और बुध केंद्र/त्रिकोण में हों तथा उच्च/स्व/मित्र राशिगत हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.venus.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "bhava_lord.9.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.mercury.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.venus.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "bhava_lord.9.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.mercury.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-28-O02",
+          "polarity": "SUPPORT",
+          "en": "Bestows wealth, charming and poetic speech, devotion to Narayana, virtuous spouse and children, universal likability, and great fortune.",
+          "hi": "धन-समृद्धि, मधुर व काव्यमय वाणी, नारायण-भक्ति, उत्तम परिवार, सर्वप्रियता और सौभाग्य प्रदान करता है।",
+          "domains": [
+            "finance",
+            "spirituality",
+            "communication",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-06-28-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:135",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Virinchi Yoga: Jupiter, 5th lord, and Saturn in kendra/trikona and in exaltation/own/friend signs",
+      "title_hi": "वैरिञ्चि योग: बृहस्पति, पंचमेश और शनि केंद्र/त्रिकोण में हों तथा उच्च/स्व/मित्र राशिगत हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.jupiter.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "bhava_lord.5.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.saturn.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.jupiter.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "bhava_lord.5.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.saturn.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-28-O03",
+          "polarity": "SUPPORT",
+          "en": "Grants spiritual wisdom, deep scriptural learning, steadfast dharmic conduct, renowned disciples, gentle speech, wealth, family, longevity, self-mastery, and honor.",
+          "hi": "ब्रह्मज्ञान, वेद-शास्त्र में प्रवीणता, स्थिर वैदिक आचरण, प्रसिद्ध शिष्य, सौम्य वाणी, धन, परिवार, दीर्घायु, जितेंद्रियता और उच्च सम्मान देता है।",
+          "domains": [
+            "spirituality",
+            "education",
+            "longevity",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 28 reads 'वागीशात्मपसूर्यजा' (Jupiter, 5th lord, Saturn)."
+      ]
+    },
+    {
+      "rule_id": "PH-06-32-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:139",
+      "verse_start": "32",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dainya Parivartana Yoga: mutual sign exchange involving a 6th, 8th, or 12th house lord",
+      "title_hi": "दैन्य परिवर्तन योग: छठे, आठवें या बारहवें भाव के स्वामी का किसी अन्य भावेश के साथ राशि परिवर्तन",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "parivartana.has_dainya_exchange",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-32-O01",
+          "polarity": "CAUTION",
+          "en": "Tends toward foolish judgment, blame, setbacks, trouble from opponents, harsh speech, fickle mind, and interrupted efforts.",
+          "hi": "विवेकहीनता, अपयश, कष्ट, शत्रु-बाधा, कटु वाणी, चंचल मन और कार्यों में रुकावट के संकेत देता है।",
+          "domains": [
+            "career",
+            "mental_wellbeing",
+            "communication"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "30 classical exchanges involving lords of 6, 8, and 12 (excluding mutual 6-8-12 nuances in Viparita context)."
+      ]
+    },
+    {
+      "rule_id": "PH-06-32-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:139",
+      "verse_start": "32",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Khala Parivartana Yoga: mutual sign exchange of the 3rd lord with a non-dusthana house lord",
+      "title_hi": "खल परिवर्तन योग: तृतीय भाव के स्वामी का 6, 8, 12 को छोड़कर किसी अन्य भावेश के साथ राशि परिवर्तन",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "parivartana.has_khala_exchange",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-32-O02",
+          "polarity": "MIXED",
+          "en": "Produces bold/unruly tendencies and sharp swings: periods of considerable fortune and pleasant speech alternating with hardship and poverty.",
+          "hi": "अस्थिर और विपरीत फल देता है: कभी पूर्ण सौभाग्य व सौम्य वाणी, तो कभी दरिद्रता और दुख की स्थिति बनती है।",
+          "domains": [
+            "finance",
+            "status",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "8 classical exchanges involving the 3rd lord ('शौर्यपतेः') with lords of 1, 2, 4, 5, 7, 9, 10, 11."
+      ]
+    },
+    {
+      "rule_id": "PH-06-32-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:139",
+      "verse_start": "32",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Maha Parivartana Yoga: mutual sign exchange among lords of 1, 2, 4, 5, 7, 9, 10, 11",
+      "title_hi": "महा परिवर्तन योग: 1, 2, 4, 5, 7, 9, 10, 11 भावों के स्वामियों के मध्य परस्पर राशि परिवर्तन",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "parivartana.has_maha_exchange",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-32-O03",
+          "polarity": "SUPPORT",
+          "en": "Bestows grace of fortune, authority, wealth, fine clothing and ornaments, high honors from rulers, conveyances, and happy progeny.",
+          "hi": "लक्ष्मी की कृपा, प्रभुत्व, धन, सुंदर वस्त्र-आभूषण, राजसम्मान, वाहन और संतान सुख प्रदान करता है।",
+          "domains": [
+            "finance",
+            "status",
+            "family",
+            "comforts"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "28 classical exchanges among remaining 8 non-dusthana, non-3rd house lords (30 + 8 + 28 = 66)."
+      ]
+    },
+    {
+      "rule_id": "PH-06-35-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:142",
+      "verse_start": "35",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Kahala Yoga (Phaladeepika variant): dispositor of the dispositor of Lagna lord in own/exaltation sign in kendra/trikona",
+      "title_hi": "काहल योग (फलदीपिका मत): लग्नेश के राशिपति का राशिपति स्व/उच्च राशि में केंद्र या त्रिकोण में हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna_lord.dispositor_dispositor.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "lagna_lord.dispositor_dispositor.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "lagna_lord.dispositor_dispositor.house_from_lagna",
+                "value": "TRIKONA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-35-O01",
+          "polarity": "SUPPORT",
+          "en": "Gives progressive growth, noble nature, sound intellect, cheerfulness, beneficence, and respect from rulers.",
+          "hi": "निरंतर उन्नति, कुलीनता, सुमति, प्रसन्नता, कल्याणकारी स्वभाव और राजसम्मान प्रदान करता है।",
+          "domains": [
+            "status",
+            "intellect",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Phaladeepika-specific variant (dispositor-of-dispositor of Lagna lord), distinct from BPHS Kahala definition."
+      ]
+    },
+    {
+      "rule_id": "PH-06-35-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:142",
+      "verse_start": "35",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Parvata Yoga (Phaladeepika variant): dispositor of Lagna lord in own/exaltation sign in kendra/trikona",
+      "title_hi": "पर्वत योग (फलदीपिका मत): लग्नेश का राशिपति स्व/उच्च राशि में केंद्र या त्रिकोण में हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna_lord.dispositor.dignity",
+            "value": [
+              "OWN",
+              "EXALTED"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "lagna_lord.dispositor.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "lagna_lord.dispositor.house_from_lagna",
+                "value": "TRIKONA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-35-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers enduring prosperity and happiness, steadfast undertakings, and high leadership stature.",
+          "hi": "स्थिर सुख-संपत्ति, स्थायी कार्य-सिद्धि और उच्च नेतृत्व/राजतुल्य पद प्रदान करता है।",
+          "domains": [
+            "stability",
+            "status",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Phaladeepika-specific variant (dispositor of Lagna lord), distinct from BPHS Parvata definition.",
+        "Verse 35 OCR reads 'लग्नाधिपाप्तभप्तिर्यदि' for 'लग्नाधिपाप्तभपतिर्यदि'."
+      ]
+    },
+    {
+      "rule_id": "PH-06-37-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:144",
+      "verse_start": "37",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dharma-Karmadhipati Raja Yoga: 9th and 10th lords conjunct in an auspicious house",
+      "title_hi": "धर्म-कर्माधिपति राजयोग: नवम और दशम भाव के स्वामी शुभ स्थान में युत हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.lord_9_conjunct_lord_10",
+            "value": true
+          },
+          {
+            "op": "NOT_IN",
+            "fact": "bhava_lord.9.house_from_lagna",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-37-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers high authority, honors, conveyances, retinue, esteem from the virtuous, and abundant prosperity.",
+          "hi": "उच्च अधिकार, राजसम्मान, वाहन-वैभव, सज्जनों से आदर और प्रचुर संपत्ति प्रदान करता है।",
+          "domains": [
+            "status",
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 37 says 'महितभावगतौ' (honored/good house, typically excluding 6, 8, 12)."
+      ]
+    },
+    {
+      "rule_id": "PH-06-37-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:144",
+      "verse_start": "37",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shankha Yoga (Phaladeepika variant): conjunction of a kendra lord and a trikona lord",
+      "title_hi": "शंख योग (फलदीपिका मत): किसी केंद्रेश और त्रिकोणेश की युति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "yoga.kendra_lord_conjunct_trikona_lord",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-37-O02",
+          "polarity": "SUPPORT",
+          "en": "Bestows authority, royal honors, fine comforts, harmonious relationships, and rich material fortune.",
+          "hi": "प्रभुत्व, उच्च सम्मान, उत्तम सुख-भोग और समृद्ध ऐश्वर्य प्रदान करता है।",
+          "domains": [
+            "status",
+            "comforts",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Phaladeepika v.37 defines Shankha as kendra-trikona lord conjunction, distinct from BPHS (5th/6th lords in mutual kendra)."
+      ]
+    },
+    {
+      "rule_id": "PH-06-39-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:146",
+      "verse_start": "39",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Vallaki (Veena) Yoga: the 7 classical planets occupy 7 distinct signs",
+      "title_hi": "वल्लकी (वीणा) योग: सातों ग्रह अलग-अलग सात राशियों में स्थित हों",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "sankhya.occupied_sign_count_7_planets",
+        "value": 7
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-39-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces fondness for dance and music, wealth, and broad cultural/artistic inclination.",
+          "hi": "नृत्य-गीत प्रेमी, कलात्मक रुचि और धनवान बनाता है।",
+          "domains": [
+            "arts",
+            "finance",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Counts the 7 classical grahas (Sun through Saturn), excluding Rahu/Ketu."
+      ]
+    },
+    {
+      "rule_id": "PH-06-39-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:146",
+      "verse_start": "39",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dama Yoga: the 7 classical planets occupy 6 distinct signs",
+      "title_hi": "दाम योग: सातों ग्रह छह राशियों में स्थित हों",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "sankhya.occupied_sign_count_7_planets",
+        "value": 6
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-39-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers generosity, prosperity, and a helpful, benevolent disposition.",
+          "hi": "दानशील, ऐश्वर्यवान और परोपकारी स्वभाव प्रदान करता है।",
+          "domains": [
+            "finance",
+            "character",
+            "social"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Counts the 7 classical grahas (Sun through Saturn), excluding Rahu/Ketu."
+      ]
+    },
+    {
+      "rule_id": "PH-06-39-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:146",
+      "verse_start": "39",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Pasha Yoga: the 7 classical planets occupy 5 distinct signs",
+      "title_hi": "पाश योग: सातों ग्रह पाँच राशियों में स्थित हों",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "sankhya.occupied_sign_count_7_planets",
+        "value": 5
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-39-O03",
+          "polarity": "SUPPORT",
+          "en": "Grants enjoyment of comforts, wealth, and virtuous, loyal relatives.",
+          "hi": "भोग-सुख, धन-संपत्ति और सद्गुणी बंधु-बांधव प्रदान करता है।",
+          "domains": [
+            "comforts",
+            "finance",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Counts the 7 classical grahas (Sun through Saturn), excluding Rahu/Ketu."
+      ]
+    },
+    {
+      "rule_id": "PH-06-39-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:146",
+      "verse_start": "39",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Kedara Yoga: the 7 classical planets occupy 4 distinct signs",
+      "title_hi": "केदार योग: सातों ग्रह चार राशियों में स्थित हों",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "sankhya.occupied_sign_count_7_planets",
+        "value": 4
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-39-O04",
+          "polarity": "SUPPORT",
+          "en": "Brings wealth and success through land, agriculture, and productive property.",
+          "hi": "भूमि, कृषि और उत्पादक संपत्ति के माध्यम से धन व समृद्धि देता है।",
+          "domains": [
+            "finance",
+            "property",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Counts the 7 classical grahas (Sun through Saturn), excluding Rahu/Ketu."
+      ]
+    },
+    {
+      "rule_id": "PH-06-39-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:146",
+      "verse_start": "39",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Shula Yoga: the 7 classical planets occupy 3 distinct signs",
+      "title_hi": "शूल योग: सातों ग्रह तीन राशियों में स्थित हों",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "sankhya.occupied_sign_count_7_planets",
+        "value": 3
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-39-O05",
+          "polarity": "CAUTION",
+          "en": "Indicates sharp temper, harsh/aggressive impulses, and financial strain.",
+          "hi": "क्रोधी स्वभाव, उग्र/हिंसक प्रवृत्ति और आर्थिक तंगी के संकेत देता है।",
+          "domains": [
+            "temperament",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Counts the 7 classical grahas (Sun through Saturn), excluding Rahu/Ketu."
+      ]
+    },
+    {
+      "rule_id": "PH-06-39-R06",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:146",
+      "verse_start": "39",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Yuga Yoga: the 7 classical planets occupy 2 distinct signs",
+      "title_hi": "युग योग: सातों ग्रह दो राशियों में स्थित हों",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "sankhya.occupied_sign_count_7_planets",
+        "value": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-39-O06",
+          "polarity": "CAUTION",
+          "en": "Classically indicates heterodox tendencies and lack of material wealth.",
+          "hi": "शास्त्रीय रूप से पाखंड/परंपरा-विरोध और धनहीनता के संकेत देता है।",
+          "domains": [
+            "finance",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Counts the 7 classical grahas (Sun through Saturn), excluding Rahu/Ketu."
+      ]
+    },
+    {
+      "rule_id": "PH-06-39-R07",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:146",
+      "verse_start": "39",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gola Yoga: all 7 classical planets occupy a single sign",
+      "title_hi": "गोल योग: सातों ग्रह एक ही राशि में स्थित हों",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "sankhya.occupied_sign_count_7_planets",
+        "value": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-39-O07",
+          "polarity": "CAUTION",
+          "en": "Classically indicates poverty, poor craftsmanship, sluggishness, improper associations, and reduced longevity.",
+          "hi": "शास्त्रीय रूप से निर्धनता, कुशिल्प, आलस्य, अनुचित संगति और अल्पायु की संभावना बताता है।",
+          "domains": [
+            "finance",
+            "longevity",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Counts the 7 classical grahas (Sun through Saturn), excluding Rahu/Ketu."
+      ]
+    },
+    {
+      "rule_id": "PH-06-42-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:149",
+      "verse_start": "42",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Adhi Yoga (Chandra/Lagna): natural benefics placed in the 6th, 7th, and 8th from Moon or Lagna",
+      "title_hi": "अधि योग: चंद्र से या लग्न से छठे, सातवें और आठवें भाव में शुभ ग्रह स्थित हों",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "yoga.benefics_in_6_7_8_from_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "yoga.benefics_in_6_7_8_from_lagna",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-42-O01",
+          "polarity": "SUPPORT",
+          "en": "Creates a leader, minister, or ruler (depending on strength), with fame, enduring wealth, support for kin, victory over enemies, high-mindedness, and long life.",
+          "hi": "बलानुसार नेता, मंत्री या राजा बनाता है; स्थिर संपत्ति, यश, बंधु-पालन, शत्रु-विजय, मनस्विता और दीर्घायु देता है।",
+          "domains": [
+            "status",
+            "career",
+            "finance",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text does not strictly mandate whether all three houses (6, 7, 8) must be simultaneously occupied by Jupiter, Venus, and Mercury or distributed across them."
+      ]
+    },
+    {
+      "rule_id": "PH-06-63-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:170",
+      "verse_start": "57",
+      "verse_end": "63",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Harsha Yoga (6th lord in dusthana): brings happiness, health, conquest of enemies, and renown",
+      "title_hi": "हर्ष योग (षष्ठेश दुःस्थानगत): सुख-भोग, दृढ़ शरीर, शत्रु-विजय, धन और यश देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "bhava_lord.6.house_from_lagna",
+            "value": "DUSTHANA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-63-O01",
+          "polarity": "SUPPORT",
+          "en": "Grants happiness, fortune, strong constitution, victory over enemies, aversion to wrongdoing, favor of prominent people, wealth, friends, fame, and children.",
+          "hi": "सुख-भोग, सौभाग्य, दृढ़ शरीर, शत्रु-विजय, पाप से भय, प्रमुख लोगों से प्रेम, धन, मित्र, कीर्ति और संतान सुख प्रदान करता है।",
+          "domains": [
+            "health",
+            "status",
+            "finance",
+            "social"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 57 groups Harsha (6th), Sarala (8th), and Vimala (12th) as exceptions among the 12 dusthana-lord yogas.",
+        "Verse 57 also mentions malefic conjunction/aspect on the house itself ('अशुभसंयुक्तेक्षितैर्वा'); standard Viparita focuses on lord placement in 6/8/12."
+      ]
+    },
+    {
+      "rule_id": "PH-06-65-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:172",
+      "verse_start": "57",
+      "verse_end": "65",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sarala Yoga (8th lord in dusthana): brings longevity, fearlessness, learning, and prosperity",
+      "title_hi": "सरल योग (अष्टमेश दुःस्थानगत): दीर्घायु, निर्भयता, विद्या, धन और कार्य-सिद्धि देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "bhava_lord.8.house_from_lagna",
+            "value": "DUSTHANA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-65-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers long life, resolute intellect, fearlessness, wealth, learning, children, success in undertakings, victory over rivals, purity, and fame.",
+          "hi": "दीर्घायु, दृढ़ बुद्धि, निर्भयता, श्री, विद्या, संतान, धन, आरंभित कार्यों में सिद्धि, शत्रु-विजय और प्रसिद्धि देता है।",
+          "domains": [
+            "longevity",
+            "finance",
+            "education",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Grouped with Harsha and Vimala in v.57; standard Viparita focuses on 8th lord placed in 6, 8, or 12."
+      ]
+    },
+    {
+      "rule_id": "PH-06-69-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:176",
+      "verse_start": "57",
+      "verse_end": "69",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Vimala Yoga (12th lord in dusthana): brings thrift, growing wealth, independence, and goodwill",
+      "title_hi": "विमल योग (द्वादशेश दुःस्थानगत): मितव्यय, धनवृद्धि, स्वतंत्रता और सर्वजन-अनुकूलता देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "bhava_lord.12.house_from_lagna",
+            "value": "DUSTHANA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-69-O01",
+          "polarity": "SUPPORT",
+          "en": "Results in modest expenses, substantial growth of wealth, universal goodwill, happiness, independence, honorable conduct, and recognized virtues.",
+          "hi": "कम व्यय, प्रचुर धन-वृद्धि, सभी लोगों का अनुकूल सहयोग, सुख, स्वतंत्रता, सम्माननीय वृत्ति और सद्गुणों से प्रसिद्धि देता है।",
+          "domains": [
+            "finance",
+            "independence",
+            "social",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Grouped with Harsha and Sarala in v.57; standard Viparita focuses on 12th lord placed in 6, 8, or 12."
+      ]
+    },
+    {
+      "rule_id": "PH-06-70-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:177",
+      "verse_start": "70",
+      "verse_end": "70",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Duryoga: 6/8/12 lords strong in kendras/trikonas while 1/4/9/10 lords are weak in dusthanas",
+      "title_hi": "दुर्योग: 6, 8, 12 के स्वामी बली होकर केंद्र/त्रिकोण में और 1, 4, 9, 10 के स्वामी निर्बल होकर 6, 8, 12 में हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.dusthana_lords_strong_in_kendra_trikona",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "yoga.kendra_trikona_lords_weak_in_dusthana",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-70-O01",
+          "polarity": "CAUTION",
+          "en": "Signals major structural adversity, where obstructive dusthana lords dominate over weakened primary pillar lords.",
+          "hi": "यह दुर्योग जीवन में गंभीर बाधाओं और प्रतिकूलताओं का संकेत देता है क्योंकि दुःस्थान स्वामी प्रमुख भावेशों पर हावी रहते हैं।",
+          "domains": [
+            "status",
+            "finance",
+            "career",
+            "wellbeing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact threshold for 'प्रबलगाः' (strong) vs 'निर्वीर्या विगतप्रभा' (weak/lustreless) requires scoring convention."
+      ]
+    },
+    {
+      "rule_id": "PH-06-70-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:177",
+      "verse_start": "70",
+      "verse_end": "70",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Reverse Duryoga (Fortunate): 1/4/9/10 lords strong in kendras/trikonas while 6/8/12 lords are weak in dusthanas",
+      "title_hi": "विपरीत दुर्योग (शुभ योग): 1, 4, 9, 10 के स्वामी बली होकर केंद्र/त्रिकोण में और 6, 8, 12 के स्वामी निर्बल होकर दुःस्थान में हों",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.kendra_trikona_lords_strong_in_kendra_trikona",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "yoga.dusthana_lords_weak_in_dusthana",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-06-70-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers great fortune, wealth, ruler-like stature, happiness, and righteous conduct.",
+          "hi": "अत्यंत सौभाग्य, धन-संपत्ति, उच्च पद/राजत्व, सुख और धार्मिक आचरण प्रदान करता है।",
+          "domains": [
+            "status",
+            "finance",
+            "dharma",
+            "wellbeing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Derived directly from v.70 final pada: 'तद्व्यस्ते सति योगवान्धनपतिर्भूपः सुखी धार्मिकः'."
+      ]
+    }
+  ]
+}
