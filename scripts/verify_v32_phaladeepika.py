@@ -11,6 +11,7 @@ def main() -> int:
     ph = {r["rule_id"] for r in bundle["rules"] if r["source"]["book_id"] == "PHALADEEPIKA"}
     for req in ("PH-MA", "PH-ME", "PH-JU", "PH-VE", "PH-SA"):
         assert req in ph, f"missing {req}"
+    assert len(ph) >= 60, f"expected >=60 PH rules, got {len(ph)}"
     print(f"V32 PHALADEEPIKA PASS: {len(ph)} rules verified")
     return 0
 

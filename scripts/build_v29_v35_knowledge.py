@@ -341,16 +341,31 @@ def main() -> None:
             if flags:
                 flag_counts[flags] += 1
 
-    # 3. Build & validate private canonical_rules.json (merging Phase 1 real BR 12-Ascendant rules)
+    # 3. Build & validate private canonical_rules.json (merging ALL extracted book rule sets)
     canonical_rules = _build_canonical_rules(raw_rules, inv)
-    br_path = PRIV_OUT / "br_12_ascendants.json"
-    br_data: dict[str, Any] = json.loads(br_path.read_text(encoding="utf-8")) if br_path.is_file() else {}
     existing_ids = {r["rule_id"] for r in canonical_rules}
-    for br_rule in br_data.get("rules", []):
-        if br_rule["rule_id"] not in existing_ids:
-            canonical_rules.append(br_rule)
-            existing_ids.add(br_rule["rule_id"])
 
+    extra_sources = (
+        "br_12_ascendants.json",
+        "dd_md_pd_rules.json",
+        "dd_ads_su_mo_ma_ju.json",
+        "dd_ads_sa_me_ke_ve.json",
+        "ph_priority_rules.json",
+        "sc_priority_rules.json",
+    )
+    loaded_data: dict[str, dict[str, Any]] = {}
+    for fname in extra_sources:
+        fpath = PRIV_OUT / fname
+        if fpath.is_file():
+            data_obj: dict[str, Any] = json.loads(fpath.read_text(encoding="utf-8"))
+            loaded_data[fname] = data_obj
+            for rule_item in data_obj.get("rules", []):
+                rid = str(rule_item["rule_id"])
+                if rid not in existing_ids:
+                    canonical_rules.append(rule_item)
+                    existing_ids.add(rid)
+
+    br_data = loaded_data.get("br_12_ascendants.json", {})
     uk_path = PRIV_OUT / "uk_significations.json"
     uk_data: dict[str, Any] = json.loads(uk_path.read_text(encoding="utf-8")) if uk_path.is_file() else {}
     ph_rec_path = PRIV_OUT / "ph_legacy_reconciliation.json"
@@ -359,11 +374,13 @@ def main() -> None:
     dd17_data: dict[str, Any] = json.loads(dd17_path.read_text(encoding="utf-8")) if dd17_path.is_file() else {}
 
     val_res = validate_rule_set(canonical_rules)
+    by_book = Counter(r["source"]["book_id"] for r in canonical_rules)
     bundle = {
         "schema_version": SCHEMA_VERSION,
-        "version": "V29-V35.2",
+        "version": "V29-V35.3",
         "sme_approved": 0,
         "scoring_eligibility": False,
+        "counts_by_book": dict(sorted(by_book.items())),
         "rules": canonical_rules,
         "validation": val_res,
     }
@@ -395,13 +412,25 @@ def main() -> None:
     write_xlsx(WB / "05_SOURCE_DISPOSITION_REGISTER.xlsx", "Dispositions", [["Disposition", "Count"]] + [[k, v] for k, v in sorted(disp_counts.items())] + [["TOTAL_BLOCKS", total_blocks]])
     write_xlsx(WB / "06_SOURCE_AMBIGUITIES.xlsx", "Ambiguities", [["Book", "Status"], ["SARVARTHA_CHINTAMANI", "274 low-confidence pages require visual scan verification"], ["DASHAPHAL_DARPAN", "Group-level verse boundaries pending printed-scan review"]])
 
-    # 81, 729, 8748 matrices
-    m81 = [["Idx", "MD", "AD", "Code"]]
+    # 81 MD-AD coverage matrix (real verified coverage from canonical_rules!)
+    md_ad_counts: Counter[tuple[str, str]] = Counter()
+    for r in canonical_rules:
+        per = r.get("period") or {}
+        if per.get("md") and per.get("ad"):
+            md_ad_counts[(str(per["md"]), str(per["ad"]))] += 1
+        elif r["rule_id"].startswith("DD") and isinstance(r.get("conditions"), dict):
+            # Legacy Ch. 17 Rahu rules encode md/ad inside condition tree
+            cond_s = json.dumps(r["conditions"])
+            if '"RA"' in cond_s:
+                for p_ad in DASHA_ORDER:
+                    if f'"ANTARDASHA", "operator": "IN", "value": ["{p_ad}"]' in cond_s:
+                        md_ad_counts[("RA", p_ad)] += 1
+    m81 = [["Idx", "MD", "AD", "Code", "Direct_Rules_Count"]]
     i81 = 0
     for md in DASHA_ORDER:
         for ad in DASHA_ORDER:
             i81 += 1
-            m81.append([i81, md, ad, f"{md}-{ad}"])
+            m81.append([i81, md, ad, f"{md}-{ad}", md_ad_counts.get((md, ad), 0)])
     write_xlsx(WB / "08_DASHA_81_MATRIX.xlsx", "81_MD_AD", m81)
 
     m729 = [["Idx", "MD", "AD", "PD", "Code", "Classification"]]
