@@ -23,6 +23,7 @@ from parashar.decision_intelligence.validation_calibration import (
     evaluate_prediction_calibration,
     is_sme_scoring_eligible,
 )
+from parashar.knowledge.classical_engine.adapter import evaluate_classical_overlay
 
 
 def extract_transit_from_pred(pred: dict[str, Any]) -> dict[str, Any] | None:
@@ -65,6 +66,8 @@ def run_unified_predictive_pipeline(
     transit: dict[str, Any] | None = None,
     holdout_records: list[dict[str, Any]] | None = None,
     baseline_rate: float | None = None,
+    enable_classical_v35: bool = False,
+    classical_rules_override: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Run the complete V8–V20 predictive intelligence stack without mutating numerical scores."""
     if matrix is None:
@@ -112,6 +115,15 @@ def run_unified_predictive_pipeline(
         {"expert_review_status": "NOT_REVIEWED"}
     )
 
+    ap = doms["active_period"]
+    classical_v35 = evaluate_classical_overlay(
+        lagna_sign=int(k.lagna["sign"]),
+        planets=k.planets,
+        period={"md": ap.get("md"), "ad": ap.get("ad"), "pd": ap.get("pd")},
+        rules_override=classical_rules_override,
+        feature_enabled=enable_classical_v35,
+    )
+
     return {
         "pipeline_version": "V20",
         "active_period": doms["active_period"],
@@ -125,6 +137,7 @@ def run_unified_predictive_pipeline(
         "synthesized_events": synthesized,
         "conflict_reconciliations": reconciliations,
         "bilingual_cards": bilingual_cards,
+        "classical_overlay_v35": classical_v35,
         "governance": {
             "sme_scoring_eligible": sme_ok,
             "sme_reason": sme_reason,
