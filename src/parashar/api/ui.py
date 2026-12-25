@@ -782,6 +782,7 @@ UI_HTML = """<!doctype html>
 
     /* Pro-mode visibility */
     body.mode-standard .pro-only { display: none !important; }
+    body.mode-pro .standard-only { display: none !important; }
 
     @media print {
       @page { size: auto; margin: 12mm; }
@@ -2770,13 +2771,24 @@ function renderAll() {
   }
 
   if (FORECAST) {
-    const mCards = (FORECAST.monthly_phaladesh || []).map(m =>
-      `<div class="rule-card" style="margin-bottom:10px;">
+    const mCards = (FORECAST.monthly_phaladesh || []).map(m => {
+      const plainTxt = (m.plain_narrative && (m.plain_narrative[LANG] || m.plain_narrative.hi)) || m.text[LANG] || m.text.hi;
+      const proTxt = (m.professional_narrative && (m.professional_narrative[LANG] || m.professional_narrative.hi)) || m.text[LANG] || m.text.hi;
+      const prac = m.practical_guidance ? (m.practical_guidance[LANG] || m.practical_guidance.hi) : "";
+      const upa = m.traditional_upaya ? (m.traditional_upaya[LANG] || m.traditional_upaya.hi) : "";
+      const refs = Array.isArray(m.source_references) && m.source_references.length ? m.source_references.slice(0, 4).join(", ") : "";
+      return `<div class="rule-card" style="margin-bottom:10px;">
         <div style="font-weight:700; color:var(--accent);">${esc(m.title[LANG] || m.title.hi)}</div>
         <div class="muted" style="font-size:12px; margin-bottom:6px;">(${esc(m.basis[LANG] || m.basis.hi)})</div>
-        <div style="line-height:1.6;">${esc(m.text[LANG] || m.text.hi)}</div>
-      </div>`
-    ).join("");
+        <div class="standard-only" style="line-height:1.6;">${esc(plainTxt)}</div>
+        <div class="pro-only" style="line-height:1.6;">
+          <div>${esc(proTxt)}</div>
+          ${prac ? `<div class="muted" style="margin-top:6px; font-size:12px;"><strong>${T("Practical guidance", "व्यावहारिक मार्गदर्शन")}:</strong> ${esc(prac)}</div>` : ""}
+          ${upa ? `<div class="muted" style="margin-top:4px; font-size:12px;"><strong>${T("Traditional Upaya", "पारंपरिक उपाय")}:</strong> ${esc(upa)}</div>` : ""}
+          ${refs ? `<div class="muted" style="margin-top:4px; font-size:11px;"><strong>${T("Sources", "स्रोत")}:</strong> ${esc(refs)}</div>` : ""}
+        </div>
+      </div>`;
+    }).join("");
     const mHeading = `<h3>${esc(t("forecastTitle"))}</h3>`;
     const evRows = FORECAST.events.slice(0, 40).map(e =>
       `<tr><td>${fmtDigits(e.utc.slice(0, 16))}</td><td>${esc(planetName(e.body))}</td><td>${esc(LANG === "hi" ? (EVENT_HI[e.type] || e.type) : String(e.type || "").toLowerCase().replace(/_/g, " "))}</td><td>${fmtDigits(e.sign || "")}</td><td>${fmtDigits(e.house_from_lagna || "")}</td></tr>`

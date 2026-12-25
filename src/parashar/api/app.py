@@ -28,13 +28,14 @@ from parashar.api.render import (
     render_svg,
 )
 from parashar.api.ui import UI_HTML
-from parashar.astrocore.charts import build_varga
+from parashar.astrocore.annual_timing import PredictionDateError
 from parashar.astrocore.chakras import (
     ghata_chakra,
     kota_chakra,
     pancha_pakshi,
     tithi_pravesh_jd,
 )
+from parashar.astrocore.charts import build_varga
 from parashar.astrocore.complementary import (
     bnn_planetary_chains,
     evaluate_numerology,
@@ -51,9 +52,12 @@ from parashar.astrocore.dasha import (
     build_yogini_dasha,
 )
 from parashar.astrocore.decision import build_decision_brief, classify_question
+from parashar.astrocore.evidence_graph import (
+    build_integrated_evidence_graph,
+    build_prediction_audit,
+)
 from parashar.astrocore.forecast import forecast_report, scan_events
 from parashar.astrocore.gochara import compute_sadesati_windows
-from parashar.astrocore.monthly_phaladesh import generate_monthly_phaladesh
 from parashar.astrocore.jaimini import (
     argala_analysis,
     arudha_padas_mode,
@@ -86,13 +90,7 @@ from parashar.astrocore.muhurta import (
 from parashar.astrocore.naamakshar import name_matches
 from parashar.astrocore.panchang import daily_muhurta, samvat_and_masa, vara_weekday_mon0
 from parashar.astrocore.prasna import evaluate_prasna
-from parashar.astrocore.annual_timing import PredictionDateError
-from parashar.astrocore.evidence_graph import (
-    build_prediction_audit,
-    build_integrated_evidence_graph,
-)
 from parashar.astrocore.predictor import compute_10yr_outlook, predict_comprehensive
-from parashar.astrocore.yearly_narrative import enrich_yearly_outlook_with_narratives
 from parashar.astrocore.safety import detect_distress, safety_brief
 from parashar.astrocore.sensitivity import STABILITY_KEYS, analyze_uncertainty, calculate_stability
 from parashar.astrocore.source2_tables import AYANAMSA_MODES
@@ -126,35 +124,36 @@ from parashar.astrocore.varshaphal import (
     evaluate_tajika_varshaphal,
     prashna_sphutas,
 )
+from parashar.astrocore.yearly_narrative import enrich_yearly_outlook_with_narratives
 from parashar.astrocore.yogas import detect_doshas, detect_yogas, jaimini_summary
-from parashar.contracts.zodiac import DASHA_ORDER
 from parashar.contracts.ports import EphemerisConfig, EphemerisPort
+from parashar.contracts.zodiac import DASHA_ORDER
 from parashar.decision_intelligence import (
     ConversationManager,
     classify_intent,
     investigate_question,
 )
 from parashar.decision_intelligence.dasha_phala import dasha_reading
-from parashar.decision_intelligence.pipeline_v20 import run_unified_predictive_pipeline
-from parashar.decision_intelligence.matrix import build_predictive_matrix, matrix_to_csv
 from parashar.decision_intelligence.event_judgement import (
     assess_events,
     intersection_windows,
     timing_contacts,
 )
+from parashar.decision_intelligence.historical_validation_v28 import compute_v28_research_metrics
+from parashar.decision_intelligence.matrix import build_predictive_matrix, matrix_to_csv
+from parashar.decision_intelligence.monthly_engine import generate_rule_driven_monthly
+from parashar.decision_intelligence.pipeline_v20 import run_unified_predictive_pipeline
 from parashar.decision_intelligence.response_builder import (
     format_response_mode,
     retrieve_classical_citations,
 )
-from parashar.services.auth import AuthError, resolve_actor
-from parashar.services.platform import (
-    AccessDeniedError,
-    PlatformService,
-    ShareExpiredOrRevokedError,
+from parashar.decision_intelligence.unified_experience_v27 import (
+    build_daily_reading_v27,
+    build_lifetime_overview_v27,
+    build_unified_annual_v27,
 )
-from parashar.services.research_lab import ResearchLabStore
-from parashar.knowledge.bphs_gate import audit_tier_a_rules, compute_bphs_coverage
 from parashar.knowledge.bphs_dasha_loader import register_summary, resolve_dasha_lagna_scenario
+from parashar.knowledge.bphs_gate import audit_tier_a_rules, compute_bphs_coverage
 from parashar.knowledge.compiler import load_compiled_kb
 from parashar.knowledge.corpus import (
     DEFAULT_REGISTRY,
@@ -166,10 +165,10 @@ from parashar.knowledge.corpus import (
     facts_from_chart_data,
     load_corpus,
 )
+from parashar.knowledge.dasha_phala import BPHS_EDITION, iter_dasha_lagna_matrix
+from parashar.knowledge.dasha_phala import coverage as dasha_coverage
 from parashar.knowledge.engine import evaluate
 from parashar.knowledge.judgement import JUDGEMENT_FRAMEWORKS, resolve_contradictions
-from parashar.knowledge.dasha_phala import coverage as dasha_coverage
-from parashar.knowledge.dasha_phala import BPHS_EDITION, iter_dasha_lagna_matrix
 from parashar.knowledge.specialist_engine import (
     check_excluded_domain,
     evaluate_connective_for_chart,
@@ -178,6 +177,13 @@ from parashar.knowledge.specialist_engine import (
     load_specialist_bank,
     validate_connective_graph,
 )
+from parashar.services.auth import AuthError, resolve_actor
+from parashar.services.platform import (
+    AccessDeniedError,
+    PlatformService,
+    ShareExpiredOrRevokedError,
+)
+from parashar.services.research_lab import ResearchLabStore
 from parashar.timeephem.ephemeris import (
     EphemerisRangeError,
     SkyfieldEphemeris,
@@ -1897,17 +1903,54 @@ def create_app(
             include_aspects=req.include_aspects,
         )
         m_start = req.start_utc or max(k.birth_utc, datetime.now(UTC))
-        rep["monthly_phaladesh"] = generate_monthly_phaladesh(
+        m_zone = req.zone or "UTC"
+        rep["monthly_phaladesh"] = generate_rule_driven_monthly(
+            k,
             engine(),
             cfg,
-            k.dasha,
-            k.birth_utc,
-            m_start,
-            natal_lagna_sign=int(k.lagna["sign"]),
-            natal_moon_sign=int(moon["sign"]),
+            latitude=req.latitude,
+            longitude=req.longitude,
+            zone=m_zone,
+            start_year=m_start.year,
+            start_month=m_start.month,
             months=12,
+            gender=req.gender,
         )
         return rep
+
+    @app.post("/v1/kundali/predictions/v27")
+    def unified_predictions_v27(req: ForecastRequest) -> dict[str, Any]:
+        k = run(req)
+        cfg = EphemerisConfig(ayanamsa=req.ayanamsa, node=req.node)
+        ref_dt = req.start_utc or max(k.birth_utc, datetime.now(UTC))
+        m_zone = req.zone or "UTC"
+        annual = build_unified_annual_v27(
+            k,
+            engine(),
+            cfg,
+            year=ref_dt.year,
+            latitude=req.latitude,
+            longitude=req.longitude,
+            zone=m_zone,
+            gender=req.gender,
+        )
+        daily = build_daily_reading_v27(
+            k,
+            engine(),
+            cfg,
+            day_utc=ref_dt,
+            latitude=req.latitude,
+            longitude=req.longitude,
+            zone=m_zone,
+        )
+        lifetime = build_lifetime_overview_v27(k, engine())
+        return {
+            "daily": daily,
+            "monthly": annual["monthly_predictions"],
+            "annual_24": annual,
+            "lifetime": lifetime,
+            "research_metrics_v28": compute_v28_research_metrics([]),
+        }
 
     @app.post("/v1/forecast")
     def forecast(req: ForecastRequest) -> dict[str, Any]:

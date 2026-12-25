@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParasharChakshu · Source review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ea;color:#173f40;font:16px system-ui}header{padding:15px 3%;background:#123f40;color:white}h1{font:26px Georgia;margin:0 0 12px}button,input,select,a{font:inherit;padding:8px;border-radius:5px;border:1px solid #b9c7c5;background:white;color:#123f40;max-width:100%}button,a{cursor:pointer}nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:8px}section{padding:12px 3%}main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 3%}article{white-space:pre-wrap;line-height:1.7;padding:20px;overflow-wrap:anywhere;background:white}article,aside{height:72vh;overflow:auto}img{width:100%;cursor:zoom-in}img.zoom{width:165%;cursor:zoom-out}small{color:#874007}mark{background:#fce496}#page{width:6em}@media(max-width:750px){main{grid-template-columns:1fr}article,aside{height:47vh}}
+</style>
+<header><h1>ParasharChakshu · Source review</h1><nav>
+<select aria-label="Edition" id="edition"><option value="">All scans</option></select>
+<input id="query" type="search" aria-label="Search text" placeholder="Search राहु or Venus">
+<label><input type="checkbox" id="flagged"> Flagged pages only</label>
+<span id="count"></span></nav></header>
+<section><button id="prev">←</button><button id="next">→</button>
+<label>PDF page <input id="page" type="number" min="1"></label>
+<a id="pdf" target="_blank" rel="noopener">Open original PDF</a><small id="info"></small></section>
+<main><aside><img id="scan" alt="Scanned page"></aside><article id="ocr"></article></main>
+<script type="application/json" id="data">__CORPUS__</script>
+<script>
+const el=id=>document.getElementById(id), rows=JSON.parse(el('data').textContent);
+const edition=el('edition'),query=el('query'),page=el('page'),scan=el('scan'),ocr=el('ocr');
+const names=['Bhavartha Ratnakara','Phaladeepika','Dashaphal Darpan 1–12','Dashaphal Darpan 13–27','Sarvartha Chintamani','Uttara Kalamrita'];
+const books=[...new Set(rows.map(r=>r[0]))];
+books.forEach((id,i)=>edition.add(new Option(names[i],id)));
+let pos=0,hits=[];
+function filter(){
+ const q=query.value.normalize().trim().toLowerCase();
+ hits=rows.filter(([id,n,t,c,f])=>(!edition.value||edition.value===id)&&(!el('flagged').checked||f.length)&&t.toLowerCase().includes(q));
+ pos=0;show()
+}
+function show(){
+ el('count').textContent=hits.length?(pos+1)+' / '+hits.length:'No results';
+ document.querySelector('main').hidden=!hits.length;
+ document.querySelector('section').style.display=hits.length?'flex':'none';
+ ocr.replaceChildren();scan.removeAttribute('src');
+ if(!hits.length)return;
+ const [id,n,t,c,f]=hits[pos];page.value=n;
+ el('pdf').href='../pdf/'+id+'.pdf#page='+n;
+ el('info').textContent=names[books.indexOf(id)]+' · OCR '+c+'/100 · Unreviewed '+f.join(' ');
+ scan.src='scans/'+id+'/'+n+'.jpg';scan.className='';
+ const q=query.value.normalize().trim().toLowerCase(),low=t.toLowerCase();
+ let start=0,idx;
+ while(q&&(idx=low.indexOf(q,start))!==-1){
+ const m=document.createElement('mark');m.textContent=t.slice(idx,idx+q.length);
+ ocr.append(t.slice(start,idx),m);start=idx+q.length}
+ ocr.append(t.slice(start)||(!t?'No text detected':''));ocr.scrollTop=0;scan.parentElement.scrollTo(0,0)
+}
+el('next').onclick=()=>{pos=(pos+1)%hits.length;show()};
+el('prev').onclick=()=>{pos=(pos+hits.length-1)%hits.length;show()};
+page.onchange=()=>{const id=hits[pos][0],n=Number(page.value);edition.value=id;query.value='';el('flagged').checked=false;filter();pos=Math.max(0,hits.findIndex(r=>r[1]===n));show()};
+scan.onclick=()=>scan.classList.toggle('zoom');
+[edition,query,el('flagged')].forEach(x=>x.oninput=filter);filter();
+</script></html>
