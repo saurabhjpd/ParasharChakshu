@@ -62,7 +62,7 @@ def _resolve_leaf_value(node: dict[str, Any], facts: dict[str, Any]) -> tuple[An
         return (p_map.get(lord) or {}).get("house_from_lagna"), None
 
     # Unsupported predicates fail explicitly
-    if attr in ("PLANETARY_WAR", "BHAVA_BALA", "VIMSHOPAKA", "VAISHESHIKAMSHA", "TEMPORAL_RELATIONSHIP", "COMPOUND_RELATIONSHIP"):
+    if attr in ("BHAVA_BALA", "VIMSHOPAKA", "VAISHESHIKAMSHA"):
         return None, "UNSUPPORTED"
 
     pinfo = p_map.get(planet)
@@ -120,6 +120,16 @@ def _resolve_leaf_value(node: dict[str, Any], facts: dict[str, Any]) -> tuple[An
         return pinfo.get("benefic_aspect"), None
     if attr == "MALEFIC_ASPECT":
         return pinfo.get("malefic_aspect"), None
+    if attr == "TEMPORAL_RELATIONSHIP":
+        return pinfo.get("temporal_relationship"), None
+    if attr == "COMPOUND_RELATIONSHIP":
+        return pinfo.get("compound_relationship"), None
+    if attr == "PLANETARY_WAR":
+        return pinfo.get("planetary_war"), None
+    if attr == "RASHI_DRISHTI":
+        return pinfo.get("rashi_drishti_by"), None
+    if attr == "ARGALA":
+        return pinfo.get("has_argala"), None
     return None, "UNSUPPORTED"
 
 

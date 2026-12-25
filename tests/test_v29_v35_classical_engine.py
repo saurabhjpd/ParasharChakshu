@@ -284,3 +284,25 @@ def test_ablation_removing_matching_rule_removes_outcome() -> None:
     mutated = _sample_rule("ABL-1", cond={"planet": "JU", "attribute": "HOUSE_FROM_LAGNA", "operator": "EQ", "value": 6})
     abl = evaluate_rule(mutated, facts)
     assert abl["state"] == "NO_MATCH" and len(abl["activated_outcomes"]) == 0
+
+
+def test_five_newly_wired_predicates() -> None:
+    facts = build_fact_bundle(
+        lagna_sign=1,
+        planets=[
+            {"id": "MA", "sign": 4, "longitude": 100.2},  # Cancer (lord MO)
+            {"id": "MO", "sign": 5, "longitude": 125.0},  # H2 from MA -> temporal FRIEND
+            {"id": "VE", "sign": 4, "longitude": 100.8},  # 0.6 deg from MA -> planetary war
+            {"id": "JU", "sign": 8, "longitude": 220.0},  # Fixed sign Scorpio aspects Cancer (movable, non-adj)
+            {"id": "ME", "sign": 7, "longitude": 190.0},  # H4 from Cancer -> Argala
+        ],
+    )
+    ma = facts["planets"]["MA"]
+    assert ma["temporal_relationship"] == "FRIEND"
+    assert ma["compound_relationship"] == "GREAT_FRIEND"
+    assert ma["planetary_war"] is True
+    assert "JU" in ma["rashi_drishti_by"]
+    assert ma["has_argala"] is True
+    # Missing longitude leaves planetary_war UNKNOWN (None), not False
+    facts_missing = build_fact_bundle(lagna_sign=1, planets=[{"id": "SA", "sign": 10}])
+    assert facts_missing["planets"]["SA"]["planetary_war"] is None

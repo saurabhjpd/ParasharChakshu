@@ -341,12 +341,27 @@ def main() -> None:
             if flags:
                 flag_counts[flags] += 1
 
-    # 3. Build & validate private canonical_rules.json
+    # 3. Build & validate private canonical_rules.json (merging Phase 1 real BR 12-Ascendant rules)
     canonical_rules = _build_canonical_rules(raw_rules, inv)
+    br_path = PRIV_OUT / "br_12_ascendants.json"
+    br_data: dict[str, Any] = json.loads(br_path.read_text(encoding="utf-8")) if br_path.is_file() else {}
+    existing_ids = {r["rule_id"] for r in canonical_rules}
+    for br_rule in br_data.get("rules", []):
+        if br_rule["rule_id"] not in existing_ids:
+            canonical_rules.append(br_rule)
+            existing_ids.add(br_rule["rule_id"])
+
+    uk_path = PRIV_OUT / "uk_significations.json"
+    uk_data: dict[str, Any] = json.loads(uk_path.read_text(encoding="utf-8")) if uk_path.is_file() else {}
+    ph_rec_path = PRIV_OUT / "ph_legacy_reconciliation.json"
+    ph_rec_data: dict[str, Any] = json.loads(ph_rec_path.read_text(encoding="utf-8")) if ph_rec_path.is_file() else {}
+    dd17_path = PRIV_OUT / "dd_ch17_closure.json"
+    dd17_data: dict[str, Any] = json.loads(dd17_path.read_text(encoding="utf-8")) if dd17_path.is_file() else {}
+
     val_res = validate_rule_set(canonical_rules)
     bundle = {
         "schema_version": SCHEMA_VERSION,
-        "version": "V29-V35.1",
+        "version": "V29-V35.2",
         "sme_approved": 0,
         "scoring_eligibility": False,
         "rules": canonical_rules,
@@ -409,14 +424,14 @@ def main() -> None:
     write_xlsx(WB / "10_DASHA_LAGNA_8748_MATRIX.xlsx", "8748_Scenarios", m8748)
 
     other_wbs = [
-        ("07_DASHAPHAL_DARPAN_COMPLETE.xlsx", [["Rule_ID", "Book", "Pages", "Direction"]] + [[r["rule_id"], r["source"]["book_id"], str(r["source"]["pdf_pages"]), r["outcomes"][0]["direction"]] for r in canonical_rules if r["source"]["book_id"] == "DASHAPHAL_DARPAN"]),
+        ("07_DASHAPHAL_DARPAN_COMPLETE.xlsx", [["Rule_ID", "Book", "Pages", "Direction"]] + [[r["rule_id"], r["source"]["book_id"], str(r["source"]["pdf_pages"]), r["outcomes"][0]["direction"]] for r in canonical_rules if r["source"]["book_id"] == "DASHAPHAL_DARPAN"] + [["CH17_CLOSURE_ROWS", len(dd17_data.get("rows", dd17_data.get("entries", []))), "PENDING_REMAINING", dd17_data.get("pending_rows_remaining", 0)]]),
         ("11_BHAVARTHA_RATNAKARA.xlsx", [["Rule_ID", "Section", "Direction"]] + [[r["rule_id"], r["source"]["verse_start"], r["outcomes"][0]["direction"]] for r in canonical_rules if r["source"]["book_id"] == "BHAVARTHA_RATNAKARA"]),
-        ("12_ASCENDANT_12_MATRIX.xlsx", [["Lagna_Num", "Sign", "Status"]] + [[i, s, "SCHEMA_READY"] for i, s in enumerate(SIGNS, start=1)]),
+        ("12_ASCENDANT_12_MATRIX.xlsx", [["Lagna_Num", "Sign", "PDF_Pages", "Yogakarakas", "Marakas", "Status"]] + [[a.get("lagna_num"), a.get("sign_en"), str(a.get("pdf_pages")), str(a.get("yogakarakas_stated")), str(a.get("marakas_stated")), a.get("review_status")] for a in br_data.get("ascendants", [])] if br_data.get("ascendants") else [["Lagna_Num", "Sign", "Status"]] + [[i, s, "SCHEMA_READY"] for i, s in enumerate(SIGNS, start=1)]),
         ("13_PHALADEEPIKA_COMPLETE.xlsx", [["Rule_ID", "Section", "Direction"]] + [[r["rule_id"], r["source"]["verse_start"], r["outcomes"][0]["direction"]] for r in canonical_rules if r["source"]["book_id"] == "PHALADEEPIKA"]),
-        ("14_PHALADEEPIKA_LEGACY_RECONCILIATION.xlsx", [["Metric", "Value"], ["Legacy_Explicit_Refs_Baseline", 651], ["Generated_Or_Uncited_Baseline", 612], ["Panchamahapurusha_Reconstructed", 5]]),
+        ("14_PHALADEEPIKA_LEGACY_RECONCILIATION.xlsx", [["Metric", "Value"]] + [[str(k), str(v)] for k, v in (ph_rec_data.get("totals") or ph_rec_data.get("summary") or {}).items() if not isinstance(v, (list, dict))] + [["Panchamahapurusha_Reconstructed", 5]]),
         ("15_UTTARA_KALAMRITA.xlsx", [["Rule_ID", "Signification_Only", "Event_Keys"]] + [[r["rule_id"], r["outcomes"][0]["is_signification_only"], str(r["outcomes"][0]["event_keys"])] for r in canonical_rules if r["source"]["book_id"] == "UTTARA_KALAMRITA"]),
-        ("16_PLANETARY_SIGNIFICATIONS.xlsx", [["Planet", "Status"]] + [[g, "SIGNIFICATION_CONTEXT_ONLY"] for g in DASHA_ORDER]),
-        ("17_HOUSE_SIGNIFICATIONS.xlsx", [["House", "Status"]] + [[h, "SIGNIFICATION_CONTEXT_ONLY"] for h in range(1, 13)]),
+        ("16_PLANETARY_SIGNIFICATIONS.xlsx", [["Planet", "PDF_Pages", "EN_Terms", "HI_Terms", "Signification_Only", "Event_Keys"]] + [[g, str((uk_data.get("planets", {}).get(g) or {}).get("pdf_pages", [])), len((uk_data.get("planets", {}).get(g) or {}).get("en_terms", [])), len((uk_data.get("planets", {}).get(g) or {}).get("hi_terms", [])), True, "[]"] for g in DASHA_ORDER]),
+        ("17_HOUSE_SIGNIFICATIONS.xlsx", [["House", "PDF_Pages", "EN_Terms", "HI_Terms", "Signification_Only", "Event_Keys"]] + [[h, str((uk_data.get("houses", {}).get(str(h)) or {}).get("pdf_pages", [])), len((uk_data.get("houses", {}).get(str(h)) or {}).get("en_terms", [])), len((uk_data.get("houses", {}).get(str(h)) or {}).get("hi_terms", [])), True, "[]"] for h in range(1, 13)]),
         ("18_SARVARTHA_CHINTAMANI.xlsx", [["Rule_ID", "Pages", "Direction"]] + [[r["rule_id"], str(r["source"]["pdf_pages"]), r["outcomes"][0]["direction"]] for r in canonical_rules if r["source"]["book_id"] == "SARVARTHA_CHINTAMANI"]),
         ("19_BHAVA_EVENT_MATRIX.xlsx", [["House", "Primary_Domain"]] + [[h, "MAPPED"] for h in range(1, 13)]),
         ("20_CANONICAL_RULE_REGISTER.xlsx", [["Rule_ID", "Book", "Source_Type", "SME", "Scoring"]] + [[r["rule_id"], r["source"]["book_id"], r["source"]["source_type"], r["expert_review_status"], r["scoring_eligibility"]] for r in canonical_rules]),

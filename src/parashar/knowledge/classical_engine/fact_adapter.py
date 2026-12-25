@@ -41,6 +41,46 @@ _SPECIAL_ASPECTS: dict[str, tuple[int, ...]] = {
 }
 
 
+_TARA_GRAHAS = frozenset({"MA", "ME", "JU", "VE", "SA"})
+_MOVABLE_SIGNS = frozenset({1, 4, 7, 10})
+_FIXED_SIGNS = frozenset({2, 5, 8, 11})
+_DUAL_SIGNS = frozenset({3, 6, 9, 12})
+
+
+def _rashi_drishti_signs(sign: int) -> frozenset[int]:
+    """Jaimini Rashi Drishti: movable->fixed (not adj), fixed->movable (not adj), dual->other dual."""
+    if sign in _MOVABLE_SIGNS:
+        adj = ((sign) % 12) + 1
+        return frozenset(s for s in _FIXED_SIGNS if s != adj)
+    if sign in _FIXED_SIGNS:
+        adj = ((sign - 2) % 12) + 1
+        return frozenset(s for s in _MOVABLE_SIGNS if s != adj)
+    return frozenset(s for s in _DUAL_SIGNS if s != sign)
+
+
+def _compound_relation(nat: str | None, temp: str | None) -> str | None:
+    if nat is None or temp is None:
+        return None
+    if nat == "OWN":
+        return "OWN"
+    if nat == "FRIEND" and temp == "FRIEND":
+        return "GREAT_FRIEND"
+    if (nat == "FRIEND" and temp == "ENEMY") or (nat == "ENEMY" and temp == "FRIEND"):
+        return "NEUTRAL"
+    if nat == "NEUTRAL" and temp == "FRIEND":
+        return "FRIEND"
+    if nat == "NEUTRAL" and temp == "ENEMY":
+        return "ENEMY"
+    if nat == "ENEMY" and temp == "ENEMY":
+        return "GREAT_ENEMY"
+    return None
+
+
+def _angular_sep(a: float, b: float) -> float:
+    d = abs(a - b) % 360.0
+    return min(d, 360.0 - d)
+
+
 def whole_sign_house(target_sign: int | None, ref_sign: int | None) -> int | None:
     if not target_sign or not ref_sign:
         return None
@@ -129,6 +169,48 @@ def build_fact_bundle(
         pinfo["malefic_conjunction"] = any(o in _NATURAL_MALEFICS for o in conj)
         pinfo["benefic_aspect"] = any(o in _NATURAL_BENEFICS for o in asp_by)
         pinfo["malefic_aspect"] = any(o in _NATURAL_MALEFICS for o in asp_by)
+
+        # Temporal & Compound relationship to sign lord (Tatkalika / Panchadha Maitri)
+        s_lord = pinfo.get("sign_lord")
+        lord_info = p_map.get(str(s_lord)) if s_lord else None
+        if s_lord == pid:
+            pinfo["temporal_relationship"] = "OWN"
+            pinfo["compound_relationship"] = "OWN"
+        elif lord_info and lord_info.get("sign") is not None:
+            dist_to_lord = whole_sign_house(lord_info["sign"], s)
+            temp_rel = "FRIEND" if dist_to_lord in (2, 3, 4, 10, 11, 12) else "ENEMY"
+            pinfo["temporal_relationship"] = temp_rel
+            pinfo["compound_relationship"] = _compound_relation(pinfo.get("sign_relationship"), temp_rel)
+        else:
+            pinfo["temporal_relationship"] = None
+            pinfo["compound_relationship"] = None
+
+        # Planetary war (Graha Yuddha): Tara grahas within 1.0 deg longitude
+        lon = pinfo.get("longitude")
+        if pid in _TARA_GRAHAS and lon is not None:
+            war_peers = [
+                oid
+                for oid, oinfo in p_map.items()
+                if oid != pid
+                and oid in _TARA_GRAHAS
+                and oinfo.get("longitude") is not None
+                and _angular_sep(float(lon), float(oinfo["longitude"])) <= 1.0
+            ]
+            pinfo["planetary_war"] = bool(war_peers)
+        elif pid in _TARA_GRAHAS:
+            pinfo["planetary_war"] = None
+        else:
+            pinfo["planetary_war"] = False
+
+        # Jaimini Rashi Drishti & primary Argala (2, 4, 11 from target sign)
+        rd_signs = _rashi_drishti_signs(s)
+        pinfo["rashi_drishti_by"] = [
+            oid for oid, oinfo in p_map.items() if oid != pid and oinfo.get("sign") in rd_signs
+        ]
+        argala_signs = {((s - 1 + off - 1) % 12) + 1 for off in (2, 4, 11)}
+        pinfo["has_argala"] = any(
+            oid != pid and oinfo.get("sign") in argala_signs for oid, oinfo in p_map.items()
+        )
 
     # Relative houses from Moon, Sun, MD, AD
     per = period or {}
