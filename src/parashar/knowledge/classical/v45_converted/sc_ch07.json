@@ -1,0 +1,5475 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH07-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 7",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-07-001-H8L-DUSTHANA-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord with malefics in 12th or 6th indicates short longevity",
+      "title_hi": "छठे या बारहवें भाव में पापयुक्त अष्टमेश अल्पायु का संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.with_malefic",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.8.house",
+            "value": [
+              6,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-001-H8L-DUSTHANA-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates short longevity (Alpayu); even more pronounced if the lagna lord is also conjoined with the 8th lord there.",
+          "hi": "अल्पायु (कम आयु) का संकेत; यदि लग्नेश भी वहाँ अष्टमेश से युक्त हो तो यह प्रभाव और अधिक स्पष्ट होता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical ayur classification requires full synthesis with other longevity yogas."
+      ]
+    },
+    {
+      "rule_id": "SC-07-002-H8L-OWN-STRONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord in own, friendly, or exalted sign confers long life",
+      "title_hi": "स्वराशि, मित्र या उच्च राशि में अष्टमेश दीर्घायु देता है",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_lord.8.dignity",
+        "value": [
+          "OWN_SIGN",
+          "FRIEND_SIGN",
+          "EXALTED"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-002-H8L-OWN-STRONG-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers long life (Dirghayu), with special strength when the 8th lord occupies its own sign, friendly sign, or exaltation.",
+          "hi": "दीर्घायु (लंबी आयु) प्रदान करता है; स्वक्षेत्र, मित्रक्षेत्र या उच्च राशि में अष्टमेश विशेष शुभ होता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse mentions 'madena va' (possibly via 7th house/Venus or 8th lord alternatives)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-003-H8L-H1L-6-12-BENEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord linked with 8th/6th/12th lords in dusthana with benefic aspect yields long life",
+      "title_hi": "अष्टमेश या षष्ठ-व्ययेश से युक्त लग्नेश पर शुभ दृष्टि होने से दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "house_lord.1.conjunct_house_lord_8",
+                    "value": true
+                  },
+                  {
+                    "op": "IN",
+                    "fact": "house_lord.1.house",
+                    "value": [
+                      6,
+                      12
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "op": "EQ",
+                        "fact": "house_lord.6.house",
+                        "value": 1
+                      },
+                      {
+                        "op": "EQ",
+                        "fact": "house_lord.12.house",
+                        "value": 1
+                      }
+                    ]
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "house_lord.1.conjunct_house_lord_6_or_12",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-003-H8L-H1L-6-12-BENEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "When the lagna lord joins the 8th lord in the 6th or 12th, or the 6th/12th lord joins the lagna, benefic aspect bestows long life.",
+          "hi": "लग्नेश का अष्टमेश से षष्ठ/व्यय में योग या षष्ठ/व्ययेश का लग्नयोग शुभ ग्रह से दृष्ट होने पर दीर्घायु देता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-004-H10L-H1L-H8L-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong 10th lord or 1st, 8th, and 10th lords in kendras confer long life",
+      "title_hi": "बलवान दशमेश या केन्द्रस्थ लग्न-अष्टम-दशमेश से दीर्घायु",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "house_lord.10.dignity",
+            "value": [
+              "FRIEND_SIGN",
+              "OWN_SIGN",
+              "EXALTED"
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.10.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.1.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.8.house",
+                "value": "KENDRA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-004-H10L-H1L-H8L-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life is indicated when the 10th lord is in friend's, own, or exaltation sign, or when the 1st, 8th, and 10th lords all occupy kendras.",
+          "hi": "दशमेश मित्र/स्व/उच्च राशि में हो अथवा लग्नेश, अष्टमेश और दशमेश केन्द्र में हों तो दीर्घायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'तथै वायुरुदाहरन्ति' read as sandhi 'तथैवायुरुदाहरन्ति'."
+      ]
+    },
+    {
+      "rule_id": "SC-07-005-THREE-PLANETS-SA-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Three planets including Saturn in kendras/own/trikona signs confer long life",
+      "title_hi": "शनि सहित तीन ग्रह केन्द्र, स्वक्षेत्र या त्रिकोण में हों तो दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "planets.in_kendra_with_saturn_count",
+            "value": 3
+          },
+          {
+            "op": "GTE",
+            "fact": "planets.in_own_or_trikona_count",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-005-THREE-PLANETS-SA-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Three planets including Saturn occupying kendras, especially in own or trine signs, strongly confer long life.",
+          "hi": "शनि सहित तीन ग्रह केन्द्र में हों और विशेषतः स्वक्षेत्र या त्रिकोण आदि में स्थित हों तो दीर्घायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-006-H1L-KENDRA-JU-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in kendra conjoined or aspected by Jupiter or Venus gives long life",
+      "title_hi": "केन्द्रस्थ लग्नेश गुरु-शुक्र से युक्त या दृष्ट हो तो दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.1.house",
+            "value": "KENDRA"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjunct_JU_or_VE",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.aspected_by_JU_or_VE",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-006-H1L-KENDRA-JU-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "Lagna lord placed in a kendra and conjoined or aspected by Jupiter and/or Venus indicates long life.",
+          "hi": "केन्द्र में स्थित लग्नेश गुरु व शुक्र से युक्त अथवा दृष्ट हो तो दीर्घायु कही जाती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-007-CHATURASRA-H1L-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in 4th/8th and lagna lord with benefic aspected by Jupiter gives full life",
+      "title_hi": "चतुरस्र में शुभ ग्रह तथा गुरुदृष्ट शुभयुक्त लग्नेश से पूर्णायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses.4_and_8.occupied_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.aspected_by_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-007-CHATURASRA-H1L-JU-O01",
+          "polarity": "SUPPORT",
+          "en": "Benefics occupying the 4th and 8th houses while the lagna lord is conjoined with benefics and aspected by Jupiter yields full longevity (Purnayu).",
+          "hi": "चतुरस्र (चतुर्थ-अष्टम) भाव शुभयुक्त हों और लग्नेश शुभ ग्रह से युक्त व गुरु से दृष्ट हो तो पूर्णायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical term 'chaturasra' denotes the 4th and 8th houses."
+      ]
+    },
+    {
+      "rule_id": "SC-07-008-MALEFIC-UPACHAYA-BENEFIC-KT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 3/6/11, benefics in kendra/trikona, strong lagna lord yields full life",
+      "title_hi": "पाप ग्रह 3/6/11 में, शुभ ग्रह केन्द्र-त्रिकोण में व बलवान लग्नेश से पूर्णायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planets.malefics_in_3_6_11",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "planets.benefics_in_kendra_or_trikona",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-008-MALEFIC-UPACHAYA-BENEFIC-KT-O01",
+          "polarity": "SUPPORT",
+          "en": "Malefics in the 3rd, 6th, and 11th houses, benefics in kendras/trikonas, and a strong lagna lord indicate full longevity.",
+          "hi": "पाप ग्रह ३, ६, ११ भाव में हों, शुभ ग्रह केन्द्र-त्रिकोण में हों और लग्नेश बलवान हो तो पूर्णायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'बलसंयुक्ते' clearly denotes planetary strength."
+      ]
+    },
+    {
+      "rule_id": "SC-07-009-BENEFIC-678-MALEFIC-3611",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in 6th, 7th, and 8th with malefics in 3rd, 6th, and 11th yields full life",
+      "title_hi": "6, 7, 8 में शुभ ग्रह तथा 3, 6, 11 में पाप ग्रह होने से पूर्णायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses.6_7_8.occupied_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "planets.malefics_in_3_6_11",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-009-BENEFIC-678-MALEFIC-3611-O01",
+          "polarity": "SUPPORT",
+          "en": "Benefics in the 6th, 7th, and 8th houses (Lagna Adhi Yoga pattern) alongside malefics in 3rd, 6th, and 11th confer full longevity.",
+          "hi": "षष्ठ, सप्तम व अष्टम भावों में शुभ ग्रह और ३, ६, ११ भावों में पाप ग्रह होने पर पूर्णायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-010-H8L-IN-H1-JU-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord in lagna influenced by Jupiter/Venus or lagna lord in kendra gives long life",
+      "title_hi": "लग्नस्थ अष्टमेश पर गुरु-शुक्र का प्रभाव या केन्द्रस्थ लग्नेश से दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.8.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.influenced_by_JU_or_VE",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.1.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-010-H8L-IN-H1-JU-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life is promised when the 8th lord is in the lagna conjoined or aspected by Jupiter/Venus, or with the lagna lord in a kendra.",
+          "hi": "अष्टमेश लग्न में गुरु-शुक्र से युक्त/दृष्ट हो तथा लग्नेश केन्द्र भाव में हो तो दीर्घायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-011-THREE-EXALTED-H8-CLEAN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Three exalted planets, 8th lord in lagna, and unafﬂicted 8th house yield long life",
+      "title_hi": "तीन उच्च ग्रह, लग्नस्थ अष्टमेश और पापरहित अष्टम भाव से दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "planets.exalted_count",
+            "value": 3
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.8.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house.8.has_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-011-THREE-EXALTED-H8-CLEAN-O01",
+          "polarity": "SUPPORT",
+          "en": "When three planets are exalted, the lagna is conjoined with the 8th lord, and the 8th house is free of malefics, long life is indicated.",
+          "hi": "तीन ग्रह उच्च हों, लग्न अष्टमेश से युक्त हो और अष्टम भाव पाप ग्रह से रहित हो तो दीर्घायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-012-THREE-IN-H8-DIGNIFIED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Three dignified planets in 8th house with strong lagna lord yield long life",
+      "title_hi": "अष्टम भाव में स्वोच्च/मित्र/स्वगृहस्थ तीन ग्रह और बलवान लग्नेश से दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "house.8.dignified_planets_count",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-012-THREE-IN-H8-DIGNIFIED-O01",
+          "polarity": "SUPPORT",
+          "en": "Three planets in the 8th house occupying exaltation, friendly, or own signs along with a strong lagna lord give long life.",
+          "hi": "अष्टम में तीन ग्रह उच्च, मित्र या स्वगृहस्थ हों और लग्नेश बलवान हो तो दीर्घायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-013-PARAVATA-AMSHA-KT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in Paravatamsha and occupying kendras/trikonas confer full life",
+      "title_hi": "पारावतांश आदि में स्थित ग्रह केन्द्र-त्रिकोण में हों तो पूर्णायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planets.in_paravatamsha_or_higher",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "planets.in_kendra_or_trikona",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-013-PARAVATA-AMSHA-KT-O01",
+          "polarity": "SUPPORT",
+          "en": "Both benefics and malefics attaining Paravatamsha or higher varga strength and occupying kendras/trikonas yield full longevity.",
+          "hi": "शुभ व अशुभ सभी ग्रह पारावतांश आदि में हों और केन्द्र-त्रिकोण में स्थित हों तो पूर्णायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'पारावर्ताद' is read as 'पारावतादि' (Paravatamsha and higher divisions)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-014-MALEFIC-DUSTHANA-WEAK-H1L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 6/8/12, weak lagna lord without benefic influence indicates short life",
+      "title_hi": "6/8/12 में पाप ग्रह व शुभदृष्टिहीन दुर्बल लग्नेश से अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planets.malefic_houses",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.influenced_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-014-MALEFIC-DUSTHANA-WEAK-H1L-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics placed in the 6th, 8th, or 12th houses with a weak lagna lord devoid of benefic aspect or conjunction indicate short life or childlessness.",
+          "hi": "६, ८, १२ में पाप ग्रह हों और लग्नेश दुर्बल व शुभ दृष्टि/योग से रहित हो तो अल्पायु या संतानहीनता का संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "children"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-015-MALEFIC-KENDRA-WEAK-H1L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:16",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in kendras without benefic aspect and weak lagna lord yield short life",
+      "title_hi": "शुभदृष्टिहीन केन्द्रस्थ पाप ग्रह और बलहीन लग्नेश से अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "planets.malefic_houses",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.influenced_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-015-MALEFIC-KENDRA-WEAK-H1L-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics in kendra houses without benefic aspect, combined with a weak lagna lord, point to short longevity.",
+          "hi": "केन्द्र में पाप ग्रह शुभ दृष्टि से रहित हों और लग्नेश बलहीन हो तो अल्पायु कही जाती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-016-H2-H12-MALEFIC-KRURA-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:17",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted 2nd/12th houses without benefic aspect or cruel shashtiamsha yield short life",
+      "title_hi": "शुभदृष्टिहीन पापयुक्त २/१२ भाव या क्रूर षष्ट्यंश से अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "houses.2_and_12.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.in_krura_shashtiamsha",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "houses.2_and_12.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-016-H2-H12-MALEFIC-KRURA-D60-O01",
+          "polarity": "CAUTION",
+          "en": "The 2nd and 12th houses occupied by malefics without benefic aspect, or placement in a cruel shashtiamsha (D60), indicate short longevity.",
+          "hi": "व्यय (१२) और धन (२) भाव पापयुक्त व शुभदृष्टिहीन हों अथवा क्रूर षष्ट्यंश हो तो अल्पायु का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-017-H1L-ENEMY-OF-SUN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:19",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord inimical to the Sun indicates short longevity",
+      "title_hi": "लग्नेश सूर्य का शत्रु हो तो अल्पायु",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_lord.1.relation_to_SU",
+        "value": "ENEMY"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-017-H1L-ENEMY-OF-SUN-O01",
+          "polarity": "CAUTION",
+          "en": "Short longevity (Alpayu) is indicated when the lagna lord is a natural/temporal enemy of the Sun. (First half notes Madhyama <70, Purnayu >70.)",
+          "hi": "यदि लग्नेश सूर्य का शत्रु हो तो अल्पायु का संकेत होता है। (पूर्वार्ध में ७० से पूर्व मध्यमायु व उसके पश्चात पूर्णायु का कथन।)",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'सप्तत्याः' clearly means 70 years."
+      ]
+    },
+    {
+      "rule_id": "SC-07-018-H1L-NEUTRAL-FRIEND-SUN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:20",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord neutral to Sun yields medium life; friendly yields long life",
+      "title_hi": "लग्नेश सूर्य का सम हो तो मध्यमायु और मित्र हो तो दीर्घायु",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_lord.1.relation_to_SU",
+        "value": [
+          "NEUTRAL",
+          "FRIEND"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-018-H1L-NEUTRAL-FRIEND-SUN-O01",
+          "polarity": "SUPPORT",
+          "en": "If the lagna lord is neutral to the Sun, medium life (Madhyama) is indicated; if friendly, long life (Dirghayu).",
+          "hi": "लग्नेश सूर्य का सम हो तो मध्यमायु और मित्र हो तो दीर्घायु कही जाती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Combines the two relationship outcomes from verse 20a (neutral -> medium, friend -> long)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-019-WEAK-H1L-JU-KT-SAT-STRONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:21",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak lagna lord balanced by Jupiter in kendra/trikona with malefic in 6/8/12 gives medium life",
+      "title_hi": "दुर्बल लग्नेश होने पर भी गुरु केन्द्र-त्रिकोण व पाप ग्रह 6/8/12 में हों तो मध्यमायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_weak",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "IN",
+            "fact": "planets.malefic_houses",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-019-WEAK-H1L-JU-KT-SAT-STRONG-O01",
+          "polarity": "MIXED",
+          "en": "Even when the lagna lord is weak, Jupiter in a kendra/trikona and malefics in 6th/8th/12th yield medium longevity (Madhyama Ayu).",
+          "hi": "लग्नेश दुर्बल हो परन्तु गुरु केन्द्र-त्रिकोण में और पाप ग्रह ६/८/१२ में हों तो मध्यमायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Synthesizes verses 20b–21a as a single sentence per classical syntax."
+      ]
+    },
+    {
+      "rule_id": "SC-07-020-BENEFIC-KT-SAT-STRONG-H6H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:22",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in kendra/trikona, strong Saturn, malefic in 6/8 gives medium life",
+      "title_hi": "केन्द्र-त्रिकोण में शुभ ग्रह, बलवान शनि और 6/8 में पाप ग्रह से मध्यमायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planets.benefics_in_kendra_or_trikona",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.is_strong",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "planets.malefic_houses",
+            "value": [
+              6,
+              8
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-020-BENEFIC-KT-SAT-STRONG-H6H8-O01",
+          "polarity": "MIXED",
+          "en": "Medium longevity is indicated when benefics occupy kendras/trikonas, Saturn is strong, and malefics occupy the 6th or 8th houses.",
+          "hi": "शुभ ग्रह केन्द्र-त्रिकोण में हों, शनि बलवान हो और पाप ग्रह ६/८ भाव में हों तो मध्यमायु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Combines 21b–22a per classical verse continuation."
+      ]
+    },
+    {
+      "rule_id": "SC-07-021-MIXED-PLANETS-KT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:23",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mixed benefics and malefics in lagna, kendras, or trikonas yield medium life",
+      "title_hi": "लग्न, केन्द्र या त्रिकोण में मिश्रित ग्रह होने से मध्यमायु",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planets.mixed_in_lagna_kendra_trikona",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-021-MIXED-PLANETS-KT-O01",
+          "polarity": "MIXED",
+          "en": "When benefics and malefics are mixed in the lagna, kendras, or trikonas, medium longevity is indicated.",
+          "hi": "लग्न, त्रिकोण या केन्द्र में शुभ-अशुभ मिश्रित ग्रह स्थित हों तो मध्यमायु कही जाती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-022-AYUR-TARA-VIPAT-PRATYARI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:24",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Vipat tara dasha harms short-life charts; Pratyari tara dasha harms medium-life charts",
+      "title_hi": "अल्पायु में विपत् तारा और मध्यमायु में प्रत्यरि तारा की दशा घातक",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "longevity.category",
+                "value": "ALPAYU"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.md_lord_tara",
+                "value": "VIPAT"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "longevity.category",
+                "value": "MADHYAMAYU"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.md_lord_tara",
+                "value": "PRATYARI"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-022-AYUR-TARA-VIPAT-PRATYARI-O01",
+          "polarity": "CAUTION",
+          "en": "For short-longevity charts, Vipat Tara dasha poses mortality risk; for medium-longevity charts, Pratyari Tara dasha poses heightened risk.",
+          "hi": "अल्पायु योग में विपत् तारा की दशा तथा मध्यमायु योग में प्रत्यरि तारा की दशा विशेष कष्टकारी/मृत्युप्रद मानी गई है।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "health_crisis",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'वियत्पाको' is a clear OCR misreading of 'विपत्पाको' (Vipat tara dasha)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-023-AYUR-TARA-VADHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:25",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Vadha tara dasha brings severe danger in full-longevity charts",
+      "title_hi": "पूर्णायु योग में वध तारा की दशा कष्टकारी होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "longevity.category",
+            "value": "PURNAYU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_tara",
+            "value": "VADHA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-023-AYUR-TARA-VADHA-O01",
+          "polarity": "CAUTION",
+          "en": "For full-longevity (Purnayu) charts, the dasha of the Vadha (Naidhana) Tara lord brings severe distress or end-of-life risk.",
+          "hi": "पूर्णायु योग वाले जातकों के लिए वध तारा के स्वामी की दशा कष्टकारी होती है।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "health_crisis",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-024-WEAK-H1L-H8L-MA-H6L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:26",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak 1st and 8th lords joined with Mars and 6th lord indicate weapon/battle injury",
+      "title_hi": "बलहीन लग्न-अष्टमेश मंगल व षष्ठेश से युक्त हों तो युद्ध या शस्त्र से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1_and_8.conjunct_MA_and_H6L",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-024-WEAK-H1L-H8L-MA-H6L-O01",
+          "polarity": "CAUTION",
+          "en": "When both the 1st and 8th lords are weak and associated with Mars and the 6th lord, classical texts warn of death or grave danger in battle or by weapons.",
+          "hi": "लग्नेश और अष्टमेश बलहीन होकर मंगल तथा षष्ठेश से युक्त हों तो युद्ध या शस्त्र से मृत्यु/गंभीर भय का संकेत।",
+          "domains": [
+            "longevity",
+            "safety",
+            "conflict"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-025-H1L-H8L-H6-RA-KE-SA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:27",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th and 1st lords in 6th with Rahu, Ketu, and Saturn warn of weapon/theft danger in their dasha",
+      "title_hi": "छठे भाव में राहु-केतु-शनि युक्त अष्टम-लग्नेश की दशा में शस्त्र या चोर भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.8.house",
+            "value": 6
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.1.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.with_RA_KE_SA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-025-H1L-H8L-H6-RA-KE-SA-O01",
+          "polarity": "CAUTION",
+          "en": "In the dasha or bhukti of the 8th and 1st lords placed in the 6th house with Rahu, Ketu, and Saturn, danger from weapons or thieves is warned.",
+          "hi": "अष्टमेश व लग्नेश षष्ठ भाव में राहु, केतु और शनि से युक्त हों तो उनकी दशा/अंतर्दशा में शस्त्र व चोर से भय।",
+          "domains": [
+            "longevity",
+            "safety",
+            "dasha_timing"
+          ],
+          "events": [
+            "theft_risk",
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-026-H1L-H8L-H4L-JU-INDIGESTION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:28",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th and 1st lords with 4th lord indicate vehicle danger; with Jupiter, digestive distress",
+      "title_hi": "अष्टम-लग्नेश चतुर्थेश से युक्त हों तो वाहन से भय; गुरुयुत होने पर अजीर्ण से कष्ट",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.8_and_1.conjunct_house_lord_4",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjunct_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.house",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-026-H1L-H8L-H4L-JU-INDIGESTION-O01",
+          "polarity": "CAUTION",
+          "en": "Association of 8th and 1st lords with the 4th lord warns of fatal vehicle risk; association with Jupiter (or 1st lord + Jupiter in 6th) warns of fatal indigestion.",
+          "hi": "अष्टमेश व लग्नेश चतुर्थेश से युक्त हों तो वाहन से मृत्यु भय; गुरु से युक्त होने या षष्ठस्थ होने पर अजीर्ण से कष्ट।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "digestive_issue",
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-027-H1L-H4L-JU-H2L-INDIGESTION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:29",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord joined with 4th lord and Jupiter or 2nd lord warns of indigestion risk",
+      "title_hi": "चतुर्थेश व गुरु अथवा द्वितीयेश से युक्त लग्नेश होने पर अजीर्ण से कष्ट",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjunct_house_lord_4",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjunct_JU",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjunct_house_lord_4",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjunct_house_lord_2",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-027-H1L-H4L-JU-H2L-INDIGESTION-O01",
+          "polarity": "CAUTION",
+          "en": "When the lagna lord is conjoined with the 4th lord and Jupiter, or with the 4th and 2nd lords, classical texts warn of fatal indigestion.",
+          "hi": "लग्नेश चतुर्थेश व गुरु से अथवा चतुर्थेश व द्वितीयेश से युक्त हो तो अजीर्ण से मृत्यु का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "digestive_issue",
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-028-H8L-DASHA-TIMING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:30",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dasha/antardasha of planets connected with 8th or relative's bhava lord marks critical periods",
+      "title_hi": "अष्टमेश या पित्रादि भावेश से संबद्ध ग्रह की दशा-अंतर्दशा में संकटकाल",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_or_ad_lord_connected_to_H8L",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-028-H8L-DASHA-TIMING-O01",
+          "polarity": "CAUTION",
+          "en": "Death/critical risk is timed in the dasha or antardasha of a planet connected with the 8th lord; similarly for father and other relatives from their respective bhava lords.",
+          "hi": "अष्टमेश से संबद्ध ग्रह की दशा या अंतर्दशा में मृत्यु का योग; इसी प्रकार पित्रादि भावों के स्वामी के योग/दृष्टि से उनके संबंध में विचारणीय।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "family"
+          ],
+          "events": [
+            "health_crisis"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-029-DUSTHANA-SA-RA-KE-POISON-HANGING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:31",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted 8th/1st lords with Saturn in dusthana warn of poisoning; with Rahu/Ketu, hanging",
+      "title_hi": "दुःस्थान में शनि युक्त रन्ध्र-लग्नेश विष से तथा राहु-केतु युक्त उद्बंधन से भय",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.8.house",
+                "value": "DUSTHANA"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.conjunct_SA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.8.house",
+                "value": "DUSTHANA"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.conjunct_RA_or_KE",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-029-DUSTHANA-SA-RA-KE-POISON-HANGING-O01",
+          "polarity": "CAUTION",
+          "en": "Severe dusthana affliction with Saturn warns of poisoning; with Rahu and Ketu, self-harm/strangulation/hanging risk is classically noted.",
+          "hi": "दुःस्थानस्थ भावेश शनि से युक्त हो तो विषभक्षण से भय; राहु-केतु से युक्त हो तो उद्बंधन से मृत्यु भय।",
+          "domains": [
+            "longevity",
+            "safety",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source reads 'भुक्त्यंगपौ' — likely an OCR corruption for 'रन्ध्रांगपौ' (8th and 1st lords)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-030-H6L-SA-ANIMAL-FEAR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:32",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord Saturn with Rahu/Ketu, Jupiter, or Moon warns of animal hazards",
+      "title_hi": "षष्ठेश शनि राहु-केतु, गुरु या चन्द्र से युक्त होने पर पशुओं से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6",
+            "value": "SA"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "SA.conjunct_RA_or_KE",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.conjunct_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.conjunct_MO",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-030-H6L-SA-ANIMAL-FEAR-O01",
+          "polarity": "CAUTION",
+          "en": "When Saturn as 6th lord joins Rahu/Ketu, wild-animal fear is indicated; with Jupiter, elephants; with Moon, horses.",
+          "hi": "षष्ठेश शनि राहु/केतु से युक्त हो तो मृग (वन्य पशु), गुरु से युक्त हो तो गज और चन्द्र से युक्त हो तो अश्व से भय।",
+          "domains": [
+            "safety",
+            "health"
+          ],
+          "events": [
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-031-SA-H6-SU-MA-ANIMALS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:33",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in 6th (or as 6th lord) with Sun or Mars warns of horned animals or dogs",
+      "title_hi": "षष्ठस्थ शनि सूर्य या मंगल से युक्त हो तो सींग वाले पशु या श्वान से भय",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6",
+                "value": "SA"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "SA.conjunct_SU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.conjunct_MA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "NOT_IN",
+            "fact": "SA.dignity",
+            "value": [
+              "EXALTED",
+              "OWN_SIGN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-031-SA-H6-SU-MA-ANIMALS-O01",
+          "polarity": "CAUTION",
+          "en": "When Saturn (not exalted or in own sign) joins Sun, fear from horned animals; with Mars, fear from dogs.",
+          "hi": "स्वोच्च/स्वगृह को छोड़कर शनि सूर्ययुक्त हो तो सींग वाले पशु से तथा मंगलयुक्त हो तो श्वान (कुत्ते) से भय।",
+          "domains": [
+            "safety",
+            "health"
+          ],
+          "events": [
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-032-H4L-H9L-H1L-KT-ANUMRITI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:34",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "4th, 9th, and 1st lords in trikona/kendra indicate mother's death following father in their bhukti",
+      "title_hi": "त्रिकोण-केन्द्रस्थ चतुर्थ-नवम-लग्नेश की दशा में पिता के उपरांत माता की मृत्यु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.4.house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.9.house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.1.house",
+            "value": "KENDRA_OR_TRIKONA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-032-H4L-H9L-H1L-KT-ANUMRITI-O01",
+          "polarity": "AMBIGUOUS",
+          "en": "Classically notes mother passing following father during the bhukti/dasha when 4th, 9th, and 1st lords occupy kendras/trikonas.",
+          "hi": "सुखेश, भाग्येश व लग्नेश केन्द्र-त्रिकोण में हों तो उनकी भुक्ति/दशा में पिता के साथ ही माता की अनुमृति का शास्त्रीय कथन।",
+          "domains": [
+            "family",
+            "mother",
+            "father",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Historical/traditional phrasing ('anumriti'); interpret strictly as timing correlation, not literally."
+      ]
+    },
+    {
+      "rule_id": "SC-07-033-MO-H8-RA-SA-EPILEPSY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:35",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Moon in 8th with Rahu and Saturn warns of epilepsy, mental affliction, or water hazard",
+      "title_hi": "अष्टम में राहु-शनि युक्त क्षीण चन्द्र से अपस्मार, मानसिक बाधा या जल भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_weak",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_RA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_SA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-033-MO-H8-RA-SA-EPILEPSY-O01",
+          "polarity": "CAUTION",
+          "en": "A weak Moon in the 8th house with Rahu and/or Saturn warns of epilepsy (apasmara), psychological/spirit distress, or water hazard.",
+          "hi": "अष्टम भाव में राहु-शनि युक्त क्षीण चन्द्र होने पर अपस्मार, पिशाचबाधा (मानसिक पीड़ा) और जल से भय।",
+          "domains": [
+            "health",
+            "mental_health",
+            "safety"
+          ],
+          "events": [
+            "water_hazard",
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-034-MO-WANING-H8-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:36",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in 8th/dusthana with Mars, Rahu, or Saturn warns of epilepsy or grave risk",
+      "title_hi": "मंगल, राहु या शनि युक्त क्षीण चन्द्र अष्टम/दुःस्थान में होने पर अपस्मार या मृत्यु भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "DUSTHANA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_MA_RA_or_SA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-034-MO-WANING-H8-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon in the 8th or dusthana conjoined with Mars, Rahu, or Saturn warns of epileptic danger, severe mental affliction, or mortality risk.",
+          "hi": "क्षीण चन्द्र दुःस्थान/अष्टम में मंगल, राहु या शनि से युक्त हो तो अपस्मार या पिशाचबाधा से मृत्यु का भय।",
+          "domains": [
+            "health",
+            "mental_health",
+            "longevity"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-035-RA-KE-H8-FEVER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:37",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu in 8th (or with 8th lord in cruel D60) warns of quartan fever",
+      "title_hi": "अष्टम में राहु या केतु (या क्रूर षष्ट्यंशस्थ अष्टमेश) से चातुर्थिक ज्वर",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "KE.house",
+            "value": 8
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.conjunct_RA_or_KE",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.in_krura_shashtiamsha",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-035-RA-KE-H8-FEVER-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu or Ketu placed in the 8th house, or conjoining the 8th lord in a cruel shashtiamsha, indicates recurring/quartan fever.",
+          "hi": "अष्टम भाव में राहु या केतु हों अथवा क्रूर षष्ट्यंश में अष्टमेश से युक्त हों तो चातुर्थिक (बार-बार होने वाले) ज्वर का भय।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'क्रूरादिषष्ट्यंशयुतेतिसत्यम्' means cruel shashtiamsha."
+      ]
+    },
+    {
+      "rule_id": "SC-07-036-SU-DEB-6-8-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:38",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun debilitated or in 6th/8th aspected by malefics warns of paternal distress and royal wrath",
+      "title_hi": "नीच या 6/8 भावस्थ सूर्य पर पाप दृष्टि से पिता को कष्ट, राजकोप व धनहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "DIGNITY",
+                "fact": "SU.dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "IN",
+                "fact": "SU.house",
+                "value": [
+                  6,
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-036-SU-DEB-6-8-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Sun debilitated or in the 6th/8th aspected by malefics warns of danger/loss to father, conflict with authority, and consequent wealth loss.",
+          "hi": "सूर्य नीच या ६/८ भाव में होकर पाप ग्रह से दृष्ट हो तो राजकोप से पिता को संकट और धन की हानि।",
+          "domains": [
+            "father",
+            "finance",
+            "authority"
+          ],
+          "events": [
+            "paternal_distress",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-037-MA-H10-AFFLICTED-RELATIVES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:39",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted Mars in 10th indicates risk to maternal uncle; with Saturn, to son; with Moon, to mother",
+      "title_hi": "दशमस्थ पापयुक्त मंगल से मातुल, शनि से पुत्र व चन्द्र से माता को कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 10
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.conjunct_SA",
+                "value": true
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "MA.conjunct_MO",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MA.with_malefic",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-037-MA-H10-AFFLICTED-RELATIVES-O01",
+          "polarity": "CAUTION",
+          "en": "Mars in the 10th aspected by malefics threatens maternal uncle; joined with Saturn, children; joined with Moon and malefics, mother.",
+          "hi": "दशमस्थ मंगल पापदृष्ट हो तो मातुल को, शनि से युक्त हो तो पुत्र को, तथा पापयुक्त चन्द्र के साथ हो तो माता को कष्ट।",
+          "domains": [
+            "family",
+            "mother",
+            "children"
+          ],
+          "events": [
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-038-SU-MALEFIC-FATHER-BALARISHTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:40",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun aspected by malefic warns for father; lagna and Moon with two malefics indicate balarishta",
+      "title_hi": "पापदृष्ट सूर्य से पिता को कष्ट; दो पाप ग्रहों से युक्त लग्न-चन्द्र बालारिष्ट योग",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "GTE",
+                "fact": "house.1.malefic_count",
+                "value": 2
+              },
+              {
+                "op": "GTE",
+                "fact": "MO.conjunct_malefic_count",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-038-SU-MALEFIC-FATHER-BALARISHTA-O01",
+          "polarity": "CAUTION",
+          "en": "Sun aspected by malefics threatens father; lagna and Moon conjoined with two malefics create a classical balarishta (early childhood health risk).",
+          "hi": "पापदृष्ट सूर्य पिता के लिए कष्टकारी; लग्न और चन्द्रमा दो पाप ग्रहों से युक्त हों तो बालारिष्ट (शिशु संकट) योग।",
+          "domains": [
+            "father",
+            "health",
+            "longevity"
+          ],
+          "events": [
+            "paternal_distress",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-039-MO-ECLIPSED-HALO-BALARISHTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:41",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Eclipsed Moon aspected by malefics warns of sudden danger to infant/relatives",
+      "title_hi": "ग्रहण/परिवेषयुक्त चन्द्र पर पाप दृष्टि से सद्यः संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_eclipsed_or_halo",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "condition": "Benefic aspect or conjunction cancels the dosha (verse 42a)."
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-039-MO-ECLIPSED-HALO-BALARISHTA-O01",
+          "polarity": "CAUTION",
+          "en": "An eclipsed Moon (with halo) aspected by malefics warns of sudden danger; Moon in lagna in specific nakshatras threatens mother/child/uncle unless aspected by benefics (v.42).",
+          "hi": "ग्रहण या परिवेषयुक्त चन्द्र पापदृष्ट हो तो सद्यः मृत्यु/संकट भय। (शुभ दृष्टि होने पर दोष शान्त होता है - श्लोक ४२।)",
+          "domains": [
+            "longevity",
+            "health",
+            "family"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Exact nakshatra compound 'त्वष्टार्यतोयेषु' (Chitra, Uttara Phalguni, Purva Ashadha?) is uncertain."
+      ]
+    },
+    {
+      "rule_id": "SC-07-040-SA-MA-RA-H9-H11-FATHER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:42",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn, Mars, and Rahu in 9th or 11th house warn of danger to father",
+      "title_hi": "नवम या एकादश भाव में शनि, मंगल और राहु हों तो पिता को संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "SA.house",
+            "value": [
+              9,
+              11
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.conjunct_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.conjunct_RA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-040-SA-MA-RA-H9-H11-FATHER-O01",
+          "polarity": "CAUTION",
+          "en": "Saturn and Mars conjoined with Rahu in the 9th or 11th house indicate danger or hardship to the father.",
+          "hi": "लाभ (११) या धर्म (९) भाव में राहुयुक्त शनि-मंगल पिता के लिए अनिष्ट/संकटकारी होते हैं।",
+          "domains": [
+            "father",
+            "family"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-041-MA-H7-H3-AFFLICTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:43",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted Mars in 7th warns of 8th-house danger; in 3rd, loss/distress to siblings",
+      "title_hi": "सप्तमस्थ पापदृष्ट मंगल अष्टम में संकट तथा तृतीयस्थ पापयुक्त मंगल भ्रातृकष्ट देता है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MA.house",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MA.house",
+                "value": 3
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-041-MA-H7-H3-AFFLICTED-O01",
+          "polarity": "CAUTION",
+          "en": "Mars in the 7th aspected by malefics warns of severe danger; Mars in the 3rd conjoined and aspected by malefics warns of distress/loss to siblings.",
+          "hi": "सप्तमस्थ मंगल पापदृष्ट हो तो मृत्युभय; तृतीयस्थ मंगल पापयुक्त व पापदृष्ट हो तो सहोदर (भाई-बहन) को कष्ट/हानि।",
+          "domains": [
+            "siblings",
+            "safety",
+            "longevity"
+          ],
+          "events": [
+            "sibling_distress",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-042-MO-SU-H7-AFFLICTED-PARENTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:44",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted Moon in 7th harms mother; Sun in 7th harms father; Saturn/Mars/Venus warns for child",
+      "title_hi": "सप्तमस्थ पापयुक्त चन्द्र माता के, सूर्य पिता के और शनि-मंगल-शुक्र पुत्र के लिए कष्टकारी",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.house",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "SU.house",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "SU.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SU.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-042-MO-SU-H7-AFFLICTED-PARENTS-O01",
+          "polarity": "CAUTION",
+          "en": "Afflicted Moon in the 7th indicates harm to mother; afflicted Sun in the 7th indicates harm to father; conjoined with Saturn, Mars, and Venus indicates danger to children.",
+          "hi": "सप्तम भाव में पापयुक्त व पापदृष्ट चन्द्रमा माता के लिए तथा सूर्य पिता के लिए कष्टकारी; शनि-मंगल-शुक्र युति होने पर संतान को कष्ट।",
+          "domains": [
+            "mother",
+            "father",
+            "children"
+          ],
+          "events": [
+            "paternal_distress",
+            "child_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-043-BALARISHTA-3-6-12-4-8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:45",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 3/6 with benefics in 12th, or malefics in 4/8 with Moon indicate balarishta",
+      "title_hi": "3/6 में पाप, 12 में शुभ अथवा चन्द्र के साथ 4/8 में पाप ग्रह बालारिष्ट योग",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "planets.malefic_houses",
+                "value": [
+                  3,
+                  6
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house.12.has_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "houses.4_and_8.occupied_by_malefic",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "MO.house",
+                "value": [
+                  4,
+                  8
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-043-BALARISHTA-3-6-12-4-8-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics in the 3rd/6th with benefics in the 12th, or malefics in the 4th/8th affecting the Moon, create classical early-childhood health risk (Balarishta).",
+          "hi": "३/६ में पाप ग्रह और १२ में शुभ ग्रह हों अथवा चतुर्थ-अष्टम में पाप ग्रह हों तो बालारिष्ट (शिशु संकट) योग बनता है।",
+          "domains": [
+            "health",
+            "longevity"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-044-SU-MO-H1-MALEFIC-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:46",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Moon in lagna with malefics in 12th (no benefic aspect) indicate balarishta",
+      "title_hi": "लग्न में सूर्य-चन्द्र व व्यय में पाप ग्रह शुभदृष्टिहीन हों तो बालारिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house.12.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.1.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-044-SU-MO-H1-MALEFIC-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Sun and Moon in the lagna with malefics in the 12th devoid of benefic aspect indicate infant mortality risk; Sun in 7th with afflicted Moon in lagna warns for progeny.",
+          "hi": "लग्न में सूर्य-चन्द्र और व्यय में पाप ग्रह हों तथा शुभदृष्टि का अभाव हो तो बालारिष्ट का योग।",
+          "domains": [
+            "health",
+            "longevity",
+            "children"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-045-SU-MO-H12-EYE-TROUBLE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:47",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Moon in 12th without benefic aspect warn of blindness; one planet warns of partial vision loss",
+      "title_hi": "व्यय में शुभदृष्टिहीन सूर्य-चन्द्र से नेत्रहीनता; एक ग्रह से एक नेत्र दोष",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "HOUSE",
+                    "fact": "SU.house",
+                    "value": 12
+                  },
+                  {
+                    "op": "HOUSE",
+                    "fact": "MO.house",
+                    "value": 12
+                  }
+                ]
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SU.house",
+                "value": 12
+              },
+              {
+                "op": "HOUSE",
+                "fact": "MO.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house.12.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-045-SU-MO-H12-EYE-TROUBLE-O01",
+          "polarity": "CAUTION",
+          "en": "Both Sun and Moon in the 12th without benefic aspect classically indicate blindness; either one alone in the 12th without benefic aspect warns of single-eye impairment.",
+          "hi": "सूर्य व चन्द्र दोनों व्यय (१२) भाव में शुभदृष्टिहीन हों तो अंधत्व; दोनों में से कोई एक हो तो काणापन/नेत्रदोष का संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "eye_trouble"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-046-SU-MO-H12-H12L-IN-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:48",
+      "verse_start": "49",
+      "verse_end": "49",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Moon in 12th with 12th lord in lagna warns of severe physical risk",
+      "title_hi": "व्ययस्थ सूर्य-चन्द्र व लग्नस्थ व्ययेश होने पर शारीरिक संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 12
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 12
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.12.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-046-SU-MO-H12-H12L-IN-H1-O01",
+          "polarity": "CAUTION",
+          "en": "When Sun and Moon occupy the 12th house and the 12th lord occupies the lagna, severe physical/vitality danger is indicated.",
+          "hi": "सूर्य-चन्द्र व्यय भाव में हों और व्ययेश लग्न में हो तो देहविनाश/गंभीर शारीरिक संकट का संकेत।",
+          "domains": [
+            "health",
+            "longevity"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half of verse 48 begins a sentence about Jupiter in 8th/12th afflicted by malefics that appears truncated."
+      ]
+    },
+    {
+      "rule_id": "SC-07-047-H1L-STRONG-H4L-H9L-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:49",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong lagna lord while 4th and 9th lords are weak in 8th indicates loss of parents near birth",
+      "title_hi": "लग्नेश बलवान परन्तु चतुर्थेश-नवमेश अष्टम में बलहीन हों तो माता-पिता के लिए संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_strong",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.4.house",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.9.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.4.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-047-H1L-STRONG-H4L-H9L-H8-O01",
+          "polarity": "CAUTION",
+          "en": "If the lagna lord is fully strong while both 4th and 9th lords are weak in the 8th house, classical texts warn of parental loss around the time of birth.",
+          "hi": "लग्नेश पूर्णबली हो परन्तु चतुर्थेश और नवमेश अष्टम में बलहीन हों तो जन्म के आसपास माता-पिता को गंभीर संकट।",
+          "domains": [
+            "family",
+            "mother",
+            "father"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-048-H3L-MO-DUSTHANA-H9L-SUN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:50",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "3rd lord with Moon in dusthana implies foster nursing; 9th lord and Sun in dusthana deny child joy",
+      "title_hi": "दुःस्थानस्थ तृतीयेश-चन्द्र से परस्त्री द्वारा पालन; नवमेश-सूर्य दुःस्थान में हों तो पुत्रसुख नहीं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.3.house",
+                "value": "DUSTHANA"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.3.conjunct_MO",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.9.house",
+                "value": "DUSTHANA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "SU.house",
+                "value": "DUSTHANA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-048-H3L-MO-DUSTHANA-H9L-SUN-O01",
+          "polarity": "CAUTION",
+          "en": "3rd lord with Moon in a dusthana suggests the infant is nursed by another woman; 9th lord and Sun (father karaka) in dusthanas indicate lack of joy from children.",
+          "hi": "तृतीयेश चन्द्र सहित दुःस्थान में हो तो बालक अन्य स्त्री का स्तन्य पान करता है; नवमेश व सूर्य दुःस्थान में हों तो पुत्रसुख में कमी।",
+          "domains": [
+            "birth_circumstances",
+            "children",
+            "father"
+          ],
+          "events": [
+            "child_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-049-H9L-SUN-KT-CHILD-JOY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:51",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord and Sun in kendra/trikona bring desired joy of children",
+      "title_hi": "केन्द्र या त्रिकोण में नवमेश व सूर्य होने से अभीष्ट पुत्रसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.9.house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SU.house",
+            "value": "KENDRA_OR_TRIKONA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-049-H9L-SUN-KT-CHILD-JOY-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord and Sun occupy kendras or trikonas, happiness and fulfillment through children are indicated.",
+          "hi": "नवमेश और पिताकारक सूर्य केन्द्र या त्रिकोण में हों तो अभीष्ट संतान सुख प्राप्त होता है।",
+          "domains": [
+            "children",
+            "father",
+            "family"
+          ],
+          "events": [
+            "childbirth_or_joy"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half of verse 51 continues into verse 52 regarding timing of father's death (night vs day)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-050-H9L-SU-SA-DUSTHANA-TIMING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:52",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord, Sun, Saturn afflicted in dusthana or with 6th lord indicate paternal timing (night/day)",
+      "title_hi": "क्षतस्थ भाग्येश, सूर्य, शनि व षष्ठेश के योग से पिता के संकटकाल का संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.9.house",
+            "value": "DUSTHANA"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.conjunct_SU_SA_or_H6L",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-050-H9L-SU-SA-DUSTHANA-TIMING-O01",
+          "polarity": "CAUTION",
+          "en": "Afflicted 9th lord, Sun, and Saturn (with 6th lord) classically correlate with father's passing at night (or day if devoid of Moon). Planets in 4th mark mother's ayana.",
+          "hi": "भाग्येश, सूर्य, शनि क्षतस्थ/दुःस्थान में हों तो रात्रि में तथा चन्द्रहीन होने पर दिन में पिता की मृत्यु का शास्त्रीय संकेत।",
+          "domains": [
+            "father",
+            "mother",
+            "dasha_timing"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-051-H9L-SIGN-MODALITY-FATHER-DIST",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:54",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord in 8th or movable sign puts father at a distance; fixed/dual keeps father nearby",
+      "title_hi": "नवमेश अष्टम या चर राशि में हो तो पिता दूर, स्थिर/द्विस्वभाव में हो तो समीप",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.9.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.sign_modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.9.sign_modality",
+            "value": [
+              "FIXED",
+              "DUAL"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-051-H9L-SIGN-MODALITY-FATHER-DIST-O01",
+          "polarity": "NEUTRAL",
+          "en": "If the 9th lord occupies the 8th house or a movable sign, the father resides far away; if in a fixed or dual sign, the father lives nearby.",
+          "hi": "पितृभावेश अष्टम या चर राशि में हो तो पिता दूर देश में स्थित होते हैं; स्थिर या द्विस्वभाव राशि में हों तो समीप स्थित होते हैं।",
+          "domains": [
+            "father",
+            "relocation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-052-SU-MO-KENDRA-MOVABLE-RITES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:55",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun or Moon in movable sign in kendra indicates son performs parents' rites; dual suggests absence",
+      "title_hi": "केन्द्र में चर राशिस्थ सूर्य-चन्द्र हों तो पुत्र पिता का दाहसंस्कार करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "SU.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "MO.house",
+                "value": "KENDRA"
+              }
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "SU_or_MO.sign_modality",
+            "value": [
+              "MOVABLE",
+              "DUAL"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-052-SU-MO-KENDRA-MOVABLE-RITES-O01",
+          "polarity": "NEUTRAL",
+          "en": "When Sun or Moon is in a movable sign in a kendra, the native performs parents' final rites; if in a dual sign in a kendra, absence/untimeliness is indicated.",
+          "hi": "केन्द्र में चर राशिस्थ सूर्य या चन्द्र हो तो पुत्र माता-पिता का अंतिम संस्कार करता है; द्विस्वभाव राशि में होने पर असमय/अनुपस्थिति।",
+          "domains": [
+            "father",
+            "mother",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-053-MO-H1L-H4L-WEAK-MOTHER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:56",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Moon, lagna lord, and 4th lord warn of grave hardship to mother",
+      "title_hi": "चन्द्र, लग्नेश व चतुर्थेश बलहीन हों तो माता को भारी विपत्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.4.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-053-MO-H1L-H4L-WEAK-MOTHER-O01",
+          "polarity": "CAUTION",
+          "en": "When the Moon, lagna lord, and 4th lord are weak, classical texts warn of severe calamity or distress to the mother.",
+          "hi": "चन्द्रमा, लग्नेश और चतुर्थेश बलहीन हों तो माता को गंभीर विपत्ति का संकेत।",
+          "domains": [
+            "mother",
+            "family"
+          ],
+          "events": [
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-054-H8-MALEFICS-SECRET-AILMENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:57",
+      "verse_start": "58",
+      "verse_end": "58",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Many malefics in 8th house indicate private/chronic ailment unless aspected by a benefic",
+      "title_hi": "अष्टम में अधिक पाप ग्रह होने पर गुह्य रोग (शुभदृष्टि होने पर दोष नहीं)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "house.8.malefic_count",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "house.8.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "condition": "Benefic aspect on the 8th house cancels the dosha."
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-054-H8-MALEFICS-SECRET-AILMENT-O01",
+          "polarity": "CAUTION",
+          "en": "Abundance of malefics in the 8th house indicates ailment in the private/pelvic region; benefic aspect removes this affliction.",
+          "hi": "अष्टम भाव में अनेक पाप ग्रह हों तो गुह्य (गोपनीय/निजी) रोग का संकेत; शुभ ग्रह की दृष्टि हो तो दोष नहीं होता।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-055-H8-FOOD-QUALITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:58",
+      "verse_start": "59",
+      "verse_end": "59",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic influence on 8th gives fine food and comfort; malefic influence gives coarse food",
+      "title_hi": "अष्टम में शुभ योग से उत्तम/मृदु अन्न व सुख; पाप संबंध से स्थूल अन्न",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house.8.influenced_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.8.influenced_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-055-H8-FOOD-QUALITY-O01",
+          "polarity": "MIXED",
+          "en": "Benefic conjunction/aspect on the 8th yields comfort and fine/soft food; malefic connection yields coarse food.",
+          "hi": "अष्टम भाव शुभ से युक्त/दृष्ट हो तो सुख और मृदु/उत्तम अन्न; पाप संबंध होने पर स्थूल/साधारण अन्न मिलता है।",
+          "domains": [
+            "comfort",
+            "lifestyle"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-056-H8L-MALEFIC-HUMILIATION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:59",
+      "verse_start": "60",
+      "verse_end": "60",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted 8th lord (malefic, papakartari, or malefic sign) brings humiliation",
+      "title_hi": "पापयुक्त, पापदृष्ट या पापमध्यस्थ अष्टमेश से अपमान/परिभव",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.in_papakartari",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house.8.in_malefic_sign",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house.8.influenced_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "condition": "Benefic connection with the 8th house cancels humiliation (verse 60a)."
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-056-H8L-MALEFIC-HUMILIATION-O01",
+          "polarity": "CAUTION",
+          "en": "An 8th lord conjoined/aspected by malefics, hemmed between malefics, or in a malefic sign causes humiliation (paribhava); cancelled by benefic connection with 8th (v.60a).",
+          "hi": "अष्टमेश पापयुक्त, पापदृष्ट, पापकर्तरी में या अष्टम पापराशि में हो तो परिभव (अपमान) होता है। (शुभ संबंध होने पर नहीं - श्लोक ६०।)",
+          "domains": [
+            "reputation",
+            "status"
+          ],
+          "events": [
+            "humiliation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-057-H8-MOVABLE-DEATH-DISTANT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:60",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Movable 8th house/lord or Saturn in movable sign/navamsha indicates death far from home",
+      "title_hi": "चर राशि/नवांशस्थ अष्टम, अष्टमेश या शनि से दूर देश में मृत्यु",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house.8.sign_modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.sign_modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.sign_modality",
+            "value": "MOVABLE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-057-H8-MOVABLE-DEATH-DISTANT-O01",
+          "polarity": "NEUTRAL",
+          "en": "When the 8th house, 8th lord, or Saturn occupies a movable sign or navamsha, death is classically indicated away from home (continues in v.61a).",
+          "hi": "चर राशि/नवांश में अष्टम भाव, अष्टमेश अथवा शनि स्थित हो तो दूर देश में मृत्यु का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-058-H8-FIXED-DUAL-DEATH-PLACE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:61",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Fixed 8th/lord/Saturn indicates death at home; dual sign indicates death on a journey",
+      "title_hi": "स्थिर अष्टम/शनि से स्वगृह में तथा द्विस्वभाव राशि में मार्ग में मृत्यु",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house.8.sign_modality",
+        "value": [
+          "FIXED",
+          "DUAL"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-058-H8-FIXED-DUAL-DEATH-PLACE-O01",
+          "polarity": "NEUTRAL",
+          "en": "Fixed 8th house, 8th lord, or Saturn (or fixed navamsha) indicates death at home; dual sign in the 8th indicates death while traveling on the road (completes in v.62).",
+          "hi": "स्थिर राशि/अंश में अष्टम, अष्टमेश या शनि हो तो स्वगृह में; द्विस्वभाव राशि में अष्टम हो तो मार्ग (यात्रा) में मृत्यु।",
+          "domains": [
+            "longevity",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Synthesizes verses 61b–62."
+      ]
+    },
+    {
+      "rule_id": "SC-07-059-H9-OWN-LORD-BENEFICS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:63",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th house with own lord and benefics prospers guru, father, fortune, and maternal uncle",
+      "title_hi": "स्वस्वामी व शुभ ग्रहों से युक्त नवम भाव गुरु, पिता व भाग्य के लिए शुभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.9.with_own_lord_or_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-059-H9-OWN-LORD-BENEFICS-O01",
+          "polarity": "SUPPORT",
+          "en": "A 9th house strengthened by its own lord and benefics confers auspicious results for guru, father, fortune, and maternal uncle; otherwise inauspicious.",
+          "hi": "नवम भाव अपने स्वामी और शुभ ग्रहों से युक्त हो तो गुरु, पिता, भाग्य और मातुल के लिए शुभ होता है; अन्यथा अशुभ।",
+          "domains": [
+            "fortune",
+            "father",
+            "dharma"
+          ],
+          "events": [
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-060-MO-MALEFIC-VE-H9-TRANSGRESSION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:64",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon with malefic or Venus in 9th (or 9th lord so joined) warns of breach of ethics toward guru",
+      "title_hi": "नवम में पापयुक्त चन्द्र या शुक्र अथवा ऐसे नवमेश से गुरु-मर्यादा भंग की आशंका",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.house",
+                "value": 9
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.with_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.conjunct_afflicted_MO_or_VE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-060-MO-MALEFIC-VE-H9-TRANSGRESSION-O01",
+          "polarity": "CAUTION",
+          "en": "Classically warns of serious moral transgression regarding a preceptor's/elder's spouse (gurudaragamana) when afflicted Moon or Venus connects with the 9th house/lord.",
+          "hi": "नवम भाव में पापयुक्त चन्द्र या शुक्र हों अथवा नवमेश ऐसे ग्रह से युक्त हो तो गुरु-मर्यादा के उल्लंघन का शास्त्रीय दोष।",
+          "domains": [
+            "ethics",
+            "character",
+            "dharma"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-061-H9L-D9-DEB-VE-TRANSGRESSION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:65",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord of 9th lord afflicted or 9th lord debilitated with Venus warns of ethical lapse",
+      "title_hi": "नवमेश के नवांशपति का पापयोग या नीचस्थ नवमेश-शुक्र युति से नैतिक दोष",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.d9_lord_conjunct_afflicted_MO_or_VE",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "op": "DIGNITY",
+                    "fact": "house_lord.9.dignity",
+                    "value": "DEBILITATED"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "house_lord.9.d9_debilitated",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.conjunct_VE",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-061-H9L-D9-DEB-VE-TRANSGRESSION-O01",
+          "polarity": "CAUTION",
+          "en": "Same classical ethical warning applies when the navamsha lord of the 9th lord is similarly afflicted, or when a debilitated 9th lord joins Venus.",
+          "hi": "नवमेश के नवांश स्वामी के ऐसे योग से अथवा नीच/नीचांशी नवमेश की शुक्र से युति होने पर वही नैतिक दोष कहा गया है।",
+          "domains": [
+            "ethics",
+            "character",
+            "dharma"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-062-MO-WANING-VE-H9L-DEB",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:66",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon (or its D9 lord) with Venus or debilitated 9th lord warns of moral transgression",
+      "title_hi": "क्षीण चन्द्र या नीचस्थ नवमेश का शुक्र/क्रूर ग्रह से योग नैतिक दोष",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MO.is_waning",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_VE",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "op": "DIGNITY",
+                    "fact": "house_lord.9.dignity",
+                    "value": "DEBILITATED"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "house_lord.9.d9_debilitated",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.conjunct_VE_or_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-062-MO-WANING-VE-H9L-DEB-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon or its navamsha lord with Venus, or debilitated 9th lord/D9 with Venus/malefic, yields the same classical ethical caution.",
+          "hi": "क्षीण चन्द्र या उसके नवांशपति का शुक्र से योग अथवा नीच/नीचांशी नवमेश का क्रूर/शुक्र योग नैतिक मर्यादा के उल्लंघन का संकेत।",
+          "domains": [
+            "ethics",
+            "character",
+            "dharma"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'क्रेण' is likely an OCR corruption of 'शुक्रेण' (Venus) or 'क्रूरेण' (malefic)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-063-H9L-BENEFIC-VAISHESHIKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:67",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord with benefic in Vaisheshikamsha free of cruel D60 gives steadfast dharma",
+      "title_hi": "शुभयुक्त वैशेषिकांशी नवमेश और क्रूर षष्ट्यंश से रहित होने पर दृढ़ धर्मबुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_vaisheshikamsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_krura_shashtiamsha",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-063-H9L-BENEFIC-VAISHESHIKA-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord joins a benefic, attains Vaisheshikamsha (or its lord does), and is free from cruel shashtiamsha, the native has steadfast dharmic intellect.",
+          "hi": "धर्मेश शुभ ग्रह से युक्त हो, वैशेषिकांश में हो तथा क्रूर षष्ट्यंश से रहित हो तो धर्म में दृढ़ बुद्धि होती है।",
+          "domains": [
+            "dharma",
+            "spirituality",
+            "character"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-064-JU-VE-DIGNIFIED-H9L-STRONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:68",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter or Venus in exalted/friendly navamsha and strong 9th lord make a leader of dharma",
+      "title_hi": "गुरु या शुक्र उच्च/मित्र नवांश में हों और नवमेश बलवान हो तो धर्माध्यक्ष",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "JU.d9_dignity",
+                "value": [
+                  "EXALTED",
+                  "FRIEND_SIGN"
+                ]
+              },
+              {
+                "op": "IN",
+                "fact": "VE.d9_dignity",
+                "value": [
+                  "EXALTED",
+                  "FRIEND_SIGN"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-064-JU-VE-DIGNIFIED-H9L-STRONG-O01",
+          "polarity": "SUPPORT",
+          "en": "With Jupiter or Venus in an exalted or friendly benefic navamsha and a strong 9th lord, the native becomes a leader/authority in dharma.",
+          "hi": "गुरु या शुक्र उच्च/मित्र के शुभ नवांश में हों और धर्माधिप बलवान हो तो व्यक्ति धर्माध्यक्ष (धर्म का प्रमुख) होता है।",
+          "domains": [
+            "dharma",
+            "leadership",
+            "status"
+          ],
+          "events": [
+            "leadership_role",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-065-H9L-BENEFIC-D9-SHUBHAKARTARI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:69",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord in Jupiter/Venus/Mercury navamsha, benefic-aspected and hemmed, yields righteousness",
+      "title_hi": "गुरु/शुक्र/बुध नवांश में शुभमध्यस्थ और शुभदृष्ट नवमेश से धार्मिकता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.9.d9_lord",
+            "value": [
+              "JU",
+              "VE",
+              "ME"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_shubhakartari",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-065-H9L-BENEFIC-D9-SHUBHAKARTARI-O01",
+          "polarity": "SUPPORT",
+          "en": "The 9th lord in the navamsha of Jupiter, Venus, or Mercury, aspected by benefics, and in Shubhakartari makes the native truly righteous.",
+          "hi": "धर्मनाथ गुरु, शुक्र या बुध के नवांश में हो, शुभ से दृष्ट व शुभ ग्रहों के मध्य हो तो व्यक्ति धार्मिक होता है।",
+          "domains": [
+            "dharma",
+            "character",
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-066-H9-BENEFIC-KRURA-D9-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:70",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th house with benefic yet in malefic navamsha/cruel D60 causes hypocritical religiosity",
+      "title_hi": "शुभयुक्त नवम भाव परन्तु पापांश/क्रूर षष्ट्यंश होने पर दंभ से धर्म पालन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.9.has_benefic",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.in_malefic_d9",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.in_krura_shashtiamsha",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-066-H9-BENEFIC-KRURA-D9-D60-O01",
+          "polarity": "MIXED",
+          "en": "When the 9th house holds a benefic yet is tied to a malefic navamsha or cruel shashtiamsha, religiosity is adopted out of ostentation or hypocrisy.",
+          "hi": "धर्मभाव शुभ से युक्त हो परन्तु पापांश या क्रूर षष्ट्यंश में हो तो व्यक्ति दंभ/दिखावे से धर्म का पालन करता है।",
+          "domains": [
+            "dharma",
+            "character",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-067-H9L-KARAKA-BENEFIC-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:71",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord and karaka in benefic navamshas aspected by benefics give pure dharma",
+      "title_hi": "नवमेश व कारक शुभ नवांश में और शुभदृष्ट हों तो शुद्ध धर्मयुक्त",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_benefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.in_benefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-067-H9L-KARAKA-BENEFIC-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord and its karaka occupy benefic navamshas and receive benefic aspect, the native follows dharma with purity.",
+          "hi": "धर्मेश और कारक के नवांश शुभ ग्रहों से युक्त व शुभदृष्ट हों तो शुद्ध धर्म का आचरण होता है।",
+          "domains": [
+            "dharma",
+            "character",
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-068-H9-MALEFIC-PAPAKARTARI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:72",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic in 9th, 9th lord afflicted, in cruel D60 or papakartari inclines toward adharma",
+      "title_hi": "नवम में पाप ग्रह, पापयुक्त/क्रूर षष्ट्यंश या पापकर्तरी नवमेश से पाप प्रवृत्ति",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house.9.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.with_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_krura_shashtiamsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_papakartari",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-068-H9-MALEFIC-PAPAKARTARI-O01",
+          "polarity": "CAUTION",
+          "en": "A malefic in the 9th house, or the 9th lord conjoined with malefics, in cruel shashtiamsha, or hemmed between malefics, inclines toward sinful/unrighteous deeds.",
+          "hi": "धर्मभाव में पाप ग्रह हो या नवमेश पापयुक्त, क्रूर षष्ट्यंश अथवा पापमध्यस्थ हो तो व्यक्ति पापभाक्/अधार्मिक प्रवृत्ति वाला होता है।",
+          "domains": [
+            "dharma",
+            "ethics",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-069-H9-RA-SA-GULIKA-CRUEL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:73",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu and Saturn in 9th in cruel navamsha aspected by Gulika incline to extreme cruelty",
+      "title_hi": "नवम में राहु-शनि क्रूर अंश में गुलिक से दृष्ट हों तो अत्यंत क्रूर कर्म",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 9
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_malefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.9.aspected_by_gulika",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-069-H9-RA-SA-GULIKA-CRUEL-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu and Saturn in the 9th in a cruel navamsha aspected by Gulika, with 9th lord in a cruel sign/navamsha, indicate extreme cruelty/harshness.",
+          "hi": "नवम भाव में राहु-शनि क्रूरांश में गुलिक से दृष्ट हों और नवमेश क्रूर राशि/नवांश में हो तो व्यक्ति अत्यंत क्रूर कर्मी होता है।",
+          "domains": [
+            "ethics",
+            "character",
+            "dharma"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-070-H9L-SU-BENEFIC-FATHER-JOY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:74",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic 9th lord, benefic-joined Sun, or benefic in 9th gives happiness from father",
+      "title_hi": "शुभ नवमेश, शुभयुक्त सूर्य अथवा नवम में शुभ ग्रह होने से पितृसुख",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.is_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SU.with_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house.9.has_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-070-H9L-SU-BENEFIC-FATHER-JOY-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness and support from the father are indicated when the 9th lord is benefic, the karaka (Sun) joins benefics, or a benefic occupies the 9th house.",
+          "hi": "पितृस्थानेश सौम्य हो, कारक (सूर्य) शुभयुक्त हो अथवा नवम भाव में शुभ ग्रह हो तो पितृसुख प्राप्त होता है।",
+          "domains": [
+            "father",
+            "family",
+            "happiness"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-071-H9L-SU-PARAVATA-EXALTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:75",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord or Sun in Paravatamsha or exalted/friendly navamsha gives father's happiness",
+      "title_hi": "पारावतांश या उच्च/मित्र नवांश में नवमेश या कारक होने से पितृसुख",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_paravatamsha_or_higher",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.9.d9_dignity",
+            "value": [
+              "EXALTED",
+              "FRIEND_SIGN"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.in_paravatamsha_or_higher",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "SU.d9_dignity",
+            "value": [
+              "EXALTED",
+              "FRIEND_SIGN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-071-H9L-SU-PARAVATA-EXALTED-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord or Sun attains Paravatamsha or higher, or occupies an exalted/friendly navamsha, paternal happiness is promised.",
+          "hi": "नवमेश या कारक पारावतादि वर्ग में अथवा उच्च/मित्र नवांश में हों तो पितृसुख होता है।",
+          "domains": [
+            "father",
+            "family",
+            "happiness"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-072-H9L-SAUMYA-JU-VE-FATHER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:76",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord in benefic division influenced by Jupiter or Venus gives happiness from father",
+      "title_hi": "शुभ वर्गस्थ नवमेश गुरु या शुक्र से युक्त/दृष्ट हो तो पितृसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_benefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.influenced_by_JU_or_VE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-072-H9L-SAUMYA-JU-VE-FATHER-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord occupies a benefic division and is conjoined or aspected by Jupiter or Venus, happiness from the father is indicated.",
+          "hi": "नवमेश शुभ अंश में होकर गुरु और शुक्र (या इनमें से किसी एक) से युक्त या दृष्ट हो तो पितृसुख।",
+          "domains": [
+            "father",
+            "family",
+            "happiness"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'सौम्यतांरस्थे' is likely an OCR typo for 'सौम्यांशस्थे' (benefic navamsha/division)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-073-SU-GOPURA-H9L-NO-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:77",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in Gopuramsha aspected by 9th lord without malefic influence gives father's happiness",
+      "title_hi": "गोपुरांशस्थ कारक नवमेश से दृष्ट व पापहीन हो तो पितृसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.in_gopuramsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_house_lord_9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.influenced_by_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-073-SU-GOPURA-H9L-NO-MALEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "Karaka (Sun) in Gopuramsha or higher, aspected by the 9th lord and free of malefic aspect/conjunction, confers happiness from father.",
+          "hi": "कारक गोपुरादि अंश में होकर नवमेश से दृष्ट हो तथा पाप ग्रहों से युक्त/दृष्ट न हो तो पितृसुख मिलता है।",
+          "domains": [
+            "father",
+            "family",
+            "happiness"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-074-H9L-SU-MALEFIC-FATHER-SORROW",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:78",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord or Sun afflicted by malefics or papakartari brings sorrow regarding father",
+      "title_hi": "नवमेश या कारक पापदृष्ट, पापयुक्त या पापकर्तरी में होने पर पितृदुःख",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.influenced_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_papakartari",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.influenced_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.in_papakartari",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-074-H9L-SU-MALEFIC-FATHER-SORROW-O01",
+          "polarity": "CAUTION",
+          "en": "When the 9th lord or karaka (Sun) is conjoined/aspected by malefics or hemmed between malefics, sorrow/hardship regarding the father is indicated.",
+          "hi": "नवमेश या कारक (सूर्य) पापयुक्त, पापदृष्ट या पापांतरगत (पापकर्तरी) हो तो पितृदुःख होता है।",
+          "domains": [
+            "father",
+            "family"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-075-H9L-SU-DEB-D9-SA-MANDI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:79",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord and Sun in cruel/debilitated navamsha with Saturn/Mandi/Gulika bring paternal sorrow",
+      "title_hi": "क्रूर/नीच नवांशस्थ नवमेश-कारक शनि-मांदी-गुलिक से युक्त हों तो पितृदुःख",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.in_malefic_d9",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.d9_debilitated",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.conjunct_SA_mandi_or_gulika",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-075-H9L-SU-DEB-D9-SA-MANDI-O01",
+          "polarity": "CAUTION",
+          "en": "When the 9th lord and karaka occupy cruel or debilitated navamshas and join Saturn, Mandi, or Gulika, sorrow regarding the father is indicated.",
+          "hi": "नवमेश व कारक क्रूर/नीच नवांश में होकर शनि, मांदी और गुलिक से युक्त हों तो पितृदुःख का संकेत।",
+          "domains": [
+            "father",
+            "family"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-076-H9L-DEB-ENEMY-KRURA-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:80",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord with debilitated/enemy planets or in cruel D60 causes paternal sorrow",
+      "title_hi": "नीच/शत्रु युक्त या क्रूर षष्ट्यंशस्थ नवमेश से पितृदुःख",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.conjunct_debilitated_or_enemy",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_krura_shashtiamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-076-H9L-DEB-ENEMY-KRURA-D60-O01",
+          "polarity": "CAUTION",
+          "en": "Association of the 9th house/lord with debilitated or inimical planets, or placement in a cruel shashtiamsha, indicates sorrow regarding the father.",
+          "hi": "नवम भाव या उसका स्वामी नीच व शत्रु ग्रहों से युक्त हो अथवा क्रूर षष्ट्यंश में हो तो पितृदुःख।",
+          "domains": [
+            "father",
+            "family"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-077-H9L-D9L-CRUEL-DEB-FATHER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:81",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord of 9th lord in cruel/debilitated/enemy varga causes paternal sorrow",
+      "title_hi": "नवमेश के नवांशपति के क्रूर, नीच या शत्रुवर्ग में होने पर पितृदुःख",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_lord.9.d9_lord_dignity",
+        "value": [
+          "DEBILITATED",
+          "ENEMY_SIGN"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-077-H9L-D9L-CRUEL-DEB-FATHER-O01",
+          "polarity": "CAUTION",
+          "en": "When the navamsha lord of the 9th lord occupies a cruel, debilitated, or enemy division, sorrow regarding the father is indicated.",
+          "hi": "पितृस्थानेश के नवांशेश का क्रूर, नीच या शत्रु भाग में होना पितृदुःख का संकेत है।",
+          "domains": [
+            "father",
+            "family"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source unclear span 'क्रूरनीजारिभागस्थपितृदुःखं' is clearly 'क्रूरनीचारिभागस्थ पितृदुःखम्'."
+      ]
+    },
+    {
+      "rule_id": "SC-07-078-H9L-STRONG-OBEDIENT-FATHER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:82",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Fully strong 9th lord or benefic-aspected Sun makes native devoted to father",
+      "title_hi": "पूर्णबली नवमेश या शुभदृष्ट कारक होने पर जातक पिता का आज्ञाकारी",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-078-H9L-STRONG-OBEDIENT-FATHER-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord is fully strong or the karaka (Sun) is aspected by benefics, the native is obedient and devoted to the father.",
+          "hi": "लग्न से पितृभावेश पूर्णबलवान हो अथवा कारक शुभ ग्रहों से दृष्ट हो तो जातक पिता का वशानुगत/आज्ञाकारी होता है।",
+          "domains": [
+            "father",
+            "family",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-079-SYNASTRY-FATHER-8TH-RASHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:83",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Child born in 8th from father's janma rashi completes father's unfinished duties",
+      "title_hi": "पिता की जन्मराशि से अष्टम में जन्म लेने वाला पुत्र पिता के शेष कार्य पूर्ण करता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "synastry.father_janma_to_native_lagna",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "synastry.father_8th_lord_in_native_lagna",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-079-SYNASTRY-FATHER-8TH-RASHI-O01",
+          "polarity": "NEUTRAL",
+          "en": "A child born in the 8th sign from the father's natal Moon/rashi (or with its lord in the lagna) completes the father's remaining karma and rites.",
+          "hi": "पिता की जन्मराशि से अष्टम में जन्म होने पर (या उसके स्वामी के लग्न में होने पर) संतान पिता के अधूरे कर्म पूर्ण करती है।",
+          "domains": [
+            "father",
+            "family",
+            "dharma"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-080-SYNASTRY-FATHER-10TH-1ST",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:84",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Child in 10th from father shares father's qualities; in same rashi/nakshatra relies on father's wealth",
+      "title_hi": "पिता के दशम भाव में जन्म से पितृतुल्य गुण; जन्मराशि/नक्षत्र में पिता के धन पर आश्रित",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "synastry.father_janma_to_native_lagna",
+        "value": [
+          1,
+          10
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-080-SYNASTRY-FATHER-10TH-1ST-O01",
+          "polarity": "SUPPORT",
+          "en": "Born in the 10th from father's chart confers qualities equal to the father; born in the father's birth rashi/nakshatra implies reliance on father's wealth.",
+          "hi": "पिता के कर्मस्थान (दशम) में जन्म होने पर पितृतुल्य गुण तथा पिता की जन्मराशि/नक्षत्र में जन्म होने पर पिता के धन का आश्रित।",
+          "domains": [
+            "father",
+            "family",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-081-SYNASTRY-FATHER-6-8-9-11-2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:85",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th/8th from father breeds conflict; 9th/11th/2nd fosters obedience to father",
+      "title_hi": "पिता से ६/८ में जन्म होने पर विरोध; ९/११/२ में जन्म होने पर आज्ञाकारिता",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "synastry.father_janma_to_native_lagna",
+        "value": [
+          6,
+          8,
+          9,
+          11,
+          2
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-081-SYNASTRY-FATHER-6-8-9-11-2-O01",
+          "polarity": "MIXED",
+          "en": "Child born in the 6th or 8th from father's rashi faces enmity/conflict with parents; born in the 9th, 11th, or 2nd fosters obedience and harmony.",
+          "hi": "पिता से छठे या आठवें भाव में जन्म हो तो माता-पिता से शत्रुता/मतभेद; ९, ११, २ भावों में जन्म हो तो पिता के वश में/आज्ञाकारी।",
+          "domains": [
+            "father",
+            "family",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-082-SYNASTRY-FATHER-8L-NAKSHATRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:86",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth in the 3 nakshatras of father's 8th lord causes sorrow to father",
+      "title_hi": "पिता के अष्टमेश के तीनों नक्षत्रों में जन्म से पिता को दुःख",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "synastry.in_father_8th_lord_nakshatras",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-082-SYNASTRY-FATHER-8L-NAKSHATRA-O01",
+          "polarity": "CAUTION",
+          "en": "Birth in the three nakshatras ruled by the father's 8th lord classically brings sorrow to the father, though the native may have children and grandchildren.",
+          "hi": "पिता के अष्टमेश के नक्षत्र त्रितय में जन्म लेने वाला पिता को दुःख देता है, यद्यपि स्वयं पुत्र-पौत्र युक्त होता है।",
+          "domains": [
+            "father",
+            "family",
+            "children"
+          ],
+          "events": [
+            "paternal_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-083-SYNASTRY-FATHER-12L-NAKSHATRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:87",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth in the 3 nakshatras of father's 12th lord brings paternal sorrow and distant travel",
+      "title_hi": "पिता के व्ययेश के तीनों नक्षत्रों में जन्म से पिता को दुःख व दूर देशवास",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "synastry.in_father_12th_lord_nakshatras",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-083-SYNASTRY-FATHER-12L-NAKSHATRA-O01",
+          "polarity": "CAUTION",
+          "en": "Birth in the three nakshatras ruled by the father's 12th lord causes sorrow to the father and leads the native to live in a distant land.",
+          "hi": "पिता के जन्म से द्वादशेश के तीनों नक्षत्रों में जन्म लेने वाला पिता को दुःख देकर दूर देश चला जाता है।",
+          "domains": [
+            "father",
+            "travel",
+            "relocation"
+          ],
+          "events": [
+            "paternal_distress",
+            "foreign_travel"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-084-H9L-H1L-IN-3-9-STRONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:88",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong/exalted 9th and lagna lords in 3rd or 9th produce an eminent person",
+      "title_hi": "तृतीय या नवम में बलवान/उच्च नवमेश-लग्नेश श्रेष्ठ मानव बनाते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.9.house",
+            "value": [
+              3,
+              9
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.is_strong",
+                "value": true
+              },
+              {
+                "op": "DIGNITY",
+                "fact": "house_lord.9.dignity",
+                "value": "EXALTED"
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-084-H9L-H1L-IN-3-9-STRONG-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord and lagna lord occupy the 3rd or 9th houses and are strong or exalted, the native is among the foremost/eminent people.",
+          "hi": "भाग्येश और लग्नेश तृतीय या धर्म (९) भाव में बलवान या स्वोच्च राशि में हों तो जातक श्रेष्ठ मानव होता है।",
+          "domains": [
+            "status",
+            "fortune",
+            "fame"
+          ],
+          "events": [
+            "status_rise",
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-085-H9L-KT-STRONG-PARAVATA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:89",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong 9th lord in kendra/trikona with benefic influence and Paravatamsha yields wealth and fortune",
+      "title_hi": "केन्द्र-त्रिकोणस्थ बलवान शुभयुक्त पारावतांश नवमेश से धन व बहुभाग्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.9.house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.influenced_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_paravatamsha_or_higher",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-085-H9L-KT-STRONG-PARAVATA-O01",
+          "polarity": "SUPPORT",
+          "en": "9th lord in a kendra/trikona, strong, conjoined/aspected by benefics, and in Paravatamsha or higher benefic navamsha produces great wealth and fortune.",
+          "hi": "त्रिकोण-केन्द्र में भाग्येश शुभदृष्ट/शुभयुक्त, बलवान व पारावतादि शुभ अंश में हो तो जातक धनाढ्य व बहुभाग्ययुक्त होता है।",
+          "domains": [
+            "wealth",
+            "fortune",
+            "finance"
+          ],
+          "events": [
+            "wealth_gain",
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-086-DHANA-PARIVARTANA-H2-H11-H9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:90",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "2nd lord in 11th, 11th lord in 9th, 9th lord in 2nd linked with 10th lord gives great fortune",
+      "title_hi": "द्वितीयेश लाभ में, लाभेश भाग्य में, भाग्येश धन में व दशमेश से योग महाभाग्ययोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.2.house",
+            "value": 11
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.11.house",
+            "value": 9
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.9.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.influenced_by_house_lord_10",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-086-DHANA-PARIVARTANA-H2-H11-H9-O01",
+          "polarity": "SUPPORT",
+          "en": "2nd lord in 11th, 11th lord in 9th, and 9th lord in 2nd conjoined or aspected by the 10th lord forms a powerful Mahabhagya (great fortune) yoga.",
+          "hi": "धनेश लाभ में, लाभेश भाग्य में, भाग्येश धन में और दशमेश से युक्त या दृष्ट हो तो महाभाग्य योग होता है।",
+          "domains": [
+            "fortune",
+            "wealth",
+            "career"
+          ],
+          "events": [
+            "fortune_rise",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-087-H9L-H3L-FORTUNE-SIBLING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:91",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord with 3rd lord, benefic aspect, and benefic navamsha yields fortune through sibling",
+      "title_hi": "शुभदृष्ट व शुभान्वित तृतीयेश-भाग्येश योग से भाई के धन से भाग्योदय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.conjunct_house_lord_3",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_benefic_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-087-H9L-H3L-FORTUNE-SIBLING-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord joins the 3rd lord, is aspected/conjoined by benefics, and occupies a benefic navamsha, fortune rises through a sibling's wealth.",
+          "hi": "तृतीयेश से युक्त भाग्येश शुभ से दृष्ट/युक्त व शुभ नवांश में हो तो भाई के धन से भाग्य की प्राप्ति होती है।",
+          "domains": [
+            "siblings",
+            "fortune",
+            "wealth"
+          ],
+          "events": [
+            "sibling_support",
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-088-H5L-H9-JU-H5-FORTUNE-CHILDREN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:92",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in 9th linked with 9th lord, or Jupiter in 5th, brings fortune through children",
+      "title_hi": "नवम में पंचमेश-भाग्येश योग अथवा पंचमस्थ गुरु से संतान द्वारा भाग्योदय",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "house_lord.5.house",
+                "value": 9
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.influenced_by_house_lord_9",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-088-H5L-H9-JU-H5-FORTUNE-CHILDREN-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 5th lord occupies the 9th house conjoined or aspected by the 9th lord, or when Jupiter occupies the 5th house, fortune and wealth arise through children.",
+          "hi": "पुत्रेश नवम भाव में भाग्येश से युक्त या दृष्ट हो अथवा कारक (गुरु) पंचम भाव में हो तो संतान से भाग्य और धन प्राप्ति।",
+          "domains": [
+            "children",
+            "fortune",
+            "wealth"
+          ],
+          "events": [
+            "fortune_rise",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-089-H6L-H9-PARIVARTANA-FORTUNE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:93",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exchange between 6th and 9th lords with karaka yields fortune through relatives/agnates",
+      "title_hi": "षष्ठेश-भाग्येश परिवर्तन और कारक युति से ज्ञातिजनों द्वारा भाग्योदय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.6.house",
+            "value": 9
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.9.house",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-089-H6L-H9-PARIVARTANA-FORTUNE-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 6th lord occupies the 9th and the 9th lord occupies the 6th (connected with the karaka), fortune comes through relatives/agnates (jnatis).",
+          "hi": "ज्ञातिस्थानेश (षष्ठेश) नवम में और भाग्येश षष्ठ में कारक से युक्त हो तो ज्ञातिजनों के माध्यम से भाग्योदय होता है।",
+          "domains": [
+            "fortune",
+            "family"
+          ],
+          "events": [
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-090-H7L-H9-FORTUNE-SPOUSE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:94",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Similar linkage of 7th lord/karaka with 9th yields fortune through spouse",
+      "title_hi": "कलत्रेश व शुक्र का भाग्य भाव से संबंध होने पर जीवनसाथी से भाग्योदय",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.7.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.conjunct_house_lord_7",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-090-H7L-H9-FORTUNE-SPOUSE-O01",
+          "polarity": "SUPPORT",
+          "en": "Just as with siblings/children, linkage between the 7th lord/karaka (Venus) and the 9th house/lord confers fortune through the spouse.",
+          "hi": "इसी प्रकार कलत्रेश और कलत्रकारक के नवम संबंध से जीवनसाथी के माध्यम से भाग्योदय होता है।",
+          "domains": [
+            "marriage",
+            "fortune",
+            "wealth"
+          ],
+          "events": [
+            "fortune_rise",
+            "relationship_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Synthesizes verse 94a (spouse extension); 94b introduces enemies and continues into verse 95."
+      ]
+    },
+    {
+      "rule_id": "SC-07-091-H9L-ENEMY-FORTUNE-CANCEL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:95",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord connected with enemy lord gives fortune from enemies unless joined by 6/8/12 lord",
+      "title_hi": "शत्रुभावेश का नवम से संबंध शत्रु से लाभ देता है (6/8/12 स्वामी युति में निष्फल)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.connected_with_enemy_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.conjunct_dusthana_lord",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "condition": "Conjunction with 6th, 8th, or 12th lord destroys the positive result."
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-091-H9L-ENEMY-FORTUNE-CANCEL-O01",
+          "polarity": "MIXED",
+          "en": "Connection of the 9th house with the 9th lord's enemy/6th lord can yield fortune from enemies; however, conjunction with 6th/8th/12th lords destroys the benefit.",
+          "hi": "नवमेश के शत्रु या शत्रुराशि स्वामी का भाग्य संबंध शत्रु से लाभ देता है, परन्तु ६/८/१२ स्वामियों से युक्त होने पर वह फल नष्ट हो जाता है।",
+          "domains": [
+            "fortune",
+            "conflict"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-092-H9L-H8-ENEMY-DEB-UNLUCKY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:96",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord in 8th/dusthana aspected by enemy/debilitated in cruel navamsha denies fortune",
+      "title_hi": "अष्टमस्थ, शत्रु/नीचदृष्ट और क्रूर नवांशस्थ भाग्येश से भाग्यहीनता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.9.house",
+            "value": 8
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.aspected_by_enemy_or_debilitated",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.in_malefic_d9",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-092-H9L-H8-ENEMY-DEB-UNLUCKY-O01",
+          "polarity": "CAUTION",
+          "en": "When the 9th lord occupies the 8th house (vinashastha), is aspected by enemies or debilitated planets, and sits in a cruel navamsha, the native suffers lack of fortune.",
+          "hi": "भाग्येश अष्टम में हो, शत्रु/नीच ग्रह से दृष्ट हो और क्रूर नवांश या नीच राशि आदि में हो तो व्यक्ति भाग्यहीन होता है।",
+          "domains": [
+            "fortune",
+            "obstacles"
+          ],
+          "events": [
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-093-H9-MALEFICS-WEAK-H9L-H1L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:97",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Multiple malefics in 9th with weak 9th or lagna lord cause misfortune",
+      "title_hi": "नवम में अनेक पाप ग्रह और बलहीन भाग्येश या लग्नेश होने पर भाग्यहीनता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "house.9.malefic_count",
+            "value": 2
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.is_weak",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.is_weak",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-093-H9-MALEFICS-WEAK-H9L-H1L-O01",
+          "polarity": "CAUTION",
+          "en": "Association of multiple malefics with the 9th house while the 9th lord or lagna lord is weak causes lack of fortune.",
+          "hi": "नवम भाव में अनेक पाप ग्रह हों और नवमेश या लग्नेश बलहीन हो तो व्यक्ति भाग्यहीन होता है।",
+          "domains": [
+            "fortune",
+            "obstacles"
+          ],
+          "events": [
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-094-H9-JU-VE-H1L-H2L-H5",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:98",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th house/lord influenced by Jupiter/Venus with 1st and 2nd lords in 5th brings renewed fortune",
+      "title_hi": "गुरु-शुक्र से युक्त/दृष्ट भाग्य और पंचमस्थ लग्नेश-धनेश से पुनः भाग्यप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.9.influenced_by_JU_or_VE",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.1.house",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.2.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-094-H9-JU-VE-H1L-H2L-H5-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th house or its lord is joined/aspected by Jupiter or Venus and the 1st and 2nd lords occupy the 5th, lost fortune is regained.",
+          "hi": "गुरु-शुक्र से दृष्ट/युक्त भाग्य या भाग्येश हो और लग्नेश-धनेश पंचम में हों तो पुनः भाग्य की प्राप्ति होती है।",
+          "domains": [
+            "fortune",
+            "wealth",
+            "resilience"
+          ],
+          "events": [
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-095-H9L-CRUEL-D9-DESTRUCTION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:99",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord in cruel sign/navamsha (even with benefic/lord aspect) classically warns of loss of fortune",
+      "title_hi": "क्रूर राशि/नवांशस्थ भाग्येश पर शुभ/लग्नेश दृष्टि होने का शास्त्रीय भाग्यनाश कथन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_malefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_JU_or_VE",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_house_lord_1",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-095-H9L-CRUEL-D9-DESTRUCTION-O01",
+          "polarity": "CAUTION",
+          "en": "The verse literally states that a 9th lord in a cruel sign/navamsha aspected by Venus/Jupiter and lagna/9th lords causes destruction of fortune.",
+          "hi": "क्रूर राशि/नवांश में स्थित भाग्येश शुक्र, गुरु व लग्नेश-भाग्येश से दृष्ट होने पर भाग्यनाश करता है।",
+          "domains": [
+            "fortune",
+            "obstacles"
+          ],
+          "events": [
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical text wording is unusual (benefic aspects usually mitigate, but the verse literally states bhagyanasha); needs expert review."
+      ]
+    },
+    {
+      "rule_id": "SC-07-096-H1L-H9L-PARIVARTANA-H11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:100",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "1st/9th lord exchange or 11th house joined with 9th lord restores fortune",
+      "title_hi": "लग्नेश-भाग्येश परिवर्तन या लाभ में भाग्येश योग से पुनः भाग्योदय",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "house_lord.1.house",
+                "value": 9
+              },
+              {
+                "op": "HOUSE",
+                "fact": "house_lord.9.house",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.9.house",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-096-H1L-H9L-PARIVARTANA-H11-O01",
+          "polarity": "SUPPORT",
+          "en": "Mutual exchange between lagna lord and 9th lord, or the 9th lord placed in the 11th house (gains), confers regained fortune and wealth.",
+          "hi": "लग्नेश भाग्य में और भाग्येश लग्न में हो अथवा लाभ भाव में भाग्येश युक्त हो तो पुनः भाग्य व धन की प्राप्ति होती है।",
+          "domains": [
+            "fortune",
+            "wealth",
+            "gains"
+          ],
+          "events": [
+            "fortune_rise",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-097-H10L-H9-STRONG-H9L-JU-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:101",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in 9th with strong 9th lord influenced by Jupiter/Venus fosters japa and meditation",
+      "title_hi": "दशमेश नवम में, बलवान भाग्येश व गुरु-शुक्र योग से जप-ध्यान-समाधि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.10.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.influenced_by_JU_or_VE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-097-H10L-H9-STRONG-H9L-JU-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "10th lord in the 9th with a strong 9th lord conjoined/aspected by Jupiter and Venus confers inclination toward mantra (japa), meditation, and samadhi.",
+          "hi": "कर्मेश भाग्य भाव में और बलवान भाग्येश गुरु-शुक्र से युक्त या दृष्ट हो तो जातक जप, ध्यान और समाधि वाला होता है।",
+          "domains": [
+            "spirituality",
+            "dharma",
+            "career"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-098-H10L-DISPOSITOR-H9-SPIRITUAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:102",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong sign/navamsha dispositor of 10th lord linked with 9th fosters japa and meditation",
+      "title_hi": "कर्मेश के राशि/नवांश स्वामी के बलवान व नवम संबंध से जप-ध्यान-समाधि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.10.dispositor_is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.10.dispositor_connected_to_H9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-098-H10L-DISPOSITOR-H9-SPIRITUAL-O01",
+          "polarity": "SUPPORT",
+          "en": "When the dispositor of the sign or navamsha occupied by the 10th lord is strong and connected with the 9th house, the native practices japa, meditation, and samadhi.",
+          "hi": "कर्मेश जिस राशि/नवांश में हो उसका स्वामी बलवान होकर नवम भाव से संबद्ध हो तो जातक जप-ध्यान-समाधि युक्त होता है।",
+          "domains": [
+            "spirituality",
+            "dharma"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-099-H9L-H10L-DEVALOKA-PARAVATA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:103",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th or 10th lord in Devalokamsha or Paravatamsha aspected by benefic gives Brahman devotion",
+      "title_hi": "देवलोक या पारावतांश में नवमेश-कर्मेश शुभदृष्ट होने पर ब्रह्मनिष्ठा",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.in_devalokamsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.10.in_devalokamsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.9.in_paravatamsha_or_higher",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-099-H9L-H10L-DEVALOKA-PARAVATA-O01",
+          "polarity": "SUPPORT",
+          "en": "9th or 10th lord in Devalokamsha, or Paravatamsha aspected by benefics, bestows deep spiritual devotion and realization of Brahman.",
+          "hi": "कर्मेश या भाग्येश देवलोकांश में या पारावतांश में शुभ ग्रह से दृष्ट हो तो उत्तम ब्रह्मनिष्ठा प्राप्त होती है।",
+          "domains": [
+            "spirituality",
+            "dharma"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-100-CHARITY-LORD-EXALTED-BENEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:104",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted charity-house lord aspected by benefics with benefic in house makes a generous donor",
+      "title_hi": "उच्च व शुभदृष्ट दानस्थानेश तथा शुभयुक्त दानस्थान होने पर जातक दानी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "house_lord.9.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.9.has_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-100-CHARITY-LORD-EXALTED-BENEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "When the lord of the charity house (Danasthana) is exalted and aspected by benefics with a benefic in the house, the native is charitable and generous.",
+          "hi": "दानस्थान का स्वामी उच्च राशि में शुभदृष्ट हो और उस भाव में शुभ ग्रह हो तो व्यक्ति दानी होता है।",
+          "domains": [
+            "dharma",
+            "spirituality",
+            "wealth"
+          ],
+          "events": [
+            "charitable_expenditure",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'Danasthana' in this chapter refers to the 9th house (some commentators also consider 12th)."
+      ]
+    },
+    {
+      "rule_id": "SC-07-101-CHARITY-PARAVATA-JU-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:105",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Charity-house lord in Paravatamsha aspected by Jupiter and lagna lord by Venus makes a great donor",
+      "title_hi": "पारावतांशस्थ गुरुदृष्ट दानस्थानेश व शुक्रदृष्ट लग्नेश से महादानी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_paravatamsha_or_higher",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_JU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.aspected_by_VE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-101-CHARITY-PARAVATA-JU-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "With the charity-house lord in Paravatamsha or higher aspected by Jupiter and the lagna lord aspected by Venus, the native performs great charities (mahadana).",
+          "hi": "दानेश पारावतादि अंश में गुरुदृष्ट हो और लग्नेश शुक्रदृष्ट हो तो जातक महादान करने वाला होता है।",
+          "domains": [
+            "dharma",
+            "status",
+            "wealth"
+          ],
+          "events": [
+            "charitable_expenditure",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-102-CHARITY-LORD-KT-ASPECT-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:106",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Charity-house lord in kendra/trikona aspecting lagna or lagna lord makes a great donor",
+      "title_hi": "केन्द्र-त्रिकोणस्थ दानस्थानेश लग्न या लग्नेश को देखे तो महादानी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.9.house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspects_lagna_or_H1L",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-102-CHARITY-LORD-KT-ASPECT-H1-O01",
+          "polarity": "SUPPORT",
+          "en": "When the lord of the charity house occupies a kendra or trikona and aspects the lagna or lagna lord, the native is a great donor.",
+          "hi": "दानेश केन्द्र-त्रिकोण में स्थित होकर लग्न या लग्नेश को देखे तो जातक महादान करने वाला होता है।",
+          "domains": [
+            "dharma",
+            "status",
+            "wealth"
+          ],
+          "events": [
+            "charitable_expenditure",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-103-CHARITY-SIMHASANA-H1L-H10L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:107",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Charity-house lord in Simhasanamsha aspected by 1st and 10th lords makes a great donor",
+      "title_hi": "सिंहासनांश में दाननाथ लग्नेश व कर्मेश से दृष्ट हो तो महादानी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_simhasanamsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_house_lord_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_house_lord_10",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-103-CHARITY-SIMHASANA-H1L-H10L-O01",
+          "polarity": "SUPPORT",
+          "en": "When the charity-house lord attains Simhasanamsha and is aspected by both the lagna lord and 10th lord, the native performs great charities.",
+          "hi": "दाननाथ सिंहासनांश में हो और लग्नेश तथा कर्मेश से दृष्ट हो तो महादान करने वाला होता है।",
+          "domains": [
+            "dharma",
+            "status",
+            "wealth"
+          ],
+          "events": [
+            "charitable_expenditure",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-104-DANA-REQUIRES-BHAGYA-RAJA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:108",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Great charity yogas manifest fully only when Bhagya or Raja yoga is present",
+      "title_hi": "भाग्ययोग या राजयोग होने पर ही महादान योग पूर्ण फलित होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "yogas.bhagya_yoga",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "yogas.raja_yoga",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-104-DANA-REQUIRES-BHAGYA-RAJA-O01",
+          "polarity": "NEUTRAL",
+          "en": "Classical proviso: the aforementioned great-charity yogas manifest their full measure only when accompanied by a Bhagya yoga or Raja yoga.",
+          "hi": "शास्त्रीय नियम: भाग्ययोग या राजयोग प्राप्त होने पर ही दानयोग का पूर्ण फल होता है, अन्यथा नहीं।",
+          "domains": [
+            "dharma",
+            "yoga",
+            "status"
+          ],
+          "events": [
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-105-BHAGYA-WITHOUT-RAJA-ASSIST-DANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:109",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Bhagya yoga without Raja yoga makes the native an assistant/facilitator in charitable acts",
+      "title_hi": "केवल भाग्ययोग होने पर जातक दान कार्य में सहायक होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yogas.bhagya_yoga",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "yogas.raja_yoga",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-105-BHAGYA-WITHOUT-RAJA-ASSIST-DANA-O01",
+          "polarity": "SUPPORT",
+          "en": "When Bhagya yoga is present without a full Raja yoga, the native serves as a helper or facilitator of charitable works.",
+          "hi": "अन्य योगों में (राजयोग के बिना) भाग्ययोग होने पर जातक दान कार्यों में सहायक बनता है।",
+          "domains": [
+            "dharma",
+            "spirituality"
+          ],
+          "events": [
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source colophon printed '॥४५॥' instead of '॥४८॥'."
+      ]
+    },
+    {
+      "rule_id": "SC-07-106-CHARITY-H4-H10L-KENDRA-H12L-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:111",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Charity lord in 4th, 10th lord in kendra, 12th lord aspected by Jupiter makes a great donor",
+      "title_hi": "चतुर्थ में दानभावेश, केन्द्रस्थ कर्मेश व गुरुदृष्ट व्ययेश से महादानी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.9.house",
+            "value": 4
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.10.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.12.aspected_by_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-106-CHARITY-H4-H10L-KENDRA-H12L-JU-O01",
+          "polarity": "SUPPORT",
+          "en": "Charity-house lord in the 4th, 10th lord in a kendra, and 12th lord aspected by Jupiter produce a great donor.",
+          "hi": "चतुर्थ में दानभावेश, केन्द्र में कर्मेश और गुरु से दृष्ट व्ययेश हो तो जातक महादान करने वाला होता है।",
+          "domains": [
+            "dharma",
+            "wealth",
+            "spirituality"
+          ],
+          "events": [
+            "charitable_expenditure",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-107-ME-EXALTED-H9L-H11L-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:112",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Mercury aspected by 9th lord and 11th lord in kendra makes a great donor",
+      "title_hi": "उच्च बुध भाग्येश से दृष्ट हो और लाभेश केन्द्र में हो तो महादानी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.aspected_by_house_lord_9",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord.11.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-107-ME-EXALTED-H9L-H11L-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Exalted Mercury aspected by the 9th lord alongside the 11th lord placed in a kendra produces a great donor.",
+          "hi": "भाग्येश से दृष्ट उच्च बुध तथा केन्द्र भाव में लाभेश होने पर जातक महादानी होता है।",
+          "domains": [
+            "dharma",
+            "wealth",
+            "gains"
+          ],
+          "events": [
+            "charitable_expenditure",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-108-H1L-H11-STRONG-H10L-GIFT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:113",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 11th and strong 10th lord aspected by lagna lord indicate receiving charity/gifts",
+      "title_hi": "लाभस्थ लग्नेश व लग्नेश से दृष्ट बलवान कर्मेश से दान की प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.1.house",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.10.is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.10.aspected_by_house_lord_1",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-108-H1L-H11-STRONG-H10L-GIFT-O01",
+          "polarity": "SUPPORT",
+          "en": "When the lagna lord is in the 11th and the strong 10th lord is aspected by the lagna lord, the native receives gifts, patronage, or charity.",
+          "hi": "लग्नेश लाभ भाव में हो और बलवान कर्मेश लग्नेश से दृष्ट हो तो जातक को दान/भेंट की प्राप्ति होती है।",
+          "domains": [
+            "gains",
+            "finance",
+            "dharma"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-109-H5L-H9-H10L-H9L-H1L-GIFT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:114",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in 9th joined with 10th & 9th lords and aspected by lagna lord brings gifts/patronage",
+      "title_hi": "नवम में पंचमेश, कर्मेश व भाग्येश लग्नेश से दृष्ट हों तो निःसंदेह दानप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_lord.5.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.conjunct_H9L_and_H10L",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_house_lord_1",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-109-H5L-H9-H10L-H9L-H1L-GIFT-O01",
+          "polarity": "SUPPORT",
+          "en": "5th lord in the 9th conjoined with the 10th and 9th lords and aspected by the lagna lord certainly brings gifts or charitable receipts.",
+          "hi": "पंचमेश नवम में कर्मेश व भाग्येश से युक्त होकर लग्नेश से दृष्ट हो तो निःसंदेह दानप्राप्ति होती है।",
+          "domains": [
+            "gains",
+            "finance",
+            "dharma"
+          ],
+          "events": [
+            "financial_gain",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-110-H9L-KT-EXALTED-D9-H10L-GIFT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:115",
+      "verse_start": "54",
+      "verse_end": "54",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord aspected by 10th lord in kendra/trikona or exalted navamsha brings gifts/patronage",
+      "title_hi": "केन्द्र-त्रिकोण या परमोच्चांश में कर्मेश से दृष्ट भाग्येश से दानप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_house_lord_10",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord.9.house",
+                "value": "KENDRA_OR_TRIKONA"
+              },
+              {
+                "op": "DIGNITY",
+                "fact": "house_lord.9.d9_dignity",
+                "value": "EXALTED"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-110-H9L-KT-EXALTED-D9-H10L-GIFT-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th lord is aspected by the 10th lord and sits in a kendra, trikona, or exalted navamsha, receipt of gifts/patronage is assured.",
+          "hi": "भाग्येश कर्मेश से दृष्ट होकर केन्द्र-त्रिकोण या परमोच्चांश में हो तो निःसंदेह दान की प्राप्ति होती है।",
+          "domains": [
+            "gains",
+            "finance",
+            "dharma"
+          ],
+          "events": [
+            "financial_gain",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-111-H9L-D9L-JU-VE-GURU-BHAKTI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:116",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord of 9th lord aspected by Jupiter or Venus fosters devotion to guru",
+      "title_hi": "नवमेश के नवांशपति पर गुरु या शुक्र की दृष्टि से गुरुभक्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_lord.9.d9_lord_aspected_by_JU_or_VE",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-111-H9L-D9L-JU-VE-GURU-BHAKTI-O01",
+          "polarity": "SUPPORT",
+          "en": "When the navamsha lord of the 9th lord (guru-sthana) is aspected by Jupiter or Venus, the native possesses deep devotion to teachers/gurus.",
+          "hi": "गुरुस्थान (नवम) के स्वामी से युक्त नवांशपति पर गुरु या शुक्र की दृष्टि हो तो जातक गुरुभक्त होता है।",
+          "domains": [
+            "spirituality",
+            "dharma",
+            "character"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-07-112-H9-BENEFIC-JU-GURU-BHAKTI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:117",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th house with benefic connected to Jupiter and its lord in gentle/benefic state gives guru devotion",
+      "title_hi": "गुरु संबंध व शुभयुक्त नवम भाव तथा सौम्य स्थित नवमेश से गुरुभक्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.9.has_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.9.connected_to_JU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_benefic_state",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-07-112-H9-BENEFIC-JU-GURU-BHAKTI-O01",
+          "polarity": "SUPPORT",
+          "en": "When the 9th house holds a benefic connected with Jupiter and its lord is gently/benefically placed, the native has sincere devotion to the guru.",
+          "hi": "गुरुस्थान (नवम) शुभ व गुरु संबंध से युक्त हो तथा उसका स्वामी शुभ/मृदु भाव में स्थित हो तो जातक गुरुभक्त होता है।",
+          "domains": [
+            "spirituality",
+            "dharma",
+            "character"
+          ],
+          "events": [
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

@@ -1,0 +1,3851 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH17-19-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 17-19",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-17-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:441",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting navamsha/trine of 8th or 12th lord from a house afflicts that house",
+      "title_hi": "किसी भाव से अष्टमेश या व्ययेश के नवांश/त्रिकोण में शनि गोचर उस भाव की हानि का संकेत देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "transit.navamsha_or_trine_of",
+                "value": "bhava.8th_lord_navamsha"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.navamsha_or_trine_of",
+                "value": "bhava.12th_lord_navamsha"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-01-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicator of decline, loss, or heightened vulnerability for the matters of the evaluated house.",
+          "hi": "विचाराधीन भाव के कारकत्वों में क्षय, हानि या संवेदनशीलता बढ़ने का शास्त्रीय संकेत।",
+          "domains": [
+            "bhava_strength",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text uses 'तद्भावनाशनम्'; framed cautiously as bhava decline/vulnerability. Requires natal bhava context."
+      ]
+    },
+    {
+      "rule_id": "PH-17-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:442",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting navamsha/trine of 8th lord, Gulika, natal Saturn, or Khara drekkana lord",
+      "title_hi": "अष्टमेश, गुलिक, शनि या खर द्रेक्काण स्वामी के नवांश/त्रिकोण में शनि गोचर से आयु-संकट का योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "IN",
+            "fact": "transit.navamsha_or_trine_of",
+            "value": [
+              "natal.8th_lord",
+              "natal.gulika",
+              "natal.saturn",
+              "natal.khara_drekkana_lord"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-02-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical mortality-sensitivity transit indicator (Niryana-prakarana) requiring full longevity context.",
+          "hi": "निर्याणप्रकरण के अनुसार आयु-संवेदनशील गोचर संकेत; पूर्ण आयुर्दाय विचार के साथ ही व्याख्या करें।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text states 'मृतः' deterministically; engine must treat as sensitivity window only alongside dasha/ayurdaya."
+      ]
+    },
+    {
+      "rule_id": "PH-17-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:443",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting sign/navamsha/trine of rising drekkana lord, 8th lord, or 22nd drekkana lord",
+      "title_hi": "लग्न-द्रेक्काणेश, अष्टमेश या अष्टम-द्रेक्काणेश के राशि/नवांश/त्रिकोण में गुरु गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "IN",
+            "fact": "transit.sign_navamsha_or_trine_of",
+            "value": [
+              "natal.rising_drekkana_lord",
+              "natal.8th_lord",
+              "natal.22nd_drekkana_lord"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-03-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Jupiter-triggered mortality-sensitivity transit window; evaluate jointly with dasha and longevity.",
+          "hi": "गुरु गोचर से सक्रिय आयु-संवेदनशील काल; दशा और आयुर्दाय के साथ संयुक्त रूप से विचार करें।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical phrase 'मृतिः' is non-deterministic in modern clinical/predictive framing."
+      ]
+    },
+    {
+      "rule_id": "PH-17-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:444",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Transit in own dvadashamsha or navamsha/trine of 8th lord or Lagna lord",
+      "title_hi": "स्व-द्वादशांश या अष्टमेश/लग्नेश के नवांश अथवा त्रिकोण में गोचर से आयु-संवेदनशीलता",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "transit.in_dvadashamsha_of",
+            "value": "natal.own_longitude"
+          },
+          {
+            "op": "IN",
+            "fact": "transit.navamsha_or_trine_of",
+            "value": [
+              "natal.8th_lord",
+              "natal.lagna_lord"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-04-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical sensitive transit degree/navamsha window associated with critical life transitions or mortality.",
+          "hi": "गंभीर जीवन परिवर्तन या आयु-संवेदनशीलता से संबंधित शास्त्रीय गोचर बिंदु।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse does not explicitly name the transiting planet (continuing Jupiter/Saturn context from vv. 2-3)."
+      ]
+    },
+    {
+      "rule_id": "PH-17-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:445",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon transiting sign/navamsha/trine of 8th lord or Sun; apply Niryana rules from both Lagna and Moon",
+      "title_hi": "अष्टमेश या सूर्य के नवांश/त्रिकोण में चन्द्र गोचर; ये सभी नियम लग्न और चन्द्र दोनों से विचारें",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "MOON"
+          },
+          {
+            "op": "IN",
+            "fact": "transit.navamsha_or_trine_of",
+            "value": [
+              "natal.8th_lord",
+              "natal.sun"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "reference.frame",
+            "value": [
+              "LAGNA",
+              "MOON"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-05-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Moon-triggered short transit sensitivity; chapter directs evaluating all Niryana rules from both Lagna and Moon.",
+          "hi": "चन्द्र गोचर द्वारा सक्रिय अल्पकालिक संवेदनशीलता; अध्याय के सभी निर्याण योग लग्न व चन्द्र दोनों से देखने का निर्देश है।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR repeats 'भानोर्वा भानोर्वाभांशकोणं'; proofread against critical edition recommended."
+      ]
+    },
+    {
+      "rule_id": "PH-17-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:446",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting sign/navamsha/trine of (Yamakantaka − Lagna lord) or (Moon − Saturn)",
+      "title_hi": "(यमकण्टक − लग्नेश) या (चन्द्र − शनि) के राशि/नवांश/त्रिकोण में गुरु गोचर से स्व-आयु संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "IN",
+            "fact": "transit.sign_navamsha_or_trine_of",
+            "value": [
+              "sphuta.yamakantaka_minus_lagna_lord",
+              "sphuta.moon_minus_saturn"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-06-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical transit indicator of mortality/critical health sensitivity for the native.",
+          "hi": "जातक की स्वयं की आयु या गंभीर स्वास्थ्य संवेदनशीलता का शास्त्रीय गोचर संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Requires exact Yamakantaka upagraha calculation convention."
+      ]
+    },
+    {
+      "rule_id": "PH-17-06-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:446",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting sign/navamsha/trine of (Mars − Rahu) indicates peril to siblings",
+      "title_hi": "(मंगल − राहु) के राशि/नवांश/त्रिकोण में गुरु गोचर से सहोदर-कष्ट का संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.sign_navamsha_or_trine_of",
+            "value": "sphuta.mars_minus_rahu"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-06-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicator of hardship, crisis, or loss affecting siblings.",
+          "hi": "सहोदरों (भाई-बहनों) के लिए कष्ट, संकट या हानि का शास्त्रीय संकेत।",
+          "domains": [
+            "siblings",
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse says 'सहजप्रणाशः'; treated cautiously as sibling hardship/loss indicator."
+      ]
+    },
+    {
+      "rule_id": "PH-17-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:447",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Father's sensitivity: Jupiter on (Sun − Yamakantaka) or Saturn on (Gulika − Yamakantaka)",
+      "title_hi": "पितृ-संवेदनशीलता: (सूर्य − यमकण्टक) पर गुरु या (गुलिक − यमकण्टक) पर शनि गोचर",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "transit.planet",
+                "value": "JUPITER"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.sign_navamsha_or_trine_of",
+                "value": "sphuta.sun_minus_yamakantaka"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "transit.planet",
+                "value": "SATURN"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.sign_navamsha_or_trine_of",
+                "value": "sphuta.gulika_minus_yamakantaka"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-07-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicator of crisis or mortality sensitivity for the native's father.",
+          "hi": "पिता के लिए संकट या आयु-संवेदनशीलता का शास्त्रीय गोचर संकेत।",
+          "domains": [
+            "father",
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Depends on exact Yamakantaka and Gulika longitude definitions."
+      ]
+    },
+    {
+      "rule_id": "PH-17-07-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:447",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mother's sensitivity: Jupiter on (Moon − Sun) or Saturn on (Saturn − Moon)",
+      "title_hi": "मातृ-संवेदनशीलता: (चन्द्र − सूर्य) पर गुरु या (शनि − चन्द्र) पर शनि गोचर",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "transit.planet",
+                "value": "JUPITER"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.sign_navamsha_or_trine_of",
+                "value": "sphuta.moon_minus_sun"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "transit.planet",
+                "value": "SATURN"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.sign_navamsha_or_trine_of",
+                "value": "sphuta.saturn_minus_moon"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-07-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicator of crisis or mortality sensitivity for the native's mother.",
+          "hi": "माता के लिए संकट या आयु-संवेदनशीलता का शास्त्रीय गोचर संकेत।",
+          "domains": [
+            "mother",
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-17-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:448",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting sign/trine of (Pratyari nakshatra lord − Yamakantaka) afflicts progeny",
+      "title_hi": "(प्रत्यरि नक्षत्र स्वामी − यमकण्टक) के राशि/त्रिकोण में गुरु गोचर से संतान-कष्ट का संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.sign_or_trine_of",
+            "value": "sphuta.pratyari_lord_minus_yamakantaka"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-08-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicator of hardship, danger, or loss affecting children.",
+          "hi": "संतान के लिए कष्ट, संकट या हानि का शास्त्रीय संकेत।",
+          "domains": [
+            "progeny",
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify whether 'प्रत्यरिनक्षत्रनाथात्' denotes the planet ruling the 5th star (Pratyari tara) from birth nakshatra."
+      ]
+    },
+    {
+      "rule_id": "PH-17-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:449",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting the sign (or trine) occupied by the lord of (Lagna + Sun + Mandi)",
+      "title_hi": "(लग्न + सूर्य + मान्दि) योग-राशि के स्वामी की स्थिति-राशि या त्रिकोण में गुरु गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.sign_or_trine_of",
+            "value": "sphuta.dispositor_of_lagna_sun_mandi"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-09-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Niryana transit indicator of mortality/critical sensitivity.",
+          "hi": "शास्त्रीय निर्याण गोचर योग जो गंभीर आयु-संवेदनशीलता दर्शाता है।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Requires exact Mandi longitude convention."
+      ]
+    },
+    {
+      "rule_id": "PH-17-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:450",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting (Mandi − Saturn) sign/navamsha/trine or drekkana of Dhuma-group sum",
+      "title_hi": "(मान्दि − शनि) के राशि/नवांश/त्रिकोण या धूमादि पंच-उपग्रह योग द्रेक्काण में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "transit.sign_navamsha_or_trine_of",
+                "value": "sphuta.mandi_minus_saturn"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.in_drekkana_of",
+                "value": "sphuta.dhuma_five_upagraha_sum"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-10-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Saturn transit indicator of mortality sensitivity.",
+          "hi": "शनि गोचर से संबंधित शास्त्रीय आयु-संवेदनशीलता संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR shows 'भानुसुटं' (भानुसुतं) and 'अर्कमुते' (अर्कसुते) and 'प~चग्रह'. Upagraha sum requires canonical Dhuma-Vyatipata-Parivesha-Indrachapa-Upaketu formula."
+      ]
+    },
+    {
+      "rule_id": "PH-17-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:451",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Niryana month/day/Lagna trigger points using sums of Lagna, Moon, Mandi/Gulika, and Saturn",
+      "title_hi": "लग्न, चन्द्र, मान्दि/गुलिक व शनि के स्फुट योगों से निर्याण मास, चन्द्र व लग्न बिंदु का निर्धारण",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "transit.sun_sign_navamsha_of",
+            "value": "sphuta.lagna_plus_mandi"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.moon_sign_of",
+            "value": "sphuta.gulika_plus_moon"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.lagna_sign_of",
+            "value": "sphuta.lagna_plus_saturn_plus_moon"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-11-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical timing markers narrowing month (Sun), day (Moon), and hour (Lagna) of critical life-end transitions.",
+          "hi": "अंतिम संवेदनशील काल के मास (सूर्य), दिन (चन्द्र) और लग्न को सूक्ष्म करने वाले शास्त्रीय योग बिंदु।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Used as secondary timing refinement only after primary ayurdaya/dasha establishes a window."
+      ]
+    },
+    {
+      "rule_id": "PH-17-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:452",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Simultaneous transit of Jupiter, Saturn, Sun, and Lagna across Mandi/Lagna-Moon-Mandi sensitive points",
+      "title_hi": "मान्दि नवांश में गुरु, द्वादशांश में शनि, द्रेक्काण-त्रिकोण में सूर्य व (लग्न+चन्द्र+मान्दि) भावेश राशि का उदय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.jupiter_in_navamsha_of",
+            "value": "natal.mandi"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.saturn_in_dvadashamsha_of",
+            "value": "natal.mandi"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.sun_in_trine_of",
+            "value": "natal.mandi_drekkana"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.lagna_sign_of",
+            "value": "sphuta.lord_of_lagna_moon_mandi"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-12-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Multi-factor classical convergence transit marker for critical longevity vulnerability.",
+          "hi": "अनेक गोचर कारकों के एकसाथ मिलने से उत्पन्न शास्त्रीय आयु-संवेदनशील काल।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'अमरड्ये' for 'अमरेड्ये' (Jupiter). Requires exact Mandi calculation."
+      ]
+    },
+    {
+      "rule_id": "PH-17-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:453",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting sign/navamsha of (9 × Gulika + 9 × Saturn)",
+      "title_hi": "गुलिक व शनि के स्फुट को 9 से गुणा कर जोड़ने पर प्राप्त राशि/नवांश में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.in_sign_or_navamsha_of",
+            "value": "sphuta.nine_gulika_plus_nine_saturn"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-13-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Saturn transit indicator of mortality sensitivity from Gulika-Saturn harmonic point.",
+          "hi": "गुलिक और शनि के नवम-गुणित योग बिंदु पर शनि गोचर से आयु-संवेदनशीलता का संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify modulo-360 wraparound when summing 9×Gulika and 9×Saturn."
+      ]
+    },
+    {
+      "rule_id": "PH-17-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:454",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting sign/navamsha of (Lagna lord − Yamakantaka)",
+      "title_hi": "(लग्नेश − यमकण्टक) के राशि/नवांश में गुरु गोचर से आयु-संकट का योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.in_sign_or_navamsha_of",
+            "value": "sphuta.lagna_lord_minus_yamakantaka"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-14-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Jupiter transit marker for critical health/longevity vulnerability.",
+          "hi": "गंभीर स्वास्थ्य या आयु-संवेदनशीलता के लिए शास्त्रीय गुरु गोचर योग।",
+          "domains": [
+            "longevity",
+            "health",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text states 'मृत्युर्न संशयः' classically; presented cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-17-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:455",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting sign/trine of sum of 6th, 8th, and 12th lords' longitudes",
+      "title_hi": "षष्ठ, अष्टम व व्ययेश के स्फुट योग-राशि या उसके त्रिकोण में शनि गोचर से मृत्युभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.sign_or_trine_of",
+            "value": "sphuta.sum_6th_8th_12th_lords"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-15-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical transit indicator of fear of death, severe danger, or health crisis.",
+          "hi": "मृत्युभय, गंभीर संकट या स्वास्थ्य बाधा का शास्त्रीय शनि गोचर संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-17-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:456",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter on rising drekkana lord's sign/trine or Saturn on 8th-drekkana lord's sign/trine",
+      "title_hi": "लग्न-द्रेक्काणेश के राशि/त्रिकोण में गुरु या अष्टम-द्रेक्काणेश के राशि/त्रिकोण में शनि गोचर",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "transit.planet",
+                "value": "JUPITER"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.sign_or_trine_of",
+                "value": "natal.rising_drekkana_lord"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "transit.planet",
+                "value": "SATURN"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.sign_or_trine_of",
+                "value": "natal.22nd_drekkana_lord"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-16-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical transit window signaling elevated longevity/mortality sensitivity.",
+          "hi": "बढ़ी हुई आयु-संवेदनशीलता का शास्त्रीय गोचर काल।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-17-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:457",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting trine of the weaker navamsha among Lagna/8th lords, Khara drekkana lords, Moon, and Mandi",
+      "title_hi": "लग्न/जन्म अष्टमेश, खर द्रेक्काणेश, चन्द्र व मान्दि के दुर्बल नवांश-त्रिकोण में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.trine_of",
+            "value": "natal.weakest_navamsha_of_longevity_lords"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-17-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Saturn transit indicator referencing the weakest longevity-related navamsha point.",
+          "hi": "आयु-संबंधी सबसे दुर्बल नवांश के त्रिकोण में शनि गोचर का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Requires canonical strength tie-break among the candidate planets/points."
+      ]
+    },
+    {
+      "rule_id": "PH-17-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:458",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Critical transit connecting Lagna lord's navamsha sign with the 8th lord's house",
+      "title_hi": "लग्नेश स्थित नवांश राशि के समान अष्टमेश के गृह में शनि/घटेश गोचर से मरणयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.in_sign_of",
+            "value": "natal.8th_lord_house"
+          },
+          {
+            "op": "EQ",
+            "fact": "natal.8th_lord_house",
+            "value": "natal.lagna_lord_navamsha_sign"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-18-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Marana-yoga (mortality sensitivity) cited by earlier authorities.",
+          "hi": "पूर्व आचार्यों द्वारा कथित मरणयोग (आयु-संवेदनशीलता संकेत)।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Sanskrit reads 'घटेशे' (lord of Aquarius, usually Saturn, or possibly OCR variant). Needs proofread."
+      ]
+    },
+    {
+      "rule_id": "PH-17-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:459",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon transiting Lagna/8th/12th or sign/trine of Khara drekkana lord reckoned from Moon's drekkana",
+      "title_hi": "चन्द्र के 1/8/12 भाव या चन्द्र-द्रेक्काण से खर द्रेक्काणेश के राशि/त्रिकोण में गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "MOON"
+          },
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "transit.house_from_lagna",
+                "value": [
+                  1,
+                  8,
+                  12
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.sign_or_trine_of",
+                "value": "natal.khara_drekkana_lord_from_moon"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-19-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Moon-transit marker of short-term physical/mortality sensitivity.",
+          "hi": "चन्द्र गोचर से संबंधित अल्पकालिक शारीरिक या आयु-संवेदनशीलता संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-17-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:460",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun in 8th lord's sign while Moon is in Sun's sign or 8th lord's nakshatra",
+      "title_hi": "सूर्य अष्टमेश की राशि में हो और चन्द्र सूर्य की राशि या अष्टमेश के नक्षत्र में हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.sun_in_sign_of",
+            "value": "natal.8th_lord"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "transit.moon_in_sign_of",
+                "value": "natal.sun"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.moon_in_nakshatra_of",
+                "value": "natal.8th_lord"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-20-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Sun-Moon transit convergence marker for critical longevity sensitivity.",
+          "hi": "सूर्य और चन्द्र के संयुक्त गोचर से उत्पन्न आयु-संवेदनशीलता संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-17-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:461",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting trine (night birth) or 7th (day birth) from Gulika's sign",
+      "title_hi": "रात्रि जन्म में गुलिक-राशि के त्रिकोण में, दिन जन्म में उसके सप्तम में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "natal.birth_time_period",
+                    "value": "NIGHT"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "transit.trine_of",
+                    "value": "natal.gulika_sign"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "natal.birth_time_period",
+                    "value": "DAY"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "transit.house_from_target_sign",
+                    "value": {
+                      "target": "natal.gulika_sign",
+                      "house": 7
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-21-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical day/night differentiated Saturn transit sensitivity relative to natal Gulika.",
+          "hi": "दिन/रात्रि जन्म के भेद से गुलिक राशि के सापेक्ष शनि गोचर का आयु-संवेदनशील संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR writes 'गुर्लिकोपेतः' for 'गुलिकोपेतः'."
+      ]
+    },
+    {
+      "rule_id": "PH-17-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:462",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter transiting sign or trine of (Jupiter + Rahu) longitude sum",
+      "title_hi": "(गुरु + राहु) स्फुट योग-राशि या उसके त्रिकोण में गुरु गोचर से आयु-संवेदनशीलता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.sign_or_trine_of",
+            "value": "sphuta.jupiter_plus_rahu"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-22-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Jupiter transit indicator of critical vulnerability.",
+          "hi": "गुरु और राहु के योग बिंदु पर गुरु गोचर से गंभीर संवेदनशीलता का संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-17-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:463",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting sign or navamsha sign occupied by the 8th/22nd drekkana lord",
+      "title_hi": "अष्टम द्रेक्काण स्वामी की स्थित राशि या नवांश राशि में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.in_sign_or_navamsha_of",
+            "value": "natal.22nd_drekkana_lord"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-23-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Saturn transit indicator keyed to the 22nd drekkana lord.",
+          "hi": "बाईसवें द्रेक्काण स्वामी से संबंधित शास्त्रीय शनि गोचर आयु-संवेदनशीलता।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR writes 'तदीहनवभागर्क्षं' (likely 'तदीयनवभागर्क्षं')."
+      ]
+    },
+    {
+      "rule_id": "PH-17-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:464",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting trine to sign or navamsha of natal Saturn or 8th lord from Lagna/Moon",
+      "title_hi": "जन्मकालिक शनि या अष्टमेश के राशि/नवांश-त्रिकोण में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "IN",
+            "fact": "transit.navamsha_or_trine_of",
+            "value": [
+              "natal.saturn",
+              "natal.8th_lord"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-24-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical Saturn transit marker of longevity vulnerability.",
+          "hi": "जन्म शनि या अष्टमेश के सापेक्ष शनि गोचर का शास्त्रीय आयु-संवेदनशील संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-17-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:465",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi-based Saturn transit sensitivity differentiated for night (Moon) vs day (Sun) births",
+      "title_hi": "रात्रि जन्म में मान्दि राशि/नवांश में तथा दिन जन्म में मान्दि के सप्तम/त्रिकोण में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "natal.birth_time_period",
+                    "value": "NIGHT"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "transit.in_sign_or_navamsha_of",
+                    "value": "natal.mandi"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "natal.birth_time_period",
+                    "value": "DAY"
+                  },
+                  {
+                    "op": "IN",
+                    "fact": "transit.house_from_target_sign",
+                    "value": [
+                      5,
+                      7,
+                      9
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-25-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical day/night differentiated Mandi-Saturn transit marker.",
+          "hi": "दिन/रात्रि जन्म भेद सहित मान्दि के सापेक्ष शनि गोचर का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "House numbers 5, 7, 9 in day branch are counted from natal Mandi's sign."
+      ]
+    },
+    {
+      "rule_id": "PH-17-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:466",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transiting the sign as far from Mandi as Mandi is from the 8th lord",
+      "title_hi": "अष्टमेश से मान्दि जितनी दूर हो, मान्दि से उतनी ही दूर राशि में शनि गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.in_sign_of",
+            "value": "derived.mandi_plus_distance_from_8th_lord"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-26-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical reflective-distance Saturn transit marker reported as Sadguru-teaching.",
+          "hi": "सद्गुरु-भाषित के रूप में वर्णित मान्दि-दूरी आधारित शनि गोचर आयु-संवेदनशीलता।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Uses inclusive zodiacal sign counting (rashi-to-rashi offset)."
+      ]
+    },
+    {
+      "rule_id": "PH-17-27-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:467",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun transiting the 7th, 6th, or 12th house from natal Venus",
+      "title_hi": "जन्मकालिक शुक्र से सप्तम, षष्ठ या द्वादश भाव में सूर्य गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.planet",
+            "value": "SUN"
+          },
+          {
+            "op": "IN",
+            "fact": "transit.house_from_natal_venus",
+            "value": [
+              6,
+              7,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-27-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical solar transit indicator of mortality/critical sensitivity relative to natal Venus.",
+          "hi": "जन्म शुक्र से 6/7/12 में सूर्य गोचर को शास्त्रीय रूप से संवेदनशील काल बताया गया है।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR writes 'मृगुजात्कामशत्रु व्यये' ('भृगुजात्कामशत्रुव्यये'). Treat cautiously alongside full longevity context."
+      ]
+    },
+    {
+      "rule_id": "PH-17-28-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:468",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Simultaneous transit of Saturn, Jupiter, Sun, and Moon through signs/navamshas/trines of 6/8/12 lords, 22nd drekkana lord, and Mandi",
+      "title_hi": "अष्टम/व्यय/षष्ठेश, खर द्रेक्काणेश व मान्दि के राशि/नवांश/त्रिकोण में शनि, गुरु, सूर्य व चन्द्र का संयुक्त गोचर",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "transit.saturn_jupiter_sun_moon_all_in",
+            "value": "natal.dusthana_lords_khara_mandi_sign_navamsha_trine"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-17-28-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Strongest classical multi-planet convergence rule for critical longevity vulnerability.",
+          "hi": "चारों प्रमुख गोचर ग्रहों (शनि, गुरु, सूर्य, चन्द्र) के एकसाथ संवेदनशील स्थानों से गुजरने का प्रमुख शास्त्रीय योग।",
+          "domains": [
+            "longevity",
+            "transit_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Summarizes simultaneous convergence; exact orb and navamsha/trine matching depend on engine convention."
+      ]
+    },
+    {
+      "rule_id": "PH-18-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:469",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun-Moon conjunction: craftsmanship in instruments/stonework",
+      "title_hi": "सूर्य-चन्द्र युति: यंत्र या पाषाण-कर्म में निपुणता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "SUN",
+              "MOON"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-01-R01-O01",
+          "polarity": "MIXED",
+          "en": "Tends toward skill in mechanical devices, stonework, or practical manufacturing.",
+          "hi": "यंत्र, मशीनरी या पाषाण/निर्माण कार्य में कुशलता के संकेत।",
+          "domains": [
+            "career",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Results of two-planet conjunctions are modified by sign, house, dignity, and aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-01-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:469",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun-Mars conjunction: harshness or reckless/unrighteous tendencies",
+      "title_hi": "सूर्य-मंगल युति: उग्रता या अधर्म/कठोर प्रवृत्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "SUN",
+              "MARS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-01-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Classical text cautions against reckless, harsh, or ethically questionable conduct.",
+          "hi": "उग्र स्वभाव, कठोरता या अनुचित कार्यों की ओर झुकाव की चेतावनी।",
+          "domains": [
+            "personality",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Results of two-planet conjunctions are modified by sign, house, dignity, and aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-01-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:469",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun-Mercury conjunction (Budhaditya): skill, intellect, fame, and comfort",
+      "title_hi": "सूर्य-बुध युति: निपुणता, बुद्धि, कीर्ति व सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "SUN",
+              "MERCURY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-01-R03-O01",
+          "polarity": "SUPPORT",
+          "en": "Endows skill, sharp intelligence, good reputation, and personal comfort.",
+          "hi": "चतुराई, तीक्ष्ण बुद्धि, यश और सुख-सुविधाओं की प्राप्ति का योग।",
+          "domains": [
+            "intellect",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Results of two-planet conjunctions are modified by sign, house, dignity, and aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-01-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:469",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun-Jupiter conjunction: sternness and working for others",
+      "title_hi": "सूर्य-गुरु युति: कठोर स्वभाव व दूसरों के कार्य में संलग्नता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "SUN",
+              "JUPITER"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-01-R04-O01",
+          "polarity": "MIXED",
+          "en": "Classical text notes a stern/commanding nature and engagement in others' enterprises or service.",
+          "hi": "कठोर/प्रभावी स्वभाव तथा दूसरों के कार्यों में संलग्न रहने के संकेत।",
+          "domains": [
+            "personality",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Results of two-planet conjunctions are modified by sign, house, dignity, and aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-01-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:469",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun-Venus conjunction: wealth through stage, arts, or weapons",
+      "title_hi": "सूर्य-शुक्र युति: रंगमंच/कला या शस्त्र-संबद्ध कार्यों से धन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "SUN",
+              "VENUS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-01-R05-O01",
+          "polarity": "MIXED",
+          "en": "Indicates livelihood or wealth gained through performance, entertainment, or weaponry/martial arts.",
+          "hi": "रंगमंच, कला-प्रदर्शन या शस्त्र/सुरक्षा संबंधी कार्यों से धनोपार्जन का योग।",
+          "domains": [
+            "finance",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Results of two-planet conjunctions are modified by sign, house, dignity, and aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-01-R06",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:469",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun-Saturn conjunction: skill in metals, pottery, or vessels",
+      "title_hi": "सूर्य-शनि युति: धातु या भाण्ड-निर्माण में कुशलता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "SUN",
+              "SATURN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-01-R06-O01",
+          "polarity": "MIXED",
+          "en": "Indicates practical mastery in metallurgy, minerals, or vessel/pottery craft.",
+          "hi": "धातु, खनिज या पात्र/निर्माण कार्यों में कौशल का संकेत।",
+          "domains": [
+            "career",
+            "skills"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Results of two-planet conjunctions are modified by sign, house, dignity, and aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:470",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon-Mars conjunction: trade in liquor/vessels and maternal strain",
+      "title_hi": "चन्द्र-मंगल युति: मद्य/पात्र व्यवसाय व माता को कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MOON",
+              "MARS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-02-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Classical text notes dealing in intoxicants, vessels, or questionable trade, and difficulty regarding the mother.",
+          "hi": "मद्य/पात्र आदि के व्यवसाय और माता के लिए अशुभ या कष्टकारी स्थिति का संकेत।",
+          "domains": [
+            "mother",
+            "finance",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; evaluate with Moon's paksha bala and house placement."
+      ]
+    },
+    {
+      "rule_id": "PH-18-02-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:470",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon-Mercury conjunction: eloquence, financial skill, fortune, and fame",
+      "title_hi": "चन्द्र-बुध युति: मधुर वाणी, अर्थ-कौशल, सौभाग्य व कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MOON",
+              "MERCURY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-02-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Gives eloquent speech, acumen in wealth management, good fortune, and renown.",
+          "hi": "प्रशंसित वाणी, आर्थिक निपुणता, सौभाग्य और यश का शुभ योग।",
+          "domains": [
+            "intellect",
+            "finance",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; evaluate with Moon's paksha bala and house placement."
+      ]
+    },
+    {
+      "rule_id": "PH-18-02-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:470",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon-Jupiter conjunction: valor, leadership, changeable mind, and self-command",
+      "title_hi": "चन्द्र-गुरु युति: पराक्रम, कुल-नेतृत्व, चंचल मन पर संयम",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MOON",
+              "JUPITER"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-02-R03-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers courage, prominence in one's family/community, and inner steadiness despite mental restlessness.",
+          "hi": "पराक्रम, परिवार में प्रमुख स्थान और मानसिक चंचलता के बीच आत्म-नियंत्रण।",
+          "domains": [
+            "personality",
+            "reputation",
+            "leadership"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; evaluate with Moon's paksha bala and house placement."
+      ]
+    },
+    {
+      "rule_id": "PH-18-02-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:470",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon-Venus conjunction: skill in textiles, trade, and refined pursuits",
+      "title_hi": "चन्द्र-शुक्र युति: वस्त्र-व्यापार व कलात्मक कार्यों में निपुणता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MOON",
+              "VENUS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-02-R04-O01",
+          "polarity": "SUPPORT",
+          "en": "Favors skill and commerce in garments, textiles, and aesthetic/ceremonial work.",
+          "hi": "वस्त्र-व्यापार, सजावट और कलात्मक/धार्मिक क्रियाओं में निपुणता।",
+          "domains": [
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; evaluate with Moon's paksha bala and house placement."
+      ]
+    },
+    {
+      "rule_id": "PH-18-02-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:470",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon-Saturn conjunction: classical note on maternal remarriage lineage",
+      "title_hi": "चन्द्र-शनि युति: शास्त्रीय संदर्भ (पुनर्भू-सुत)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MOON",
+              "SATURN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-02-R05-O01",
+          "polarity": "CAUTION",
+          "en": "Classical text describes unconventional maternal/family background ('punarbhusuta'); interpret cautiously as family/emotional austerity.",
+          "hi": "शास्त्रीय ग्रंथ में पारिवारिक/मातृ-पक्ष की असामान्य स्थिति (पुनर्भू-सुत) का उल्लेख; आधुनिक संदर्भ में सावधानी से व्याख्या करें।",
+          "domains": [
+            "family",
+            "mother"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; evaluate with Moon's paksha bala and house placement."
+      ]
+    },
+    {
+      "rule_id": "PH-18-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:471",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars-Mercury conjunction: trade in roots/oils or wrestling/combat",
+      "title_hi": "मंगल-बुध युति: मूल/स्नेह व्यवसाय या बाहुयुद्ध कौशल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MARS",
+              "MERCURY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-03-R01-O01",
+          "polarity": "MIXED",
+          "en": "Indicates trade in roots, herbs, oils, or questionable merchandise, or physical combat/wrestling skill.",
+          "hi": "औषधि/मूल/तेल का व्यवसाय या मल्लयुद्ध/शारीरिक बल-आधारित कार्य।",
+          "domains": [
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet conjunction; modified by sign, house, and benefic/malefic aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-03-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:471",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars-Jupiter conjunction: civic authority, leadership, wealth, or scholarly status",
+      "title_hi": "मंगल-गुरु युति: नगर-अध्यक्ष, नेतृत्व, धन या विद्वत्ता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MARS",
+              "JUPITER"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-03-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces city/civic leaders, rulers, wealthy individuals, or respected scholars.",
+          "hi": "प्रशासनिक नेतृत्व, शासकीय सम्मान, धन-संपत्ति या विद्वान की प्रतिष्ठा।",
+          "domains": [
+            "career",
+            "leadership",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet conjunction; modified by sign, house, and benefic/malefic aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-03-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:471",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars-Venus conjunction: herding/wrestling, skill, sensuality, and gambling",
+      "title_hi": "मंगल-शुक्र युति: गोपालन/मल्लकला, दक्षता, परस्त्री-आसक्ति व द्यूत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MARS",
+              "VENUS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-03-R03-O01",
+          "polarity": "MIXED",
+          "en": "Combines practical skill and physical vigor with risks of romantic excess or gambling.",
+          "hi": "पशुपालन/कौशल के साथ कामुकता या जुए जैसी प्रवृत्ति का जोखिम।",
+          "domains": [
+            "relationships",
+            "personality",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet conjunction; modified by sign, house, and benefic/malefic aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-03-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:471",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars-Saturn conjunction: sorrow, untruthfulness, and social censure",
+      "title_hi": "मंगल-शनि युति: दुःख, असत्यता व निन्दा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MARS",
+              "SATURN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-03-R04-O01",
+          "polarity": "CAUTION",
+          "en": "Tends to bring hardship, strain in truthfulness/commitments, and vulnerability to criticism.",
+          "hi": "मानसिक कष्ट, वचन-विरोधाभास और सामाजिक आलोचना की संभावना।",
+          "domains": [
+            "personality",
+            "reputation",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet conjunction; modified by sign, house, and benefic/malefic aspects."
+      ]
+    },
+    {
+      "rule_id": "PH-18-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:472",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury-Jupiter conjunction: performing arts, eloquence, and leadership",
+      "title_hi": "बुध-गुरु युति: रंगमंच, संगीत-नृत्य, वाक्पटुता व नेतृत्व",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MERCURY",
+              "JUPITER"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-04-R01-O01",
+          "polarity": "SUPPORT",
+          "en": "Bestows love for music and dance, eloquence, stage talent, and leadership of a group or region.",
+          "hi": "संगीत, नृत्य, अभिनय, प्रभावशाली वाणी और नेतृत्व गुणों का शुभ योग।",
+          "domains": [
+            "career",
+            "intellect",
+            "leadership"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; modern occupation equivalents vary."
+      ]
+    },
+    {
+      "rule_id": "PH-18-04-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:472",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury-Venus conjunction: soft speech, clever diplomacy, and sensuality",
+      "title_hi": "बुध-शुक्र युति: मृदु वाणी, चातुर्य व विलासिता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "MERCURY",
+              "VENUS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-04-R02-O01",
+          "polarity": "MIXED",
+          "en": "Gives pleasant/refined speech and clever strategic aptitude, alongside a tendency toward sensual indulgence.",
+          "hi": "मधुर वाणी और चतुर व्यवहार-कौशल के साथ विलासिता की प्रवृत्ति।",
+          "domains": [
+            "personality",
+            "relationships",
+            "intellect"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; modern occupation equivalents vary."
+      ]
+    },
+    {
+      "rule_id": "PH-18-04-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:472",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter-Venus conjunction: learning, wealth, good spouse, and many virtues",
+      "title_hi": "गुरु-शुक्र युति: विद्वत्ता, धन, सुयोग्य जीवनसाथी व अनेक गुण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "JUPITER",
+              "VENUS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-04-R03-O01",
+          "polarity": "SUPPORT",
+          "en": "Promotes sound learning, prosperity, a harmonious spouse, and noble character.",
+          "hi": "सद्विद्या, धन-समृद्धि, अनुकूल जीवनसाथी और बहुगुणसंपन्न व्यक्तित्व।",
+          "domains": [
+            "education",
+            "finance",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; modern occupation equivalents vary."
+      ]
+    },
+    {
+      "rule_id": "PH-18-04-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:472",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter-Saturn conjunction: barber, potter, or culinary craft",
+      "title_hi": "गुरु-शनि युति: नाई, कुम्हार या पाक-कला/अन्नकार्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "JUPITER",
+              "SATURN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-04-R04-O01",
+          "polarity": "MIXED",
+          "en": "Classical text associates this pair with artisanal, grooming, pottery, or food-preparation livelihoods.",
+          "hi": "शास्त्रीय ग्रंथ में सेवा/शिल्प, मिट्टी के बर्तन या अन्न/पाक-संबंधी आजीविका का उल्लेख।",
+          "domains": [
+            "career",
+            "skills"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical two-planet yoga; modern occupation equivalents vary."
+      ]
+    },
+    {
+      "rule_id": "PH-18-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:473",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus-Saturn conjunction: weak eyes, wealth through women, writing/books/painting skill",
+      "title_hi": "शुक्र-शनि युति: अल्प दृष्टि, स्त्री-संबंध से धन-वृद्धि व लेखन/चित्रकला ज्ञान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "CONJUNCT",
+            "fact": "chart.pair",
+            "value": [
+              "VENUS",
+              "SATURN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-05-R01-O01",
+          "polarity": "MIXED",
+          "en": "Indicates possible eye sensitivity, wealth growing through association with women, and aptitude for writing, books, or painting. Multi-planet yogas are combined from these pairs.",
+          "hi": "नेत्र-संवेदनशीलता, स्त्री-संयोग से धन-वृद्धि तथा लेखन, पुस्तक व चित्रकला में रुचि/ज्ञान। अधिक ग्रहों की युति का फल इन्हीं से मिलाकर विचारें।",
+          "domains": [
+            "finance",
+            "skills",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Last pada notes 'कथितफलैः परतो विकल्पनीयाः' — principle for extending to 3+ planet conjunctions."
+      ]
+    },
+    {
+      "rule_id": "PH-18-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:474",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Aries aspected by planets",
+      "title_hi": "मेषस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "ARIES"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-06-R01-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet (Mars through Sun), outcomes range from kingly status, scholarship, or equal-to-king honor to theft or poverty.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार राजा, विद्वान, भूपतुल्य सम्मान से लेकर चोरी या निर्धनता तक भिन्न फल।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact planet-to-result alignment follows classical 'कुजाद्यैः' order (verify Mars-Merc-Jup-Ven-Sat-Sun vs Sun-first table in SME review)."
+      ]
+    },
+    {
+      "rule_id": "PH-18-06-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:474",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Taurus aspected by planets",
+      "title_hi": "वृषभस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "TAURUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-06-R02-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from penury or thievery to public respect, kingship, self-made wealth, or servitude.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार निर्धनता/चोरी से लेकर लोकमान्यता, राजत्व, स्वयं का धन या सेवक-वृत्ति तक फल।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Taurus is implied in second half of verse 6; verify exact planet-to-word mapping in SME review."
+      ]
+    },
+    {
+      "rule_id": "PH-18-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:475",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Gemini aspected by planets",
+      "title_hi": "मिथुनस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "GEMINI"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-07-R01-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from ironwork, kingship, scholarship, boldness, weaving, or poverty.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार लोहकर्म, राजत्व, विद्वत्ता, धृष्टता, बुनाई या निर्धनता तक फल।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact planet-to-word mapping ('कुजाद्यैः' order)."
+      ]
+    },
+    {
+      "rule_id": "PH-18-07-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:475",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Cancer aspected by planets",
+      "title_hi": "कर्कस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "CANCER"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-07-R02-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from warrior, wise person, learned scholar, king, ironworker, or eye disease.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार योद्धा, प्राज्ञ, विद्वान, राजा, लोहजीवी या नेत्ररोगी होने के संकेत।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Uses 'स्वर्क्षे' (Moon's own sign = Cancer). Verify exact planet-to-word mapping."
+      ]
+    },
+    {
+      "rule_id": "PH-18-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:476",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Leo aspected by planets",
+      "title_hi": "सिंहस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "LEO"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-08-R01-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from king, astrologer, wealthy person, ruler, barber, or sovereign.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार राजा, ज्योतिर्विद, धनाढ्य, नरेन्द्र, नापित या पार्थिवेन्द्र।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact planet-to-word mapping."
+      ]
+    },
+    {
+      "rule_id": "PH-18-08-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:476",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Virgo aspected by planets",
+      "title_hi": "कन्यास्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "VIRGO"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-08-R02-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from skillful person, king, military commander, expert, or sovereign.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार दक्ष, राजा, सेनापति, निष्णात या भूनाथ।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact planet-to-word mapping; two terms denote king/ruler."
+      ]
+    },
+    {
+      "rule_id": "PH-18-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:477",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Libra aspected by planets",
+      "title_hi": "तुलास्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "LIBRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-09-R01-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from deceitful person, king, goldsmith, merchant, slanderer, or wicked person.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार शठ, राजा, स्वर्णकार, वणिक, चुगलखोर या दुष्ट।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact planet-to-word mapping."
+      ]
+    },
+    {
+      "rule_id": "PH-18-09-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:477",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Scorpio aspected by planets",
+      "title_hi": "वृश्चिकस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "SCORPIO"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-09-R02-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from king, father of twins, ruler, cloth merchant, or physical/wealth affliction.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार राजा, युग्म-पिता, महीश, वस्त्रजीवी या विकृताङ्ग/धन-कष्ट।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR compresses final pada; verify 6th aspecting-planet slot against critical edition."
+      ]
+    },
+    {
+      "rule_id": "PH-18-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:478",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Sagittarius aspected by planets",
+      "title_hi": "धनुस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "SAGITTARIUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-10-R01-O01",
+          "polarity": "MIXED",
+          "en": "Classical text describes cunning, reliance on kin/rulers/crowds, deceitfulness, and pride across planetary aspects on Sagittarius Moon.",
+          "hi": "धनुस्थ चन्द्र पर विभिन्न ग्रह-दृष्टियों से स्वजन/शासक/समूह पर आश्रय, धूर्तता, शठता व दम्भ के फल।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 10 first half is compressed in Wikisource OCR; verify full 6-planet breakdown."
+      ]
+    },
+    {
+      "rule_id": "PH-18-10-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:478",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Capricorn aspected by planets",
+      "title_hi": "मकरस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "CAPRICORN"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-10-R02-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from king, ruler, sovereign, scholar, wealthy person, or poor person.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार राजा, नरेश, क्षितिप, विद्वान, धनी या दरिद्र।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact planet-to-word mapping."
+      ]
+    },
+    {
+      "rule_id": "PH-18-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:479",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Aquarius aspected by planets",
+      "title_hi": "कुम्भस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "AQUARIUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-11-R01-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes include attraction to others' spouses, kingship, leadership, association with courtesans, devotion to rulers, or public honor.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार अन्यस्त्री-आसक्ति, राजत्व, नरेन्द्र, वेश्या-संपर्क, राजभक्ति या जनमान्यता।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact planet-to-word mapping."
+      ]
+    },
+    {
+      "rule_id": "PH-18-11-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:479",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Pisces aspected by planets",
+      "title_hi": "मीनस्थ चन्द्र पर ग्रह-दृष्टि फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "PISCES"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-11-R02-O01",
+          "polarity": "MIXED",
+          "en": "Depending on the aspecting planet, outcomes range from sinful acts, sharp intellect, kingship, scholarship, fault-finding, or misconduct.",
+          "hi": "दृष्टि डालने वाले ग्रह के अनुसार पापकृत्य, पटुमति, राजत्व, विद्वत्ता, दोषदर्शिता या दुराचरण।",
+          "domains": [
+            "personality",
+            "career",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact planet-to-word mapping; OCR writes 'कुजादिदृष्ते'."
+      ]
+    },
+    {
+      "rule_id": "PH-18-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:480",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Mars navamsha (aspected)",
+      "title_hi": "मंगल नवांश में चन्द्र (दृष्ट)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.navamsha_lord",
+            "value": "MARS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-12-R01-O01",
+          "polarity": "MIXED",
+          "en": "Guard, inclination toward violence/combat, skilled in war, ruler/wealthy, or quarrelsome depending on aspecting planet.",
+          "hi": "रक्षक, युद्ध-कौशल, हिंसा-रुचि, राजा/धनवान या कलहप्रिय (दृष्टि के अनुसार)।",
+          "domains": [
+            "personality",
+            "career",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse 12 header indicates combined navamsha + planetary aspect framework."
+      ]
+    },
+    {
+      "rule_id": "PH-18-12-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:480",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Venus navamsha (aspected)",
+      "title_hi": "शुक्र नवांश में चन्द्र (दृष्ट)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.navamsha_lord",
+            "value": "VENUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-12-R02-O01",
+          "polarity": "MIXED",
+          "en": "Simple/foolish or drawn to others' partners, or good poet, fine author, and comfort-loving depending on aspecting planet.",
+          "hi": "दृष्टि के अनुसार सरल/मूर्ख, परस्त्री-आसक्त, श्रेष्ठ कवि, सत्काव्यकर्ता या सुखप्रिय।",
+          "domains": [
+            "personality",
+            "career",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact aspecting planet breakdown follows classical Brihat Jataka sequence."
+      ]
+    },
+    {
+      "rule_id": "PH-18-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:481",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Mercury navamsha (aspected)",
+      "title_hi": "बुध नवांश में चन्द्र (दृष्ट)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.navamsha_lord",
+            "value": "MERCURY"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-13-R01-O01",
+          "polarity": "MIXED",
+          "en": "Stage performer, clever/thievish, poet, minister, musician, or skilled craftsman depending on aspecting planet.",
+          "hi": "रंगमंच-कर्मी, चतुर/चोर, कवि, मंत्री, संगीतज्ञ या शिल्प-निपुण।",
+          "domains": [
+            "personality",
+            "career",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR writes 'शहिनि' for 'शनिनि' (in Saturn navamsha/aspect context) at end of line; proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-18-13-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:481",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in own (Cancer) navamsha (aspected)",
+      "title_hi": "स्व (कर्क) नवांश में चन्द्र (दृष्ट)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.navamsha_lord",
+            "value": "MOON"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-13-R02-O01",
+          "polarity": "MIXED",
+          "en": "Small physique, greedy for wealth, prominent ascetic, or inclined to serving women depending on aspecting planet.",
+          "hi": "कृश/अल्प शरीर, धन-लोभी, प्रमुख तपस्वी या स्त्री-सेवा कार्य में रत।",
+          "domains": [
+            "personality",
+            "career",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Own navamsha of Moon is Cancer."
+      ]
+    },
+    {
+      "rule_id": "PH-18-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:482",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Leo/Sun navamsha (aspected)",
+      "title_hi": "सिंह/सूर्य नवांश में चन्द्र (दृष्ट)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.navamsha_lord",
+            "value": "SUN"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-14-R01-O01",
+          "polarity": "MIXED",
+          "en": "Wrathful, respected by rulers, treasurer/wealthy, powerful, childless, or fierce in deeds depending on aspecting planet.",
+          "hi": "क्रोधी, राजमान्य, निधीश, प्रभु, संतानहीन या कठोर/हिंस्र कर्म करने वाला।",
+          "domains": [
+            "personality",
+            "career",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact aspecting planet sequence in SME review."
+      ]
+    },
+    {
+      "rule_id": "PH-18-14-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:482",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Jupiter navamsha (aspected)",
+      "title_hi": "गुरु नवांश में चन्द्र (दृष्ट)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.navamsha_lord",
+            "value": "JUPITER"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-14-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Famed strength, military strategist/advisor, witty, minister, restrained in passion, or mature character.",
+          "hi": "प्रसिद्ध बलवान, रण-उपदेशक, हास्यज्ञ, मंत्री, जितेन्द्रिय या परिपक्व स्वभाव।",
+          "domains": [
+            "personality",
+            "career",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verify exact aspecting planet sequence in SME review."
+      ]
+    },
+    {
+      "rule_id": "PH-18-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:483",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Saturn navamsha (aspected)",
+      "title_hi": "शनि नवांश में चन्द्र (दृष्ट)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.navamsha_lord",
+            "value": "SATURN"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.aspected_by_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-15-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Few children, unhappy despite wealth, attached to own work, drawn to improper company, or short-tempered; applies similarly to Sun aspected by Moon etc.",
+          "hi": "अल्प संतान, धन होने पर भी दुःखी, स्वकर्म-रत, कुसंग-प्रिय या क्रोधी; यही फल सूर्य आदि पर भी विचारणीय है।",
+          "domains": [
+            "personality",
+            "career",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Final pada extends the principle to Sun in planet navamshas aspected by Moon etc."
+      ]
+    },
+    {
+      "rule_id": "PH-18-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:484",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Navamsha effects extend to Sun; Moon sign-aspect effects extend to dvadashamsha",
+      "title_hi": "नवांश फल सूर्य आदि से भी तथा चन्द्र राशि-दृष्टि फल द्वादशांश से भी विचारें",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "evaluation.varga",
+            "value": "NAVAMSHA"
+          },
+          {
+            "op": "EQ",
+            "fact": "evaluation.varga",
+            "value": "DVADASHAMSHA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-16-R01-O01",
+          "polarity": "NEUTRAL",
+          "en": "Interpretive rule: navamsha results stated for Moon also apply to Sun (and other planets); results stated for Moon in aspected signs also apply to its dvadashamsha.",
+          "hi": "व्याख्यात्मक नियम: चन्द्र के नवांश फल सूर्य आदि से भी जानें और चन्द्र की राशि-दृष्टि का फल द्वादशांश से भी कहें।",
+          "domains": [
+            "varga_analysis",
+            "methodology"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-18-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:485",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Vargottama/own/other sign strength gradation and strong navamsha lord override",
+      "title_hi": "वर्गोत्तम, स्व व पर राशि में शुभ फल क्रमशः पुष्ट/मध्य/अल्प; बलवान नवांशेश राशि-दृष्टि फल को रोककर नवांश फल देता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "planet.varga_placement",
+            "value": [
+              "VARGOTTAMA",
+              "OWN",
+              "OTHER"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "navamsha_lord.strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-18-17-R01-O01",
+          "polarity": "NEUTRAL",
+          "en": "Benefic results are strong in Vargottama, medium in own sign, and mild in another sign (malefic results inversely). A strong navamsha lord overrides the rashi-aspect result and delivers the navamsha result.",
+          "hi": "वर्गोत्तम, स्व और पर राशि में शुभ फल क्रमशः पूर्ण, मध्यम व अल्प (और अशुभ फल विपरीत क्रम में) होते हैं। बलवान नवांशेश राशि-दृष्टि फल को दबाकर नवांश फल देता है।",
+          "domains": [
+            "varga_analysis",
+            "planetary_capacity",
+            "methodology"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR writes 'वीर्यान्वितोंऽंशकपर्तिनरुणद्धि' for 'वीर्यान्वितोंऽशकपतिर्निरुणद्धि'."
+      ]
+    },
+    {
+      "rule_id": "PH-19-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:490",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha: conflicts, ruler displeasure, distress, and fire/loss risks",
+      "title_hi": "सूर्य महादशा: कलह, राजकोप, स्वजन-रोग, वैर व अग्नि/धन-हानि पीड़ा",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "SUN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-05-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Quarrels, displeasure of authorities, sudden illness/wandering of kin, mutual enmity, intense anger, and trouble involving hidden wealth, grains, children, spouse, or fire.",
+          "hi": "कलह, राजकोप, स्वजन-रोग व भ्रमण, पारस्परिक वैर, तीव्र क्रोध तथा गुप्त धन, अन्न, संतान, जीवनसाथी या अग्नि से पीड़ा।",
+          "domains": [
+            "career",
+            "health",
+            "family",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:491",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Well-placed Sun Mahadasha: victory, fame, travel, and diligence",
+      "title_hi": "सुस्थ सूर्य महादशा: विजय, प्रसिद्धि, वन-पर्वत भ्रमण व उद्यमशीलता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.mahadasha_lord",
+            "value": "SUN"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha_lord.well_placed",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-06-R01-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth via bold/stern authority or conflicts, travel in forests/mountains, great fame, victory, sharpness, sustained effort, and happiness.",
+          "hi": "उग्रता/संघर्ष से धन-प्राप्ति, वन-पर्वत भ्रमण, प्रसिद्धि, विजय, तीक्ष्णता, निरन्तर उद्यम और सुख।",
+          "domains": [
+            "career",
+            "reputation",
+            "finance",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:492",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha: peace of mind, success, comforts, and gains",
+      "title_hi": "चन्द्र महादशा: मनःप्रसाद, सर्वार्थसिद्धि, सुख व भू/गो/वस्त्र लाभ",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "MOON"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-07-R01-O01",
+          "polarity": "SUPPORT",
+          "en": "Peace of mind, fulfillment of aims, good food, gains of spouse/children/ornaments/clothes/gems, cattle and land, and honoring scholars.",
+          "hi": "मानसिक प्रसन्नता, सभी कार्यों की सिद्धि, उत्तम भोजन, स्त्री/पुत्र/वस्त्राभूषण/रत्न सिद्धि, भूमि-पशु लाभ और विद्वान-सम्मान।",
+          "domains": [
+            "mental_wellbeing",
+            "finance",
+            "family",
+            "property"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:493",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha pacing by strength: medium, full, then reduced across thirds",
+      "title_hi": "चन्द्र दशा फल-क्रम: बल अनुसार प्रथम तिहाई मध्यम, मध्य तिहाई पूर्ण व अंतिम तिहाई अल्प फल",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "MOON"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-08-R01-O01",
+          "polarity": "NEUTRAL",
+          "en": "All Moon dasha effects are scaled by Moon's strength: the first third yields medium results, middle third full strength, and final third diminished results.",
+          "hi": "चन्द्र दशा के सभी फल चन्द्र-बल के अनुसार विचारें: प्रथम भाग में मध्यम, मध्य भाग में पूर्ण और तृतीय भाग में अल्प फल।",
+          "domains": [
+            "dasha_timing",
+            "planetary_capacity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text writes 'दशाहे' / 'दशहे' (likely referring to the three portions/thirds of Moon's 10-year dasha)."
+      ]
+    },
+    {
+      "rule_id": "PH-19-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:494",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha: bold/conflict gains, pitta/fever, and relational discord",
+      "title_hi": "मंगल महादशा: अग्नि/युद्ध/राज-संबद्ध धन, पित्त/ज्वर रोग व पारिवारिक विद्वेष",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "MARS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-09-R01-O01",
+          "polarity": "MIXED",
+          "en": "Wealth via fire, authorities, war, medicine, or harsh/deceitful means; pitta/blood/fever ailments; improper associations; discord with children, spouse, kin, and elders.",
+          "hi": "अग्नि, शासन, युद्ध, औषधि या कठोर उपायों से धन; पित्त/रक्त/ज्वर विकार; कुसंग; संतान, जीवनसाथी, बंधु व गुरुजनों से विद्वेष।",
+          "domains": [
+            "finance",
+            "health",
+            "relationships",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:495",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha: friends, happiness, scholarly fame, and eloquence",
+      "title_hi": "बुध महादशा: मित्र-आगमन, सुख, विद्वत्-प्रशंसित यश व वाक्पटुता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "MERCURY"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-10-R01-O01",
+          "polarity": "SUPPORT",
+          "en": "Reunion with friends, personal comfort, fame praised by scholars, guru's favor, eloquence, philanthropy, and welfare of spouse, children, and friends.",
+          "hi": "मित्र-आगमन, आत्मसुख, विद्वानों द्वारा प्रशंसित यश, गुरु-कृपा, वाक्पटुता, परोपकार तथा परिवार व मित्रों का कल्याण।",
+          "domains": [
+            "reputation",
+            "intellect",
+            "relationships",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:496",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha: dharma, progeny, honor, vehicles, and fulfillment",
+      "title_hi": "गुरु महादशा: धर्मकार्य, संतान-सिद्धि, राजसम्मान, वाहन व अभीष्ट प्राप्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "JUPITER"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-11-R01-O01",
+          "polarity": "SUPPORT",
+          "en": "Engagement in righteous deeds, attainment of progeny, honor from rulers, praise among noble people, conveyances, harmony with family/friends, and fulfillment of desires.",
+          "hi": "धर्म-कर्म, संतान-सिद्धि, राज-सम्मान, श्रेष्ठ जनों में प्रतिष्ठा, वाहन-सुख, परिवार/मित्र संगम व इच्छाओं की पूर्ति।",
+          "domains": [
+            "spirituality",
+            "progeny",
+            "reputation",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:497",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha: pleasures, vehicles, wealth, learning, and royal honor",
+      "title_hi": "शुक्र महादशा: सुखोपकरण, वाहन, धन-आभूषण, ज्ञान, जलयात्रा व राजसम्मान",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "VENUS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-12-R01-O01",
+          "polarity": "SUPPORT",
+          "en": "Comforts and enjoyments, fine vehicles, cattle/jewels/wealth, learning and auspicious rites, water travel, and great honor from rulers.",
+          "hi": "भोग-सुख, श्रेष्ठ वाहन, धन/रत्न/भूषण, विद्या व शुभ कर्म, जलयात्रा तथा शासकीय सम्मान।",
+          "domains": [
+            "finance",
+            "relationships",
+            "travel",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:498",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha: vata ailments, losses, separation, and travel",
+      "title_hi": "शनि महादशा: वात रोग, कृषि/अर्थ/भूमि हानि, स्वजन-वियोग व प्रवास",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "SATURN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-13-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Severe (especially vata-predominant) illness affecting spouse/children, agricultural loss, harsh speech, improper associations, separation from attendants, travel, and sudden loss of land/comfort/wealth.",
+          "hi": "जीवनसाथी/संतान को वात-प्रधान रोग, कृषि-हानि, कटु प्रलाप, कुसंग, सेवक-वियोग, प्रवास तथा अचानक स्वजन/भूमि/धन हानि।",
+          "domains": [
+            "health",
+            "finance",
+            "family",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:499",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha (general): fears, family distress, scandal, and loss of status",
+      "title_hi": "राहु महादशा (सामान्य): राज/चोर/विष/अग्नि भय, संतान-पीड़ा, अपवाद व पदहानि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "RAHU"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-14-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Fear from rulers, thieves, poison, fire, or weapons; distress to children, confusion, loss of kin, humiliation, false blame, loss of position, and thwarted undertakings.",
+          "hi": "शासन, चोर, विष, अग्नि या शस्त्र का भय; संतान-कष्ट, भ्रम, बंधु-हानि, अपमान, अपवाद, स्थानच्युति व कार्यहानि।",
+          "domains": [
+            "health",
+            "career",
+            "reputation",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:500",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Well-placed Rahu Mahadasha: king-like prosperity, stability, and fame",
+      "title_hi": "शुभान्वित/प्रशस्तभावस्थ राहु महादशा: राजतुल्य वैभव, कार्यसिद्धि, सुख व कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.mahadasha_lord",
+            "value": "RAHU"
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "dasha_lord.benefic_associated",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha_lord.in_auspicious_house",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-15-R01-O01",
+          "polarity": "SUPPORT",
+          "en": "When Rahu is associated with benefics and placed in an auspicious house, it confers royal-like prosperity, fulfilled aims, domestic comfort, steady wealth, and widespread fame.",
+          "hi": "शुभ ग्रह-युत और श्रेष्ठ भाव में स्थित राहु की दशा में राजतुल्य ऐश्वर्य, कार्यसिद्धि, गृहसुख, स्थिर धन-संचय व प्रसिद्ध कीर्ति।",
+          "domains": [
+            "finance",
+            "career",
+            "reputation",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:501",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu in Virgo, Pisces, or Scorpio: high rise followed by loss at dasha end",
+      "title_hi": "कन्या, मीन या वृश्चिक स्थित राहु महादशा: महान सुख/अधिकार के बाद दशा अंत में सर्वनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.mahadasha_lord",
+            "value": "RAHU"
+          },
+          {
+            "op": "IN",
+            "fact": "dasha_lord.sign",
+            "value": [
+              "VIRGO",
+              "PISCES",
+              "SCORPIO"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-16-R01-O01",
+          "polarity": "MIXED",
+          "en": "Rahu placed in Virgo, Pisces, or Scorpio gives great happiness, authority/dominion, and vehicles during its dasha, but risks heavy loss at the end of the period.",
+          "hi": "कन्या, मीन या वृश्चिक के राहु की दशा में महान सुख, अधिकार व वाहन-प्राप्ति, किन्तु दशा के अंत में गंभीर हानि की आशंका।",
+          "domains": [
+            "career",
+            "finance",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR writes 'पथोनमीनालिगतस्य' for 'पाथोनमीनालिगतस्य' (Virgo, Pisces, Scorpio)."
+      ]
+    },
+    {
+      "rule_id": "PH-19-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:502",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha: enemies, wounds/fever, false blame, fire fear, and exile",
+      "title_hi": "केतु महादशा: शत्रु/चोर/राज पीड़ा, शस्त्रक्षत, उष्ण रोग, मिथ्यापवाद व देशत्याग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "KETU"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-17-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Trouble from enemies, thieves, and authorities; weapon wounds, heat/fever diseases, false accusation, family taint, fear of fire, and displacement from homeland.",
+          "hi": "शत्रु, चोर व शासन से पीड़ा; शस्त्र-आघात, उष्ण रोग, मिथ्या अपवाद, कुल-दोष, अग्नि-भय और स्वदेश से प्रवास।",
+          "domains": [
+            "health",
+            "legal",
+            "reputation",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:503",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun Mahadasha (alternate summary): bold gains alongside eye/stomach/dental issues",
+      "title_hi": "सूर्य महादशा (द्वितीय क्रम): संघर्ष/राज-युद्ध से धन, नेत्र/उदर/दंत रोग व अर्थहानि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "SUN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-18-R01-O01",
+          "polarity": "MIXED",
+          "en": "Wealth via harshness, authorities, or conflict; trouble from fire/quadrupeds; eye inflammation, stomach and dental disorders; distress to spouse/children; separation from elders; loss of attendants and wealth.",
+          "hi": "उग्रता/शासन/युद्ध से धन; अग्नि/चतुष्पद पीड़ा; नेत्र-ताप, उदर व दंत रोग; पुत्र-स्त्री कष्ट, गुरुजन-विरह, सेवक व धन-हानि।",
+          "domains": [
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:504",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon Mahadasha (alternate summary): prosperity and comforts with opposition/vata risk",
+      "title_hi": "चन्द्र महादशा (द्वितीय क्रम): मंत्र/देव/राज से ऐश्वर्य, भूमि/स्त्री-धन सिद्धि; खल-विरोध व वात रोग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "MOON"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-19-R01-O01",
+          "polarity": "MIXED",
+          "en": "Prosperity through mantras, deities, scholars, and rulers; gains of women/wealth/land and sensory comforts; balanced against opposition from wicked people, own loss, or vata ailments.",
+          "hi": "मंत्र, देव, विद्वान व शासन से वैभव; स्त्री/धन/भूमि व भोग-सुख; साथ ही दुष्ट-विरोध, हानि या वात रोग की संभावना।",
+          "domains": [
+            "finance",
+            "property",
+            "health",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:505",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars Mahadasha (alternate summary): land/cattle gains with disputes and pitta disease",
+      "title_hi": "मंगल महादशा (द्वितीय क्रम): भूमि/पशु लाभ के साथ विवाद, बंधु-वैर व पित्त/रक्त रोग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "MARS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-20-R01-O01",
+          "polarity": "MIXED",
+          "en": "Prosperity through land disputes and authorities, and gains of cattle and land; alongside discord with siblings/children, bad company, fire/blood/pitta illness, and wealth loss.",
+          "hi": "भूमि-विवाद व शासन से ऐश्वर्य, पशु/क्षेत्र लाभ; साथ ही सहोदर/पुत्र वैर, कुसंग, रक्त-पित्त रोग व धन-हानि।",
+          "domains": [
+            "property",
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:506",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu Mahadasha (alternate summary): chronic illness, family harm, and hostility",
+      "title_hi": "राहु महादशा (द्वितीय क्रम): कठिन रोग, संतान/स्त्री कष्ट, विष/शत्रु भय व राजद्वेष",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "RAHU"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-21-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Difficult temperament, deep/chronic illness, severe distress to child or spouse, fear of poison, enemy trouble, upper-body/eye disorders, discord with friends, and ruler hostility.",
+          "hi": "दुःस्वभाव, गम्भीर रोग, संतान/जीवनसाथी को कष्ट, विष-भय, शत्रु-पीड़ा, ऊर्ध्वाङ्ग/नेत्र रोग, मित्र-विरोध व राजद्वेष।",
+          "domains": [
+            "health",
+            "family",
+            "legal",
+            "reputation"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:507",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter Mahadasha (alternate summary): wealth, honor, family growth; ear/kapha risk",
+      "title_hi": "गुरु महादशा (द्वितीय क्रम): वस्त्र/धन/संतान/मित्र लाभ व मान; गुरु-वियोग, कर्ण व कफ रोग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "JUPITER"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-22-R01-O01",
+          "polarity": "MIXED",
+          "en": "Gain of garments, wealth, children, friends, attendants, and high respect/praise; alongside possible separation from elders, ear ailments, and kapha complaints.",
+          "hi": "वस्त्र, धन, परिवार, मान, संतान व मित्र प्राप्ति तथा प्रशंसा; साथ ही गुरु-वियोग, कर्ण रोग और कफ-पीड़ा।",
+          "domains": [
+            "finance",
+            "family",
+            "reputation",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:508",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn Mahadasha (alternate summary): livestock/hardship gains; vata-kapha ailments",
+      "title_hi": "शनि महादशा (द्वितीय क्रम): कष्ट/लोक-पीड़ा से धन, पशु लाभ; संतान/स्त्री पीड़ा व वात-कफ रोग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "SATURN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-23-R01-O01",
+          "polarity": "MIXED",
+          "en": "Wealth arising amid hardship or public unrest, association with elders/attendants, gain of cattle/buffaloes/bulls; distress to spouse/children, vata-kapha/rectal illness, and pain in limbs.",
+          "hi": "कष्ट/राष्ट्र-पीड़ा के बीच धन, वृद्ध सेवक/स्त्री संपर्क, पशु लाभ; पुत्र-स्त्री पीड़ा, वात-कफ/गुदा रोग व हाथ-पैर में ताप/पीड़ा।",
+          "domains": [
+            "finance",
+            "health",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:509",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury Mahadasha (alternate summary): scholarly wealth and land/cattle; dosha illness",
+      "title_hi": "बुध महादशा (द्वितीय क्रम): विद्वत्/ब्राह्मण धन, भूमि/पशु/अश्व लाभ व पूजा; वात-पित्त-कफ पीड़ा",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "MERCURY"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-24-R01-O01",
+          "polarity": "MIXED",
+          "en": "Steady success through teaching/scholarship, wealth from learned persons, gains of land/cattle/horses, devotion, and wealth accumulation; alongside vata, heat/pitta, and kapha ailments.",
+          "hi": "आचार्य/विद्वत् सिद्धि, धन, भूमि/गो/अश्व लाभ व देवपूजा; साथ ही वात, उष्ण (पित्त) व कफ रोग पीड़ा।",
+          "domains": [
+            "education",
+            "finance",
+            "property",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:510",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ketu Mahadasha (alternate summary): grief, wealth loss, exile, and dental/foot/kapha issues",
+      "title_hi": "केतु महादशा (द्वितीय क्रम): स्त्री-जनित शोक/मोह, राजपीड़ा, धनहानि, प्रवास व दंत/चरण/कफ रोग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "KETU"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-25-R01-O01",
+          "polarity": "CAUTION",
+          "en": "Grief and delusion through women, trouble from authorities, financial loss, offense/blame, leaving one's homeland, dental and foot ailments, and kapha/heat distress.",
+          "hi": "स्त्री-जनित शोक व मोह, शासन-पीड़ा, धन-नाश, अपराध/आक्षेप, स्वदेश त्याग, दांत व पैर के रोग तथा कफ/ताप कष्ट।",
+          "domains": [
+            "health",
+            "finance",
+            "travel",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-19-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:511",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus Mahadasha (alternate summary): comforts, trade/water gains; grief and kin distress",
+      "title_hi": "शुक्र महादशा (द्वितीय क्रम): स्त्री/रत्न/वस्त्र/वाहन व व्यापार/कृषि/जलयान से धन; गुरु-वियोग व मानसिक कष्ट",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.mahadasha_lord",
+        "value": "VENUS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-19-26-R01-O01",
+          "polarity": "MIXED",
+          "en": "Gains of spouse, gems, clothes, wealth, ornaments, horses, and comforts; income via trade, agriculture, or water travel; balanced against separation from elders, kin distress, and mental grief.",
+          "hi": "स्त्री, रत्न, वस्त्र, धन, भूषण, वाहन सुख तथा क्रय-कृषि-जलयान से धन; साथ ही गुरु-वियोग, बान्धव-पीड़ा व मानसिक दुःख।",
+          "domains": [
+            "finance",
+            "relationships",
+            "travel",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

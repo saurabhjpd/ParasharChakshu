@@ -1,0 +1,4552 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH08-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 8",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-08-02A-10L-WEAK-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak 10th lord with malefics causes obstruction or deficiency in work and actions",
+      "title_hi": "हीनबल व पापयुक्त दशमेश से कर्म व कार्यसिद्धि में बाधा या कमी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.malefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-02A-10L-WEAK-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates disruption, insufficiency, or obstruction in career duties and purposeful actions.",
+          "hi": "कर्म, आजीविका और निर्धारित कार्यों में बाधा या कमी के संकेत।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": [
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source flags 'कर्मदिवैकल्पमुशंति' (intended reading 'कर्मादिवैकल्पमुशंति' = deficiency/impairment in karma)."
+      ]
+    },
+    {
+      "rule_id": "SC-08-02B-10L-JU-ME-STRONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong 10th lord, Jupiter, and Mercury dispose native to perform Vedic sacrifices",
+      "title_hi": "बलवान दशमेश, गुरु व बुध के योग से जातक यज्ञकर्ता होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-02B-10L-JU-ME-STRONG-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong inclination and capacity to perform sacred rituals, sacrifices (yajnas), and righteous works.",
+          "hi": "यज्ञ, धार्मिक अनुष्ठान व शुभ कर्मों के सम्पादन की प्रबल क्षमता।",
+          "domains": [
+            "spirituality",
+            "ethics",
+            "status"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-03A-10L-JU-ME-BEN-ASP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong 10th lord, Jupiter, and Mercury aspected by benefics yield distinguished sacrifices",
+      "title_hi": "शुभदृष्ट बलवान दशमेश, गुरु व बुध से विशिष्ट यज्ञों की सिद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord_JU_ME.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-03A-10L-JU-ME-BEN-ASP-O01",
+          "polarity": "SUPPORT",
+          "en": "Performance of special, eminent, or meritorious Vedic sacrifices and noble acts.",
+          "hi": "विशिष्ट एवं श्रेष्ठ यज्ञ व धर्मकार्यों के सम्पादन का शुभ योग।",
+          "domains": [
+            "spirituality",
+            "ethics",
+            "status"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-03B-BEN-DUSTHANA-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury, Jupiter, and Venus in dusthanas aspected by malefics impair deeds and karma",
+      "title_hi": "दुःस्थानस्थ व पापदृष्ट बुध, गुरु और शुक्र से कर्मविनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "ME.house_from_lagna",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "JU.house_from_lagna",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "VE.house_from_lagna",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "ME_JU_VE.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-03B-BEN-DUSTHANA-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Erosion or failure of righteous deeds, vocation, and constructive undertakings.",
+          "hi": "शुभ कर्मों, आजीविका और उद्यमों में हानि या विघ्न की आशंका।",
+          "domains": [
+            "career",
+            "ethics",
+            "status"
+          ],
+          "events": [
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-04A-DISP-8H-DESTR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lords and dispositors of afflicted benefics in the 8th house indicate destruction of karma",
+      "title_hi": "बुध-गुरु-शुक्र के नवांशनाथ व राशिनाथ के अष्टमस्थ होने पर कर्मनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "ME_JU_VE.navamsha_lords_in_house_8",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME_JU_VE.sign_dispositors_in_house_8",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-04A-DISP-8H-DESTR-O01",
+          "polarity": "CAUTION",
+          "en": "Severe setback or loss in meritorious actions and professional standing.",
+          "hi": "कर्म व व्यावसायिक प्रतिष्ठा में गम्भीर बाधा या हानि।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": [
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Context continues from verse 3 referring to Mercury, Jupiter, and Venus; 'नाश' = 8th house (and also the outcome 'destruction')."
+      ]
+    },
+    {
+      "rule_id": "SC-08-04B-RA-SU-10H-GANGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Sun in the 10th house indicates bathing in the sacred Ganges",
+      "title_hi": "दशम भाव में राहु या सूर्य होने पर भागीरथी स्नान का योग",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "RA.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.house_from_lagna",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-04B-RA-SU-10H-GANGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Opportunity for sacred pilgrimage and ablutions in the Ganges (Bhagirathi).",
+          "hi": "गंगा स्नान व पवित्र तीर्थयात्रा के अवसर मिलने का संकेत।",
+          "domains": [
+            "spirituality",
+            "travel"
+          ],
+          "events": [
+            "pilgrimage"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-05A-10H-PISCES-MOKSHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th house in Pisces with benefics or Mars indicates liberation (moksha)",
+      "title_hi": "दशम भाव में मीन राशि और शुभ ग्रह या मंगल होने पर मुक्ति योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10.sign",
+            "value": 12
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_10.benefic_occupied",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.house_from_lagna",
+                "value": 10
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-05A-10H-PISCES-MOKSHA-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong spiritual inclination pointing toward final liberation (moksha).",
+          "hi": "मोक्ष व उच्च आध्यात्मिक प्रगति की दिशा में प्रबल प्रवृत्ति।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Syntactic scope: whether Pisces ('मीने') qualifies both the benefic and Mars clauses."
+      ]
+    },
+    {
+      "rule_id": "SC-08-05B-MO-JU-WATER-10H",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Full Moon and Jupiter in a watery sign in the 10th house confer purification by Ganges water",
+      "title_hi": "दशम भाव में जलराशिगत पूर्णचन्द्र व गुरु से गंगाजल आदि से पवित्रता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10.is_water_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-05B-MO-JU-WATER-10H-O01",
+          "polarity": "SUPPORT",
+          "en": "Purification through sacred Ganges water and devout pilgrimages.",
+          "hi": "गंगाजल आदि पवित्र तीर्थों के सेवन व आध्यात्मिक शुद्धि का योग।",
+          "domains": [
+            "spirituality",
+            "travel"
+          ],
+          "events": [
+            "pilgrimage"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-06-JU-VE-10H-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter conjunct Venus exalted in the 10th house/kendra purifies through sacred waters",
+      "title_hi": "दशम (या केन्द्र) में स्वोच्च गुरु-शुक्र की युति से तीर्थजल शुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.house_from_lagna",
+            "value": 10
+          },
+          {
+            "any": [
+              {
+                "op": "DIGNITY",
+                "fact": "JU.dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "DIGNITY",
+                "fact": "VE.dignity",
+                "value": "EXALTED"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-06-JU-VE-10H-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Purification and merit through sacred waters and pious observances.",
+          "hi": "पवित्र तीर्थजल से शुद्धि और पुण्यलाभ का योग।",
+          "domains": [
+            "spirituality",
+            "travel"
+          ],
+          "events": [
+            "pilgrimage"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half repeats the same yoga with 'माने धने' (2nd or 10th house); treated as a textual variant here."
+      ]
+    },
+    {
+      "rule_id": "SC-08-07A-ME-12L-12H-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury or exalted 12th lord in the 12th house confers comparable sacred merit",
+      "title_hi": "व्यय भाव में बुध या स्वोच्च व्ययेश होने पर पुण्यभागी योग",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "ME.house_from_lagna",
+                "value": 12
+              },
+              {
+                "op": "DIGNITY",
+                "fact": "ME.dignity",
+                "value": "EXALTED"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.house_from_lagna",
+                "value": 12
+              },
+              {
+                "op": "DIGNITY",
+                "fact": "house_12_lord.dignity",
+                "value": "EXALTED"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-07A-ME-12L-12H-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Native accrues merit comparable to sacred pilgrimage and Ganges ablutions.",
+          "hi": "गंगास्नान तुल्य पुण्यलाभ व धार्मिक शुद्धि का संकेत।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": [
+            "pilgrimage"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-07B-MO-3H-WATER-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in the 3rd house in a watery sign with benefics confers sacred merit",
+      "title_hi": "तृतीय भाव में जलराशिस्थ व शुभयुक्त चन्द्र से पुण्यलाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house_from_lagna",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "house_3.is_water_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.benefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-07B-MO-3H-WATER-BEN-O01",
+          "polarity": "SUPPORT",
+          "en": "Native obtains religious merit comparable to sacred ablutions.",
+          "hi": "पवित्र तीर्थस्नान तुल्य पुण्यप्राप्ति का योग।",
+          "domains": [
+            "spirituality",
+            "travel"
+          ],
+          "events": [
+            "pilgrimage"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-08A-BEN-LORD-KENDRA-WATER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic lord in a kendra in a watery sign aspected by benefics grants sacred-water purity",
+      "title_hi": "जलराशिगत केन्द्र में शुभदृष्ट शुभेश से तीर्थजल शुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "benefic_lord.in_kendra",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "benefic_lord.in_water_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "benefic_lord.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-08A-BEN-LORD-KENDRA-WATER-O01",
+          "polarity": "SUPPORT",
+          "en": "Purification through sacred waters and pious conduct.",
+          "hi": "पवित्र जल व धार्मिक आचरण से शुद्धि का योग।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": [
+            "pilgrimage"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-08B-ME-JU-MA-10H-PUBLIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:9",
+      "verse_start": "8",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury with Jupiter or Mars in 10th associated with 10th lord prompts building/renovating sacred structures",
+      "title_hi": "दशमस्थ व दशमेशयुक्त बुध-गुरु या बुध-मंगल से प्राकार, कूप, मण्डप, गोपुर निर्माण व जीर्णोद्धार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "ME.house_from_lagna",
+            "value": 10
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "ME.conjunct_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.conjunct_MA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.conjunct_house_10_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-08B-ME-JU-MA-10H-PUBLIC-O01",
+          "polarity": "SUPPORT",
+          "en": "Constructs or restores boundary walls, wells, pavilions, temple gates, and public works.",
+          "hi": "मंदिर प्राकार, कुएँ, मण्डप, गोपुर आदि सार्वजनिक व धार्मिक संरचनाओं का निर्माण या जीर्णोद्धार।",
+          "domains": [
+            "spirituality",
+            "property",
+            "status"
+          ],
+          "events": [
+            "charitable_construction"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Combined verse 8 (second half) and verse 9; source notes 'प्राकारकूपमण्डपगोपुरादीन्' as compound span."
+      ]
+    },
+    {
+      "rule_id": "SC-08-10-10L-GOPURA-MRIDU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Gopuramsha or Mridvamsha aspected by benefics or 9th lord yields wells and tanks",
+      "title_hi": "गोपुरांश या मृद्वंशस्थ व शुभदृष्ट/भाग्येशदृष्ट दशमेश से कूप-तड़ाग निर्माण",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_gopuramsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_mridvamsha",
+                "value": true
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.aspected_by_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.aspected_by_house_9_lord",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-10-10L-GOPURA-MRIDU-O01",
+          "polarity": "SUPPORT",
+          "en": "Native builds wells, ponds/tanks, and charitable public grounds.",
+          "hi": "कुएँ, तालाब व जनकल्याणकारी भूमि-निर्माण कार्यों की सिद्धि।",
+          "domains": [
+            "spirituality",
+            "property",
+            "ethics"
+          ],
+          "events": [
+            "charitable_construction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-11-ME-10H-10L-9H-YAJNA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in 10th and unafflicted benefic-aspected 10th lord in 9th produce a performer of sacrifices",
+      "title_hi": "दशमस्थ बुध व नवमस्थ शुभदृष्ट पापहीन दशमेश से यज्ञकर्ता योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "ME.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.house_from_lagna",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.malefic_associated",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-11-ME-10H-10L-9H-YAJNA-O01",
+          "polarity": "SUPPORT",
+          "en": "Native undertakes and completes Vedic sacrifices and meritorious rites.",
+          "hi": "यज्ञ व धार्मिक अनुष्ठानों के सफल सम्पादन का योग।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-12-ME-10L-EXALT-9H",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury as 10th lord exalted or in 9th free of Rahu/Ketu/malefics yields sacrifices",
+      "title_hi": "पाप-राहु-केतु रहित स्वोच्च या नवमस्थ बुध दशमेश होने पर यज्ञकर्ता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.planet",
+            "value": "ME"
+          },
+          {
+            "any": [
+              {
+                "op": "DIGNITY",
+                "fact": "ME.dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.house_from_lagna",
+                "value": 9
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.malefic_or_node_associated",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-12-ME-10L-EXALT-9H-O01",
+          "polarity": "SUPPORT",
+          "en": "Performs Vedic sacrifices and pious ceremonies without obstruction.",
+          "hi": "निर्विघ्न यज्ञ व शुभ धार्मिक कार्यों के सम्पादन का योग।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-13-10L-AFFLICTED-OBSTRUCT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord afflicted by malefics, debilitated navamsha, 8th house, or cruel shashtyamsha obstructs sacrifices",
+      "title_hi": "सपाप, नीचांश, अष्टमस्थ या क्रूर षष्ट्यंशगत दशमेश से यज्ञ में विघ्न",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "house_10_lord.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.malefic_associated",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.d9_debilitated",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.house_from_lagna",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_cruel_shashtyamsha",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-13-10L-AFFLICTED-OBSTRUCT-O01",
+          "polarity": "CAUTION",
+          "en": "Even an exalted 10th lord faces obstructions in sacrifices and sacred undertakings under these afflictions.",
+          "hi": "दशमेश स्वोच्च होने पर भी इन दोषों के कारण यज्ञ व शुभ कार्यों में विघ्न आते हैं।",
+          "domains": [
+            "spirituality",
+            "career"
+          ],
+          "events": [
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-14-ME-DISP-EXALT-YAJNA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Mercury with exalted dispositor aspected by Mercury or benefics yields sacrifices",
+      "title_hi": "स्वोच्च बुध व स्वोच्च राशिनाथ पर बुध या शुभ दृष्टि होने पर यज्ञकर्ता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "ME.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "DIGNITY",
+                    "fact": "ME.dispositor.dignity",
+                    "value": "EXALTED"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "ME.dispositor.aspected_by_ME",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "DIGNITY",
+                    "fact": "ME.dispositor.dignity",
+                    "value": "OWN"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "ME.dispositor.conjunct_ME",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "ME.dispositor.aspected_by_benefic",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-14-ME-DISP-EXALT-YAJNA-O01",
+          "polarity": "SUPPORT",
+          "en": "Native performs Vedic sacrifices and virtuous ceremonies.",
+          "hi": "यज्ञ व पुण्यकर्मों के सम्पादन का अनुकूल योग।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-15-10L-BEN-COMMAND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic, benefic-aspected, or well-placed amsha 10th lord grants authority and command",
+      "title_hi": "दशमेश सौम्य, शुभदृष्ट या शोभनांशगत होने पर आज्ञाधिपत्य",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.is_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.in_auspicious_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-15-10L-BEN-COMMAND-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains authority, leadership, and power to issue commands.",
+          "hi": "अधिकार, नेतृत्व और आज्ञा देने की प्रतिष्ठा प्राप्त होती है।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-16-SU-MA-10H-STERN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun or Mars in 10th house (or 10th lord in kendra with them) causes harsh/stern commands",
+      "title_hi": "दशम भाव में सूर्य या मंगल होने पर क्रूर या कठोर आज्ञा",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "SU.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.house_from_lagna",
+            "value": 10
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_kendra",
+                "value": true
+              },
+              {
+                "any": [
+                  {
+                    "op": "EQ",
+                    "fact": "SU.house_from_lagna",
+                    "value": 10
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MA.house_from_lagna",
+                    "value": 10
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-16-SU-MA-10H-STERN-O01",
+          "polarity": "CAUTION",
+          "en": "Native exercises stern, severe, or harsh authority in decisions and orders.",
+          "hi": "कठोर या क्रूर आज्ञा व दण्डात्मक शैली की प्रवृत्ति।",
+          "domains": [
+            "career",
+            "status",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-17-10L-SA-8L-CRUEL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord conjunct Saturn and 8th lord, or in cruel amsha/kendra, yields cruel commands",
+      "title_hi": "शनि व अष्टमेश से युक्त या क्रूरांशस्थ दशमेश से क्रूर आज्ञा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.conjunct_SA",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.conjunct_house_8_lord",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_cruel_amsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_kendra",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-17-10L-SA-8L-CRUEL-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward harsh, ruthless, or burdensome exercise of command.",
+          "hi": "कठोर व क्रूर आज्ञा चलाने की प्रवृत्ति।",
+          "domains": [
+            "career",
+            "status",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-18-10L-KENDRA-BEN-GENTLE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in kendra with/aspected by benefics or in benefic shashtyamsha yields gentle commands",
+      "title_hi": "केन्द्रस्थ शुभदृष्ट या सौम्य षष्ट्यंशगत दशमेश से सौम्य आज्ञा",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_kendra",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.benefic_associated_or_aspected",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.in_shara_shashtyamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-18-10L-KENDRA-BEN-GENTLE-O01",
+          "polarity": "SUPPORT",
+          "en": "Native rules and directs gently, kindly, and with moderation.",
+          "hi": "सौम्य, न्यायपूर्ण और उदार आज्ञा-प्रणाली का संकेत।",
+          "domains": [
+            "career",
+            "status",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Term 'शरषष्ट्यंश' likely denotes a specific benefic shashtyamsha (or textual variant for a known shashtyamsha name)."
+      ]
+    },
+    {
+      "rule_id": "SC-08-19-10H-RA-MANDI-8H-NODES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu and Mandi in 10th, Rahu/Ketu in 8th, and debilitated 9th lord cause cruel commands",
+      "title_hi": "दशम में राहु-मान्दि, अष्टम में राहु/केतु व नीचस्थ नवमेश से क्रूर आज्ञा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "RA.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "MANDI.house_from_lagna",
+            "value": 10
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "RA.house_from_lagna",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "KE.house_from_lagna",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "house_9_lord.dignity",
+            "value": "DEBILITATED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-19-10H-RA-MANDI-8H-NODES-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates severe, oppressive, or cruel exercise of authority.",
+          "hi": "क्रूर व कठोर आचरण या आदेश देने की प्रवृत्ति।",
+          "domains": [
+            "career",
+            "status",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Literal conjunction places Rahu in both 10th and 8th unless read as alternative ('वा') options for Rahu in 10th or Ketu in 8th."
+      ]
+    },
+    {
+      "rule_id": "SC-08-20-MO-CANCER-JU-VE-FAME",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Cancer aspected by Jupiter and Venus in Paravata+ varga brings noble fame",
+      "title_hi": "कर्कस्थ, गुरु-शुक्र दृष्ट व पारावतादि अंशगत चन्द्र से सत्कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.sign",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_JU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_VE",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_paravatadi_varga",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-20-MO-CANCER-JU-VE-FAME-O01",
+          "polarity": "SUPPORT",
+          "en": "Attainment of pure, lasting reputation and noble fame.",
+          "hi": "उत्तम व स्थायी सत्कीर्ति की प्राप्ति।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-21-10L-SHUBHA-FAME",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord associated with, hemmed by, or in navamsha of benefics confers noble fame",
+      "title_hi": "शुभयुक्त, शुभमध्यस्थ या शुभांशगत दशमेश से सत्कीर्ति",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.benefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.hemmed_by_benefics",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.d9_in_benefic_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-21-10L-SHUBHA-FAME-O01",
+          "polarity": "SUPPORT",
+          "en": "Endows native with good name, honor, and noble reputation.",
+          "hi": "सत्कीर्ति, मान व सामाजिक सम्मान की प्राप्ति।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-22-10L-BEN-DIGNIFIED-FAME",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic 10th lord in exalted, friendly, own varga, or benefic shashtyamsha grants noble fame",
+      "title_hi": "स्वोच्च, मित्र, स्ववर्ग या सौम्य षष्ट्यंशगत सौम्य दशमेश से सत्कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.is_natural_benefic",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "house_10_lord.dignity",
+                "value": [
+                  "EXALTED",
+                  "OWN",
+                  "FRIEND"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_benefic_shashtyamsha",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-22-10L-BEN-DIGNIFIED-FAME-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers commendable fame and respected social standing.",
+          "hi": "उत्तम यश, कीर्ति और प्रतिष्ठा प्राप्त होती है।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-23-10L-DEVALOKA-FAME",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Devalokamsha and Leo navamsha with strong lagna lord grants noble fame",
+      "title_hi": "देवलोकस्थ, सिंहांशगत दशमेश और बलपूर्ण लग्नेश से सत्कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.in_devalokamsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.d9_sign",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-23-10L-DEVALOKA-FAME-O01",
+          "polarity": "SUPPORT",
+          "en": "Distinguished, enduring fame supported by strong self-vitality.",
+          "hi": "उत्कृष्ट व चिरस्थायी सत्कीर्ति का योग।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-25-SU-SA-10H-DISREPUTE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Saturn in 10th house in malefic amsha, aspected or hemmed by malefics cause ill repute",
+      "title_hi": "दशमस्थ सूर्य-शनि और पापांश/पापदृष्टि/पापमध्यत्व से अपकीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.house_from_lagna",
+            "value": 10
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_10.in_malefic_amsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10.hemmed_by_malefics",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-25-SU-SA-10H-DISREPUTE-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened risk of infamy, criticism, or damaged reputation.",
+          "hi": "अपकीर्ति, आलोचना या मानहानि की आशंका।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-26-10H-BEN-HONOR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th house or lord connected with benefics, exalted, or own sign makes native honorable and resolute",
+      "title_hi": "शुभसम्बन्धित या स्वोच्च/स्वगृहस्थ दशमेश से मानी व दृढ़व्रती स्वभाव",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_10.benefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.benefic_associated",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_10_lord.dignity",
+            "value": [
+              "EXALTED",
+              "OWN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-26-10H-BEN-HONOR-O01",
+          "polarity": "SUPPORT",
+          "en": "Native is self-respecting, honorable, and firm in vows/commitments.",
+          "hi": "जातक स्वाभिमानी, प्रतिष्ठित और दृढ़व्रती होता है।",
+          "domains": [
+            "status",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-27-JU-10H-PERCEPTIVE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter/benefic in 10th or benefic-linked/hemmed 10th lord grants perceptiveness and honor",
+      "title_hi": "दशम में गुरु/शुभ या शुभमध्य दशमेश से इंगितज्ञ व मानी स्वभाव",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "JU.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10.benefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.benefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.hemmed_by_benefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-27-JU-10H-PERCEPTIVE-O01",
+          "polarity": "SUPPORT",
+          "en": "Perceptive of others' subtle intentions while maintaining honor and dignity.",
+          "hi": "दूसरों के संकेत समझने में चतुर, सम्मानित व स्वाभिमानी।",
+          "domains": [
+            "status",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-28-10H-MAL-DISHONOR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic in 10th aspected by malefics or debilitated/malefic-amsha 10th lord causes loss of honor",
+      "title_hi": "पापदृष्ट पापयुक्त दशम या नीच/पापराश्यंशस्थ दशमेश से मानहीनता",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_10.malefic_occupied",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "house_10_lord.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.in_malefic_sign_or_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-28-10H-MAL-DISHONOR-O01",
+          "polarity": "CAUTION",
+          "en": "Lack of social respect, recognition, or dignity.",
+          "hi": "मानसम्मान में कमी या तिरस्कार की आशंका।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-29A-10L-D9-MOVABLE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in a movable navamsha indicates frequent travel and movement",
+      "title_hi": "चरांशस्थ दशमेश से भ्रमणशीलता व यात्रा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.d9_modality",
+            "value": "MOVABLE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-29A-10L-D9-MOVABLE-O01",
+          "polarity": "NEUTRAL",
+          "en": "Frequent movement, wandering, or travel connected with occupation.",
+          "hi": "निरन्तर भ्रमण, संचार या यात्रा की प्रवृत्ति।",
+          "domains": [
+            "travel",
+            "career"
+          ],
+          "events": [
+            "relocation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-29B-10L-D9-FIXED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in a fixed navamsha indicates stability and settled life",
+      "title_hi": "स्थिरांशस्थ दशमेश से स्थिरता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.d9_modality",
+            "value": "FIXED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-29B-10L-D9-FIXED-O01",
+          "polarity": "SUPPORT",
+          "en": "Stability and steadiness in residence, status, and occupation.",
+          "hi": "निवास, पद और कार्यक्षेत्र में स्थिरता।",
+          "domains": [
+            "career",
+            "residence"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-29C-10L-D9-DUAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in a dual navamsha indicates excursions or roaming journeys",
+      "title_hi": "द्विदेह नवांशस्थ दशमेश से मृगयात्रा/भ्रमण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.d9_modality",
+            "value": "DUAL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-29C-10L-D9-DUAL-O01",
+          "polarity": "NEUTRAL",
+          "en": "Periodic roaming excursions or hunting/outdoor journeys.",
+          "hi": "आखेट, भ्रमण या आवर्ती यात्राओं के संकेत।",
+          "domains": [
+            "travel",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Term 'मृगयात्रा' literally denotes hunting excursion or wandering travel."
+      ]
+    },
+    {
+      "rule_id": "SC-08-30-6L-10H-SA-SERVANTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord in 10th and 10th lord with Saturn (or in kendra/trikona) indicate servants",
+      "title_hi": "दशमस्थ षष्ठेश व शनियुक्त दशमेश से दासी-दास प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_6_lord.house_from_lagna",
+            "value": 10
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.conjunct_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_10_lord.in_kendra_or_trikona",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-30-6L-10H-SA-SERVANTS-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates having male and female servants or attendants.",
+          "hi": "दास-दासी व सेवक-सहायकों की प्राप्ति का संकेत।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-31-10L-D9LORD-SA-6L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord of 10th lord connected with Saturn and 6th lord indicates many servants",
+      "title_hi": "दशमेश के नवांशपति का शनि व षष्ठेश से सम्बन्ध होने पर बहुदास योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.d9_lord.associated_with_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.d9_lord.associated_with_house_6_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-31-10L-D9LORD-SA-6L-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates a large retinue of servants or subordinates.",
+          "hi": "अनेक सेवकों व सहायकों के होने का संकेत।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-32-10H-MAL-KNEE-WEAK",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:32",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic association with 10th house/lord causes weakness in the knees",
+      "title_hi": "दशम भाव या दशमेश से पापयोग होने पर जानुदौर्बल्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_or_lord.malefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-32-10H-MAL-KNEE-WEAK-O01",
+          "polarity": "CAUTION",
+          "en": "Susceptibility to weakness or trouble in the knees.",
+          "hi": "घुटनों (जानु) में दुर्बलता या कष्ट की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "First half contains unclear token 'भुक्तिप्रश्ने' (likely 'पूर्तप्रश्ने'); only the explicit knee-weakness clause is encoded."
+      ]
+    },
+    {
+      "rule_id": "SC-08-33-4PLANETS-KENDRA-SANNYASA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:33",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Four planets conjoined in a kendra with dispositor in kendra/trikona yield renunciation",
+      "title_hi": "केन्द्र में चार ग्रहों की युति व तदीश केन्द्र/त्रिकोणस्थ होने पर प्रव्रज्या योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.max_planets_in_kendra",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.four_planet_dispositor_in_kendra_or_trikona",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-33-4PLANETS-KENDRA-SANNYASA-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong yoga for asceticism, renunciation (pravrajya), and spiritual detachment.",
+          "hi": "प्रव्रज्या, संन्यास और आध्यात्मिक वैराग्य का योग।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-34-1L-SA-UNASPECTED-SANNYASA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:34",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mutual aspect between weak lagna lord and Saturn without other aspects yields sannyasa",
+      "title_hi": "अन्य ग्रहों से अदृष्ट लग्नेश व शनि का परस्पर दृष्टि सम्बन्ध होने पर संन्यास योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.weak",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_1_lord.aspects_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.aspects_house_1_lord",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.aspected_by_other_planets",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-34-1L-SA-UNASPECTED-SANNYASA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical renunciation (sannyasa) yoga marked by detachment from worldly life.",
+          "hi": "संसारिक आसक्ति से विरक्ति व संन्यास योग।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-35-MO-SA-D3-D9-SANNYASA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:35",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Saturn's drekkana or Saturn/Mars navamsha aspected by Saturn yields sannyasa",
+      "title_hi": "शनि के द्रेष्काण या शनि-मंगल के नवांश में शनिदृष्ट चन्द्र से संन्यास योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_SA",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MO.d3_lord",
+                "value": "SA"
+              },
+              {
+                "op": "IN",
+                "fact": "MO.d9_lord",
+                "value": [
+                  "SA",
+                  "MA"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-35-MO-SA-D3-D9-SANNYASA-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates classical renunciation (sannyasa) tendency.",
+          "hi": "वैराग्य व संन्यास प्रवृत्ति का योग।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-36-SANNYASA-LORD-AFFLICTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:36",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sannyasa-yoga lord with Rahu, Gulika, or cruel amsha without benefics breaks renunciation",
+      "title_hi": "राहु, गुलिक या क्रूरांशयुक्त व शुभहीन संन्यासयोगाधिप से संन्यास भंग",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "sannyasa_lord.conjunct_RA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "sannyasa_lord.in_cruel_amsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "sannyasa_lord.conjunct_GULIKA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "sannyasa_lord.benefic_associated",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-36-SANNYASA-LORD-AFFLICTED-O01",
+          "polarity": "CAUTION",
+          "en": "Failure, disruption, or abandonment of renunciation vows.",
+          "hi": "संन्यास या वैराग्य व्रत में बाधा व भंग की आशंका।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-38-11L-KENDRA-TRIKONA-GAIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:38",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "11th lord in kendra, trikona, or 11th house produces financial gain",
+      "title_hi": "लाभेश के केन्द्र, त्रिकोण या लाभ भाव में होने पर धनलाभ",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.in_kendra",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.in_trikona",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.house_from_lagna",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-38-11L-KENDRA-TRIKONA-GAIN-O01",
+          "polarity": "SUPPORT",
+          "en": "Steady financial gains and fulfillment of income prospects.",
+          "hi": "धनलाभ व आय में वृद्धि का योग।",
+          "domains": [
+            "finance",
+            "wealth"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse adds 'लाभे वा पापसंयुक्ते' (malefic in 11th upachaya house also often considered gainful in classical texts)."
+      ]
+    },
+    {
+      "rule_id": "SC-08-39-2L-11L-EXCHANGE-GAIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:39",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exchange between 2nd and 11th lords or both in kendras brings financial gain",
+      "title_hi": "धनेश-लाभेश का परिवर्तन योग या दोनों का केन्द्रस्थ होना धनलाभदायक",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_2_lord.house_from_lagna",
+                "value": 11
+              },
+              {
+                "op": "EQ",
+                "fact": "house_11_lord.house_from_lagna",
+                "value": 2
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_2_lord.in_kendra",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_11_lord.in_kendra",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-39-2L-11L-EXCHANGE-GAIN-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong acquisition and accumulation of wealth.",
+          "hi": "उत्तम धनलाभ और संचय का योग।",
+          "domains": [
+            "finance",
+            "wealth"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-40-11H-SHUBHA-KARTARI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:40",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "11th house or 11th lord hemmed by benefics or in Paravata+ varga yields financial gain",
+      "title_hi": "शुभमध्यस्थ या पारावतादि अंशगत लाभ भाव/लाभेश से धनलाभ",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_11.hemmed_by_benefics",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.hemmed_by_benefics",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.in_paravatadi_varga",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-40-11H-SHUBHA-KARTARI-O01",
+          "polarity": "SUPPORT",
+          "en": "Protected and flourishing income resulting in substantial gains.",
+          "hi": "सुरक्षित व निरन्तर धनलाभ का योग।",
+          "domains": [
+            "finance",
+            "wealth"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-41-11L-DISP-BEN-GAIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:41",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dispositor of 11th lord aspected by and hemmed between benefics brings financial gain",
+      "title_hi": "शुभदृष्ट व शुभमध्यस्थ लाभेश के राशिनाथ से धनलाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.dispositor.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.dispositor.hemmed_by_benefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-41-11L-DISP-BEN-GAIN-O01",
+          "polarity": "SUPPORT",
+          "en": "Favorable financial inflows and profitable opportunities.",
+          "hi": "धनलाभ व लाभकारी अवसरों की प्राप्ति।",
+          "domains": [
+            "finance",
+            "wealth"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-42-11L-D9LORD-2L-ASP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:42",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic navamsha lord of 11th lord aspected by 2nd lord yields financial gain",
+      "title_hi": "लाभेश का शुभ नवांशपति धनेश से दृष्ट होने पर धनलाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.d9_lord.is_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.d9_lord.aspected_by_house_2_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-42-11L-D9LORD-2L-ASP-O01",
+          "polarity": "SUPPORT",
+          "en": "Reliable financial gains through wealth-generating connections.",
+          "hi": "धनलाभ व आर्थिक समृद्धि का योग।",
+          "domains": [
+            "finance",
+            "wealth"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-43-11L-D3LORD-10L-ASP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:43",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic drekkana lord of 11th lord aspected by 10th lord yields financial gain",
+      "title_hi": "लाभेश का शुभ द्रेष्काणपति कर्मेश से दृष्ट होने पर धनलाभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.d3_lord.is_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.d3_lord.aspected_by_house_10_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-43-11L-D3LORD-10L-ASP-O01",
+          "polarity": "SUPPORT",
+          "en": "Financial gains arising through career and professional efforts.",
+          "hi": "कर्म व आजीविका के माध्यम से धनलाभ।",
+          "domains": [
+            "finance",
+            "career"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-44A-11H-MAL-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:44",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic association with the 11th house/lord causes financial loss",
+      "title_hi": "पापग्रहों के सम्बन्ध से धनहानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_or_lord.malefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-44A-11H-MAL-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of financial loss or diminished income.",
+          "hi": "धनहानि व आय में कमी की आशंका।",
+          "domains": [
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-44B-11L-DIR-GAIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:44",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Wealth accrues from the direction signified by the 11th lord",
+      "title_hi": "लाभेश द्वारा निर्दिष्ट दिशा से धनप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.present",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-44B-11L-DIR-GAIN-O01",
+          "polarity": "SUPPORT",
+          "en": "Financial gain comes from the geographical direction ruled by the 11th lord.",
+          "hi": "लाभेश ग्रह की दिशा से धनप्राप्ति की संभावना।",
+          "domains": [
+            "finance",
+            "travel"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Uses standard planetary directional mapping; verses 45 and 52 repeat the same directional principle."
+      ]
+    },
+    {
+      "rule_id": "SC-08-46-11H-OR-11L-MAL-DESTR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:46",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic in 11th house or 11th lord associated with malefics causes loss/destruction of wealth",
+      "title_hi": "लाभ में पापग्रह या पापसम्बन्धित लाभेश से धननाश",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_11.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.malefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-46-11H-OR-11L-MAL-DESTR-O01",
+          "polarity": "CAUTION",
+          "en": "Financial loss, erosion, or setback in gains.",
+          "hi": "धनहानि या संचित लाभ के नाश की आशंका।",
+          "domains": [
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-47-11L-STRONG-EAR-ORN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:47",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong benefic 11th lord aspected by benefics grants ear ornaments/adornment",
+      "title_hi": "बलवान, शुभदृष्ट सौम्य लाभेश से कर्णाभरण प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.is_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-47-11L-STRONG-EAR-ORN-O01",
+          "polarity": "SUPPORT",
+          "en": "Acquisition of ear ornaments and healthy auditory comfort.",
+          "hi": "कर्णाभरण प्राप्ति व कानों से सम्बन्धित शुभता।",
+          "domains": [
+            "wealth",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-48-11L-MAL-EAR-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:48",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic association with the 11th lord causes loss of ear ornaments/comfort",
+      "title_hi": "पापग्रह सम्बन्ध से कर्णाभरण नाश व कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.malefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-48-11L-MAL-EAR-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of ear ornaments or discomfort concerning the ears.",
+          "hi": "कर्णाभरण की हानि या कानों में असुविधा।",
+          "domains": [
+            "wealth",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-49A-11L-3L-BEN-EAR-COMFORT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:49",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "11th or 3rd lord associated with benefics confers ear comfort and healthy hearing",
+      "title_hi": "लाभेश या तृतीयेश के शुभसम्बन्ध से कर्णसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_or_3_lord.benefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-49A-11L-3L-BEN-EAR-COMFORT-O01",
+          "polarity": "SUPPORT",
+          "en": "Healthy hearing and comfort regarding the ears.",
+          "hi": "कानों का स्वास्थ्य व श्रवण सुख।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-49B-11L-3L-MAL-EAR-DISEASE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:49",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "11th or 3rd lord associated with malefics causes ear disease",
+      "title_hi": "लाभेश या तृतीयेश के पापसम्बन्ध से कर्णरोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_or_3_lord.malefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-49B-11L-3L-MAL-EAR-DISEASE-O01",
+          "polarity": "CAUTION",
+          "en": "Susceptibility to ear ailments or hearing trouble.",
+          "hi": "कर्णरोग या श्रवण सम्बन्धी कष्ट की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-50-11L-BEN-ELDER-SIB-LONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:50",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic association with 11th lord grants longevity to elder siblings",
+      "title_hi": "शुभसम्बन्ध से ज्येष्ठ भ्राता-भगिनी को दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.benefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-50-11L-BEN-ELDER-SIB-LONG-O01",
+          "polarity": "SUPPORT",
+          "en": "Favorable longevity and well-being for elder siblings.",
+          "hi": "ज्येष्ठ भ्राता या बहन के लिए दीर्घायु व शुभ फल।",
+          "domains": [
+            "siblings",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-51-11L-MAL-ELDER-SIB-HARM",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:51",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic association or aspect on 11th lord harms elder siblings' longevity",
+      "title_hi": "पापयुक्त या पापदृष्ट लाभेश से ज्येष्ठ भ्राता की हानि",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.malefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_11_lord.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-51-11L-MAL-ELDER-SIB-HARM-O01",
+          "polarity": "CAUTION",
+          "en": "Reduced longevity or hardship affecting elder siblings.",
+          "hi": "ज्येष्ठ भाई-बहनों के स्वास्थ्य या आयु में प्रतिकूलता।",
+          "domains": [
+            "siblings",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-54-12H-MAL-SINFUL-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:54",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th house with malefics, malefic 12th lord, aspected by malefic causes sinful/improper expenditure",
+      "title_hi": "पापयुक्त व्यय, पाप व्ययेश व पापदृष्टि से पापमूलक धनव्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.is_natural_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-54-12H-MAL-SINFUL-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Money spent on improper, wasteful, or unrighteous causes.",
+          "hi": "अनुचित या पापमूलक कार्यों में धनव्यय की आशंका।",
+          "domains": [
+            "finance",
+            "ethics"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-55-12H-SA-MANDI-CRUEL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:55",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th house/lord with Saturn, Mandi, and Gulika in cruel amsha causes sinful expenditure",
+      "title_hi": "शनि, मान्दि, गुलिक व क्रूरांशगत व्यय या व्ययेश से पापमूलक धनव्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.conjunct_SA_MANDI_GULIKA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.in_cruel_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-55-12H-SA-MANDI-CRUEL-O01",
+          "polarity": "CAUTION",
+          "en": "Expenditure driven by improper, harmful, or burdensome causes.",
+          "hi": "पापमूलक या कष्टकारी कारणों से धनव्यय।",
+          "domains": [
+            "finance",
+            "ethics"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-56-12L-D9LORD-BEN-DHARMA-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:56",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic navamsha lord of 12th lord in benefic amsha/Kartari causes dharmic expenditure",
+      "title_hi": "व्ययेश का शुभ नवांशपति, शुभांश व शुभमध्यस्थ होने पर धर्ममूलक धनव्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.d9_lord.is_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.d9_lord.in_benefic_amsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.d9_lord.hemmed_by_benefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-56-12L-D9LORD-BEN-DHARMA-EXP-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealth is spent on righteous, charitable, and dharmic purposes.",
+          "hi": "धर्म, दान और शुभ कार्यों में धनव्यय।",
+          "domains": [
+            "finance",
+            "spirituality",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-57-JU-VE-ME-MO-12H-DHARMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:57",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter-Venus or benefic-aspected Mercury-Moon in 12th in Paravata+ varga bring dharmic expenditure",
+      "title_hi": "व्यय में गुरु-शुक्र या शुभदृष्ट बुध-चन्द्र पारावतादि अंश में होने पर धर्ममूलक व्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "JU.house_from_lagna",
+                    "value": 12
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "VE.house_from_lagna",
+                    "value": 12
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "ME.house_from_lagna",
+                    "value": 12
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MO.house_from_lagna",
+                    "value": 12
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "ME_MO.aspected_by_benefic",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_occupants.in_paravatadi_varga",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-57-JU-VE-ME-MO-12H-DHARMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Generous expenditure toward dharma, charity, and sacred deeds.",
+          "hi": "धार्मिक व परोपकारी कार्यों में सार्थक धनव्यय।",
+          "domains": [
+            "finance",
+            "spirituality",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-58-12L-KENDRA-TRI-MAL-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:58",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord in trikona/kendra aspected by malefics or in enemy shashtyamsha causes improper expenditure",
+      "title_hi": "त्रिकोण/केन्द्रस्थ पापदृष्ट या परषष्ट्यंशगत व्ययेश से पापमूलक व्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_kendra_or_trikona",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.in_cruel_shashtyamsha",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-58-12L-KENDRA-TRI-MAL-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Expenses incurred for improper or unrighteous reasons.",
+          "hi": "अनुचित या पापमूलक कारणों से व्यय।",
+          "domains": [
+            "finance",
+            "ethics"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-59-12L-MAL-10L-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:59",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord linked with malefic 10th lord in enemy/debilitated varga causes improper expenditure",
+      "title_hi": "शत्रु-नीचांश में पापी दशमेश से युक्त/दृष्ट व्ययेश से पापमूलक व्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.is_natural_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.associated_with_house_10_lord",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_12_lord.dignity",
+            "value": [
+              "ENEMY",
+              "DEBILITATED"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-59-12L-MAL-10L-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Financial drain tied to flawed actions or unrighteous conduct.",
+          "hi": "अनुचित कर्मों के कारण धनव्यय की आशंका।",
+          "domains": [
+            "finance",
+            "career",
+            "ethics"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-60-12L-BEN-10L-DHARMA-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:60",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord linked with benefic 10th lord in exalted/friend/own varga causes dharmic expenditure",
+      "title_hi": "स्वोच्च-मित्र-स्ववर्ग में शुभ दशमेश से युक्त/दृष्ट व्ययेश से धर्ममूलक व्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.is_natural_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.associated_with_house_10_lord",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_12_lord.dignity",
+            "value": [
+              "EXALTED",
+              "FRIEND",
+              "OWN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-60-12L-BEN-10L-DHARMA-EXP-O01",
+          "polarity": "SUPPORT",
+          "en": "Money spent constructively on dharma, charity, and virtuous deeds.",
+          "hi": "धार्मिक व शुभ कर्मों में धनव्यय।",
+          "domains": [
+            "finance",
+            "spirituality",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-61-12L-WEAK-6L-ENEMY-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:61",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak 12th lord linked with 6th lord or Gulika causes expenditure due to enemies",
+      "title_hi": "बलहीन व षष्ठेश/गुलिकयुक्त व्ययेश से शत्रुमूलक धनव्यय",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.associated_with_house_6_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.conjunct_GULIKA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-61-12L-WEAK-6L-ENEMY-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Financial loss or outflow caused by enemies, disputes, or rivals.",
+          "hi": "शत्रुओं, विवाद या विरोधियों के कारण धनव्यय।",
+          "domains": [
+            "finance",
+            "conflict",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-62-12L-WEAK-7L-SPOUSE-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:62",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord linked with weak 7th lord in cruel amsha causes loss due to spouse/women",
+      "title_hi": "बलहीन व क्रूरांशस्थ दारेश से युक्त/दृष्ट व्ययेश से स्त्रीहेतु धननाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.associated_with_house_7_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_cruel_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-62-12L-WEAK-7L-SPOUSE-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Financial loss or heavy expenditure connected with spouse or women.",
+          "hi": "जीवनसाथी या स्त्री पक्ष से धननाश/व्यय।",
+          "domains": [
+            "finance",
+            "marriage"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-63-12L-WEAK-MA-SIB-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:63",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord linked with weak Mars in cruel amsha causes loss due to brothers/siblings",
+      "title_hi": "बलहीन व क्रूरांशस्थ भौम से युक्त/दृष्ट व्ययेश से भ्रातृमूलक धनक्षय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MA.weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.associated_with_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_cruel_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-63-12L-WEAK-MA-SIB-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Financial depletion stemming from brothers or siblings.",
+          "hi": "भाइयों या सहोदरों के कारण धनक्षय।",
+          "domains": [
+            "finance",
+            "siblings"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-64-12L-WEAK-5L-CHILD-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:64",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord linked with weak 5th lord in cruel amsha causes expenditure due to children",
+      "title_hi": "बलहीन व क्रूरांशस्थ पंचमेश से युक्त/दृष्ट व्ययेश से पुत्रमूलक धनव्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.associated_with_house_5_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_cruel_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-64-12L-WEAK-5L-CHILD-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Financial outflow or strain connected with children.",
+          "hi": "संतान के कारण धनव्यय या आर्थिक दबाव।",
+          "domains": [
+            "finance",
+            "children"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-65-12L-9L-SU-FATHER-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:65",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord linked with 9th lord or Sun (father karaka) causes expenditure due to father",
+      "title_hi": "नवमेश या पितृकारक सूर्य से युक्त/दृष्ट व्ययेश से पितृमूलक धनव्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.associated_with_house_9_lord",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.associated_with_SU",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-65-12L-9L-SU-FATHER-EXP-O01",
+          "polarity": "MIXED",
+          "en": "Expenditure incurred on account of or for the father.",
+          "hi": "पिता के निमित्त या पितृपक्ष से धनव्यय।",
+          "domains": [
+            "finance",
+            "father"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-66-12L-4L-MO-MOTHER-EXP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:66",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord linked with 4th lord or Moon (mother karaka) with malefic causes expenditure due to mother",
+      "title_hi": "चतुर्थेश/मातृकारक से युक्त/दृष्ट व क्रूरान्वित व्ययेश से मातृमूलक धनव्यय",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.associated_with_house_4_lord",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.associated_with_MO",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.malefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-66-12L-4L-MO-MOTHER-EXP-O01",
+          "polarity": "CAUTION",
+          "en": "Expenditure or financial strain related to the mother.",
+          "hi": "माता के निमित्त या मातृपक्ष से धनव्यय।",
+          "domains": [
+            "finance",
+            "mother"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-67-12L-WEAK-DEB-DEFORMITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:67",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak 12th lord in cruel or debilitated sign/amsha indicates bodily deformity/impairment",
+      "title_hi": "बलहीन, क्रूर या नीच राशि/नवांशस्थ व्ययेश से देहवैकल्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.weak",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.in_cruel_amsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_12_lord.d9_debilitated",
+                "value": true
+              },
+              {
+                "op": "DIGNITY",
+                "fact": "house_12_lord.dignity",
+                "value": "DEBILITATED"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-67-12L-WEAK-DEB-DEFORMITY-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of physical impairment, disability, or bodily weakness.",
+          "hi": "शारीरिक दुर्बलता या अंगवैकल्य की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-68-12H-MANY-MAL-DEFORMITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:68",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Many malefics with Saturn and Mandi/Gulika in 12th house/lord indicate bodily deformity",
+      "title_hi": "व्यय या व्ययेश में बहुपाप, शनि व मान्दि/गुलिक के योग से देहवैकल्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.multiple_malefics_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.conjunct_SA_MANDI_GULIKA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-68-12H-MANY-MAL-DEFORMITY-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of bodily impairment or physical affliction.",
+          "hi": "देहवैकल्य या शारीरिक कष्ट की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-69-12L-CRUEL-DOWNFALL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:69",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord in malefic/cruel sign and amsha conjunct/aspected by malefics warns of moral downfall",
+      "title_hi": "पाप-क्रूर राशि/अंश में पापयुक्त व पापदृष्ट व्ययेश से नरकपतन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_malefic_sign_or_amsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.malefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-69-12L-CRUEL-DOWNFALL-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of severe moral downfall (naraka-patana) after life.",
+          "hi": "शास्त्रीय चेतावनी: अधोगति या नरकपतन का संकेत।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-70-12H-RA-MANDI-6L-8L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:70",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu and Mandi in 12th aspected by 6th lord or conjunct 8th lord warn of downfall",
+      "title_hi": "व्यय में राहु-मान्दि पर षष्ठेश दृष्टि या अष्टमेश योग से नरकपतन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "RA.house_from_lagna",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "MANDI.house_from_lagna",
+            "value": 12
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_12.aspected_by_house_6_lord",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_8_lord.house_from_lagna",
+                "value": 12
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-70-12H-RA-MANDI-6L-8L-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of lower after-death state (naraka-patana).",
+          "hi": "शास्त्रीय चेतावनी: पतन या अधोगति का संकेत।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-71-12L-CRUEL-D60-DOWNFALL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:71",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord in cruel shashtyamsha aspected by cruel planet warns of downfall",
+      "title_hi": "क्रूर षष्ट्यंशगत व क्रूरदृष्ट व्ययेश से नरकपतन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_cruel_shashtyamsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-71-12L-CRUEL-D60-DOWNFALL-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of severe downfall (naraka-patana).",
+          "hi": "शास्त्रीय चेतावनी: नरकपतन या अधोगति का संकेत।",
+          "domains": [
+            "spirituality",
+            "ethics"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-73-D3-LUMINARY-LOKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:73",
+      "verse_start": "20",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Stronger luminary's drekkana lord determines after-death realm (Deva/Pitri/Tiryak/Naraka)",
+      "title_hi": "बलवान सूर्य-चन्द्र के द्रेष्काणपति से दैविक, पितृ, तिर्यक् व नरक लोक का निर्धारण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "stronger_luminary.d3_lord.present",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-73-D3-LUMINARY-LOKA-O01",
+          "polarity": "NEUTRAL",
+          "en": "Jupiter indicates Deva realm; Moon/Venus Pitri realm; Sun/Mars animal (tiryak) realm; Mercury/Saturn lower (naraka) realm.",
+          "hi": "गुरु से देवलोक, चन्द्र-शुक्र से पितृलोक, सूर्य-मंगल से तिर्यक् लोक तथा बुध-शनि से नरकलोक का संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Combines verse 20 (definition) and verse 21 (realm mapping)."
+      ]
+    },
+    {
+      "rule_id": "SC-08-74-D3-LORD-DIGNITY-LOKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:74",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dignity of the drekkana lord qualifies the after-death realm as superior, equal, or inferior",
+      "title_hi": "उक्त द्रेष्काणपति के उच्च, सम या नीच होने पर श्रेष्ठ, सम या नीच लोकप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "stronger_luminary.d3_lord.dignity_evaluated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-74-D3-LORD-DIGNITY-LOKA-O01",
+          "polarity": "MIXED",
+          "en": "Exalted lord grants a superior realm, neutral an average realm, and debilitated a lower realm.",
+          "hi": "उच्चस्थ से श्रेष्ठ लोक, सम से सम लोक और नीचस्थ से निम्न लोक की प्राप्ति।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-75-12H-BEN-EXALT-SVARGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:75",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted benefic in 12th aspected by benefics in Devalokamsha confers heaven (svarga)",
+      "title_hi": "देवलोकस्थ, शुभदृष्ट व स्वोच्च शुभ ग्रह व्यय में होने पर स्वर्गप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12.has_exalted_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_benefic.in_devalokamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-75-12H-BEN-EXALT-SVARGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical indication of attaining heavenly realms (svarga).",
+          "hi": "स्वर्गप्राप्ति व शुभ परलोक का संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-76-JU-10L-12H-BEN-SVARGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:76",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter as 10th lord placed in 12th house aspected by benefics confers heaven (svarga)",
+      "title_hi": "दशमेश गुरु व्यय भाव में शुभदृष्ट होने पर स्वर्गप्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_10_lord.planet",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.house_from_lagna",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-76-JU-10L-12H-BEN-SVARGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical indication of elevated after-death state (svarga).",
+          "hi": "स्वर्गप्राप्ति व आध्यात्मिक उच्च गति का योग।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-77-12L-BEN-EYE-GOOD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:77",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord (left eye lord) conjunct benefics in auspicious amsha yields healthy left eye",
+      "title_hi": "शुभयुक्त, शोभनांश व शुभसम्बन्धित व्ययेश से वामाक्ष (बाएँ नेत्र) का शुभ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.benefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_auspicious_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-77-12L-BEN-EYE-GOOD-O01",
+          "polarity": "SUPPORT",
+          "en": "Good health and auspiciousness for the left eye (and feet).",
+          "hi": "बाएँ नेत्र व पैरों के लिए शुभ व स्वस्थ फल।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-78-12L-MAL-EYE-FEET-HARM",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:78",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted 12th lord indicates harm to left eye and feet",
+      "title_hi": "अन्यथा (पापसम्बन्ध होने पर) नेत्र और पाद की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.benefic_associated",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-78-12L-MAL-EYE-FEET-HARM-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of impairment or trouble to the left eye and feet.",
+          "hi": "बाएँ नेत्र और पैरों में कष्ट या हानि की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-80-12H-BEN-BED-COMFORT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:80",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th house and 12th lord connected with benefics bestow palanquin, couch, and bed comforts",
+      "title_hi": "व्यय भाव व व्ययेश का शुभसम्बन्ध होने पर दोला, मञ्च व शयनसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.benefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-80-12H-BEN-BED-COMFORT-O01",
+          "polarity": "SUPPORT",
+          "en": "Enjoys conveyances (palanquin), fine couches, and restful bed comforts.",
+          "hi": "पालकी, उत्तम शय्या व सुखद विश्राम की प्राप्ति।",
+          "domains": [
+            "residence",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-81-12L-EXALT-BEN-COUCH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:81",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted 12th lord in auspicious varga aspected by benefics grants luxurious couch/bed",
+      "title_hi": "स्वोच्च, शुभवर्ग व शुभदृष्ट व्ययेश से पर्यंकशयन सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "house_12_lord.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.in_auspicious_varga",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-81-12L-EXALT-BEN-COUCH-O01",
+          "polarity": "SUPPORT",
+          "en": "Enjoys luxurious bed comforts and plush repose.",
+          "hi": "उत्तम पर्यंक व विलासितापूर्ण शयनसुख।",
+          "domains": [
+            "residence",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-82-12L-PARAMOCHCHA-JEWELED-BED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:82",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Deeply exalted 12th lord aspected by 9th lord grants ornate, jeweled bed comfort",
+      "title_hi": "परमोच्च व भाग्येशदृष्ट व्ययेश से मणिरत्नविभूषित विचित्र मञ्चशयन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "house_12_lord.dignity",
+            "value": "DEEP_EXALTED"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.aspected_by_house_9_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-82-12L-PARAMOCHCHA-JEWELED-BED-O01",
+          "polarity": "SUPPORT",
+          "en": "Exceptional comfort with ornate, gem-adorned couches and luxury.",
+          "hi": "रत्नजड़ित व अत्यंत वैभवशाली शयनसुख।",
+          "domains": [
+            "residence",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-83-12H-MAL-NO-BED-COMFORT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:83",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th house/lord with malefics in cruel amsha aspected by malefics denies bed comfort",
+      "title_hi": "पापसम्बन्धित, क्रूरांश व क्रूरदृष्ट व्यय/व्ययेश से शयनसुख का अभाव",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.malefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.in_cruel_amsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12_or_lord.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-83-12H-MAL-NO-BED-COMFORT-O01",
+          "polarity": "CAUTION",
+          "en": "Lack of restful sleep and domestic bed comforts.",
+          "hi": "शयनसुख व विश्राम में कमी।",
+          "domains": [
+            "residence",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-84-12L-MAL-DIGNIFIED-BED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:84",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Even a malefic 12th lord in exalted, friend, or own sign grants bed comfort",
+      "title_hi": "पापग्रह होते हुए भी स्वोच्च, मित्र या स्वराशिस्थ व्ययेश से शयनसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_12_lord.is_natural_malefic",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_12_lord.dignity",
+            "value": [
+              "EXALTED",
+              "FRIEND",
+              "OWN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-84-12L-MAL-DIGNIFIED-BED-O01",
+          "polarity": "SUPPORT",
+          "en": "Well-dignified 12th lord (even if naturally malefic) still confers bed comforts.",
+          "hi": "उच्च, मित्र या स्वराशिस्थ होने पर पाप व्ययेश भी शयनसुख देता है।",
+          "domains": [
+            "residence",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-85-1L-DEB-12H-NO-BED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:85",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated or 12th-house lagna lord aspected by enemy lord with Saturn/Mandi denies bed comfort",
+      "title_hi": "नीच या व्ययस्थ लग्नेश शत्रुदृष्ट व शनि-मान्दि-गुलिकयुक्त होने पर शयनसुख नहीं",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "DIGNITY",
+                "fact": "house_1_lord.dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_1_lord.house_from_lagna",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.aspected_by_enemy_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.conjunct_SA_MANDI_GULIKA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-85-1L-DEB-12H-NO-BED-O01",
+          "polarity": "CAUTION",
+          "en": "Deprivation of restful sleep and comfortable residence.",
+          "hi": "शयनसुख व मानसिक विश्राम का अभाव।",
+          "domains": [
+            "residence",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-86-5H-VE-MO-GODDESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:86",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house conjunct or aspected by Venus or Moon indicates worship of a female deity",
+      "title_hi": "पंचम भाव में शुक्र या चन्द्र के योग/दृष्टि से स्त्रीदेवता की उपासना",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_or_aspected_by_VE",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_or_aspected_by_MO",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-86-5H-VE-MO-GODDESS-O01",
+          "polarity": "SUPPORT",
+          "en": "Devotional inclination toward a feminine deity (Devi/Shakti).",
+          "hi": "स्त्रीदेवता (देवी/शक्ति) की उपासना में प्रवृत्ति।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-87A-5H-MALE-DEITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:87",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house occupied by masculine planet indicates worship of a male deity",
+      "title_hi": "पंचम भाव में पुंग्रह के योग से पुंदेवता की उपासना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.occupied_by_masculine_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-87A-5H-MALE-DEITY-O01",
+          "polarity": "SUPPORT",
+          "en": "Devotional inclination toward a masculine deity.",
+          "hi": "पुरुष देवता की उपासना में प्रवृत्ति।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-87B-5H-SU-SURYA-SHIVA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:87",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house connected with Sun indicates worship of Surya or Shiva",
+      "title_hi": "पंचम में सूर्य सम्बन्ध होने पर सूर्य या शंकर की उपासना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_SU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-87B-5H-SU-SURYA-SHIVA-O01",
+          "polarity": "SUPPORT",
+          "en": "Devotion directed toward Surya or Lord Shiva.",
+          "hi": "सूर्य अथवा भगवान शंकर की उपासना का संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-88A-5H-MO-YAKSHINI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:88",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon connected with 5th house indicates Yakshini worship",
+      "title_hi": "पंचम में चन्द्र सम्बन्ध होने पर यक्षिणी देवता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_MO",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-88A-5H-MO-YAKSHINI-O01",
+          "polarity": "NEUTRAL",
+          "en": "Indicates classical association with Yakshini deity worship.",
+          "hi": "शास्त्रीय रूप से यक्षिणी उपासना का संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-88B-5H-MA-SKANDA-BHAIRAVA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:88",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars (implied) with benefic aspect in 5th indicates Skanda or Bhairava worship",
+      "title_hi": "पंचम में मंगल (अर्थतः) व शुभदृष्टि होने पर स्कन्द या भैरव की उपासना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-88B-5H-MA-SKANDA-BHAIRAVA-O01",
+          "polarity": "NEUTRAL",
+          "en": "Devotion directed toward Skanda (Kartikeya) or Bhairava.",
+          "hi": "स्कन्द (कार्तिकेय) या भैरव की उपासना का संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Sanskrit omits the planet word 'भौमे' here; Mars is universally inferred from planetary order between Moon (v36a) and Mercury (v37a)."
+      ]
+    },
+    {
+      "rule_id": "SC-08-89A-5H-ME-SHARADA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:89",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury connected with 5th house indicates worship of Sharada (Saraswati)",
+      "title_hi": "पंचम में बुध सम्बन्ध होने पर शारदा (सरस्वती) की उपासना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_ME",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-89A-5H-ME-SHARADA-O01",
+          "polarity": "SUPPORT",
+          "en": "Devotion directed toward Goddess Sharada (Saraswati).",
+          "hi": "माँ शारदा (सरस्वती) की उपासना का संकेत।",
+          "domains": [
+            "spirituality",
+            "education"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-89B-5H-JU-VISHNU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:89",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter connected with 5th house indicates sattvik worship of Vishnu",
+      "title_hi": "पंचम में गुरु सम्बन्ध होने पर सात्विक विष्णु उपासना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-89B-5H-JU-VISHNU-O01",
+          "polarity": "SUPPORT",
+          "en": "Pure, sattvik devotion directed toward Lord Vishnu.",
+          "hi": "सात्विक भगवान विष्णु की उपासना का संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-89C-5H-VE-CHAMUNDA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:89",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus connected with 5th house indicates worship of Chamunda",
+      "title_hi": "पंचम में शुक्र सम्बन्ध होने पर चामुण्डा की उपासना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_VE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-89C-5H-VE-CHAMUNDA-O01",
+          "polarity": "NEUTRAL",
+          "en": "Indicates classical association with Goddess Chamunda worship.",
+          "hi": "शास्त्रीय रूप से चामुण्डा उपासना का संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-90A-5H-SA-FIERCE-DEITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:90",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn connected with 5th house indicates fierce/cremation-ground deity",
+      "title_hi": "पंचम में शनि सम्बन्ध होने पर श्मशाननिलया/प्रेताशनी उग्र देवता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_SA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-90A-5H-SA-FIERCE-DEITY-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indication of fierce or tamasic deity association.",
+          "hi": "उग्र या तामसिक देवता की उपासना का शास्त्रीय संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-90B-5H-RA-KE-FIERCE-DEITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:90",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu or Ketu connected with 5th house indicates fierce/afflicting deity",
+      "title_hi": "पंचम में राहु-केतु योग होने पर परपीड़न देवता",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_RA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.associated_with_KE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-90B-5H-RA-KE-FIERCE-DEITY-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indication of harsh/harm-inflicting deity association.",
+          "hi": "उग्र या परपीड़न देवता की उपासना का शास्त्रीय संकेत।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-91-5H-PLANET-DIGNITY-MOTIVE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:91",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted/friendly-amsha 5th-house deity planet indicates worship for self; otherwise for others",
+      "title_hi": "स्वोच्च या मित्रांशस्थ उक्त ग्रह होने पर स्वार्थ, अन्यथा परार्थ उपासना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.deity_planet.in_exalted_or_friend_amsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-91-5H-PLANET-DIGNITY-MOTIVE-O01",
+          "polarity": "MIXED",
+          "en": "Worship performed primarily for one's own spiritual/personal benefit; otherwise directed outward for others.",
+          "hi": "उपासना मुख्यतः स्वार्थसिद्धि हेतु; अन्यथा परार्थ के निमित्त।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-92-5H-PLANET-AMSHA-NATURE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:92",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic-aspected soft-amsha deity planet yields gentle form; cruel amsha yields fierce form",
+      "title_hi": "शुभदृष्ट व मृद्वंशगत ग्रह से सौम्यता, क्रूरांश से क्रूरता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.deity_planet.present",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-92-5H-PLANET-AMSHA-NATURE-O01",
+          "polarity": "MIXED",
+          "en": "Benefic aspect and soft amsha indicate a benign deity form; cruel amsha indicates a fierce form.",
+          "hi": "शुभदृष्टि व मृद्वंश में सौम्य स्वरूप तथा क्रूरांश में उग्र स्वरूप।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-93-5L-1L-FRIEND-MANTRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:93",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord friendly to lagna lord makes mantra/deity favorable",
+      "title_hi": "लग्नाधिप का मंत्रेश (पंचमेश) मित्र होने पर मंत्र व देवता मित्रवत्",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5_lord_lagna_lord.relationship",
+            "value": "FRIEND"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-93-5L-1L-FRIEND-MANTRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Harmonious, supportive response from mantra practice and tutelary deity.",
+          "hi": "मंत्र और इष्टदेवता से अनुकूल व मित्रवत् फल।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": [
+            "spiritual_practice"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-94A-5L-1L-ENEMY-MANTRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:94",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord inimical to lagna lord makes mantra/deity unfavorable",
+      "title_hi": "लग्नाधिप का मंत्रेश शत्रु होने पर मंत्र व देवता प्रतिकूल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5_lord_lagna_lord.relationship",
+            "value": "ENEMY"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-94A-5L-1L-ENEMY-MANTRA-O01",
+          "polarity": "CAUTION",
+          "en": "Friction or adverse reaction in mantra/deity practice.",
+          "hi": "मंत्र या उपासना से अपेक्षित सिद्धि में प्रतिकूलता।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-08-94B-5L-1L-NEUTRAL-MANTRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:94",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord neutral to lagna lord produces neutral mantra/deity effect",
+      "title_hi": "लग्नाधिप का मंत्रेश सम होने पर सम फल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5_lord_lagna_lord.relationship",
+            "value": "NEUTRAL"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-08-94B-5L-1L-NEUTRAL-MANTRA-O01",
+          "polarity": "NEUTRAL",
+          "en": "Neutral, balanced results from mantra and deity practice.",
+          "hi": "मंत्र व उपासना से मध्यम या सम फल।",
+          "domains": [
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

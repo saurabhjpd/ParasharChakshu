@@ -1,0 +1,733 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH22-23-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 22-23",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-22-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:669",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Kalachakra Dasha irregular leap (Gati) at Cancer/Scorpio/Pisces junction yields distress",
+      "title_hi": "कालचक्र दशा में कर्क, वृश्चिक व मीन संधि पर मण्डूक/अश्व-प्लुति/सिंहावलोक गति दुःखद फल देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "dasha.system", "value": "KALACHAKRA"},
+          {"op": "IN", "fact": "dasha.transition_rashi_sandhi", "value": ["CANCER", "SCORPIO", "PISCES"]},
+          {"op": "IN", "fact": "dasha.kalachakra_gati", "value": ["MANDUKA_GATI", "MARKATA_OR_ASHWA_PLUTI", "SIMHAVALOKA"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-22-12-O01",
+          "polarity": "CAUTION",
+          "en": "The Kalachakra Dasha transition across these three irregular leaps tends to produce sorrow, strain, or adverse shifts.",
+          "hi": "इन तीनों विषम गतियों (मण्डूक, प्लुति, सिंहावलोक) वाली कालचक्र दशान्तर संधि दुःख, कष्ट या प्रतिकूल परिवर्तन का संकेत देती है।",
+          "domains": ["dasha_timing", "general_wellbeing"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource reads 'अश्वरप्लुतिश्च' (likely OCR for अश्वप्लुति/मर्कटप्लुति); verify exact term against print edition.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-22-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:673",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "End of Utpanna, Adhana, Kshema/Maha, or Vipat/Pratyari/Vadha star-lord dashas signals critical vulnerability",
+      "title_hi": "उत्पन्न (5वें), आधान (8वें), क्षेम/महा तथा विपत्/प्रत्यरि/वध तारा के स्वामी की दशा का अंत अत्यंत संवेदनशील होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "dasha.special_tara_system", "value": ["UTPANNA_5TH", "ADHANA_8TH", "KSHEMA_MAHA", "VIPAT_3RD", "PRATYARI_5TH", "VADHA_7TH"]},
+          {"op": "EQ", "fact": "dasha.phase", "value": "ENDING"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-22-16-O01",
+          "polarity": "CAUTION",
+          "en": "The concluding phase of these tara-based dashas is classically flagged as a high-vulnerability period relative to the native's longevity span.",
+          "hi": "जातक के आयु-मान के अनुसार इन दशाओं का अंतिम काल स्वास्थ्य व जीवन-शक्ति की दृष्टि से अत्यंत संवेदनशील माना गया है।",
+          "domains": ["dasha_timing", "health", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse uses classical term 'मृत्युप्रदा' (death-giving) conditioned on short/medium/long lifespan ('स्वल्पानल्पसमायुषां'); reframed cautiously as critical vulnerability.",
+        "Text reads 'क्षेमान्महाख्या दशा' and 'त्रिवधपञ्चर्क्षेशदायान्तिमे'; exact tara indices (3rd/5th/7th vs 4th) warrant SME verification.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-22-30-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:687",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Kalachakra Dasha is authoritative when Moon's Navamsha lord is strong; Nakshatra dasha always retains strength",
+      "title_hi": "चन्द्र नवांशेश बलवान हो तो कालचक्र दशा प्रभावी होती है; नक्षत्र दशा सदैव बलवती मानी गई है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "moon.navamsha_lord.is_strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-22-30-O01",
+          "polarity": "NEUTRAL",
+          "en": "Prioritize or validate Kalachakra Dasha when the lord of the Moon's Navamsha sign has strength; standard nakshatra-based dasha remains consistently applicable.",
+          "hi": "चन्द्र के नवांश स्वामी के बलवान होने पर कालचक्र दशा विचारणीय व प्रभावी मानी जाती है, जबकि नक्षत्र मार्ग की दशा सदैव बलवती रहती है।",
+          "domains": ["dasha_timing", "methodology"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Quantitative strength threshold for 'बलान्विते' (e.g., Shadbala vs dignity) is not specified in this verse.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:699",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ashtakavarga planet in Upachaya, friendly, own, or exaltation sign yields nourished auspicious results",
+      "title_hi": "उपचय, मित्र, स्व या उच्च राशि में स्थित ग्रह अष्टकवर्ग में पुष्ट और शुभ फल देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "planet.house_from_lagna", "value": [3, 6, 10, 11]},
+          {"op": "IN", "fact": "planet.dignity", "value": ["FRIEND", "OWN", "MOOLATRIKONA", "EXALTED"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-10-O01",
+          "polarity": "SUPPORT",
+          "en": "Auspicious Ashtakavarga indications are strongly nourished and delivered effectively.",
+          "hi": "ग्रह के अष्टकवर्ग के शुभ फल पुष्ट होकर उत्तम रूप से प्राप्त होते हैं।",
+          "domains": ["ashtakavarga", "transit_results"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse follows the Katapayadi bindu tables (vv. 3-9); applies to the bindu-yielding/transiting planet.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-10-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:699",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Ashtakavarga planet in Apachaya, debilitation, or enemy sign yields diminished/unfavorable results",
+      "title_hi": "अपचय, नीच या शत्रु राशि में स्थित ग्रह अष्टकवर्ग में अनिष्ट या क्षीण फल देता है",
+      "condition_tree": {
+        "any": [
+          {"op": "NOT_IN", "fact": "planet.house_from_lagna", "value": [3, 6, 10, 11]},
+          {"op": "IN", "fact": "planet.dignity", "value": ["DEBILITATED", "ENEMY"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-10-O02",
+          "polarity": "CAUTION",
+          "en": "Auspicious Ashtakavarga potential is curtailed or fails to yield desired prosperity.",
+          "hi": "अष्टकवर्ग के शुभ फल क्षीण होते हैं और अपेक्षित समृद्धि या अनुकूलता नहीं मिलती।",
+          "domains": ["ashtakavarga", "transit_results"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact definition of Apachaya houses varies in classical commentaries (non-Upachaya houses vs specifically 1, 2, 4, 7, 8, 9, 12).",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "0 bindus in Bhinnashtakavarga transit sign indicates extreme danger/loss",
+      "title_hi": "भिन्नाष्टकवर्ग में 0 बिंदु वाली राशि का गोचर अत्यंत गंभीर हानि/संकट (मृति) का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 0
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O01",
+          "polarity": "CAUTION",
+          "en": "Severe adversity, loss, or acute vulnerability is indicated for matters linked to this planet and sign.",
+          "hi": "संबंधित ग्रह और राशि के गोचर में गंभीर कष्ट, हानि या अत्यंत संवेदनशील स्थिति का संकेत है।",
+          "domains": ["ashtakavarga", "transit_results", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text literally states 'मृतिः' (death); presented cautiously as extreme danger/loss.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "1 bindu in Bhinnashtakavarga transit sign indicates loss or setback (Nasha)",
+      "title_hi": "भिन्नाष्टकवर्ग में 1 बिंदु वाली राशि का गोचर नाश या भारी हानि का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O02",
+          "polarity": "CAUTION",
+          "en": "Risk of breakdown, loss, or destruction of ongoing efforts connected to the transited sign.",
+          "hi": "गोचर राशि से संबंधित प्रयासों या संसाधनों में क्षति, बाधा या हानि की आशंका रहती है।",
+          "domains": ["ashtakavarga", "transit_results"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2 bindus in Bhinnashtakavarga transit sign indicates expenditure (Vyaya)",
+      "title_hi": "भिन्नाष्टकवर्ग में 2 बिंदु वाली राशि का गोचर व्यय या धन-हानि का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O03",
+          "polarity": "CAUTION",
+          "en": "Tendency toward heightened expenses, depletion, or unrecovered outlay.",
+          "hi": "अधिक व्यय, संसाधनों के क्षय या अनपेक्षित खर्च बढ़ने के संकेत मिलते हैं।",
+          "domains": ["ashtakavarga", "transit_results", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "3 bindus in Bhinnashtakavarga transit sign indicates fear or anxiety (Bhiti)",
+      "title_hi": "भिन्नाष्टकवर्ग में 3 बिंदु वाली राशि का गोचर भीति या चिंता का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 3
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O04",
+          "polarity": "CAUTION",
+          "en": "Mental unease, apprehension, or stress regarding matters of the transited sign.",
+          "hi": "गोचर राशि से जुड़े विषयों में मानसिक चिंता, आशंका या तनाव बना रह सकता है।",
+          "domains": ["ashtakavarga", "transit_results", "mental_state"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "4 bindus in Bhinnashtakavarga transit sign indicates apprehension/worry (Bhaya)",
+      "title_hi": "भिन्नाष्टकवर्ग में 4 बिंदु वाली राशि का गोचर भय या आशंका (मिश्रित संवेदनशीलता) का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 4
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O05",
+          "polarity": "CAUTION",
+          "en": "Verse literally assigns 'भय' (fear/apprehension) to 4 bindus; cautious or watchful progress is indicated.",
+          "hi": "श्लोक में 4 बिंदुओं के लिए 'भय' (आशंका) कहा गया है; इस गोचर में सावधानी व सतर्कता अपेक्षित है।",
+          "domains": ["ashtakavarga", "transit_results", "mental_state"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Some later traditions treat 4 bindus as neutral/mixed; this verse explicitly reads 'भीतिभय' for 3 and 4 bindus.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R06",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5 bindus in Bhinnashtakavarga transit sign indicates wealth/gain (Artha)",
+      "title_hi": "भिन्नाष्टकवर्ग में 5 बिंदु वाली राशि का गोचर अर्थ-लाभ का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 5
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O06",
+          "polarity": "SUPPORT",
+          "en": "Favorable prospects for financial gain, resources, or material benefit.",
+          "hi": "धन-लाभ, आर्थिक प्राप्ति या संसाधनों में वृद्धि के अनुकूल संकेत हैं।",
+          "domains": ["ashtakavarga", "transit_results", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R07",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "6 bindus in Bhinnashtakavarga transit sign indicates partner/conjugal comfort (Nari)",
+      "title_hi": "भिन्नाष्टकवर्ग में 6 बिंदु वाली राशि का गोचर स्त्री/दाम्पत्य सुख व सहयोग का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 6
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O07",
+          "polarity": "SUPPORT",
+          "en": "Supportive period for spouse/partnership harmony and domestic comfort.",
+          "hi": "जीवनसाथी/साझेदारी से सुख, सौहार्द और घरेलू अनुकूलता के संकेत मिलते हैं।",
+          "domains": ["ashtakavarga", "transit_results", "relationships"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical term 'नारी' is generalized to spouse/partnership comfort for all natives.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R08",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "7 bindus in Bhinnashtakavarga transit sign indicates prosperity and fortune (Shri)",
+      "title_hi": "भिन्नाष्टकवर्ग में 7 बिंदु वाली राशि का गोचर श्री और समृद्धि का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 7
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O08",
+          "polarity": "SUPPORT",
+          "en": "Strong prosperity, good fortune, and flourishing results in matters of the transited sign.",
+          "hi": "गोचर राशि से जुड़े विषयों में विशेष श्री, सौभाग्य और समृद्धि के संकेत बनते हैं।",
+          "domains": ["ashtakavarga", "transit_results", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-11-R09",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:700",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8 bindus in Bhinnashtakavarga transit sign indicates high authority/success (Rajyasiddhi)",
+      "title_hi": "भिन्नाष्टकवर्ग में 8 बिंदु वाली राशि का गोचर राज्यसिद्धि (उच्च पद/सफलता) का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.bhinnashtakavarga_bindus",
+        "value": 8
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-11-O09",
+          "polarity": "SUPPORT",
+          "en": "Peak Ashtakavarga support indicating high recognition, authority, and major accomplishment.",
+          "hi": "अष्टकवर्ग के पूर्ण समर्थन से उच्च पद, सम्मान, अधिकार और प्रमुख सफलता के संकेत मिलते हैं।",
+          "domains": ["ashtakavarga", "transit_results", "career", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:703",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Any planet transiting a house holding a bindu from its karaka nourishes that house",
+      "title_hi": "कारक राशि से गिने गए बिंदुयुक्त भाव में शुभ या अशुभ ग्रह का गोचर उस भाव की पुष्टि करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "transit.from_karaka_has_bindu", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-14-O01",
+          "polarity": "SUPPORT",
+          "en": "Whether naturally benefic or malefic, a planet transiting a bindu-bearing house counted from the karaka strengthens that house's results.",
+          "hi": "कारक ग्रह की राशि से बिंदुयुक्त भाव में गोचर करने वाला ग्रह (शुभ हो या अशुभ) उस भाव के फलों को पुष्ट करता है।",
+          "domains": ["ashtakavarga", "transit_results", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-14-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:703",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet transiting a house without a bindu from its karaka weakens that house",
+      "title_hi": "कारक राशि से गिने गए बिन्दुरहित (अनुक्त) भाव में गोचर उस भाव के विपरीत/क्षीण फल देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "transit.from_karaka_has_bindu", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-14-O02",
+          "polarity": "CAUTION",
+          "en": "Transiting a non-bindu house relative to the karaka produces the opposite effect—hindering or weakening that house's significations.",
+          "hi": "कारक राशि से बिन्दुरहित भाव में गोचर होने पर संबंधित भाव के शुभ फलों में कमी या प्रतिकूलता आती है।",
+          "domains": ["ashtakavarga", "transit_results", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:704",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Multiple planets simultaneously transiting a bindu-bearing house strongly nourish it",
+      "title_hi": "जब अनेक ग्रह एक साथ बिंदुयुक्त भाव में गोचर करें तो वे उस भाव के फलों को भली-भाँति पुष्ट करते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "GTE", "fact": "transit.house_planet_count", "value": 2},
+          {"op": "EQ", "fact": "transit.from_karaka_has_bindu", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-15-O01",
+          "polarity": "SUPPORT",
+          "en": "Concentrated transit of multiple planets through a house endowed with Ashtakavarga bindus markedly reinforces its outcomes.",
+          "hi": "बिंदुयुक्त भाव में एक साथ अनेक ग्रहों का गोचर उस भाव के शुभ परिणामों को विशेष रूप से पुष्ट व सक्रिय करता है।",
+          "domains": ["ashtakavarga", "transit_results", "bhava_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse says 'बहवः' (many); represented conservatively as >= 2 planets. Confirm exact threshold if needed in SME review.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:709",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sarvashtakavarga transit sign above the threshold yields auspicious results",
+      "title_hi": "सर्वाष्टकवर्ग में गोचर राशि के बिंदु निर्धारित सीमा (पारंपरिक रूप से 28) से अधिक हों तो शुभ फल मिलता है",
+      "condition_tree": {
+        "op": "GT",
+        "fact": "transit.sarvashtakavarga_bindus",
+        "value": 28
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-20-O01",
+          "polarity": "SUPPORT",
+          "en": "When the transited sign holds Sarvashtakavarga bindus above the threshold, transit results lean auspicious.",
+          "hi": "गोचर राशि में सर्वाष्टकवर्ग बिंदु निर्धारित सीमा से अधिक होने पर गोचर फल अनुकूल और शुभ होते हैं।",
+          "domains": ["ashtakavarga", "transit_results"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource text literally reads 'अष्टाक्षसंख्याधिकविन्दवश्चेत्'; classically Phaladeepika 23.20 uses 28 bindus (अष्टाविंशति) as the SAV average threshold (337/12 = 28.08). Verify wording against print edition.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-20-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:709",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sarvashtakavarga transit sign below the threshold yields adversity/distress",
+      "title_hi": "सर्वाष्टकवर्ग में गोचर राशि के बिंदु निर्धारित सीमा से कम हों तो व्यसन या कष्ट का फल मिलता है",
+      "condition_tree": {
+        "op": "LT",
+        "fact": "transit.sarvashtakavarga_bindus",
+        "value": 28
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-20-O02",
+          "polarity": "CAUTION",
+          "en": "When the transited sign holds Sarvashtakavarga bindus below the threshold, transit periods tend to bring strain or difficulty.",
+          "hi": "गोचर राशि में सर्वाष्टकवर्ग बिंदु निर्धारित सीमा से कम होने पर क्रमशः कठिनाई, तनाव या प्रतिकूल फल मिलते हैं।",
+          "domains": ["ashtakavarga", "transit_results"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource text literally reads 'अष्टाक्षसंख्याधिकविन्दवश्चेत् ... तदूने व्यसनं'; classically 28 is the SAV threshold. Verify print edition.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:711",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Initiate auspicious undertakings when sign, month, house, and planets have high Ashtakavarga bindus",
+      "title_hi": "अष्टकवर्ग में अधिक बिंदु वाले शुभ राशि, मास, भाव और ग्रह स्थिति में शुभ कार्य प्रारंभ करना चाहिए",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "muhurta.ashtakavarga_bindus_high", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-22-O01",
+          "polarity": "SUPPORT",
+          "en": "Timing important initiatives during high-bindu sign, month, house, and planetary configurations supports auspicious execution.",
+          "hi": "अधिक बिंदुओं वाली राशि, मास, भाव और ग्रह स्थिति में किए गए शुभ कार्य सफल और अनुकूल होने के संकेत देते हैं।",
+          "domains": ["ashtakavarga", "muhurta", "transit_results"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Numeric cutoff for 'बह्वक्षयोग' (high bindu count) is not specified in this verse.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:712",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Even a natural malefic in its own sign promotes growth of the occupied house",
+      "title_hi": "पाप ग्रह भी यदि स्वगृहस्थ हो तो अपने स्थित भाव की भली-भाँति वृद्धि करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_MALEFIC"},
+          {"op": "EQ", "fact": "planet.dignity", "value": "OWN"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-23-O01",
+          "polarity": "SUPPORT",
+          "en": "Own-sign dignity enables even a natural malefic to strongly nourish and increase the matters of the house it occupies.",
+          "hi": "स्वगृह में स्थित होने पर पाप ग्रह भी अपने स्थित भाव के फलों में उल्लेखनीय वृद्धि करता है।",
+          "domains": ["bhava_strength", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-23-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:712",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in debilitation or enemy sign causes decline of the occupied house",
+      "title_hi": "नीच या शत्रु राशि में स्थित ग्रह निश्चित रूप से अपने स्थित भाव का क्षय करता है",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "planet.dignity",
+        "value": ["DEBILITATED", "ENEMY"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-23-O02",
+          "polarity": "CAUTION",
+          "en": "Debilitation or enemy-sign placement reliably weakens the house occupied by the planet.",
+          "hi": "नीच या शत्रु राशि में स्थित ग्रह अपने स्थित भाव के शुभ फलों में क्षय या कमी लाता है।",
+          "domains": ["bhava_strength", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:713",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Even an exalted natural benefic harms its occupied house if it rules a Dusthana (6/8/12)",
+      "title_hi": "उच्चस्थ शुभ ग्रह भी यदि दुःस्थान (6/8/12) का स्वामी हो तो अपने स्थित भाव की हानि करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_BENEFIC"},
+          {"op": "EQ", "fact": "planet.dignity", "value": "EXALTED"},
+          {"op": "EQ", "fact": "planet.is_dusthana_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-24-O01",
+          "polarity": "CAUTION",
+          "en": "Functional Dusthana lordship overrides exaltation for a natural benefic, tending to impair the house it occupies.",
+          "hi": "दुःस्थान (6/8/12) का स्वामित्व होने से उच्च का शुभ ग्रह भी अपने स्थित भाव के लिए हानिकारक हो सकता है।",
+          "domains": ["bhava_strength", "functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-23-24-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:713",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Even an exalted natural malefic favors its occupied house if it rules an auspicious house (Susthana)",
+      "title_hi": "सुस्थान का स्वामी होकर उच्चस्थ हुआ पाप ग्रह भी अपने स्थित भाव के अनुकूल फल करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_MALEFIC"},
+          {"op": "EQ", "fact": "planet.dignity", "value": "EXALTED"},
+          {"op": "EQ", "fact": "planet.is_susthana_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-23-24-O02",
+          "polarity": "SUPPORT",
+          "en": "Functional lordship over auspicious houses allows an exalted natural malefic to support and benefit the house it occupies.",
+          "hi": "शुभ भाव (सुस्थान) का स्वामित्व होने पर उच्चस्थ पाप ग्रह भी अपने स्थित भाव के लिए अनुकूल फल देता है।",
+          "domains": ["bhava_strength", "functional_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classically 'सुस्थान' denotes non-dusthana / auspicious houses (especially kendra/trikona); confirm exact house set in SME review.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    }
+  ]
+}
