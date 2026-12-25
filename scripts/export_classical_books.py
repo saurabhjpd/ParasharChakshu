@@ -47,6 +47,8 @@ def pages(name):
     with pymupdf.open(pdf) as doc:
         count = len(doc)
     versions = set()
+    edits = Path("corrections.json")
+    changes = json.loads(edits.read_text()) if edits.exists() else {}
     for n in range(1, count + 1):
         path = Path("converted", name, f"{n:04}.json")
         row = json.loads(path.read_text())
@@ -62,6 +64,12 @@ def pages(name):
         row["flags"] = [flag for flag in row["flags"] if flag != "CHECK_LAYOUT"]
         if check_layout(name, n, row["text"]):
             row["flags"].append("CHECK_LAYOUT")
+        patches = changes.get(row["page_id"], [])
+        row["correction_count"] = len(patches)
+        for before, after in patches:
+            if not before or row["text"].count(before) != 1:
+                raise ValueError((path, before))
+            row["text"] = row["text"].replace(before, after)
         row["scan"] = f"../pdf/{pdf.name}#page={n}"
         if "�" in row["text"]:
             row["flags"].append("ENCODING")
