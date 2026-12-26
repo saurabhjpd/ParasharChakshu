@@ -199,10 +199,39 @@ def research_snapshot(
     transits = {p: int(v // 30) + 1 for p, v in current.items()}
     facts["transit.contexts"] = transit_contexts(transits, signs["MO"])
     from parashar.decision_intelligence.extended_research import add_transits, extend
+    from parashar.decision_intelligence.v54_v58_providers import (
+        enrich_v55_v58_facts,
+        upagraha_slot_instants,
+    )
     from parashar.knowledge.legacy_research import evaluate_legacy
 
     extend(facts, signs, lon)
     add_transits(facts, signs, lon["MO"], current)
+    facts["lagna.longitude"] = float(k.lagna["longitude"])
+    enrich_v55_v58_facts(facts, signs, lon)
+    slots = upagraha_slot_instants(
+        sr, ss, k.birth_utc, vara_weekday_mon0(k.panchang, k.birth_utc.weekday())
+    )
+    if slots and hasattr(k, "birth") and callable(getattr(eph, "ascendant", None)):
+        for up_name, up_dt in slots.items():
+            up_jd = float(julian_day_ut(up_dt))
+            up_asc = eph.ascendant(up_jd, k.birth.latitude, k.birth.longitude, cfg)
+            up_sign = int((up_asc % 360.0) // 30.0) + 1
+            facts[f"upagraha.{up_name}.longitude"] = round(up_asc % 360.0, 4)
+            facts[f"upagraha.{up_name}.sign"] = up_sign
+            facts[f"upagraha.{up_name}.house_from_lagna"] = whole_sign_house(up_sign, lagna)
+    elif slots:
+        # Advance from birth sunrise instant using real sidereal rotation (~360.9856°/86400s)
+        sr_dt = datetime.fromisoformat(sr)
+        asc0 = float(k.lagna["longitude"])
+        for up_name, up_dt in slots.items():
+            delta_hrs = (up_dt - sr_dt).total_seconds() / 3600.0
+            birth_delta_hrs = (k.birth_utc - sr_dt).total_seconds() / 3600.0
+            up_asc = (asc0 + (delta_hrs - birth_delta_hrs) * 15.041068) % 360.0
+            up_sign = int(up_asc // 30.0) + 1
+            facts[f"upagraha.{up_name}.longitude"] = round(up_asc, 4)
+            facts[f"upagraha.{up_name}.sign"] = up_sign
+            facts[f"upagraha.{up_name}.house_from_lagna"] = whole_sign_house(up_sign, lagna)
     facts["dasha.sequence_number"] = k.dasha.maha.index(maha) + 1
     facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
         int((t - maha.start) * 3 // maha.length)

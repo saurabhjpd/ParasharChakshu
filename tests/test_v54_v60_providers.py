@@ -1,0 +1,75 @@
+"""Independent tests for V54-V60 canonical fact providers."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+
+from parashar.decision_intelligence.v54_v58_providers import (
+    dasha_direction,
+    dashavarga_vaisheshikamsha,
+    deeptadi_avastha,
+    is_d60_krura,
+    upagraha_slot_instants,
+)
+
+
+def test_d60_krura_odd_even_reversal() -> None:
+    # Aries 0.1° (odd sign, idx 0 = Ghora = Krura)
+    assert is_d60_krura(0.1) is True
+    # Taurus 0.1° (even sign, reversed idx 59 = Indurekha = Saumya)
+    assert is_d60_krura(30.1) is False
+    # Circular wrap 360.1° == 0.1°
+    assert is_d60_krura(360.1) is True
+
+
+def test_dashavarga_vaisheshikamsha_exalted_and_nodes() -> None:
+    # Sun at 10° Aries (exalted D1, D9 in Gemini, etc.) must have >=1 auspicious division
+    dv = dashavarga_vaisheshikamsha("SU", 10.0)
+    assert dv["count"] >= 1
+    assert dv["shadvarga_count"] >= 1
+    assert dv["name"] in {
+        "NONE", "PARIJATA", "UTTAMA", "GOPURA", "SIMHASANA",
+        "PARAVATA", "DEVALOKA", "BRAHMALOKA", "AIRAVATA", "VAISHESHIKA",
+    }
+    # Nodes return NONE honestly without fabricated counts
+    assert dashavarga_vaisheshikamsha("RA", 10.0)["count"] == 0
+    assert dashavarga_vaisheshikamsha("KE", 10.0)["name"] == "NONE"
+
+
+def test_deeptadi_avastha_precedence_and_all_states() -> None:
+    assert deeptadi_avastha("SU", 1, combust=True) == "KOPI"
+    assert deeptadi_avastha("MA", 10, defeated_in_war=True) == "KHALA"
+    assert deeptadi_avastha("JU", 4, conjunct_malefic=True) == "VIKALA"
+    assert deeptadi_avastha("SU", 1) == "DIPTA"      # Exalted
+    assert deeptadi_avastha("SU", 5) == "SVASTHA"    # Own sign
+    assert deeptadi_avastha("SU", 4) == "MUDITA"     # Friend Moon
+    assert deeptadi_avastha("SU", 7) == "DUHKHITA"   # Enemy Saturn (precedes debil)
+    assert deeptadi_avastha("JU", 12) == "SVASTHA"   # Own sign
+    assert deeptadi_avastha("ME", 1) == "SHANTA"     # Neutral Mars
+    assert deeptadi_avastha("RA", 1) is None         # Unsupported for nodes
+
+
+def test_dasha_direction_arohini_avarohini() -> None:
+    # Jupiter: exalt=4 (Cancer), debil=10 (Capricorn)
+    assert dasha_direction("JU", 4) == "EXALTED_PEAK"
+    assert dasha_direction("JU", 10) == "DEBILITATED_NADIR"
+    assert dasha_direction("JU", 1) == "AROHINI"     # CP -> AQ -> PI -> AR -> ... -> CN
+    assert dasha_direction("JU", 7) == "AVAROHINI"   # CN -> LE -> VI -> LI -> ... -> CP
+
+
+def test_upagraha_slot_instants_day_and_night_non_12h() -> None:
+    sr = "1985-07-04T00:00:00+00:00"
+    ss = "1985-07-04T13:20:00+00:00"  # 13h20m daytime (not fixed 12h!)
+    # Day birth (Thursday = mon0=3)
+    day_slots = upagraha_slot_instants(sr, ss, datetime(1985, 7, 4, 3, 40, tzinfo=UTC), 3)
+    assert day_slots is not None
+    # Mandi must be strictly after Gulika start (midpoint of Saturn's part)
+    assert day_slots["mandi"] > day_slots["gulika"]
+    assert day_slots["gulika"] >= datetime.fromisoformat(sr)
+    assert day_slots["mandi"] <= datetime.fromisoformat(ss)
+    # Night birth must also succeed cleanly
+    night_slots = upagraha_slot_instants(sr, ss, datetime(1985, 7, 4, 18, 0, tzinfo=UTC), 3)
+    assert night_slots is not None
+    assert night_slots["mandi"] > night_slots["gulika"]
+    # Missing sunrise returns None (never fabricates 12h!)
+    assert upagraha_slot_instants(None, ss, datetime(1985, 7, 4, 3, 40, tzinfo=UTC), 3) is None
