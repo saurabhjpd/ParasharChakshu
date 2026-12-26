@@ -14,7 +14,7 @@
       "verse_start": "1", "verse_end": "1", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
       "title_en": "Exalted Sun Mahadasha confers land, wealth, spouse/children happiness, fame, valor, and royal honour",
       "title_hi": "परमोच्च सूर्य की दशा में भूमि, धन, दांपत्य-संतान सुख, यश, पराक्रम व राजकीय सम्मान",
-      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "DIGNITY", "fact": "SU.dignity", "value": "EXALTED"}]},
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "SU"}, {"op": "EQ", "fact": "SU.is_deep_exalted", "value": true}]},
       "exceptions": [],
       "outcomes": [{"outcome_id": "SC-13-01-SU-O01", "polarity": "SUPPORT", "en": "Gain of land, wealth, domestic joy, recognition, courage, and institutional honour.", "hi": "भूमि लाभ, धनागमन, पारिवारिक सुख, यशप्राप्ति और मानसम्मान के अनुकूल संकेत।", "domains": ["property", "finance", "status", "family"], "events": ["property_gain", "financial_gain", "promotion"]}],
       "ambiguities": []
@@ -25,7 +25,7 @@
       "verse_start": "1", "verse_end": "1", "interpretation_class": "SOURCE_EXPLICIT", "confidence": "HIGH",
       "title_en": "Exalted Moon Mahadasha confers esteem, marital harmony, rising wealth, and joy through children",
       "title_hi": "अत्युच्च चन्द्र की दशा में प्रतिष्ठा, वैवाहिक सुख, धनागमन और संतान सुख",
-      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "DIGNITY", "fact": "MO.dignity", "value": "EXALTED"}]},
+      "condition_tree": {"all": [{"op": "EQ", "fact": "dasha.md_lord", "value": "MO"}, {"op": "EQ", "fact": "MO.is_deep_exalted", "value": true}]},
       "exceptions": [],
       "outcomes": [{"outcome_id": "SC-13-01-MO-O01", "polarity": "SUPPORT", "en": "Increased stature, partnership gains, income flow, and happiness from children.", "hi": "सामाजिक प्रतिष्ठा, दांपत्य सुख, धनागमन और संतान से प्रसन्नता।", "domains": ["status", "marriage", "finance", "children"], "events": ["financial_gain", "marriage"]}],
       "ambiguities": []

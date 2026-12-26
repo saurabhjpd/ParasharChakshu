@@ -77,8 +77,8 @@ def test_v45_uk_k1_ch6_rules_pos_neg_wrong_md_unknown() -> None:
 
 def test_v45_sc_ch13_rules_pos_neg_unknown() -> None:
     r_su = _load_rule("sc_ch13_dashas_avasthas.json", "SC-13-01-SU")
-    assert eval_condition_tree(r_su["condition_tree"], {"dasha.md_lord": "SU", "SU.dignity": "EXALTED"}).status == "MATCH"
-    assert eval_condition_tree(r_su["condition_tree"], {"dasha.md_lord": "SU", "SU.dignity": "DEBILITATED"}).status == "NO_MATCH"
+    assert eval_condition_tree(r_su["condition_tree"], {"dasha.md_lord": "SU", "SU.is_deep_exalted": True}).status == "MATCH"
+    assert eval_condition_tree(r_su["condition_tree"], {"dasha.md_lord": "SU", "SU.is_deep_exalted": False}).status == "NO_MATCH"
     assert eval_condition_tree(r_su["condition_tree"], {"dasha.md_lord": "SU"}).status == "UNKNOWN"
 
     r_mo = _load_rule("sc_ch13_dashas_avasthas.json", "SC-13-05-MO-DEB-D9")
@@ -142,4 +142,52 @@ def test_v45_all_converted_rules_schema_and_uniqueness() -> None:
             assert res.status in ("UNKNOWN", "NO_MATCH", "UNSUPPORTED"), (r["rule_id"], res)
             total += 1
     assert total == expected_total
+
+
+def test_v51_deep_dignity_degree_fixes() -> None:
+    from parashar.knowledge.v45_chart_facts import extract_chart_facts
+
+    # Ranchi Jupiter at 21.9899° Capricorn MUST NOT match SC-15-JU-DEEP-DEB (5° ± 1°)
+    r_sc15 = _load_rule("sc_ch15_dashas.json", "SC-15-JU-DEEP-DEB")
+    facts_ranchi = extract_chart_facts(5, {"JU": 10}, md_lord="JU", planet_degrees={"JU": 21.9899})
+    assert facts_ranchi["JU.is_deep_debilitated"] is False
+    assert eval_condition_tree(r_sc15["condition_tree"], facts_ranchi).status == "NO_MATCH"
+
+    # Jupiter at exactly 5.0° Capricorn MUST match SC-15-JU-DEEP-DEB
+    facts_deep = extract_chart_facts(5, {"JU": 10}, md_lord="JU", planet_degrees={"JU": 5.0})
+    assert facts_deep["JU.is_deep_debilitated"] is True
+    assert eval_condition_tree(r_sc15["condition_tree"], facts_deep).status == "MATCH"
+
+    # Sun at 20° Aries MUST NOT match SC-13-01-SU (paramoccha = 10° Aries)
+    r_su = _load_rule("sc_ch13_dashas_avasthas.json", "SC-13-01-SU")
+    assert eval_condition_tree(r_su["condition_tree"], extract_chart_facts(5, {"SU": 1}, md_lord="SU", planet_degrees={"SU": 20.0})).status == "NO_MATCH"
+    assert eval_condition_tree(r_su["condition_tree"], extract_chart_facts(5, {"SU": 1}, md_lord="SU", planet_degrees={"SU": 10.0})).status == "MATCH"
+
+
+def test_v52_postgres_candidate_evaluation_zero_invalid() -> None:
+    if not os.environ.get("PG_APP_PASSWORD"):
+        return
+    from parashar.knowledge.v45_chart_facts import (
+        evaluate_release_from_postgres,
+        extract_chart_facts,
+    )
+
+    facts = extract_chart_facts(
+        5,
+        {"SU": 3, "MO": 10, "MA": 3, "ME": 4, "JU": 10, "VE": 2, "SA": 7, "RA": 1, "KE": 7},
+        md_lord="JU", ad_lord="ME", pd_lord="MA", sukshma_lord="VE", prana_lord="KE",
+        planet_degrees={"JU": 21.9899, "SU": 18.46, "MO": 12.0},
+        planet_d9_signs={"JU": 4},
+        planet_retrograde={"JU": True},
+    )
+    res = evaluate_release_from_postgres("v51_candidate_03_verified", facts)
+    assert res["mode"] == "RESEARCH_ONLY_POSTGRES"
+    assert res["scoring_eligibility"] is False
+    assert res["total_rules_loaded"] == 2892
+    assert res["status_counts"].get("INVALID", 0) == 0
+    matched_ids = {m["rule_id"] for m in res["matched"]}
+    assert "SC-15-JU-DEEP-DEB" not in matched_ids
+    assert "SC-15-JU-H06" in matched_ids
+    assert "SC-15-JU-RETROGRADE" in matched_ids
+
 

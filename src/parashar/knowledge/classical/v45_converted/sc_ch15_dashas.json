@@ -247,9 +247,9 @@
             "value": "JU"
           },
           {
-            "op": "DIGNITY",
-            "fact": "JU.dignity",
-            "value": "DEBILITATED"
+            "op": "EQ",
+            "fact": "JU.is_deep_debilitated",
+            "value": true
           }
         ]
       },
@@ -272,7 +272,8 @@
         }
       ],
       "ambiguities": [
-        "Source specifies deep debilitation degree (ati-nichabhaga); mapped to DEBILITATED dignity as closest canonical value."
+        "Source specifies deep debilitation degree (ati-nichabhaga); mapped to DEBILITATED dignity as closest canonical value.",
+        "V51 fix: SC 15.6 specifies अतिनीचभाग (deep debilitation degree 5° Capricorn, default ±1.0° orb); previously checked sign-only DEBILITATED."
       ]
     },
     {
@@ -2389,9 +2390,9 @@
             "value": "VE"
           },
           {
-            "op": "DIGNITY",
-            "fact": "VE.dignity",
-            "value": "DEBILITATED"
+            "op": "EQ",
+            "fact": "VE.is_deep_debilitated",
+            "value": true
           }
         ]
       },
@@ -2414,7 +2415,8 @@
         }
       ],
       "ambiguities": [
-        "Source specifies deep debilitation (atinicha); mapped to DEBILITATED dignity."
+        "Source specifies deep debilitation (atinicha); mapped to DEBILITATED dignity.",
+        "V51 fix: specifies deep debilitation degree (27° Virgo, default ±1.0° orb); previously checked sign-only DEBILITATED."
       ]
     },
     {

@@ -1,8 +1,13 @@
-"""V45 Real Chart-Fact Adapter & Research Evaluator Bridge.
+"""V50-V52 Real Chart-Fact Adapter & PostgreSQL-Backed Candidate Evaluator.
 
 Extracts canonical astronomical facts from a ParasharChakshu Kundali + active
 5-level Vimshottari period (MD/AD/PD/Sukshma/Prana) and evaluates candidate
 rules through universal_condition_engine.eval_condition_tree().
+
+V50: Adds real degree_in_sign, canonical paramoccha/paramaneecha deep dignity
+     (±1.0° documented orb), house-lord placements (all 12 houses), dasha_lord.*,
+     dasha.ad_lord_house_from_md, chart.lagna_sign, moon.sign, MO.is_waning.
+V52: Loads candidate rules EXCLUSIVELY from PostgreSQL (zero disk JSON reads).
 
 RESEARCH ONLY — NEVER sets scoring_eligibility=TRUE or alters production scores.
 """
@@ -13,7 +18,14 @@ import json
 from pathlib import Path
 from typing import Any
 
-from parashar.knowledge.planetary_nature_v44 import functional_nature, natural_nature
+from sqlalchemy import text
+
+from parashar.knowledge.planetary_nature_v44 import (
+    SIGN_LORDS,
+    functional_nature,
+    natural_nature,
+    owned_houses,
+)
 from parashar.knowledge.universal_condition_engine import eval_condition_tree
 
 SIGN_LIST: tuple[str, ...] = ("AR", "TA", "GE", "CN", "LE", "VI", "LI", "SC", "SG", "CP", "AQ", "PI")
@@ -22,6 +34,22 @@ DEBIL_SIGNS: dict[str, int] = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "V
 OWN_SIGNS: dict[str, tuple[int, ...]] = {
     "SU": (5,), "MO": (4,), "MA": (1, 8), "ME": (3, 6),
     "JU": (9, 12), "VE": (2, 7), "SA": (10, 11), "RA": (), "KE": (),
+}
+
+# Canonical Parashari deep exaltation / deep debilitation: (sign_1based, exact_degree)
+DEEP_EXALT_DEG: dict[str, tuple[int, float]] = {
+    "SU": (1, 10.0), "MO": (2, 3.0), "MA": (10, 28.0),
+    "ME": (6, 15.0), "JU": (4, 5.0), "VE": (12, 27.0), "SA": (7, 20.0),
+}
+DEEP_DEBIL_DEG: dict[str, tuple[int, float]] = {
+    "SU": (7, 10.0), "MO": (8, 3.0), "MA": (4, 28.0),
+    "ME": (12, 15.0), "JU": (10, 5.0), "VE": (6, 27.0), "SA": (1, 20.0),
+}
+DEEP_DIGNITY_ORB_DEG = 1.0
+
+FULL_PLANET_NAME: dict[str, str] = {
+    "SU": "SUN", "MO": "MOON", "MA": "MARS", "ME": "MERCURY",
+    "JU": "JUPITER", "VE": "VENUS", "SA": "SATURN", "RA": "RAHU", "KE": "KETU",
 }
 
 
@@ -35,6 +63,13 @@ def _dignity_for_sign(planet: str, sign_1based: int) -> str:
     return "NEUTRAL"
 
 
+def _is_deep(planet: str, sign_1based: int, deg_in_sign: float | None, table: dict[str, tuple[int, float]]) -> bool | None:
+    if deg_in_sign is None or planet not in table:
+        return None
+    target_sign, target_deg = table[planet]
+    return sign_1based == target_sign and abs(deg_in_sign - target_deg) <= DEEP_DIGNITY_ORB_DEG
+
+
 def extract_chart_facts(
     lagna_sign_1based: int,
     planet_signs: dict[str, int],
@@ -45,15 +80,108 @@ def extract_chart_facts(
     sukshma_lord: str | None = None,
     prana_lord: str | None = None,
     planet_d9_signs: dict[str, int] | None = None,
+    planet_degrees: dict[str, float] | None = None,
+    planet_retrograde: dict[str, bool] | None = None,
+    planet_combust: dict[str, bool] | None = None,
     moon_is_waxing: bool | None = None,
 ) -> dict[str, Any]:
-    """Build flat canonical fact dictionary for universal_condition_engine."""
+    """Build exact canonical fact dictionary for universal_condition_engine."""
     facts: dict[str, Any] = {
         "lagna.sign": lagna_sign_1based,
         "lagna.sign_code": SIGN_LIST[lagna_sign_1based - 1],
+        "chart.lagna_sign": lagna_sign_1based,
     }
+    mo_sign = planet_signs.get("MO")
+    su_sign = planet_signs.get("SU")
+    if mo_sign is not None:
+        facts["moon.sign"] = mo_sign
+        if moon_is_waxing is None and su_sign is not None and planet_degrees and "MO" in planet_degrees and "SU" in planet_degrees:
+            mo_lon = (mo_sign - 1) * 30.0 + planet_degrees["MO"]
+            su_lon = (su_sign - 1) * 30.0 + planet_degrees["SU"]
+            moon_is_waxing = ((mo_lon - su_lon) % 360.0) < 180.0
+        if moon_is_waxing is not None:
+            facts["MO.is_waxing"] = moon_is_waxing
+            facts["MO.is_waning"] = not moon_is_waxing
+
+    p_houses: dict[str, int] = {}
+    for p, sign in planet_signs.items():
+        house = ((sign - lagna_sign_1based) % 12) + 1
+        p_houses[p] = house
+        deg = planet_degrees.get(p) if planet_degrees else None
+        is_deep_ex = _is_deep(p, sign, deg, DEEP_EXALT_DEG)
+        is_deep_db = _is_deep(p, sign, deg, DEEP_DEBIL_DEG)
+        dignity = _dignity_for_sign(p, sign)
+        if is_deep_ex:
+            dignity = "DEEP_EXALTED"
+        elif is_deep_db:
+            dignity = "DEEP_DEBILITATED"
+
+        facts[f"{p}.sign"] = sign
+        facts[f"{p}.house"] = house
+        facts[f"{p}.house_from_lagna"] = house
+        facts[f"{p}.dignity"] = dignity
+        if deg is not None:
+            facts[f"{p}.degree_in_sign"] = round(deg, 4)
+            facts[f"{p}.degree_rounded"] = round(deg)
+        if is_deep_ex is not None:
+            facts[f"{p}.is_deep_exalted"] = is_deep_ex
+        if is_deep_db is not None:
+            facts[f"{p}.is_deep_debilitated"] = is_deep_db
+        if mo_sign is not None:
+            facts[f"{p}.house_from_moon"] = ((sign - mo_sign) % 12) + 1
+        if planet_d9_signs and p in planet_d9_signs:
+            d9s = planet_d9_signs[p]
+            facts[f"{p}.d9_sign"] = d9s
+            facts[f"{p}.d9_dignity"] = _dignity_for_sign(p, d9s)
+        if planet_retrograde and p in planet_retrograde:
+            facts[f"{p}.retrograde"] = planet_retrograde[p]
+        if planet_combust and p in planet_combust:
+            facts[f"{p}.combust"] = planet_combust[p]
+        nat = natural_nature(p, moon_is_waxing=moon_is_waxing)
+        if nat is not None:
+            facts[f"{p}.natural_nature"] = nat
+        fn = functional_nature(p, lagna_sign_1based)
+        facts[f"{p}.functional_nature"] = sorted(fn)
+
+        # Full-name aliases used by some PH/SC converted batches
+        full = FULL_PLANET_NAME.get(p)
+        if full:
+            facts[f"planet.{full}.house_from_lagna"] = house
+            facts[f"planet.{full}.sign"] = sign
+            facts[f"planet.{full}.dignity"] = dignity
+
+    # House lords (1..12) across canonical key variants
+    for h in range(1, 13):
+        h_sign = ((lagna_sign_1based - 1 + h - 1) % 12) + 1
+        lord = SIGN_LORDS[h_sign]
+        lh = p_houses.get(lord)
+        ldig = facts.get(f"{lord}.dignity")
+        lsign = planet_signs.get(lord)
+        for prefix in (f"house_lord.{h}", f"house_lord_{h}", f"H{h}.lord", f"L{h}"):
+            facts[f"{prefix}.planet"] = lord
+            if lh is not None:
+                facts[f"{prefix}.house"] = lh
+            if lsign is not None:
+                facts[f"{prefix}.sign"] = lsign
+            if ldig is not None:
+                facts[f"{prefix}.dignity"] = ldig
+        if lh is not None:
+            facts[f"house_{h}_lord.house"] = lh
+        if ldig is not None:
+            facts[f"house_{h}_lord.dignity"] = ldig
+        facts[f"house_{h}_lord.planet"] = lord
+
+    # Dasha facts & relative placements
     if md_lord:
         facts["dasha.md_lord"] = md_lord
+        facts["dasha.mahadasha_lord"] = md_lord
+        if md_lord in p_houses:
+            facts["dasha_lord.house_from_lagna"] = p_houses[md_lord]
+        if f"{md_lord}.dignity" in facts:
+            facts["dasha_lord.dignity"] = facts[f"{md_lord}.dignity"]
+        owned = owned_houses(md_lord, lagna_sign_1based)
+        if owned:
+            facts["dasha_lord.house_lord_of"] = list(owned)
     if ad_lord:
         facts["dasha.ad_lord"] = ad_lord
         ad_nat = natural_nature(ad_lord, moon_is_waxing=moon_is_waxing)
@@ -61,31 +189,14 @@ def extract_chart_facts(
             facts["dasha.ad_lord_natural_nature"] = ad_nat
         ad_fn = functional_nature(ad_lord, lagna_sign_1based)
         facts["dasha.ad_lord_functional_nature"] = sorted(ad_fn)
+        if md_lord and md_lord in planet_signs and ad_lord in planet_signs:
+            facts["dasha.ad_lord_house_from_md"] = ((planet_signs[ad_lord] - planet_signs[md_lord]) % 12) + 1
     if pd_lord:
         facts["dasha.pd_lord"] = pd_lord
     if sukshma_lord:
         facts["dasha.sukshma_lord"] = sukshma_lord
     if prana_lord:
         facts["dasha.prana_lord"] = prana_lord
-
-    mo_sign = planet_signs.get("MO")
-    for p, sign in planet_signs.items():
-        house = ((sign - lagna_sign_1based) % 12) + 1
-        dignity = _dignity_for_sign(p, sign)
-        facts[f"{p}.sign"] = sign
-        facts[f"{p}.house"] = house
-        facts[f"{p}.house_from_lagna"] = house
-        facts[f"{p}.dignity"] = dignity
-        if mo_sign is not None:
-            facts[f"{p}.house_from_moon"] = ((sign - mo_sign) % 12) + 1
-        if planet_d9_signs and p in planet_d9_signs:
-            facts[f"{p}.d9_sign"] = planet_d9_signs[p]
-            facts[f"{p}.d9_dignity"] = _dignity_for_sign(p, planet_d9_signs[p])
-        nat = natural_nature(p, moon_is_waxing=moon_is_waxing)
-        if nat is not None:
-            facts[f"{p}.natural_nature"] = nat
-        fn = functional_nature(p, lagna_sign_1based)
-        facts[f"{p}.functional_nature"] = sorted(fn)
     return facts
 
 
@@ -93,7 +204,7 @@ def evaluate_v45_rules_against_facts(
     facts: dict[str, Any],
     converted_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Evaluate all v45 converted rules (research mode only) against calculated facts."""
+    """Evaluate v45 converted rules from disk (unit test helper)."""
     base = converted_dir or (Path(__file__).parent / "classical/v45_converted")
     matched: list[dict[str, Any]] = []
     counts: dict[str, int] = {}
@@ -114,7 +225,59 @@ def evaluate_v45_rules_against_facts(
                     "scoring_eligibility": False,
                 })
     return {
-        "mode": "RESEARCH_ONLY",
+        "mode": "RESEARCH_ONLY_FILE",
+        "scoring_eligibility": False,
+        "status_counts": dict(sorted(counts.items())),
+        "matched_count": len(matched),
+        "matched": matched,
+    }
+
+
+def evaluate_release_from_postgres(
+    release_code: str,
+    facts: dict[str, Any],
+) -> dict[str, Any]:
+    """Evaluate a PostgreSQL candidate release EXCLUSIVELY from the database (zero JSON reads)."""
+    from parashar.knowledge.pg_backend_bridge import get_engine
+
+    eng = get_engine()
+    with eng.connect() as conn:
+        rows = conn.execute(
+            text(
+                """
+                SELECT r.rule_id, r.source_id, r.book_code, r.is_executable,
+                       rv.condition_tree, rv.summary_en, rv.summary_hi,
+                       r.scoring_eligibility, r.expert_review_status
+                FROM knowledge.rules r
+                JOIN knowledge.rule_versions rv ON rv.rule_id = r.id
+                JOIN knowledge.release_members rm ON rm.rule_version_id = rv.id
+                JOIN knowledge.knowledge_releases kr ON kr.id = rm.release_id
+                WHERE kr.release_code = :rc
+                ORDER BY r.rule_id
+                """
+            ),
+            {"rc": release_code},
+        ).all()
+
+    matched: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    for rid, src_id, book, _is_exec, tree, sen, shi, scoring_elig, exp_status in rows:
+        res = eval_condition_tree(tree, facts)
+        counts[res.status] = counts.get(res.status, 0) + 1
+        if res.status == "MATCH":
+            matched.append({
+                "rule_id": rid,
+                "verse_uid": src_id,
+                "book": book,
+                "title_en": sen,
+                "title_hi": shi,
+                "scoring_eligibility": bool(scoring_elig),
+                "expert_review_status": exp_status,
+            })
+    return {
+        "mode": "RESEARCH_ONLY_POSTGRES",
+        "release_code": release_code,
+        "total_rules_loaded": len(rows),
         "scoring_eligibility": False,
         "status_counts": dict(sorted(counts.items())),
         "matched_count": len(matched),
