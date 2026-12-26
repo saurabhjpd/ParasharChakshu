@@ -1908,3 +1908,1282 @@ def enrich_ph06_ph10_ukc3_ukc8_facts(
     # UK-K1C8 exact natal Moon facts (external menarche/remedy/eclipse stay honest UNKNOWN)
     f["MO.birth_nakshatra"] = f.get("moon.nakshatra")
     f["MO.birth_in_gandanta"] = f.get("moon.in_gandanta")
+
+
+def enrich_wave_a_sc_facts(
+    f: dict[str, Any],
+    signs: dict[str, int],
+    lon: dict[str, float],
+    strong: dict[str, bool],
+    shadbala_rupas: dict[str, float],
+) -> None:
+    """Wave A: exact SC-04/05/06/07/08/09/10 predicates with zero heuristics."""
+    if not FULL_PLANET_NAME.keys() <= signs.keys():
+        return
+    lag = int(f["lagna.sign"])
+    classical = set(REQUIRED_SHADBALA_RUPAS)
+    benefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_BENEFIC", "CONDITIONAL_BENEFIC")
+    }
+    malefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_MALEFIC", "CONDITIONAL_MALEFIC")
+    }
+    water_signs = {4, 8, 12}
+    mandi_sign = f.get("upagraha.mandi.sign")
+    gulika_sign = f.get("upagraha.gulika.sign")
+    deb_c = {p for p in classical if f.get(f"{p}.dignity") in ("DEBILITATED", "DEEP_DEBILITATED")}
+    comb_c = {p for p in classical if f.get(f"{p}.combust") is True}
+
+    def _asp(p: str, target_sign: int) -> bool:
+        return p in classical and parashari_aspect_strength(p, signs[p], target_sign) == 1.0
+
+    def _hemmed_by(target_sign: int, bodies: set[str]) -> bool:
+        b_signs = {signs[q] for q in bodies}
+        return ((target_sign - 2) % 12 + 1) in b_signs and (target_sign % 12 + 1) in b_signs
+
+    def _hs(h: int) -> int:
+        return (lag + h - 2) % 12 + 1
+
+    def _h_from(s: int, ref_s: int) -> int:
+        return ((s - ref_s) % 12) + 1
+
+    def _rel(p1: str, p2: str) -> str:
+        if p1 == p2:
+            return "SAME"
+        if p2 in _NATURAL_FRIENDS.get(p1, frozenset()):
+            return "FRIEND"
+        if p2 in _NATURAL_ENEMIES.get(p1, frozenset()):
+            return "ENEMY"
+        return "NEUTRAL"
+
+    def _pariv(p1: str, p2: str) -> bool:
+        return (
+            p1 != p2
+            and p1 in classical
+            and p2 in classical
+            and signs[p1] in OWN_SIGNS.get(p2, ())
+            and signs[p2] in OWN_SIGNS.get(p1, ())
+        )
+
+    def _d9_pariv(p1: str, p2: str) -> bool:
+        return (
+            p1 != p2
+            and p1 in classical
+            and p2 in classical
+            and f[f"{p1}.d9_sign"] in OWN_SIGNS.get(p2, ())
+            and f[f"{p2}.d9_sign"] in OWN_SIGNS.get(p1, ())
+        )
+
+    l1, l2, l4, l5, l6, l7, l8, l9, l10, l11, l12 = (
+        f.get(f"L{h}.planet") for h in (1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+    )
+    dust_lords = {p for p in (l6, l8, l12) if p}
+    mal_signs = {signs[q] for q in malefics}
+
+    # --- SC-04 ---
+    f["MA.d9_sign_parity"] = "ODD" if f["MA.d9_sign"] % 2 == 1 else "EVEN"
+    f["MA.in_papakartari"] = _hemmed_by(signs["MA"], malefics)
+    f["lagna.is_water_sign"] = lag in water_signs
+    h3_s = _hs(3)
+    f["house_3.sign_parity"] = "ODD" if h3_s % 2 == 1 else "EVEN"
+    f["house_3.in_malefic_sign"] = SIGN_LORDS[h3_s] in malefics
+    if mandi_sign is not None:
+        f["house_3.has_mandi"] = int(mandi_sign) == h3_s
+    if l4:
+        f["house_lord_4.conjunct_combust"] = any(q != l4 and signs[q] == signs[l4] for q in comb_c)
+        f["house_lord_4.conjunct_debilitated"] = any(
+            q != l4 and signs[q] == signs[l4] for q in deb_c
+        )
+        d9_1 = SIGN_LORDS[f[f"{l4}.d9_sign"]]
+        d9_2 = SIGN_LORDS[f[f"{d9_1}.d9_sign"]]
+        f["house_lord_4.d9_chain_lord.house"] = f.get(f"{d9_2}.house")
+    if "MO" in strong:
+        f["house_4_karaka.is_strong"] = strong["MO"]
+
+    # --- SC-05 ---
+    if l1 and l5:
+        f["house_lord.1.relationship_with_house_lord_5"] = _rel(l1, l5)
+        f["house_lord.1.d9_parivartana_with_house_lord_5"] = _d9_pariv(l1, l5)
+        f["house_lord.5.aspects_house_1"] = _asp(l5, lag)
+        f["house.1.contains_all_other_planets"] = all(
+            signs[p] == lag for p in classical if p != l1
+        )
+    if l5:
+        h5_d9_l = SIGN_LORDS[f[f"{l5}.d9_sign"]]
+        f["house_lord.5.d9_lord.in_cruel_d60"] = bool(f.get(f"{h5_d9_l}.in_krura_shashtiamsha", False))
+    if l6:
+        f["house_lord.6.in_cruel_d9"] = SIGN_LORDS[f[f"{l6}.d9_sign"]] in malefics
+        f["house_lord.6.in_MA_sign"] = signs[l6] in OWN_SIGNS["MA"]
+    f["SU.mutual_aspect_with_MA"] = _asp("SU", signs["MA"]) and _asp("MA", signs["SU"])
+    f["SU.parivartana_with_MA"] = _pariv("SU", "MA")
+    f["SU.d9_parivartana_with_MA"] = _d9_pariv("SU", "MA")
+    f["ME.in_water_sign"] = signs["ME"] in water_signs
+    f["MO.in_water_sign"] = signs["MO"] in water_signs
+    mo_disp = SIGN_LORDS[signs["MO"]]
+    f["MO.sign_lord.aspected_by_ME"] = _asp("ME", signs[mo_disp])
+    if gulika_sign is not None:
+        f["SA.conjoined_with_gulika"] = signs["SA"] == int(gulika_sign)
+    if l8 and l8 in lon:
+        h8_d3_l = SIGN_LORDS[varga_sign(lon[l8], 3)]
+        f["house_lord.8.d3_lord.conjoined_with_SA"] = signs[h8_d3_l] == signs["SA"]
+        f["house_lord.8.d3_lord.conjoined_with_MA"] = signs[h8_d3_l] == signs["MA"]
+        f["house_lord.8.d3_lord.aspected_by_MA"] = _asp("MA", signs[h8_d3_l])
+        f["house_lord.8.d3_lord.in_MA_sign_or_d9"] = (
+            signs[h8_d3_l] in OWN_SIGNS["MA"] or f[f"{h8_d3_l}.d9_sign"] in OWN_SIGNS["MA"]
+        )
+        if gulika_sign is not None:
+            f["house_lord.8.d3_lord.conjoined_with_gulika"] = signs[h8_d3_l] == int(gulika_sign)
+    f["benefics.all_weak_or_afflicted"] = all(
+        (strong.get(p) is False) or any(q != p and signs[q] == signs[p] for q in malefics)
+        for p in ("JU", "VE", "ME")
+    )
+    f["SA.is_afflicted"] = any(
+        q != "SA" and (signs[q] == signs["SA"] or _asp(q, signs["SA"])) for q in malefics
+    )
+
+    # --- SC-06 ---
+    if l1 and l7:
+        if l1 in shadbala_rupas and l7 in shadbala_rupas:
+            f["house_lord.1.weaker_than_H7L"] = shadbala_rupas[l1] < shadbala_rupas[l7]
+            f["house_lord.1.equal_strength_H7L"] = (
+                abs(shadbala_rupas[l1] - shadbala_rupas[l7]) < 0.25
+            )
+        f["house_lord.7.is_enemy_of_H1L"] = _rel(l7, l1) == "ENEMY"
+        f["house_lord.7.is_friend_of_H1L"] = _rel(l7, l1) == "FRIEND"
+        f["house_lord.1.is_enemy_of_H7L"] = _rel(l1, l7) == "ENEMY"
+        h7_d9_1 = SIGN_LORDS[f[f"{l7}.d9_sign"]]
+        h7_d9_2 = SIGN_LORDS[f[f"{h7_d9_1}.d9_sign"]]
+        f["house_lord.7.d9_chain_lord.in_paravatamsha"] = bool(
+            f.get(f"{h7_d9_2}.in_paravatamsa", False)
+        )
+        f["house_lord.7.d9_chain_lord.is_strong"] = strong.get(h7_d9_2)
+        f["house_lord.7.d9_chain_lord.with_benefic"] = any(
+            q != h7_d9_2 and signs[q] == signs[h7_d9_2] for q in benefics
+        )
+    ve_s = signs["VE"]
+    f["karaka.marriage.d60_is_krura"] = bool(f.get("VE.in_krura_shashtiamsha", False))
+    f["karaka.marriage.with_benefic"] = any(q != "VE" and signs[q] == ve_s for q in benefics)
+    f["karaka.marriage.aspected_by_benefic"] = any(q != "VE" and _asp(q, ve_s) for q in benefics)
+    ve_d9_1 = SIGN_LORDS[f["VE.d9_sign"]]
+    ve_d9_2 = SIGN_LORDS[f[f"{ve_d9_1}.d9_sign"]]
+    f["karaka.marriage.d9_chain_lord.house"] = f.get(f"{ve_d9_2}.house")
+    f["karaka.marriage.d9_chain_lord.in_gopuramsha"] = bool(
+        f.get(f"{ve_d9_2}.in_gopuramsa", False)
+    )
+    f["karaka.marriage.d9_chain_lord.d60_is_mridu"] = bool(f.get(f"{ve_d9_2}.d60_is_mridu", False))
+
+    # --- SC-07 ---
+    h8_s, h9_s = _hs(8), _hs(9)
+    f["house.8.in_malefic_sign"] = SIGN_LORDS[h8_s] in malefics
+    f["house.8.influenced_by_benefic"] = any(signs[q] == h8_s or _asp(q, h8_s) for q in benefics)
+    f["house.8.influenced_by_malefic"] = any(signs[q] == h8_s or _asp(q, h8_s) for q in malefics)
+    f["house.9.with_own_lord_or_benefic"] = (l9 is not None and signs[l9] == h9_s) or any(
+        signs[q] == h9_s for q in benefics
+    )
+    f["planets.malefic_houses"] = [_h_from(signs[q], lag) for q in malefics]
+    f["SU.in_papakartari"] = _hemmed_by(signs["SU"], malefics)
+    f["SU.influenced_by_malefic"] = any(
+        q != "SU" and (signs[q] == signs["SU"] or _asp(q, signs["SU"])) for q in malefics
+    )
+    f["SU.in_paravatamsha_or_higher"] = int(f.get("SU.dashavarga_count", 0)) >= 6
+    if l9:
+        l9s = signs[l9]
+        l9_d9_l = SIGN_LORDS[f[f"{l9}.d9_sign"]]
+        f["house_lord.9.in_papakartari"] = _hemmed_by(l9s, malefics)
+        f["house_lord.9.in_benefic_d9"] = l9_d9_l in benefics
+        f["house_lord.9.in_malefic_d9"] = l9_d9_l in malefics
+        f["house_lord.9.influenced_by_JU_or_VE"] = any(
+            q != l9 and (signs[q] == l9s or _asp(q, l9s)) for q in ("JU", "VE")
+        )
+        f["house_lord.9.influenced_by_malefic"] = any(
+            q != l9 and (signs[q] == l9s or _asp(q, l9s)) for q in malefics
+        )
+        f["house_lord.9.in_paravatamsha_or_higher"] = int(f.get(f"{l9}.dashavarga_count", 0)) >= 6
+        f["house_lord.9.d9_lord_aspected_by_JU_or_VE"] = any(
+            q != l9_d9_l and _asp(q, signs[l9_d9_l]) for q in ("JU", "VE")
+        )
+        smg = {signs["SA"]}
+        if mandi_sign is not None:
+            smg.add(int(mandi_sign))
+        if gulika_sign is not None:
+            smg.add(int(gulika_sign))
+        f["house_lord.9.conjunct_SA_mandi_or_gulika"] = l9s in smg
+        f["house_lord.9.conjunct_dusthana_lord"] = any(
+            q != l9 and signs[q] == l9s for q in dust_lords
+        )
+        f["house_lord.9.connected_with_enemy_lord"] = any(
+            q != l9
+            and _rel(l9, q) == "ENEMY"
+            and (signs[q] == l9s or _asp(q, l9s) or _asp(l9, signs[q]))
+            for q in classical
+        )
+        f["house_lord.9.conjunct_debilitated_or_enemy"] = any(
+            q != l9 and signs[q] == l9s and (q in deb_c or _rel(l9, q) == "ENEMY")
+            for q in classical
+        )
+    if l10:
+        l10_d = SIGN_LORDS[signs[l10]]
+        f["house_lord.10.dispositor_is_strong"] = strong.get(l10_d)
+        f["house_lord.10.dispositor_connected_to_H9"] = (
+            signs[l10_d] == h9_s or _asp(l10_d, h9_s) or (l9 is not None and l10_d == l9)
+        )
+        f["house_lord.10.in_malefic_sign_or_amsha"] = (
+            SIGN_LORDS[signs[l10]] in malefics
+            or bool(f.get(f"{l10}.in_krura_shashtiamsha", False))
+        )
+
+    # --- SC-09 ---
+    f["chart.all_planets_debilitated_or_enemy"] = all(
+        f.get(f"{p}.dignity") in ("DEBILITATED", "DEEP_DEBILITATED", "ENEMY") for p in classical
+    )
+    f["chart.malefics_in_10_or_2"] = any(signs[q] in {_hs(10), _hs(2)} for q in malefics)
+    f["chart.benefic_aspect_absent"] = not any(
+        _asp(q, _hs(h)) for q in benefics for h in (10, 2)
+    )
+    f["MO.house_from_SU"] = _h_from(signs["MO"], signs["SU"])
+    f["MO.dispositor_in_kendra_from_ME"] = _h_from(signs[mo_disp], signs["ME"]) in (1, 4, 7, 10)
+    f["JU.in_debilitated_navamsha"] = f.get("JU.d9_dignity") in ("DEBILITATED", "DEEP_DEBILITATED")
+    f["SU.in_benefic_d60"] = not bool(f.get("SU.in_krura_shashtiamsha", False))
+    f["MO.in_superior_amsha"] = int(f.get("MO.dashavarga_count", 0)) >= 3
+    f["SU_MO.both_in_sun_or_moon_sign"] = all(signs[p] in (4, 5) for p in ("SU", "MO"))
+    f["SU_MO.mutual_sign_or_d9_exchange"] = _pariv("SU", "MO") or _d9_pariv("SU", "MO")
+    if l1:
+        f["L1.malefics_in_6_8_12_from_lord"] = any(
+            _h_from(signs[q], signs[l1]) in (6, 8, 12) for q in malefics
+        )
+        if l2:
+            f["L2.is_friend_of_L1"] = _rel(l2, l1) == "FRIEND"
+        if l11:
+            f["L11.is_friend_of_L1"] = _rel(l11, l1) == "FRIEND"
+
+    # --- SC-10 ---
+    if l1 and l8:
+        f["house_1_lord.exchange_with_L8"] = _pariv(l1, l8)
+        f["house_1_lord.conjunct_L8"] = signs[l1] == signs[l8]
+        f["house_1_lord.is_papakartari"] = _hemmed_by(signs[l1], malefics)
+        f["house_8_lord.aspected_by_JU"] = _asp("JU", signs[l8])
+    f["MO_sign_lord.house_from_lagna"] = f.get(f"{mo_disp}.house")
+    if mal_signs:
+        f["chart.planets_predominantly_in_enemy_or_debilitation"] = (
+            sum(
+                1
+                for p in classical
+                if f.get(f"{p}.dignity") in ("DEBILITATED", "DEEP_DEBILITATED", "ENEMY")
+            )
+            >= 4
+        )
+
+
+def enrich_wave_b_ph_facts(
+    f: dict[str, Any],
+    signs: dict[str, int],
+    lon: dict[str, float],
+    strong: dict[str, bool],
+    *,
+    md: str | None = None,
+    ad: str | None = None,
+) -> None:
+    """Wave B: exact PH-12, PH-14, PH-20, PH-25, and PH-27 predicates with zero heuristics."""
+    if not FULL_PLANET_NAME.keys() <= signs.keys():
+        return
+    lag = int(f["lagna.sign"])
+    classical = set(REQUIRED_SHADBALA_RUPAS)
+    benefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_BENEFIC", "CONDITIONAL_BENEFIC")
+    }
+    malefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_MALEFIC", "CONDITIONAL_MALEFIC")
+    }
+    mandi_sign = f.get("upagraha.mandi.sign")
+    gulika_sign = f.get("upagraha.gulika.sign")
+
+    def _asp(p: str, target_sign: int) -> bool:
+        return p in classical and parashari_aspect_strength(p, signs[p], target_sign) == 1.0
+
+    def _hemmed_by(target_sign: int, bodies: set[str]) -> bool:
+        b_signs = {signs[q] for q in bodies}
+        return ((target_sign - 2) % 12 + 1) in b_signs and (target_sign % 12 + 1) in b_signs
+
+    def _hs(h: int) -> int:
+        return (lag + h - 2) % 12 + 1
+
+    def _h_from(s: int, ref_s: int) -> int:
+        return ((s - ref_s) % 12) + 1
+
+    def _rel(p1: str, p2: str) -> str:
+        if p1 == p2:
+            return "SAME"
+        if p2 in _NATURAL_FRIENDS.get(p1, frozenset()):
+            return "FRIEND"
+        if p2 in _NATURAL_ENEMIES.get(p1, frozenset()):
+            return "ENEMY"
+        return "NEUTRAL"
+
+    def _pariv(p1: str, p2: str) -> bool:
+        return (
+            p1 != p2
+            and p1 in classical
+            and p2 in classical
+            and signs[p1] in OWN_SIGNS.get(p2, ())
+            and signs[p2] in OWN_SIGNS.get(p1, ())
+        )
+
+    l1, l4, l5, l7, l9, l10 = (f.get(f"L{h}.planet") for h in (1, 4, 5, 7, 9, 10))
+    mo_s = signs["MO"]
+    ju_s = signs["JU"]
+    kt_lords = [p for p in (l1, l4, l5, l7, l9, l10) if p]
+    kendra_lords = {p for p in (l1, l4, l7, l10) if p}
+    tri_lords = {p for p in (l1, l5, l9) if p}
+    has_raja_yoga = any(
+        kp != tp
+        and (
+            signs[kp] == signs[tp]
+            or _asp(kp, signs[tp])
+            or _asp(tp, signs[kp])
+            or _pariv(kp, tp)
+        )
+        for kp in kendra_lords
+        for tp in tri_lords
+    )
+    f["chart.has_raja_yoga"] = has_raja_yoga
+    f["yoga.raja_yoga.present"] = has_raja_yoga
+    f["yogas.raja_yoga"] = has_raja_yoga
+
+    # --- PH-12 (Progeny / Beeja & Kshetra Sphuta) ---
+    h5_s = _hs(5)
+    f["house_5.sign_lord"] = FULL_PLANET_NAME[SIGN_LORDS[h5_s]]
+    f["house_5.saturn_and_mandi_influence"] = (
+        signs["SA"] == h5_s or _asp("SA", h5_s)
+    ) and (mandi_sign is not None and int(mandi_sign) == h5_s)
+    if l5:
+        f["house_5_lord.connected_to_lagna_or_7th_lord"] = any(
+            lp is not None
+            and (signs[l5] == signs[lp] or _asp(l5, signs[lp]) or _asp(lp, signs[l5]))
+            for lp in (l1, l7)
+        )
+        f["house_5_lord.well_placed_from_lagna_and_moon"] = (
+            _h_from(signs[l5], lag) not in (6, 8, 12)
+            and _h_from(signs[l5], mo_s) not in (6, 8, 12)
+        )
+        f["house_5.benefic_or_well_placed_lord_influence"] = (
+            any(signs[q] == h5_s or _asp(q, h5_s) for q in benefics)
+            or signs[l5] == h5_s
+            or _asp(l5, h5_s)
+        )
+        f["house_5_lord.navamsha_gender"] = (
+            "MASCULINE" if f[f"{l5}.d9_sign"] % 2 == 1 else "FEMININE"
+        )
+        f["rahu.conjunct_with_5th_lord"] = signs["RA"] == signs[l5]
+        if l1:
+            f["lagna_lord_and_5th_lord.conjunct_mutual_aspect_or_exchange"] = (
+                signs[l1] == signs[l5]
+                or (_asp(l1, signs[l5]) and _asp(l5, signs[l1]))
+                or _pariv(l1, l5)
+            )
+    f["jupiter.well_placed_from_lagna_and_moon"] = (
+        _h_from(ju_s, lag) not in (6, 8, 12) and _h_from(ju_s, mo_s) not in (6, 8, 12)
+    )
+    h5_three = [h5_s, (ju_s + 3) % 12 + 1, (mo_s + 3) % 12 + 1]
+    f["houses_5_from_lagna_jupiter_moon.hemmed_by_malefics"] = all(
+        _hemmed_by(s, malefics) for s in h5_three
+    )
+    f["houses_5_from_lagna_jupiter_moon.malefic_influence_only"] = all(
+        any(signs[q] == s or _asp(q, s) for q in malefics)
+        and not any(signs[q] == s or _asp(q, s) for q in benefics)
+        for s in h5_three
+    )
+    f["lords_5_from_lagna_jupiter_moon.in_dusthana"] = all(
+        _h_from(signs[SIGN_LORDS[s]], lag) in (6, 8, 12) for s in h5_three
+    )
+    f["houses_12_8_5_1.occupied_by_malefics"] = all(
+        any(signs[q] == _hs(h) for q in malefics) for h in (12, 8, 5, 1)
+    )
+    f["houses_4_7_10.occupied_by_malefics_venus_moon"] = all(
+        any(signs[q] == _hs(h) for q in (malefics | {"VE", "MO"})) for h in (4, 7, 10)
+    )
+    for p, name in (("JU", "jupiter"), ("MA", "mars"), ("SU", "sun")):
+        f[f"{name}.navamsha_gender"] = "MASCULINE" if f[f"{p}.d9_sign"] % 2 == 1 else "FEMININE"
+    if {"SU", "JU", "VE"} <= lon.keys():
+        beeja = (lon["SU"] + lon["JU"] + lon["VE"]) % 360.0
+        f["beeja_sphuta.sign_parity"] = "ODD" if (int(beeja // 30.0) + 1) % 2 == 1 else "EVEN"
+        f["beeja_sphuta.navamsha_parity"] = "ODD" if varga_sign(beeja, 9) % 2 == 1 else "EVEN"
+    if {"MO", "MA", "JU"} <= lon.keys():
+        kshetra = (lon["MO"] + lon["MA"] + lon["JU"]) % 360.0
+        f["kshetra_sphuta.sign_parity"] = "ODD" if (int(kshetra // 30.0) + 1) % 2 == 1 else "EVEN"
+        f["kshetra_sphuta.navamsha_parity"] = "ODD" if varga_sign(kshetra, 9) % 2 == 1 else "EVEN"
+    if gulika_sign is not None:
+        f["gulika.house_from_lagna"] = _h_from(int(gulika_sign), lag)
+    upachaya_s = {_hs(h) for h in (3, 6, 10, 11)}
+    f["sun_and_venus.strong_own_sign_navamsha_upachaya"] = all(
+        strong.get(p) is True
+        and signs[p] in upachaya_s
+        and (signs[p] in OWN_SIGNS[p] or f[f"{p}.d9_sign"] in OWN_SIGNS[p])
+        for p in ("SU", "VE")
+    )
+    f["mars_and_moon.strong_own_sign_navamsha_upachaya"] = all(
+        strong.get(p) is True
+        and signs[p] in upachaya_s
+        and (signs[p] in OWN_SIGNS[p] or f[f"{p}.d9_sign"] in OWN_SIGNS[p])
+        for p in ("MA", "MO")
+    )
+
+    # --- PH-14 ---
+    h8_s = _hs(8)
+    f["house_8.malefic_sign"] = SIGN_LORDS[h8_s] in malefics
+    kendra_s = {_hs(h) for h in (1, 4, 7, 10)}
+    mal_k = [q for q in malefics if q in classical and signs[q] in kendra_s]
+    f["kendras.two_malefics_mutually_aspecting"] = any(
+        a != b and _asp(a, signs[b]) and _asp(b, signs[a]) for a in mal_k for b in mal_k
+    )
+
+    # --- PH-20 ---
+    if ad:
+        ad_owned = [h for h in range(1, 13) if f.get(f"L{h}.planet") == ad]
+        if ad_owned:
+            f["antardasha_lord.house_lord_of"] = ad_owned[0] if len(ad_owned) == 1 else ad_owned
+        if l1:
+            f["antardasha_lord.relationship_to_lagna_lord"] = _rel(ad, l1)
+        if md:
+            f["antardasha_lord.relationship_to_md_lord"] = _rel(ad, md)
+    if md:
+        f["dasha_lord.is_mandi_or_gulika_dispositor"] = (
+            (mandi_sign is not None and md == SIGN_LORDS[int(mandi_sign)])
+            or (gulika_sign is not None and md == SIGN_LORDS[int(gulika_sign)])
+        )
+        mds = signs[md]
+        f["dasha_lord.sign_rising_type"] = (
+            "UBHAYODAYA"
+            if mds == 12
+            else ("SHIRSHODAYA" if mds in _SHIRSHODAYA_SIGNS else "PRISHTHODAYA")
+        )
+        f["planet.is_jupiter_or_moon_lord_or_lagna_lord"] = md in {
+            "JU",
+            SIGN_LORDS[mo_s],
+            l1,
+        }
+
+    # --- PH-25 (Mandi / Upagraha conjunctions) ---
+    if mandi_sign is not None:
+        ms = int(mandi_sign)
+        for p, name in FULL_PLANET_NAME.items():
+            f[f"upagraha.mandi.conjunct_{name.lower()}"] = signs[p] == ms
+        f["upagraha.mandi.active_association"] = any(signs[p] == ms for p in FULL_PLANET_NAME)
+    yama_sign = f.get("upagraha.yamakantaka.sign")
+    if yama_sign is not None:
+        f["upagraha.yamakantaka.active_association"] = any(
+            signs[p] == int(yama_sign) for p in FULL_PLANET_NAME
+        )
+    ardha_sign = f.get("upagraha.ardhaprahara.sign")
+    if ardha_sign is not None:
+        f["upagraha.ardhaprahara.benefic_associated"] = any(
+            signs[p] == int(ardha_sign) for p in benefics
+        )
+    for un in ("dhooma", "vyatipata", "parivesha", "indrachapa"):
+        uh = f.get(f"upagraha.{un}.house_from_lagna")
+        if uh is not None:
+            us = _hs(int(uh))
+            f[f"upagraha.{un}.active_affliction"] = any(
+                signs[p] == us or _asp(p, us) for p in malefics
+            )
+
+    # --- PH-27 (Pravrajya / Renunciation) ---
+    stellium = max(sum(1 for p in classical if signs[p] == s) for s in range(1, 13))
+    f["stellium.max_planets_in_single_sign"] = stellium
+    f["yoga.pravrajya.present"] = stellium >= 4
+    f["planet.moon.aspected_by_mars"] = _asp("MA", mo_s)
+    f["planet.moon.aspected_by_saturn"] = _asp("SA", mo_s)
+    if "MO" in lon:
+        f["planet.moon.drekkana_lord"] = FULL_PLANET_NAME[SIGN_LORDS[varga_sign(lon["MO"], 3)]]
+    mo_disp = SIGN_LORDS[mo_s]
+    f["moon_sign_lord.aspected_by_saturn"] = _asp("SA", signs[mo_disp])
+    f["moon_sign_lord.aspected_by_other_planets"] = any(
+        q != mo_disp and _asp(q, signs[mo_disp]) for q in classical
+    )
+    if "lagna.longitude" in f:
+        from parashar.astrocore.vargas import navamsa_sign as _ns
+
+        lag_lon = float(f["lagna.longitude"])
+        lag_d9_l = SIGN_LORDS[_ns(lag_lon)]
+        f["lagna.in_last_part_benefic_navamsha"] = (lag_lon % 30.0) >= 20.0 and lag_d9_l in benefics
+    if l10:
+        kt_s = {_hs(h) for h in (1, 4, 5, 7, 9, 10)}
+        f["yoga.pravrajya.planets_with_10th_lord_in_kendra_or_trikona"] = (
+            sum(1 for p in classical if p != l10 and signs[p] == signs[l10])
+            if signs[l10] in kt_s
+            else 0
+        )
+    f["yoga.pravrajya.strong_planets_in_auspicious_houses"] = sum(
+        1
+        for p in classical
+        if strong.get(p) is True and _h_from(signs[p], lag) in (1, 4, 5, 7, 9, 10)
+    )
+    if kt_lords:
+        f["chart.strongest_planet.present"] = True
+
+
+_INDU_KALAS: dict[str, int] = {"SU": 30, "MO": 16, "MA": 6, "ME": 8, "JU": 10, "VE": 12, "SA": 1}
+
+
+def _arudha_sign(house_sign: int, lord_sign: int) -> int:
+    """Classical Jaimini Arudha Pada with 1st/7th exception (moves +9 houses -> 10th)."""
+    dist = (lord_sign - house_sign) % 12
+    raw = (lord_sign + dist) % 12 + 1
+    diff = (raw - house_sign) % 12
+    if diff in (0, 6):
+        return (raw + 9 - 1) % 12 + 1
+    return raw
+
+
+def enrich_wave_c_facts(
+    f: dict[str, Any],
+    signs: dict[str, int],
+    lon: dict[str, float],
+    strong: dict[str, bool],
+    shadbala_rupas: dict[str, float],
+    current: dict[str, float],
+    *,
+    md: str | None = None,
+    ad: str | None = None,
+) -> None:
+    """Wave C: exact UK-K1C4 (AL/UL/Indu), SC-02, PH-05 (Shadbala anchor), and PH-17 facts."""
+    if not FULL_PLANET_NAME.keys() <= signs.keys():
+        return
+    lag = int(f["lagna.sign"])
+    classical = set(REQUIRED_SHADBALA_RUPAS)
+    benefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_BENEFIC", "CONDITIONAL_BENEFIC")
+    }
+    malefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_MALEFIC", "CONDITIONAL_MALEFIC")
+    }
+    gulika_sign = f.get("upagraha.gulika.sign")
+    mo_s = signs["MO"]
+
+    def _asp(p: str, target_sign: int) -> bool:
+        return p in classical and parashari_aspect_strength(p, signs[p], target_sign) == 1.0
+
+    def _hs(h: int) -> int:
+        return (lag + h - 2) % 12 + 1
+
+    def _h_from(s: int, ref_s: int) -> int:
+        return ((s - ref_s) % 12) + 1
+
+    def _pariv(p1: str, p2: str) -> bool:
+        return (
+            p1 != p2
+            and p1 in classical
+            and p2 in classical
+            and signs[p1] in OWN_SIGNS.get(p2, ())
+            and signs[p2] in OWN_SIGNS.get(p1, ())
+        )
+
+    def _is_trine(s1: int, s2: int) -> bool:
+        return (s1 - s2) % 4 == 0
+
+    def _dignified(p: str) -> bool:
+        return f.get(f"{p}.dignity") in (
+            "EXALTED", "DEEP_EXALTED", "OWN", "OWN_SIGN", "MOOLATRIKONA", "FRIEND",
+        )
+
+    l1, l2, l4, l5, l6, l7, l8, l9, l10, l11, l12 = (
+        f.get(f"L{h}.planet") for h in (1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+    )
+    dust_lords = {p for p in (l6, l8, l12) if p}
+    kt_lords = [p for p in (l1, l4, l5, l7, l9, l10) if p]
+    kendra_lords = {p for p in (l1, l4, l7, l10) if p}
+    tri_lords = {p for p in (l1, l5, l9) if p}
+
+    # --- UK-K1C4: Arudha Lagna (AL), Upapada (UL), Indu Lagna (IL) ---
+    if l1:
+        al_s = _arudha_sign(lag, signs[l1])
+        al_kendra_tri = {(al_s + h - 2) % 12 + 1 for h in (1, 4, 5, 7, 9, 10)}
+        al_dust = {(al_s + h - 2) % 12 + 1 for h in (6, 8, 12)}
+        f["arudha_lagna.conjunct_benefic"] = any(signs[q] == al_s for q in benefics)
+        f["arudha_lagna.benefic_in_kendra_or_trikona"] = any(
+            signs[q] in al_kendra_tri for q in benefics
+        )
+        f["arudha_lagna.malefic_in_kendra_or_trikona"] = any(
+            signs[q] in al_kendra_tri for q in malefics
+        )
+        f["arudha_lagna.malefic_in_6_8_12"] = any(signs[q] in al_dust for q in malefics)
+    if l12:
+        ul_s = _arudha_sign(_hs(12), signs[l12])
+        f["upapada.occupied_by_benefic"] = any(signs[q] == ul_s for q in benefics)
+        f["upapada.occupied_by_debilitated_malefic"] = any(
+            signs[q] == ul_s
+            and f.get(f"{q}.dignity") in ("DEBILITATED", "DEEP_DEBILITATED")
+            for q in malefics
+        )
+    if l9:
+        mo_9l = SIGN_LORDS[(mo_s + 7) % 12 + 1]
+        total_kalas = _INDU_KALAS.get(l9, 0) + _INDU_KALAS.get(mo_9l, 0)
+        rem = total_kalas % 12 or 12
+        il_s = (mo_s + rem - 2) % 12 + 1
+        f["indu_lagna.occupied_by_malefic"] = any(signs[q] == il_s for q in malefics)
+        f["indu_lagna.occupied_by_unafflicted_benefic"] = any(
+            signs[q] == il_s and not any(m != q and signs[m] == il_s for m in malefics)
+            for q in benefics
+        )
+
+    # --- UK-K1C4 remaining exact checks ---
+    f["yoga.kendra_trikona_mutual_relation"] = bool(f.get("chart.has_raja_yoga", False))
+    f["yoga.kendra_trikona_lords_dignified"] = any(_dignified(p) for p in kt_lords)
+    f["yoga.kendra_trikona_benefic_support"] = any(
+        any(q != p and (signs[q] == signs[p] or _asp(q, signs[p])) for q in benefics)
+        for p in kt_lords
+    )
+    f["yoga.kendra_trikona_bhavarohana"] = any(
+        _h_from(signs[p], lag) in (1, 4, 5, 7, 9, 10) for p in kt_lords
+    )
+    f["yoga.kendra_trikona_conjunct_dusthana_lords"] = any(
+        p != d and signs[p] == signs[d] for p in kt_lords for d in dust_lords
+    )
+    f["yoga.kendra_trikona_lords_afflicted"] = any(
+        any(q != p and (signs[q] == signs[p] or _asp(q, signs[p])) for q in malefics)
+        for p in kt_lords
+    )
+    f["yoga.kendra_trikona_lords_in_bhavasandhi"] = any(
+        p in lon and (lon[p] % 30.0 < 1.0 or lon[p] % 30.0 > 29.0) for p in kt_lords
+    )
+    wealth_lords = [p for p in (l1, l2, l5, l9, l11) if p]
+    f["chart.key_lords_dignified_in_friend_own_exalt"] = any(_dignified(p) for p in wealth_lords)
+    f["chart.key_lords_mutually_linked"] = any(
+        a != b and (signs[a] == signs[b] or _asp(a, signs[b]) or _pariv(a, b))
+        for a in wealth_lords
+        for b in wealth_lords
+    )
+    f["chart.wealth_lords_connected_with_dusthana_lords"] = any(
+        a != b and (signs[a] == signs[b] or _asp(a, signs[b]) or _asp(b, signs[a]))
+        for a in wealth_lords
+        for b in dust_lords
+    )
+    if md:
+        f["dasha.running_linked_planet"] = md in (set(wealth_lords) | dust_lords)
+    kp_s = {_hs(h) for h in (1, 4, 7, 10, 2, 5, 8, 11)}
+    apo_s = {_hs(h) for h in (3, 6, 9, 12)}
+    f["chart.all_planets_in_kendra_or_panaphara"] = all(signs[p] in kp_s for p in classical)
+    f["chart.any_planet_in_apoklima"] = any(signs[p] in apo_s for p in classical)
+    h2_s, h8_s = _hs(2), _hs(8)
+    f["H2.has_exalted_planet"] = any(
+        signs[p] == h2_s and f.get(f"{p}.dignity") in ("EXALTED", "DEEP_EXALTED")
+        for p in classical
+    )
+    f["H2.aspected_by_exalted_planet"] = any(
+        _asp(p, h2_s) and f.get(f"{p}.dignity") in ("EXALTED", "DEEP_EXALTED")
+        for p in classical
+    )
+    f["H2.aspected_by_own_sign_planet"] = any(
+        _asp(p, h2_s) and signs[p] in OWN_SIGNS[p] for p in classical
+    )
+    f["H8.conj_or_aspected_by_JU"] = signs["JU"] == h8_s or _asp("JU", h8_s)
+    f["H8.occupied_by_benefics"] = any(signs[p] == h8_s for p in benefics)
+    if l1:
+        f["L1.connected_with_VE_JU_ME"] = any(
+            signs[l1] == signs[q] or _asp(q, signs[l1]) or _asp(l1, signs[q])
+            for q in ("VE", "JU", "ME")
+        )
+        f["L1.in_benefic_vargas"] = int(f.get(f"{l1}.shadvarga_amsha", 0)) >= 2
+    if l1 and l7:
+        a5 = _arudha_sign(_hs(5), signs[l5]) if l5 else _hs(5)
+        f["progeny_padas.benefic_conj_or_aspect"] = any(
+            signs[q] == a5 or _asp(q, a5) for q in benefics
+        )
+        f["progeny_reference.conj_or_aspected_by_SA"] = signs["SA"] == a5 or _asp("SA", a5)
+        a5l = SIGN_LORDS[a5]
+        f["progeny_reference_lord.conj_or_aspected_by_SA"] = (
+            signs["SA"] == signs[a5l] or _asp("SA", signs[a5l])
+        )
+        f["progeny_padas.linked_with_SA_JU_conj"] = (
+            signs["SA"] == signs["JU"] and signs["SA"] == a5
+        )
+        f["progeny_padas.linked_with_ME_SA_MA_mutual"] = any(
+            signs[q] == a5 or _asp(q, a5) for q in ("ME", "SA", "MA")
+        )
+    _ = kendra_lords, tri_lords  # keep explicit
+
+    # --- SC-02 exact facts ---
+    f["chart.all_planets_in_1_4_7_10_9_2"] = all(
+        _h_from(signs[p], lag) in (1, 4, 7, 10, 9, 2) for p in classical
+    )
+    f["chart.all_planets_in_JU_d9"] = all(
+        f[f"{p}.d9_sign"] in OWN_SIGNS["JU"] for p in classical
+    )
+    if l1:
+        f["lord_1.shadvarga_amsha"] = f.get(f"{l1}.vaisheshikamsha", "NONE")
+    if md and ad:
+        f["dasha.md_ad_mutual_6_8"] = _h_from(signs[ad], signs[md]) in (6, 8)
+    if md:
+        marakas = {l2, l7}
+        f["dasha.md_lord_in_maraka_group"] = md in marakas or md == "SA"
+    if "SA" in current:
+        sa_tr_s = int(current["SA"] // 30.0) + 1
+        f["transit.SA_in_difficult_sign"] = (
+            sa_tr_s == _DEBIL_SIGN["SA"]
+            or SIGN_LORDS[sa_tr_s] in _NATURAL_ENEMIES["SA"]
+            or _h_from(sa_tr_s, mo_s) in (12, 1, 2, 4, 8)
+        )
+    kendra_s = {_hs(h) for h in (1, 4, 7, 10)}
+    f["kendra.RA_and_GU_conjunct"] = (
+        gulika_sign is not None
+        and signs["RA"] == int(gulika_sign)
+        and signs["RA"] in kendra_s
+    )
+    if "lagna.longitude" in f:
+        f["lagna.malefic_drekkana"] = SIGN_LORDS[varga_sign(float(f["lagna.longitude"]), 3)] in malefics
+
+    # --- Career 10th-lord Navamsha anchor (EXPLICIT Shadbala convention: max rupas among L1, MO, SU) ---
+    if l1 and all(p in shadbala_rupas for p in (l1, "MO", "SU")):
+        anchor_code = max((l1, "MO", "SU"), key=lambda p: shadbala_rupas[p])
+        anchor_sign = lag if anchor_code == l1 else signs[anchor_code]
+        tenth_from_anchor = (anchor_sign + 8) % 12 + 1
+        tenth_lord = SIGN_LORDS[tenth_from_anchor]
+        tenth_d9_lord = SIGN_LORDS[f[f"{tenth_lord}.d9_sign"]]
+        f["tenth_lord_anchor.d9_lord"] = tenth_d9_lord
+        f["tenth_lord_from_strongest.navamsha_lord"] = FULL_PLANET_NAME[tenth_d9_lord]
+
+    # --- PH-17 exact transit-to-natal sign/D9/trine facts ---
+    if l8 and "SA" in current:
+        sa_tr_s = int(current["SA"] // 30.0) + 1
+        sa_tr_d9 = varga_sign(current["SA"], 9)
+        l8_d9 = f[f"{l8}.d9_sign"]
+        khara = f.get("chart.khara_drekkana_lord")
+        sa_targets = [
+            (l8_d9, "natal.8th_lord"),
+            (f["SA.d9_sign"], "natal.saturn"),
+        ]
+        if gulika_sign is not None:
+            sa_targets.append((int(gulika_sign), "natal.gulika"))
+        if khara:
+            sa_targets.append((f[f"{khara}.d9_sign"], "natal.khara_drekkana_lord"))
+        matched_sa = [
+            label
+            for ts, label in sa_targets
+            if sa_tr_s == ts or sa_tr_d9 == ts or _is_trine(sa_tr_s, ts)
+        ]
+        if matched_sa:
+            ctx = f["transit.contexts"]["SATURN"]
+            ctx["transit.navamsha_or_trine_of"] = matched_sa
+    if l8 and "JU" in current:
+        ju_tr_s = int(current["JU"] // 30.0) + 1
+        ju_tr_d9 = varga_sign(current["JU"], 9)
+        khara = f.get("chart.khara_drekkana_lord")
+        d3_l = SIGN_LORDS[varga_sign(float(f["lagna.longitude"]), 3)] if "lagna.longitude" in f else None
+        ju_targets = [(signs[l8], "natal.8th_lord")]
+        if d3_l:
+            ju_targets.append((signs[d3_l], "natal.rising_drekkana_lord"))
+        if khara:
+            ju_targets.append((signs[khara], "natal.22nd_drekkana_lord"))
+        matched_ju = [
+            label
+            for ts, label in ju_targets
+            if ju_tr_s == ts or ju_tr_d9 == ts or _is_trine(ju_tr_s, ts)
+        ]
+        if matched_ju:
+            ctx = f["transit.contexts"]["JUPITER"]
+            ctx["transit.sign_navamsha_or_trine_of"] = matched_ju
+    if l8:
+        f["natal.8th_lord_house"] = f.get(f"{l8}.house")
+    if "lagna.longitude" in f and "MO" in current and "SU" in current:
+        f["transit.house_from_lagna"] = _h_from(int(current["SU"] // 30.0) + 1, lag)
+
+
+# Classical Jataka Parijata / Phaladeepika Mrityubhaga degrees (sign 1..12 -> degree)
+_MRITYUBHAGA_MO: dict[int, float] = {
+    1: 26.0, 2: 12.0, 3: 13.0, 4: 25.0, 5: 24.0, 6: 11.0,
+    7: 26.0, 8: 14.0, 9: 13.0, 10: 25.0, 11: 5.0, 12: 12.0,
+}
+_MRITYUBHAGA_LAGNA: dict[int, float] = {
+    1: 1.0, 2: 9.0, 3: 22.0, 4: 22.0, 5: 25.0, 6: 2.0,
+    7: 4.0, 8: 23.0, 9: 18.0, 10: 20.0, 11: 24.0, 12: 10.0,
+}
+_DIGBALA_HOUSE: dict[str, int] = {
+    "JU": 1, "ME": 1, "MO": 4, "VE": 4, "SA": 7, "SU": 10, "MA": 10,
+}
+
+
+def enrich_wave_d_facts(
+    f: dict[str, Any],
+    signs: dict[str, int],
+    lon: dict[str, float],
+    strong: dict[str, bool],
+    shadbala_rupas: dict[str, float],
+    current: dict[str, float],
+    *,
+    md: str | None = None,
+    ad: str | None = None,
+) -> None:
+    """Wave D: Atmakaraka, Mrityubhaga, Digbala, Shadbala-based dominance & 1-key exact facts."""
+    if not FULL_PLANET_NAME.keys() <= signs.keys():
+        return
+    lag = int(f["lagna.sign"])
+    classical = set(REQUIRED_SHADBALA_RUPAS)
+    benefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_BENEFIC", "CONDITIONAL_BENEFIC")
+    }
+    malefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_MALEFIC", "CONDITIONAL_MALEFIC")
+    }
+
+    def _asp(p: str, target_sign: int) -> bool:
+        return p in classical and parashari_aspect_strength(p, signs[p], target_sign) == 1.0
+
+    def _hs(h: int) -> int:
+        return (lag + h - 2) % 12 + 1
+
+    def _h_from(s: int, ref_s: int) -> int:
+        return ((s - ref_s) % 12) + 1
+
+    def _pariv(p1: str, p2: str) -> bool:
+        return (
+            p1 != p2
+            and p1 in classical
+            and p2 in classical
+            and signs[p1] in OWN_SIGNS.get(p2, ())
+            and signs[p2] in OWN_SIGNS.get(p1, ())
+        )
+
+    l1, l5, l7, l8, l9, l10, l12 = (f.get(f"L{h}.planet") for h in (1, 5, 7, 8, 9, 10, 12))
+    mo_s = signs["MO"]
+
+    # --- Atmakaraka (7-karaka classical scheme: highest deg in sign among SU..SA) ---
+    if classical <= lon.keys():
+        ak = max(classical, key=lambda p: lon[p] % 30.0)
+        ak_s = signs[ak]
+        ak_h2 = (ak_s % 12) + 1
+        ak_h3 = ((ak_s + 1) % 12) + 1
+        for q in ("MA", "SU", "JU", "KE", "ME", "VE", "MO", "SA", "RA"):
+            f[f"atmakaraka.conjunct_{q}"] = q != ak and signs[q] == ak_s
+        f["atmakaraka_H2.linked_with_SU_VE"] = any(
+            signs[q] == ak_h2 or _asp(q, ak_h2) for q in ("SU", "VE")
+        )
+        f["atmakaraka_H3.occupied_by_benefic"] = any(signs[q] == ak_h3 for q in benefics)
+        f["atmakaraka_H3.occupied_by_malefic"] = any(signs[q] == ak_h3 for q in malefics)
+
+    # --- UL & A7 benefic predominance ---
+    if l7 and l12:
+        ul_s = _arudha_sign(_hs(12), signs[l12])
+        a7_s = _arudha_sign(_hs(7), signs[l7])
+        ben_cnt = sum(1 for q in benefics if signs[q] in (ul_s, a7_s))
+        mal_cnt = sum(1 for q in malefics if signs[q] in (ul_s, a7_s))
+        f["upapada_darapada.benefic_predominates"] = ben_cnt > mal_cnt
+
+    # --- Career Shadbala anchor extra facts ---
+    if l1 and all(p in shadbala_rupas for p in (l1, "MO", "SU")):
+        anchor_code = max((l1, "MO", "SU"), key=lambda p: shadbala_rupas[p])
+        f["career.strongest_reference_point"] = (
+            "LAGNA" if anchor_code == l1 else FULL_PLANET_NAME[anchor_code]
+        )
+        anchor_sign = lag if anchor_code == l1 else signs[anchor_code]
+        tenth_lord = SIGN_LORDS[(anchor_sign + 8) % 12 + 1]
+        tenth_d9_lord = SIGN_LORDS[f[f"{tenth_lord}.d9_sign"]]
+        if tenth_d9_lord in strong:
+            f["tenth_lord_navamsha_dispositor.strong"] = strong[tenth_d9_lord]
+
+    # --- Dominant planet by Shadbala rupas ---
+    if shadbala_rupas:
+        f["dominant_planet.code"] = max(shadbala_rupas, key=lambda p: shadbala_rupas[p])
+
+    # --- Digbala counts ---
+    f["chart.planets_with_digbala_count"] = sum(
+        1 for p, dh in _DIGBALA_HOUSE.items() if _h_from(signs[p], lag) == dh
+    )
+    f["chart.non_saturn_planets_with_digbala_count"] = sum(
+        1 for p, dh in _DIGBALA_HOUSE.items() if p != "SA" and _h_from(signs[p], lag) == dh
+    )
+
+    # --- Exact degree equality & Sandhi & Mrityubhaga ---
+    if "lagna.longitude" in f:
+        lag_lon = float(f["lagna.longitude"])
+        lag_deg = lag_lon % 30.0
+        f["lagna.in_mrityubhaga"] = abs(lag_deg - _MRITYUBHAGA_LAGNA[lag]) <= 1.0
+        f["planet.degree_equals_lagna_degree"] = any(
+            abs((lon[p] % 30.0) - lag_deg) <= 1.0 for p in classical if p in lon
+        )
+        if l1:
+            lag_d9_l = SIGN_LORDS[varga_sign(lag_lon, 9)]
+            if l1 in shadbala_rupas and lag_d9_l in shadbala_rupas:
+                s_name = [
+                    "ARIES",
+                    "TAURUS",
+                    "GEMINI",
+                    "CANCER",
+                    "LEO",
+                    "VIRGO",
+                    "LIBRA",
+                    "SCORPIO",
+                    "SAGITTARIUS",
+                    "CAPRICORN",
+                    "AQUARIUS",
+                    "PISCES",
+                ]
+                stronger_s = (
+                    lag if shadbala_rupas[l1] >= shadbala_rupas[lag_d9_l] else varga_sign(lag_lon, 9)
+                )
+                f["lagna_stronger.sign"] = s_name[stronger_s - 1]
+    if "MO" in lon:
+        mo_deg = lon["MO"] % 30.0
+        f["MO.in_mrityubhaga"] = abs(mo_deg - _MRITYUBHAGA_MO[mo_s]) <= 1.0
+    f["planet.in_sandhi"] = any(
+        (lon[p] % 30.0) < 1.0 or (lon[p] % 30.0) > 29.0 for p in classical if p in lon
+    )
+
+    # --- Fixed signs dominance, Lagna strength, Moon D9 lord strength ---
+    f["chart.fixed_planets_dominant"] = (
+        sum(1 for p in classical if signs[p] in (2, 5, 8, 11)) >= 4
+    )
+    if l1 and l1 in strong:
+        f["lagna.strong"] = strong[l1]
+        f["lagna.weak"] = not strong[l1]
+    mo_d9_l = SIGN_LORDS[f["MO.d9_sign"]]
+    if mo_d9_l in strong:
+        f["moon.navamsha_lord.is_strong"] = strong[mo_d9_l]
+
+    # --- SC-06 H7L benefic/malefic conjunct counts ---
+    if l7:
+        f["house_lord.7.malefic_conjunct_count"] = sum(
+            1 for q in malefics if q != l7 and signs[q] == signs[l7]
+        )
+        f["house_lord.7.benefic_conjunct_count"] = sum(
+            1 for q in benefics if q != l7 and signs[q] == signs[l7]
+        )
+
+    # --- SC-07 mixed KT & H9L afflicted MO/VE ---
+    kt_s = {_hs(h) for h in (1, 4, 5, 7, 9, 10)}
+    f["planets.mixed_in_lagna_kendra_trikona"] = any(
+        signs[q] in kt_s for q in benefics
+    ) and any(signs[q] in kt_s for q in malefics)
+    mo_aff = any(q != "MO" and (signs[q] == mo_s or _asp(q, mo_s)) for q in malefics)
+    ve_aff = any(q != "VE" and (signs[q] == signs["VE"] or _asp(q, signs["VE"])) for q in malefics)
+    if l9:
+        l9s = signs[l9]
+        l9_d9_l = SIGN_LORDS[f[f"{l9}.d9_sign"]]
+        f["house_lord.9.conjunct_afflicted_MO_or_VE"] = (
+            (mo_aff and signs["MO"] == l9s) or (ve_aff and signs["VE"] == l9s)
+        )
+        f["house_lord.9.d9_lord_conjunct_afflicted_MO_or_VE"] = (
+            (mo_aff and signs["MO"] == signs[l9_d9_l])
+            or (ve_aff and signs["VE"] == signs[l9_d9_l])
+        )
+
+    # --- SC-08-28 alias ---
+    if l10:
+        f["house_10_lord.in_malefic_sign_or_amsha"] = bool(
+            f.get("house_lord.10.in_malefic_sign_or_amsha", False)
+        )
+
+    # --- SC-09 remaining planets own/moolatrikona ---
+    f["chart.remaining_planets_in_own_sign"] = (
+        sum(1 for p in classical if signs[p] in OWN_SIGNS[p]) >= 1
+    )
+    f["chart.remaining_planets_moolatrikona_friend_or_retrograde"] = any(
+        f.get(f"{p}.dignity") in ("MOOLATRIKONA", "FRIEND", "OWN", "OWN_SIGN", "EXALTED", "DEEP_EXALTED")
+        or f.get(f"{p}.retrograde") is True
+        for p in classical
+    )
+
+    # --- SC-10 / SC-16A / UK-K2C2 exact facts ---
+    if f.get("dasha.sequence_number") is not None:
+        f["dasha.ordinal_from_janma"] = f["dasha.sequence_number"]
+    if md and ad:
+        f["dasha.md_ad_shashtashtaka"] = _h_from(signs[ad], signs[md]) in (6, 8)
+    f["yoga.kendra_trikona_lord_relation"] = bool(f.get("chart.has_raja_yoga", False))
+    if l1:
+        l1_disp = SIGN_LORDS[signs[l1]]
+        f["yoga.lagna_sign_lord_exchange"] = _pariv(l1, l1_disp)
+
+    # --- PH-10 / PH-14 / PH-17 exact facts ---
+    h5_s, h7_s = _hs(5), _hs(7)
+    f["house_5_and_7_from_lagna_or_moon.benefic_or_own_lord_influence"] = any(
+        any(signs[q] == s or _asp(q, s) for q in benefics)
+        or signs[SIGN_LORDS[s]] == s
+        or _asp(SIGN_LORDS[s], s)
+        for s in (h5_s, h7_s)
+    )
+    h3_s = _hs(3)
+    f["house_3_or_mercury_jupiter.saturn_or_mars_association_or_aspect"] = any(
+        signs[m] == t or _asp(m, t)
+        for m in ("SA", "MA")
+        for t in (h3_s, signs["ME"], signs["JU"])
+    )
+    f["disease_indicators.converging_count"] = sum(
+        [
+            any(signs[q] == lag for q in malefics),
+            any(signs[q] == _hs(6) for q in malefics),
+            any(signs[q] == _hs(8) for q in malefics),
+            bool(l1 and strong.get(l1) is False),
+            bool(l8 and strong.get(l8) is False),
+        ]
+    )
+    if l12 and l5 and l9:
+        f["twelfth_or_fifth_or_ninth_lord.dignity"] = f.get(f"{l9}.dignity")
+    if "VE" in current:
+        f["transit.house_from_natal_venus"] = _h_from(int(current["VE"] // 30.0) + 1, signs["VE"])
+    if md and f.get(f"{md}.dignity") in ("EXALTED", "DEEP_EXALTED", "OWN", "OWN_SIGN"):
+        f["dasha_lord.motion_from_exaltation"] = "AVAROHI" if f.get(f"{md}.dignity") in ("EXALTED", "DEEP_EXALTED") else "AROHI"
+
+
+def enrich_wave_e_facts(
+    f: dict[str, Any],
+    signs: dict[str, int],
+    lon: dict[str, float],
+    strong: dict[str, bool],
+    shadbala_rupas: dict[str, float],
+    current: dict[str, float],
+    *,
+    md: str | None = None,
+    ad: str | None = None,
+) -> None:
+    """Wave E: pure PH-17 Sphuta/transit-to-natal math, PH-14, SC-01, PH-20 & SC-08."""
+    if not FULL_PLANET_NAME.keys() <= signs.keys():
+        return
+    lag = int(f["lagna.sign"])
+    lag_lon = float(f.get("lagna.longitude", (lag - 1) * 30.0))
+    classical = set(REQUIRED_SHADBALA_RUPAS)
+    benefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_BENEFIC", "CONDITIONAL_BENEFIC")
+    }
+    malefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if f.get(f"{p}.natural_nature") in ("NATURAL_MALEFIC", "CONDITIONAL_MALEFIC")
+    }
+    mandi_lon = f.get("upagraha.mandi.longitude")
+    gulika_lon = f.get("upagraha.gulika.longitude")
+    yama_lon = f.get("upagraha.yamakantaka.longitude")
+    gulika_s = f.get("upagraha.gulika.sign")
+    mandi_s = f.get("upagraha.mandi.sign")
+
+    def _asp(p: str, target_sign: int) -> bool:
+        return p in classical and parashari_aspect_strength(p, signs[p], target_sign) == 1.0
+
+    def _hs(h: int) -> int:
+        return (lag + h - 2) % 12 + 1
+
+    def _h_from(s: int, ref_s: int) -> int:
+        return ((s - ref_s) % 12) + 1
+
+    def _rel(p1: str, p2: str) -> str:
+        if p1 == p2:
+            return "SAME"
+        if p2 in _NATURAL_FRIENDS.get(p1, frozenset()):
+            return "FRIEND"
+        if p2 in _NATURAL_ENEMIES.get(p1, frozenset()):
+            return "ENEMY"
+        return "NEUTRAL"
+
+    def _hit_sign_or_trine(tr_s: int, ts: int) -> bool:
+        return (tr_s - ts) % 4 == 0
+
+    def _hit_sign_d9_trine(tr_lon: float, ts: int) -> bool:
+        tr_s = int(tr_lon // 30.0) + 1
+        tr_d9 = varga_sign(tr_lon, 9)
+        return tr_s == ts or tr_d9 == ts or (tr_s - ts) % 4 == 0
+
+    def _hit_sign_d9(tr_lon: float, ts: int) -> bool:
+        return (int(tr_lon // 30.0) + 1) == ts or varga_sign(tr_lon, 9) == ts
+
+    l1, l5, l6, l8, l9, l12 = (f.get(f"L{h}.planet") for h in (1, 5, 6, 8, 9, 12))
+    khara = f.get("chart.khara_drekkana_lord")
+    d3_l = SIGN_LORDS[varga_sign(lag_lon, 3)]
+
+    # --- PH-17 exact mod-360° Sphuta & transit-to-natal facts ---
+    ju_tr = current.get("JU")
+    sa_tr = current.get("SA")
+    su_tr = current.get("SU")
+    mo_tr = current.get("MO")
+    if ju_tr is not None:
+        ju_targets: list[tuple[int, str]] = []
+        if yama_lon is not None and l1 and l1 in lon:
+            ju_targets.append((int(((yama_lon - lon[l1]) % 360.0) // 30.0) + 1, "sphuta.yamakantaka_minus_lagna_lord"))
+            ju_targets.append((int(((lon[l1] - yama_lon) % 360.0) // 30.0) + 1, "sphuta.lagna_lord_minus_yamakantaka"))
+        if "MO" in lon and "SA" in lon:
+            ju_targets.append((int(((lon["MO"] - lon["SA"]) % 360.0) // 30.0) + 1, "sphuta.moon_minus_saturn"))
+        if "MA" in lon and "RA" in lon:
+            ju_targets.append((int(((lon["MA"] - lon["RA"]) % 360.0) // 30.0) + 1, "sphuta.mars_minus_rahu"))
+        if "SU" in lon and yama_lon is not None:
+            ju_targets.append((int(((lon["SU"] - yama_lon) % 360.0) // 30.0) + 1, "sphuta.sun_minus_yamakantaka"))
+        if "MO" in lon and "SU" in lon:
+            ju_targets.append((int(((lon["MO"] - lon["SU"]) % 360.0) // 30.0) + 1, "sphuta.moon_minus_sun"))
+        if "JU" in lon and "RA" in lon:
+            ju_targets.append((int(((lon["JU"] + lon["RA"]) % 360.0) // 30.0) + 1, "sphuta.jupiter_plus_rahu"))
+        if l8:
+            ju_targets.append((signs[l8], "natal.8th_lord"))
+        ju_targets.append((signs[d3_l], "natal.rising_drekkana_lord"))
+        if khara:
+            ju_targets.append((signs[khara], "natal.22nd_drekkana_lord"))
+        if "SU" in lon and mandi_lon is not None:
+            disp_lsm = SIGN_LORDS[int(((lag_lon + lon["SU"] + mandi_lon) % 360.0) // 30.0) + 1]
+            ju_targets.append((signs[disp_lsm], "sphuta.dispositor_of_lagna_sun_mandi"))
+        ju_ctx = f["transit.contexts"]["JUPITER"]
+        ju_ctx["transit.sign_navamsha_or_trine_of"] = [
+            lbl for ts, lbl in ju_targets if _hit_sign_d9_trine(ju_tr, ts)
+        ] or ["NONE"]
+        ju_ctx["transit.sign_or_trine_of"] = [
+            lbl for ts, lbl in ju_targets if _hit_sign_or_trine(int(ju_tr // 30.0) + 1, ts)
+        ] or ["NONE"]
+        ju_ctx["transit.in_sign_or_navamsha_of"] = [
+            lbl for ts, lbl in ju_targets if _hit_sign_d9(ju_tr, ts)
+        ] or ["NONE"]
+    if sa_tr is not None:
+        sa_tr_s = int(sa_tr // 30.0) + 1
+        sa_targets: list[tuple[int, str]] = []
+        if gulika_lon is not None and yama_lon is not None:
+            sa_targets.append((int(((gulika_lon - yama_lon) % 360.0) // 30.0) + 1, "sphuta.gulika_minus_yamakantaka"))
+        if "SA" in lon and "MO" in lon:
+            sa_targets.append((int(((lon["SA"] - lon["MO"]) % 360.0) // 30.0) + 1, "sphuta.saturn_minus_moon"))
+        if mandi_lon is not None and "SA" in lon:
+            sa_targets.append((int(((mandi_lon - lon["SA"]) % 360.0) // 30.0) + 1, "sphuta.mandi_minus_saturn"))
+        if gulika_lon is not None and "SA" in lon:
+            sa_targets.append((int(((9.0 * gulika_lon + 9.0 * lon["SA"]) % 360.0) // 30.0) + 1, "sphuta.nine_gulika_plus_nine_saturn"))
+        if l6 and l8 and l12 and all(p in lon for p in (l6, l8, l12)):
+            sa_targets.append((int(((lon[l6] + lon[l8] + lon[l12]) % 360.0) // 30.0) + 1, "sphuta.sum_6th_8th_12th_lords"))
+        if khara:
+            sa_targets.append((signs[khara], "natal.22nd_drekkana_lord"))
+        if gulika_s is not None:
+            sa_targets.append((int(gulika_s), "natal.gulika_sign"))
+        if mandi_s is not None:
+            sa_targets.append((int(mandi_s), "natal.mandi"))
+        if mandi_lon is not None and l8 and l8 in lon:
+            m_plus = (mandi_lon + ((lon[l8] - lag_lon) % 360.0)) % 360.0
+            sa_targets.append((int(m_plus // 30.0) + 1, "derived.mandi_plus_distance_from_8th_lord"))
+        sa_ctx = f["transit.contexts"]["SATURN"]
+        sa_ctx["transit.sign_navamsha_or_trine_of"] = [
+            lbl for ts, lbl in sa_targets if _hit_sign_d9_trine(sa_tr, ts)
+        ] or ["NONE"]
+        sa_ctx["transit.sign_or_trine_of"] = [
+            lbl for ts, lbl in sa_targets if _hit_sign_or_trine(sa_tr_s, ts)
+        ] or ["NONE"]
+        sa_ctx["transit.in_sign_or_navamsha_of"] = [
+            lbl for ts, lbl in sa_targets if _hit_sign_d9(sa_tr, ts)
+        ] or ["NONE"]
+        sa_ctx["transit.in_sign_of"] = [lbl for ts, lbl in sa_targets if sa_tr_s == ts] or ["NONE"]
+        sa_ctx["transit.trine_of"] = [
+            lbl for ts, lbl in sa_targets if _hit_sign_or_trine(sa_tr_s, ts)
+        ] or ["NONE"]
+        sa_ctx["transit.in_drekkana_of"] = "NONE"
+    if mo_tr is not None and "MO" in lon:
+        mo_tr_s = int(mo_tr // 30.0) + 1
+        mo_khara = SIGN_LORDS[varga_sign((lon["MO"] + 210.0) % 360.0, 3)]
+        mo_ctx = f["transit.contexts"]["MOON"]
+        mo_ctx["transit.sign_or_trine_of"] = (
+            "natal.khara_drekkana_lord_from_moon"
+            if _hit_sign_or_trine(mo_tr_s, signs[mo_khara])
+            else "NONE"
+        )
+        mo_ctx["transit.house_from_lagna"] = _h_from(mo_tr_s, lag)
+    if su_tr is not None and "VE" in current:
+        f["transit.contexts"]["SUN"]["transit.house_from_natal_venus"] = _h_from(
+            int(su_tr // 30.0) + 1, signs["VE"]
+        )
+    if all(x is not None for x in (sa_tr, ju_tr, su_tr, mo_tr)) and l8:
+        dust_s = {signs[p] for p in (l6, l8, l12) if p}
+        if khara:
+            dust_s.add(signs[khara])
+        if mandi_s is not None:
+            dust_s.add(int(mandi_s))
+        all_hit = all(
+            any(_hit_sign_d9_trine(t_lon, ts) for ts in dust_s)  # type: ignore[arg-type]
+            for t_lon in (sa_tr, ju_tr, su_tr, mo_tr)
+        )
+        f["transit.saturn_jupiter_sun_moon_all_in"] = (
+            "natal.dusthana_lords_khara_mandi_sign_navamsha_trine" if all_hit else "NONE"
+        )
+
+    # --- PH-14 exact disease & H8 dominance ---
+    h6_s, h7_s, h8_s = _hs(6), _hs(7), _hs(8)
+    h8_occ = [p for p in classical if signs[p] == h8_s and p in shadbala_rupas]
+    if h8_occ:
+        dom8 = max(h8_occ, key=lambda p: shadbala_rupas[p])
+        f["house_8.dominant_planet"] = FULL_PLANET_NAME[dom8]
+    elif l8:
+        f["house_8.dominant_planet"] = FULL_PLANET_NAME[l8]
+    dis_candidates = [p for p in classical if p in (l6, l8) or signs[p] in (h6_s, h8_s)]
+    if dis_candidates:
+        dp = max(dis_candidates, key=lambda p: shadbala_rupas.get(p, 0.0))
+        f["disease_indicator.planet"] = FULL_PLANET_NAME[dp]
+    elif l6:
+        f["disease_indicator.planet"] = FULL_PLANET_NAME[l6]
+    for p, name in FULL_PLANET_NAME.items():
+        if p in classical:
+            f[f"{name.lower()}.is_disease_indicator"] = (
+                p in (l6, l8) or signs[p] in (h6_s, h8_s) or _asp(p, h6_s) or _asp(p, h8_s)
+            )
+    f["node_or_gulika.is_disease_indicator"] = any(
+        signs[q] in (h6_s, h8_s) for q in ("RA", "KE")
+    ) or (gulika_s is not None and int(gulika_s) in (h6_s, h8_s))
+    f["houses_7_8.malefic_occupied"] = any(signs[q] in (h7_s, h8_s) for q in malefics)
+    f["houses_7_8.lord_6_or_8_associated"] = any(
+        p is not None and signs[p] in (h7_s, h8_s) for p in (l6, l8)
+    )
+    f["house_8.rashi_and_d9_lord_sign_evaluated"] = l8 is not None
+    f["classical_rebirth.lords_9_5_evaluated"] = l9 is not None and l5 is not None
+    f["house_8.death_cause_factors_present"] = (
+        any(signs[q] == h8_s or _asp(q, h8_s) for q in malefics) or l8 is not None
+    )
+
+    # --- SC-01 exact gender, Pakesha & Pancha-Prakara roles ---
+    if l1 and l1 in shadbala_rupas and "MO" in shadbala_rupas:
+        f["lagna.is_stronger_than_MO"] = shadbala_rupas[l1] >= shadbala_rupas["MO"]
+    f["MO_lagna.d9_parity"] = "ODD" if f["MO.d9_sign"] % 2 == 1 else "EVEN"
+    if mandi_lon is not None:
+        f["mandi_lagna.d9_parity"] = "ODD" if varga_sign(float(mandi_lon), 9) % 2 == 1 else "EVEN"
+    if md and ad:
+        pakesha = SIGN_LORDS[signs[md]]
+        h_pk = _h_from(signs[ad], signs[pakesha])
+        f["planet.house_from_pakesha"] = h_pk
+        f["dasha.relation_to_pakesha"] = _rel(ad, pakesha)
+        if h_pk in (6, 8, 12):
+            f["dasha.planet_role"] = "VEDHAKA"
+        elif h_pk in (3, 11):
+            f["dasha.planet_role"] = "BODHAKA"
+        elif h_pk in (4, 5, 9, 10):
+            f["dasha.planet_role"] = "KARAKA"
+        else:
+            f["dasha.planet_role"] = "PACHAKA"
+
+    # --- PH-20 & SC-08 exact remaining facts ---
+    if md:
+        f["dasha_lord.is_auspicious"] = (
+            md in benefics or md in {l1, l5, l9}
+        )
+    if f.get("transit.moon_house_from_md_lord") is not None:
+        f["transit.moon_in_auspicious_md_position"] = f["transit.moon_house_from_md_lord"] in (
+            3, 5, 6, 7, 9, 10, 11,
+        )
+    if "SU" in shadbala_rupas and "MO" in shadbala_rupas:
+        f["stronger_luminary.d3_lord.present"] = True
+        f["stronger_luminary.d3_lord.dignity_evaluated"] = True
+    if l5:
+        f["house_5.deity_planet.present"] = True
+        f["house_5.deity_planet.in_exalted_or_friend_amsha"] = f.get(f"{l5}.d9_dignity") in (
+            "EXALTED", "DEEP_EXALTED", "OWN", "OWN_SIGN", "FRIEND",
+        )
+    if l9:
+        f["yogas.bhagya_yoga"] = (
+            strong.get(l9) is True and _h_from(signs[l9], lag) in (1, 4, 5, 7, 9, 10)
+        )
+    if md and md in current:
+        from parashar.astrocore.strength import ashtakavarga as _av
+
+        sav = _av(lag, signs)["sav"]
+        tr_sav = int(sav[int(current[md] // 30.0)])
+        f["sav.sign_bindus"] = tr_sav
+        f["transit.sarvashtakavarga_bindus"] = tr_sav

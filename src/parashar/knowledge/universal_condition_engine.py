@@ -238,14 +238,24 @@ def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResu
             return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
         if cat is None:
             return EvalResult(status="INVALID", operator=op, fact=str(fact_key), expected=expected)
-        return EvalResult(status="MATCH" if actual in cat else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+        matched = (
+            any(x in cat for x in actual)
+            if isinstance(actual, (list, tuple, set, frozenset))
+            else actual in cat
+        )
+        return EvalResult(status="MATCH" if matched else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
     if op == "SIGN_CATEGORY":
         cat = SIGN_CATEGORIES.get(str(expected).upper())
         if actual is None:
             return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
         if cat is None:
             return EvalResult(status="INVALID", operator=op, fact=str(fact_key), expected=expected)
-        return EvalResult(status="MATCH" if actual in cat else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+        matched = (
+            any(x in cat for x in actual)
+            if isinstance(actual, (list, tuple, set, frozenset))
+            else actual in cat
+        )
+        return EvalResult(status="MATCH" if matched else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
     if op in ("GT_FACT", "LT_FACT") and isinstance(expected, str):
         other = facts.get(expected)
         if actual is None or other is None:

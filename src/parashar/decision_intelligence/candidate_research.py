@@ -215,6 +215,11 @@ def research_snapshot(
         enrich_sc09_sc10_sc12_ukc4_facts,
         enrich_sc11_sc15_ph24_uk2_facts,
         enrich_v55_v58_facts,
+        enrich_wave_a_sc_facts,
+        enrich_wave_b_ph_facts,
+        enrich_wave_c_facts,
+        enrich_wave_d_facts,
+        enrich_wave_e_facts,
         upagraha_slot_instants,
     )
     from parashar.knowledge.legacy_research import evaluate_legacy
@@ -297,7 +302,12 @@ def research_snapshot(
     enrich_sc03_chain_facts(facts, signs, lon, strong)
     enrich_sc11_sc15_ph24_uk2_facts(facts, signs, lon, pred.get("shadbala", {}))
     enrich_ph06_ph10_ukc3_ukc8_facts(facts, signs, lon, strong)
+    enrich_wave_a_sc_facts(facts, signs, lon, strong, rupas_map)
+    enrich_wave_b_ph_facts(facts, signs, lon, strong, md=md, ad=ad)
+    enrich_wave_c_facts(facts, signs, lon, strong, rupas_map, current, md=md, ad=ad)
     facts["dasha.sequence_number"] = k.dasha.maha.index(maha) + 1
+    enrich_wave_d_facts(facts, signs, lon, strong, rupas_map, current, md=md, ad=ad)
+    enrich_wave_e_facts(facts, signs, lon, strong, rupas_map, current, md=md, ad=ad)
     facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
         int((t - maha.start) * 3 // maha.length)
     ]
@@ -328,6 +338,7 @@ def research_snapshot(
             "strength=project Shadbala minimum",
             "shadbala_tier=FULL>=1.0x,MEDIUM>=0.75x,LOW<0.75x",
             "MO.is_full=exact Purnima tithi (168..180 deg)",
+            "career_anchor=max Shadbala rupas among L1, MO, SU",
             "deep dignity=exact degree",
             "full aspects=seven grahas",
         ],
