@@ -855,6 +855,14 @@ UI_HTML = """<!doctype html>
       <select id="quick-saved-select" onchange="loadQuickSaved(this.value)">
         <option value="" data-hi="-- वर्तमान / नई प्रविष्टि --">-- Current / New Entry --</option>
       </select>
+      <details id="library-access">
+        <summary data-hi="लाइब्रेरी प्रवेश">Library access</summary>
+        <label for="library-token" data-hi="हस्ताक्षरित टोकन (इस टैब के लिए)">Signed token (this tab only)</label>
+        <input type="password" id="library-token" autocomplete="off" spellcheck="false" />
+        <button type="button" id="library-connect" onclick="connectLibrary()" data-hi="जोड़ें">Connect</button>
+        <button type="button" onclick="disconnectLibrary()" data-hi="संपर्क हटाएँ">Disconnect</button>
+      </details>
+      <div role="status" id="library-message"></div>
     </div>
 
     <div id="lbl-sec-personal" class="form-sec-hdr">Personal Information</div>
@@ -1872,6 +1880,7 @@ async function searchPlaces(q) {
   if (!q || q.length < 2) { PLACES_CACHE = []; closePlaces(); return; }
   _PLACE_TIMER = setTimeout(async () => {
     const res = await fetch("/v1/places?q=" + encodeURIComponent(q));
+    if (!_PLACE_UNCONFIRMED || document.getElementById("place-q").value !== q) return;
     if (!res.ok) { closePlaces(); return; }
     PLACES_CACHE = await res.json();
     PLACE_ACTIVE = -1;
@@ -3563,28 +3572,91 @@ async function confirmDownloadPdf() {
   a.click();
 }
 
-async function saveQuickKundali() {
-  const b = payload();
-  const name = b.name || "Personal Kundali";
-  const res = await fetch("/v1/library/kundalis", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name, mobile: "", birth: b, calc_config: { ayanamsa: b.ayanamsa, bhava_system: b.bhava_system }, tags: ["Personal"] })
-  });
-  if (res.ok) {
-    document.getElementById("status").textContent = LANG === "hi" ? "कुंडली सहेजी गई।" : "Kundali saved.";
-    refreshQuickSaved();
+function libraryMessage(message) {
+  for (const id of ["library-message", "lib-message"]) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = message;
   }
 }
+function libraryFetch(path, options = {}) {
+  if (!path.startsWith("/v1/library/")) throw new Error("Invalid library route");
+  const token = sessionStorage.getItem("parashar_library_token");
+  const headers = new Headers(options.headers);
+  if (token) headers.set("Authorization", "Bearer " + token);
+  return fetch(path, {...options, headers, redirect: "error"});
+}
+function libraryDenied() {
+  document.getElementById("library-access").open = true;
+  libraryMessage(T("Connect with a valid signed token under Library access.", "लाइब्रेरी प्रवेश में वैध हस्ताक्षरित टोकन डालें।"));
+}
+async function connectLibrary() {
+  const field = document.getElementById("library-token");
+  const token = field.value.trim().replace(/^Bearer +/i, "");
+  field.value = "";
+  if (!token) return libraryDenied();
+  sessionStorage.setItem("parashar_library_token", token);
+  if (await refreshQuickSaved()) {
+    document.getElementById("library-access").open = false;
+    libraryMessage(T("Library connected.", "लाइब्रेरी जुड़ गई।"));
+    if (document.getElementById("lib-search-q")) await loadLibrary();
+  } else {
+    sessionStorage.removeItem("parashar_library_token");
+    libraryDenied();
+  }
+}
+function disconnectLibrary() {
+  sessionStorage.removeItem("parashar_library_token");
+  location.reload();
+}
+let savingKundali = false;
+async function saveKundaliForm(fromLibrary) {
+  if (savingKundali) return;
+  const error = validateForm();
+  if (error) return libraryMessage(error.msg);
+  const b = payload();
+  const read = id => fromLibrary ? document.getElementById(id)?.value?.trim() : "";
+  const name = read("lib-save-name") || b.name || "Personal Kundali";
+  const data = {name, mobile: read("lib-save-mobile") || "", birth: b,
+    calc_config: {ayanamsa:b.ayanamsa, bhava_system:b.bhava_system},
+    tags:[read("lib-save-tag") || "Personal"]};
+  savingKundali = true;
+  let saved = false;
+  try {
+    const res = await libraryFetch("/v1/library/kundalis", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)
+    });
+    if (res.status === 401 || res.status === 403) return libraryDenied();
+    if (!res.ok) return libraryMessage(T("Save failed", "कुंडली नहीं सहेजी गई") + " (" + res.status + ")");
+    saved = true;
+    const record = await res.json();
+    if (!await refreshQuickSaved(record.id)) throw new Error("Refresh failed");
+    if (fromLibrary) await loadLibrary();
+    libraryMessage(T("Kundali saved.", "कुंडली सहेजी गई।"));
+  } catch {
+    libraryMessage(saved ? T("Saved. Reload to update the list.", "सहेजा गया। सूची के लिए पृष्ठ फिर खोलें।")
+      : T("Save unconfirmed. Check the library before retrying.", "सहेजने की पुष्टि नहीं हुई। पहले सूची जाँचें।"));
+  } finally { savingKundali = false; }
+}
+function saveQuickKundali() { return saveKundaliForm(false); }
 
-async function refreshQuickSaved() {
-  const res = await fetch("/v1/library/kundalis");
-  if (!res.ok) return;
-  LIB_KUNDALIS = await res.json();
-  const sel = document.getElementById("quick-saved-select");
-  if (sel) {
-    sel.innerHTML = `<option value="">${T("-- Current / New Entry --", "-- वर्तमान / नई प्रविष्टि --")}</option>` +
-      LIB_KUNDALIS.map(k => `<option value="${esc(k.id)}">${esc(k.name)} (${esc(k.dob)})</option>`).join("");
+let QUICK_KUNDALIS = [];
+async function refreshQuickSaved(selected = "") {
+  try {
+    const res = await libraryFetch("/v1/library/kundalis");
+    if (!res.ok) {
+      if (res.status === 401 || res.status === 403) libraryDenied();
+      else libraryMessage(T("Library unavailable.", "लाइब्रेरी उपलब्ध नहीं है।"));
+      return false;
+    }
+    QUICK_KUNDALIS = await res.json();
+    const sel = document.getElementById("quick-saved-select");
+    sel.replaceChildren(new Option(T("-- Current / New Entry --", "-- वर्तमान / नई प्रविष्टि --"), ""),
+      ...QUICK_KUNDALIS.map(k => new Option(k.name + " (" + k.dob + ")", k.id)));
+    sel.value = selected;
+    return !selected || sel.value === selected;
+  } catch {
+    libraryMessage(T("Library unavailable.", "लाइब्रेरी उपलब्ध नहीं है।"));
+    return false;
   }
 }
 
@@ -3641,7 +3713,7 @@ function initLibraryShell() {
         <input id="lib-save-name" aria-label="${T("Profile name", "प्रोफ़ाइल नाम")}" type="text" placeholder="Profile Name" style="flex:1; min-width:160px;" />
         <input id="lib-save-mobile" aria-label="${T("Mobile number (optional)", "मोबाइल नंबर (वैकल्पिक)")}" type="text" placeholder="Mobile (optional)" style="width:140px;" />
         <select id="lib-save-tag" aria-label="${T("Tag", "टैग")}" style="width:auto;"><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option><option value="Research">Research</option></select>
-        <button type="button" style="width:auto; margin:0;" onclick="saveCurrentKundali()">Save Current</button>
+        <button type="button" style="width:auto; margin:0;" onclick="saveCurrentKundali()">Save Current</button><span role="status" id="lib-message"></span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
         <input id="lib-search-q" aria-label="${T("Search saved Kundalis", "सहेजी कुंडलियाँ खोजें")}" type="text" placeholder="Search name, mobile, DOB..." oninput="loadLibrary()" style="flex:1;" />
@@ -3699,7 +3771,7 @@ async function loadLibrary() {
   const q = encodeURIComponent(document.getElementById("lib-search-q")?.value || "");
   const tag = encodeURIComponent(document.getElementById("lib-filter-tag")?.value || "");
   const arch = !!document.getElementById("lib-show-arch")?.checked;
-  const [kRes, rRes, pRes] = await Promise.all([fetch(`/v1/library/kundalis?q=${q}&tag=${tag}&include_archived=${arch}`), fetch("/v1/library/reports"), fetch("/v1/library/presets")]);
+  const [kRes, rRes, pRes] = await Promise.all([libraryFetch(`/v1/library/kundalis?q=${q}&tag=${tag}&include_archived=${arch}`), libraryFetch("/v1/library/reports"), fetch("/v1/library/presets")]);
   LIB_KUNDALIS = kRes.ok ? await kRes.json() : [];
   LIB_REPORTS = rRes.ok ? await rRes.json() : [];
   LIB_PRESETS = pRes.ok ? await pRes.json() : [];
@@ -3734,42 +3806,49 @@ async function loadLibrary() {
   localizeTree(document.getElementById("tab-library"));
 }
 
-async function saveCurrentKundali() {
-  const b = payload();
-  const name = document.getElementById("lib-save-name")?.value?.trim() || b.name || "Personal Kundali";
-  await fetch("/v1/library/kundalis", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, mobile: document.getElementById("lib-save-mobile")?.value || "", birth: b, calc_config: { ayanamsa: b.ayanamsa, bhava_system: b.bhava_system }, tags: [document.getElementById("lib-save-tag")?.value || "Personal"] }) });
-  await loadLibrary();
-  await refreshQuickSaved();
-}
+function saveCurrentKundali() { return saveKundaliForm(true); }
 async function loadKundaliIntoForm(kid) {
-  const k = LIB_KUNDALIS.find(x => x.id === kid);
-  if (!k) return;
+  const k = [...QUICK_KUNDALIS, ...LIB_KUNDALIS].find(x => x.id === kid);
+  if (!k) return libraryMessage(T("Profile unavailable.", "कुंडली उपलब्ध नहीं है।"));
   const b = k.birth;
-  document.getElementById("local").value = String(b.local || "").slice(0, 16);
-  document.getElementById("lat").value = b.latitude;
-  document.getElementById("lon").value = b.longitude;
-  document.getElementById("zone").value = b.zone || "Asia/Kolkata";
-  if (b.name) document.getElementById("name").value = b.name;
+  clearTimeout(_PLACE_TIMER);
+  _PLACE_UNCONFIRMED = false;
+  closePlaces();
+  const fields = {
+    local: String(b.local || "").slice(0, 16), lat: b.latitude, lon: b.longitude,
+    zone: b.zone, name: b.name || k.name, gender: b.gender || "O",
+    "place-q": b.place_name, "place-name": b.place_name,
+    "father-name": b.father_name, "mother-name": b.mother_name, gotra: b.gotra,
+    fold: b.fold, ayanamsa: b.ayanamsa, bhava: b.bhava_system, node: b.node,
+    "year-length": b.year_length
+  };
+  for (const [id,value] of Object.entries(fields)) {
+    const el = document.getElementById(id);
+    el.value = value ?? "";
+    if (el.tagName === "SELECT" && el.selectedIndex < 0) el.selectedIndex = 0;
+  }
+  document.getElementById("use-lmt").checked = !!b.use_lmt;
+  libraryMessage("");
   updateCoordHint();
   showModule("kundali", document.getElementById("m-kundali"));
   await computeAll();
 }
 async function delKundali(kid) {
   if (!confirm("Delete this Kundali profile?")) return;
-  await fetch(`/v1/library/kundalis/${kid}`, { method: "DELETE" });
+  await libraryFetch(`/v1/library/kundalis/${kid}`, { method: "DELETE" });
   await loadLibrary();
   await refreshQuickSaved();
 }
 async function compareKundalis() {
   const a = document.getElementById("cmp-a")?.value, b = document.getElementById("cmp-b")?.value;
   if (!a || !b) return;
-  const res = await fetch("/v1/library/kundalis/compare", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kundali_id_a: a, kundali_id_b: b }) });
+  const res = await libraryFetch("/v1/library/kundalis/compare", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kundali_id_a: a, kundali_id_b: b }) });
   const d = await res.json();
   document.getElementById("cmp-result").innerHTML = `<p><b>${esc(d.profile_a?.name)} vs ${esc(d.profile_b?.name)}</b>: ${esc(d.synastry?.summary?.[LANG] || d.synastry?.summary?.en || "")}</p>`;
 }
 async function generateReportFor(kid) {
   const cfg = getSelectedConfig();
-  await fetch("/v1/library/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kundali_id: kid, title: document.getElementById("cfg-title")?.value || "Comprehensive Vedic Birth Horoscope", report_type: cfg.report_type, language: LANG, created_by: { name: document.getElementById("cfg-prep")?.value || "Astrologer" }, reviewed_by: { name: document.getElementById("cfg-rev")?.value || null }, organization: { name: document.getElementById("cfg-org")?.value || "ParasharChakshu Practice" }, config: cfg }) });
+  await libraryFetch("/v1/library/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kundali_id: kid, title: document.getElementById("cfg-title")?.value || "Comprehensive Vedic Birth Horoscope", report_type: cfg.report_type, language: LANG, created_by: { name: document.getElementById("cfg-prep")?.value || "Astrologer" }, reviewed_by: { name: document.getElementById("cfg-rev")?.value || null }, organization: { name: document.getElementById("cfg-org")?.value || "ParasharChakshu Practice" }, config: cfg }) });
   showLibSub("reports");
   await loadLibrary();
 }

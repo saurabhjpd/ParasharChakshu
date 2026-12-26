@@ -8,7 +8,7 @@ dependencies = ["tzdata"]
 [project.optional-dependencies]
 ephem = ["skyfield>=1.49", "jplephem", "skyfield-data"]
 oracle = ["pyswisseph"]
-api = ["fastapi", "uvicorn", "skyfield>=1.49", "jplephem", "skyfield-data"]
+api = ["fastapi", "uvicorn", "skyfield>=1.49", "jplephem", "skyfield-data", "sqlalchemy>=2,<3", "psycopg[binary]>=3,<4"]
 dev = ["pytest", "ruff", "mypy", "import-linter", "skyfield>=1.49", "jplephem", "skyfield-data", "fastapi", "httpx"]
 
 [build-system]
