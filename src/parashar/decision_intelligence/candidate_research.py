@@ -199,7 +199,8 @@ def research_snapshot(
     )["aprakasha"]
     for name, v in points.items():
         facts[f"upagraha.{name}.house_from_lagna"] = whole_sign_house(int(v // 30) + 1, lagna)
-    current = {p.body: p.longitude for p in eph.positions(float(julian_day_ut(instant)), cfg)}
+    ephem_rows = {p.body: p for p in eph.positions(float(julian_day_ut(instant)), cfg)}
+    current = {body: row.longitude for body, row in ephem_rows.items()}
     transits = {p: int(v // 30) + 1 for p, v in current.items()}
     facts["transit.contexts"] = transit_contexts(transits, signs["MO"])
     from parashar.decision_intelligence.extended_research import add_transits, extend
@@ -214,6 +215,7 @@ def research_snapshot(
     facts["lagna.longitude"] = float(k.lagna["longitude"])
     enrich_v55_v58_facts(facts, signs, lon)
     from parashar.astrocore.forecast import jd_to_utc
+    from parashar.astrocore.markers import is_combust
     from parashar.contracts.dignity import NATURAL_ENEMIES, NATURAL_FRIENDS
     from parashar.knowledge.planetary_nature_v44 import SIGN_LORDS
     from parashar.knowledge.v45_chart_facts import _dignity_for_sign
@@ -228,6 +230,21 @@ def research_snapshot(
             elif ruler in NATURAL_ENEMIES.get(md, ()):
                 dignity = "ENEMY"
         facts["transit.dasha_lord_dignity"] = dignity
+        if md != "SU" and "SU" in current:
+            md_retro = bool(ephem_rows[md].speed < 0)
+            facts["transit.dasha_lord_combust"] = is_combust(
+                md, current[md], current["SU"], md_retro
+            )
+    if md in REQUIRED_SHADBALA_RUPAS:
+        md_rupas = pred.get("shadbala", {}).get(md, {}).get("rupas")
+        if md_rupas is not None:
+            ratio = float(md_rupas) / REQUIRED_SHADBALA_RUPAS[md]
+            facts["dasha.md_lord.shadbala_tier"] = (
+                "FULL" if ratio >= 1.0 else ("MEDIUM" if ratio >= 0.75 else "LOW")
+            )
+    if "MO" in lon and "SU" in lon:
+        elong = (lon["MO"] - lon["SU"]) % 360.0
+        facts["MO.is_full"] = 168.0 <= elong <= 180.0
     location = k.manifest["input"]
     lat, lng = float(location["latitude"]), float(location["longitude"])
     next_rise = None
@@ -279,6 +296,8 @@ def research_snapshot(
         conventions=[
             "annual_dasha=Mudda",
             "strength=project Shadbala minimum",
+            "shadbala_tier=FULL>=1.0x,MEDIUM>=0.75x,LOW<0.75x",
+            "MO.is_full=exact Purnima tithi (168..180 deg)",
             "deep dignity=exact degree",
             "full aspects=seven grahas",
         ],

@@ -114,3 +114,30 @@ def test_no_occupancy_strength_or_md_leakage():
     for ctx in facts["planet.contexts"]:
         assert ctx["planet.dashavarga_count"] == facts[ctx["planet.code"] + ".dashavarga_count"]
     assert isinstance(facts["moon.aspected_by_planet"], bool)
+
+
+def test_purnima_and_shadbala_tier_and_transit_combustion() -> None:
+    from fastapi.testclient import TestClient
+
+    from parashar.api.app import create_app
+
+    client = TestClient(create_app(enable_candidate_research=True))
+    resp = client.post(
+        "/v1/kundali/predict",
+        params={"as_of_utc": "2026-07-04T06:30:00Z"},
+        json={
+            "local": "1985-07-04T09:10:00",
+            "latitude": 23.3432,
+            "longitude": 85.3094,
+            "zone": "Asia/Kolkata",
+            "gender": "M",
+        },
+    )
+    assert resp.status_code == 200
+    cr = resp.json()["candidate_research"]
+    unresolved = cr["unresolved"]
+    # All three newly wired facts must be resolved (absent from missing keys)
+    for resolved_key in ("MO.is_full", "dasha.md_lord.shadbala_tier", "transit.dasha_lord_combust"):
+        assert not any(resolved_key in keys for keys in unresolved.values()), resolved_key
+    assert any("MO.is_full=exact Purnima tithi" in c for c in cr["conventions"])
+    assert any("shadbala_tier=" in c for c in cr["conventions"])

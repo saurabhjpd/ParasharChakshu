@@ -5,9 +5,10 @@ Overall status: **`PARTIALLY_COMPLETE`**.
 ## 1. Remaining UNKNOWN Candidate Rules (Ranchi 12:00 IST)
 
 - **V53 baseline:** `792` UNKNOWN
-- **V60 verified (`60c11df`):** `682` UNKNOWN (`−110` resolved, `0` new UNKNOWN, `0` INVALID)
-- **Distinct missing fact keys:** `1,040` (see `FACT_REGISTRY.json` and `WORK_QUEUE.jsonl`)
-- Top remaining keys include `disease_indicator.planet` (8), `tenth_lord_anchor.d9_lord` (8), `tenth_lord_from_strongest.navamsha_lord` (7), `unresolved.prose_exception` (7), `bhava_lord.house_from_lagna` (6), `transit.sign_navamsha_or_trine_of` (6), `transit.sign_or_trine_of` (6).
+- **V60 verified (`60c11df`):** `682` UNKNOWN (`−110` resolved)
+- **Current branch (`codex/v60-independent-review`):** `674` UNKNOWN (`−118` resolved total, `0` new UNKNOWN, `0` INVALID)
+  - Newly resolved via exact canonical facts: `transit.dasha_lord_combust` (using `is_combust` on live ephemeris positions & speed), `dasha.md_lord.shadbala_tier` (`FULL>=1.0x`, `MEDIUM>=0.75x`, `LOW<0.75x` from real Shadbala), and `MO.is_full` (exact Purnima tithi `168°–180°`).
+- **Remaining missing fact keys:** see `FACT_REGISTRY.json` and `WORK_QUEUE.jsonl`.
 
 ## 2. Independent Classical Source Review
 
