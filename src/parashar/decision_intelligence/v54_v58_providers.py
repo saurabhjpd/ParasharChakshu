@@ -359,8 +359,8 @@ def enrich_v55_v58_facts(
         else:
             f["house_5_lord_lagna_lord.relationship"] = "NONE"
 
-    # Wave 2: real classical facts (Adhi yoga, Shubhakartari, SAV, D60 index, L1-L3, L8-nodes, owned_houses)
-    if "JU" in f and "VE" in f and "ME" in f:
+    # Wave 2 & 3: real classical facts (fixed JU.house/VE.house/ME.house check!)
+    if "JU.house" in f and "VE.house" in f and "ME.house" in f:
         f["benefics_ju_ve_me.houses"] = [f["JU.house"], f["VE.house"], f["ME.house"]]
         mo_s = signs["MO"]
         f["yoga.benefics_in_6_7_8_from_moon"] = all(
@@ -374,6 +374,109 @@ def enrich_v55_v58_facts(
             f["planet.house_from_pakesha"] = f[f"{md}.house_from_pakesha"]
         if f.get(f"{md}.is_strong") is not None:
             f["dasha.md_lord.shadbala_tier"] = "STRONG" if f[f"{md}.is_strong"] else "WEAK"
+        if f.get(f"{md}.dashavarga_count") is not None:
+            f["planet.all_vargas_strong"] = f[f"{md}.dashavarga_count"] >= 7
+            f["planet.all_vargas_weak_or_mrita"] = f[f"{md}.dashavarga_count"] == 0
+        if f.get(f"{md}.combust") is not None:
+            f["planet.rays_destroyed"] = bool(f[f"{md}.combust"])
+    if md and ad:
+        f["dasha.ad_house_from_md"] = ((signs[ad] - signs[md]) % 12) + 1
+
+    # Wave 3: 22nd Drekkana (Khara Drekkana) lord from Lagna
+    if "lagna.longitude" in f:
+        lag_lon = float(f["lagna.longitude"])
+        d22_lon = (lag_lon + 210.0) % 360.0  # 8th house same drekkana = +210°
+        d22_sign = varga_sign(d22_lon, 3)
+        khara_lord = SIGN_LORDS[d22_sign]
+        f["chart.khara_drekkana_lord"] = khara_lord
+        if md:
+            f["dasha_lord.is_khara_drekkana_lord"] = md == khara_lord
+        lag_d3_part = int((lag_lon % 30.0) // 10.0) + 1
+        f["lagna.drekkana_type"] = ("FIRST", "SECOND", "THIRD")[lag_d3_part - 1]
+        sv_lords = [SIGN_LORDS[varga_sign(lag_lon, d)] for d in _SHADVARGA_DIVS]
+        f["lagna.shadvarga_benefic_count"] = sum(
+            1 for p in sv_lords if f.get(f"{p}.natural_nature") in ("NATURAL_BENEFIC", "CONDITIONAL_BENEFIC")
+        )
+        f["lagna.shadvarga_malefic_count"] = sum(
+            1 for p in sv_lords if f.get(f"{p}.natural_nature") in ("NATURAL_MALEFIC", "CONDITIONAL_MALEFIC")
+        )
+
+    # Wave 3: Moon drekkana dignity & planets aspecting Moon
+    if "MO" in lon:
+        mo_d3 = varga_sign(lon["MO"], 3)
+        if mo_d3 == EXALT_SIGNS["MO"]:
+            f["moon.drekkana_dignity"] = "EXALTED"
+        elif mo_d3 == _DEBIL_SIGN["MO"]:
+            f["moon.drekkana_dignity"] = "DEBILITATED"
+        elif mo_d3 in OWN_SIGNS["MO"]:
+            f["moon.drekkana_dignity"] = "OWN_SIGN"
+        else:
+            f["moon.drekkana_dignity"] = "NEUTRAL"
+    mo_sign_val = signs["MO"]
+    f["moon.aspected_by_planet"] = [
+        FULL_PLANET_NAME[p]
+        for p in sorted(classical)
+        if p != "MO" and parashari_aspect_strength(p, signs[p], mo_sign_val) == 1.0
+    ]
+
+    # Wave 3: Lagna-4th and Lagna-6th lord connections
+    def _connected(p1: str, p2: str) -> bool:
+        if p1 == p2 or signs[p1] == signs[p2]:
+            return True
+        a1 = p1 in classical and parashari_aspect_strength(p1, signs[p1], signs[p2]) == 1.0
+        a2 = p2 in classical and parashari_aspect_strength(p2, signs[p2], signs[p1]) == 1.0
+        return bool(a1 or a2)
+
+    if "L1.planet" in f and "L4.planet" in f:
+        l1, l4 = f["L1.planet"], f["L4.planet"]
+        f["lagna_lord_fourth_lord.conjunct_or_mutual_aspect"] = (
+            signs[l1] == signs[l4]
+            or (
+                l1 in classical and l4 in classical
+                and parashari_aspect_strength(l1, signs[l1], signs[l4]) == 1.0
+                and parashari_aspect_strength(l4, signs[l4], signs[l1]) == 1.0
+            )
+        )
+    if "L1.planet" in f and "L6.planet" in f:
+        f["lagna_lord_sixth_lord.connected"] = _connected(f["L1.planet"], f["L6.planet"])
+
+    # Wave 3: House occupants & 8th-house dominant planet
+    h3_sign = ((lag - 1 + 2) % 12) + 1
+    h3_occ = [p for p in sorted(FULL_PLANET_NAME) if signs[p] == h3_sign]
+    f["house_3.occupant"] = FULL_PLANET_NAME[h3_occ[0]] if h3_occ else "NONE"
+    h8_sign = ((lag - 1 + 7) % 12) + 1
+    h8_occ = [p for p in sorted(classical) if signs[p] == h8_sign]
+    l8_p = f.get("L8.planet")
+    if h8_occ:
+        f["house_8.dominant_planet"] = FULL_PLANET_NAME[h8_occ[0]]
+    elif l8_p:
+        f["house_8.dominant_planet"] = FULL_PLANET_NAME[l8_p]
+
+    # Wave 3: Digbala count & MD lord between Lagna and Moon
+    _DIGBALA_HOUSES = {"JU": 1, "ME": 1, "MO": 4, "VE": 4, "SA": 7, "SU": 10, "MA": 10}
+    dig_planets = [p for p, dh in _DIGBALA_HOUSES.items() if f.get(f"{p}.house") == dh]
+    f["chart.planets_with_digbala_count"] = len(dig_planets)
+    f["chart.non_saturn_planets_with_digbala_count"] = len([p for p in dig_planets if p != "SA"])
+    if md:
+        h_md = int(f.get(f"{md}.house", 0))
+        h_mo = int(f.get("MO.house", 0))
+        f["planet.between_lagna_and_moon"] = 1 < h_md < h_mo if h_mo > 1 else False
+
+    # Wave 3: Career anchor & 10th-lord Navamsha dispositor strength
+    f["career.strongest_reference_point"] = strongest_key
+    if tenth_d9_lord in f and f.get(f"{tenth_d9_lord}.is_strong") is not None:
+        f["tenth_lord_navamsha_dispositor.strong"] = bool(f[f"{tenth_d9_lord}.is_strong"])
+
+    # Wave 3: Debilitated planet dispositor & exaltation-sign lord (Neecha Bhanga)
+    deb_planets = [p for p in sorted(classical) if f.get(f"{p}.dignity") in ("DEBILITATED", "DEEP_DEBILITATED")]
+    if deb_planets:
+        dp = deb_planets[0]
+        dp_disp = SIGN_LORDS[signs[dp]]
+        ex_lord = SIGN_LORDS[EXALT_SIGNS[dp]]
+        f["deb_planet.planet"] = FULL_PLANET_NAME[dp]
+        f["deb_planet.dispositor.house_from_lagna"] = f.get(f"{dp_disp}.house")
+        f["deb_planet.dispositor.house_from_moon"] = f.get(f"{dp_disp}.house_from_moon")
+        f["deb_planet.own_exaltation_sign_lord.house_from_lagna"] = f.get(f"{ex_lord}.house")
     for p in FULL_PLANET_NAME:
         if p in lon:
             deg_in_sign = lon[p] % 30.0

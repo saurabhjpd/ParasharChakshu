@@ -185,6 +185,10 @@ def research_snapshot(
         facts["annual_dasha.lord"] = annual
     sr = k.panchang["vara"].get("sunrise_utc")
     ss = k.panchang.get("sunset_utc")
+    if sr and ss:
+        _sr_dt = datetime.fromisoformat(sr)
+        _ss_dt = datetime.fromisoformat(ss)
+        facts["natal.birth_time_period"] = "DAY" if _sr_dt <= k.birth_utc < _ss_dt else "NIGHT"
     # Only use solar-derived points. The daytime slot estimate for Mandi is not a verified position.
     points = upagrahas(
         sr,
