@@ -201,6 +201,13 @@ def avasthas(sign: int, deg_in_sign: float, dignity: str | None) -> dict[str, st
     return {"baladi": baladi, "jagradadi": jagradadi}
 
 
+def contributor_bindu(target: str, contributor: str, origin: int, destination: int) -> bool:
+    """One unreduced prastara mark, before summing contributors into BAV."""
+    if origin not in range(1,13) or destination not in range(1,13):
+        raise ValueError("BAV needs one-based signs")
+    return (destination-origin)%12+1 in _BAV_TABLES[target][contributor]
+
+
 def ashtakavarga(asc_sign: int, planet_signs: dict[str, int]) -> dict[str, Any]:
     """Compute Bhinna Ashtakavarga (BAV) and Sarvashtakavarga (SAV) across signs 1..12 (FR-905)."""
     locs = {p: planet_signs[p] for p in GRAHAS_7}

@@ -1,0 +1,515 @@
+[
+  {
+    "rule_id": "PH-03-10-R01",
+    "anchor": "वधिष्णुं सुखिनं नृपं गदमृती बालाद्यवस्थाफलम् || १०||",
+    "reading": "Universal varga weakness is adverse",
+    "decision": "BLOCKED",
+    "reason": "Weakness and Mrita are not interchangeable. Verify the exact varga set and metric.",
+    "batch": "001",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:64",
+    "missing_at_baseline": [
+      "planet.all_vargas_weak_or_mrita"
+    ]
+  },
+  {
+    "rule_id": "PH-03-10-R02",
+    "anchor": "वधिष्णुं सुखिनं नृपं गदमृती बालाद्यवस्थाफलम् || १०||",
+    "reading": "Universal strength gives the highest grade",
+    "decision": "BLOCKED",
+    "reason": "Verify which divisions and what qualifies as strong in each.",
+    "batch": "001",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:64",
+    "missing_at_baseline": [
+      "planet.all_vargas_strong"
+    ]
+  },
+  {
+    "rule_id": "PH-04-04-R02",
+    "anchor": "स्वक्षेत्रगोऽपि विबलो हतदीधितिश्चेत् || ४||",
+    "reading": "A planet deprived of rays loses strength even in good dignity",
+    "decision": "BLOCKED",
+    "reason": "No validated threshold for loss of rays.",
+    "batch": "001",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:78",
+    "missing_at_baseline": [
+      "planet.rays_destroyed"
+    ]
+  },
+  {
+    "rule_id": "PH-04-10-R01",
+    "anchor": "तात्कालिकं कार्यवशेन वाच्यं तच्छत्रुमित्रत्वमनित्यमेव || १०||",
+    "reading": "Natural friendship takes priority over temporary relations",
+    "decision": "BLOCKED",
+    "reason": "A methodological instruction needs an explicit relationship query.",
+    "batch": "001",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:84",
+    "missing_at_baseline": [
+      "analysis.relationship_evaluation"
+    ]
+  },
+  {
+    "rule_id": "PH-08-35-R01",
+    "anchor": "न्यूनाधिकांशवशतः फलवृद्धिह्लसिता वाच्या॥ ३५॥",
+    "reading": "Exact house degree gives full results",
+    "decision": "BLOCKED",
+    "reason": "True cusp and full precision coordinates needed, not rounded sign degrees.",
+    "batch": "001",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:242",
+    "missing_at_baseline": [
+      "planet.degree_equals_bhava_madhya"
+    ]
+  },
+  {
+    "rule_id": "PH-09-13-R01",
+    "anchor": "यच्चन्द्रलग्नेऽपि तदेव वाच्यम्॥ १३॥",
+    "reading": "Interpret sign characteristics from both Lagna and Moon",
+    "decision": "BLOCKED",
+    "reason": "Requires a sign interpretation request rather than a predicted event.",
+    "batch": "001",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:255",
+    "missing_at_baseline": [
+      "interpretation.mode"
+    ]
+  },
+  {
+    "rule_id": "PH-10-11-R01",
+    "anchor": "नीचोच्चभे स्त्रीजननं च पत्युः |",
+    "reading": "Estimate spouse sign via lords and lunar bindus",
+    "decision": "BLOCKED",
+    "reason": "Query selector alone cannot express the competing sign candidates.",
+    "batch": "002",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:273",
+    "missing_at_baseline": [
+      "analysis.target"
+    ]
+  },
+  {
+    "rule_id": "PH-10-12-R01",
+    "anchor": "मृक्षं दिशं शंसति तस्य पत्न्याः |",
+    "reading": "Spouse direction from seventh factors and Venus",
+    "decision": "BLOCKED",
+    "reason": "Selector omits directional mapping and separate marriage transit.",
+    "batch": "002",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:274",
+    "missing_at_baseline": [
+      "analysis.target"
+    ]
+  },
+  {
+    "rule_id": "PH-12-11-R01",
+    "anchor": "स्त्रीणां जन्म स्यात्सुतर्क्षे सुतेशे || ११||",
+    "reading": "Binary traditional offspring indications use signs, divisions and aspects",
+    "decision": "BLOCKED",
+    "reason": "Selector lacks conditions, unsuitable for personal prediction.",
+    "batch": "002",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:299",
+    "missing_at_baseline": [
+      "analysis.target"
+    ]
+  },
+  {
+    "rule_id": "PH-12-13-R01",
+    "anchor": "सुतर्क्षगैर्वा गुरुभादिनांशकात्सुते",
+    "reading": "Count progeny using qualified navamshas",
+    "decision": "BLOCKED",
+    "reason": "Selector lacks exclusions and counting method.",
+    "batch": "002",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:301",
+    "missing_at_baseline": [
+      "analysis.target"
+    ]
+  },
+  {
+    "rule_id": "PH-12-20-R01",
+    "anchor": "शापाद्वालकृताद्विलालवधतः श्चीविष्णुकोपादूबुधे || २०||",
+    "reading": "Traditional affliction attributions for Sun through Mercury",
+    "decision": "BLOCKED",
+    "reason": "Need source-defined fifth house afflictor, not merely any malefic.",
+    "batch": "002",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:308",
+    "missing_at_baseline": [
+      "afflicting_planet.name",
+      "house_5.has_affliction_context"
+    ]
+  },
+  {
+    "rule_id": "PH-12-21-R01",
+    "anchor": "मन्देऽश्वत्थवधाद्रुषा पितृपतेः प्रेतैः पिशाचादिभिः || २१||",
+    "reading": "Traditional affliction attributions for Jupiter through Saturn",
+    "decision": "BLOCKED",
+    "reason": "Requires specific affliction context, not automatic attribution.",
+    "batch": "002",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:309",
+    "missing_at_baseline": [
+      "afflicting_planet.name",
+      "house_5.has_affliction_context"
+    ]
+  },
+  {
+    "rule_id": "PH-12-33-R01",
+    "anchor": "तस्मात्तावति भे वापि जन्मचन्द्रं वदेद्बुधः || ३३||",
+    "reading": "Infer birth Moon from D12 of Moon at prior event",
+    "decision": "BLOCKED",
+    "reason": "Event chart and counting choice required.",
+    "batch": "003",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:321",
+    "missing_at_baseline": [
+      "analysis.target"
+    ]
+  },
+  {
+    "rule_id": "PH-12-34-R01",
+    "anchor": "आधानकालेऽपि च जन्मतुल्यं फलं वदेञ्जन्मविलग्नतश्च || ३४||",
+    "reading": "Apply natal-style interpretation to named event charts",
+    "decision": "BLOCKED",
+    "reason": "Explicit event type and chart required.",
+    "batch": "003",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:322",
+    "missing_at_baseline": [
+      "chart.event_type"
+    ]
+  },
+  {
+    "rule_id": "PH-14-27-R01",
+    "anchor": "स्यादन्यथाजीवयुतः शरीरी || २७||",
+    "reading": "Fixed and malefic conditions on the relevant lord",
+    "decision": "BLOCKED",
+    "reason": "Resolve antecedent and directional classification.",
+    "batch": "003",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:374",
+    "missing_at_baseline": [
+      "relevant_lord.in_fixed_sign_and_navamsa",
+      "relevant_lord.in_prishthodaya_adhomukha_sign",
+      "relevant_lord.malefic_associated"
+    ]
+  },
+  {
+    "rule_id": "PH-14-28-R01",
+    "anchor": "द्रेक्काणरूपैरपि चिन्तनीयम् || २८ ||",
+    "reading": "Relevant lord placement relative to ascendant lord",
+    "decision": "BLOCKED",
+    "reason": "Determine the antecedent before binding.",
+    "batch": "003",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:375",
+    "missing_at_baseline": [
+      "relevant_lord.relationship_to_lagna_lord_sign"
+    ]
+  },
+  {
+    "rule_id": "PH-15-01-R01",
+    "anchor": "खेटैः सर्वैः शुभफलमिडं नीचमूढारिहीनैः || १||",
+    "reading": "Benefic or lord influence supports a house absent malefic influence",
+    "decision": "IMPLEMENTED",
+    "reason": "Each whole-sign house with own lord, full graha aspects and recorded dignity and combustion exceptions.",
+    "batch": "003",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:377",
+    "missing_at_baseline": [
+      "bhava.benefic_association_or_aspect",
+      "bhava.lord_associates_or_aspects",
+      "bhava.malefic_association_or_aspect",
+      "bhava_lord.combust",
+      "bhava_lord.dignity"
+    ]
+  },
+  {
+    "rule_id": "PH-15-02-R01",
+    "anchor": "मिश्रं मिश्रैर्ग्रहेन्द्रैः सकलमपि तथा मुर्तिभावादिकानाम् || २||",
+    "reading": "Support placements with lord and no malefic influence strengthen a house",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind relative support placements and absence checks to same house.",
+    "batch": "003",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:378",
+    "missing_at_baseline": [
+      "bhava.lord_associated",
+      "bhava.malefic_aspect",
+      "bhava.malefic_conjunct",
+      "bhava.support_houses_benefic_occupied"
+    ]
+  },
+  {
+    "rule_id": "PH-15-03-R01",
+    "anchor": "तद्भावोऽपि फलप्रदो न हि शुभश्चेन्नाशमुग्रग्रहः || ३||",
+    "reading": "Afflicted lord lacking benefic protection harms the house",
+    "decision": "IMPLEMENTED",
+    "reason": "Check eighth placement, combustion or adverse dignity and exclude self-influence.",
+    "batch": "004",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:379",
+    "missing_at_baseline": [
+      "bhava_lord.benefic_association_or_aspect",
+      "bhava_lord.combust",
+      "bhava_lord.dignity",
+      "bhava_lord.house_from_lagna"
+    ]
+  },
+  {
+    "rule_id": "PH-15-04-R01",
+    "anchor": "सौम्यास्तु नात्यन्तफलप्रदाः स्युर्भवादिकानां फलमेवमाहुः || ४||",
+    "reading": "Malefics in relative adverse houses weaken a house",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind every house and malefic pair at distances 6,8,12.",
+    "batch": "004",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:380",
+    "missing_at_baseline": [
+      "planet.house_from_target_bhava"
+    ]
+  },
+  {
+    "rule_id": "PH-15-05-R01",
+    "anchor": "तद्भावनाशं कथयन्ति तज्ज्ञाः शुभेक्षितस्तद्भवनस्य सौख्यम् || ५||",
+    "reading": "Adverse house lord connections are moderated by benefic aspect",
+    "decision": "IMPLEMENTED",
+    "reason": "Evaluate both placement directions and aspect per house.",
+    "batch": "004",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:381",
+    "missing_at_baseline": [
+      "bhava.benefic_aspect",
+      "bhava.occupied_by_dusthana_lord",
+      "bhava_lord.house_from_lagna"
+    ]
+  },
+  {
+    "rule_id": "PH-15-09-R01",
+    "anchor": "दोषोऽतीव भवेद्बलेन सहिते दोषाल्पता जल्पिता || ९||",
+    "reading": "Lagna lord conjunction supports matters outside difficult houses",
+    "decision": "IMPLEMENTED",
+    "reason": "Distinct lords in same sign, exclude 6,8,12 and weak lord using research Shadbala.",
+    "batch": "004",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:385",
+    "missing_at_baseline": [
+      "bhava_lord.house_from_lagna",
+      "bhava_lord.weak",
+      "lagna_lord.conjunct_with_bhava_lord"
+    ]
+  },
+  {
+    "rule_id": "PH-15-12-R01",
+    "anchor": "नाशं क्रूयादृऐववित्प्राश्रिकाय || १२||",
+    "reading": "Zero bindus or extreme enmity during the relevant period",
+    "decision": "BLOCKED",
+    "reason": "Tree omits period identity and compound relation binding.",
+    "batch": "004",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:388",
+    "missing_at_baseline": [
+      "planet.bhinnashtakavarga_bindus",
+      "planet.compound_relationship_to_bhava_lord"
+    ]
+  },
+  {
+    "rule_id": "PH-16-19-R01",
+    "anchor": "षष्टस्थितो यद्भावेशस्ते भावाःशत्रुतां ययुः || १९||",
+    "reading": "Sixth lord and house connections signify enmity",
+    "decision": "IMPLEMENTED",
+    "reason": "Distinct conjunction or reciprocal house placement.",
+    "batch": "004",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:424",
+    "missing_at_baseline": [
+      "bhava.occupied_by_sixth_lord",
+      "bhava_lord.conjunct_sixth_lord",
+      "bhava_lord.house_from_lagna"
+    ]
+  },
+  {
+    "rule_id": "PH-16-30-R01",
+    "anchor": "तस्य भावस्यानुरूपवस्तुनो नाशमादिशेत् || ३०||",
+    "reading": "Twelfth lord links indicate loss of house matters",
+    "decision": "IMPLEMENTED",
+    "reason": "Evaluate lord in twelfth or twelfth lord in target.",
+    "batch": "005",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:435",
+    "missing_at_baseline": [
+      "bhava_lord.house_from_lagna",
+      "twelfth_lord.in_target_bhava"
+    ]
+  },
+  {
+    "rule_id": "PH-16-31-R01",
+    "anchor": "ब्रूयात्कारकयोगतस्तनुपतेर्लग्नाच्च चन्द्रादपि || ३१||",
+    "reading": "Reciprocal transit contacts time fulfillment",
+    "decision": "BLOCKED",
+    "reason": "Existing tree omits direct house alternatives and karaka context.",
+    "batch": "005",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:436",
+    "missing_at_baseline": [
+      "bhava_lord.in_lagna_lord_sign_navamsha_or_trine",
+      "lagna_lord.in_bhava_lord_sign_navamsha_or_trine",
+      "lagna_lord_bhava_lord.conjunct_or_mutual_aspect"
+    ]
+  },
+  {
+    "rule_id": "PH-16-34-R01",
+    "anchor": "स्तद्वत्सुहृत्वमपि संयुतिमैत्रतश्च || ३४||",
+    "reading": "Lord rivalry and adverse relative positions suggest competition",
+    "decision": "BLOCKED",
+    "reason": "Resolve natal vs transit and relative reference before deciding.",
+    "batch": "005",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:439",
+    "missing_at_baseline": [
+      "bhava_lord.house_from_lagna",
+      "bhava_lord_lagna_lord.is_enemy_relationship"
+    ]
+  },
+  {
+    "rule_id": "PH-16-35-R01",
+    "anchor": "ल्लग्नाच्च चन्द्रादपि चिन्तनीयम् || ३५||",
+    "reading": "Lord union marks activation from Lagna and Moon",
+    "decision": "IMPLEMENTED",
+    "reason": "Compare distinct transiting lords in same sign from both frames. Strength qualifies result separately.",
+    "batch": "005",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:440",
+    "missing_at_baseline": [
+      "lagna_lord_bhava_lord.yoga_active"
+    ]
+  },
+  {
+    "rule_id": "PH-17-01-R01",
+    "anchor": "व्ययेशस्थितभंशे वा मन्दे तद्भावनाशनम् || १||",
+    "reading": "Saturn crossing relative eighth or twelfth targets",
+    "decision": "IMPLEMENTED",
+    "reason": "Per house derive relative lords and test their D9 targets and trines under stored tree.",
+    "batch": "005",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:441",
+    "missing_at_baseline": [
+      "bhava.12th_lord_navamsha",
+      "bhava.8th_lord_navamsha"
+    ]
+  },
+  {
+    "rule_id": "PH-17-05-R01",
+    "anchor": "मृतिं वदेत्सर्वमेतल्लग्नाच्चद्राच्च चिन्तयेत् || ५||",
+    "reading": "Lunar passage over eighth lord or Sun targets",
+    "decision": "IMPLEMENTED",
+    "reason": "Apply stored D9 trines from Lagna and Moon independently.",
+    "batch": "005",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:445",
+    "missing_at_baseline": [
+      "reference.frame",
+      "transit.navamsha_or_trine_of"
+    ]
+  },
+  {
+    "rule_id": "PH-18-16-R01",
+    "anchor": "स्तद्द्वादशांशस्य फलं हि वाच्यम् || १६||",
+    "reading": "Apply corresponding interpretations in D9 and D12",
+    "decision": "BLOCKED",
+    "reason": "Requires specified divisional interpretation task.",
+    "batch": "006",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:484",
+    "missing_at_baseline": [
+      "evaluation.varga"
+    ]
+  },
+  {
+    "rule_id": "PH-18-17-R01",
+    "anchor": "वीर्यान्वितोंऽंशकपर्तिनरुणद्धि पूर्वं",
+    "reading": "Varga placement modulates results and strong lord may override",
+    "decision": "BLOCKED",
+    "reason": "Current OR covers every placement and cannot encode graded precedence.",
+    "batch": "006",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:485",
+    "missing_at_baseline": [
+      "navamsha_lord.strong",
+      "planet.varga_placement"
+    ]
+  },
+  {
+    "rule_id": "PH-20-45-R01",
+    "anchor": "सम्बन्धुमात्राद्बलिनौ भवेतां योगकारको || ४५||",
+    "reading": "Linked angular and trinal lords support yoga",
+    "decision": "IMPLEMENTED",
+    "reason": "Distinct 1,4,7,10 and 5,9 lords linked by conjunction, exchange or mutual full aspect.",
+    "batch": "006",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:556",
+    "missing_at_baseline": [
+      "pair.has_kendra_lord",
+      "pair.has_sambandha",
+      "pair.has_trikona_lord"
+    ]
+  },
+  {
+    "rule_id": "PH-20-47-R01",
+    "anchor": "अन्यत्रिकोणपतिना संबन्धो यदि किं पुनः || ४७||",
+    "reading": "Combined angular and trinal ownership is significant",
+    "decision": "IMPLEMENTED",
+    "reason": "Single planet ruling an angle and a distinct fifth or ninth.",
+    "batch": "006",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:558",
+    "missing_at_baseline": [
+      "planet.is_trikona_lord"
+    ]
+  },
+  {
+    "rule_id": "PH-23-24-R02",
+    "anchor": "सुस्थानपश्चेत् स्वोच्चस्थः पापी भावानुकूल्यकृत् || २४||",
+    "reading": "Exalted malefic ruling a favorable house supports it",
+    "decision": "BLOCKED",
+    "reason": "Define susthana and bind active period before conversion.",
+    "batch": "006",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:713",
+    "missing_at_baseline": [
+      "planet.is_susthana_lord"
+    ]
+  },
+  {
+    "rule_id": "PH-24-10-R01",
+    "anchor": "शत्रुनीचग्रहं स्यक्त्वा शेषास्तस्यात्मजाः स्मृताः || १०||",
+    "reading": "Count qualifying Jupiter fifth bindus",
+    "decision": "BLOCKED",
+    "reason": "Stored nonnegative test is tautological, needs contributor-level exclusions.",
+    "batch": "006",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:723",
+    "missing_at_baseline": [
+      "ashtakavarga.jupiter.bindus_in_5th_from_jupiter_excl_enemy_deb",
+      "contributing_planet.dignity"
+    ]
+  },
+  {
+    "rule_id": "PH-24-39-R01",
+    "anchor": "अधिके शोभनं विद्याद्धीने दोषं विनिर्दिशेत् || ३९||",
+    "reading": "Greater house totals support better results",
+    "decision": "BLOCKED",
+    "reason": "Stored 28 conflicts with 24.37 specifying above thirty.",
+    "batch": "007",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:751",
+    "missing_at_baseline": [
+      "bhava.number",
+      "sav.target_bhava_bindus"
+    ]
+  },
+  {
+    "rule_id": "PH-24-40-R01",
+    "anchor": "षष्ठाष्ठमव्ययांस्त्यक्त्वा शेषेष्वेव परकल्पयेत् |",
+    "reading": "Choose high totals excluding 6,8,12",
+    "decision": "IMPLEMENTED",
+    "reason": "Use above 30 from 24.37 per house with exclusions.",
+    "batch": "007",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:752",
+    "missing_at_baseline": [
+      "bhava.number",
+      "sav.sign_is_high_bindu"
+    ]
+  },
+  {
+    "rule_id": "PH-25-20-R01",
+    "anchor": "अर्धप्रहारे बुधवत्फलं काले तु राहुवत् ॥२०॥",
+    "reading": "Minor bodies take analogues of Saturn Jupiter Mercury and Rahu",
+    "decision": "BLOCKED",
+    "reason": "Analogy dictionary needs a requested upagraha.",
+    "batch": "007",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:20",
+    "missing_at_baseline": [
+      "upagraha.name"
+    ]
+  },
+  {
+    "rule_id": "PH-25-22-R01",
+    "anchor": "आत्मादयोऽधिपैर्युक्ता धूमादिग्रहसंयुताः ।",
+    "reading": "Dhuma group contacts weaken affected houses",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind five calculated point signs to house or lord under stored OR convention.",
+    "batch": "007",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:22",
+    "missing_at_baseline": [
+      "bhava.or_lord_conjunct_dhooma_group"
+    ]
+  }
+]

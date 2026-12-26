@@ -15,6 +15,7 @@ RESEARCH ONLY — NEVER sets scoring_eligibility=TRUE or alters production score
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -438,7 +439,47 @@ def _evaluate(
     return combine_any(results), missing
 
 
-def evaluate_release_from_postgres(release_code: str, facts: dict[str, Any]) -> dict[str, Any]:
+ContextProvider = Callable[[str, dict[str, Any]], list[dict[str, Any]] | None]
+
+
+def evaluate_targets(
+    tree: dict[str, Any],
+    exceptions: list[dict[str, Any]],
+    facts: dict[str, Any],
+    overlays: list[dict[str, Any]],
+) -> tuple[str, set[str], list[dict[str, Any]]]:
+    """Evaluate the complete tree per binding. Never join leaves across subjects."""
+    from parashar.knowledge.universal_condition_engine import combine_any
+
+    if not overlays:
+        raise ValueError("Target provider returned an empty population")
+    trace: list[dict[str, Any]] = []
+    missing: set[str] = set()
+    for overlay in overlays:
+        status, absent = _evaluate(tree, exceptions, facts | overlay)
+        missing.update(absent)
+        target = {
+            k: overlay[k]
+            for k in ("_target", "bhava.number", "planet.code", "reference.frame")
+            if k in overlay
+        }
+        trace.append(
+            {
+                "target": target,
+                "status": status,
+                "missing": sorted(absent) if status == "UNKNOWN" else [],
+            }
+        )
+    states = [t["status"] for t in trace]
+    if "INVALID" in states:
+        return "INVALID", missing, trace
+    applicable = [s for s in states if s != "NOT_APPLICABLE"]
+    return (combine_any(applicable) if applicable else "NOT_APPLICABLE"), missing, trace
+
+
+def evaluate_release_from_postgres(
+    release_code: str, facts: dict[str, Any], *, provider: ContextProvider | None = None
+) -> dict[str, Any]:
     """Return isolated research evidence only, never a production judgement."""
     from collections import Counter
 
@@ -470,8 +511,14 @@ def evaluate_release_from_postgres(release_code: str, facts: dict[str, Any]) -> 
     unresolved = {}
     without_outcomes = []
     complete = 0
+    bindings: dict[str, Any] = {}
     for rid, uid, book, tree, en, hi, review, _, outcomes, exceptions in rows:
-        status, missing = _evaluate(tree, exceptions or [], facts)
+        overlays = provider(rid, facts) if provider else None
+        if overlays is None:
+            status, missing = _evaluate(tree, exceptions or [], facts)
+        else:
+            status, missing, trace = evaluate_targets(tree, exceptions or [], facts, overlays)
+            bindings[rid] = {"status": status, "targets": trace}
         complete += int(not missing)
         if status == "UNKNOWN":
             unresolved[rid] = sorted(missing)
@@ -495,6 +542,7 @@ def evaluate_release_from_postgres(release_code: str, facts: dict[str, Any]) -> 
                 }
             )
     return {
+        **({"target_evaluations": bindings} if provider else {}),
         "mode": "RESEARCH_ONLY_POSTGRES",
         "release_code": release_code,
         "total_rules_loaded": len(rows),

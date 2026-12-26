@@ -255,6 +255,27 @@ class SkyfieldEphemeris:
         return out
 
     # -- port --------------------------------------------------------------------------
+    def eclipse_exclusions(self, jd_ut: float) -> dict[str, bool]:
+        """Exclude impossible alignments, withholding near-contact cases.
+
+        Bound both apparent radii plus the full terrestrial parallax at each
+        distance. The same bound excludes any overlap with Earth's penumbra
+        at opposition. Never infer a visible eclipse from longitude alone.
+        """
+        observer = self._earth.at(self._ts.ut1_jd(jd_ut))
+        sun, moon = (observer.observe(self._bodies[p]).apparent() for p in ("SU", "MO"))
+        separation = float(sun.separation_from(moon).radians)
+        # Outward-rounded upper bounds in km, including the observer radius.
+        limit = math.asin((696000 + 6400) / float(sun.distance().km)) + math.asin(
+            (1740 + 6400) / float(moon.distance().km)
+        )
+        result = {}
+        if separation > limit:
+            result["event.during_solar_eclipse"] = False
+        if math.pi - separation > limit:
+            result["event.during_lunar_eclipse"] = False
+        return result
+
     def positions(self, jd_ut: float, config: EphemerisConfig) -> list[BodyPosition]:
         self._guard(jd_ut - _SPEED_H)
         self._guard(jd_ut + _SPEED_H)

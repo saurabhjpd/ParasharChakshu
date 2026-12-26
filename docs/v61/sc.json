@@ -1,0 +1,722 @@
+[
+  {
+    "rule_id": "SC-01-01-KALAPURUSHA-AFFLICTION",
+    "anchor": "मेषादिमूर्धा वदनं गलाधोहृत्कुक्षिवासोभृतबस्तिगुह्यम् ॥",
+    "reading": "Aries onward indexes body regions affected by malefic occupation",
+    "decision": "IMPLEMENTED",
+    "reason": "Evaluate each sign independently. Only interpret a matched sign.",
+    "batch": "020",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:7",
+    "missing_at_baseline": [
+      "kalapurusha_sign.has_malefic_conjunction"
+    ]
+  },
+  {
+    "rule_id": "SC-02-18-DASHA-ENEMY-ZERO-BINDU",
+    "anchor": "तद्भावेशस्याधिशत्रुग्रहो वा यो वा खेटो बिंदुशून्यर्क्षयुक्तः ।",
+    "reading": "Bhava loss during a great enemy or zero-bindu period",
+    "decision": "BLOCKED",
+    "reason": "Requires a target lord and an agreed bindu chart.",
+    "batch": "020",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:18",
+    "missing_at_baseline": [
+      "dasha.md_lord_ashtakavarga_bindus",
+      "dasha.md_lord_is_great_enemy_of_bhava_lord"
+    ]
+  },
+  {
+    "rule_id": "SC-02-47-BIRTH-CORD-MALEFICS",
+    "anchor": "लग्ने सपापे बहुपापदृष्टे राहुध्वजाभ्यां सहितेथ वात्र ।",
+    "reading": "Lagna affliction by multiple aspects, nodes or a malefic sign",
+    "decision": "IMPLEMENTED",
+    "reason": "Count full malefic aspects, node occupancy and sign lord separately.",
+    "batch": "020",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:47",
+    "missing_at_baseline": [
+      "house_1.RA_or_KE_occupied",
+      "house_1.multi_malefic_aspect",
+      "lagna.malefic_sign"
+    ]
+  },
+  {
+    "rule_id": "SC-02-72-LAGNA-FORTUNE-WEALTH",
+    "anchor": "लग्नाधिपोतिबलवाञ्छुभवर्गयुक्तः स्वोच्चे सुहृद्ग्रहयुतः स्वनवांशके वा ।",
+    "reading": "Strong ascendant lord and kendra association favour prosperity",
+    "decision": "BLOCKED",
+    "reason": "Very strong and auspicious varga lack thresholds and friend association is missing.",
+    "batch": "020",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:72",
+    "missing_at_baseline": [
+      "lord_1.conjunct_kendra_lord",
+      "lord_1.shubha_varga",
+      "lord_1.very_strong"
+    ]
+  },
+  {
+    "rule_id": "SC-02-82-BODY-LEAN-DRY",
+    "anchor": "आहुर्बृहत्त्वं मुनयस्तदूनलग्ने शिरः संकुचितं तु तज्ज्ञाः ।",
+    "reading": "Dry rising sign and dry occupant indicate leanness",
+    "decision": "BLOCKED",
+    "reason": "Dry sign and planet lists required.",
+    "batch": "020",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:82",
+    "missing_at_baseline": [
+      "house_1.dry_planet_occupied",
+      "lagna.is_dry_sign"
+    ]
+  },
+  {
+    "rule_id": "SC-02-83-BODY-LEAN-LORD",
+    "anchor": "लग्नेश्वरे शुष्कम्युते तथैव शुष्कग्रहाणां भवनस्थिते वा ।",
+    "reading": "Dry association or placement of the rising lord indicates leanness",
+    "decision": "BLOCKED",
+    "reason": "Need dry planet and sign taxonomy.",
+    "batch": "020",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:83",
+    "missing_at_baseline": [
+      "lord_1.dry_planet_conjunct",
+      "lord_1.in_dry_planet_sign",
+      "lord_1.in_dry_sign"
+    ]
+  },
+  {
+    "rule_id": "SC-02-84-BODY-LEAN-D9",
+    "anchor": "लग्नाधिपस्थांशपराशिनाथः शुष्कग्रहस्यस्तनुशुष्कमाहुः ।",
+    "reading": "Dry navamsha dispositor or dry afflicted Lagna indicates leanness",
+    "decision": "BLOCKED",
+    "reason": "Need definition of a dry dispositor.",
+    "batch": "021",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:84",
+    "missing_at_baseline": [
+      "house_1.multi_malefic_occupied",
+      "lagna.is_dry_sign",
+      "lord_1.d9_lord_is_dry"
+    ]
+  },
+  {
+    "rule_id": "SC-03-056-H1-H2-H11-BENEFIC-WEALTH",
+    "anchor": "लग्नार्थ लाभ भवने शुभखेचरेंद्रे स्वोच्च सुहृद्गृहगतेत्र विशेषितांशे ।",
+    "reading": "Benefic varga and second lord influence suggest early gains",
+    "decision": "BLOCKED",
+    "reason": "Exalted subdivision clause missing from stored tree.",
+    "batch": "021",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch03_scan_verified.jsonl:53",
+    "missing_at_baseline": [
+      "benefic.aspected_by_H2_d9_lord",
+      "benefic.dignity",
+      "benefic.house",
+      "benefic.in_vaisheshikamsa"
+    ]
+  },
+  {
+    "rule_id": "SC-04-53-EAR-ORNAMENT-TYPE",
+    "anchor": "शुक्रे तृतीये यदि मौक्तिकं तु जैवेऽतुलं त्वाभरणं वदंति ।",
+    "reading": "Third-house Venus suggests pearls and Jupiter ornaments",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind each occupant including Mandi separately. Review Saturn versus Mandi and Sun association before promotion.",
+    "batch": "021",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch04_scan_verified.jsonl:51",
+    "missing_at_baseline": [
+      "house_3.occupant"
+    ]
+  },
+  {
+    "rule_id": "SC-04-54-EAR-ORNAMENT-MO-ME",
+    "anchor": "चंद्रे बहु त्वाभरणं तु सौम्ये श्यामं सवेत्तत्क्षितिसूनुराशौ ।",
+    "reading": "Moon and Mercury describe ornaments with adverse aspect caveat",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind each occupant under the stored aspect condition. Mars sign branch requires separate encoding.",
+    "batch": "021",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch04_scan_verified.jsonl:52",
+    "missing_at_baseline": [
+      "house_3.occupant"
+    ]
+  },
+  {
+    "rule_id": "SC-04-69-RELATIVES-HELPFUL-JU-VE-ME",
+    "anchor": "बन्धूनामुपकारी स्याद्बंधौ गुर्वच्छसोमजाः ।",
+    "reading": "Jupiter Venus Mercury influence indicates help to kin",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind fourth house occupants. Missing Mridu classification leaves the alternative unknown.",
+    "batch": "021",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch04_scan_verified.jsonl:67",
+    "missing_at_baseline": [
+      "house_4.in_mridu_shashtiamsha",
+      "house_4.occupant"
+    ]
+  },
+  {
+    "rule_id": "SC-05-013-H7L-ASSOCIATE-D9-LORD-ASPECTED",
+    "anchor": "दारेशग्रहसंयुक्तनवांशभवनाधिपे ।",
+    "reading": "Aspects to the seventh lord associate’s navamsha ruler indicate attainment",
+    "decision": "IMPLEMENTED",
+    "reason": "Test first second and ninth lords against the same associate’s D9 ruler.",
+    "batch": "021",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:13",
+    "missing_at_baseline": [
+      "house_lord.7.associate.d9_lord.aspected_by_house_lord_1",
+      "house_lord.7.associate.d9_lord.aspected_by_house_lord_2",
+      "house_lord.7.associate.d9_lord.aspected_by_house_lord_9"
+    ]
+  },
+  {
+    "rule_id": "SC-05-015-H9-H5-H7-D9-LORDS-MALEFIC",
+    "anchor": "भाग्यपुत्रकलत्रेशसंयुक्तनवभागपाः ।",
+    "reading": "Afflicted navamsha rulers concern progeny",
+    "decision": "BLOCKED",
+    "reason": "Stored tree only tests conjunction for fifth while verse uses plural.",
+    "batch": "022",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:15",
+    "missing_at_baseline": [
+      "house_lord.5.associate.d9_lord.in_malefic_d9",
+      "house_lord.5.associate.d9_lord.with_malefic",
+      "house_lord.7.associate.d9_lord.in_malefic_d9",
+      "house_lord.9.associate.d9_lord.in_malefic_d9"
+    ]
+  },
+  {
+    "rule_id": "SC-05-017-H5L-H12-D3-LORD-DISTRESS",
+    "anchor": "व्ययेशसंयुतांशेशत्र्यंशनाथसमन्विते ।",
+    "reading": "Twelfth associate subdivision ruler affects fifth lord",
+    "decision": "BLOCKED",
+    "reason": "Confirm nested amsha sequence and whether both contacts required.",
+    "batch": "022",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:17",
+    "missing_at_baseline": [
+      "house_lord.5.aspected_by_h12_assoc_d9_d3_lord",
+      "house_lord.5.conjoined_with_h12_assoc_d9_d3_lord"
+    ]
+  },
+  {
+    "rule_id": "SC-05-055-PROGENY-COUNT-ASHTAKAVARGA",
+    "anchor": "कारकस्थितराशेर्वा पंचमे बिन्दुसंख्यया ।",
+    "reading": "Fifth bindus after excluding adverse contributions relate to children",
+    "decision": "BLOCKED",
+    "reason": "Need per-contributor data and reference choice.",
+    "batch": "022",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:56",
+    "missing_at_baseline": [
+      "ashtakavarga.h5_from_JU_or_lagna.valid_bindus"
+    ]
+  },
+  {
+    "rule_id": "SC-05-070-SKIN-DISORDER-DOSHA-BY-PLANET",
+    "anchor": "पैत्त्यं तु कुष्ठं कुजसंयुतेषु शैत्यं भवेन्मन्दसमन्वितेषु ।",
+    "reading": "Mars Saturn and Sun contacts distinguish traditional doshas",
+    "decision": "BLOCKED",
+    "reason": "Plural antecedent requires preceding context and no explicit first house.",
+    "batch": "022",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:75",
+    "missing_at_baseline": [
+      "house.1.afflicting_planet"
+    ]
+  },
+  {
+    "rule_id": "SC-05-083-WANING-MO-RA-SA-HEAD-SHORT-STATURE",
+    "anchor": "क्षीणे शशांके फणिनाथदृष्टे सौरौ शिरस्यास्य निकृंतनं स्यात् ।",
+    "reading": "Waning Moon with Rahu aspect and a separate stature combination",
+    "decision": "BLOCKED",
+    "reason": "Nodal aspect policy unresolved.",
+    "batch": "022",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:88",
+    "missing_at_baseline": [
+      "MO.aspected_by_RA"
+    ]
+  },
+  {
+    "rule_id": "SC-06-034-H2L-D60-GOPURA-MRIDU",
+    "anchor": "कुटुम्बनाथस्थितराशिनाथसंयुक्तषष्ट्यंशपतौ बलाढ्ये ।",
+    "reading": "Strong D60 lord in Mridu and Gopura subdivisions",
+    "decision": "BLOCKED",
+    "reason": "Need Mridu definition and intermediate dispositor binding.",
+    "batch": "022",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch06_scan_verified.jsonl:34",
+    "missing_at_baseline": [
+      "house_lord.2.dispositor_d60_lord.d60_is_mridu",
+      "house_lord.2.dispositor_d60_lord.in_gopuramsha",
+      "house_lord.2.dispositor_d60_lord.is_strong"
+    ]
+  },
+  {
+    "rule_id": "SC-06-059-EARLY-MARRIAGE-H7L-NEAR-LAGNA",
+    "anchor": "दारेश्वरे सन्निहिते विलग्ने नाथस्य बाल्ये परिणीतमाहुः ।",
+    "reading": "Nearby benefics are linked to early marriage",
+    "decision": "IMPLEMENTED",
+    "reason": "Test adjacent signs on either side of houses one and seven.",
+    "batch": "023",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch06_scan_verified.jsonl:59",
+    "missing_at_baseline": [
+      "house.1.has_nearby_benefic",
+      "house.7.has_nearby_benefic"
+    ]
+  },
+  {
+    "rule_id": "SC-09-21-AGE-PART-MALEFIC-FALL",
+    "anchor": "खण्डे द्वितीये बहवश्च सौम्यास्तथैव सौख्ये तु तृतीयखण्डे ।",
+    "reading": "Afflicted malefics in a life segment suggest decline",
+    "decision": "BLOCKED",
+    "reason": "Segment boundaries and age reference required.",
+    "batch": "023",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:18",
+    "missing_at_baseline": [
+      "chart.malefics_deb_navamsha_and_combust_count",
+      "dasha.in_corresponding_age_third"
+    ]
+  },
+  {
+    "rule_id": "SC-10-040-JU-DEB-SANDHI-1MO",
+    "anchor": "नीचस्थे देवपूज्ये तु भौमक्षेत्रगतेऽथ वा ।",
+    "reading": "Jupiter in fall or Mars sign at three junctions",
+    "decision": "BLOCKED",
+    "reason": "Need precise junction windows.",
+    "batch": "023",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:40",
+    "missing_at_baseline": [
+      "birth.at_any_three_sandhis"
+    ]
+  },
+  {
+    "rule_id": "SC-10-066-WANING-MO-RA-DAYS",
+    "anchor": "क्षीणेन्दुः पापसंदृष्टो राहुदृष्टो विशेषतः ।",
+    "reading": "Waning Moon under adverse aspect especially Rahu",
+    "decision": "BLOCKED",
+    "reason": "No agreed Rahu aspect.",
+    "batch": "023",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:66",
+    "missing_at_baseline": [
+      "MO.aspected_by_RA"
+    ]
+  },
+  {
+    "rule_id": "SC-11-10-JANMADHIPA-KENDRA",
+    "anchor": "जन्माधिपः केन्द्रगतः शुभश्चेज्जातं शिशुं रक्षति सौम्यदृष्टः ।",
+    "reading": "Benefics in own subdivision protect by aspect",
+    "decision": "IMPLEMENTED",
+    "reason": "Check aspect to Lagna lord and own D9 lordship for the same benefic.",
+    "batch": "023",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:10",
+    "missing_at_baseline": [
+      "house_lord_1.aspected_by_svamsha_benefic"
+    ]
+  },
+  {
+    "rule_id": "SC-16A-069-GEN-AD-EXC-DIGNITY",
+    "anchor": "तत्तद्दशायां संयोज्यमेवमेव विशेषतः ।",
+    "reading": "Own exalted or friendly divisions qualify period statements",
+    "decision": "BLOCKED",
+    "reason": "Scope of divisions and period level unclear.",
+    "batch": "023",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch16_scan_verified.jsonl:71",
+    "missing_at_baseline": [
+      "dasha.ad_lord_dignity_exception"
+    ]
+  },
+  {
+    "rule_id": "SC-17-01-NAKSHATRA-VRIDDHI",
+    "anchor": "यद्यज्जन्मनि नक्षत्रे वृद्धिभावमुपेयुषि ।",
+    "reading": "Increasing birth nakshatra associated with wellbeing",
+    "decision": "BLOCKED",
+    "reason": "Need definition of vriddhi.",
+    "batch": "024",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:1",
+    "missing_at_baseline": [
+      "birth.nakshatra_state"
+    ]
+  },
+  {
+    "rule_id": "SC-17-02-TITHI-NAKSHATRA-KSHAYA",
+    "anchor": "तिथ्यादिषु तथा वाच्यं क्षये तस्मिन् क्षयो भवेत् ।",
+    "reading": "Decline of tithi and related factors carries different weights",
+    "decision": "BLOCKED",
+    "reason": "Need kshaya criteria per factor.",
+    "batch": "024",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:2",
+    "missing_at_baseline": [
+      "birth.lagna_state",
+      "birth.nakshatra_state",
+      "birth.tithi_state"
+    ]
+  },
+  {
+    "rule_id": "SC-17-11-TRANSIT-OVER-JANMA",
+    "anchor": "जन्मन्यर्को हिमकरसुतः सैंहिकेयः सुरेज्यः केतुश्चंद्रा दिनकरसुतो भार्गवो भूमिपुत्रः ।",
+    "reading": "Planets crossing janma convey distinct results",
+    "decision": "BLOCKED",
+    "reason": "Confirm sign versus star context and split results by planet.",
+    "batch": "024",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:15",
+    "missing_at_baseline": [
+      "transit.over_janma_position"
+    ]
+  },
+  {
+    "rule_id": "SC-01-02-CRUEL-D60-DESTROYS",
+    "anchor": "क्रूरषष्ट्यंशगाः सर्वे नाशयंति खचारिणः ॥ यदि पूर्णबलैर्युक्ताः स्वोच्चमूलत्रिकोणगाः ॥२१॥",
+    "reading": "Cruel sixtieth divisions modify planetary indications",
+    "decision": "IMPLEMENTED",
+    "reason": "Use each available D60 flag independently.",
+    "batch": "025",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:29",
+    "missing_at_baseline": [
+      "planet.in_cruel_d60"
+    ]
+  },
+  {
+    "rule_id": "SC-01-11-SVAMSHA",
+    "anchor": "ऐरावते सार्वभौमः सर्वैश्वर्यसमन्वितः ॥ देवलोके महादानकर्ता राजा क्षितीश्वरः ॥२८॥",
+    "reading": "Own subdivision linked with reputation",
+    "decision": "BLOCKED",
+    "reason": "Identify which vargas count as svamsha.",
+    "batch": "025",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+    "missing_at_baseline": [
+      "planet.in_own_varga"
+    ]
+  },
+  {
+    "rule_id": "SC-02-02-BHAVA-SUP",
+    "anchor": "भावाः सर्वे शुभपतियुता वीक्षिता वा शुभैस्तत्तद्भावाः सकलफलदाः पापदृग्योगहीनाः ।",
+    "reading": "House support from lord or benefic without malefic influence",
+    "decision": "IMPLEMENTED",
+    "reason": "Evaluate same-house contacts and full aspects.",
+    "batch": "025",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:2",
+    "missing_at_baseline": [
+      "bhava.benefic_association_or_aspect",
+      "bhava.lord_associates_or_aspects",
+      "bhava.malefic_association_or_aspect"
+    ]
+  },
+  {
+    "rule_id": "SC-02-02-MALEFIC-CLEAN",
+    "anchor": "भावाः सर्वे शुभपतियुता वीक्षिता वा शुभैस्तत्तद्भावाः सकलफलदाः पापदृग्योगहीनाः ।",
+    "reading": "Clean malefic house lord can support its house",
+    "decision": "IMPLEMENTED",
+    "reason": "Check lord nature combustion and enemy or fallen sign together.",
+    "batch": "025",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:2",
+    "missing_at_baseline": [
+      "bhava_lord.combust",
+      "bhava_lord.dignity",
+      "bhava_lord.is_malefic"
+    ]
+  },
+  {
+    "rule_id": "SC-02-03-DUSTHANA-MALEFIC",
+    "anchor": "लग्नादिभावाद्विरिपुरन्ध्ररिष्फे पापग्रहास्तद्भवनादिनाथाः ।",
+    "reading": "Adverse houses relative to a bhava weaken it",
+    "decision": "IMPLEMENTED",
+    "reason": "Count inclusively from each bhava.",
+    "batch": "025",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:3",
+    "missing_at_baseline": [
+      "bhava.malefic_in_6_8_12_from_bhava",
+      "bhava_lord.house_from_bhava"
+    ]
+  },
+  {
+    "rule_id": "SC-02-04-LORD-OR-DUSTHANA",
+    "anchor": "यद्भावनाथो रिपुरंध्ररिष्फे दुःस्थानपो यद्भवनस्थितो वा ।",
+    "reading": "Loss through difficult lords mitigated by benefic aspect",
+    "decision": "IMPLEMENTED",
+    "reason": "Keep lord placement and benefic exception on the same target.",
+    "batch": "025",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:4",
+    "missing_at_baseline": [
+      "bhava.benefic_aspect",
+      "bhava.occupied_by_dusthana_lord",
+      "bhava_lord.house"
+    ]
+  },
+  {
+    "rule_id": "SC-02-05-BHAVA-PUSHTI",
+    "anchor": "तत्तद्भावान्त्रिकोणे स्वसुखमदनभे चास्पदे सौम्ययुक्ते पापानां दृष्टिहीने भवनपसहिते पापखेटैरयुक्ते ।",
+    "reading": "Benefics in supportive positions favour a house free of affliction",
+    "decision": "IMPLEMENTED",
+    "reason": "Use relative trines and kendras with same-house lord and affliction tests.",
+    "batch": "026",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:5",
+    "missing_at_baseline": [
+      "bhava.lord_associated",
+      "bhava.malefic_aspect",
+      "bhava.malefic_conjunct",
+      "bhava.support_houses_benefic_occupied"
+    ]
+  },
+  {
+    "rule_id": "SC-02-06-LORD-AFFLICTED-8",
+    "anchor": "नाशस्थानगतो दिवाकरकरैर्लुप्तस्तु यद्राशिपो नीचारातिगतोथ वा यदि भवेत्सौम्यैरयुक्तेक्षितः ।",
+    "reading": "Eighth placement combustion or adverse dignity weakens unsupported lord",
+    "decision": "IMPLEMENTED",
+    "reason": "Check benefic contact to the lord excluding self.",
+    "batch": "026",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:6",
+    "missing_at_baseline": [
+      "bhava_lord.benefic_association_or_aspect",
+      "bhava_lord.combust",
+      "bhava_lord.dignity",
+      "bhava_lord.house"
+    ]
+  },
+  {
+    "rule_id": "SC-05-076-TIMING-KARAKA-BHAVA-DASHA",
+    "anchor": "पित्रादिनत्कारकभावनाथैः पित्रादिकानां फलमाहुरन्ये ।",
+    "reading": "Family results timed by relevant lord or significator",
+    "decision": "BLOCKED",
+    "reason": "Requires requested relative and corresponding significator.",
+    "batch": "026",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:81",
+    "missing_at_baseline": [
+      "dasha.active_planet.is_relevant_karaka_or_lord"
+    ]
+  },
+  {
+    "rule_id": "SC-08-08A-BEN-LORD-KENDRA-WATER",
+    "anchor": "शुभेश्वरे केन्द्रयुते जलर्क्षे सौम्येक्षिते तादृशतोयपूतः ।",
+    "reading": "Watery angular lord with benefic aspect concerns water works",
+    "decision": "BLOCKED",
+    "reason": "Resolve whether shubhesha names a specific lord.",
+    "batch": "026",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:8",
+    "missing_at_baseline": [
+      "benefic_lord.aspected_by_benefic",
+      "benefic_lord.in_kendra",
+      "benefic_lord.in_water_sign"
+    ]
+  },
+  {
+    "rule_id": "SC-08-36-SANNYASA-LORD-AFFLICTED",
+    "anchor": "संन्यासयोगाधिपतौ सराहौ क्रूरांशके वा गुलिकेन युक्ते ।",
+    "reading": "Afflicted renunciation ruler may disrupt renunciation",
+    "decision": "BLOCKED",
+    "reason": "Requires identified renunciation yoga ruler.",
+    "batch": "026",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch08_scan_verified.jsonl:36",
+    "missing_at_baseline": [
+      "sannyasa_lord.benefic_associated",
+      "sannyasa_lord.conjunct_GULIKA",
+      "sannyasa_lord.conjunct_RA",
+      "sannyasa_lord.in_cruel_amsha"
+    ]
+  },
+  {
+    "rule_id": "SC-17-04-MALEFIC-10-DEB-RETRO-SPOUSE",
+    "anchor": "पापग्रहे कर्मगतेति नीचे वक्रान्विते पापखगैः प्रदृष्टे ।",
+    "reading": "Afflicted retrograde tenth-house malefic concerns partnership",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind all tests to one graha using classical full aspects.",
+    "batch": "026",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:4",
+    "missing_at_baseline": [
+      "malefic_planet.aspected_by_malefic",
+      "malefic_planet.dignity",
+      "malefic_planet.house",
+      "malefic_planet.retrograde"
+    ]
+  },
+  {
+    "rule_id": "SC-02-38-NISHEKA-SUN-TRANSIT",
+    "anchor": "निषेकलग्नाद्दिनपस्तृतीये राशौ यदा चारवशादुपैति ।",
+    "reading": "Sun in third or trinal position from conception",
+    "decision": "IMPLEMENTED",
+    "reason": "Count transit Sun from separate conception Lagna.",
+    "batch": "027",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:38",
+    "missing_at_baseline": [
+      "transit.SU_house_from_nisheka_lagna"
+    ]
+  },
+  {
+    "rule_id": "SC-02-39-ADHANA-BENEFIC-ASPECT",
+    "anchor": "आधानलग्नात्सुतभे तु जन्मलग्नं भवेच्छास्त्रविदो वदन्ति ।",
+    "reading": "Benefic influence at conception indicates prosperity",
+    "decision": "IMPLEMENTED",
+    "reason": "Require separate conception chart and benefic classification.",
+    "batch": "027",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:39",
+    "missing_at_baseline": [
+      "nisheka_lagna.benefic_aspect_or_conjunction"
+    ]
+  },
+  {
+    "rule_id": "SC-02-40-NISHEKA-GENDER",
+    "anchor": "धर्मार्थपुत्रेषु निषेकलग्नाद्दृष्टेषु सौम्यैः पुरुषग्रहैर्वा ।",
+    "reading": "Signs and aspects at conception describe traditional sex indications",
+    "decision": "BLOCKED",
+    "reason": "Ambiguous male subdivisions and houses quantifier.",
+    "batch": "027",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:40",
+    "missing_at_baseline": [
+      "nisheka_lagna.houses_9_2_5_male_or_benefic_aspected",
+      "nisheka_lagna.male_navamsha"
+    ]
+  },
+  {
+    "rule_id": "SC-02-41-NISHEKA-PINDA",
+    "anchor": "निषेकलग्ने शशिनंदनो वा रव्यात्मजो वा यदि पापदृष्टः ।",
+    "reading": "Mercury or Saturn with adverse aspect and benefic cancellation at conception",
+    "decision": "IMPLEMENTED",
+    "reason": "Apply same-chart aspects to each conception occupant.",
+    "batch": "027",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:41",
+    "missing_at_baseline": [
+      "nisheka_lagna.benefic_aspect",
+      "nisheka_lagna.malefic_aspect",
+      "nisheka_lagna.occupants"
+    ]
+  },
+  {
+    "rule_id": "SC-02-42-NISHEKA-TWINS",
+    "anchor": "निषेकलग्नेशतृतीयनाथौ लग्नस्थितौ चेद्यमलोद्भवः स्यात् ।",
+    "reading": "Conception lords together in first or third indicate twins",
+    "decision": "IMPLEMENTED",
+    "reason": "Use first and third rulers from conception chart only.",
+    "batch": "027",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:42",
+    "missing_at_baseline": [
+      "nisheka.lagna_and_3rd_lord_in_3rd",
+      "nisheka.lagna_and_3rd_lord_in_lagna"
+    ]
+  },
+  {
+    "rule_id": "SC-07-039-MO-ECLIPSED-HALO-BALARISHTA",
+    "anchor": "पादक्रमेणापि निहन्ति तांस्तु शुभैस्तु दृष्टे सहिते न दोषः ।",
+    "reading": "Benefic contact mitigates a prior indication",
+    "decision": "BLOCKED",
+    "reason": "Linked verse omits halo predicate and antecedent.",
+    "batch": "028",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:41",
+    "missing_at_baseline": [
+      "MO.is_eclipsed_or_halo",
+      "unresolved.prose_exception"
+    ]
+  },
+  {
+    "rule_id": "SC-07-056-H8L-MALEFIC-HUMILIATION",
+    "anchor": "शुभग्रहाणां संबन्धे रन्ध्रे परिभवो न हि ।",
+    "reading": "Benefic contact averts humiliation",
+    "decision": "BLOCKED",
+    "reason": "Eighth-house enclosure is absent from linked text.",
+    "batch": "028",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:59",
+    "missing_at_baseline": [
+      "house_lord.8.in_papakartari",
+      "unresolved.prose_exception"
+    ]
+  },
+  {
+    "rule_id": "SC-10-041-CONVERGENT-SANDHI",
+    "anchor": "क्षेत्रस्य सन्धौ तिथिराशिसंधौ एकत्रता तत्प्रसवस्त्रिधा स्यात् ।",
+    "reading": "Simultaneous junctions with Friday exception",
+    "decision": "BLOCKED",
+    "reason": "Need junction definitions and exact Friday exception scope.",
+    "batch": "028",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:41",
+    "missing_at_baseline": [
+      "birth.at_rashi_sandhi",
+      "birth.at_tithi_sandhi",
+      "unresolved.prose_exception"
+    ]
+  },
+  {
+    "rule_id": "SC-10-042-SHASHTHI-MA-NO-JU",
+    "anchor": "षष्ठ्यां जातश्चार्कलग्ने कुजे वा गण्डान्ते वा मृत्युयोगेथ वापि ।",
+    "reading": "Sixth tithi and Mars conditions with Jupiter protection",
+    "decision": "BLOCKED",
+    "reason": "Resolve alternatives and Jupiter aspect target.",
+    "batch": "028",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:42",
+    "missing_at_baseline": [
+      "birth.in_mrityuyoga",
+      "birth.tithi",
+      "unresolved.prose_exception"
+    ]
+  },
+  {
+    "rule_id": "SC-07-079-SYNASTRY-FATHER-8TH-RASHI",
+    "anchor": "पितुर्जन्माष्टमे जातस्तदीशे लग्नगेपि वा ।",
+    "reading": "Father’s eighth sign or lord relates to parental duties",
+    "decision": "IMPLEMENTED",
+    "reason": "Require father janma sign and compare native Lagna and lord.",
+    "batch": "029",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:83",
+    "missing_at_baseline": [
+      "synastry.father_8th_lord_in_native_lagna",
+      "synastry.father_janma_to_native_lagna"
+    ]
+  },
+  {
+    "rule_id": "SC-07-080-SYNASTRY-FATHER-10TH-1ST",
+    "anchor": "पितृकर्मगृहे जातः पितृतुल्यगुणान्वितः ।",
+    "reading": "Father’s tenth or first has distinct family meanings",
+    "decision": "IMPLEMENTED",
+    "reason": "Compute relative sign only with father janma sign. Separate effects before presentation.",
+    "batch": "029",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:84",
+    "missing_at_baseline": [
+      "synastry.father_janma_to_native_lagna"
+    ]
+  },
+  {
+    "rule_id": "SC-07-081-SYNASTRY-FATHER-6-8-9-11-2",
+    "anchor": "पितुः षष्ठाष्टमे जातः पित्रोः शत्रुर्भवेन्नरः ।",
+    "reading": "Father’s sixth and eighth contrast with ninth eleventh and second",
+    "decision": "IMPLEMENTED",
+    "reason": "Compute membership only. Mixed outcomes cannot be collapsed into one polarity.",
+    "batch": "029",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:85",
+    "missing_at_baseline": [
+      "synastry.father_janma_to_native_lagna"
+    ]
+  },
+  {
+    "rule_id": "SC-07-082-SYNASTRY-FATHER-8L-NAKSHATRA",
+    "anchor": "पित्रष्टमेशनक्षत्रत्रितये यस्तु जायते ।",
+    "reading": "Birth in father’s eighth lord stars concerns separation",
+    "decision": "BLOCKED",
+    "reason": "Requires father chart and star convention.",
+    "batch": "029",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:86",
+    "missing_at_baseline": [
+      "synastry.in_father_8th_lord_nakshatras"
+    ]
+  },
+  {
+    "rule_id": "SC-07-083-SYNASTRY-FATHER-12L-NAKSHATRA",
+    "anchor": "पितुर्जन्मांत्यभेशर्क्षत्रितये यस्तु जायते ।",
+    "reading": "Father’s twelfth lord stars concern distance",
+    "decision": "BLOCKED",
+    "reason": "Requires father chart and star convention.",
+    "batch": "029",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch07_scan_verified.jsonl:87",
+    "missing_at_baseline": [
+      "synastry.in_father_12th_lord_nakshatras"
+    ]
+  },
+  {
+    "rule_id": "SC-10-023-OMENS-RAUDRA-MUHURTA",
+    "anchor": "केतोरुदयः पूर्वे पश्चादुल्काग्निपवननिर्घाताः ।",
+    "reading": "Natural omens in a fierce muhurta",
+    "decision": "BLOCKED",
+    "reason": "Historical observations required.",
+    "batch": "029",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:23",
+    "missing_at_baseline": [
+      "birth.muhurta",
+      "birth.severe_natural_omens"
+    ]
+  },
+  {
+    "rule_id": "SC-11-15-AGASTYA-SAPTAPARSHI-RISE",
+    "anchor": "उदयोगस्त्यमुनेः सप्तर्षीणां मरीचिपूर्वाणाम् ।",
+    "reading": "Agastya and seven sages rising are mitigating factors",
+    "decision": "BLOCKED",
+    "reason": "Requires defined stellar rising convention and observer data.",
+    "batch": "030",
+    "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:15",
+    "missing_at_baseline": [
+      "celestial.agastya_rising",
+      "celestial.saptarshi_rising"
+    ]
+  }
+]

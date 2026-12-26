@@ -1,0 +1,749 @@
+[
+  {
+    "rule_id": "PH-06-21-R02",
+    "anchor": "सर्वे पञ्चसु षट्सु सप्तसु शुभा म",
+    "reading": "Adverse garland starts at a difficult house",
+    "reason": "Test five through seven consecutive occupied houses starting at 6, 8 or 12 using seven classical planets.",
+    "decision": "IMPLEMENTED",
+    "batch": "008",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:128",
+    "missing_at_baseline": [
+      "yoga.dusthana_span_house_count",
+      "yoga.planets_consecutive_from_dusthana"
+    ]
+  },
+  {
+    "rule_id": "PH-07-03-R01",
+    "anchor": "यद्येकोऽपि विराजितंशुनिकरः सुस्थ",
+    "reading": "Bright rays and favorable divisions modify retrogradation",
+    "reason": "Need definition of bright rays and source split by number of planets.",
+    "decision": "BLOCKED",
+    "batch": "008",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:180",
+    "missing_at_baseline": [
+      "chart.bright_rayed_planet_in_good_varga",
+      "chart.bright_rayed_planets_in_susthana_count"
+    ]
+  },
+  {
+    "rule_id": "PH-10-14-R01",
+    "anchor": "कलत्रनाथस्थितभांशकेशयोः",
+    "reading": "Marriage timing depends on stronger lords, Venus and Moon",
+    "reason": "Compare unique measured strength of seventh lord sign and D9 rulers, Venus and Moon. Review stored OR versus simultaneous Jupiter timing before scoring.",
+    "decision": "IMPLEMENTED",
+    "batch": "008",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:276",
+    "missing_at_baseline": [
+      "dasha.is_strongest_marriage_significator"
+    ]
+  },
+  {
+    "rule_id": "PH-12-15-R01",
+    "anchor": "पञ्चाघ्नाच्छशिनः फुटादिशुहतं भान",
+    "reading": "Fivefold lunar minus fivefold solar longitude determines progeny tithi",
+    "reason": "Compute waxing half below 180 degrees. Auspicious tithi and karana restrictions still required for a positive.",
+    "decision": "IMPLEMENTED",
+    "batch": "008",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:303",
+    "missing_at_baseline": [
+      "santan_tithi.is_auspicious",
+      "santan_tithi.paksha"
+    ]
+  },
+  {
+    "rule_id": "PH-12-25-R01",
+    "anchor": "लग्नास्तपुत्रपतिजीवदशापहारे",
+    "reading": "Progeny timing invokes house lords, Jupiter and fifth influences",
+    "reason": "Bind period pair to lords 1,7,5, Jupiter, occupants and full classical aspects. Compare Jupiter with fifth lord and Yamakantaka D1 and D9.",
+    "decision": "IMPLEMENTED",
+    "batch": "008",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:313",
+    "missing_at_baseline": [
+      "dasha.is_progeny_significator",
+      "transit.jupiter.over_5th_lord_or_yamakantaka_sign"
+    ]
+  },
+  {
+    "rule_id": "PH-12-26-R01",
+    "anchor": "लग्नाधीशः पुत्रनाथेन योगं",
+    "reading": "Ascendant lord meets fifth lord by transit",
+    "reason": "Require same sign and own or exalted dignity of ascendant lord. Preserve alternate fifth placements.",
+    "decision": "IMPLEMENTED",
+    "batch": "008",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:314",
+    "missing_at_baseline": [
+      "transit.lagna_lord.joins_5th_lord_in_own_or_exalted"
+    ]
+  },
+  {
+    "rule_id": "PH-12-28-R01",
+    "anchor": "सुतपतिगुर्वोरथवा तद्युक्तराश्यंश",
+    "reading": "Strength among fifth lord, Jupiter and their dispositors",
+    "reason": "Text says strong rather than unique strongest. Resolve tree scope and MD or AD.",
+    "decision": "BLOCKED",
+    "batch": "009",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:316",
+    "missing_at_baseline": [
+      "dasha.is_strongest_5th_jupiter_or_dispositor"
+    ]
+  },
+  {
+    "rule_id": "PH-12-30-R01",
+    "anchor": "जन्मनक्षत्रनाथस्य प्रत्ययर्क्षर्",
+    "reading": "Sum of natal star lord and referenced star lord",
+    "reason": "The second star reading does not establish fifth house lord. Verify variant.",
+    "decision": "BLOCKED",
+    "batch": "009",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:318",
+    "missing_at_baseline": [
+      "transit.jupiter.at_or_trine_to_nakshatra_lord_plus_5th_lord"
+    ]
+  },
+  {
+    "rule_id": "PH-13-08-R01",
+    "anchor": "मृत्युः स्याद्दिनमृत्युरुग्विषघट",
+    "reading": "Birth under sensitive ghatis and lunar quarters",
+    "reason": "Need weekday ghati tables and pada-specific distinctions.",
+    "decision": "BLOCKED",
+    "batch": "009",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:330",
+    "missing_at_baseline": [
+      "birth.in_dinamrityu_or_vishaghati"
+    ]
+  },
+  {
+    "rule_id": "PH-13-14-R01",
+    "anchor": "लग्नेन्द्वोस्तदधीसयोरपि मिथो लग्",
+    "reading": "Longevity uses paired sign modalities across divisions",
+    "reason": "Stored flag merely indicates calculation. Need result-dependent tree.",
+    "decision": "BLOCKED",
+    "batch": "009",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:336",
+    "missing_at_baseline": [
+      "longevity.modality_pairs_evaluated"
+    ]
+  },
+  {
+    "rule_id": "PH-13-15-R02",
+    "anchor": "लग्नाधीशशुभाः क्रमाद्बहुसमाल्पाय",
+    "reading": "Longevity changes with relationships of lord pairs",
+    "reason": "Need directional relationship aggregation and conflict policy.",
+    "decision": "BLOCKED",
+    "batch": "009",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:337",
+    "missing_at_baseline": [
+      "longevity.key_lord_pairs_relationship"
+    ]
+  },
+  {
+    "rule_id": "PH-13-18-R01",
+    "anchor": "नरोऽल्पायुयोर्गे प्रथमभगणे नश्यत",
+    "reading": "Saturn circuit follows longevity class",
+    "reason": "Independent longevity class and orbit convention needed.",
+    "decision": "BLOCKED",
+    "batch": "009",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:340",
+    "missing_at_baseline": [
+      "transit.saturn_cycle_matches_longevity_bracket"
+    ]
+  },
+  {
+    "rule_id": "PH-16-14-R01",
+    "anchor": "दुःस्थे सुखेशे कुजसूर्यक्ते",
+    "reading": "Mars and Sun affect fourth lord in adversity or fourth house",
+    "reason": "Require both planets on the same target. Distinguish house from its lord.",
+    "decision": "IMPLEMENTED",
+    "batch": "010",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:419",
+    "missing_at_baseline": [
+      "house_4.targeted",
+      "mars_sun.conjunct_target"
+    ]
+  },
+  {
+    "rule_id": "PH-16-24-R01",
+    "anchor": "मन्दारयोः शीतरुचौ च सूर्ये त्रिक",
+    "reading": "Triangular relation with Jupiter protection",
+    "reason": "Clarify which luminary anchors triangle and receives aspect.",
+    "decision": "BLOCKED",
+    "batch": "010",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:429",
+    "missing_at_baseline": [
+      "configuration.aspected_by_jupiter",
+      "sun_moon_saturn_mars.in_trine_configuration"
+    ]
+  },
+  {
+    "rule_id": "PH-16-29-R01",
+    "anchor": "लाभेशे यद्भावनाथयुक्ते यद्भावगेऽ",
+    "reading": "Gains follow eleventh lord placement and associations",
+    "reason": "Test each house separately, excluding self conjunction.",
+    "decision": "IMPLEMENTED",
+    "batch": "010",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:434",
+    "missing_at_baseline": [
+      "eleventh_lord.conjunct_bhava_lord",
+      "eleventh_lord.in_target_bhava",
+      "house_11.occupied_by_bhava_lord"
+    ]
+  },
+  {
+    "rule_id": "PH-16-32-R01",
+    "anchor": "यद्भावेशास्थतर्क्षांशत्रिकोणस्थे",
+    "reading": "Jupiter transits a house lord sign, D9 or trines",
+    "reason": "Compare each separate house using offsets zero, four and eight.",
+    "decision": "IMPLEMENTED",
+    "batch": "010",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:437",
+    "missing_at_baseline": [
+      "transit_jupiter.in_bhava_lord_sign_navamsha_or_trine"
+    ]
+  },
+  {
+    "rule_id": "PH-17-04-R01",
+    "anchor": "स्वस्फुटद्वादशांशे वा रन्ध्रेशस्",
+    "reading": "Own D12 or lord navamsha trines",
+    "reason": "Previous verse names Jupiter but own reference is ambiguous.",
+    "decision": "BLOCKED",
+    "batch": "010",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:444",
+    "missing_at_baseline": [
+      "transit.in_dvadashamsha_of",
+      "transit.navamsha_or_trine_of"
+    ]
+  },
+  {
+    "rule_id": "PH-17-11-R01",
+    "anchor": "विलग्नमन्दिस्फुटयोगभांशं",
+    "reading": "Month, Moon and ascendant depend on sums",
+    "reason": "Need event location for rising sign and resolve Saturn versus Saturn son.",
+    "decision": "BLOCKED",
+    "batch": "010",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:451",
+    "missing_at_baseline": [
+      "transit.lagna_sign_of",
+      "transit.moon_sign_of",
+      "transit.sun_sign_navamsha_of"
+    ]
+  },
+  {
+    "rule_id": "PH-17-12-R01",
+    "anchor": "मान्दिस्फुटोदितनवांशगतेऽमरड्ये",
+    "reading": "Mandi divisional positions condition three transits and rising sign",
+    "reason": "Bind Jupiter D9, Saturn D12, Sun D3 trines. Missing event ascendant blocks positive.",
+    "decision": "IMPLEMENTED",
+    "batch": "011",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:452",
+    "missing_at_baseline": [
+      "transit.jupiter_in_navamsha_of",
+      "transit.lagna_sign_of",
+      "transit.saturn_in_dvadashamsha_of",
+      "transit.sun_in_trine_of"
+    ]
+  },
+  {
+    "rule_id": "PH-17-17-R01",
+    "anchor": "विलग्नजन्माष्टमराशिनाथयोः",
+    "reading": "Saturn trines weakest longevity navamsha",
+    "reason": "No common strength measure for Mandi and grahas.",
+    "decision": "BLOCKED",
+    "batch": "011",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:457",
+    "missing_at_baseline": [
+      "natal.weakest_navamsha_of_longevity_lords"
+    ]
+  },
+  {
+    "rule_id": "PH-17-20-R01",
+    "anchor": "निधनेश्वरगतराशौ भानाविन्दौ तु भा",
+    "reading": "Sun and Moon transit eighth lord references",
+    "reason": "Compare Sun to eighth lord sign and Moon to natal Sun sign or eighth lord star as stored. Review conjunction logic before scoring.",
+    "decision": "IMPLEMENTED",
+    "batch": "011",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:460",
+    "missing_at_baseline": [
+      "transit.moon_in_nakshatra_of",
+      "transit.moon_in_sign_of",
+      "transit.sun_in_sign_of"
+    ]
+  },
+  {
+    "rule_id": "PH-17-21-R01",
+    "anchor": "यो राशिर्गुर्लिकोपेतः तत्त्रिकोण",
+    "reading": "Day and night distinguish opposite and trines from Gulika",
+    "reason": "Calculate inclusive Saturn house from Gulika for day branch.",
+    "decision": "IMPLEMENTED",
+    "batch": "011",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:461",
+    "missing_at_baseline": [
+      "transit.house_from_target_sign"
+    ]
+  },
+  {
+    "rule_id": "PH-17-25-R01",
+    "anchor": "निशीन्दुराशौ चेज्जन्म मान्दिभेऽं",
+    "reading": "Mandi position depends on birth light and sign",
+    "reason": "Tree omits solar or lunar sign qualification. Resolve opposite trines.",
+    "decision": "BLOCKED",
+    "batch": "011",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:465",
+    "missing_at_baseline": [
+      "transit.house_from_target_sign"
+    ]
+  },
+  {
+    "rule_id": "PH-20-31-R01",
+    "anchor": "मन्दमान्द्यगुखरेशरन्ध्रपाः-",
+    "reading": "Weak afflicting period lords and difficult Saturn transit",
+    "reason": "Need difficult sign convention plus complete afflictor list.",
+    "decision": "BLOCKED",
+    "batch": "011",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:542",
+    "missing_at_baseline": [
+      "dasha_lord.is_navamsha_lord_of_longevity_afflictors",
+      "transit.saturn_in_difficult_sign"
+    ]
+  },
+  {
+    "rule_id": "PH-20-32-R01",
+    "anchor": "मृतीशनाथस्थितभांशकेशयोः",
+    "reading": "Relative strength and Jupiter trines",
+    "reason": "Mrityu reference and Khara lord comparison ambiguous.",
+    "decision": "BLOCKED",
+    "batch": "012",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:543",
+    "missing_at_baseline": [
+      "dasha_lord.is_stronger_of_8th_navamsha_or_khara_lord",
+      "transit.jupiter_in_trine_to_mrityu_navamsha"
+    ]
+  },
+  {
+    "rule_id": "PH-20-56-R01",
+    "anchor": "भ्रष्ठस्य तुङ्गादवरोहिसंज्ञा",
+    "reading": "Ascending and descending arcs modify D9 dignity",
+    "reason": "Count zodiacal arc from exact exaltation. Endpoints undefined.",
+    "decision": "IMPLEMENTED",
+    "batch": "012",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:567",
+    "missing_at_baseline": [
+      "dasha_lord.motion_from_exaltation"
+    ]
+  },
+  {
+    "rule_id": "PH-20-58-R01",
+    "anchor": "तत्तद्भावात्व्ययथस्य तद्भावव्ययप",
+    "reading": "Weak period lord twelfth from a target or ruling that place",
+    "reason": "Bind each house and preceding lord independently.",
+    "decision": "IMPLEMENTED",
+    "batch": "012",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:569",
+    "missing_at_baseline": [
+      "dasha_lord.house_from_target_bhava",
+      "dasha_lord.is_lord_of_12th_from_target_bhava"
+    ]
+  },
+  {
+    "rule_id": "PH-22-12-R01",
+    "anchor": "वाक्यक्रमे कर्क्यलिमीनसन्धौ",
+    "reading": "Kalachakra movement at water sign junctions",
+    "reason": "Requires actual Kalachakra transition trace.",
+    "decision": "BLOCKED",
+    "batch": "012",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:669",
+    "missing_at_baseline": [
+      "dasha.kalachakra_gati",
+      "dasha.system",
+      "dasha.transition_rashi_sandhi"
+    ]
+  },
+  {
+    "rule_id": "PH-22-16-R01",
+    "anchor": "जन्मर्क्षात्परतस्तु पञ्चमभवाऽथोत",
+    "reading": "Special star period endings",
+    "reason": "Requires separate period system and endpoint definition.",
+    "decision": "BLOCKED",
+    "batch": "012",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:673",
+    "missing_at_baseline": [
+      "dasha.phase",
+      "dasha.special_tara_system"
+    ]
+  },
+  {
+    "rule_id": "PH-23-14-R01",
+    "anchor": "कृतेऽष्तवर्गे सति कारकर्क्षात्-",
+    "reading": "A marked transit from karaka nourishes the house",
+    "reason": "Read with 23.12. Treat each natal graha as the reference separately. Use the transiting graha’s unreduced contributor mark from that reference, never the total BAV. Verse 15 counts marked bodies in the same sign for the same reference. Research convention pending review.",
+    "decision": "IMPLEMENTED",
+    "batch": "012",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:703",
+    "missing_at_baseline": [
+      "transit.from_karaka_has_bindu"
+    ]
+  },
+  {
+    "rule_id": "PH-23-14-R02",
+    "anchor": "कृतेऽष्तवर्गे सति कारकर्क्षात्-",
+    "reading": "Absence of mark reverses the effect",
+    "reason": "Read with 23.12. Treat each natal graha as the reference separately. Use the transiting graha’s unreduced contributor mark from that reference, never the total BAV. Verse 15 counts marked bodies in the same sign for the same reference. Research convention pending review.",
+    "decision": "IMPLEMENTED",
+    "batch": "013",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:703",
+    "missing_at_baseline": [
+      "transit.from_karaka_has_bindu"
+    ]
+  },
+  {
+    "rule_id": "PH-23-15-R01",
+    "anchor": "एकत्र भावे बहवो यदानी-",
+    "reading": "Several marked transits nourish one house",
+    "reason": "Read with 23.12. Treat each natal graha as the reference separately. Use the transiting graha’s unreduced contributor mark from that reference, never the total BAV. Verse 15 counts marked bodies in the same sign for the same reference. Research convention pending review.",
+    "decision": "IMPLEMENTED",
+    "batch": "013",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:704",
+    "missing_at_baseline": [
+      "transit.from_karaka_has_bindu",
+      "transit.house_planet_count"
+    ]
+  },
+  {
+    "rule_id": "PH-23-22-R01",
+    "anchor": "कर्तुः स्वजन्मसमयावसथग्रहाणां",
+    "reading": "High marks influence election of time",
+    "reason": "Need event choice and high threshold convention.",
+    "decision": "BLOCKED",
+    "batch": "013",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:711",
+    "missing_at_baseline": [
+      "muhurta.ashtakavarga_bindus_high"
+    ]
+  },
+  {
+    "rule_id": "PH-24-02-R01",
+    "anchor": "सप्तविंशहृताल्लब्धं नक्षत्रं यात",
+    "reading": "Saturn reaches remainder star",
+    "reason": "Use solar pinda times ninth raw solar BAV modulo 27 counting zero as final star.",
+    "decision": "IMPLEMENTED",
+    "batch": "013",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:715",
+    "missing_at_baseline": [
+      "transit.saturn.in_trine_or_same_nakshatra",
+      "transit.saturn.nakshatra_matches_sun_9th_shodhya_pinda_mod27"
+    ]
+  },
+  {
+    "rule_id": "PH-24-05-R01",
+    "anchor": "संशोध्य पिण्डं सूर्यस्य रन्ध्रमा",
+    "reading": "Solar transit reaches remainder sign",
+    "reason": "Solar pinda times eighth raw solar BAV modulo 12 with zero as Pisces.",
+    "decision": "IMPLEMENTED",
+    "batch": "013",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:718",
+    "missing_at_baseline": [
+      "transit.sun.in_trine_or_same_sign",
+      "transit.sun.sign_matches_sun_8th_shodhya_pinda_mod12"
+    ]
+  },
+  {
+    "rule_id": "PH-24-07-R01",
+    "anchor": "चन्द्रात्सुखफलैः पिन्डं हत्वा सा",
+    "reading": "Lunar fourth marks multiplied by pinda",
+    "reason": "Verify corrupted divisor and star versus sign interpretation.",
+    "decision": "BLOCKED",
+    "batch": "013",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:720",
+    "missing_at_baseline": [
+      "transit.saturn.in_trine_or_same_sign",
+      "transit.saturn.matches_moon_4th_shodhya_pinda_remainder"
+    ]
+  },
+  {
+    "rule_id": "PH-24-08-R01",
+    "anchor": "चन्द्रात्सुखाष्टमेशंशत्रिकोणे वि",
+    "reading": "Solar transit in trine to division",
+    "reason": "Verify damaged lord and transit reading before choosing target.",
+    "decision": "BLOCKED",
+    "batch": "014",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:721",
+    "missing_at_baseline": [
+      "transit.sun.in_trine_of_navamsha_of_8th_from_4th_lord_from_moon"
+    ]
+  },
+  {
+    "rule_id": "PH-24-11-R01",
+    "anchor": "गुरोरष्टकवर्गे तु शोध्यशिष्टफलान",
+    "reading": "Jupiter reduced marks exclude cruel signs",
+    "reason": "No agreed sign classification. Nonnegative tree is tautological.",
+    "decision": "BLOCKED",
+    "batch": "014",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:724",
+    "missing_at_baseline": [
+      "ashtakavarga.jupiter.shodhya_bindus_excl_malefic_signs",
+      "sign.natural_nature"
+    ]
+  },
+  {
+    "rule_id": "PH-24-13-R01",
+    "anchor": "शोध्यपिण्डं शनेर्लग्नाद्धत्वा रन",
+    "reading": "Saturn pinda times eighth marks",
+    "reason": "Divisor reading unclear. Confirm remainder basis.",
+    "decision": "BLOCKED",
+    "batch": "014",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:726",
+    "missing_at_baseline": [
+      "transit.jupiter.sign_matches_saturn_8th_from_lagna_shodhya_pinda",
+      "transit.saturn.sign_matches_saturn_8th_from_lagna_shodhya_pinda"
+    ]
+  },
+  {
+    "rule_id": "PH-24-14-R01",
+    "anchor": "लग्नादिमन्दान्तफलैक्यसंख्या-",
+    "reading": "Years from directional bindu sums",
+    "reason": "Confirm reduced versus raw BAV and running age convention.",
+    "decision": "BLOCKED",
+    "batch": "014",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:727",
+    "missing_at_baseline": [
+      "age.years_matches_bindu_sum_lagna_to_saturn",
+      "age.years_matches_bindu_sum_saturn_to_lagna"
+    ]
+  },
+  {
+    "rule_id": "PH-24-41-R01",
+    "anchor": "लग्नात्प्रभृति मन्दान्तमेकीकृत्य",
+    "reading": "Sevenfold sum divided by 27",
+    "reason": "Verify neighboring branches and year convention.",
+    "decision": "BLOCKED",
+    "batch": "014",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:753",
+    "missing_at_baseline": [
+      "age.years_matches_lagna_to_mars_or_rahu_bindus_x7_mod27",
+      "age.years_matches_lagna_to_saturn_bindus_x7_mod27",
+      "age.years_matches_saturn_to_lagna_bindus_x7_mod27"
+    ]
+  },
+  {
+    "rule_id": "PH-24-43-R01",
+    "anchor": "शुभग्रहाणां संयोगसमानाब्दे शुभं ",
+    "reading": "Benefic sum corresponds to year",
+    "reason": "Need specific table and conjunction aggregation.",
+    "decision": "BLOCKED",
+    "batch": "014",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:755",
+    "missing_at_baseline": [
+      "age.years_matches_benefic_bindu_sum_formula"
+    ]
+  },
+  {
+    "rule_id": "PH-25-17-R01",
+    "anchor": "विषरोगी राहुयुते शिखियुक्ते वह्न",
+    "reading": "Mandi and Gulika receive distinct conditions",
+    "reason": "Tree transfers Gulika tyajya condition to Mandi. Require ghati convention.",
+    "decision": "BLOCKED",
+    "batch": "015",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:17",
+    "missing_at_baseline": [
+      "upagraha.mandi.in_tyajya_kala"
+    ]
+  },
+  {
+    "rule_id": "PH-25-23-R01",
+    "anchor": "धूमे सन्ततमुष्णं स्यादग्निभीतिर्",
+    "reading": "Dhuma and Vyatipata yield distinct indications",
+    "reason": "Apply verse 25 occupied house lord timing separately to each.",
+    "decision": "IMPLEMENTED",
+    "batch": "015",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:23",
+    "missing_at_baseline": [
+      "upagraha.dhooma.active_affliction"
+    ]
+  },
+  {
+    "rule_id": "PH-25-25-R01",
+    "anchor": "केतौ पतनघाताद्यं कार्यनाशोऽशनेर्",
+    "reading": "Results occur in period of occupied house lord",
+    "reason": "Bind all five shadow point houses to active MD.",
+    "decision": "IMPLEMENTED",
+    "batch": "015",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:25",
+    "missing_at_baseline": [
+      "upagraha.dhooma_group.occupied_bhava_lord_dasha_active"
+    ]
+  },
+  {
+    "rule_id": "PH-26-03-R04",
+    "anchor": "लाभविक्रमखशत्रषु स्थितः",
+    "reading": "Sun in sixth with Saturn exempt from obstruction",
+    "reason": "Only nonexempt bodies obstruct. Check actual twelfth house occupancy.",
+    "decision": "IMPLEMENTED",
+    "batch": "015",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:759",
+    "missing_at_baseline": [
+      "transit.house_12.occupied_by"
+    ]
+  },
+  {
+    "rule_id": "PH-26-26-R01",
+    "anchor": "नक्षत्रगोचरम्",
+    "reading": "Seven-line diagram for solar obstruction",
+    "reason": "Need verified grid orientation and star count.",
+    "decision": "BLOCKED",
+    "batch": "015",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:782",
+    "missing_at_baseline": [
+      "transit.saptashalaka_vedha_target"
+    ]
+  },
+  {
+    "rule_id": "PH-26-27-R01",
+    "anchor": "एवं विद्धे खचरैः क्रररन्यैर्मरणम",
+    "reading": "Malefic and benefic obstruction differ",
+    "reason": "Missing seven-line grid mapping.",
+    "decision": "BLOCKED",
+    "batch": "015",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:783",
+    "missing_at_baseline": [
+      "transit.planet_natural_nature",
+      "transit.saptashalaka_vedha_on_sensitive_nakshatra"
+    ]
+  },
+  {
+    "rule_id": "PH-26-28-R01",
+    "anchor": "आधनकर्मर्क्षविपन्निजर्क्षे",
+    "reading": "Sensitive stars and obstruction",
+    "reason": "Need verified obstruction geometry and tara binding.",
+    "decision": "BLOCKED",
+    "batch": "016",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:784",
+    "missing_at_baseline": [
+      "transit.planet_natural_nature",
+      "transit.vedha_tara_type"
+    ]
+  },
+  {
+    "rule_id": "PH-26-29-R01",
+    "anchor": "आदित्यसङ्क्रान्तिदिने ग्रहाणं",
+    "reading": "Celestial events affect birth triad",
+    "reason": "Need timed event evidence including observable portents.",
+    "decision": "BLOCKED",
+    "batch": "016",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:785",
+    "missing_at_baseline": [
+      "transit.affects_janma_traya",
+      "transit.celestial_event"
+    ]
+  },
+  {
+    "rule_id": "PH-26-30-R01",
+    "anchor": "असत्फलः सौम्यनिरीक्षितो यः",
+    "reading": "Contrary aspects suppress transit results",
+    "reason": "Need per-body quality and aspect precedence.",
+    "decision": "BLOCKED",
+    "batch": "016",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:786",
+    "missing_at_baseline": [
+      "transit.aspected_by_benefic",
+      "transit.aspected_by_enemy",
+      "transit.aspected_by_malefic",
+      "transit.gochara_quality"
+    ]
+  },
+  {
+    "rule_id": "PH-26-31-R01",
+    "anchor": "अनिष्टभावस्थितखेचरेन्द्रः",
+    "reading": "Exalted or own transit qualifies results",
+    "reason": "Compute whole sign dignity per classical body. Outcome depends on favorable house context.",
+    "decision": "IMPLEMENTED",
+    "batch": "016",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:787",
+    "missing_at_baseline": [
+      "transit.dignity"
+    ]
+  },
+  {
+    "rule_id": "PH-26-32-R01",
+    "anchor": "ग्रहेश्वरारुते शुभगोचरस्था",
+    "reading": "Debility, enmity or combustion modify transit",
+    "reason": "Compute natural enemy sign and canonical combustion per body. Preserve unknown retrograde.",
+    "decision": "IMPLEMENTED",
+    "batch": "016",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:788",
+    "missing_at_baseline": [
+      "transit.combust",
+      "transit.dignity"
+    ]
+  },
+  {
+    "rule_id": "PH-26-41-R01",
+    "anchor": "यत्राष्टवर्गेऽधिकबिन्दवः स्यु-",
+    "reading": "High bindus modify transit",
+    "reason": "Need definition of high relative to BAV or SAV.",
+    "decision": "BLOCKED",
+    "batch": "016",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:797",
+    "missing_at_baseline": [
+      "transit.ashtakavarga_bindus_high"
+    ]
+  },
+  {
+    "rule_id": "PH-26-45-R03",
+    "anchor": "रवेः सर्वार्थहानिः स्यात्तमसोर्द",
+    "reading": "Node latta affecting birth star",
+    "reason": "Verse 44 specifies Rahu offset only. No explicit Ketu offset.",
+    "decision": "BLOCKED",
+    "batch": "017",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:801",
+    "missing_at_baseline": [
+      "transit.latta_hits_janma_nakshatra"
+    ]
+  },
+  {
+    "rule_id": "PH-26-48-R01",
+    "anchor": "सर्वतो भद्र चक्रोक्त शुभवेधाः शु",
+    "reading": "Sarvatobhadra distinguishes obstruction types",
+    "reason": "Requires verified grid and obstruction computation.",
+    "decision": "BLOCKED",
+    "batch": "017",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:804",
+    "missing_at_baseline": [
+      "transit.sarvatobhadra_vedha_active"
+    ]
+  },
+  {
+    "rule_id": "PH-12-31-R01",
+    "anchor": "निषेकलग्नाद्दिनपस्तृतीये",
+    "reading": "Sun in third or trines from conception ascendant",
+    "reason": "Use conception sign only when provided, never natal proxy.",
+    "decision": "IMPLEMENTED",
+    "batch": "018",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:319",
+    "missing_at_baseline": [
+      "transit.sun.house_from_nisheka_lagna"
+    ]
+  },
+  {
+    "rule_id": "PH-12-32-R01",
+    "anchor": "आधानल्ग्नात्सुतभेशजन्म",
+    "reading": "Benefic aspect on conception ascendant",
+    "reason": "Requires conception chart and benefic context.",
+    "decision": "BLOCKED",
+    "batch": "018",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:320",
+    "missing_at_baseline": [
+      "adhana_lagna.benefic_association_or_aspect"
+    ]
+  },
+  {
+    "rule_id": "PH-24-12-R01",
+    "anchor": "फलाधिकं भृगोर्यत्र तत्र भार्याजन",
+    "reading": "Spouse birth sign and Venus marks",
+    "reason": "Need spouse sign and high versus low definition.",
+    "decision": "BLOCKED",
+    "batch": "019",
+    "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:725",
+    "missing_at_baseline": [
+      "ashtakavarga.venus.spouse_birth_sign_has_high_bindus",
+      "ashtakavarga.venus.spouse_birth_sign_has_low_bindus"
+    ]
+  }
+]

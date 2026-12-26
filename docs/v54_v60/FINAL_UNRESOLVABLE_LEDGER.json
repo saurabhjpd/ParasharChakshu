@@ -1,13 +1,13 @@
 {
-  "total_remaining_unknown": 176,
+  "total_remaining_unknown": 113,
   "v53_unknown_baseline": 792,
-  "resolved_count": 616,
-  "reduction_pct": 77.8,
+  "resolved_count": 679,
+  "reduction_pct": 85.7,
   "category_counts": {
-    "UNBOUND_GENERIC_TEMPLATE_RULE": 61,
-    "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION": 88,
+    "UNBOUND_GENERIC_TEMPLATE_RULE": 31,
+    "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION": 57,
     "CONCEPTION_CHART_NISHEKA_REQUIRED": 7,
-    "EXTERNAL_NON_CHART_CONTEXT": 15,
+    "EXTERNAL_NON_CHART_CONTEXT": 13,
     "SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION": 5
   },
   "rules": [
@@ -17,7 +17,7 @@
         "planet.all_vargas_weak_or_mrita"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Weakness and Mrita are not interchangeable. Verify the exact varga set and metric."
     },
     {
       "rule_id": "PH-03-10-R02",
@@ -25,7 +25,7 @@
         "planet.all_vargas_strong"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Verify which divisions and what qualifies as strong in each."
     },
     {
       "rule_id": "PH-04-04-R02",
@@ -33,7 +33,7 @@
         "planet.rays_destroyed"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "No validated threshold for loss of rays."
     },
     {
       "rule_id": "PH-04-10-R01",
@@ -41,16 +41,7 @@
         "analysis.relationship_evaluation"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-06-21-R02",
-      "missing_keys": [
-        "yoga.dusthana_span_house_count",
-        "yoga.planets_consecutive_from_dusthana"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "A methodological instruction needs an explicit relationship query."
     },
     {
       "rule_id": "PH-07-03-R01",
@@ -59,7 +50,7 @@
         "chart.bright_rayed_planets_in_susthana_count"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need definition of bright rays and source split by number of planets."
     },
     {
       "rule_id": "PH-08-35-R01",
@@ -67,7 +58,7 @@
         "planet.degree_equals_bhava_madhya"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "True cusp and full precision coordinates needed, not rounded sign degrees."
     },
     {
       "rule_id": "PH-09-13-R01",
@@ -75,7 +66,7 @@
         "interpretation.mode"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Requires a sign interpretation request rather than a predicted event."
     },
     {
       "rule_id": "PH-10-11-R01",
@@ -83,7 +74,7 @@
         "analysis.target"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Query selector alone cannot express the competing sign candidates."
     },
     {
       "rule_id": "PH-10-12-R01",
@@ -91,15 +82,7 @@
         "analysis.target"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-10-14-R01",
-      "missing_keys": [
-        "dasha.is_strongest_marriage_significator"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Selector omits directional mapping and separate marriage transit."
     },
     {
       "rule_id": "PH-12-11-R01",
@@ -107,7 +90,7 @@
         "analysis.target"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Selector lacks conditions, unsuitable for personal prediction."
     },
     {
       "rule_id": "PH-12-13-R01",
@@ -115,16 +98,7 @@
         "analysis.target"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-12-15-R01",
-      "missing_keys": [
-        "santan_tithi.is_auspicious",
-        "santan_tithi.paksha"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Selector lacks exclusions and counting method."
     },
     {
       "rule_id": "PH-12-20-R01",
@@ -133,7 +107,7 @@
         "house_5.has_affliction_context"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Need source-defined fifth house afflictor, not merely any malefic."
     },
     {
       "rule_id": "PH-12-21-R01",
@@ -142,24 +116,7 @@
         "house_5.has_affliction_context"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-12-25-R01",
-      "missing_keys": [
-        "dasha.is_progeny_significator",
-        "transit.jupiter.over_5th_lord_or_yamakantaka_sign"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-12-26-R01",
-      "missing_keys": [
-        "transit.lagna_lord.joins_5th_lord_in_own_or_exalted"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Requires specific affliction context, not automatic attribution."
     },
     {
       "rule_id": "PH-12-28-R01",
@@ -167,7 +124,7 @@
         "dasha.is_strongest_5th_jupiter_or_dispositor"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Text says strong rather than unique strongest. Resolve tree scope and MD or AD."
     },
     {
       "rule_id": "PH-12-30-R01",
@@ -175,7 +132,7 @@
         "transit.jupiter.at_or_trine_to_nakshatra_lord_plus_5th_lord"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "The second star reading does not establish fifth house lord. Verify variant."
     },
     {
       "rule_id": "PH-12-31-R01",
@@ -183,7 +140,7 @@
         "transit.sun.house_from_nisheka_lagna"
       ],
       "category": "CONCEPTION_CHART_NISHEKA_REQUIRED",
-      "reason": "Requires the Nisheka/Adhana conception chart rather than the birth chart."
+      "reason": "Use conception sign only when provided, never natal proxy."
     },
     {
       "rule_id": "PH-12-32-R01",
@@ -191,7 +148,7 @@
         "adhana_lagna.benefic_association_or_aspect"
       ],
       "category": "CONCEPTION_CHART_NISHEKA_REQUIRED",
-      "reason": "Requires the Nisheka/Adhana conception chart rather than the birth chart."
+      "reason": "Requires conception chart and benefic context."
     },
     {
       "rule_id": "PH-12-33-R01",
@@ -199,7 +156,7 @@
         "analysis.target"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Event chart and counting choice required."
     },
     {
       "rule_id": "PH-12-34-R01",
@@ -207,7 +164,7 @@
         "chart.event_type"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Explicit event type and chart required."
     },
     {
       "rule_id": "PH-13-08-R01",
@@ -215,7 +172,7 @@
         "birth.in_dinamrityu_or_vishaghati"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need weekday ghati tables and pada-specific distinctions."
     },
     {
       "rule_id": "PH-13-14-R01",
@@ -223,7 +180,7 @@
         "longevity.modality_pairs_evaluated"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Stored flag merely indicates calculation. Need result-dependent tree."
     },
     {
       "rule_id": "PH-13-15-R02",
@@ -231,7 +188,7 @@
         "longevity.key_lord_pairs_relationship"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need directional relationship aggregation and conflict policy."
     },
     {
       "rule_id": "PH-13-18-R01",
@@ -239,7 +196,7 @@
         "transit.saturn_cycle_matches_longevity_bracket"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Independent longevity class and orbit convention needed."
     },
     {
       "rule_id": "PH-14-27-R01",
@@ -249,7 +206,7 @@
         "relevant_lord.malefic_associated"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Resolve antecedent and directional classification."
     },
     {
       "rule_id": "PH-14-28-R01",
@@ -257,69 +214,7 @@
         "relevant_lord.relationship_to_lagna_lord_sign"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-15-01-R01",
-      "missing_keys": [
-        "bhava.benefic_association_or_aspect",
-        "bhava.lord_associates_or_aspects",
-        "bhava.malefic_association_or_aspect",
-        "bhava_lord.combust",
-        "bhava_lord.dignity"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-15-02-R01",
-      "missing_keys": [
-        "bhava.lord_associated",
-        "bhava.malefic_aspect",
-        "bhava.malefic_conjunct",
-        "bhava.support_houses_benefic_occupied"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-15-03-R01",
-      "missing_keys": [
-        "bhava_lord.benefic_association_or_aspect",
-        "bhava_lord.combust",
-        "bhava_lord.dignity",
-        "bhava_lord.house_from_lagna"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-15-04-R01",
-      "missing_keys": [
-        "planet.house_from_target_bhava"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-15-05-R01",
-      "missing_keys": [
-        "bhava.benefic_aspect",
-        "bhava.occupied_by_dusthana_lord",
-        "bhava_lord.house_from_lagna"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-15-09-R01",
-      "missing_keys": [
-        "bhava_lord.house_from_lagna",
-        "bhava_lord.weak",
-        "lagna_lord.conjunct_with_bhava_lord"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Determine the antecedent before binding."
     },
     {
       "rule_id": "PH-15-12-R01",
@@ -328,26 +223,7 @@
         "planet.compound_relationship_to_bhava_lord"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-16-14-R01",
-      "missing_keys": [
-        "house_4.targeted",
-        "mars_sun.conjunct_target"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-16-19-R01",
-      "missing_keys": [
-        "bhava.occupied_by_sixth_lord",
-        "bhava_lord.conjunct_sixth_lord",
-        "bhava_lord.house_from_lagna"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Tree omits period identity and compound relation binding."
     },
     {
       "rule_id": "PH-16-24-R01",
@@ -356,26 +232,7 @@
         "sun_moon_saturn_mars.in_trine_configuration"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-16-29-R01",
-      "missing_keys": [
-        "eleventh_lord.conjunct_bhava_lord",
-        "eleventh_lord.in_target_bhava",
-        "house_11.occupied_by_bhava_lord"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-16-30-R01",
-      "missing_keys": [
-        "bhava_lord.house_from_lagna",
-        "twelfth_lord.in_target_bhava"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Clarify which luminary anchors triangle and receives aspect."
     },
     {
       "rule_id": "PH-16-31-R01",
@@ -385,15 +242,7 @@
         "lagna_lord_bhava_lord.conjunct_or_mutual_aspect"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-16-32-R01",
-      "missing_keys": [
-        "transit_jupiter.in_bhava_lord_sign_navamsha_or_trine"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Existing tree omits direct house alternatives and karaka context."
     },
     {
       "rule_id": "PH-16-34-R01",
@@ -402,24 +251,7 @@
         "bhava_lord_lagna_lord.is_enemy_relationship"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-16-35-R01",
-      "missing_keys": [
-        "lagna_lord_bhava_lord.yoga_active"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Requires a reference house.",
-      "rule_id": "PH-17-01-R01",
-      "missing_keys": [
-        "bhava.12th_lord_navamsha",
-        "bhava.8th_lord_navamsha"
-      ]
+      "reason": "Resolve natal vs transit and relative reference before deciding."
     },
     {
       "rule_id": "PH-17-04-R01",
@@ -428,16 +260,7 @@
         "transit.navamsha_or_trine_of"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-17-05-R01",
-      "missing_keys": [
-        "reference.frame",
-        "transit.navamsha_or_trine_of"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Previous verse names Jupiter but own reference is ambiguous."
     },
     {
       "rule_id": "PH-17-11-R01",
@@ -447,44 +270,15 @@
         "transit.sun_sign_navamsha_of"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-17-12-R01",
-      "missing_keys": [
-        "transit.jupiter_in_navamsha_of",
-        "transit.lagna_sign_of",
-        "transit.saturn_in_dvadashamsha_of",
-        "transit.sun_in_trine_of"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need event location for rising sign and resolve Saturn versus Saturn son."
     },
     {
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "No agreed weakness metric for all longevity lords.",
+      "reason": "No common strength measure for Mandi and grahas.",
       "rule_id": "PH-17-17-R01",
       "missing_keys": [
         "natal.weakest_navamsha_of_longevity_lords"
       ]
-    },
-    {
-      "rule_id": "PH-17-20-R01",
-      "missing_keys": [
-        "transit.moon_in_nakshatra_of",
-        "transit.moon_in_sign_of",
-        "transit.sun_in_sign_of"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-17-21-R01",
-      "missing_keys": [
-        "transit.house_from_target_sign"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
     },
     {
       "rule_id": "PH-17-25-R01",
@@ -492,7 +286,7 @@
         "transit.house_from_target_sign"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Tree omits solar or lunar sign qualification. Resolve opposite trines."
     },
     {
       "rule_id": "PH-18-16-R01",
@@ -500,7 +294,7 @@
         "evaluation.varga"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Requires specified divisional interpretation task."
     },
     {
       "rule_id": "PH-18-17-R01",
@@ -509,7 +303,7 @@
         "planet.varga_placement"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Current OR covers every placement and cannot encode graded precedence."
     },
     {
       "rule_id": "PH-20-31-R01",
@@ -518,7 +312,7 @@
         "transit.saturn_in_difficult_sign"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need difficult sign convention plus complete afflictor list."
     },
     {
       "rule_id": "PH-20-32-R01",
@@ -527,42 +321,7 @@
         "transit.jupiter_in_trine_to_mrityu_navamsha"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-20-45-R01",
-      "missing_keys": [
-        "pair.has_kendra_lord",
-        "pair.has_sambandha",
-        "pair.has_trikona_lord"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-20-47-R01",
-      "missing_keys": [
-        "planet.is_trikona_lord"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-20-56-R01",
-      "missing_keys": [
-        "dasha_lord.motion_from_exaltation"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-20-58-R01",
-      "missing_keys": [
-        "dasha_lord.house_from_target_bhava",
-        "dasha_lord.is_lord_of_12th_from_target_bhava"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Mrityu reference and Khara lord comparison ambiguous."
     },
     {
       "rule_id": "PH-22-12-R01",
@@ -572,7 +331,7 @@
         "dasha.transition_rashi_sandhi"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Requires actual Kalachakra transition trace."
     },
     {
       "rule_id": "PH-22-16-R01",
@@ -581,32 +340,7 @@
         "dasha.special_tara_system"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-23-14-R01",
-      "missing_keys": [
-        "transit.from_karaka_has_bindu"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-23-14-R02",
-      "missing_keys": [
-        "transit.from_karaka_has_bindu"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-23-15-R01",
-      "missing_keys": [
-        "transit.from_karaka_has_bindu",
-        "transit.house_planet_count"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Requires separate period system and endpoint definition."
     },
     {
       "rule_id": "PH-23-22-R01",
@@ -614,7 +348,7 @@
         "muhurta.ashtakavarga_bindus_high"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need event choice and high threshold convention."
     },
     {
       "rule_id": "PH-23-24-R02",
@@ -622,25 +356,7 @@
         "planet.is_susthana_lord"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-24-02-R01",
-      "missing_keys": [
-        "transit.saturn.in_trine_or_same_nakshatra",
-        "transit.saturn.nakshatra_matches_sun_9th_shodhya_pinda_mod27"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-24-05-R01",
-      "missing_keys": [
-        "transit.sun.in_trine_or_same_sign",
-        "transit.sun.sign_matches_sun_8th_shodhya_pinda_mod12"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Define susthana and bind active period before conversion."
     },
     {
       "rule_id": "PH-24-07-R01",
@@ -649,7 +365,7 @@
         "transit.saturn.matches_moon_4th_shodhya_pinda_remainder"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Verify corrupted divisor and star versus sign interpretation."
     },
     {
       "rule_id": "PH-24-08-R01",
@@ -657,7 +373,7 @@
         "transit.sun.in_trine_of_navamsha_of_8th_from_4th_lord_from_moon"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Verify damaged lord and transit reading before choosing target."
     },
     {
       "rule_id": "PH-24-10-R01",
@@ -666,7 +382,7 @@
         "contributing_planet.dignity"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Stored nonnegative test is tautological, needs contributor-level exclusions."
     },
     {
       "rule_id": "PH-24-11-R01",
@@ -675,7 +391,7 @@
         "sign.natural_nature"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "No agreed sign classification. Nonnegative tree is tautological."
     },
     {
       "rule_id": "PH-24-12-R01",
@@ -684,7 +400,7 @@
         "ashtakavarga.venus.spouse_birth_sign_has_low_bindus"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Need spouse sign and high versus low definition."
     },
     {
       "rule_id": "PH-24-13-R01",
@@ -693,7 +409,7 @@
         "transit.saturn.sign_matches_saturn_8th_from_lagna_shodhya_pinda"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Divisor reading unclear. Confirm remainder basis."
     },
     {
       "rule_id": "PH-24-14-R01",
@@ -702,7 +418,7 @@
         "age.years_matches_bindu_sum_saturn_to_lagna"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Confirm reduced versus raw BAV and running age convention."
     },
     {
       "rule_id": "PH-24-39-R01",
@@ -711,16 +427,7 @@
         "sav.target_bhava_bindus"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-24-40-R01",
-      "missing_keys": [
-        "bhava.number",
-        "sav.sign_is_high_bindu"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Stored 28 conflicts with 24.37 specifying above thirty."
     },
     {
       "rule_id": "PH-24-41-R01",
@@ -730,7 +437,7 @@
         "age.years_matches_saturn_to_lagna_bindus_x7_mod27"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Verify neighboring branches and year convention."
     },
     {
       "rule_id": "PH-24-43-R01",
@@ -738,7 +445,7 @@
         "age.years_matches_benefic_bindu_sum_formula"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need specific table and conjunction aggregation."
     },
     {
       "rule_id": "PH-25-17-R01",
@@ -746,7 +453,7 @@
         "upagraha.mandi.in_tyajya_kala"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Tree transfers Gulika tyajya condition to Mandi. Require ghati convention."
     },
     {
       "rule_id": "PH-25-20-R01",
@@ -754,39 +461,7 @@
         "upagraha.name"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-25-22-R01",
-      "missing_keys": [
-        "bhava.or_lord_conjunct_dhooma_group"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "PH-25-23-R01",
-      "missing_keys": [
-        "upagraha.dhooma.active_affliction"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-25-25-R01",
-      "missing_keys": [
-        "upagraha.dhooma_group.occupied_bhava_lord_dasha_active"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-26-03-R04",
-      "missing_keys": [
-        "transit.house_12.occupied_by"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Analogy dictionary needs a requested upagraha."
     },
     {
       "rule_id": "PH-26-26-R01",
@@ -794,7 +469,7 @@
         "transit.saptashalaka_vedha_target"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need verified grid orientation and star count."
     },
     {
       "rule_id": "PH-26-27-R01",
@@ -803,7 +478,7 @@
         "transit.saptashalaka_vedha_on_sensitive_nakshatra"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Missing seven-line grid mapping."
     },
     {
       "rule_id": "PH-26-28-R01",
@@ -812,7 +487,7 @@
         "transit.vedha_tara_type"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need verified obstruction geometry and tara binding."
     },
     {
       "rule_id": "PH-26-29-R01",
@@ -821,7 +496,7 @@
         "transit.celestial_event"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need timed event evidence including observable portents."
     },
     {
       "rule_id": "PH-26-30-R01",
@@ -832,24 +507,7 @@
         "transit.gochara_quality"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-26-31-R01",
-      "missing_keys": [
-        "transit.dignity"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-26-32-R01",
-      "missing_keys": [
-        "transit.combust",
-        "transit.dignity"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need per-body quality and aspect precedence."
     },
     {
       "rule_id": "PH-26-41-R01",
@@ -857,7 +515,7 @@
         "transit.ashtakavarga_bindus_high"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need definition of high relative to BAV or SAV."
     },
     {
       "rule_id": "PH-26-45-R03",
@@ -865,7 +523,7 @@
         "transit.latta_hits_janma_nakshatra"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Verse 44 specifies Rahu offset only. No explicit Ketu offset."
     },
     {
       "rule_id": "PH-26-48-R01",
@@ -873,23 +531,7 @@
         "transit.sarvatobhadra_vedha_active"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-01-01-KALAPURUSHA-AFFLICTION",
-      "missing_keys": [
-        "kalapurusha_sign.has_malefic_conjunction"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-01-02-CRUEL-D60-DESTROYS",
-      "missing_keys": [
-        "planet.in_cruel_d60"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Requires verified grid and obstruction computation."
     },
     {
       "rule_id": "SC-01-11-SVAMSHA",
@@ -897,68 +539,7 @@
         "planet.in_own_varga"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "SC-02-02-BHAVA-SUP",
-      "missing_keys": [
-        "bhava.benefic_association_or_aspect",
-        "bhava.lord_associates_or_aspects",
-        "bhava.malefic_association_or_aspect"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "SC-02-02-MALEFIC-CLEAN",
-      "missing_keys": [
-        "bhava_lord.combust",
-        "bhava_lord.dignity",
-        "bhava_lord.is_malefic"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "SC-02-03-DUSTHANA-MALEFIC",
-      "missing_keys": [
-        "bhava.malefic_in_6_8_12_from_bhava",
-        "bhava_lord.house_from_bhava"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "SC-02-04-LORD-OR-DUSTHANA",
-      "missing_keys": [
-        "bhava.benefic_aspect",
-        "bhava.occupied_by_dusthana_lord",
-        "bhava_lord.house"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "SC-02-05-BHAVA-PUSHTI",
-      "missing_keys": [
-        "bhava.lord_associated",
-        "bhava.malefic_aspect",
-        "bhava.malefic_conjunct",
-        "bhava.support_houses_benefic_occupied"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "SC-02-06-LORD-AFFLICTED-8",
-      "missing_keys": [
-        "bhava_lord.benefic_association_or_aspect",
-        "bhava_lord.combust",
-        "bhava_lord.dignity",
-        "bhava_lord.house"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Identify which vargas count as svamsha."
     },
     {
       "rule_id": "SC-02-18-DASHA-ENEMY-ZERO-BINDU",
@@ -967,7 +548,7 @@
         "dasha.md_lord_is_great_enemy_of_bhava_lord"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Requires a target lord and an agreed bindu chart."
     },
     {
       "rule_id": "SC-02-38-NISHEKA-SUN-TRANSIT",
@@ -975,7 +556,7 @@
         "transit.SU_house_from_nisheka_lagna"
       ],
       "category": "CONCEPTION_CHART_NISHEKA_REQUIRED",
-      "reason": "Requires the Nisheka/Adhana conception chart rather than the birth chart."
+      "reason": "Count transit Sun from separate conception Lagna."
     },
     {
       "rule_id": "SC-02-39-ADHANA-BENEFIC-ASPECT",
@@ -983,7 +564,7 @@
         "nisheka_lagna.benefic_aspect_or_conjunction"
       ],
       "category": "CONCEPTION_CHART_NISHEKA_REQUIRED",
-      "reason": "Requires the Nisheka/Adhana conception chart rather than the birth chart."
+      "reason": "Require separate conception chart and benefic classification."
     },
     {
       "rule_id": "SC-02-40-NISHEKA-GENDER",
@@ -992,7 +573,7 @@
         "nisheka_lagna.male_navamsha"
       ],
       "category": "CONCEPTION_CHART_NISHEKA_REQUIRED",
-      "reason": "Requires the Nisheka/Adhana conception chart rather than the birth chart."
+      "reason": "Ambiguous male subdivisions and houses quantifier."
     },
     {
       "rule_id": "SC-02-41-NISHEKA-PINDA",
@@ -1002,7 +583,7 @@
         "nisheka_lagna.occupants"
       ],
       "category": "CONCEPTION_CHART_NISHEKA_REQUIRED",
-      "reason": "Requires the Nisheka/Adhana conception chart rather than the birth chart."
+      "reason": "Apply same-chart aspects to each conception occupant."
     },
     {
       "rule_id": "SC-02-42-NISHEKA-TWINS",
@@ -1011,17 +592,7 @@
         "nisheka.lagna_and_3rd_lord_in_lagna"
       ],
       "category": "CONCEPTION_CHART_NISHEKA_REQUIRED",
-      "reason": "Requires the Nisheka/Adhana conception chart rather than the birth chart."
-    },
-    {
-      "rule_id": "SC-02-47-BIRTH-CORD-MALEFICS",
-      "missing_keys": [
-        "house_1.RA_or_KE_occupied",
-        "house_1.multi_malefic_aspect",
-        "lagna.malefic_sign"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Use first and third rulers from conception chart only."
     },
     {
       "rule_id": "SC-02-72-LAGNA-FORTUNE-WEALTH",
@@ -1031,7 +602,7 @@
         "lord_1.very_strong"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Very strong and auspicious varga lack thresholds and friend association is missing."
     },
     {
       "rule_id": "SC-02-82-BODY-LEAN-DRY",
@@ -1040,7 +611,7 @@
         "lagna.is_dry_sign"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Dry sign and planet lists required."
     },
     {
       "rule_id": "SC-02-83-BODY-LEAN-LORD",
@@ -1050,7 +621,7 @@
         "lord_1.in_dry_sign"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need dry planet and sign taxonomy."
     },
     {
       "rule_id": "SC-02-84-BODY-LEAN-D9",
@@ -1060,7 +631,7 @@
         "lord_1.d9_lord_is_dry"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need definition of a dry dispositor."
     },
     {
       "rule_id": "SC-03-056-H1-H2-H11-BENEFIC-WEALTH",
@@ -1071,42 +642,15 @@
         "benefic.in_vaisheshikamsa"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-04-53-EAR-ORNAMENT-TYPE",
-      "missing_keys": [
-        "house_3.occupant"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-04-54-EAR-ORNAMENT-MO-ME",
-      "missing_keys": [
-        "house_3.occupant"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Exalted subdivision clause missing from stored tree."
     },
     {
       "rule_id": "SC-04-69-RELATIVES-HELPFUL-JU-VE-ME",
       "missing_keys": [
-        "house_4.in_mridu_shashtiamsha",
-        "house_4.occupant"
+        "house_4.in_mridu_shashtiamsha"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-05-013-H7L-ASSOCIATE-D9-LORD-ASPECTED",
-      "missing_keys": [
-        "house_lord.7.associate.d9_lord.aspected_by_house_lord_1",
-        "house_lord.7.associate.d9_lord.aspected_by_house_lord_2",
-        "house_lord.7.associate.d9_lord.aspected_by_house_lord_9"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Bind fourth house occupants. Missing Mridu classification leaves the alternative unknown."
     },
     {
       "rule_id": "SC-05-015-H9-H5-H7-D9-LORDS-MALEFIC",
@@ -1117,7 +661,7 @@
         "house_lord.9.associate.d9_lord.in_malefic_d9"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Stored tree only tests conjunction for fifth while verse uses plural."
     },
     {
       "rule_id": "SC-05-017-H5L-H12-D3-LORD-DISTRESS",
@@ -1126,7 +670,7 @@
         "house_lord.5.conjoined_with_h12_assoc_d9_d3_lord"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Confirm nested amsha sequence and whether both contacts required."
     },
     {
       "rule_id": "SC-05-055-PROGENY-COUNT-ASHTAKAVARGA",
@@ -1134,7 +678,7 @@
         "ashtakavarga.h5_from_JU_or_lagna.valid_bindus"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need per-contributor data and reference choice."
     },
     {
       "rule_id": "SC-05-070-SKIN-DISORDER-DOSHA-BY-PLANET",
@@ -1142,7 +686,7 @@
         "house.1.afflicting_planet"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Plural antecedent requires preceding context and no explicit first house."
     },
     {
       "rule_id": "SC-05-076-TIMING-KARAKA-BHAVA-DASHA",
@@ -1150,7 +694,7 @@
         "dasha.active_planet.is_relevant_karaka_or_lord"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Requires requested relative and corresponding significator."
     },
     {
       "rule_id": "SC-05-083-WANING-MO-RA-SA-HEAD-SHORT-STATURE",
@@ -1158,7 +702,7 @@
         "MO.aspected_by_RA"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Nodal aspect policy unresolved."
     },
     {
       "rule_id": "SC-06-034-H2L-D60-GOPURA-MRIDU",
@@ -1168,16 +712,7 @@
         "house_lord.2.dispositor_d60_lord.is_strong"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-06-059-EARLY-MARRIAGE-H7L-NEAR-LAGNA",
-      "missing_keys": [
-        "house.1.has_nearby_benefic",
-        "house.7.has_nearby_benefic"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need Mridu definition and intermediate dispositor binding."
     },
     {
       "rule_id": "SC-07-039-MO-ECLIPSED-HALO-BALARISHTA",
@@ -1186,7 +721,7 @@
         "unresolved.prose_exception"
       ],
       "category": "SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION",
-      "reason": "Requires classical scholarly review of ambiguous prose exception."
+      "reason": "Linked verse omits halo predicate and antecedent."
     },
     {
       "rule_id": "SC-07-056-H8L-MALEFIC-HUMILIATION",
@@ -1195,7 +730,7 @@
         "unresolved.prose_exception"
       ],
       "category": "SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION",
-      "reason": "Requires classical scholarly review of ambiguous prose exception."
+      "reason": "Eighth-house enclosure is absent from linked text."
     },
     {
       "rule_id": "SC-07-079-SYNASTRY-FATHER-8TH-RASHI",
@@ -1204,7 +739,7 @@
         "synastry.father_janma_to_native_lagna"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Require father janma sign and compare native Lagna and lord."
     },
     {
       "rule_id": "SC-07-080-SYNASTRY-FATHER-10TH-1ST",
@@ -1212,7 +747,7 @@
         "synastry.father_janma_to_native_lagna"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Compute relative sign only with father janma sign. Separate effects before presentation."
     },
     {
       "rule_id": "SC-07-081-SYNASTRY-FATHER-6-8-9-11-2",
@@ -1220,7 +755,7 @@
         "synastry.father_janma_to_native_lagna"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Compute membership only. Mixed outcomes cannot be collapsed into one polarity."
     },
     {
       "rule_id": "SC-07-082-SYNASTRY-FATHER-8L-NAKSHATRA",
@@ -1228,7 +763,7 @@
         "synastry.in_father_8th_lord_nakshatras"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Requires father chart and star convention."
     },
     {
       "rule_id": "SC-07-083-SYNASTRY-FATHER-12L-NAKSHATRA",
@@ -1236,7 +771,7 @@
         "synastry.in_father_12th_lord_nakshatras"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Requires father chart and star convention."
     },
     {
       "rule_id": "SC-08-08A-BEN-LORD-KENDRA-WATER",
@@ -1246,7 +781,7 @@
         "benefic_lord.in_water_sign"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Resolve whether shubhesha names a specific lord."
     },
     {
       "rule_id": "SC-08-36-SANNYASA-LORD-AFFLICTED",
@@ -1257,7 +792,7 @@
         "sannyasa_lord.in_cruel_amsha"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Requires identified renunciation yoga ruler."
     },
     {
       "rule_id": "SC-09-21-AGE-PART-MALEFIC-FALL",
@@ -1266,7 +801,7 @@
         "dasha.in_corresponding_age_third"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Segment boundaries and age reference required."
     },
     {
       "rule_id": "SC-10-023-OMENS-RAUDRA-MUHURTA",
@@ -1275,7 +810,7 @@
         "birth.severe_natural_omens"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Historical observations required."
     },
     {
       "rule_id": "SC-10-040-JU-DEB-SANDHI-1MO",
@@ -1283,7 +818,7 @@
         "birth.at_any_three_sandhis"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need precise junction windows."
     },
     {
       "rule_id": "SC-10-041-CONVERGENT-SANDHI",
@@ -1293,7 +828,7 @@
         "unresolved.prose_exception"
       ],
       "category": "SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION",
-      "reason": "Requires classical scholarly review of ambiguous prose exception."
+      "reason": "Need junction definitions and exact Friday exception scope."
     },
     {
       "rule_id": "SC-10-042-SHASHTHI-MA-NO-JU",
@@ -1303,7 +838,7 @@
         "unresolved.prose_exception"
       ],
       "category": "SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION",
-      "reason": "Requires classical scholarly review of ambiguous prose exception."
+      "reason": "Resolve alternatives and Jupiter aspect target."
     },
     {
       "rule_id": "SC-10-066-WANING-MO-RA-DAYS",
@@ -1311,15 +846,7 @@
         "MO.aspected_by_RA"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-11-10-JANMADHIPA-KENDRA",
-      "missing_keys": [
-        "house_lord_1.aspected_by_svamsha_benefic"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "No agreed Rahu aspect."
     },
     {
       "rule_id": "SC-11-15-AGASTYA-SAPTAPARSHI-RISE",
@@ -1328,7 +855,7 @@
         "celestial.saptarshi_rising"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Requires defined stellar rising convention and observer data."
     },
     {
       "rule_id": "SC-16A-069-GEN-AD-EXC-DIGNITY",
@@ -1336,7 +863,7 @@
         "dasha.ad_lord_dignity_exception"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Scope of divisions and period level unclear."
     },
     {
       "rule_id": "SC-17-01-NAKSHATRA-VRIDDHI",
@@ -1344,7 +871,7 @@
         "birth.nakshatra_state"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need definition of vriddhi."
     },
     {
       "rule_id": "SC-17-02-TITHI-NAKSHATRA-KSHAYA",
@@ -1354,18 +881,7 @@
         "birth.tithi_state"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "SC-17-04-MALEFIC-10-DEB-RETRO-SPOUSE",
-      "missing_keys": [
-        "malefic_planet.aspected_by_malefic",
-        "malefic_planet.dignity",
-        "malefic_planet.house",
-        "malefic_planet.retrograde"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Need kshaya criteria per factor."
     },
     {
       "rule_id": "SC-17-11-TRANSIT-OVER-JANMA",
@@ -1373,7 +889,7 @@
         "transit.over_janma_position"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Confirm sign versus star context and split results by planet."
     },
     {
       "rule_id": "UK-K1C1-10-FIX",
@@ -1382,23 +898,7 @@
         "unresolved.prose_exception"
       ],
       "category": "SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION",
-      "reason": "Requires classical scholarly review of ambiguous prose exception."
-    },
-    {
-      "rule_id": "UK-K1C1-11-INSIDE",
-      "missing_keys": [
-        "planet.between_lagna_and_moon"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "UK-K1C1-11-OUTSIDE",
-      "missing_keys": [
-        "planet.between_lagna_and_moon"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "The stored result refers to birthplace. Resolve the referent and exception before using it."
     },
     {
       "rule_id": "UK-K1C3-04-MOKSHA",
@@ -1406,18 +906,7 @@
         "longevity.drekkana_punya_ge_4_rupas"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "UK-K1C4-06-BHAVANASHA",
-      "missing_keys": [
-        "bhava.lord_combust",
-        "bhava.lord_debilitated_or_enemy_sign",
-        "bhava.lord_has_benefic_conj_or_aspect",
-        "bhava.lord_in_H8"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Requires the preceding varga strength calculation and threshold interpretation."
     },
     {
       "rule_id": "UK-K1C4-10-BHAVA-DESTRUCT",
@@ -1430,19 +919,7 @@
         "bhava.lord_in_dusthana_or_sandhi"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "UK-K1C4-11-BHAVA-GROWTH",
-      "missing_keys": [
-        "bhava.lord_dignity_exalt_own_friend_rashi_or_d9",
-        "bhava.lord_dispositor_exalted",
-        "bhava.lord_has_benefic_conj_or_aspect",
-        "bhava.lord_hemmed_by_strong_benefics",
-        "bhava.lord_house"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Stored disjunction omits adverse navamsha and the cumulative versus alternative interpretation remains unclear."
     },
     {
       "rule_id": "UK-K1C4-12-BHAVA-HANI",
@@ -1452,34 +929,7 @@
         "bhava.triple_factor_weak_without_benefic_aspect"
       ],
       "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "UK-K1C4-13-DIGNITY-AUSP",
-      "missing_keys": [
-        "planet.in_own_exalt_friend_trikona",
-        "planet.vargottama_in_rashi_navamsha"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "UK-K1C4-14-DUSTHANA-MOD",
-      "missing_keys": [
-        "dusthana.lords_enemy_debilitated_combust_defeated",
-        "planet.dignity_exalt_own_friend",
-        "planet.has_benefic_aspect"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
-    },
-    {
-      "rule_id": "UK-K1C6-15-MALEFIC-MARAKA-LORD",
-      "missing_keys": [
-        "planet.conjoined_with_house_lord"
-      ],
-      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
-      "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
+      "reason": "Requires a defined house significator and aligned weakness measure. The tree omits the final divisional-lord clause."
     },
     {
       "rule_id": "UK-K1C6-25-ASSOC-NATURE",
@@ -1489,15 +939,7 @@
         "dasha.md_lord.malefic_association_predominant"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "UK-K1C6-42-ANNUAL-LAGNA-DREKKANA",
-      "missing_keys": [
-        "annual_lagna.drekkana_index"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "No approved predominance measure or justification for restricting the text to functional nature."
     },
     {
       "rule_id": "UK-K1C8-03-REMEDY",
@@ -1506,7 +948,7 @@
         "remedy.three_day_rite_performed"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Age alone cannot establish event history or performance of the rite."
     },
     {
       "rule_id": "UK-K1C8-07-REMEDY",
@@ -1515,7 +957,7 @@
         "remedy.japa_homa_grahamakha_performed"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Requires the event and separately documented rite."
     },
     {
       "rule_id": "UK-K1C8-07-RISK",
@@ -1523,23 +965,7 @@
         "menarche.in_gandanta"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
-    },
-    {
-      "rule_id": "UK-K1C8-08-LUNAR-ECL",
-      "missing_keys": [
-        "event.during_lunar_eclipse"
-      ],
-      "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
-    },
-    {
-      "rule_id": "UK-K1C8-08-SOLAR-ECL",
-      "missing_keys": [
-        "event.during_solar_eclipse"
-      ],
-      "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "No event timestamp supplied. Do not substitute birth."
     },
     {
       "rule_id": "UK-K1C8-08-TYAJYA",
@@ -1547,7 +973,7 @@
         "event.in_tyajya_ghatis"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "Need event scope and the applicable Tyajya table before assigning a ghati."
     },
     {
       "rule_id": "UK-K1C8-39-LEFT",
@@ -1555,7 +981,7 @@
         "nara_chakra.body_part"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Verse 38 requires the locality star and native star. The intended settlement and mapping are missing."
     },
     {
       "rule_id": "UK-K1C8-39-RIGHT",
@@ -1563,7 +989,7 @@
         "nara_chakra.body_part"
       ],
       "category": "EXTERNAL_NON_CHART_CONTEXT",
-      "reason": "Requires external data not present in a single birth chart (second chart, lifecycle event, portent, remedy, or heliacal star rising)."
+      "reason": "Previously reviewed batch 036. Same locality and star-count prerequisites as the left hand."
     },
     {
       "rule_id": "UK-K2C2-21-R01",
@@ -1572,7 +998,7 @@
         "dasha.lord_is_functional_benefic"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+      "reason": "The rule lacks an explicit antecedent and the meaning of stable association needs verification."
     }
   ]
 }

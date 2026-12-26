@@ -1,0 +1,289 @@
+[
+  {
+    "rule_id": "UK-K1C1-10-FIX",
+    "anchor": "अर्के भाग्यगते",
+    "reading": "The fixed ascendant passage concerns the father’s location, with a Sun in 9 or 8 qualification.",
+    "decision": "BLOCKED",
+    "reason": "The stored result refers to birthplace. Resolve the referent and exception before using it.",
+    "batch": "031",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:10",
+    "missing_at_baseline": [
+      "MO.aspects_lagna",
+      "unresolved.prose_exception"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C1-11-INSIDE",
+    "anchor": "लग्नेन्दुन्तरगाः",
+    "reading": "Planets on the inner arc correspond to people inside the birth room.",
+    "decision": "IMPLEMENTED",
+    "reason": "Use the open zodiacal arc from ascendant to Moon for each other classical planet. Endpoints remain unknown.",
+    "batch": "032",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:11",
+    "missing_at_baseline": [
+      "planet.between_lagna_and_moon"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C1-11-OUTSIDE",
+    "anchor": "बाह्ये",
+    "reading": "The complementary planets indicate those outside.",
+    "decision": "IMPLEMENTED",
+    "reason": "Use the same directed arc and exclude boundary points.",
+    "batch": "032",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch01_birth_scan_verified.jsonl:11",
+    "missing_at_baseline": [
+      "planet.between_lagna_and_moon"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C4-06-BHAVANASHA",
+    "anchor": "सौम्यैरयुक्तेक्षितः",
+    "reading": "Adverse placement or combustion of the house lord is qualified by benefic protection.",
+    "decision": "IMPLEMENTED",
+    "reason": "Evaluate each lord separately using natal H8, debility, enemy sign, combustion and benefic conjunction or aspect.",
+    "batch": "032",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:6",
+    "missing_at_baseline": [
+      "bhava.lord_combust",
+      "bhava.lord_debilitated_or_enemy_sign",
+      "bhava.lord_has_benefic_conj_or_aspect",
+      "bhava.lord_in_H8"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C4-10-BHAVA-DESTRUCT",
+    "anchor": "नीचार्यंशगतः",
+    "reading": "Harm includes adverse divisional placement, affliction and lack of protection.",
+    "decision": "BLOCKED",
+    "reason": "Stored disjunction omits adverse navamsha and the cumulative versus alternative interpretation remains unclear.",
+    "batch": "032",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:10",
+    "missing_at_baseline": [
+      "bhava.lord_afflicted_by_malefics_or_enemies",
+      "bhava.lord_combust",
+      "bhava.lord_debilitated_or_enemy_sign",
+      "bhava.lord_defeated_in_war",
+      "bhava.lord_has_benefic_conj_or_aspect",
+      "bhava.lord_in_dusthana_or_sandhi"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C4-11-BHAVA-GROWTH",
+    "anchor": "मध्ये तत्पतिषूच्चगेषु",
+    "reading": "Placement and dignity plus support favor growth of that house.",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind one lord, test D1 or D9 dignity, adjacent strong benefics, exalted dispositor and benefic influence.",
+    "batch": "032",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:11",
+    "missing_at_baseline": [
+      "bhava.lord_dignity_exalt_own_friend_rashi_or_d9",
+      "bhava.lord_dispositor_exalted",
+      "bhava.lord_has_benefic_conj_or_aspect",
+      "bhava.lord_hemmed_by_strong_benefics",
+      "bhava.lord_house"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C4-12-BHAVA-HANI",
+    "anchor": "भावो भावपतिश्च कारकखग",
+    "reading": "The house, its lord and significator are considered together.",
+    "decision": "BLOCKED",
+    "reason": "Requires a defined house significator and aligned weakness measure. The tree omits the final divisional-lord clause.",
+    "batch": "032",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:12",
+    "missing_at_baseline": [
+      "bhava.malefics_in_9_4_8_5_12_from_them",
+      "bhava.triple_factor_hemmed_by_malefics",
+      "bhava.triple_factor_weak_without_benefic_aspect"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C4-13-DIGNITY-AUSP",
+    "anchor": "राश्यंशवर्गोत्तमे",
+    "reading": "Favorable sign dignity or repetition in navamsha supports the planet.",
+    "decision": "IMPLEMENTED",
+    "reason": "Evaluate seven classical planets separately with natural friendship, own sign, exaltation and D1/D9 repetition.",
+    "batch": "033",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:13",
+    "missing_at_baseline": [
+      "planet.in_own_exalt_friend_trikona",
+      "planet.vargottama_in_rashi_navamsha"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C4-14-DUSTHANA-MOD",
+    "anchor": "रिपुनीचमूढविजिता",
+    "reading": "Benefics in difficult houses and the condition of the respective lords modify results.",
+    "decision": "IMPLEMENTED",
+    "reason": "Bind each occupant to its own house lord. Leave the war branch unknown when other alternatives cannot decide.",
+    "batch": "033",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch04_yogas_scan_verified.jsonl:14",
+    "missing_at_baseline": [
+      "dusthana.lords_enemy_debilitated_combust_defeated",
+      "planet.dignity_exalt_own_friend",
+      "planet.has_benefic_aspect"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C6-15-MALEFIC-MARAKA-LORD",
+    "anchor": "तद्भावेश्वरयुक्तपापखचरो",
+    "reading": "A malefic must be associated with the respective house lord.",
+    "decision": "IMPLEMENTED",
+    "reason": "Evaluate distinct conjunctions with the second and seventh lords separately. Research only.",
+    "batch": "033",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:15",
+    "missing_at_baseline": [
+      "planet.conjoined_with_house_lord"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C3-04-MOKSHA",
+    "anchor": "पुण्यं रूपचतुष्टयं",
+    "reading": "The text considers a four-rupa balance using drekkana strength.",
+    "decision": "BLOCKED",
+    "reason": "Requires the preceding varga strength calculation and threshold interpretation.",
+    "batch": "034",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch03_longevity_scan_verified.jsonl:4",
+    "missing_at_baseline": [
+      "longevity.drekkana_punya_ge_4_rupas"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C6-25-ASSOC-NATURE",
+    "anchor": "तत्पापाधिकं",
+    "reading": "The period lord’s result varies with mixed and predominant associations.",
+    "decision": "BLOCKED",
+    "reason": "No approved predominance measure or justification for restricting the text to functional nature.",
+    "batch": "034",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:25",
+    "missing_at_baseline": [
+      "dasha.md_lord.has_planetary_association",
+      "dasha.md_lord.is_functional_malefic",
+      "dasha.md_lord.malefic_association_predominant"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C6-42-ANNUAL-LAGNA-DREKKANA",
+    "anchor": "द्रेक्काणत्रितये क्रमात्",
+    "reading": "The annual ascendant has three ordered decanates.",
+    "decision": "IMPLEMENTED",
+    "reason": "Calculate the ascendant at the annual ingress and divide degrees in sign into 10-degree intervals. The stored rule identifies the decanate only.",
+    "batch": "034",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch06_dashas_scan_verified.jsonl:42",
+    "missing_at_baseline": [
+      "annual_lagna.drekkana_index"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-08-TYAJYA",
+    "anchor": "त्याज्योत्पन्नघटी",
+    "reading": "Four excluded ghatis are distinguished for birth or first menstruation.",
+    "decision": "BLOCKED",
+    "reason": "Need event scope and the applicable Tyajya table before assigning a ghati.",
+    "batch": "034",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:8",
+    "missing_at_baseline": [
+      "event.in_tyajya_ghatis"
+    ]
+  },
+  {
+    "rule_id": "UK-K2C2-21-R01",
+    "anchor": "एवं मीनभुवः",
+    "reading": "The passage concludes the Pisces reading and discusses associated planets in their periods.",
+    "decision": "BLOCKED",
+    "reason": "The rule lacks an explicit antecedent and the meaning of stable association needs verification.",
+    "batch": "034",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k2_ch02_lagnas_scan_verified.jsonl:21",
+    "missing_at_baseline": [
+      "dasha.lord_has_stable_association",
+      "dasha.lord_is_functional_benefic"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-03-REMEDY",
+    "anchor": "षोडशाब्दं",
+    "reading": "The passage describes a ritual context for delayed first menstruation.",
+    "decision": "BLOCKED",
+    "reason": "Age alone cannot establish event history or performance of the rite.",
+    "batch": "035",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:3",
+    "missing_at_baseline": [
+      "remedy.delayed_menarche_age_16_plus",
+      "remedy.three_day_rite_performed"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-07-REMEDY",
+    "anchor": "जपहोम",
+    "reading": "The remedy passage follows an event in gandanta.",
+    "decision": "BLOCKED",
+    "reason": "Requires the event and separately documented rite.",
+    "batch": "035",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:7",
+    "missing_at_baseline": [
+      "menarche.in_gandanta",
+      "remedy.japa_homa_grahamakha_performed"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-07-RISK",
+    "anchor": "गण्डान्ते च रजस्वला",
+    "reading": "The passage addresses the specific event in gandanta.",
+    "decision": "BLOCKED",
+    "reason": "No event timestamp supplied. Do not substitute birth.",
+    "batch": "035",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:7",
+    "missing_at_baseline": [
+      "menarche.in_gandanta"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-08-LUNAR-ECL",
+    "anchor": "सूर्येन्दुग्रहणोद्भवो",
+    "reading": "The lunar eclipse clause asks whether birth coincided with an eclipse.",
+    "decision": "IMPLEMENTED",
+    "reason": "Exclude impossible opposition geometry at birth using distances and radii. Withhold near contacts pending visibility policy.",
+    "batch": "035",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:8",
+    "missing_at_baseline": [
+      "event.during_lunar_eclipse"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-08-SOLAR-ECL",
+    "anchor": "सूर्येन्दुग्रहणोद्भवो",
+    "reading": "The solar eclipse clause concerns birth during eclipse.",
+    "decision": "IMPLEMENTED",
+    "reason": "Exclude impossible conjunction geometry using the same conservative bounds. Near contacts require further evidence.",
+    "batch": "035",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:8",
+    "missing_at_baseline": [
+      "event.during_solar_eclipse"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-39-LEFT",
+    "anchor": "वामके",
+    "reading": "The left hand is the second alternative for entering a locality.",
+    "decision": "BLOCKED",
+    "reason": "Verse 38 requires the locality star and native star. The intended settlement and mapping are missing.",
+    "batch": "035",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:39",
+    "missing_at_baseline": [
+      "nara_chakra.body_part"
+    ]
+  },
+  {
+    "rule_id": "UK-K1C8-39-RIGHT",
+    "anchor": "करे स्याद्दक्षिणे",
+    "reading": "The right hand is the first alternative for entering a locality.",
+    "decision": "BLOCKED",
+    "reason": "Previously reviewed batch 036. Same locality and star-count prerequisites as the left hand.",
+    "batch": "036",
+    "verse_uid": "UTTARA_KALAMRITA:uttara_kalamrita_k1_ch08_muhurta_scan_verified.jsonl:39",
+    "missing_at_baseline": [
+      "nara_chakra.body_part"
+    ]
+  }
+]

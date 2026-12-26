@@ -328,7 +328,22 @@ def research_snapshot(
     facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
         int((t - maha.start) * 3 // maha.length)
     ]
-    result = evaluate_release_from_postgres(RELEASE, facts)
+    from parashar.decision_intelligence.v61_uk import research_contexts
+
+    facts["_v61_transits"] = current
+    facts["_v61_retro"] = {body: row.speed < 0 for body, row in ephem_rows.items()}
+    facts["_v61_strengths"] = rupas_map
+    facts["_v61_natal"] = lon
+    exclude = getattr(eph, "eclipse_exclusions", None)
+    if callable(exclude):
+        facts.update(exclude(float(julian_day_ut(k.birth_utc))))
+    ingress = pred.get("varshaphal_summary", {}).get("varsha_pravesh_utc")
+    if ingress:
+        annual_jd = float(julian_day_ut(datetime.fromisoformat(ingress)))
+        annual_lon = eph.ascendant(annual_jd, lat, lng, cfg)
+        if isfinite(annual_lon):
+            facts["_v61_annual_asc"] = annual_lon % 360
+    result = evaluate_release_from_postgres(RELEASE, facts, provider=research_contexts)
     result["legacy_research"] = evaluate_legacy(
         {
             "lagna": lagna,
