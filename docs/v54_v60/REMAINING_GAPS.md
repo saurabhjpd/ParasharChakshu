@@ -6,9 +6,9 @@ Overall status: **`PARTIALLY_COMPLETE`**.
 
 - **V53 baseline:** `792` UNKNOWN
 - **V60 independent review (`60c11df`):** `682` UNKNOWN (`−110` resolved)
-- **Current branch (`codex/v60-independent-review`):** **`483` UNKNOWN (`−309` resolved total, `39.0%` reduction vs V53, `0` new UNKNOWN, `0` INVALID)**
-  - Singapore: `792 → 551` (`−241` resolved)
-  - London: `795 → 552` (`−243` resolved)
+- **Current branch (`codex/v60-independent-review`):** **`416` UNKNOWN (`−376` resolved total, `47.5%` reduction vs V53, `0` new UNKNOWN, `0` INVALID)**
+  - Singapore: `792 → 499` (`−293` resolved)
+  - London: `795 → 500` (`−295` resolved)
 - **Honest breakdown of remaining `484` Ranchi UNKNOWN rules:**
   - `309` (`63.8%`): `LONG_TAIL_DERIVED_PREDICATE` (bespoke chapter-specific fact keys)
   - `67` (`13.8%`): `TRANSIT_OR_ASHTAKAVARGA_BINDING`

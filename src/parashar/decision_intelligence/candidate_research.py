@@ -206,11 +206,14 @@ def research_snapshot(
     from parashar.decision_intelligence.extended_research import add_transits, extend
     from parashar.decision_intelligence.v54_v58_providers import (
         enrich_dasha_timing_facts,
+        enrich_ph06_ph10_ukc3_ukc8_facts,
         enrich_ph07_ph13_facts,
         enrich_ph16_facts,
+        enrich_sc03_chain_facts,
         enrich_sc04_to_sc07_facts,
         enrich_sc08_and_house_lord_facts,
         enrich_sc09_sc10_sc12_ukc4_facts,
+        enrich_sc11_sc15_ph24_uk2_facts,
         enrich_v55_v58_facts,
         upagraha_slot_instants,
     )
@@ -291,6 +294,9 @@ def research_snapshot(
     enrich_sc08_and_house_lord_facts(facts, signs, lon)
     enrich_sc04_to_sc07_facts(facts, signs, lon, strong, md=md, ad=ad)
     enrich_sc09_sc10_sc12_ukc4_facts(facts, signs, lon, strong)
+    enrich_sc03_chain_facts(facts, signs, lon, strong)
+    enrich_sc11_sc15_ph24_uk2_facts(facts, signs, lon, pred.get("shadbala", {}))
+    enrich_ph06_ph10_ukc3_ukc8_facts(facts, signs, lon, strong)
     facts["dasha.sequence_number"] = k.dasha.maha.index(maha) + 1
     facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
         int((t - maha.start) * 3 // maha.length)
