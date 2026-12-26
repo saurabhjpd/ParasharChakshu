@@ -6,9 +6,15 @@ Overall status: **`PARTIALLY_COMPLETE`**.
 
 - **V53 baseline:** `792` UNKNOWN
 - **V60 independent review (`60c11df`):** `682` UNKNOWN (`−110` resolved)
-- **Current branch (`codex/v60-independent-review`):** **`181` UNKNOWN (`−611` resolved total, `77.1%` reduction vs V53, `0` new UNKNOWN, `0` INVALID)**
-  - Singapore: `792 → 278` (`−514` resolved)
-  - London: `795 → 275` (`−520` resolved)
+- **Current branch (`codex/v60-independent-review`):** **`175` UNKNOWN (`−617` resolved total, `77.9%` reduction vs V53, `0` new UNKNOWN, `0` INVALID)**
+  - Singapore: `792 → 273` (`−519` resolved)
+  - London: `795 → 270` (`−525` resolved)
+- **Every remaining rule (`175/175`) audited in `FINAL_UNRESOLVABLE_LEDGER.json` & `FINAL_UNRESOLVABLE_LEDGER.md`:**
+  - `88` `SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION`
+  - `60` `UNBOUND_GENERIC_TEMPLATE_RULE`
+  - `15` `EXTERNAL_NON_CHART_CONTEXT`
+  - `7` `CONCEPTION_CHART_NISHEKA_REQUIRED`
+  - `5` `SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION`
 - **Honest breakdown of remaining `484` Ranchi UNKNOWN rules:**
   - `309` (`63.8%`): `LONG_TAIL_DERIVED_PREDICATE` (bespoke chapter-specific fact keys)
   - `67` (`13.8%`): `TRANSIT_OR_ASHTAKAVARGA_BINDING`

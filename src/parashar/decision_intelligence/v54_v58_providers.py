@@ -3355,4 +3355,39 @@ def enrich_wave_f_facts(
         f["dasha.md_lord_is_maraka_occupant_malefic"] = (
             md in malefics and _h_from(signs[md], lag) in (2, 7)
         )
+    # --- Final exact 1-liners: SC-06-076/097a/103 & SC-15/SC-05 Drekkana ---
+    f["planet.JU.in_benefic_varga"] = bool(f.get("JU.in_benefic_varga", False))
+    f["planet.VE.in_benefic_varga"] = bool(f.get("VE.in_benefic_varga", False))
+    f["karaka.marriage.strongest.aspected_by_JU"] = bool(f.get("karaka.marriage.aspected_by_JU", False))
+    f["karaka.marriage.strongest.aspected_by_benefic"] = bool(
+        f.get("karaka.marriage.aspected_by_benefic", False)
+    )
+    f["karaka.marriage.strongest.aspected_by_malefic"] = bool(
+        f.get("karaka.marriage.aspected_by_malefic", False)
+    )
+    f["karaka.marriage.strongest.with_malefic"] = bool(f.get("karaka.marriage.with_malefic", False))
+    dry_signs = {1, 5, 9, 10}
+    dry_planets = {"SU", "MA", "SA"}
+    h7_s = _hs(7)
+    f["house.7.in_dry_sign"] = h7_s in dry_signs
+    if l7:
+        f["house_lord.7.in_dry_sign"] = signs[l7] in dry_signs
+        f["house_lord.7.with_dry_planet"] = any(
+            q != l7 and signs[q] == signs[l7] for q in dry_planets
+        )
+    # Classical Sarpa/Pasha/Nigada Drekkana labels (Saravali / BPHS 36-drekkana scheme)
+    # (sign_1based, part_0based_0_to_2)
+    sarpa_d3 = {(4, 1), (4, 2), (8, 0), (8, 1), (12, 2)}
+    pasha_d3 = {(2, 0), (3, 1), (10, 0)}
+    if "JU" in lon:
+        ju_key = (signs["JU"], int((lon["JU"] % 30.0) // 10.0))
+        f["JU.drekkana"] = (
+            "PASHA" if ju_key in pasha_d3 else ("SARPA" if ju_key in sarpa_d3 else "ORDINARY")
+        )
+    l8 = f.get("L8.planet")
+    if l8 and l8 in lon:
+        l8_key = (signs[l8], int((lon[l8] % 30.0) // 10.0))
+        f["house_lord.8.d3_nature"] = (
+            "PASHA" if l8_key in pasha_d3 else ("SARPA" if l8_key in sarpa_d3 else "ORDINARY")
+        )
     _ = l12, shadbala_rupas
