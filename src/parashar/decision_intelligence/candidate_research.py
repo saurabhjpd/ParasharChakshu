@@ -16,6 +16,7 @@ from parashar.contracts.ports import EphemerisConfig, EphemerisPort
 from parashar.knowledge.planetary_nature_v44 import natural_nature
 from parashar.knowledge.v45_chart_facts import (
     FULL_PLANET_NAME,
+    ResearchBatch,
     evaluate_release_from_postgres,
     extract_chart_facts,
 )
@@ -146,6 +147,8 @@ def research_snapshot(
     eph: EphemerisPort,
     cfg: EphemerisConfig,
     gender: str,
+    *,
+    batch: ResearchBatch | None = None,
 ) -> dict[str, Any]:
     instant = instant.astimezone(UTC)
     t = offset(instant, k.birth_utc)
@@ -343,7 +346,7 @@ def research_snapshot(
         annual_lon = eph.ascendant(annual_jd, lat, lng, cfg)
         if isfinite(annual_lon):
             facts["_v61_annual_asc"] = annual_lon % 360
-    result = evaluate_release_from_postgres(RELEASE, facts, provider=research_contexts)
+    result = evaluate_release_from_postgres(RELEASE, facts, provider=research_contexts, batch=batch)
     result["legacy_research"] = evaluate_legacy(
         {
             "lagna": lagna,
@@ -375,4 +378,7 @@ def research_snapshot(
             "full aspects=seven grahas",
         ],
     )
+    from parashar.decision_intelligence.v63_features import research_event_scores
+
+    result["event_scores_v63"] = research_event_scores(result)
     return result

@@ -15,7 +15,7 @@ RESEARCH ONLY — NEVER sets scoring_eligibility=TRUE or alters production score
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -477,12 +477,7 @@ def evaluate_targets(
     return (combine_any(applicable) if applicable else "NOT_APPLICABLE"), missing, trace
 
 
-def evaluate_release_from_postgres(
-    release_code: str, facts: dict[str, Any], *, provider: ContextProvider | None = None
-) -> dict[str, Any]:
-    """Return isolated research evidence only, never a production judgement."""
-    from collections import Counter
-
+def _release_rows(release_code: str) -> Sequence[Any]:
     from parashar.knowledge.pg_backend_bridge import get_engine
 
     with get_engine().connect() as conn:
@@ -505,6 +500,30 @@ def evaluate_release_from_postgres(
         ).all()
     if not rows or len(rows) != rows[0][7] or len({r[0] for r in rows}) != len(rows):
         raise ValueError("Missing, active or incomplete candidate release")
+    return rows
+
+
+class ResearchBatch:
+    """Hold a single database release in memory for one offline research job."""
+
+    def __init__(self, release_code: str):
+        self.release_code = release_code
+        self.rows = _release_rows(release_code)
+
+
+def evaluate_release_from_postgres(
+    release_code: str,
+    facts: dict[str, Any],
+    *,
+    provider: ContextProvider | None = None,
+    batch: ResearchBatch | None = None,
+) -> dict[str, Any]:
+    """Return isolated research evidence only, never a production judgement."""
+    from collections import Counter
+
+    if batch is not None and batch.release_code != release_code:
+        raise ValueError("Mismatched research release")
+    rows = batch.rows if batch is not None else _release_rows(release_code)
     matched = []
     counts: Counter[str] = Counter()
     missing_keys: Counter[str] = Counter()

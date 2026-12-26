@@ -1,0 +1,205 @@
+{
+  "population_accuracy": null,
+  "status": "EXPLORATORY_ONLY",
+  "windows": 2486,
+  "scores": 1536,
+  "ordinal_conflicts": 2,
+  "human_approved": 0,
+  "source_supported_pilot": {
+    "subjects": 11,
+    "windows": 22,
+    "models": {
+      "json": {
+        "tp": 5,
+        "tn": 5,
+        "fp": 6,
+        "fn": 6,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "postgres": {
+        "tp": 5,
+        "tn": 5,
+        "fp": 6,
+        "fn": 6,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "v61": {
+        "tp": 9,
+        "tn": 1,
+        "fp": 10,
+        "fn": 2,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "both": {
+        "tp": 4,
+        "tn": 5,
+        "fp": 6,
+        "fn": 7,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.4090909090909091
+      }
+    }
+  },
+  "within_time_tolerance": {
+    "subjects": 8,
+    "windows": 16,
+    "models": {
+      "json": {
+        "tp": 5,
+        "tn": 3,
+        "fp": 5,
+        "fn": 3,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.5
+      },
+      "postgres": {
+        "tp": 5,
+        "tn": 3,
+        "fp": 5,
+        "fn": 3,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.5
+      },
+      "v61": {
+        "tp": 7,
+        "tn": 1,
+        "fp": 7,
+        "fn": 1,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.5
+      },
+      "both": {
+        "tp": 4,
+        "tn": 3,
+        "fp": 5,
+        "fn": 4,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.4375
+      }
+    }
+  },
+  "paired_models": {
+    "FIRST_MARRIAGE": {
+      "status": "EXPLORATORY_ONLY",
+      "accuracy": null,
+      "pairs": 11,
+      "groups": 11,
+      "comparison_year_earlier": 11,
+      "one_sided_time_design": true,
+      "folds": 5,
+      "feature_count": 6,
+      "models": {
+        "raw_age": {
+          "higher": 11,
+          "ties": 0,
+          "lower": 0,
+          "paired_concordance": 1.0,
+          "group_bootstrap_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "json": {
+          "higher": 4,
+          "ties": 0,
+          "lower": 7,
+          "paired_concordance": 0.36363636363636365,
+          "group_bootstrap_95": [
+            0.09090909090909091,
+            0.6363636363636364
+          ]
+        },
+        "postgres": {
+          "higher": 4,
+          "ties": 0,
+          "lower": 7,
+          "paired_concordance": 0.36363636363636365,
+          "group_bootstrap_95": [
+            0.09090909090909091,
+            0.6363636363636364
+          ]
+        },
+        "v61_only": {
+          "higher": 1,
+          "ties": 3,
+          "lower": 7,
+          "paired_concordance": 0.22727272727272727,
+          "group_bootstrap_95": [
+            0.045454545454545456,
+            0.45454545454545453
+          ]
+        },
+        "postgres_v61": {
+          "higher": 4,
+          "ties": 0,
+          "lower": 7,
+          "paired_concordance": 0.36363636363636365,
+          "group_bootstrap_95": [
+            0.09090909090909091,
+            0.6363636363636364
+          ]
+        },
+        "age_only": {
+          "higher": 11,
+          "ties": 0,
+          "lower": 0,
+          "paired_concordance": 1.0,
+          "group_bootstrap_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "age_postgres": {
+          "higher": 8,
+          "ties": 0,
+          "lower": 3,
+          "paired_concordance": 0.7272727272727273,
+          "group_bootstrap_95": [
+            0.45454545454545453,
+            1.0
+          ]
+        },
+        "age_postgres_v61": {
+          "higher": 5,
+          "ties": 0,
+          "lower": 6,
+          "paired_concordance": 0.45454545454545453,
+          "group_bootstrap_95": [
+            0.18181818181818182,
+            0.7272727272727273
+          ]
+        }
+      }
+    }
+  },
+  "reference_year_contrasts": {
+    "FIRST_MARRIAGE": {
+      "pairs": 272,
+      "higher": 87,
+      "lower": 88,
+      "tied": 97,
+      "abstained": 0,
+      "paired_concordance": 0.49816176470588236
+    },
+    "FIRST_LIVE_CHILD": {
+      "pairs": 496,
+      "higher": 166,
+      "lower": 170,
+      "tied": 160,
+      "abstained": 0,
+      "paired_concordance": 0.4959677419354839
+    }
+  },
+  "public_office": "UNSUPPORTED"
+}
