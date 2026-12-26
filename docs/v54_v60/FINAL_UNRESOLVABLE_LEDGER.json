@@ -1,13 +1,13 @@
 {
-  "total_remaining_unknown": 175,
+  "total_remaining_unknown": 176,
   "v53_unknown_baseline": 792,
-  "resolved_count": 617,
-  "reduction_pct": 77.9,
+  "resolved_count": 616,
+  "reduction_pct": 77.8,
   "category_counts": {
+    "UNBOUND_GENERIC_TEMPLATE_RULE": 61,
     "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION": 88,
-    "UNBOUND_GENERIC_TEMPLATE_RULE": 60,
-    "EXTERNAL_NON_CHART_CONTEXT": 15,
     "CONCEPTION_CHART_NISHEKA_REQUIRED": 7,
+    "EXTERNAL_NON_CHART_CONTEXT": 15,
     "SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION": 5
   },
   "rules": [
@@ -413,6 +413,15 @@
       "reason": "Generic rule schema without a bound target house, planet, or varga; requires per-entity evaluator loop or explicit rule binding."
     },
     {
+      "category": "UNBOUND_GENERIC_TEMPLATE_RULE",
+      "reason": "Requires a reference house.",
+      "rule_id": "PH-17-01-R01",
+      "missing_keys": [
+        "bhava.12th_lord_navamsha",
+        "bhava.8th_lord_navamsha"
+      ]
+    },
+    {
       "rule_id": "PH-17-04-R01",
       "missing_keys": [
         "transit.in_dvadashamsha_of",
@@ -450,6 +459,14 @@
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
       "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
+    },
+    {
+      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
+      "reason": "No agreed weakness metric for all longevity lords.",
+      "rule_id": "PH-17-17-R01",
+      "missing_keys": [
+        "natal.weakest_navamsha_of_longevity_lords"
+      ]
     },
     {
       "rule_id": "PH-17-20-R01",
@@ -727,14 +744,6 @@
       "rule_id": "PH-25-17-R01",
       "missing_keys": [
         "upagraha.mandi.in_tyajya_kala"
-      ],
-      "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
-      "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."
-    },
-    {
-      "rule_id": "PH-25-18-R01",
-      "missing_keys": [
-        "upagraha.yamakantaka.active_association"
       ],
       "category": "SPECIALIZED_FORMULA_OR_CONTESTED_CONVENTION",
       "reason": "Requires specialized classical calculation/convention (e.g., Shodhya Pinda age-mod27/12, Rahu/Ketu aspect convention, Tyajya ghati, Sarvatobhadra/Saptashalaka vedha, or Ashtakavarga bindu exclusions)."

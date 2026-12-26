@@ -1,6 +1,7 @@
 """Opt-in candidate diagnostics. This module never writes production evidence or scores."""
 
 from datetime import UTC, datetime
+from math import isfinite
 from typing import Any
 
 from parashar.astrocore.annual_timing import offset
@@ -174,11 +175,16 @@ def research_snapshot(
     )
     if gender in ("M", "F"):
         facts["native.gender"] = "MALE" if gender == "M" else "FEMALE"
-    strong = {
-        p: float(v["rupas"]) >= REQUIRED_SHADBALA_RUPAS[p]
+    rupas_map = {
+        p: float(v["rupas"])
         for p, v in pred.get("shadbala", {}).items()
-        if p in REQUIRED_SHADBALA_RUPAS and v.get("rupas") is not None
+        if p in REQUIRED_SHADBALA_RUPAS
+        and isinstance(v, dict)
+        and isinstance(v.get("rupas"), (float, int))
+        and not isinstance(v["rupas"], bool)
+        and isfinite(v["rupas"])
     }
+    strong = {p: score >= REQUIRED_SHADBALA_RUPAS[p] for p, score in rupas_map.items()}
     add_relations(facts, signs, strong)
     annual = pred.get("varshaphal_summary", {}).get("active_mudda_lord")
     if annual:
@@ -252,7 +258,7 @@ def research_snapshot(
                 md, current[md], current["SU"], md_retro
             )
     if md in REQUIRED_SHADBALA_RUPAS:
-        md_rupas = pred.get("shadbala", {}).get(md, {}).get("rupas")
+        md_rupas = rupas_map.get(md)
         if md_rupas is not None:
             ratio = float(md_rupas) / REQUIRED_SHADBALA_RUPAS[md]
             facts["dasha.md_lord.shadbala_tier"] = (
@@ -283,6 +289,10 @@ def research_snapshot(
         facts[f"upagraha.{up_name}.longitude"] = up_asc
         facts[f"upagraha.{up_name}.sign"] = up_sign
         facts[f"upagraha.{up_name}.house_from_lagna"] = whole_sign_house(up_sign, lagna)
+    for suffix in ("sign", "longitude", "house_from_lagna"):
+        key = "upagraha.yamaghantaka." + suffix
+        if key in facts:
+            facts["upagraha.yamakantaka." + suffix] = facts[key]
     mandi_sign = facts.get("upagraha.mandi.sign")
     if mandi_sign is not None:
         m_disp = SIGN_LORDS[int(mandi_sign)]
@@ -291,11 +301,6 @@ def research_snapshot(
         if m_disp in strong:
             facts["upagraha.mandi.dispositor_is_strong"] = strong[m_disp]
     enrich_dasha_timing_facts(facts, signs, current, md=md, ad=ad)
-    rupas_map = {
-        p: float(v["rupas"])
-        for p, v in pred.get("shadbala", {}).items()
-        if p in REQUIRED_SHADBALA_RUPAS and v.get("rupas") is not None
-    }
     enrich_ph16_facts(facts, signs, lon, strong, rupas_map)
     enrich_ph07_ph13_facts(facts, signs, lon, strong, rupas_map)
     enrich_sc08_and_house_lord_facts(facts, signs, lon)
@@ -334,7 +339,7 @@ def research_snapshot(
                     "sign": signs[p],
                     "d9_sign": facts[p + ".d9_sign"],
                     "lordships": [i for i in range(1, 13) if facts[f"L{i}.planet"] == p],
-                    "shadbala_rupas": pred.get("shadbala", {}).get(p, {}).get("rupas"),
+                    "shadbala_rupas": rupas_map.get(p),
                     "required_shadbala_rupas": REQUIRED_SHADBALA_RUPAS.get(p),
                 }
                 for p in signs

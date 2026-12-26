@@ -13,12 +13,15 @@ Never fabricates missing inputs; returns None/omits facts when prerequisites are
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import datetime
+from math import isfinite
 from typing import Any
 
 from parashar.astrocore.evidence import parashari_aspect_strength
 from parashar.astrocore.strength import REQUIRED_SHADBALA_RUPAS
 from parashar.astrocore.vargas import varga_sign
+from parashar.contracts.zodiac import DASHA_ORDER
 from parashar.knowledge.planetary_nature_v44 import SIGN_LORDS
 from parashar.knowledge.v45_chart_facts import (
     EXALT_SIGNS,
@@ -139,6 +142,32 @@ _DEBIL_SIGN: dict[str, int] = {
     "RA": 8,
     "KE": 2,
 }
+
+
+def unique_strongest(candidates: Iterable[str], values: dict[str,float]) -> str|None:
+    """A winner requires every candidate's measurement and a strict maximum."""
+    ids=set(candidates)
+    if not ids or not ids <= values.keys() or any(
+        not isinstance(values[p], (int,float)) or isinstance(values[p],bool) or not isfinite(values[p]) for p in ids
+    ):
+        return None
+    peak=max(values[p] for p in ids)
+    winners=[p for p in ids if values[p]==peak]
+    return winners[0] if len(winners)==1 else None
+
+
+def _any_strength(candidates:Iterable[str|None],strong:dict[str,bool],want:bool=True)->bool|None:
+    candidates=list(candidates)
+    ids={p for p in candidates if p is not None}
+    if any(strong.get(p) is want for p in ids):
+        return True
+    return False if None not in candidates and all(strong.get(p) is not None for p in ids) else None
+
+
+def _record_targets(ctx:dict[str,Any],targets:list[tuple[int,str]],*keys:str)->None:
+    """Keep evaluated labels separate from the subset that actually hit."""
+    for key in keys:
+        ctx.setdefault("_target_coverage",{})["transit."+key]=[label for _,label in targets]
 
 
 def is_d60_krura(longitude: float) -> bool:
@@ -695,9 +724,7 @@ def enrich_ph16_facts(
 
     if l1:
         f["lagna_lord.well_placed"] = _well_placed(l1)
-        f["lagna_lord.conjunct_strong_planet"] = any(
-            q != l1 and signs[q] == signs[l1] and strong.get(q) is True for q in classical
-        )
+        f["lagna_lord.conjunct_strong_planet"] = _any_strength((q for q in classical if q != l1 and signs[q] == signs[l1]),strong)
         if l1 in strong:
             f["lagna_lord.strong"] = strong[l1]
     if l2:
@@ -1167,9 +1194,7 @@ def enrich_sc04_to_sc07_facts(
                 f[f"planet.{p}.in_gopuramsha"] = bool(f[f"{p}.in_gopuramsa"])
             if f.get(f"{p}.in_paravatamsa") is not None:
                 f[f"{p}.in_paravatamsha"] = bool(f[f"{p}.in_paravatamsa"])
-        f[f"{p}.conjunct_strong_malefic"] = any(
-            q != p and signs[q] == signs[p] and strong.get(q) is True for q in malefics
-        )
+        f[f"{p}.conjunct_strong_malefic"] = _any_strength((q for q in malefics if q != p and signs[q] == signs[p]),strong)
         d9_l = SIGN_LORDS[f[f"{p}.d9_sign"]]
         f[f"{p}.in_benefic_navamsha"] = d9_l in benefics
         f[f"{p}.in_benefic_varga"] = d9_l in benefics
@@ -1285,9 +1310,7 @@ def enrich_sc04_to_sc07_facts(
             signs[p] == hs and f.get(f"{p}.dignity") in ("EXALTED", "DEEP_EXALTED")
             for p in classical
         )
-        f[f"house_{h}.has_strong_malefic"] = any(
-            signs[p] == hs and strong.get(p) is True for p in malefics
-        )
+        f[f"house_{h}.has_strong_malefic"] = _any_strength((p for p in malefics if signs[p] == hs),strong)
         f[f"house.{h}.has_JU"] = signs["JU"] == hs
         f[f"house.{h}.papakartari"] = _hemmed_by(hs, malefics)
         f[f"house.{h}.in_papa_kartari"] = _hemmed_by(hs, malefics)
@@ -1481,9 +1504,7 @@ def enrich_sc09_sc10_sc12_ukc4_facts(
     f["chart.all_planets_in_houses_1_to_6"] = all(signs[p] in h1_6_s for p in classical)
     f["chart.all_planets_in_houses_7_to_12"] = all(signs[p] in h7_12_s for p in classical)
     f["chart.malefics_in_7_to_12"] = all(signs[p] in h7_12_s for p in malefics)
-    f["chart.strong_benefics_in_1_to_6"] = any(
-        signs[p] in h1_6_s and strong.get(p) is True for p in benefics
-    )
+    f["chart.strong_benefics_in_1_to_6"] = _any_strength((p for p in benefics if signs[p] in h1_6_s),strong)
     f["chart.benefics_in_kendra"] = any(signs[p] in kendra_s for p in benefics)
     f["chart.count_in_1_4_5_7_8_9_10_11"] = sum(
         1 for p in classical if _h_from(signs[p], lag) in (1, 4, 5, 7, 8, 9, 10, 11)
@@ -1870,18 +1891,10 @@ def enrich_ph06_ph10_ukc3_ukc8_facts(
     kt_s = {_hs(h) for h in (1, 4, 5, 7, 9, 10)}
     dust_lords = {f.get(f"L{h}.planet") for h in (6, 8, 12)}
     kt_lords = {f.get(f"L{h}.planet") for h in (1, 4, 5, 7, 9, 10)}
-    f["yoga.dusthana_lords_strong_in_kendra_trikona"] = any(
-        p is not None and strong.get(p) is True and signs[p] in kt_s for p in dust_lords
-    )
-    f["yoga.kendra_trikona_lords_weak_in_dusthana"] = any(
-        p is not None and strong.get(p) is False and signs[p] in dust_s for p in kt_lords
-    )
-    f["yoga.dusthana_lords_weak_in_dusthana"] = any(
-        p is not None and strong.get(p) is False and signs[p] in dust_s for p in dust_lords
-    )
-    f["yoga.kendra_trikona_lords_strong_in_kendra_trikona"] = any(
-        p is not None and strong.get(p) is True and signs[p] in kt_s for p in kt_lords
-    )
+    f["yoga.dusthana_lords_strong_in_kendra_trikona"] = _any_strength((p for p in dust_lords if p is None or signs[p] in kt_s), strong,True)
+    f["yoga.kendra_trikona_lords_weak_in_dusthana"] = _any_strength((p for p in kt_lords if p is None or signs[p] in dust_s), strong,False)
+    f["yoga.dusthana_lords_weak_in_dusthana"] = _any_strength((p for p in dust_lords if p is None or signs[p] in dust_s), strong,False)
+    f["yoga.kendra_trikona_lords_strong_in_kendra_trikona"] = _any_strength((p for p in kt_lords if p is None or signs[p] in kt_s), strong,True)
 
     l1, l2, l7, l8, l12 = (f.get(f"L{h}.planet") for h in (1, 2, 7, 8, 12))
     if l1:
@@ -2057,10 +2070,11 @@ def enrich_wave_a_sc_facts(
         )
         if gulika_sign is not None:
             f["house_lord.8.d3_lord.conjoined_with_gulika"] = signs[h8_d3_l] == int(gulika_sign)
-    f["benefics.all_weak_or_afflicted"] = all(
-        (strong.get(p) is False) or any(q != p and signs[q] == signs[p] for q in malefics)
-        for p in ("JU", "VE", "ME")
-    )
+    if {"JU","VE","ME"}<=strong.keys():
+        f["benefics.all_weak_or_afflicted"] = all(
+            (strong.get(p) is False) or any(q != p and signs[q] == signs[p] for q in malefics)
+            for p in ("JU", "VE", "ME")
+        )
     f["SA.is_afflicted"] = any(
         q != "SA" and (signs[q] == signs["SA"] or _asp(q, signs["SA"])) for q in malefics
     )
@@ -2346,18 +2360,20 @@ def enrich_wave_b_ph_facts(
     if gulika_sign is not None:
         f["gulika.house_from_lagna"] = _h_from(int(gulika_sign), lag)
     upachaya_s = {_hs(h) for h in (3, 6, 10, 11)}
-    f["sun_and_venus.strong_own_sign_navamsha_upachaya"] = all(
-        strong.get(p) is True
-        and signs[p] in upachaya_s
-        and (signs[p] in OWN_SIGNS[p] or f[f"{p}.d9_sign"] in OWN_SIGNS[p])
-        for p in ("SU", "VE")
-    )
-    f["mars_and_moon.strong_own_sign_navamsha_upachaya"] = all(
-        strong.get(p) is True
-        and signs[p] in upachaya_s
-        and (signs[p] in OWN_SIGNS[p] or f[f"{p}.d9_sign"] in OWN_SIGNS[p])
-        for p in ("MA", "MO")
-    )
+    if {"SU","VE"}<=strong.keys():
+        f["sun_and_venus.strong_own_sign_navamsha_upachaya"] = all(
+            strong.get(p) is True
+            and signs[p] in upachaya_s
+            and (signs[p] in OWN_SIGNS[p] or f[f"{p}.d9_sign"] in OWN_SIGNS[p])
+            for p in ("SU", "VE")
+        )
+    if {"MA","MO"}<=strong.keys():
+        f["mars_and_moon.strong_own_sign_navamsha_upachaya"] = all(
+            strong.get(p) is True
+            and signs[p] in upachaya_s
+            and (signs[p] in OWN_SIGNS[p] or f[f"{p}.d9_sign"] in OWN_SIGNS[p])
+            for p in ("MA", "MO")
+        )
 
     # --- PH-14 ---
     h8_s = _hs(8)
@@ -2444,11 +2460,12 @@ def enrich_wave_b_ph_facts(
             if signs[l10] in kt_s
             else 0
         )
-    f["yoga.pravrajya.strong_planets_in_auspicious_houses"] = sum(
-        1
-        for p in classical
-        if strong.get(p) is True and _h_from(signs[p], lag) in (1, 4, 5, 7, 9, 10)
-    )
+    if classical<=strong.keys():
+        f["yoga.pravrajya.strong_planets_in_auspicious_houses"] = sum(
+            1
+            for p in classical
+            if strong.get(p) is True and _h_from(signs[p], lag) in (1, 4, 5, 7, 9, 10)
+        )
     _ = kt_lords
 
 
@@ -2669,8 +2686,8 @@ def enrich_wave_c_facts(
         f["lagna.malefic_drekkana"] = SIGN_LORDS[varga_sign(float(f["lagna.longitude"]), 3)] in malefics
 
     # --- Career 10th-lord Navamsha anchor (EXPLICIT Shadbala convention: max rupas among L1, MO, SU) ---
-    if l1 and all(p in shadbala_rupas for p in (l1, "MO", "SU")):
-        anchor_code = max((l1, "MO", "SU"), key=lambda p: shadbala_rupas[p])
+    anchor_code=unique_strongest((l1,"MO","SU"),shadbala_rupas) if l1 else None
+    if anchor_code:
         anchor_sign = lag if anchor_code == l1 else signs[anchor_code]
         tenth_from_anchor = (anchor_sign + 8) % 12 + 1
         tenth_lord = SIGN_LORDS[tenth_from_anchor]
@@ -2697,9 +2714,9 @@ def enrich_wave_c_facts(
             for ts, label in sa_targets
             if sa_tr_s == ts or sa_tr_d9 == ts or _is_trine(sa_tr_s, ts)
         ]
-        if matched_sa:
-            ctx = f["transit.contexts"]["SATURN"]
-            ctx["transit.navamsha_or_trine_of"] = matched_sa
+        ctx = f["transit.contexts"]["SATURN"]
+        _record_targets(ctx,sa_targets,"navamsha_or_trine_of")
+        ctx["transit.navamsha_or_trine_of"] = matched_sa
     if l8 and "JU" in current:
         ju_tr_s = int(current["JU"] // 30.0) + 1
         ju_tr_d9 = varga_sign(current["JU"], 9)
@@ -2715,9 +2732,9 @@ def enrich_wave_c_facts(
             for ts, label in ju_targets
             if ju_tr_s == ts or ju_tr_d9 == ts or _is_trine(ju_tr_s, ts)
         ]
-        if matched_ju:
-            ctx = f["transit.contexts"]["JUPITER"]
-            ctx["transit.sign_navamsha_or_trine_of"] = matched_ju
+        ctx = f["transit.contexts"]["JUPITER"]
+        _record_targets(ctx,ju_targets,"sign_navamsha_or_trine_of")
+        ctx["transit.sign_navamsha_or_trine_of"] = matched_ju
     if l8:
         f["natal.8th_lord_house"] = f.get(f"{l8}.house")
     if "lagna.longitude" in f and "MO" in current and "SU" in current:
@@ -2787,8 +2804,8 @@ def enrich_wave_d_facts(
     mo_s = signs["MO"]
 
     # --- Atmakaraka (7-karaka classical scheme: highest deg in sign among SU..SA) ---
-    if classical <= lon.keys():
-        ak = max(classical, key=lambda p: lon[p] % 30.0)
+    ak=unique_strongest(classical,{p:v%30.0 for p,v in lon.items()})
+    if ak:
         ak_s = signs[ak]
         ak_h2 = (ak_s % 12) + 1
         ak_h3 = ((ak_s + 1) % 12) + 1
@@ -2809,8 +2826,8 @@ def enrich_wave_d_facts(
         f["upapada_darapada.benefic_predominates"] = ben_cnt > mal_cnt
 
     # --- Career Shadbala anchor extra facts ---
-    if l1 and all(p in shadbala_rupas for p in (l1, "MO", "SU")):
-        anchor_code = max((l1, "MO", "SU"), key=lambda p: shadbala_rupas[p])
+    anchor_code=unique_strongest((l1,"MO","SU"),shadbala_rupas) if l1 else None
+    if anchor_code:
         f["career.strongest_reference_point"] = (
             "LAGNA" if anchor_code == l1 else FULL_PLANET_NAME[anchor_code]
         )
@@ -2821,8 +2838,9 @@ def enrich_wave_d_facts(
             f["tenth_lord_navamsha_dispositor.strong"] = strong[tenth_d9_lord]
 
     # --- Dominant planet by Shadbala rupas ---
-    if shadbala_rupas:
-        f["dominant_planet.code"] = max(shadbala_rupas, key=lambda p: shadbala_rupas[p])
+    dominant=unique_strongest(classical,shadbala_rupas)
+    if dominant:
+        f["dominant_planet.code"] = dominant
         f["chart.strongest_planet.present"] = True
 
     # --- Digbala counts ---
@@ -2843,7 +2861,7 @@ def enrich_wave_d_facts(
         )
         if l1:
             lag_d9_l = SIGN_LORDS[varga_sign(lag_lon, 9)]
-            if l1 in shadbala_rupas and lag_d9_l in shadbala_rupas:
+            if l1!=lag_d9_l and unique_strongest((l1,lag_d9_l),shadbala_rupas):
                 s_name = [
                     "ARIES",
                     "TAURUS",
@@ -2859,7 +2877,7 @@ def enrich_wave_d_facts(
                     "PISCES",
                 ]
                 stronger_s = (
-                    lag if shadbala_rupas[l1] >= shadbala_rupas[lag_d9_l] else varga_sign(lag_lon, 9)
+                    lag if shadbala_rupas[l1] > shadbala_rupas[lag_d9_l] else varga_sign(lag_lon, 9)
                 )
                 f["lagna_stronger.sign"] = s_name[stronger_s - 1]
     if "MO" in lon:
@@ -2948,15 +2966,16 @@ def enrich_wave_d_facts(
         for m in ("SA", "MA")
         for t in (h3_s, signs["ME"], signs["JU"])
     )
-    f["disease_indicators.converging_count"] = sum(
-        [
-            any(signs[q] == lag for q in malefics),
-            any(signs[q] == _hs(6) for q in malefics),
-            any(signs[q] == _hs(8) for q in malefics),
-            bool(l1 and strong.get(l1) is False),
-            bool(l8 and strong.get(l8) is False),
-        ]
-    )
+    if l1 in strong and l8 in strong:
+        f["disease_indicators.converging_count"] = sum(
+            [
+                any(signs[q] == lag for q in malefics),
+                any(signs[q] == _hs(6) for q in malefics),
+                any(signs[q] == _hs(8) for q in malefics),
+                bool(l1 and strong.get(l1) is False),
+                bool(l8 and strong.get(l8) is False),
+            ]
+        )
     if l12 and l5 and l9:
         f["twelfth_or_fifth_or_ninth_lord.dignity"] = f.get(f"{l9}.dignity")
     if "VE" in current:
@@ -2980,7 +2999,7 @@ def enrich_wave_e_facts(
     if not FULL_PLANET_NAME.keys() <= signs.keys():
         return
     lag = int(f["lagna.sign"])
-    lag_lon = float(f.get("lagna.longitude", (lag - 1) * 30.0))
+    lag_lon = f.get("lagna.longitude")
     classical = set(REQUIRED_SHADBALA_RUPAS)
     benefics = {
         p
@@ -3029,7 +3048,7 @@ def enrich_wave_e_facts(
 
     l1, l5, l6, l8, l9, l12 = (f.get(f"L{h}.planet") for h in (1, 5, 6, 8, 9, 12))
     khara = f.get("chart.khara_drekkana_lord")
-    d3_l = SIGN_LORDS[varga_sign(lag_lon, 3)]
+    d3_l = SIGN_LORDS[varga_sign(lag_lon, 3)] if lag_lon is not None else None
 
     # --- PH-17 exact mod-360° Sphuta & transit-to-natal facts ---
     ju_tr = current.get("JU")
@@ -3053,13 +3072,20 @@ def enrich_wave_e_facts(
             ju_targets.append((int(((lon["JU"] + lon["RA"]) % 360.0) // 30.0) + 1, "sphuta.jupiter_plus_rahu"))
         if l8:
             ju_targets.append((signs[l8], "natal.8th_lord"))
-        ju_targets.append((signs[d3_l], "natal.rising_drekkana_lord"))
+        if d3_l:
+            ju_targets.append((signs[d3_l], "natal.rising_drekkana_lord"))
         if khara:
             ju_targets.append((signs[khara], "natal.22nd_drekkana_lord"))
-        if "SU" in lon and mandi_lon is not None:
+        if yama_lon is not None and "MO" in lon:
+            # PH 17.8: fifth star counting the natal Moon's star as one.
+            pratyari=DASHA_ORDER[(int(lon["MO"]*27/360)+4)%9]
+            if pratyari in lon:
+                ju_targets.append((int(((lon[pratyari]-yama_lon)%360)//30)+1,"sphuta.pratyari_lord_minus_yamakantaka"))
+        if lag_lon is not None and "SU" in lon and mandi_lon is not None:
             disp_lsm = SIGN_LORDS[int(((lag_lon + lon["SU"] + mandi_lon) % 360.0) // 30.0) + 1]
             ju_targets.append((signs[disp_lsm], "sphuta.dispositor_of_lagna_sun_mandi"))
         ju_ctx = f["transit.contexts"]["JUPITER"]
+        _record_targets(ju_ctx,ju_targets,"sign_navamsha_or_trine_of","sign_or_trine_of","in_sign_or_navamsha_of")
         if ju_targets:
             ju_ctx["transit.sign_navamsha_or_trine_of"] = [
                 lbl for ts, lbl in ju_targets if _hit_sign_d9_trine(ju_tr, ts)
@@ -3089,10 +3115,11 @@ def enrich_wave_e_facts(
             sa_targets.append((int(gulika_s), "natal.gulika_sign"))
         if mandi_s is not None:
             sa_targets.append((int(mandi_s), "natal.mandi"))
-        if mandi_lon is not None and l8 and l8 in lon:
+        if lag_lon is not None and mandi_lon is not None and l8 and l8 in lon:
             m_plus = (mandi_lon + ((lon[l8] - lag_lon) % 360.0)) % 360.0
             sa_targets.append((int(m_plus // 30.0) + 1, "derived.mandi_plus_distance_from_8th_lord"))
         sa_ctx = f["transit.contexts"]["SATURN"]
+        _record_targets(sa_ctx,sa_targets,"sign_navamsha_or_trine_of","sign_or_trine_of","in_sign_or_navamsha_of","in_sign_of","trine_of")
         if sa_targets:
             sa_ctx["transit.sign_navamsha_or_trine_of"] = [
                 lbl for ts, lbl in sa_targets if _hit_sign_d9_trine(sa_tr, ts)
@@ -3109,8 +3136,9 @@ def enrich_wave_e_facts(
             ]
         # Only emit transit.in_drekkana_of when all 5 Dhuma-group aprakasha longitudes are computed
         aprakasha = f.get("_aprakasha_longitudes")
-        if isinstance(aprakasha, dict) and len(aprakasha) >= 5:
-            dhuma_sum = sum(float(v) for v in aprakasha.values()) % 360.0
+        names=("dhuma","vyatipata","parivesha","indrachapa","upaketu")
+        if isinstance(aprakasha,dict) and all(aprakasha.get(n) is not None for n in names):
+            dhuma_sum=sum(float(aprakasha[n]) for n in names)%360.0
             dhuma_d3_sign = varga_sign(dhuma_sum, 3)
             sa_ctx["transit.in_drekkana_of"] = (
                 "sphuta.dhuma_five_upagraha_sum"
@@ -3121,6 +3149,7 @@ def enrich_wave_e_facts(
         mo_tr_s = int(mo_tr // 30.0) + 1
         mo_khara = SIGN_LORDS[varga_sign((lon["MO"] + 210.0) % 360.0, 3)]
         mo_ctx = f["transit.contexts"]["MOON"]
+        _record_targets(mo_ctx,[(signs[mo_khara],"natal.khara_drekkana_lord_from_moon")],"sign_or_trine_of")
         mo_ctx["transit.sign_or_trine_of"] = (
             "natal.khara_drekkana_lord_from_moon"
             if _hit_sign_or_trine(mo_tr_s, signs[mo_khara])
@@ -3131,7 +3160,7 @@ def enrich_wave_e_facts(
         f["transit.contexts"]["SUN"]["transit.house_from_natal_venus"] = _h_from(
             int(su_tr // 30.0) + 1, signs["VE"]
         )
-    if all(x is not None for x in (sa_tr, ju_tr, su_tr, mo_tr)) and l8:
+    if all(x is not None for x in (sa_tr, ju_tr, su_tr, mo_tr, mandi_s, khara, l6, l8, l12)):
         dust_s = {signs[p] for p in (l6, l8, l12) if p}
         if khara:
             dust_s.add(signs[khara])
@@ -3147,18 +3176,14 @@ def enrich_wave_e_facts(
 
     # --- PH-14 exact disease & H8 dominance ---
     h6_s, h7_s, h8_s = _hs(6), _hs(7), _hs(8)
-    h8_occ = [p for p in classical if signs[p] == h8_s and p in shadbala_rupas]
-    if h8_occ:
-        dom8 = max(h8_occ, key=lambda p: shadbala_rupas[p])
-        f["house_8.dominant_planet"] = FULL_PLANET_NAME[dom8]
-    elif l8:
-        f["house_8.dominant_planet"] = FULL_PLANET_NAME[l8]
+    h8_occ = [p for p in classical if signs[p] == h8_s]
+    dom8=unique_strongest(h8_occ,shadbala_rupas) if h8_occ else l8
+    if dom8:
+        f["house_8.dominant_planet"]=FULL_PLANET_NAME[dom8]
     dis_candidates = [p for p in classical if p in (l6, l8) or signs[p] in (h6_s, h8_s)]
-    if dis_candidates:
-        dp = max(dis_candidates, key=lambda p: shadbala_rupas.get(p, 0.0))
-        f["disease_indicator.planet"] = FULL_PLANET_NAME[dp]
-    elif l6:
-        f["disease_indicator.planet"] = FULL_PLANET_NAME[l6]
+    dp=unique_strongest(dis_candidates,shadbala_rupas)
+    if dp and l6 and l8:
+        f["disease_indicator.planet"]=FULL_PLANET_NAME[dp]
     for p, name in FULL_PLANET_NAME.items():
         if p in classical:
             f[f"{name.lower()}.is_disease_indicator"] = (
@@ -3179,7 +3204,7 @@ def enrich_wave_e_facts(
 
     # --- SC-01 exact gender, Pakesha & Pancha-Prakara roles ---
     if l1 and l1 in shadbala_rupas and "MO" in shadbala_rupas:
-        f["lagna.is_stronger_than_MO"] = shadbala_rupas[l1] >= shadbala_rupas["MO"]
+        f["lagna.is_stronger_than_MO"] = shadbala_rupas[l1] > shadbala_rupas["MO"]
     f["MO_lagna.d9_parity"] = "ODD" if f["MO.d9_sign"] % 2 == 1 else "EVEN"
     if mandi_lon is not None:
         f["mandi_lagna.d9_parity"] = "ODD" if varga_sign(float(mandi_lon), 9) % 2 == 1 else "EVEN"
@@ -3206,15 +3231,14 @@ def enrich_wave_e_facts(
         f["transit.moon_in_auspicious_md_position"] = f["transit.moon_house_from_md_lord"] in (
             3, 5, 6, 7, 9, 10, 11,
         )
-    if "SU" in shadbala_rupas and "MO" in shadbala_rupas:
-        stronger_lum = "SU" if shadbala_rupas["SU"] >= shadbala_rupas["MO"] else "MO"
-        if stronger_lum in lon:
-            sl_d3_lord = SIGN_LORDS[varga_sign(lon[stronger_lum], 3)]
-            f["stronger_luminary.d3_lord.code"] = sl_d3_lord
-            f["stronger_luminary.d3_lord.present"] = sl_d3_lord in signs
-            f["stronger_luminary.d3_lord.dignity_evaluated"] = (
-                f.get(f"{sl_d3_lord}.dignity") is not None
-            )
+    stronger_lum=unique_strongest(("SU","MO"),shadbala_rupas)
+    if stronger_lum and stronger_lum in lon:
+        sl_d3_lord = SIGN_LORDS[varga_sign(lon[stronger_lum], 3)]
+        f["stronger_luminary.d3_lord.code"] = sl_d3_lord
+        f["stronger_luminary.d3_lord.present"] = sl_d3_lord in signs
+        f["stronger_luminary.d3_lord.dignity_evaluated"] = (
+            f.get(f"{sl_d3_lord}.dignity") is not None
+        )
     if l5:
         h5_d9_dig = f.get(f"{l5}.d9_dignity")
         f["house_5.deity_planet.present"] = l5 in signs
@@ -3222,7 +3246,7 @@ def enrich_wave_e_facts(
             f["house_5.deity_planet.in_exalted_or_friend_amsha"] = h5_d9_dig in (
                 "EXALTED", "DEEP_EXALTED", "OWN", "OWN_SIGN", "FRIEND",
             )
-    if l9:
+    if l9 and l9 in strong:
         f["yogas.bhagya_yoga"] = (
             strong.get(l9) is True and _h_from(signs[l9], lag) in (1, 4, 5, 7, 9, 10)
         )
@@ -3250,7 +3274,7 @@ def enrich_wave_f_facts(
     if not FULL_PLANET_NAME.keys() <= signs.keys():
         return
     lag = int(f["lagna.sign"])
-    lag_lon = float(f.get("lagna.longitude", (lag - 1) * 30.0))
+    lag_lon = f.get("lagna.longitude")
     classical = set(REQUIRED_SHADBALA_RUPAS)
     benefics = {
         p
@@ -3278,6 +3302,7 @@ def enrich_wave_f_facts(
 
     # --- PH-03 Lagna varga lords ---
     for div, name in ((2, "hora"), (3, "drekkana"), (9, "navamsha"), (12, "dwadashamsha"), (30, "trimshamsha")):
+        if lag_lon is None:break
         vl = SIGN_LORDS[varga_sign(lag_lon, div)]
         if vl in strong:
             f[f"lagna_{name}_lord.strong"] = strong[vl]
@@ -3310,9 +3335,7 @@ def enrich_wave_f_facts(
         and (f.get(f"{p}.dignity") in ("EXALTED", "DEEP_EXALTED") or signs[p] in OWN_SIGNS[p])
         for p in classical
     )
-    f["planet.MOON.aspected_by_strong_planet"] = any(
-        p != "MO" and _asp(p, mo_s) and strong.get(p) is True for p in classical
-    )
+    f["planet.MOON.aspected_by_strong_planet"] = _any_strength((p for p in classical if p != "MO" and _asp(p, mo_s)),strong)
     f["planet.MOON.in_auspicious_navamsha"] = SIGN_LORDS[f["MO.d9_sign"]] in benefics
     f["lagna.occupied_by_malefic"] = any(signs[q] == lag for q in malefics)
     kendra_s = {_hs(h) for h in (1, 4, 7, 10)}
@@ -3322,14 +3345,15 @@ def enrich_wave_f_facts(
         if signs[p] in kendra_s
         and not any(q != p and (signs[q] == signs[p] or _asp(q, signs[p])) for q in malefics)
     )
-    f["chart.strong_own_navamsha_benefic_aspected_no_deb_enemy_count"] = sum(
-        1
-        for p in classical
-        if strong.get(p) is True
-        and f[f"{p}.d9_sign"] in OWN_SIGNS[p]
-        and f.get(f"{p}.dignity") not in ("DEBILITATED", "DEEP_DEBILITATED", "ENEMY")
-        and any(q != p and _asp(q, signs[p]) for q in benefics)
-    )
+    if classical<=strong.keys():
+        f["chart.strong_own_navamsha_benefic_aspected_no_deb_enemy_count"] = sum(
+            1
+            for p in classical
+            if strong.get(p) is True
+            and f[f"{p}.d9_sign"] in OWN_SIGNS[p]
+            and f.get(f"{p}.dignity") not in ("DEBILITATED", "DEEP_DEBILITATED", "ENEMY")
+            and any(q != p and _asp(q, signs[p]) for q in benefics)
+        )
 
     # --- PH-12-27-R01 ---
     h5_s = _hs(5)
@@ -3364,8 +3388,8 @@ def enrich_wave_f_facts(
         f["MD.house_occupied"] = _h_from(int(md_s), lag)
 
     # --- UK-K1C4 AK/AL/midnight ---
-    if classical <= lon.keys():
-        ak = max(classical, key=lambda p: lon[p] % 30.0)
+    ak=unique_strongest(classical,{p:v%30.0 for p,v in lon.items()})
+    if ak:
         ak_s = signs[ak]
         ak_h4 = (ak_s + 2) % 12 + 1
         if f.get("MO.is_full") is not None:

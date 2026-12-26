@@ -232,7 +232,7 @@ def test_v60_1_review_defects_fixed() -> None:
     assert "stronger_luminary.d3_lord.present" not in facts
     assert "transit.in_drekkana_of" not in facts["transit.contexts"]["SATURN"]
     # With Shadbala & 5 aprakasha longitudes -> actually computes D3 lord & Drekkana check
-    facts["_aprakasha_longitudes"] = {"dhooma": 10.0, "vyatipata": 20.0, "parivesha": 30.0, "indrachapa": 40.0, "upaketu": 50.0}
+    facts["_aprakasha_longitudes"] = {"dhuma": 10.0, "vyatipata": 20.0, "parivesha": 30.0, "indrachapa": 40.0, "upaketu": 50.0}
     enrich_wave_e_facts(facts, signs, lon, {}, {"SU": 7.0, "MO": 5.0}, {"JU": 100.0, "SA": 152.0}, md="JU", ad="VE")
     assert "stronger_luminary.d3_lord.code" in facts
     assert facts["stronger_luminary.d3_lord.present"] is True

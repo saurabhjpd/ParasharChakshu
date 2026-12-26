@@ -22,7 +22,21 @@ EvalStatus = Literal[
 
 LOGIC_OPERATORS: frozenset[str] = frozenset({"ALL", "ANY", "NOT"})
 COMPARISON_OPERATORS: frozenset[str] = frozenset(
-    {"EQ", "NEQ", "IN", "NOT_IN", "GT", "GTE", "GE", "LT", "LTE", "GT_FACT", "LT_FACT", "BETWEEN", "EXISTS"}
+    {
+        "EQ",
+        "NEQ",
+        "IN",
+        "NOT_IN",
+        "GT",
+        "GTE",
+        "GE",
+        "LT",
+        "LTE",
+        "GT_FACT",
+        "LT_FACT",
+        "BETWEEN",
+        "EXISTS",
+    }
 )
 JYOTISH_OPERATORS: frozenset[str] = frozenset(
     {
@@ -203,6 +217,17 @@ class EvalResult:
     explanation: str = ""
 
 
+def missing_targets(node: dict[str, Any], facts: dict[str, Any]) -> set[str]:
+    """A transit hit list alone cannot disprove an uncomputed target."""
+    key = node.get("fact") or node.get("key")
+    coverage = facts.get("_target_coverage", {})
+    if key not in coverage:
+        return set()
+    expected = node.get("value")
+    labels = expected if isinstance(expected, list) else [expected]
+    return {label for label in labels if isinstance(label, str) and label not in coverage[key]}
+
+
 def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResult:
     """Evaluate a canonical nested condition tree using exact three-valued logic."""
     if not isinstance(node, dict) or not node:
@@ -236,10 +261,20 @@ def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResu
             )
         expected = other
     if op == "UNSUPPORTED_LEGACY" or op not in (COMPARISON_OPERATORS | JYOTISH_OPERATORS):
-        return EvalResult(status="UNSUPPORTED", operator=op, fact=str(fact_key or ""), expected=expected)
+        return EvalResult(
+            status="UNSUPPORTED", operator=op, fact=str(fact_key or ""), expected=expected
+        )
     if not fact_key:
         return EvalResult(status="INVALID", operator=op, explanation="Missing fact key")
     actual = facts.get(str(fact_key))
+    if op in ("EQ", "NEQ", "IN", "NOT_IN") and missing_targets(node, facts):
+        labels = expected if isinstance(expected, list) else [expected]
+        hits = actual if isinstance(actual, list) else [actual]
+        # An observed hit settles existential membership even with partial coverage.
+        if not any(label in hits for label in labels):
+            return EvalResult(
+                status="UNKNOWN", operator=op, fact=str(fact_key), actual=actual, expected=expected
+            )
     if op == "HOUSE_CATEGORY":
         cat = HOUSE_CATEGORIES.get(str(expected).upper())
         if actual is None:
@@ -251,7 +286,13 @@ def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResu
             if isinstance(actual, (list, tuple, set, frozenset))
             else actual in cat
         )
-        return EvalResult(status="MATCH" if matched else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+        return EvalResult(
+            status="MATCH" if matched else "NO_MATCH",
+            operator=op,
+            fact=str(fact_key),
+            actual=actual,
+            expected=expected,
+        )
     if op == "SIGN_CATEGORY":
         cat = SIGN_CATEGORIES.get(str(expected).upper())
         if actual is None:
@@ -263,22 +304,56 @@ def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResu
             if isinstance(actual, (list, tuple, set, frozenset))
             else actual in cat
         )
-        return EvalResult(status="MATCH" if matched else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+        return EvalResult(
+            status="MATCH" if matched else "NO_MATCH",
+            operator=op,
+            fact=str(fact_key),
+            actual=actual,
+            expected=expected,
+        )
     if op in ("GT_FACT", "LT_FACT") and isinstance(expected, str):
         other = facts.get(expected)
         if actual is None or other is None:
             return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
-        return EvalResult(status=_eval_comparison(op, actual, other), operator=op, fact=str(fact_key), actual=actual, expected=other)
+        return EvalResult(
+            status=_eval_comparison(op, actual, other),
+            operator=op,
+            fact=str(fact_key),
+            actual=actual,
+            expected=other,
+        )
     if op in COMPARISON_OPERATORS:
-        return EvalResult(status=_eval_comparison(op, actual, expected), operator=op, fact=str(fact_key), actual=actual, expected=expected)
+        return EvalResult(
+            status=_eval_comparison(op, actual, expected),
+            operator=op,
+            fact=str(fact_key),
+            actual=actual,
+            expected=expected,
+        )
     if actual is None:
         return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
-    if op in ("HOUSE", "HOUSE_FROM", "SIGN", "VARGA_SIGN", "VARGA_HOUSE") and isinstance(expected, (list, tuple, set, frozenset)):
-        return EvalResult(status="MATCH" if actual in expected else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
-    return EvalResult(status="MATCH" if actual == expected else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+    if op in ("HOUSE", "HOUSE_FROM", "SIGN", "VARGA_SIGN", "VARGA_HOUSE") and isinstance(
+        expected, (list, tuple, set, frozenset)
+    ):
+        return EvalResult(
+            status="MATCH" if actual in expected else "NO_MATCH",
+            operator=op,
+            fact=str(fact_key),
+            actual=actual,
+            expected=expected,
+        )
+    return EvalResult(
+        status="MATCH" if actual == expected else "NO_MATCH",
+        operator=op,
+        fact=str(fact_key),
+        actual=actual,
+        expected=expected,
+    )
 
 
-def topological_order(nodes: list[str], edges: list[tuple[str, str]]) -> tuple[list[str], list[str]]:
+def topological_order(
+    nodes: list[str], edges: list[tuple[str, str]]
+) -> tuple[list[str], list[str]]:
     """Return (ordered_nodes, cycle_nodes) using Kahn's algorithm."""
     adj: dict[str, list[str]] = {n: [] for n in nodes}
     indeg: dict[str, int] = {n: 0 for n in nodes}

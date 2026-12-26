@@ -201,7 +201,7 @@ def main() -> None:
     # Status buckets from V53 baseline
     v53_counts = Counter(item["status"] for item in v53_audit.values())
 
-    # 1. WORK_QUEUE.jsonl (682 remaining UNKNOWN rules)
+    # 1. WORK_QUEUE.jsonl (remaining UNKNOWN rules)
     wq_lines = []
     for rid in sorted(remaining_unknown):
         missing = remaining_unknown[rid]
@@ -270,7 +270,7 @@ def main() -> None:
                 "category": "MISSING_FACT_PROVIDERS",
                 "severity": "HIGH",
                 "count": len(remaining_unknown),
-                "summary": f"{len(remaining_unknown)} Ranchi 12:00 candidate rules remain UNKNOWN across {len(key_freq)} distinct missing fact keys (down from 792 in V53, -110 resolved, 0 new).",
+                "summary": f"{len(remaining_unknown)} Ranchi 12:00 candidate rules remain UNKNOWN across {len(key_freq)} distinct missing fact keys (down from {tm['v53_unknown_count']} in V53, {tm['resolved_count']} resolved, {tm['new_unknown_count']} new).",
             },
             {
                 "id": "B02",

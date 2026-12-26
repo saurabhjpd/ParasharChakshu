@@ -380,7 +380,7 @@ def _normalise(node: dict[str, Any]) -> dict[str, Any]:
 def _evaluate(
     tree: dict[str, Any], exceptions: list[dict[str, Any]], facts: dict[str, Any]
 ) -> tuple[str, set[str]]:
-    from parashar.knowledge.universal_condition_engine import combine_any
+    from parashar.knowledge.universal_condition_engine import combine_any, missing_targets
 
     tree = _normalise(tree)
     exceptions = [
@@ -425,6 +425,8 @@ def _evaluate(
     results = []
     for ctx in contexts:
         missing.update(key for key in keys if ctx.get(key) is None)
+        for leaf in leaves:
+            missing.update(missing_targets(leaf, ctx))
         status = eval_condition_tree(tree, ctx).status
         if status == "MATCH" and exceptions:
             exc = combine_any([eval_condition_tree(e, ctx).status for e in exceptions])
