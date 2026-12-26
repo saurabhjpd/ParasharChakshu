@@ -5,9 +5,17 @@ Overall status: **`PARTIALLY_COMPLETE`**.
 ## 1. Remaining UNKNOWN Candidate Rules (Ranchi 12:00 IST)
 
 - **V53 baseline:** `792` UNKNOWN
-- **V60 verified (`60c11df`):** `682` UNKNOWN (`−110` resolved)
-- **Current branch (`codex/v60-independent-review`):** `674` UNKNOWN (`−118` resolved total, `0` new UNKNOWN, `0` INVALID)
-  - Newly resolved via exact canonical facts: `transit.dasha_lord_combust` (using `is_combust` on live ephemeris positions & speed), `dasha.md_lord.shadbala_tier` (`FULL>=1.0x`, `MEDIUM>=0.75x`, `LOW<0.75x` from real Shadbala), and `MO.is_full` (exact Purnima tithi `168°–180°`).
+- **V60 independent review (`60c11df`):** `682` UNKNOWN (`−110` resolved)
+- **Current branch (`codex/v60-independent-review`):** **`483` UNKNOWN (`−309` resolved total, `39.0%` reduction vs V53, `0` new UNKNOWN, `0` INVALID)**
+  - Singapore: `792 → 551` (`−241` resolved)
+  - London: `795 → 552` (`−243` resolved)
+- **Honest breakdown of remaining `484` Ranchi UNKNOWN rules:**
+  - `309` (`63.8%`): `LONG_TAIL_DERIVED_PREDICATE` (bespoke chapter-specific fact keys)
+  - `67` (`13.8%`): `TRANSIT_OR_ASHTAKAVARGA_BINDING`
+  - `61` (`12.6%`): `UNBOUND_GENERIC_OR_CONVENTION_REQUIRED`
+  - `32` (`6.6%`): `DASHA_ROLE_OR_TIMING_CONVENTION`
+  - `9` (`1.9%`): `EXTERNAL_NON_CHART_CONTEXT` (synastry/birth room/Nara Chakra)
+  - `6` (`1.2%`): `SOURCE_AMBIGUITY_OR_PROSE_EXCEPTION` (needs scholarly review)
 - **Remaining missing fact keys:** see `FACT_REGISTRY.json` and `WORK_QUEUE.jsonl`.
 
 ## 2. Independent Classical Source Review

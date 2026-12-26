@@ -141,3 +141,43 @@ def test_purnima_and_shadbala_tier_and_transit_combustion() -> None:
         assert not any(resolved_key in keys for keys in unresolved.values()), resolved_key
     assert any("MO.is_full=exact Purnima tithi" in c for c in cr["conventions"])
     assert any("shadbala_tier=" in c for c in cr["conventions"])
+
+
+def test_list_overlap_in_and_value_fact_evaluator() -> None:
+    from parashar.knowledge.universal_condition_engine import eval_condition_tree
+
+    assert (
+        eval_condition_tree(
+            {"op": "IN", "fact": "owned", "value": [6, 8, 12]},
+            {"owned": [2, 8]},
+        ).status
+        == "MATCH"
+    )
+    assert (
+        eval_condition_tree(
+            {"op": "IN", "fact": "owned", "value": [6, 8, 12]},
+            {"owned": [1, 4]},
+        ).status
+        == "NO_MATCH"
+    )
+    assert (
+        eval_condition_tree(
+            {"op": "NOT_IN", "fact": "owned", "value": [6, 8, 12]},
+            {"owned": [1, 4]},
+        ).status
+        == "MATCH"
+    )
+    assert (
+        eval_condition_tree(
+            {"op": "GT", "fact": "a", "value_fact": "b"},
+            {"a": 7.5, "b": 6.2},
+        ).status
+        == "MATCH"
+    )
+    assert (
+        eval_condition_tree(
+            {"op": "GT", "fact": "a", "value_fact": "b"},
+            {"a": 7.5},
+        ).status
+        == "UNKNOWN"
+    )
