@@ -205,6 +205,11 @@ def research_snapshot(
     facts["transit.contexts"] = transit_contexts(transits, signs["MO"])
     from parashar.decision_intelligence.extended_research import add_transits, extend
     from parashar.decision_intelligence.v54_v58_providers import (
+        enrich_dasha_timing_facts,
+        enrich_ph07_ph13_facts,
+        enrich_ph16_facts,
+        enrich_sc04_to_sc07_facts,
+        enrich_sc08_and_house_lord_facts,
         enrich_v55_v58_facts,
         upagraha_slot_instants,
     )
@@ -267,6 +272,23 @@ def research_snapshot(
         facts[f"upagraha.{up_name}.longitude"] = up_asc
         facts[f"upagraha.{up_name}.sign"] = up_sign
         facts[f"upagraha.{up_name}.house_from_lagna"] = whole_sign_house(up_sign, lagna)
+    mandi_sign = facts.get("upagraha.mandi.sign")
+    if mandi_sign is not None:
+        m_disp = SIGN_LORDS[int(mandi_sign)]
+        facts["upagraha.mandi.dispositor_house_from_lagna"] = facts.get(f"{m_disp}.house")
+        facts["upagraha.mandi.dispositor_dignity"] = facts.get(f"{m_disp}.dignity")
+        if m_disp in strong:
+            facts["upagraha.mandi.dispositor_is_strong"] = strong[m_disp]
+    enrich_dasha_timing_facts(facts, signs, current, md=md, ad=ad)
+    rupas_map = {
+        p: float(v["rupas"])
+        for p, v in pred.get("shadbala", {}).items()
+        if p in REQUIRED_SHADBALA_RUPAS and v.get("rupas") is not None
+    }
+    enrich_ph16_facts(facts, signs, lon, strong, rupas_map)
+    enrich_ph07_ph13_facts(facts, signs, lon, strong, rupas_map)
+    enrich_sc08_and_house_lord_facts(facts, signs, lon)
+    enrich_sc04_to_sc07_facts(facts, signs, lon, strong, md=md, ad=ad)
     facts["dasha.sequence_number"] = k.dasha.maha.index(maha) + 1
     facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
         int((t - maha.start) * 3 // maha.length)

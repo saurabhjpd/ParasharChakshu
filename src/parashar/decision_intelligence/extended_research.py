@@ -292,6 +292,8 @@ def add_transits(
             f["transit.jupiter.in_trikona_of_jupiter_or_5th_lord_navamsha"] = any(
                 (int(current["JU"] // 30) + 1 - f[k]) % 4 == 0 for k in ("JU.d9_sign", "L5.d9_sign")
             )
+    f["transit.reference_lagna"] = "MOON"
+    latta_hits = 0
     for p, v in current.items():
         if p not in FULL_PLANET_NAME:
             continue
@@ -306,6 +308,12 @@ def add_transits(
             ctx["transit.latta_forward_offset" if n > 0 else "transit.latta_backward_offset"] = abs(
                 n
             )
-            ctx["transit.latta_hits_janma_nakshatra"] = (
-                int(v * 27 / 360) + (n - 1 if n > 0 else n + 1)
-            ) % 27 == int(moon * 27 / 360)
+            hit = (int(v * 27 / 360) + (n - 1 if n > 0 else n + 1)) % 27 == int(moon * 27 / 360)
+            ctx["transit.latta_hits_janma_nakshatra"] = hit
+            if hit:
+                latta_hits += 1
+        if p == "SU" and "transit.vedha_occupied.house_12" in ctx:
+            ctx["transit.vedha_occupied_excluding_saturn.house_12"] = ctx[
+                "transit.vedha_occupied.house_12"
+            ]
+    f["transit.latta_hit_count_on_janma"] = latta_hits

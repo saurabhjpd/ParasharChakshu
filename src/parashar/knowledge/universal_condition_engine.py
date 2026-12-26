@@ -154,8 +154,16 @@ def _eval_comparison(op: str, actual: Any, expected: Any) -> EvalStatus:
         if op == "NEQ":
             return "MATCH" if actual != expected else "NO_MATCH"
         if op == "IN":
+            if isinstance(actual, (list, tuple, set, frozenset)) and isinstance(
+                expected, (list, tuple, set, frozenset)
+            ):
+                return "MATCH" if any(item in expected for item in actual) else "NO_MATCH"
             return "MATCH" if actual in expected else "NO_MATCH"
         if op == "NOT_IN":
+            if isinstance(actual, (list, tuple, set, frozenset)) and isinstance(
+                expected, (list, tuple, set, frozenset)
+            ):
+                return "MATCH" if not any(item in expected for item in actual) else "NO_MATCH"
             return "MATCH" if actual not in expected else "NO_MATCH"
         if op == "GT":
             return "MATCH" if actual > expected else "NO_MATCH"
@@ -210,6 +218,15 @@ def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResu
     op = str(node.get("operator") or node.get("op") or "EQ").upper()
     fact_key = node.get("fact") or node.get("key")
     expected = node.get("value")
+    value_fact = node.get("value_fact")
+    if expected is None and isinstance(value_fact, str):
+        other = facts.get(value_fact)
+        actual = facts.get(str(fact_key)) if fact_key else None
+        if actual is None or other is None:
+            return EvalResult(
+                status="UNKNOWN", operator=op, fact=str(fact_key or ""), expected=value_fact
+            )
+        expected = other
     if op == "UNSUPPORTED_LEGACY" or op not in (COMPARISON_OPERATORS | JYOTISH_OPERATORS):
         return EvalResult(status="UNSUPPORTED", operator=op, fact=str(fact_key or ""), expected=expected)
     if not fact_key:
