@@ -1,0 +1,4674 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH10-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 10",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-10-007-ALPA-ENEMY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in enmity with Sun indicates Alpayu (short longevity)",
+      "title_hi": "सूर्य से शत्रुता रखने वाला लग्नेश अल्पायु का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_1_lord.relation_to_SU",
+        "value": "ENEMY"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-007-ALPA-ENEMY-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indication of Alpayu (short longevity span, classically below 32 years).",
+          "hi": "शास्त्रीय रूप से अल्पायु योग (पारंपरिक गणनानुसार 32 वर्ष से कम का आयु-संकेत)।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-007-MADHYA-NEUTRAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord neutral to Sun indicates Madhyayu (medium longevity)",
+      "title_hi": "सूर्य से सम संबंध रखने वाला लग्नेश मध्यायु का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_1_lord.relation_to_SU",
+        "value": "NEUTRAL"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-007-MADHYA-NEUTRAL-O01",
+          "polarity": "NEUTRAL",
+          "en": "Classical indication of Madhyayu (medium longevity span, classically 32 to 70 years).",
+          "hi": "शास्त्रीय रूप से मध्यायु योग (पारंपरिक गणनानुसार 32 से 70 वर्ष का आयु-संकेत)।",
+          "domains": [
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-007-DIRGHA-FRIEND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord friendly to Sun indicates Dirghayu (long longevity)",
+      "title_hi": "सूर्य का मित्र लग्नेश दीर्घायु का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_1_lord.relation_to_SU",
+        "value": "FRIEND"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-007-DIRGHA-FRIEND-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical indication of Dirghayu (long longevity span, classically 70 years and above).",
+          "hi": "शास्त्रीय रूप से दीर्घायु योग (पारंपरिक गणनानुसार 70 वर्ष से अधिक का आयु-संकेत)।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-008-ALPA-VIPAT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Alpayu native faces critical risk in Vipat Tara dasha",
+      "title_hi": "अल्पायु योगजातक को विपत् तारा की दशा में गंभीर अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.longevity_category",
+            "value": "ALPAYU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.tara_from_janma",
+            "value": "VIPAT"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-008-ALPA-VIPAT-O01",
+          "polarity": "CAUTION",
+          "en": "For an Alpayu native, the Vipat (3rd) Tara dasha brings classical critical longevity risk.",
+          "hi": "अल्पायु योग में जन्मे जातक के लिए विपत् (तीसरी) तारा की दशा में गंभीर आयु-संकट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source OCR reads 'विपत्ताये' for 'विपत्तारे' (Vipat tara)."
+      ]
+    },
+    {
+      "rule_id": "SC-10-008-MADHYA-PRATYARI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Madhyayu native faces critical risk in Pratyari Tara dasha",
+      "title_hi": "मध्यायु योगजातक को प्रत्यरि तारा की दशा में गंभीर अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.longevity_category",
+            "value": "MADHYAYU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.tara_from_janma",
+            "value": "PRATYARI"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-008-MADHYA-PRATYARI-O01",
+          "polarity": "CAUTION",
+          "en": "For a Madhyayu native, the Pratyari (5th) Tara dasha brings classical critical longevity risk.",
+          "hi": "मध्यायु योग में जन्मे जातक के लिए प्रत्यरि (पाँचवीं) तारा की दशा में गंभीर आयु-संकट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-009-DIRGHA-VADHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dirghayu native faces critical risk in Vadha (Naidhana) Tara dasha",
+      "title_hi": "दीर्घायु योगजातक को वध (नैधन) तारा की दशा में गंभीर अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.longevity_category",
+            "value": "DIRGHAYU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.tara_from_janma",
+            "value": "VADHA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-009-DIRGHA-VADHA-O01",
+          "polarity": "CAUTION",
+          "en": "For a Dirghayu native, the Vadha/Naidhana (7th) Tara dasha brings classical critical longevity risk.",
+          "hi": "दीर्घायु योग में जन्मे जातक के लिए वध/नैधन (सातवीं) तारा की दशा में गंभीर आयु-संकट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-013-MA-5TH-DASHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars as the 5th dasha from birth brings critical risk",
+      "title_hi": "जन्म से पाँचवीं मंगल दशा में गंभीर अरिष्ट संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ordinal_from_janma",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-013-MA-5TH-DASHA-O01",
+          "polarity": "CAUTION",
+          "en": "The 5th Mahadasha from birth, when ruled by Mars, is classically indicated as a critical maraka/longevity period.",
+          "hi": "जन्म से पाँचवीं महादशा यदि मंगल की हो तो शास्त्रीय रूप से गंभीर आयु-संकट की संभावना।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-013-JU-6TH-DASHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter as the 6th dasha from birth brings critical risk",
+      "title_hi": "जन्म से छठी गुरु दशा में गंभीर अरिष्ट संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ordinal_from_janma",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-013-JU-6TH-DASHA-O01",
+          "polarity": "CAUTION",
+          "en": "The 6th Mahadasha from birth, when ruled by Jupiter, is classically indicated as a critical longevity period.",
+          "hi": "जन्म से छठी महादशा यदि गुरु की हो तो शास्त्रीय रूप से गंभीर आयु-संकट की संभावना।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-013-SA-4TH-DASHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn as the 4th dasha from birth brings critical risk",
+      "title_hi": "जन्म से चौथी शनि दशा में गंभीर अरिष्ट संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ordinal_from_janma",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-013-SA-4TH-DASHA-O01",
+          "polarity": "CAUTION",
+          "en": "The 4th Mahadasha from birth, when ruled by Saturn, is classically indicated as a critical longevity period.",
+          "hi": "जन्म से चौथी महादशा यदि शनि की हो तो शास्त्रीय रूप से गंभीर आयु-संकट की संभावना।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-013-RA-7TH-DASHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu as the 7th dasha from birth brings critical risk",
+      "title_hi": "जन्म से सातवीं राहु दशा में गंभीर अरिष्ट संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord",
+            "value": "RA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ordinal_from_janma",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-013-RA-7TH-DASHA-O01",
+          "polarity": "CAUTION",
+          "en": "The 7th Mahadasha from birth, when ruled by Rahu, is classically indicated as a critical longevity period.",
+          "hi": "जन्म से सातवीं महादशा यदि राहु की हो तो शास्त्रीय रूप से गंभीर आयु-संकट की संभावना।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-014-TARA-DASHA-DISTRESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Vipat, Pratyari, and Vadha Tara dashas bring distress, worse if malefic-aspected",
+      "title_hi": "विपत्, प्रत्यरि और वध तारा की दशाएँ कष्टकारी, पाप-दृष्टि से अधिक अशुभ",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "dasha.tara_from_janma",
+        "value": [
+          "VIPAT",
+          "PRATYARI",
+          "VADHA"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-014-TARA-DASHA-DISTRESS-O01",
+          "polarity": "CAUTION",
+          "en": "Dashas corresponding to Vipat (3rd), Pratyari (5th), or Vadha (7th) tara are troublesome; if aspected by malefics they become severely adverse.",
+          "hi": "विपत् (तीसरी), प्रत्यरि (पाँचवीं) और वध (सातवीं) तारा के स्वामी की दशा कष्टप्रद होती है; अशुभ दृष्टि होने पर और अधिक कठिन हो जाती है।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health",
+            "obstacles"
+          ],
+          "events": [
+            "health_crisis"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-015-AFFLICTED-TARA-LORD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated, enemy-sign, or combust lord of Vipat/Pratyari/Naidhana dasha brings critical risk",
+      "title_hi": "नीच, शत्रुराशिस्थ या अस्त विपत्/प्रत्यरि/नैधन दशानाथ से गंभीर संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "dasha.tara_from_janma",
+            "value": [
+              "VIPAT",
+              "PRATYARI",
+              "VADHA"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "DIGNITY",
+                "fact": "dasha.md_lord.dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "DIGNITY",
+                "fact": "dasha.md_lord.dignity",
+                "value": "ENEMY"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.md_lord.is_combust",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-015-AFFLICTED-TARA-LORD-O01",
+          "polarity": "CAUTION",
+          "en": "When the lord of Vipat, Pratyari, or Naidhana tara dasha is debilitated, in an enemy sign, or combust—especially if conjunct malefics—critical longevity risk is indicated.",
+          "hi": "विपत्, प्रत्यरि या नैधन तारा के स्वामी ग्रह के नीच, शत्रुराशिस्थ या अस्त होने पर (विशेषतः पापी ग्रहों से युत होने पर) उसकी दशा गंभीर अरिष्टकारक होती है।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-016-RASHI-SANDHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth at Rashi Sandhi with malefic influence causes severe infant risk",
+      "title_hi": "राशिसंधि में जन्म और पाप प्रभाव से बाल्यावस्था में गंभीर अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.is_in_rashi_sandhi",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lagna.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-016-RASHI-SANDHI-O01",
+          "polarity": "CAUTION",
+          "en": "Natives born at Rashi Sandhi have fragile survival in childhood; when conjunct or aspected by malefics, classical texts indicate certain early longevity risk.",
+          "hi": "राशिसंधि में उत्पन्न बालक का जीवन संवेदनशील होता है; पाप ग्रहों की युति या दृष्टि होने पर गंभीर बालारिष्ट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "birth_circumstances"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-017-GANDANTA-MIXED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Gandanta birth gives severe early risk; if survived, brings royal prosperity",
+      "title_hi": "गण्डान्त जन्म में प्रारंभिक संकट; जीवित रहने पर ऐश्वर्य और उच्च पद",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.is_in_gandanta",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-017-GANDANTA-MIXED-O01",
+          "polarity": "MIXED",
+          "en": "Birth in Gandanta poses severe early risk requiring protective strength from parents; if the child survives, classical texts promise high status and abundant resources (elephants and horses).",
+          "hi": "गण्डान्त में जन्म लेने पर प्रारंभिक अरिष्ट होता है और माता-पिता के बल से रक्षा होती है; जीवित रहने पर जातक वैभवशाली व उच्च पद प्राप्त करता है।",
+          "domains": [
+            "longevity",
+            "birth_circumstances",
+            "status",
+            "wealth"
+          ],
+          "events": [
+            "severe_health_risk",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-018-SU-MO-H3-AFFLICTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Moon in 3rd in malefic signs or malefic aspect indicate disease and short life",
+      "title_hi": "तृतीय भाव में क्रूर राशि या क्रूर दृष्टि से युक्त सूर्य-चन्द्र से व्याधि व अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 3
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 3
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "SU.in_malefic_sign",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MO.in_malefic_sign",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "SU.aspected_by_malefic",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MO.aspected_by_malefic",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-018-SU-MO-H3-AFFLICTED-O01",
+          "polarity": "CAUTION",
+          "en": "Sun and Moon in the 3rd house occupying malefic signs or aspected by malefics indicate illness and severe early longevity risk (classically barely 3 years).",
+          "hi": "तृतीय भाव में सूर्य और चन्द्र क्रूर राशि में हों या क्रूर ग्रहों से दृष्ट हों तो रोग और अत्यल्प आयु (शास्त्रीयतः लगभग 3 वर्ष) का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "illness_risk",
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source reads 'स्त्रीवर्षमात्रं', widely understood as scribal/OCR error for 'त्रिवर्षमात्रं' (barely three years)."
+      ]
+    },
+    {
+      "rule_id": "SC-10-019-SU-MA-7MO-OR-MA-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Mars in 7th from Moon or Mars rising indicates critical 10-day risk",
+      "title_hi": "चन्द्र से सप्तम में सूर्य-मंगल या लग्न में मंगल होने पर दशाह अरिष्ट",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "SU.house_from_MO",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.house_from_MO",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house_from_lagna",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-019-SU-MA-7MO-OR-MA-H1-O01",
+          "polarity": "CAUTION",
+          "en": "Sun and Mars in the 7th house from Moon, or Mars rising in the Lagna, indicates classical immediate critical risk (within 10 days).",
+          "hi": "चन्द्रमा से सप्तम भाव में सूर्य और मंगल हों अथवा लग्न में मंगल स्थित हो तो जन्म के दस दिनों के भीतर गंभीर अरिष्ट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "birth_circumstances"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-020-WANING-MO-H1-MAL-H7",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in Lagna with cruel planet in 7th (rising drekkana) threatens life immediately",
+      "title_hi": "लग्न में क्षीण चन्द्र और सप्तम में क्रूर ग्रह से तत्काल आयु-संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.has_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-020-WANING-MO-H1-MAL-H7-O01",
+          "polarity": "CAUTION",
+          "en": "A waning Moon in Lagna combined with a cruel planet related to the rising drekkana in the 7th threatens vitality immediately.",
+          "hi": "लग्न में क्षीण चन्द्रमा और सप्तम भाव (या उदय द्रेष्काण से संबंध) में क्रूर ग्रह होने पर शीघ्र आयु-संकट की संभावना।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Sanskrit reads 'मित्रे' (likely 'जामित्रे' = 7th house)."
+      ]
+    },
+    {
+      "rule_id": "SC-10-021-L1-DEB-H8-SU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord debilitated, in 8th, or conjunct Sun causes fragile vitality",
+      "title_hi": "नीचस्थ, अष्टमस्थ या सूर्ययुत लग्नेश से कष्टप्रद व दुर्बल जीवन",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "DIGNITY",
+            "fact": "house_1_lord.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.conjunct_SU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-021-L1-DEB-H8-SU-O01",
+          "polarity": "CAUTION",
+          "en": "When the Lagna lord is debilitated, placed in the 8th house, or conjunct the Sun, the native endures great hardship and fragile, nearly lifeless vitality.",
+          "hi": "लग्नेश नीच राशि में हो, अष्टम भाव में हो या सूर्य से युत हो तो जातक अत्यन्त कष्ट से जीवन व्यतीत करता है और प्राणशक्ति दुर्बल रहती है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source OCR reads 'विलग्नादिपतिर्नीचे' for 'विलग्नाधिपतिर्नीचे'."
+      ]
+    },
+    {
+      "rule_id": "SC-10-022-ALL-WEAK-APOKLIMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets weak in Apoklima houses indicate 2- to 6-month longevity",
+      "title_hi": "सभी ग्रह बलहीन होकर आपोक्लिम भावों में होने पर 2 या 6 मास की आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_in_apoklima",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-022-ALL-WEAK-APOKLIMA-O01",
+          "polarity": "CAUTION",
+          "en": "When all planets are devoid of strength and occupy Apoklima houses (3, 6, 9, 12), classical longevity is stated as 2 or 6 months.",
+          "hi": "जब सभी ग्रह बलहीन होकर आपोक्लिम भावों (3, 6, 9, 12) में स्थित हों तो शास्त्रीय रूप से 2 या 6 महीने की अल्पायु बताई गई है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-023-OMENS-RAUDRA-MUHURTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth in Raudra muhurta accompanied by celestial/weather omens poses mortal risk",
+      "title_hi": "रौद्र मुहूर्त व उल्का-अग्नि-पवन आदि उत्पातों में जन्म होने पर प्राण-संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "birth.muhurta",
+            "value": "RAUDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.severe_natural_omens",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-023-OMENS-RAUDRA-MUHURTA-O01",
+          "polarity": "CAUTION",
+          "en": "Birth during Raudra muhurta accompanied by omens such as a rising comet, meteors, fire, storms, or thunder classically warns of loss of life.",
+          "hi": "रौद्र मुहूर्त में केतु उदय, उल्कापात, अग्नि, पवन व निर्घात आदि उत्पातों के साथ जन्म होने पर गंभीर प्राण-संकट का संकेत।",
+          "domains": [
+            "longevity",
+            "birth_circumstances"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Omen/muhurta rule rather than pure planetary natal chart placement."
+      ]
+    },
+    {
+      "rule_id": "SC-10-024-ECLIPSE-MAL-H1-L1-WEAK",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth during eclipse or halo with malefic in Lagna and weak Lagna lord limits life to 45–90 days",
+      "title_hi": "ग्रहण या परिवेष काल में जन्म, लग्न में पाप और बलहीन लग्नेश से डेढ़ से तीन मास की आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "birth.during_eclipse_or_halo",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.with_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-024-ECLIPSE-MAL-H1-L1-WEAK-O01",
+          "polarity": "CAUTION",
+          "en": "Birth during an eclipse or halo (parivesha) with a malefic in Lagna and weak Lagna lord indicates survival of only 3 fortnights (45 days) or 3 months.",
+          "hi": "ग्रहण या परिवेष के समय जन्म हो, लग्न में पाप ग्रह हो और लग्नेश बलहीन हो तो शास्त्रीयतः डेढ़ मास (तीन पक्ष) या तीन मास की आयु कही गई है।",
+          "domains": [
+            "longevity",
+            "birth_circumstances",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-025-THREE-LORDS-COMBUST",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord, Moon-sign lord, and Lagna lord all combust indicates death within days",
+      "title_hi": "नवांशेश, चन्द्रराशीश व लग्नेश तीनों अस्त होने पर कुछ दिनों में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna_d9_lord.is_combust",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO_sign_lord.is_combust",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.is_combust",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-025-THREE-LORDS-COMBUST-O01",
+          "polarity": "CAUTION",
+          "en": "When the Lagna Navamsha lord, Moon-sign lord, and Lagna lord are all combust (asta), classical texts indicate early loss of life within a few days.",
+          "hi": "लग्न नवांश का स्वामी, जन्मराशि का स्वामी और लग्नेश तीनों अस्त हो जाएँ तो कुछ ही दिनों में गंभीर प्राण-संकट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-026-SANDHYA-MALEFIC-ONLY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth at Sandhya time with malefic conjunction/aspect and no benefic influence threatens life",
+      "title_hi": "संध्याकाल में जन्म, पाप युति/दृष्टि और शुभ प्रभाव के अभाव में शीघ्र अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "birth.at_sandhya",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lagna.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.with_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-026-SANDHYA-MALEFIC-ONLY-O01",
+          "polarity": "CAUTION",
+          "en": "Birth at any of the four Sandhyas (junction/twilight times), when afflicted by malefics and devoid of benefic conjunction or aspect, warns of rapid infant risk.",
+          "hi": "चारों संध्याकालों में किसी समय जन्म हो और लग्न पापयुत/पापदृष्ट होकर शुभ ग्रहों की युति-दृष्टि से रहित हो तो शीघ्र बालारिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "birth_circumstances",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-027-RA-KENDRA-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in Kendra afflicted by malefics and unaspected by benefics causes swift risk",
+      "title_hi": "केन्द्र में राहु पापयुत/दृष्ट और शुभ दृष्टि से हीन हो तो शीघ्र नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "RA.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "RA.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "RA.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-027-RA-KENDRA-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu placed in a Kendra, conjunct or aspected by malefics, and unaspected by benefics indicates swift early longevity crisis.",
+          "hi": "केन्द्र में स्थित राहु यदि पाप ग्रहों से युत या दृष्ट हो और शुभ ग्रहों से अदृष्ट हो तो शीघ्र गंभीर अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-027-MAL-KENDRA-BEN-DUSTHANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in Kendra/Trikona (Saturn in Lagna) with benefics in 6/8/12 causes Balarishta",
+      "title_hi": "केन्द्र-त्रिकोण में पाप ग्रह (लग्न में शनि) और 6/8/12 में शुभ ग्रह होने पर बालारिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "kendra_or_trikona.has_malefic",
+                "value": true
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SA.house_from_lagna",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "benefics_in_6_8_12",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-027-MAL-KENDRA-BEN-DUSTHANA-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics occupying Kendras or Trikonas (or Saturn in Lagna) while benefics are relegated to the 6th, 8th, or 12th houses indicates Balarishta.",
+          "hi": "पाप ग्रह केन्द्र, त्रिकोण या शनि लग्न में हों और शुभ ग्रह 6, 8, 12 भावों में हों तो बालारिष्ट योग बनता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-028-WANING-MO-H1-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in Lagna aspected by malefics causes swift risk (unless exalted/Aries without Rahu)",
+      "title_hi": "लग्न में क्षीण चन्द्र पाप दृष्ट हो तो शीघ्र अरिष्ट (उच्च/मेष व राहु-रहित होने पर अपवाद)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        "Exempt when Moon occupies exaltation sign (Taurus) or Aries without Rahu conjunction."
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-028-WANING-MO-H1-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon in Lagna aspected by malefics indicates swift longevity crisis. Even in exaltation or Aries, conjunction with Rahu re-activates the critical risk.",
+          "hi": "लग्न में स्थित क्षीण चन्द्रमा पर पाप ग्रहों की दृष्टि होने पर शीघ्र आयु-संकट। उच्च या मेष राशि में होने पर रक्षा होती है, किंतु राहु से युति होने पर पुनः संकट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-029-PAPAKARTARI-L1-H7",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics occupying 2nd and 12th from Lagna (or 7th and 2nd/12th) pose immediate risk",
+      "title_hi": "लग्न से द्वितीय-द्वादश (या सप्तम से) में पाप ग्रह होने पर तत्काल अरिष्ट",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_2.has_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_12.has_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_7.has_malefic",
+                "value": true
+              },
+              {
+                "any": [
+                  {
+                    "op": "EQ",
+                    "fact": "house_2.has_malefic",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "house_12.has_malefic",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-029-PAPAKARTARI-L1-H7-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics in both 2nd and 12th from Lagna (Papakartari), or in 7th along with 2nd/12th, indicate immediate critical risk to the newborn.",
+          "hi": "लग्न से द्वितीय और द्वादश भावों में पाप ग्रह हों अथवा सप्तम व द्वितीय/द्वादश में पाप ग्रह हों तो तत्काल बालारिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-029-MAL-H8-WANING-MO-8YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 8th from Lagna with waning Moon indicates survival up to 8th year",
+      "title_hi": "लग्न से अष्टम में पाप ग्रह व क्षीण चन्द्र होने पर आठ वर्ष तक की आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_8.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-029-MAL-H8-WANING-MO-8YR-O01",
+          "polarity": "CAUTION",
+          "en": "When malefics occupy the 8th house from Lagna along with a waning Moon, classical longevity is indicated as up to the 8th year.",
+          "hi": "लग्न से अष्टम भाव में पाप ग्रहों के संचार व क्षीण चन्द्रमा के होने पर बालक की आयु आठ वर्ष तक बताई गई है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-030-MAL-KENDRA-MO-1YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in Kendra from Moon indicate critical risk within one year",
+      "title_hi": "चन्द्र से केन्द्र में पाप ग्रह होने पर एक वर्ष के भीतर अरिष्ट",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "kendra_from_MO.has_malefic",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-030-MAL-KENDRA-MO-1YR-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics placed in Kendra from the Moon (afflicted and devoid of benefic support) indicate critical longevity risk within 1 year.",
+          "hi": "चन्द्रमा से केन्द्र में क्रूर/पाप ग्रह स्थित होकर पापयुत हों तो एक वर्ष के भीतर गंभीर अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-030-MO-LORD-H1-SA-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon-sign lord in Lagna with malefic, aspected by Saturn in 8th without Jupiter, poses Balarishta",
+      "title_hi": "जन्मेश लग्न में क्रूरयुत और गुरुहीन अष्टमस्थ शनि की दृष्टि होने पर अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO_sign_lord.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MO_sign_lord.with_malefic",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house_from_lagna",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.aspects_MO_sign_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.influences_MO_sign_lord",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-030-MO-LORD-H1-SA-H8-O01",
+          "polarity": "CAUTION",
+          "en": "When the Moon-sign lord is in Lagna conjunct a malefic and aspected by Saturn in the 8th without Jupiter's influence, severe Balarishta is indicated.",
+          "hi": "जन्मराशि का स्वामी लग्न में क्रूर ग्रह से युत हो और गुरु की दृष्टि से रहित होकर अष्टमस्थ शनि द्वारा दृष्ट हो तो गंभीर बालारिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-031-WANING-MO-DUSTHANA-8YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in 6th, 8th, or 12th with malefics; benefic aspect extends life to 8 years",
+      "title_hi": "6, 8, या 12 भाव में पापयुत क्षीण चन्द्र; शुभ दृष्टि से आठ वर्ष तक जीवन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house_from_lagna",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.with_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-031-WANING-MO-DUSTHANA-8YR-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon in the 6th, 8th, or 12th house conjunct malefics indicates Balarishta; if aspected by benefics, the child lives up to the 8th year (mixed aspects yield mixed longevity).",
+          "hi": "क्षीण चन्द्रमा 6, 8, या 12 भाव में पाप ग्रहों से युत हो तो बालारिष्ट; शुभ ग्रहों की दृष्टि होने पर आठ वर्ष तक जीवित रहता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "First line repeats Rashi Sandhi risk in 6th/8th/12th year; last word 'तब्लाख्यम्' is unclear OCR."
+      ]
+    },
+    {
+      "rule_id": "SC-10-034-MOTHER-CHILD-ARISHTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:34",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in Lagna or hemmed in 4/7/8 with malefics in Kendra/8th threatens mother and child",
+      "title_hi": "लग्न में क्षीण चन्द्र, अष्टम/केन्द्र में पाप, व शुभ दृष्टिहीन पापक़र्तरी में माता सहित अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "MO.is_waning",
+                    "value": true
+                  },
+                  {
+                    "op": "HOUSE",
+                    "fact": "MO.house_from_lagna",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "IN",
+                    "fact": "MO.house_from_lagna",
+                    "value": [
+                      4,
+                      7,
+                      8
+                    ]
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MO.is_papakartari",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_strong_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-034-MOTHER-CHILD-ARISHTA-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon in Lagna with malefics in 8th and Kendras—or Moon hemmed between malefics in 4th, 7th, or 8th without strong benefic aspect—classically threatens both mother and child.",
+          "hi": "लग्न में क्षीण चन्द्र और अष्टम-केन्द्र में पाप ग्रह हों अथवा 4, 7, 8 में चन्द्र पापकर्तरी में हो व बलवान शुभ दृष्टि न हो तो माता सहित गंभीर अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health",
+            "mother"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-035-RA-MO-H1-MA-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct Rahu in Lagna with malefics and Mars in 8th causes severe danger with mother",
+      "title_hi": "लग्न में राहुग्रस्त चन्द्र क्रूरयुत और अष्टम में मंगल होने पर माता सहित अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_RA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.with_malefic",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house_from_lagna",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-035-RA-MO-H1-MA-H8-O01",
+          "polarity": "CAUTION",
+          "en": "Moon eclipsed/conjunct Rahu in Lagna with malefics and Mars in the 8th indicates grave peril with the mother; if the Sun replaces the Moon in the same yoga, risk involves weapons or falls.",
+          "hi": "लग्न में राहु से युत चन्द्रमा क्रूर ग्रह सहित हो और अष्टम में मंगल हो तो माता सहित अरिष्ट; सूर्य होने पर शस्त्र या पतन से गंभीर संकट।",
+          "domains": [
+            "longevity",
+            "health",
+            "mother",
+            "safety"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-036-SU-SET-SA-H1-MA-H8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:36",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Combust/setting Sun with Saturn in Lagna or Mars in 8th indicates critical risk in 3rd year",
+      "title_hi": "अस्त सूर्य के साथ लग्न में शनि या अष्टम में मंगल होने पर तीसरे वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.is_setting_or_combust",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house_from_lagna",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "MA.house_from_lagna",
+                "value": 8
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-036-SU-SET-SA-H1-MA-H8-O01",
+          "polarity": "CAUTION",
+          "en": "With the Sun setting (asta), Saturn in Lagna or Mars in the 8th indicates critical longevity risk in the 3rd year. Similarly, Moon unaspected by benefics with Rahu indicates risk in the 8th year.",
+          "hi": "सूर्य अस्त हो और लग्न में शनि अथवा अष्टम में मंगल हो तो तीसरे वर्ष में गंभीर अरिष्ट; इसी प्रकार राहुग्रस्त व अशुभदृष्ट चन्द्र होने पर आठवें वर्ष में संकट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-037-JU-MA-SIGN-H8-3YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:37",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in Mars's sign in 8th aspected by SU/MO/MA/SA and not Venus limits life to 3 years",
+      "title_hi": "मंगल की राशि में अष्टमस्थ गुरु सूर्य-चन्द्र-मंगल-शनि से दृष्ट व शुक्रदृष्टिहीन हो तो 3 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house_from_lagna",
+            "value": 8
+          },
+          {
+            "op": "IN",
+            "fact": "JU.sign",
+            "value": [
+              1,
+              8
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_MO",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_VE",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-037-JU-MA-SIGN-H8-3YR-O01",
+          "polarity": "CAUTION",
+          "en": "Jupiter placed in a Martian sign (Aries or Scorpio) in the 8th house, aspected by Sun, Moon, Mars, and Saturn, and unaspected by Venus, indicates critical risk in 3 years.",
+          "hi": "बृहस्पति मेष या वृश्चिक राशि में अष्टम भाव में हो, सूर्य, चन्द्र, मंगल व शनि से दृष्ट तथा शुक्र की दृष्टि से रहित हो तो 3 वर्ष की आयु।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source OCR 'प्रापयदि' for 'प्रापयति'."
+      ]
+    },
+    {
+      "rule_id": "SC-10-038-SA-RETRO-MA-SIGN-2YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Retrograde Saturn in Mars's sign in 6/8/Kendra aspected by strong Mars limits life to 2 years",
+      "title_hi": "मंगल की राशि में 6, 8 या केन्द्रस्थ वक्री शनि बली मंगल से दृष्ट हो तो 2 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.is_retrograde",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "SA.sign",
+            "value": [
+              1,
+              8
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "SA.house_from_lagna",
+            "value": [
+              1,
+              4,
+              6,
+              7,
+              8,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.aspected_by_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-038-SA-RETRO-MA-SIGN-2YR-O01",
+          "polarity": "CAUTION",
+          "en": "Retrograde Saturn occupying Aries or Scorpio in the 6th, 8th, or a Kendra house, aspected by a strong Mars, indicates longevity of 2 years.",
+          "hi": "वक्री शनि मेष या वृश्चिक राशि में 6, 8 या केन्द्र भाव में होकर बली मंगल से दृष्ट हो तो जातक दो वर्ष की आयु पाता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-039-SA-H1-H7-MO-SC-YAVANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in 7th or 1st with Moon in Lagna/Scorpio and benefics in Kendra (Yavana doctrine)",
+      "title_hi": "सप्तम या लग्न में शनि, लग्न/वृश्चिक में चन्द्र और केन्द्र में शुभ ग्रह होने पर शीघ्र अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "SA.house_from_lagna",
+            "value": [
+              1,
+              7
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.house_from_lagna",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.sign",
+                "value": 8
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-039-SA-H1-H7-MO-SC-YAVANA-O01",
+          "polarity": "CAUTION",
+          "en": "According to the Yavana teachers, Saturn in the 7th or Lagna, Moon in Lagna or Scorpio, and benefics in Kendras indicate immediate infant longevity risk.",
+          "hi": "यवन मत के अनुसार सप्तम या लग्न में शनि, लग्न या वृश्चिक में चन्द्र और केन्द्र में शुभ ग्रह होने पर नवजात को शीघ्र अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-040-JU-DEB-SANDHI-1MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter debilitated or in Mars's sign with birth in Sandhi limits life to 1 month",
+      "title_hi": "नीचस्थ या मंगल की राशि में गुरु और संधि में जन्म होने पर एक मास की आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "DIGNITY",
+                "fact": "JU.dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "IN",
+                "fact": "JU.sign",
+                "value": [
+                  1,
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.at_any_three_sandhis",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-040-JU-DEB-SANDHI-1MO-O01",
+          "polarity": "CAUTION",
+          "en": "When Jupiter is debilitated (Capricorn) or in Mars's sign (Aries/Scorpio) and birth occurs in any of the three sandhis, classical texts indicate critical risk within 1 month.",
+          "hi": "गुरु नीच राशि या मंगल की राशि में हो और तीनों में से किसी संधि में जन्म हो तो एक मास में गंभीर अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "birth_circumstances",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-041-CONVERGENT-SANDHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth at convergence of sign and tithi sandhi brings immediate risk (Friday exempt)",
+      "title_hi": "तिथि व राशि संधि के एक साथ होने पर जन्म से शीघ्र अरिष्ट (शुक्रवार को अपवाद)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "birth.at_rashi_sandhi",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.at_tithi_sandhi",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        "Exempt if born on Friday (Shukravara), per Nandika."
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-041-CONVERGENT-SANDHI-O01",
+          "polarity": "CAUTION",
+          "en": "Birth at the simultaneous convergence of sign sandhi and tithi sandhi indicates immediate critical risk; according to Nandika, birth on a Friday grants survival.",
+          "hi": "राशि संधि और तिथि संधि के एकत्र होने पर जन्म हो तो शीघ्र अरिष्ट; नन्दिक मत से शुक्रवार को जन्म होने पर जीवन-रक्षा होती है।",
+          "domains": [
+            "longevity",
+            "birth_circumstances",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-042-SHASHTHI-MA-NO-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth on Shashthi with Sun/Mars in Lagna, Gandanta, or Mrityuyoga risks immediate harm without Jupiter's aspect",
+      "title_hi": "षष्ठी तिथि, लग्न में सूर्य/मंगल, गण्डान्त या मृत्युयोग में गुरुदृष्टि के अभाव से शीघ्र अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "birth.tithi",
+            "value": 6
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "SU.house_from_lagna",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "MA.house_from_lagna",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna.is_in_gandanta",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "birth.in_mrityuyoga",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_JU",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        "Mitigated/protected when aspected by Jupiter."
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-042-SHASHTHI-MA-NO-JU-O01",
+          "polarity": "CAUTION",
+          "en": "Birth on the 6th tithi (Shashthi) with Sun or Mars in Lagna, in Gandanta, or in Mrityuyoga causes Mars to bring immediate critical peril unless aspected by Jupiter.",
+          "hi": "षष्ठी तिथि में लग्नस्थ सूर्य या मंगल, गण्डान्त अथवा मृत्युयोग में जन्म होने पर गुरु की दृष्टि न हो तो मंगल तत्काल अरिष्ट देता है।",
+          "domains": [
+            "longevity",
+            "birth_circumstances",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-043-MA-SA-OWN-DAY-RISING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars or Saturn rising on its own weekday with waning Moon and L1 outside Kendra causes swift risk",
+      "title_hi": "मंगलवार/शनिवार को क्रमशः मंगल/शनि लग्न में, क्षीण चन्द्र और लग्नेश केन्द्र बाहर होने पर शीघ्र अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "birth.weekday",
+                    "value": "TUESDAY"
+                  },
+                  {
+                    "op": "HOUSE",
+                    "fact": "MA.house_from_lagna",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "birth.weekday",
+                    "value": "SATURDAY"
+                  },
+                  {
+                    "op": "HOUSE",
+                    "fact": "SA.house_from_lagna",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "NOT_IN",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-043-MA-SA-OWN-DAY-RISING-O01",
+          "polarity": "CAUTION",
+          "en": "Mars rising on Tuesday (or Saturn rising on Saturday) accompanied by a waning Moon and the Lagna lord outside Kendras indicates swift critical risk.",
+          "hi": "मंगलवार को मंगल (या शनिवार को शनि) लग्न में हो, चन्द्रमा क्षीण हो और लग्नेश केन्द्र से बाहर हो तो शीघ्र आयु-संकट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-044-MO-MAL-1578912",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 1/5/7/8/9/12 with malefics and devoid of strong Venus/Mercury/Jupiter causes Balarishta",
+      "title_hi": "1, 5, 7, 8, 9 या 12 भाव में पापयुत चन्द्र बली शुभ ग्रहों से हीन हो तो अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house_from_lagna",
+            "value": [
+              1,
+              5,
+              7,
+              8,
+              9,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.with_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_or_aspected_by_strong_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-044-MO-MAL-1578912-O01",
+          "polarity": "CAUTION",
+          "en": "Moon occupying the 1st, 5th, 7th, 8th, 9th, or 12th house conjunct malefics, and neither conjunct nor aspected by strong Venus, Mercury, or Jupiter, indicates critical longevity risk.",
+          "hi": "चन्द्रमा 1, 5, 7, 8, 9 या 12 भाव में पाप ग्रहों से युत हो और बली शुक्र, बुध या गुरु से युत या दृष्ट न हो तो गंभीर अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-045-MAL-178-WANING-MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:45",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 1/7/8 with waning Moon, no benefic in Kendra, and no Jupiter aspect causes infant risk",
+      "title_hi": "1, 7, 8 में पाप, क्षीण चन्द्र, केन्द्र में शुभ नहीं और गुरुदृष्टि नहीं तो बालारिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses_1_7_8.have_malefics",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_JU",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-045-MAL-178-WANING-MO-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics in the 1st, 7th, and 8th houses with a waning Moon, no benefics in Kendras, and no aspect from Jupiter indicate classical infant longevity risk.",
+          "hi": "1, 7, 8 भावों में पाप ग्रह हों, क्षीण चन्द्रमा हो, केन्द्र में शुभ ग्रह न हों और गुरु की दृष्टि न हो तो बालारिष्ट योग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-045-FOUR-PLANETS-18912",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:45",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun, Moon, Mars, Saturn together in 1/8/9/12 without Jupiter aspect causes swift risk",
+      "title_hi": "सूर्य, चन्द्र, मंगल, शनि 1, 8, 9 या 12 भाव में एक साथ और गुरुदृष्टिहीन होने पर शीघ्र अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "SU.house_from_lagna",
+            "value": [
+              1,
+              8,
+              9,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.house_from_lagna",
+            "value": {
+              "ref": "SU.house_from_lagna"
+            }
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.house_from_lagna",
+            "value": {
+              "ref": "SU.house_from_lagna"
+            }
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.house_from_lagna",
+            "value": {
+              "ref": "SU.house_from_lagna"
+            }
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_JU",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-045-FOUR-PLANETS-18912-O01",
+          "polarity": "CAUTION",
+          "en": "Sun, Moon, Mars, and Saturn conjoined in the 1st, 8th, 9th, or 12th house without Jupiter's aspect indicate swift critical longevity risk.",
+          "hi": "सूर्य, चन्द्र, मंगल और शनि लग्न, 8, 9 या 12 भाव में एकत्र हों और गुरु की दृष्टि न हो तो शीघ्र गंभीर अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-046-SU-MO-H1-MAL-K8T",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:46",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon or Sun strong in Lagna with malefics in Kendra, 8th, and Trikona poses longevity risk",
+      "title_hi": "लग्न में बली चन्द्र/सूर्य और केन्द्र-अष्टम-त्रिकोण में पाप ग्रह होने पर अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "HOUSE",
+                    "fact": "MO.house_from_lagna",
+                    "value": 1
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MO.is_strong",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "HOUSE",
+                    "fact": "SU.house_from_lagna",
+                    "value": 1
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "SU.is_strong",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra_8_trikona.have_malefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-046-SU-MO-H1-MAL-K8T-O01",
+          "polarity": "CAUTION",
+          "en": "Strong Moon or Sun in Lagna accompanied by malefics occupying Kendra, 8th, and Trikona houses (or Venus, Sun, Moon conjoined) indicates classical longevity peril.",
+          "hi": "लग्न में बली चन्द्र या सूर्य हो और केन्द्र, अष्टम तथा त्रिकोण में पाप ग्रह हों (या शुक्र, सूर्य, चन्द्र एकत्र हों) तो अरिष्ट योग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-051-MO-MRITYUBHAGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:51",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in its Mrityubhaga degree indicates critical risk in that many years",
+      "title_hi": "मृत्युभाग अंश में स्थित चन्द्रमा उतने ही वर्षों में गंभीर अरिष्ट देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "MO.in_mrityubhaga",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-051-MO-MRITYUBHAGA-O01",
+          "polarity": "CAUTION",
+          "en": "When the Moon occupies its sign-specific Mrityubhaga degree (defined in vv. 47–50), classical texts indicate critical longevity risk in the number of years equal to that degree.",
+          "hi": "चन्द्रमा जिस राशि के मृत्युभाग अंश पर स्थित हो (श्लोक 47–50 की तालिका अनुसार), उतने ही वर्षों में गंभीर आयु-संकट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "dasha_timing"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Mrityubhaga degrees from vv. 47–50: Ar 20, Ta 25 (tattva), Ge 22, Cn 22, Le 21, Vi 1, Li 4, Sc 23, Sg 18, Cp 20, Aq unclear ('पंचेदुभागे' — 5 or 15), Pi 10."
+      ]
+    },
+    {
+      "rule_id": "SC-10-052-ENEMY-BENEFIC-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:52",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic inimical to both Lagna lord and Moon-sign lord in Lagna causes humoral health peril",
+      "title_hi": "लग्नेश और जन्मेश दोनों का शत्रु शुभ ग्रह लग्न में हो तो अपनी धातु से अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.has_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_benefic.enemy_to_L1_and_MO_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-052-ENEMY-BENEFIC-H1-O01",
+          "polarity": "CAUTION",
+          "en": "A natural benefic occupying the Lagna that is an enemy to both the Lagna lord and the Moon-sign lord classically brings mortal peril through the bodily humor/dhatu it governs.",
+          "hi": "लग्नेश और जन्मराशि स्वामी दोनों का शत्रु कोई शुभ ग्रह लग्न में स्थित हो तो वह अपनी धातु/दोष के प्रभाव से गंभीर अरिष्ट करता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "health_crisis",
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-053-MA-SU-SA-H8-1MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:53",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars, Sun, and Saturn in 8th house indicate critical risk within one month",
+      "title_hi": "अष्टम भाव में मंगल, सूर्य और शनि होने पर एक मास में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MA.house_from_lagna",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house_from_lagna",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-053-MA-SU-SA-H8-1MO-O01",
+          "polarity": "CAUTION",
+          "en": "Mars, Sun, and Saturn conjoined in the 8th house classically indicate critical longevity risk within 1 month.",
+          "hi": "अष्टम भाव में मंगल, सूर्य और शनि की युति होने पर एक मास में गंभीर अरिष्ट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-053-KE-H1-2MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:53",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu rising in Lagna indicates critical risk within two months",
+      "title_hi": "लग्न में केतु के उदय होने पर दो मास में गंभीर अरिष्ट",
+      "condition_tree": {
+        "op": "HOUSE",
+        "fact": "KE.house_from_lagna",
+        "value": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-053-KE-H1-2MO-O01",
+          "polarity": "CAUTION",
+          "en": "Ketu rising in the Lagna is classically indicated as bringing severe infant risk within 2 months.",
+          "hi": "लग्न में केतु स्थित होने पर दो मास के भीतर गंभीर अरिष्ट का शास्त्रीय संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-055-SU-H10-MA-MO-SIGN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:55",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in 10th in Mars or Moon sign, malefic-aspected and without benefics, causes swift risk",
+      "title_hi": "दशम भाव में मंगल या चन्द्र की राशि में सूर्य पापदृष्ट व शुभहीन हो तो शीघ्र अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 10
+          },
+          {
+            "op": "IN",
+            "fact": "SU.sign",
+            "value": [
+              1,
+              4,
+              8
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.with_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-055-SU-H10-MA-MO-SIGN-O01",
+          "polarity": "CAUTION",
+          "en": "Sun in the 10th house occupying Aries, Scorpio, or Cancer, aspected by malefics and devoid of benefic aspect or conjunction, indicates swift longevity peril.",
+          "hi": "दशम भाव में मेष, वृश्चिक या कर्क राशि में स्थित सूर्य पाप ग्रहों से दृष्ट तथा शुभ ग्रहों की युति-दृष्टि से रहित हो तो शीघ्र अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-056-VIHANGA-PASHA-D3-7YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:56",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna in Vihanga or Pasha drekkana afflicted by malefics indicates risk at 7 years",
+      "title_hi": "लग्न विहंग या पाश द्रेष्काण में होकर क्रूरयुत/दृष्ट हो तो सात वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna.drekkana_class",
+            "value": [
+              "VIHANGA",
+              "PASHA"
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lagna.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-056-VIHANGA-PASHA-D3-7YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the rising drekkana is classified as Vihanga (bird) or Pasha (noose/bondage) and is conjunct or aspected by malefics, classical risk occurs at 7 years.",
+          "hi": "लग्न का द्रेष्काण विहंग या पाश संज्ञक होकर क्रूर ग्रहों से युत या दृष्ट हो तो सात वर्ष की आयु में अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-057-FOUR-PLANET-CONJ-5YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:57",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Specific four-planet conjunctions (SU-MO-MA-JU, MA-JU-SA-MO, SU-SA-MA-MO) indicate risk in 5 years",
+      "title_hi": "सूर्य-चन्द्र-मंगल-गुरु, मंगल-गुरु-शनि-चन्द्र या सूर्य-शनि-मंगल-चन्द्र की युति से पाँच वर्ष में अरिष्ट",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "chart.conjunction_SU_MO_MA_JU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.conjunction_MA_JU_SA_MO",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.conjunction_SU_SA_MA_MO",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-057-FOUR-PLANET-CONJ-5YR-O01",
+          "polarity": "CAUTION",
+          "en": "Conjunction of Sun-Moon-Mars-Jupiter, Mars-Jupiter-Saturn-Moon, or Sun-Saturn-Mars-Moon in one sign indicates classical risk in 5 years.",
+          "hi": "सूर्य-चन्द्र-मंगल-गुरु, मंगल-गुरु-शनि-चन्द्र अथवा सूर्य-शनि-मंगल-चन्द्र के एक राशि में स्थित होने पर पाँच वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-058-SU-ME-NO-BEN-11YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:58",
+      "verse_start": "58",
+      "verse_end": "58",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury conjunct Sun without benefic aspect indicates risk in 11 years",
+      "title_hi": "सूर्य से युत बुध शुभदृष्टि से रहित होने पर ग्यारह वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "ME.conjunct_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-058-SU-ME-NO-BEN-11YR-O01",
+          "polarity": "CAUTION",
+          "en": "Mercury conjunct the Sun, lacking protective benefic aspect, classically indicates critical longevity risk in 11 years.",
+          "hi": "सूर्य के साथ बुध स्थित हो और शुभ ग्रहों की दृष्टि न हो तो ग्यारह वर्ष की आयु में अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source text reads 'सौम्यैर्दृष्टो', contextually understood as 'न सौम्यैर्दृष्टो' or 'असौम्यैर्दृष्टो' (unaspected by benefics / aspected by malefics)."
+      ]
+    },
+    {
+      "rule_id": "SC-10-059-WANING-MO-SU-SA-MA-7YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:59",
+      "verse_start": "59",
+      "verse_end": "59",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in Lagna or Venus sign with Sun, Saturn, Mars and no Jupiter aspect indicates risk in 7 years",
+      "title_hi": "लग्न या शुक्र की राशि में क्षीण चन्द्र सूर्य-शनि-मंगल सहित और गुरुदृष्टिहीन हो तो सात वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.house_from_lagna",
+                "value": 1
+              },
+              {
+                "op": "IN",
+                "fact": "MO.sign",
+                "value": [
+                  2,
+                  7
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_JU",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-059-WANING-MO-SU-SA-MA-7YR-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon in Lagna or in a Venusian sign (Taurus/Libra) with Sun, Saturn, and Mars, and unaspected by Jupiter, indicates critical risk in 7 years.",
+          "hi": "लग्न में या शुक्र की राशि (वृष/तुला) में क्षीण चन्द्र सूर्य, शनि व मंगल से युत हो और गुरु से दृष्ट न हो तो सात वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-060-COMBUST-MA-SA-4YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:60",
+      "verse_start": "60",
+      "verse_end": "60",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Combust Mars in Kendra conjunct or aspected by Saturn indicates risk in 4 years",
+      "title_hi": "केन्द्र में अस्त मंगल शनि से युत या दृष्ट होने पर चार वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MA.is_combust",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "MA.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MA.conjunct_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_SA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-060-COMBUST-MA-SA-4YR-O01",
+          "polarity": "CAUTION",
+          "en": "Combust Mars (ravimushitatanuh) placed in a Kendra, conjunct or aspected by Saturn, classically indicates critical risk in 4 years.",
+          "hi": "केन्द्र में सूर्य से अस्त मंगल शनि द्वारा दृष्ट या युत हो तो चार वर्ष की आयु में गंभीर अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-061-MO-8-FROM-L1-3YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:61",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in 8th from Lagna lord aspected by malefics without benefics indicates risk in 3 years",
+      "title_hi": "लग्नेश से अष्टम में क्षीण चन्द्र केवल पाप ग्रहों से दृष्ट होने पर तीन वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house_from_L1",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-061-MO-8-FROM-L1-3YR-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon positioned in the 8th house from the Lagna lord, aspected by malefics and not by benefics, indicates critical risk in 3 years.",
+          "hi": "लग्नेश से अष्टम भाव में क्षीण चन्द्रमा स्थित होकर पाप ग्रहों से दृष्ट व शुभ ग्रहों से अदृष्ट हो तो तीन वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-062-L1-12-FROM-MO-9YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:62",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic Lagna lord in 12th from Moon aspected by malefics indicates risk in 9 years",
+      "title_hi": "पापी लग्नेश चन्द्र से द्वादश में क्रूरदृष्ट होने पर नौ वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.is_natural_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.house_from_MO",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-062-L1-12-FROM-MO-9YR-O01",
+          "polarity": "CAUTION",
+          "en": "When a malefic Lagna lord is placed in the 12th from the Moon and aspected by malefics (or Moon's navamsha lord is similarly situated), classical risk occurs in 9 years.",
+          "hi": "पाप ग्रह लग्नेश होकर चन्द्रमा से बारहवें भाव में क्रूर ग्रहों से दृष्ट हो तो बालक को नौ वर्ष की आयु में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-063-BEN-VIS-MAL-INV-RA-H1-5YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:63",
+      "verse_start": "63",
+      "verse_end": "63",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in visible half, malefics in invisible half, and afflicted Rahu in Lagna indicates risk in 5 years",
+      "title_hi": "दृश्य भावों में शुभ, अदृश्य में पाप और लग्न में पापयुत राहु होने पर पाँच वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_benefics_in_visible_half",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.all_malefics_in_invisible_half",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house_from_lagna",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "RA.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "RA.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-063-BEN-VIS-MAL-INV-RA-H1-5YR-O01",
+          "polarity": "CAUTION",
+          "en": "When all benefics are in the visible hemisphere (houses 7–12), all malefics in the invisible hemisphere (houses 1–6), and Rahu is in Lagna conjunct or aspected by malefics, risk occurs in 5 years.",
+          "hi": "सभी शुभ ग्रह दृश्य अर्ध (7–12) में और सभी पाप ग्रह अदृश्य अर्ध (1–6) में हों तथा लग्न में राहु पापयुत या पापदृष्ट हो तो पाँच वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-064-RA-H7-SU-MO-12YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:64",
+      "verse_start": "64",
+      "verse_end": "64",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in 7th aspected by Sun and Moon without benefic aspect indicates risk in 12 years",
+      "title_hi": "सप्तम भाव में राहु सूर्य-चन्द्र से दृष्ट व शुभदृष्टिहीन हो तो बारह वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "RA.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.aspected_by_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.aspected_by_MO",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-064-RA-H7-SU-MO-12YR-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu placed in the 7th house, aspected by both Sun and Moon and devoid of benefic aspect, classically indicates critical risk in 12 years.",
+          "hi": "सप्तम भाव में राहु स्थित हो, सूर्य व चन्द्र से दृष्ट हो तथा शुभ ग्रहों की दृष्टि न हो तो बारह वर्ष की आयु में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-065-RA-FIXED-H1-17YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:65",
+      "verse_start": "65",
+      "verse_end": "65",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in Aquarius, Scorpio, or Leo Lagna afflicted by malefics without Jupiter indicates risk in 17 years",
+      "title_hi": "कुम्भ, वृश्चिक या सिंह लग्न में राहु पापदृष्ट व गुरुहीन होने पर सत्तरह वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna.sign",
+            "value": [
+              5,
+              8,
+              11
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.conjunct_JU",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_JU",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-065-RA-FIXED-H1-17YR-O01",
+          "polarity": "CAUTION",
+          "en": "When Leo, Scorpio, or Aquarius rises containing Rahu, aspected by malefics, and neither conjunct nor aspected by Jupiter, classical risk occurs in 17 years.",
+          "hi": "सिंह, वृश्चिक या कुम्भ लग्न में राहु हो, पाप ग्रहों से दृष्ट हो तथा गुरु की युति या दृष्टि से रहित हो तो सत्रहवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-066-WANING-MO-RA-DAYS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:66",
+      "verse_start": "66",
+      "verse_end": "66",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon aspected by malefics, especially Rahu, causes immediate risk within days",
+      "title_hi": "पाप ग्रहों विशेषतः राहु से दृष्ट क्षीण चन्द्र होने पर कुछ दिनों में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_RA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-066-WANING-MO-RA-DAYS-O01",
+          "polarity": "CAUTION",
+          "en": "A waning Moon aspected by malefics—especially Rahu—indicates severe immediate peril within a few days.",
+          "hi": "क्षीण चन्द्रमा पाप ग्रहों से, विशेषतः राहु से दृष्ट होने पर कुछ ही दिनों में गंभीर अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-067-MO-LORD-L1-SU-6812-12YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:67",
+      "verse_start": "67",
+      "verse_end": "67",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon-sign lord and Lagna lord in 6/8/12 conjunct Sun without benefic indicates risk in 12 years",
+      "title_hi": "जन्मेश व लग्नेश 6, 8 या 12 में सूर्ययुत व शुभहीन होने पर बारह वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO_sign_lord.house_from_lagna",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO_sign_lord.conjunct_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.conjunct_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.with_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-067-MO-LORD-L1-SU-6812-12YR-O01",
+          "polarity": "CAUTION",
+          "en": "When both the Moon-sign lord and Lagna lord occupy the 6th, 8th, or 12th houses conjunct the Sun, and are neither joined nor aspected by benefics, classical risk occurs in 12 years.",
+          "hi": "जन्मेश और लग्नेश लग्न से 6, 8 या 12 भाव में सूर्य से युत हों और शुभ ग्रहों की युति-दृष्टि से रहित हों तो बारह वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-068-L1-H7-DEFEATED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:68",
+      "verse_start": "68",
+      "verse_end": "68",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord defeated by a malefic in the 7th indicates critical risk at 3× sign number",
+      "title_hi": "सप्तम भाव में पाप ग्रह से पराजित लग्नेश राशि-संख्या के तिगुने समय में अरिष्ट देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.defeated_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-068-L1-H7-DEFEATED-O01",
+          "polarity": "CAUTION",
+          "en": "When the Lagna lord is defeated in planetary war by a malefic in the 7th house, classical risk is calculated at three times the occupied sign number (in years or months).",
+          "hi": "लग्नेश सप्तम भाव में पाप ग्रह से पराजित हो तो उस राशि की संख्या को तिगुना करने पर प्राप्त वर्षों या मासों में अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source leaves ambiguous whether the resulting count is in years or months ('वर्षे मासे न संदेहः')."
+      ]
+    },
+    {
+      "rule_id": "SC-10-069-SU-MO-MA-H5-9YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:69",
+      "verse_start": "69",
+      "verse_end": "69",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun, Moon, and Mars conjunct in 5th without benefic indicates risk in 9th year",
+      "title_hi": "पंचम भाव में सूर्य-चन्द्र-मंगल शुभहीन होकर युत हों तो नौवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.has_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-069-SU-MO-MA-H5-9YR-O01",
+          "polarity": "CAUTION",
+          "en": "Sun, Moon, and Mars conjoined in the 5th house without benefic association indicate critical risk in the 9th year.",
+          "hi": "सूर्य, चन्द्र और मंगल पंचम भाव में शुभ ग्रहों से रहित होकर युत हों तो नौवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-070-L1-H1-MAL-INV-4MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:70",
+      "verse_start": "70",
+      "verse_end": "70",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in Lagna with all malefics in invisible half indicates risk in 4th month",
+      "title_hi": "लग्नेश लग्न में और सभी पाप ग्रह अदृश्य भावों में होने पर चौथे मास में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.all_malefics_in_invisible_half",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-070-L1-H1-MAL-INV-4MO-O01",
+          "polarity": "CAUTION",
+          "en": "When the Lagna lord occupies the Lagna and all malefics reside in the invisible half (houses 1–6), classical texts indicate critical risk in the 4th month.",
+          "hi": "लग्नेश लग्न में स्थित हो और सभी पाप ग्रह अदृश्य अर्ध (1–6 भावों) में हों तो चौथे महीने में गंभीर अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source OCR 'गरणं' clearly represents 'मरणं' (death/critical risk)."
+      ]
+    },
+    {
+      "rule_id": "SC-10-071-SU-SA-H8-12YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:71",
+      "verse_start": "71",
+      "verse_end": "71",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Leo Moon (Sun as Moon-sign lord) with Sun and Saturn in 8th indicates risk in 12th year",
+      "title_hi": "सिंह राशि के चन्द्र के साथ अष्टम में सूर्य-शनि युति बारहवें वर्ष में अरिष्ट देती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.sign",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house_from_lagna",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-071-SU-SA-H8-12YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the Sun is Moon-sign lord (Leo Moon) and is conjunct its son Saturn in the 8th house from Lagna, classical risk occurs in the 12th year.",
+          "hi": "सिंह राशि में चन्द्रमा हो और अष्टम भाव में सूर्य अपने पुत्र शनि के साथ युत हो तो बारहवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-072-MAL-H6-H8-L1-APOKLIMA-16YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:72",
+      "verse_start": "72",
+      "verse_end": "72",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 6th and 8th without benefic aspect and Lagna lord in Apoklima indicates risk in 16th year",
+      "title_hi": "6 व 8 भाव में शुभदृष्टिहीन पाप और आपोक्लिम में लग्नेश होने पर सोलहवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_6.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_6.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "IN",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": [
+              3,
+              6,
+              9,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-072-MAL-H6-H8-L1-APOKLIMA-16YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the 6th and 8th houses contain malefics unaspected by benefics and the Lagna lord is in an Apoklima house (3, 6, 9, 12), classical risk occurs in the 16th year.",
+          "hi": "छठे और आठवें भाव में पाप ग्रह हों और शुभ दृष्टि न हो तथा लग्नेश आपोक्लिम (3, 6, 9, 12) में हो तो सोलहवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-073-L1-L8-EXCH-18YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:73",
+      "verse_start": "73",
+      "verse_end": "73",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord and 8th lord in exchange without benefics (or in 6/12 with Jupiter) indicates risk in 18th year",
+      "title_hi": "लग्नेश व अष्टमेश का शुभहीन परिवर्तन अथवा गुरुसहित 6/12 स्थिति अट्ठारहवें वर्ष में अरिष्ट देती है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_1_lord.exchange_with_L8",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_1_lord.with_benefic",
+                "value": false
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "house_1_lord.house_from_lagna",
+                "value": [
+                  6,
+                  12
+                ]
+              },
+              {
+                "op": "IN",
+                "fact": "house_8_lord.house_from_lagna",
+                "value": [
+                  6,
+                  12
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_1_lord.conjunct_JU",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-073-L1-L8-EXCH-18YR-O01",
+          "polarity": "CAUTION",
+          "en": "Lagna lord and 8th lord in mutual sign exchange devoid of benefic support, or placed in the 6th/12th conjunct Jupiter, indicate classical risk in the 18th year.",
+          "hi": "लग्नेश और अष्टमेश शुभ प्रभाव रहित होकर परस्पर राशि परिवर्तन में हों अथवा 6/12 भाव में गुरु से युत हों तो अट्ठारहवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-074-MAL-KENDRA-MO-20YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:74",
+      "verse_start": "74",
+      "verse_end": "74",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in Kendras with Moon unaspected by benefics (or Moon in 6/8) limits life to 20 years",
+      "title_hi": "चन्द्र सहित केन्द्र में शुभदृष्टिहीन पाप अथवा 6/8 में चन्द्र होने पर बीस वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "kendra.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "MO.house_from_lagna",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10
+                ]
+              },
+              {
+                "op": "IN",
+                "fact": "MO.house_from_lagna",
+                "value": [
+                  6,
+                  8
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-074-MAL-KENDRA-MO-20YR-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics occupying Kendras with the Moon, unaspected by benefics—or Moon placed in the 6th or 8th house under the same affliction—limit classical longevity to 20 years.",
+          "hi": "चन्द्रमा सहित केन्द्र में पाप ग्रह शुभ दृष्टि से रहित हों अथवा चन्द्र छठे या आठवें भाव में हो तो बालक केवल बीस वर्ष जीवित रहता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-075-SU-JU-SC-H1-22YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:75",
+      "verse_start": "75",
+      "verse_end": "75",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Jupiter in Scorpio Lagna with 8th lord in Kendra indicates risk in 22nd year",
+      "title_hi": "वृश्चिक लग्न में सूर्य-गुरु और केन्द्र में अष्टमेश होने पर बाईसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-075-SU-JU-SC-H1-22YR-O01",
+          "polarity": "CAUTION",
+          "en": "Sun conjunct Jupiter in Scorpio Lagna accompanied by the 8th lord in a Kendra classically indicates critical risk in the 22nd year.",
+          "hi": "वृश्चिक लग्न में गुरु के साथ सूर्य हो और अष्टमेश केन्द्र में हो तो बाईसवें वर्ष में निश्चित अरिष्ट का संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-076-MO-RA-H7-H8-JU-H1-22YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:76",
+      "verse_start": "76",
+      "verse_end": "76",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct Rahu in 7th or 8th with Jupiter in Lagna indicates risk in 22nd year",
+      "title_hi": "लग्न में गुरु और सप्तम या अष्टम में राहु-चन्द्र युति बाईसवें वर्ष में अरिष्ट देती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "MO.house_from_lagna",
+            "value": [
+              7,
+              8
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_RA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-076-MO-RA-H7-H8-JU-H1-22YR-O01",
+          "polarity": "CAUTION",
+          "en": "Moon conjunct Rahu in the 7th or 8th house while Jupiter occupies the Lagna classically indicates critical risk in the 22nd year.",
+          "hi": "लग्न में देवगुरु बृहस्पति हों और सप्तम या अष्टम भाव में राहु से युत चन्द्रमा हो तो बाईसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-077-L1-PAPAKARTARI-25YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:77",
+      "verse_start": "77",
+      "verse_end": "77",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord hemmed by malefics without benefics (in father's birth star) indicates risk in 25th year",
+      "title_hi": "लग्नेश शुभहीन पापकर्तरी में हो व पिता के जन्म-नक्षत्र में जन्म हो तो पच्चीसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.is_papakartari",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.with_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.in_father_nakshatra",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-077-L1-PAPAKARTARI-25YR-O01",
+          "polarity": "CAUTION",
+          "en": "Lagna lord hemmed between malefics without benefic association, for one born in the father's birth nakshatra/rashi, indicates critical risk in the 25th year.",
+          "hi": "लग्नेश शुभ ग्रह के बिना दो पाप ग्रहों के मध्य (पापकर्तरी) हो और पिता के जन्म-नक्षत्र/राशि में जन्म हो तो पच्चीसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health",
+            "father"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-078-SA-H1-ENEMY-26-27YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:78",
+      "verse_start": "78",
+      "verse_end": "78",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn rising in enemy sign with benefics in Apoklima indicates risk in 26th or 27th year",
+      "title_hi": "लग्न में शत्रुराशिस्थ शनि और आपोक्लिम में शुभ ग्रह होने पर 26वें या 27वें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SA.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "SA.dignity",
+            "value": "ENEMY"
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.all_benefics_in_apoklima",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-078-SA-H1-ENEMY-26-27YR-O01",
+          "polarity": "CAUTION",
+          "en": "Saturn rising in the Lagna in an enemy sign while benefics occupy Apoklima houses (3, 6, 9, 12) classically indicates risk in the 26th or 27th year.",
+          "hi": "शनि शत्रु राशि में होकर लग्न में हो और शुभ ग्रह आपोक्लिम (3, 6, 9, 12) भावों में हों तो 26वें या 27वें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-079-MO-SA-SU-H8-29YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:79",
+      "verse_start": "79",
+      "verse_end": "79",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct Saturn with Sun in the 8th indicates risk in 29th year",
+      "title_hi": "शनि से युत चन्द्र और अष्टम में सूर्य होने पर उनतीसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_SA",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-079-MO-SA-SU-H8-29YR-O01",
+          "polarity": "CAUTION",
+          "en": "Moon conjunct Saturn accompanied by the Sun in the 8th house classically indicates critical risk in the 29th year.",
+          "hi": "चन्द्रमा शनि के साथ युत हो और सूर्य अष्टम भाव में स्थित हो तो उनतीसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-080-MAL-18-BEN-OUT-28YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:80",
+      "verse_start": "80",
+      "verse_end": "80",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 1st and 8th with benefics outside Kendras indicates risk in 28th year",
+      "title_hi": "लग्न व अष्टम में पाप ग्रह और शुभ ग्रह केन्द्र बाहर होने पर अट्ठाईसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-080-MAL-18-BEN-OUT-28YR-O01",
+          "polarity": "CAUTION",
+          "en": "Malefics occupying the 1st and 8th (and related house) while benefics are placed outside the Kendras indicate classical risk in the 28th year.",
+          "hi": "लग्न, अष्टम (आदि) में पाप ग्रह हों और शुभ ग्रह केन्द्र से बाहर स्थित हों तो अट्ठाईसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source OCR 'जन्माष्टयार्गस्थाः' is slightly corrupt (likely refers to 1st, 8th, and 3rd/10th houses)."
+      ]
+    },
+    {
+      "rule_id": "SC-10-081-MO-BETWEEN-L1-L8-30YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:81",
+      "verse_start": "81",
+      "verse_end": "81",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon between Lagna lord and 8th lord with Jupiter in 12th indicates risk in 27th or 30th year",
+      "title_hi": "लग्नेश व अष्टमेश के बीच चन्द्र और द्वादश में गुरु होने पर 27वें या 30वें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.between_L1_and_L8",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house_from_lagna",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-081-MO-BETWEEN-L1-L8-30YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the Moon is positioned between the Lagna lord and the 8th lord while Jupiter occupies the 12th house, classical risk occurs in the 27th or 30th year.",
+          "hi": "चन्द्रमा लग्नेश और अष्टमेश के मध्य में स्थित हो और बृहस्पति बारहवें भाव में हो तो 27वें या 30वें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-082-L8-AFFLICTED-28YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:82",
+      "verse_start": "82",
+      "verse_end": "82",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic 8th lord aspected by Jupiter and malefics (or Moon-sign lord in 8th) indicates risk in 28th year",
+      "title_hi": "पापी अष्टमेश गुरु व पाप दृष्ट हो या अष्टम में जन्मेश हो तो अट्ठाईसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_8_lord.is_natural_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_8_lord.aspected_by_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_8_lord.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO_sign_lord.house_from_lagna",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-082-L8-AFFLICTED-28YR-O01",
+          "polarity": "CAUTION",
+          "en": "A malefic 8th lord aspected by both Jupiter and malefics—or the Moon-sign lord placed in the 8th—classically indicates critical risk in the 28th year.",
+          "hi": "पाप ग्रह अष्टमेश होकर गुरु व पाप ग्रहों से दृष्ट हो अथवा जन्मराशि स्वामी अष्टम भाव में हो तो अट्ठाईसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-083-L8-KENDRA-32YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:83",
+      "verse_start": "83",
+      "verse_end": "83",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord in Kendra with strong Lagna indicates longevity of 30 or 32 years",
+      "title_hi": "अष्टमेश केन्द्र में व बलवान लग्न होने पर 30 या 32 वर्ष की आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-083-L8-KENDRA-32YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the 8th lord occupies a Kendra and the Lagna is strong, classical longevity is stated as 30 or 32 years.",
+          "hi": "अष्टमेश केन्द्र में स्थित हो और लग्न बलवान हो तो जातक 30 या 32 वर्ष तक जीवित रहता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-084-H8-D9-SA-MAL-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:84",
+      "verse_start": "84",
+      "verse_end": "84",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th sign/navamsha with Saturn, strong malefic in Lagna, and benefics outside Kendra indicates Alpayu",
+      "title_hi": "अष्टम राशि/नवांश शनि सहित, लग्न में बली पाप व शुभ ग्रह केन्द्र बाहर होने पर अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_8_d9.with_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.has_strong_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-084-H8-D9-SA-MAL-H1-O01",
+          "polarity": "CAUTION",
+          "en": "When the 8th sign or navamsha from Lagna is joined with Saturn, a strong malefic occupies Lagna, and benefics lie outside Kendras, Alpayu (short life bracket, context ~30–32 years) is indicated.",
+          "hi": "लग्न से अष्टम राशि या नवांश शनि से युत हो, लग्न में बली पाप ग्रह हो और शुभ ग्रह केन्द्र से बाहर हों तो अल्पायु योग बनता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "No explicit year count is stated in v84 itself; contextually continues the 30–32 year section."
+      ]
+    },
+    {
+      "rule_id": "SC-10-085-TWO-MAL-H1-MO-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:85",
+      "verse_start": "85",
+      "verse_end": "85",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Two malefics conjunct in Lagna aspected by malefics with Moon in 12th indicates short life bracket",
+      "title_hi": "लग्न में दो पाप ग्रह पापदृष्ट और द्वादश में चन्द्र होने पर सीमित आयु (~30–32 वर्ष)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1.malefic_count_gte_2",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-085-TWO-MAL-H1-MO-H12-O01",
+          "polarity": "CAUTION",
+          "en": "Two mutually conjoined malefics in Lagna aspected by malefics, with the Moon placed in the 12th house, indicate a restricted maximum longevity matching the surrounding ~30–32 year bracket.",
+          "hi": "लग्न में परस्पर युत दो क्रूर ग्रह पाप ग्रहों से दृष्ट हों और द्वादश भाव में चन्द्रमा हो तो पूर्वोक्त सीमित अल्पायु योग (~30–32 वर्ष) होता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'परमायुस्तथैव हि' references the longevity span of the preceding verse (~30–32 years)."
+      ]
+    },
+    {
+      "rule_id": "SC-10-086-LMO-L8-KENDRA-22YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:86",
+      "verse_start": "86",
+      "verse_end": "86",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon-sign lord and 8th lord in Kendra, planet in 8th, malefics in Kendra without benefics -> 22nd year risk",
+      "title_hi": "जन्मेश व अष्टमेश केन्द्र में, अष्टम में ग्रह और केन्द्र शुभहीन/पापयुत होने पर बाईसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO_sign_lord.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.is_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-086-LMO-L8-KENDRA-22YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the Moon-sign lord and 8th lord occupy Kendras, any planet occupies the 8th, and Kendras are devoid of benefics while occupied by malefics, classical risk occurs in the 22nd year.",
+          "hi": "जन्मेश और अष्टमेश केन्द्र में हों, अष्टम भाव में कोई ग्रह हो और केन्द्र शुभ ग्रहों से हीन तथा पाप ग्रहों से युत हों तो बाईसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-087-WANING-MO-SU-L8-32YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:87",
+      "verse_start": "87",
+      "verse_end": "87",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon conjunct Sun, 8th lord in Kendra/8th, and weak malefic-joined Lagna -> 32nd year risk",
+      "title_hi": "सूर्ययुत क्षीण चन्द्र, अष्टमेश केन्द्र/अष्टम में और बलहीन पापयुत लग्न से बत्तीसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_SU",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              8,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.with_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-087-WANING-MO-SU-L8-32YR-O01",
+          "polarity": "CAUTION",
+          "en": "Waning Moon conjunct Sun, 8th lord in a Kendra or the 8th house, and a weak Lagna joined by malefics classically indicate critical risk in the 32nd year.",
+          "hi": "क्षीण चन्द्रमा सूर्य से युत हो, अष्टमेश केन्द्र या अष्टम में हो और लग्न बलहीन होकर पाप ग्रहों से युत हो तो बत्तीसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-088-L1-L8-CONJ-MAL-27YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:88",
+      "verse_start": "88",
+      "verse_end": "88",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord and 8th lord conjunct with malefics and without benefics indicates risk in 27th year",
+      "title_hi": "लग्नेश और अष्टमेश शुभहीन होकर पापयुत हों तो सत्ताईसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.conjunct_L8",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.with_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.with_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-088-L1-L8-CONJ-MAL-27YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the Lagna lord and 8th lord are conjunct, devoid of benefic association, and joined by malefics, classical risk occurs in the 27th year.",
+          "hi": "लग्नेश और अष्टमेश की युति हो, वे शुभ ग्रह से अयुक्त और पाप ग्रह से युत हों तो सत्ताईसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-089-L8-KENDRA-BEN-MAX30",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:89",
+      "verse_start": "89",
+      "verse_end": "89",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 12th with Mercury and weak chart with 8th lord in Kendra caps longevity at 30 years",
+      "title_hi": "द्वादश में चन्द्र-बुध और बलहीन कुंडली में अष्टमेश केन्द्रस्थ होने पर अधिकतम 30 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 12
+          },
+          {
+            "op": "IN",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_8_lord.with_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_8_lord.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.overall_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-089-L8-KENDRA-BEN-MAX30-O01",
+          "polarity": "CAUTION",
+          "en": "When the chart is devoid of strength, the 8th lord occupies a Kendra with or aspected by benefics, and Moon is in the 12th (with Mercury/5th), maximum longevity does not exceed 30 years.",
+          "hi": "बलहीन कुंडली में द्वादश भावस्थ चन्द्र (बुध सहित) और शुभयुत/दृष्ट अष्टमेश केन्द्र में हो तो परमायु 30 वर्ष से अधिक नहीं होती।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'लग्नाद्विलोमे ससुतश्च चन्द्रो' — 'विलोमे' may mean 12th house or opposing/retrograde placement; 'ससुत' may mean conjunct Mercury or 5th lord."
+      ]
+    },
+    {
+      "rule_id": "SC-10-090-L8-925-L1-H8-24YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:90",
+      "verse_start": "90",
+      "verse_end": "90",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord in 9th/2nd/5th and Lagna lord in 8th with malefics limits life to 24 years",
+      "title_hi": "अष्टमेश 9/2/5 में और लग्नेश पापसहित अष्टम में होने पर चौबीस वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": [
+              2,
+              5,
+              9
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.with_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-090-L8-925-L1-H8-24YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the 8th lord occupies the 9th, 2nd, or 5th house and the Lagna lord resides in the 8th with malefics (even with benefic aspect), classical longevity is limited to 24 years.",
+          "hi": "अष्टमेश नवम, द्वितीय या पंचम भाव में हो और लग्नेश पाप ग्रहों के साथ अष्टम में हो तो शुभ दृष्टि होने पर भी जातक केवल 24 वर्ष जीवित रहता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-091-L8-H1-L1-WEAK-30YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:91",
+      "verse_start": "91",
+      "verse_end": "91",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord in Lagna with weak Lagna lord indicates longevity of about 30 years",
+      "title_hi": "अष्टमेश लग्न में और लग्नेश बलहीन होने पर लगभग 30 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-091-L8-H1-L1-WEAK-30YR-O01",
+          "polarity": "CAUTION",
+          "en": "When the 8th lord occupies the Lagna and the Lagna lord is devoid of strength, the native lives approximately 30 years and not much beyond.",
+          "hi": "अष्टमेश लग्न में स्थित हो और लग्नेश बलहीन हो तो जातक लगभग 30 वर्ष तक ही जीवित रहता है, उससे अधिक नहीं।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-092-MO-L1-APOKLIMA-30YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:92",
+      "verse_start": "92",
+      "verse_end": "92",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak, malefic-aspected Moon and Lagna lord in Apoklima indicate ~30-year longevity",
+      "title_hi": "बलहीन व पापदृष्ट चन्द्र और लग्नेश दोनों आपोक्लिम में होने पर लगभग 30 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house_from_lagna",
+            "value": [
+              3,
+              6,
+              9,
+              12
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": [
+              3,
+              6,
+              9,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-092-MO-L1-APOKLIMA-30YR-O01",
+          "polarity": "CAUTION",
+          "en": "When both Moon and Lagna lord are placed in Apoklima houses (3, 6, 9, 12), devoid of strength, and aspected by malefics, longevity is similarly limited to about 30 years.",
+          "hi": "चन्द्रमा और लग्नेश दोनों आपोक्लिम भावों (3, 6, 9, 12) में बलहीन होकर पाप ग्रहों से दृष्ट हों तो पूर्वोक्त लगभग 30 वर्ष की आयु होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-093-JU-VE-KENDRA-L1-APOKLIMA-36YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:93",
+      "verse_start": "93",
+      "verse_end": "93",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter and Venus in Kendra, Lagna lord with malefic in Apoklima, twilight birth -> 36 years",
+      "title_hi": "केन्द्र में गुरु-शुक्र, आपोक्लिम में पापयुत लग्नेश और संध्या में जन्म होने पर 36 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "JU.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "VE.house_from_lagna",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "house_1_lord.house_from_lagna",
+            "value": [
+              3,
+              6,
+              9,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1_lord.with_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.at_sandhya",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-093-JU-VE-KENDRA-L1-APOKLIMA-36YR-O01",
+          "polarity": "CAUTION",
+          "en": "Jupiter and Venus in Kendras, the Lagna lord conjunct a malefic in an Apoklima house, and birth at twilight (sandhya) indicate a longevity of 36 years.",
+          "hi": "गुरु और शुक्र केन्द्र में हों, लग्नेश पाप ग्रह सहित आपोक्लिम में हो और संध्याकाल में जन्म हो तो आयु 36 वर्ष होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-094-SU-H1-ENEMY-36YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:94",
+      "verse_start": "94",
+      "verse_end": "94",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak Sun in Lagna in enemy sign, Papakartari, and no benefic aspect caps longevity at 36 years",
+      "title_hi": "लग्न में पापकर्तरी, शत्रुराशिस्थ, बलहीन व शुभदृष्टिहीन सूर्य से अधिकतम 36 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.is_papakartari",
+            "value": true
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "SU.dignity",
+            "value": "ENEMY"
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-094-SU-H1-ENEMY-36YR-O01",
+          "polarity": "CAUTION",
+          "en": "Sun in Lagna hemmed between malefics, in an enemy sign, devoid of strength, and unaspected by benefics caps maximum longevity at 36 years.",
+          "hi": "लग्न में स्थित सूर्य पापकर्तरी में हो, शत्रु राशि में हो, बलहीन हो और शुभ ग्रहों से अदृष्ट हो तो परमायु 36 वर्ष होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-10-095-MA-MO-H1-MANDI-36YR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:95",
+      "verse_start": "95",
+      "verse_end": "95",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars and Moon in Lagna, no benefics in Kendra/8th, and Mandi rising indicates risk in 36th year",
+      "title_hi": "लग्न में मंगल-चन्द्र, केन्द्र/अष्टम में शुभ ग्रह नहीं और मान्दि उदय में जन्म हो तो छत्तीसवें वर्ष में अरिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MA.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.has_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.has_benefic",
+            "value": false
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MANDI.house_from_lagna",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-10-095-MA-MO-H1-MANDI-36YR-O01",
+          "polarity": "CAUTION",
+          "en": "Mars and Moon occupying the Lagna with no benefics in Kendras or the 8th house, and birth occurring when Mandi rises, indicate critical risk in the 36th year.",
+          "hi": "लग्न में मंगल और चन्द्रमा हों, केन्द्र व अष्टम में शुभ ग्रह न हों तथा मान्दि के उदय काल में जन्म हो तो छत्तीसवें वर्ष में अरिष्ट।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

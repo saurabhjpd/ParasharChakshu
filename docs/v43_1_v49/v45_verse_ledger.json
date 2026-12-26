@@ -1,28 +1,28 @@
 {
   "summary": {
     "total_verses": 3076,
-    "unique_converted_verses": 1185,
-    "total_converted_rules": 1685,
+    "unique_converted_verses": 1417,
+    "total_converted_rules": 1960,
     "status_counts": {
-      "CONVERTED_TO_DRAFT_RULE": 1185,
-      "DEFINITION_OR_CALCULATION": 254,
+      "CONVERTED_TO_DRAFT_RULE": 1417,
+      "DEFINITION_OR_CALCULATION": 252,
       "NON_PREDICTIVE_SKIPPED": 50,
-      "OCR_UNCERTAIN_PENDING_REVIEW": 194,
-      "PENDING_SEMANTIC_CONVERSION": 1393
+      "OCR_UNCERTAIN_PENDING_REVIEW": 177,
+      "PENDING_SEMANTIC_CONVERSION": 1180
     },
     "by_book": {
       "PHALADEEPIKA": {
-        "CONVERTED_TO_DRAFT_RULE": 391,
+        "CONVERTED_TO_DRAFT_RULE": 466,
         "DEFINITION_OR_CALCULATION": 4,
         "OCR_UNCERTAIN_PENDING_REVIEW": 1,
-        "PENDING_SEMANTIC_CONVERSION": 455
+        "PENDING_SEMANTIC_CONVERSION": 380
       },
       "SARVARTHA_CHINTAMANI": {
-        "CONVERTED_TO_DRAFT_RULE": 677,
-        "DEFINITION_OR_CALCULATION": 123,
+        "CONVERTED_TO_DRAFT_RULE": 834,
+        "DEFINITION_OR_CALCULATION": 121,
         "NON_PREDICTIVE_SKIPPED": 40,
-        "OCR_UNCERTAIN_PENDING_REVIEW": 190,
-        "PENDING_SEMANTIC_CONVERSION": 912
+        "OCR_UNCERTAIN_PENDING_REVIEW": 173,
+        "PENDING_SEMANTIC_CONVERSION": 774
       },
       "UTTARA_KALAMRITA": {
         "CONVERTED_TO_DRAFT_RULE": 117,
@@ -46,6 +46,13 @@
         "book_code": "PHALADEEPIKA",
         "chapter": "Adhyaya 7-8",
         "rule_count": 155
+      },
+      {
+        "file": "ph_ch09_12.json",
+        "batch_id": "V45-PH-CH09-12-B01",
+        "book_code": "PHALADEEPIKA",
+        "chapter": "Adhyaya 9-12",
+        "rule_count": 95
       },
       {
         "file": "ph_ch15_bhava_chinta.json",
@@ -109,6 +116,20 @@
         "book_code": "SARVARTHA_CHINTAMANI",
         "chapter": "Adhyaya 8",
         "rule_count": 101
+      },
+      {
+        "file": "sc_ch09.json",
+        "batch_id": "V45-SC-CH09-B01",
+        "book_code": "SARVARTHA_CHINTAMANI",
+        "chapter": "Adhyaya 9",
+        "rule_count": 90
+      },
+      {
+        "file": "sc_ch10.json",
+        "batch_id": "V45-SC-CH10-B01",
+        "book_code": "SARVARTHA_CHINTAMANI",
+        "chapter": "Adhyaya 10",
+        "rule_count": 90
       },
       {
         "file": "sc_ch13_dashas_avasthas.json",
@@ -422,8 +443,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-01-R01",
+        "PH-10-01-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:264",
@@ -434,8 +458,12 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-02-R01",
+        "PH-10-02-R02",
+        "PH-10-02-R03"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:265",
@@ -446,8 +474,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-03-R01",
+        "PH-10-03-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:266",
@@ -458,8 +489,12 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-04-R01",
+        "PH-10-04-R02",
+        "PH-10-04-R03"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:267",
@@ -470,8 +505,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-05-R01",
+        "PH-10-05-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:268",
@@ -482,8 +520,12 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-06-R01",
+        "PH-10-06-R02",
+        "PH-10-06-R03"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:269",
@@ -494,8 +536,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-07-R01",
+        "PH-10-07-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:270",
@@ -506,8 +551,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-08-R01",
+        "PH-10-08-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:271",
@@ -518,8 +566,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-09-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:272",
@@ -530,8 +580,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-10-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:273",
@@ -542,8 +594,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-11-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:274",
@@ -554,8 +608,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-12-R01",
+        "PH-10-12-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:275",
@@ -566,8 +623,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-13-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:276",
@@ -578,8 +637,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-14-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:277",
@@ -590,8 +651,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-10-15-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:278",
@@ -602,8 +665,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-01-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:279",
@@ -614,8 +679,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-02-R01",
+        "PH-11-02-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:280",
@@ -626,8 +694,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-03-R01",
+        "PH-11-03-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:281",
@@ -638,8 +709,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-04-R01",
+        "PH-11-04-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:282",
@@ -650,8 +724,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-05-R01",
+        "PH-11-05-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:283",
@@ -662,8 +739,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-06-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:284",
@@ -674,8 +753,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-07-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:285",
@@ -686,8 +767,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-08-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:286",
@@ -698,8 +781,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-09-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:287",
@@ -710,8 +795,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-10-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:288",
@@ -722,8 +809,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-11-11-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:289",
@@ -734,8 +823,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-01-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:290",
@@ -746,8 +837,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-02-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:291",
@@ -758,8 +851,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-03-R01",
+        "PH-12-03-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:292",
@@ -770,8 +866,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-04-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:293",
@@ -782,8 +880,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-05-R01",
+        "PH-12-05-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:294",
@@ -794,8 +895,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-06-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:295",
@@ -806,8 +909,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-07-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:296",
@@ -818,8 +923,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-08-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:297",
@@ -830,8 +937,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-09-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:298",
@@ -842,8 +951,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-10-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:299",
@@ -854,8 +965,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-11-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:300",
@@ -866,8 +979,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-12-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:301",
@@ -878,8 +993,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-13-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:302",
@@ -890,8 +1007,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-14-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:303",
@@ -902,8 +1021,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-15-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:304",
@@ -950,8 +1071,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-19-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:308",
@@ -962,8 +1085,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-20-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:309",
@@ -974,8 +1099,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-21-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:310",
@@ -986,8 +1113,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-22-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:311",
@@ -1022,8 +1151,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-25-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:314",
@@ -1034,8 +1165,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-26-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:315",
@@ -1046,8 +1179,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-27-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:316",
@@ -1058,8 +1193,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-28-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:317",
@@ -1070,8 +1207,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-29-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:318",
@@ -1082,8 +1221,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-30-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:319",
@@ -1094,8 +1235,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-31-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:320",
@@ -1106,8 +1249,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-32-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:321",
@@ -1118,8 +1263,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-33-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:322",
@@ -1130,8 +1277,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-12-34-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:323",
@@ -11291,8 +11440,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-01-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:244",
@@ -11303,8 +11454,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-02-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:245",
@@ -11315,8 +11468,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-03-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:246",
@@ -11327,8 +11482,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-04-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:247",
@@ -11339,8 +11496,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-05-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:248",
@@ -11351,8 +11510,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-06-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:249",
@@ -11363,8 +11524,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-07-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:250",
@@ -11375,8 +11538,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-08-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:251",
@@ -11387,8 +11552,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-09-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:252",
@@ -11399,8 +11566,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-10-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:253",
@@ -11411,8 +11580,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-11-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:254",
@@ -11423,8 +11594,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-12-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:255",
@@ -11435,8 +11608,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-13-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:256",
@@ -11447,8 +11622,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-14-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:257",
@@ -11459,8 +11636,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-15-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:258",
@@ -11471,8 +11650,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-16-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:259",
@@ -11483,8 +11664,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-17-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:260",
@@ -11495,8 +11678,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-18-R01"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:261",
@@ -11507,8 +11692,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-19-R01",
+        "PH-09-19-R02"
+      ]
     },
     {
       "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:262",
@@ -11519,8 +11707,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "MEDIUM",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "PH-09-20-R01",
+        "PH-09-20-R02"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:1",
@@ -12695,8 +12886,12 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-007-ALPA-ENEMY",
+        "SC-10-007-MADHYA-NEUTRAL",
+        "SC-10-007-DIRGHA-FRIEND"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:8",
@@ -12707,8 +12902,11 @@
       "source_disposition": "DASHA_TIMING_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-008-ALPA-VIPAT",
+        "SC-10-008-MADHYA-PRATYARI"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:9",
@@ -12719,8 +12917,10 @@
       "source_disposition": "DASHA_TIMING_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-009-DIRGHA-VADHA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:10",
@@ -12767,8 +12967,13 @@
       "source_disposition": "DASHA_TIMING_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-013-MA-5TH-DASHA",
+        "SC-10-013-JU-6TH-DASHA",
+        "SC-10-013-SA-4TH-DASHA",
+        "SC-10-013-RA-7TH-DASHA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:14",
@@ -12779,8 +12984,10 @@
       "source_disposition": "DASHA_TIMING_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-014-TARA-DASHA-DISTRESS"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:15",
@@ -12791,8 +12998,10 @@
       "source_disposition": "DASHA_TIMING_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-015-AFFLICTED-TARA-LORD"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:16",
@@ -12803,8 +13012,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-016-RASHI-SANDHI"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:17",
@@ -12815,8 +13026,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-017-GANDANTA-MIXED"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:18",
@@ -12827,8 +13040,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-018-SU-MO-H3-AFFLICTED"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:19",
@@ -12839,8 +13054,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-019-SU-MA-7MO-OR-MA-H1"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:20",
@@ -12851,8 +13068,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-020-WANING-MO-H1-MAL-H7"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:21",
@@ -12863,8 +13082,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-021-L1-DEB-H8-SU"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:22",
@@ -12875,8 +13096,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-022-ALL-WEAK-APOKLIMA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:23",
@@ -12887,8 +13110,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-023-OMENS-RAUDRA-MUHURTA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:24",
@@ -12899,8 +13124,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-024-ECLIPSE-MAL-H1-L1-WEAK"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:25",
@@ -12911,8 +13138,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-025-THREE-LORDS-COMBUST"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:26",
@@ -12923,8 +13152,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-026-SANDHYA-MALEFIC-ONLY"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:27",
@@ -12935,8 +13166,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-027-RA-KENDRA-MAL",
+        "SC-10-027-MAL-KENDRA-BEN-DUSTHANA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:28",
@@ -12947,8 +13181,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-028-WANING-MO-H1-MAL"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:29",
@@ -12959,8 +13195,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-029-PAPAKARTARI-L1-H7",
+        "SC-10-029-MAL-H8-WANING-MO-8YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:30",
@@ -12971,8 +13210,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-030-MAL-KENDRA-MO-1YR",
+        "SC-10-030-MO-LORD-H1-SA-H8"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:31",
@@ -12983,8 +13225,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-031-WANING-MO-DUSTHANA-8YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:32",
@@ -13019,8 +13263,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-034-MOTHER-CHILD-ARISHTA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:35",
@@ -13031,8 +13277,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-035-RA-MO-H1-MA-H8"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:36",
@@ -13043,8 +13291,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-036-SU-SET-SA-H1-MA-H8"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:37",
@@ -13055,8 +13305,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-037-JU-MA-SIGN-H8-3YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:38",
@@ -13067,8 +13319,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-038-SA-RETRO-MA-SIGN-2YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:39",
@@ -13079,8 +13333,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-039-SA-H1-H7-MO-SC-YAVANA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:40",
@@ -13091,8 +13347,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-040-JU-DEB-SANDHI-1MO"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:41",
@@ -13103,8 +13361,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-041-CONVERGENT-SANDHI"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:42",
@@ -13115,8 +13375,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-042-SHASHTHI-MA-NO-JU"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:43",
@@ -13127,8 +13389,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-043-MA-SA-OWN-DAY-RISING"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:44",
@@ -13139,8 +13403,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-044-MO-MAL-1578912"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:45",
@@ -13151,8 +13417,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-045-MAL-178-WANING-MO",
+        "SC-10-045-FOUR-PLANETS-18912"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:46",
@@ -13163,8 +13432,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-046-SU-MO-H1-MAL-K8T"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:47",
@@ -13223,8 +13494,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-051-MO-MRITYUBHAGA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:52",
@@ -13235,8 +13508,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-052-ENEMY-BENEFIC-H1"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:53",
@@ -13247,8 +13522,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-053-MA-SU-SA-H8-1MO",
+        "SC-10-053-KE-H1-2MO"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:54",
@@ -13271,8 +13549,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-055-SU-H10-MA-MO-SIGN"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:56",
@@ -13283,8 +13563,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-056-VIHANGA-PASHA-D3-7YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:57",
@@ -13295,8 +13577,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-057-FOUR-PLANET-CONJ-5YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:58",
@@ -13307,8 +13591,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-058-SU-ME-NO-BEN-11YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:59",
@@ -13319,8 +13605,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-059-WANING-MO-SU-SA-MA-7YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:60",
@@ -13331,8 +13619,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-060-COMBUST-MA-SA-4YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:61",
@@ -13343,8 +13633,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-061-MO-8-FROM-L1-3YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:62",
@@ -13355,8 +13647,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-062-L1-12-FROM-MO-9YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:63",
@@ -13367,8 +13661,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-063-BEN-VIS-MAL-INV-RA-H1-5YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:64",
@@ -13379,8 +13675,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-064-RA-H7-SU-MO-12YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:65",
@@ -13391,8 +13689,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-065-RA-FIXED-H1-17YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:66",
@@ -13403,8 +13703,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-066-WANING-MO-RA-DAYS"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:67",
@@ -13415,8 +13717,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-067-MO-LORD-L1-SU-6812-12YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:68",
@@ -13427,8 +13731,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-068-L1-H7-DEFEATED"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:69",
@@ -13439,8 +13745,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-069-SU-MO-MA-H5-9YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:70",
@@ -13451,8 +13759,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-070-L1-H1-MAL-INV-4MO"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:71",
@@ -13463,8 +13773,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-071-SU-SA-H8-12YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:72",
@@ -13475,8 +13787,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-072-MAL-H6-H8-L1-APOKLIMA-16YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:73",
@@ -13487,8 +13801,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-073-L1-L8-EXCH-18YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:74",
@@ -13499,8 +13815,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-074-MAL-KENDRA-MO-20YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:75",
@@ -13511,8 +13829,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-075-SU-JU-SC-H1-22YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:76",
@@ -13523,8 +13843,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-076-MO-RA-H7-H8-JU-H1-22YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:77",
@@ -13535,8 +13857,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-077-L1-PAPAKARTARI-25YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:78",
@@ -13547,8 +13871,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-078-SA-H1-ENEMY-26-27YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:79",
@@ -13559,8 +13885,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-079-MO-SA-SU-H8-29YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:80",
@@ -13571,8 +13899,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-080-MAL-18-BEN-OUT-28YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:81",
@@ -13583,8 +13913,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-081-MO-BETWEEN-L1-L8-30YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:82",
@@ -13595,8 +13927,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-082-L8-AFFLICTED-28YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:83",
@@ -13607,8 +13941,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-083-L8-KENDRA-32YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:84",
@@ -13619,8 +13955,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-084-H8-D9-SA-MAL-H1"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:85",
@@ -13631,8 +13969,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-085-TWO-MAL-H1-MO-H12"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:86",
@@ -13643,8 +13983,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-086-LMO-L8-KENDRA-22YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:87",
@@ -13655,8 +13997,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-087-WANING-MO-SU-L8-32YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:88",
@@ -13667,8 +14011,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-088-L1-L8-CONJ-MAL-27YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:89",
@@ -13679,8 +14025,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-089-L8-KENDRA-BEN-MAX30"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:90",
@@ -13691,8 +14039,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-090-L8-925-L1-H8-24YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:91",
@@ -13703,8 +14053,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-091-L8-H1-L1-WEAK-30YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:92",
@@ -13715,8 +14067,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-092-MO-L1-APOKLIMA-30YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:93",
@@ -13727,8 +14081,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-093-JU-VE-KENDRA-L1-APOKLIMA-36YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:94",
@@ -13739,8 +14095,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-094-SU-H1-ENEMY-36YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:95",
@@ -13751,8 +14109,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-10-095-MA-MO-H1-MANDI-36YR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch10_scan_verified.jsonl:96",
@@ -35009,8 +35369,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-01-SIX-EXALTED",
+        "SC-09-02-FIVE-EXALTED-JU-H1"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:2",
@@ -35021,8 +35384,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-03-AQ-VE-OR-4EXALT"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:3",
@@ -35033,8 +35398,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-04-TA-MO-6EXALT",
+        "SC-09-05-OWN-SIGNS-ONE-EXALT"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:4",
@@ -35045,8 +35413,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-06-STRONG-DIGNITIES-NO-DEB-D9"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:5",
@@ -35057,8 +35427,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-07-ONE-EXALT-FRIEND-ASPECT",
+        "SC-09-08-ENEMY-DEB-SIGNS-AFFLICTION"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:6",
@@ -35069,8 +35442,10 @@
       "source_disposition": "CONDITION_DEFINITION",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "DEFINITION_OR_CALCULATION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-09-VARGOTTAMA-VESI-KENDRA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:7",
@@ -35081,8 +35456,10 @@
       "source_disposition": "CONDITION_DEFINITION",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "DEFINITION_OR_CALCULATION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-10-LUNAR-YOGA-KEMADRUMA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:8",
@@ -35093,8 +35470,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-11-ADHI-YOGA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:9",
@@ -35105,8 +35484,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-12-MO1-JU4-VE10-SA-STRONG"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:10",
@@ -35117,8 +35498,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-13-BENEFICS-H10-TO-H3"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:11",
@@ -35129,8 +35512,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-14-BEN-KENDRA-MAL-UPACHAYA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:12",
@@ -35141,8 +35526,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-15-JU-ME-CONNECTION"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:13",
@@ -35153,8 +35540,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-16-NEECHA-BHANGA-KENDRA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:14",
@@ -35165,8 +35554,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-17-MO-KENDRA-TRIKONA-JU-VE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:15",
@@ -35177,8 +35568,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-18-DEB-RASHI-EXALT-D9",
+        "SC-09-19-EXALT-RASHI-DEB-D9"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:16",
@@ -35189,8 +35583,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-20-EXALT-HALF-TIMING"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:17",
@@ -35213,8 +35609,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-21-AGE-PART-MALEFIC-FALL"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:19",
@@ -35237,8 +35635,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-22-JU-H1-ME-KENDRA-ASPECT"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:21",
@@ -35249,8 +35649,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-23-JU-H7-TRIKONA-L1-ASPECT"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:22",
@@ -35261,8 +35663,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-24-SA-STRONG-L10-ASPECT"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:23",
@@ -35273,8 +35677,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-25-L10-H8-HIGH-AMSHA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:24",
@@ -35285,8 +35691,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-26-DEB-JU-H1-H8-RARAJA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:25",
@@ -35297,8 +35705,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-27-JU12-SA11-RARAJA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:26",
@@ -35309,8 +35719,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-28-FIXED-LAGNA-L1-H10"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:27",
@@ -35321,8 +35733,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-29-ALL-H1-6-OR-L9-MO-H2"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:28",
@@ -35333,8 +35747,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-30-MO-DISP-KENDRA-TRIKONA-11"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:29",
@@ -35345,8 +35761,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-31-MO-MA-H2-3-RA-H5"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:30",
@@ -35357,8 +35775,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-32-L9-D9-LORD-H4-5"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:31",
@@ -35369,8 +35789,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-33-MALEFIC-L10-SEQ-H1-6"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:32",
@@ -35381,8 +35803,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-34-CHARA-RULER-FOREIGN"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:33",
@@ -35393,8 +35817,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-35-MO-UTTAMA-JU-SU-D60"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:34",
@@ -35417,8 +35843,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-36-DEB-IN-GOOD-D60-OR-EXALT-D9"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:36",
@@ -35429,8 +35857,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-37-DEB-D9-LORD-KENDRA-CHARA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:37",
@@ -35441,8 +35871,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-38-RA10-SA4-L9-ASPECT"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:38",
@@ -35465,8 +35897,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-39-JU-NODE-CHANDALA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:40",
@@ -35477,8 +35911,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-40-JU-NODES-SA-VE-ME-LEARNED"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:41",
@@ -35489,8 +35925,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-41-MO-ARIES-SA-MA-POVERTY"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:42",
@@ -35501,8 +35939,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-42-HORA-MA-SA-KENDRA-SERVITUDE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:43",
@@ -35525,8 +35965,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-43-MO-PAPAKARTARI-SA7-DISEASE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:45",
@@ -35537,8 +35979,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-44-SA2-MO10-MA7-IMPAIRMENT",
+        "SC-09-45-SU-MO-MUTUAL-WASTING"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:46",
@@ -35549,8 +35994,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-46-LUMINARIES-MA-SA-EYE-LOSS"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:47",
@@ -35561,8 +36008,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-47-JU1-MA7-UNMADA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:48",
@@ -35573,8 +36022,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-48-SA-SU-MO-MA-MENTAL-STRAIN"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:49",
@@ -35585,8 +36036,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-49-SU-MO-SA-JU-UNMADA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:50",
@@ -35597,8 +36050,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-50-ME-MO-KENDRA-NO-BENEFIC-AMSHA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:51",
@@ -35609,8 +36064,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-51-SA-MO-SU-KENDRA-DEPENDENT",
+        "SC-09-52-L9-H12-DISP-H2-MAL3"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:52",
@@ -35633,8 +36091,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-53-L1-DEB-MANDI-H1-LONGEVITY"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:54",
@@ -35645,8 +36105,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-54-ALL-DEB-ENEMY-BEGGAR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:55",
@@ -35657,8 +36119,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-55-L1-H12-10-MALEFIC-MO-MA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:56",
@@ -35669,8 +36133,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-56-SA-MA-H6-8-EPILEPSY"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:57",
@@ -35681,8 +36147,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-57-MAL-H8-MO-ME-EPILEPSY"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:58",
@@ -35693,8 +36161,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-58-ME-MO-VE-KENDRA-RA1"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:59",
@@ -35705,8 +36175,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-59-MAL-H10-2-WEAK-JU"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:60",
@@ -35717,8 +36189,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-60-L9-AFFLICT-L1-LEO-LOSS"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:61",
@@ -35729,8 +36203,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-61-MO-SA-AMSHA-FAMILY-LOSS"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:62",
@@ -35741,8 +36217,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-62-SA-KENDRA-MO1-JU12"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:63",
@@ -35753,8 +36231,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-63-MO10-MAL8-HUMBLE-LIFE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:64",
@@ -35765,8 +36245,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-64-MAL-DUSTHANA-FROM-L1",
+        "SC-09-65-JU-DEB-ENEMY-MISERY"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:65",
@@ -35777,8 +36260,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-66-SU-EXALT-DEB-D9-FALL"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:66",
@@ -35801,8 +36286,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-67-SU-DEEP-DEB-RAJAYOGA-BHANGA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:68",
@@ -35813,8 +36300,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-68-VE-DEB-RAJAYOGA-BHANGA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:69",
@@ -35825,8 +36314,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-69-VE-DEB-SU-MO-H7-SA"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:70",
@@ -35837,8 +36328,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-70-WANING-MO-VE7-SA1",
+        "SC-09-71-SA1-MO10-VE-ASPECT-BONDAGE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:71",
@@ -35849,8 +36343,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-72-LUMINARIES-H12-SA-TRIKONA-EYE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:72",
@@ -35861,8 +36357,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-73-MAL-H4-5-LUMINARIES-BLIND"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:73",
@@ -35873,8 +36371,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-74-MO10-ME7-SA2-IMPAIR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:74",
@@ -35885,8 +36385,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-75-MO-SA-MA-SKIN-DISEASE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:75",
@@ -35897,8 +36399,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 1,
-      "v45_status": "OCR_UNCERTAIN_PENDING_REVIEW",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-76-MO-WATER-D9-MANDI-GULMA",
+        "SC-09-77-MO-H4-AFFLICT-THROAT"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:76",
@@ -35909,8 +36414,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-78-MO-MAL-RA-QUARREL"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:77",
@@ -35921,8 +36428,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-79-MO-MA-AFFLICT-HEART-PAIN"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:78",
@@ -35933,8 +36442,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-80-SA-KENDRA-FORTUNE-LOSS"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:79",
@@ -35957,8 +36468,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-81-L9-H12-MAL-KENDRA-LOSS"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:81",
@@ -35981,8 +36494,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-82-MO-MA-VEHICLE-FEAR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:83",
@@ -35993,8 +36508,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-83-SU-H4-MALEFIC-HEAT",
+        "SC-09-84-SU-MO-PISCES-WATER-HAZARD"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:84",
@@ -36005,8 +36523,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-85-SA-MA-RA-OR-SA4-FEAR"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:85",
@@ -36053,8 +36573,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-86-JU-H8-DEB-THROAT-RISK",
+        "SC-09-87-MO-VE-H12-7-LEFT-EYE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:89",
@@ -36185,8 +36708,11 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-88-MO-STRENGTH-HOUSE-STATE",
+        "SC-09-89-SA-RA-KE-DUSTHANA-FIRE"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:100",
@@ -36197,8 +36723,10 @@
       "source_disposition": "PREDICTIVE_RULE",
       "confidence": "HIGH",
       "unclear_span_count": 0,
-      "v45_status": "PENDING_SEMANTIC_CONVERSION",
-      "converted_rule_ids": []
+      "v45_status": "CONVERTED_TO_DRAFT_RULE",
+      "converted_rule_ids": [
+        "SC-09-90-L2-L11-FRIENDS-L1-DHARMA-WEALTH"
+      ]
     },
     {
       "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:101",

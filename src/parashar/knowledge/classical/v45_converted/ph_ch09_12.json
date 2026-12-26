@@ -1,0 +1,4076 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH09-12-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 9-12",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-09-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:243",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Aries Lagna or Moon sign gives energetic, restless, and scarred traits",
+      "title_hi": "मेष लग्न या चंद्र राशि वाले जातक ऊर्जावान, चंचल और क्षतचिह्नयुक्त होते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "ARIES"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "ARIES"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-01-O01",
+          "polarity": "NEUTRAL",
+          "en": "Round eyes, weak knees, fierce temperament, cautious/timid near water, light eater, amorous, fond of wandering/travel, fickle, prone to untruth, and marked by scars.",
+          "hi": "गोल नेत्र, दुर्बल घुटने, उग्र स्वभाव, जल से भीरुता, अल्पाहारी, कामी, भ्रमणशील, चपल, असत्यभाषी और शरीर पर घाव के चिह्न।",
+          "domains": [
+            "personality",
+            "appearance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:244",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Taurus Lagna or Moon sign gives agrarian inclination, endurance, and later-life comfort",
+      "title_hi": "वृषभ लग्न या चंद्र राशि में कृषि रुचि, सहनशीलता और मध्य/अंत आयु में सुख मिलता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "TAURUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "TAURUS"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-02-O01",
+          "polarity": "NEUTRAL",
+          "en": "Broad thighs and face, inclined to agriculture, happiness in middle and later life, fond of women, generous, forgiving, endures hardship, owns cattle, distinguishing mark on back/face/side.",
+          "hi": "चौड़ी जांघ व मुख, कृषि कार्य में रुचि, मध्य व अंत आयु में सुख, स्त्रीप्रिय, त्यागी, क्षमाशील, क्लेशसहिष्णु, गोधनयुक्त और पीठ/मुख/पार्श्व पर चिह्न।",
+          "domains": [
+            "personality",
+            "appearance",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:245",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gemini Lagna or Moon sign gives keen social perception and love of music/dance",
+      "title_hi": "मिथुन लग्न या चंद्र राशि में पर-इंगितज्ञता और गीत-नृत्य प्रियता होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "GEMINI"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "GEMINI"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-03-O01",
+          "polarity": "NEUTRAL",
+          "en": "Dark eyes, curly hair, fond of playful romance, grasps others' unspoken intentions, prominent nose, fond of singing and dancing, tends to stay indoors.",
+          "hi": "श्याम नेत्र, घुंघराले बाल, स्त्री-क्रीडा में रुचि, दूसरों के संकेत समझने की क्षमता, ऊंची नासिका, गीत-नृत्य प्रिय और अधिकतर घर के भीतर रहने की प्रवृत्ति।",
+          "domains": [
+            "personality",
+            "appearance",
+            "arts"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:246",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Cancer Lagna or Moon sign gives intelligence, wealth, multiple dwellings, and water affinity",
+      "title_hi": "कर्क लग्न या चंद्र राशि में बुद्धि, धन, अनेक निवास और जल के प्रति अनुराग होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "CANCER"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "CANCER"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-04-O01",
+          "polarity": "NEUTRAL",
+          "en": "Influenced by women, thick neck, friendly, multiple dwellings, prominent waist, wealthy, short stature, quick/winding gait, intelligent, fond of water, and relatively few children.",
+          "hi": "स्त्री-प्रभावित, पुष्ट गला, मित्रयुक्त, अनेक घर, ऊंची कटि, धनी, छोटा कद, तेज या वक्र चाल, मेधावी, जलप्रिय और अल्प संतान।",
+          "domains": [
+            "personality",
+            "wealth",
+            "property",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:247",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Leo Lagna or Moon sign gives pride, valor, steady mind, and obedience to mother",
+      "title_hi": "सिंह लग्न या चंद्र राशि में स्वाभिमान, पराक्रम, स्थिर बुद्धि और मातृभक्ति होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "LEO"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "LEO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-05-O01",
+          "polarity": "NEUTRAL",
+          "en": "Tawny eyes, strong jaw, broad face, proud and valorous, easily angered on small matters, fond of forests/mountains, obedient to mother, and steady-minded.",
+          "hi": "पिंगल नेत्र, मजबूत जबड़ा, विशाल मुख, अभिमानी, पराक्रमी, अकारण क्रोध, वन-पर्वत भ्रमण प्रिय, माता का आज्ञाकारी और स्थिर बुद्धि।",
+          "domains": [
+            "personality",
+            "appearance",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:248",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Virgo Lagna or Moon sign gives truthful speech, scriptural learning, and few children",
+      "title_hi": "कन्या लग्न या चंद्र राशि में सत्यप्रियता, शास्त्रज्ञान और अल्प संतान योग होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "VIRGO"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "VIRGO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-06-O01",
+          "polarity": "NEUTRAL",
+          "en": "Sloping shoulders/arms, honored through others' wealth/homes, truthful and pleasant speech, shy/languid eyes, sensual, versed in scriptures, and relatively few children.",
+          "hi": "झुके कंधे/बाहु, दूसरे के धन-गृह से सम्मान, सत्यवादी, मधुरभाषी, लज्जालु नेत्र, रसिक, शास्त्रों का ज्ञाता और अल्प संतान।",
+          "domains": [
+            "personality",
+            "education",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:249",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Libra Lagna or Moon sign gives commercial skill, devotion, and wandering nature",
+      "title_hi": "तुला लग्न या चंद्र राशि में क्रय-विक्रय दक्षता, भक्ति और भ्रमणशीलता होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "LIBRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "LIBRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-07-O01",
+          "polarity": "NEUTRAL",
+          "en": "Lean, agile frame, few children, devoted to deities and teachers/Brahmins, wandering habit, known by two names, tall, skilled in trade/commerce, calm/firm, direct mediator.",
+          "hi": "कृश व चपल शरीर, अल्प संतान, देव-द्विज भक्त, भ्रमणशील, दो नाम वाला, लंबा कद, क्रय-विक्रय में दक्ष, धीर और मध्यस्थ।",
+          "domains": [
+            "personality",
+            "career",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source contains minor OCR artifacts ('अतोभक्तो', 'अदयस्तौलिनि'); translated conservatively."
+      ]
+    },
+    {
+      "rule_id": "PH-09-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:250",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Scorpio Lagna or Moon sign gives rounded frame, early illness, and authority ties",
+      "title_hi": "वृश्चिक लग्न या चंद्र राशि में बाल्यावस्था में रोग, उग्र कर्म और राजकुल से संबंध होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "SCORPIO"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "SCORPIO"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-08-O01",
+          "polarity": "NEUTRAL",
+          "en": "Rounded thighs/calves, broad eyes and chest, prone to illness in childhood, separated from guru/father, fierce actions, inclined toward royal/authority circles, lotus-like marks on hands/feet.",
+          "hi": "गोल जंघा-ऊरु, विशाल नेत्र-वक्ष, बाल्यावस्था में रोग, गुरु/पिता से दूरी, क्रूर कर्म, राजकुल से संपर्क और हाथ-पैर में पद्म-सदृश चिह्न।",
+          "domains": [
+            "personality",
+            "health",
+            "family",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:251",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sagittarius Lagna or Moon sign gives industry, bold speech, generosity, and favor of rulers",
+      "title_hi": "धनु लग्न या चंद्र राशि में उद्यमशीलता, प्रगल्भ वाणी, दानशीलता और राजकृपा होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "SAGITTARIUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "SAGITTARIUS"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-09-O01",
+          "polarity": "NEUTRAL",
+          "en": "Long face and neck, large ears and nose, industrious, slightly bent frame, favored by rulers, bold speech, charitable, overcomes enemies, swayed primarily by conciliation, strong.",
+          "hi": "लंबा मुख व गला, चौड़े कान-नासिका, कर्मोद्यत, किंचित झुकी देह, राजप्रिय, प्रगल्भ वाणी, त्यागी, शत्रुहंता, साम से साध्य और बलवान।",
+          "domains": [
+            "personality",
+            "career",
+            "appearance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:252",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Capricorn Lagna or Moon sign gives grit, wandering, Vata tendency, and fortune",
+      "title_hi": "मकर लग्न या चंद्र राशि में सहिष्णुता, भ्रमण, वात-प्रवृत्ति और भाग्ययोग होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "CAPRICORN"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "CAPRICORN"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-10-O01",
+          "polarity": "NEUTRAL",
+          "en": "Slender lower limbs, courageous spirit, attentive listener, indolent at times, unconventional desires, outward display of dharma, fortunate, wandering, prone to Vata ailments, shameless.",
+          "hi": "नीचे से कृश शरीर, सत्त्वगुण, बात ग्रहण करने वाला, आलसी, अस्वाभाविक आकांक्षा, धर्मध्वज, भाग्यवान, भ्रमणशील, वातपीड़ित और निर्लज्ज।",
+          "domains": [
+            "personality",
+            "health",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:253",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Aquarius Lagna or Moon sign gives endurance, fluctuating fortune, and love of fragrances",
+      "title_hi": "कुंभ लग्न या चंद्र राशि में सहनशीलता, धन का उतार-चढ़ाव और सुगंध-पुष्प प्रियता होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "AQUARIUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "AQUARIUS"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-11-O01",
+          "polarity": "NEUTRAL",
+          "en": "Concealed faults, pot-like body, skilled at disruption/obstacles, endures long journeys, modest wealth, acquisitive, serves others' goals, fluctuating fortunes, fond of scents and flowers.",
+          "hi": "गुप्त दोष, घट-तुल्य शरीर, विघ्न डालने में चतुर, लंबी यात्रा सहने वाला, अल्पधन, लोभी, परोपजीवी, धन-हानि/वृद्धि से युक्त और गंध-पुष्प प्रिय।",
+          "domains": [
+            "personality",
+            "wealth",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:254",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Pisces Lagna or Moon sign gives learning, gratitude, aquatic livelihood, and fortune",
+      "title_hi": "मीन लग्न या चंद्र राशि में विद्वत्ता, कृतज्ञता, जलीय धन और भाग्ययोग होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": "PISCES"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign",
+            "value": "PISCES"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-12-O01",
+          "polarity": "NEUTRAL",
+          "en": "Well-proportioned pleasing body, faithful to spouse, enjoys wealth derived from water/maritime sources, learned, grateful, overcomes enemies, auspicious gaze, fortunate.",
+          "hi": "सुडौल व सुंदर देह, स्वदाररत, जल से प्राप्त धन का भोक्ता, विद्वान, कृतज्ञ, शत्रुविजेता, शुभदृष्टि और भाग्यशाली।",
+          "domains": [
+            "personality",
+            "wealth",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "First word 'भ्रत्यम्बुपानः' has minor OCR corruption; omitted from specific claim."
+      ]
+    },
+    {
+      "rule_id": "PH-09-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:255",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rashi traits declared for Lagna apply analogously to Chandra Lagna",
+      "title_hi": "लग्न राशि के समान ही चंद्र लग्न से भी राशि-स्वभाव का फल कहना चाहिए",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "interpretation.mode",
+        "value": "NATAL_RASHI_ANALYSIS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-13-O01",
+          "polarity": "NEUTRAL",
+          "en": "Evaluate a sign's nature, shelter, form, and color with reason; results described for the Ascendant sign also apply to the Moon sign.",
+          "hi": "राशि के स्वभाव, आश्रय, रूप और वर्ण को ध्यान में रखकर युक्तिपूर्वक फल कहना चाहिए; जो फल लग्न राशि का है वही चंद्र लग्न का भी होता है।",
+          "domains": [
+            "methodology",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Methodology rule guiding verses 9.1–9.12 rather than a single chart outcome."
+      ]
+    },
+    {
+      "rule_id": "PH-09-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:256",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Exalted planet bestows authority, prosperity, fame, and noble qualities",
+      "title_hi": "उच्च राशिस्थ ग्रह ऐश्वर्य, राजसम्मान, यश और उदार गुण प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dignity",
+        "value": "EXALTED"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-14-O01",
+          "polarity": "SUPPORT",
+          "en": "The native tends toward wealth, praise from authorities, vast prosperity, noble qualities, and excellence in policy, fame, valor, generosity, fortitude, and skill.",
+          "hi": "जातक को धन-संपत्ति, राजसम्मान, महान ऐश्वर्य, उदार गुण तथा नीति, यश, पराक्रम, दान, धैर्य और कौशल में सफलता मिलती है।",
+          "domains": [
+            "planetary_capacity",
+            "wealth",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:257",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in own sign yields stability, authority favor, property, and recovery of losses",
+      "title_hi": "स्वराशिस्थ ग्रह स्थिरता, राजकृपा, भूमि-गृह लाभ और नष्ट वस्तु की पुनः प्राप्ति देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dignity",
+        "value": "OWN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-15-O01",
+          "polarity": "SUPPORT",
+          "en": "Support from authorities, leadership or steady household life, acquisition of new home/land in its period, honor among kin, and recovery of lost possessions.",
+          "hi": "स्वामी/शासन की कृपा, नेतृत्व या स्थिर गृहस्थी, स्वकाल में नवीन भवन/भूमि लाभ, स्वजनों में सम्मान और खोई हुई वस्तु की पुनः प्राप्ति।",
+          "domains": [
+            "planetary_capacity",
+            "property",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source OCR 'स्वमिन्दरगते' represents 'स्वमन्दिरगते' (own sign/house)."
+      ]
+    },
+    {
+      "rule_id": "PH-09-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:258",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in friendly sign brings success through friends, family harmony, and goodwill",
+      "title_hi": "मित्रराशिस्थ ग्रह मित्रों से कार्यसिद्धि, परिवार सुख और सर्वजन अनुकूलता देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dignity",
+        "value": "FRIEND"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-16-O01",
+          "polarity": "SUPPORT",
+          "en": "Accomplishment of tasks through friends, new friendships, auspicious outcomes regarding children, spouse, wealth, grains, fortune, and general goodwill.",
+          "hi": "मित्रों के सहयोग से कार्यसिद्धि, नवीन मित्रता, संतान-पत्नी-धन-धान्य-भाग्य सुख और सर्वजन की अनुकूलता प्राप्त होती है।",
+          "domains": [
+            "planetary_capacity",
+            "relationships",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:259",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in enemy sign brings hardship, dependency, poverty, and hostility",
+      "title_hi": "शत्रुराशिस्थ ग्रह दीनता, पराश्रय, निर्धनता और शत्रुपीड़ा देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dignity",
+        "value": "ENEMY"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-17-O01",
+          "polarity": "CAUTION",
+          "en": "Lowered status, dependence on others' food and lodging, financial scarcity, harassment from foes, and strained ties where even friends may turn hostile.",
+          "hi": "हीन अवस्था, दूसरे के अन्न व गृह पर आश्रित रहना, धनहीनता, शत्रुपीड़ा और मित्रों का भी शत्रुवत व्यवहार।",
+          "domains": [
+            "planetary_capacity",
+            "wealth",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:260",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Debilitated planet indicates setback in livelihood, debt, misery, and lowly reliance",
+      "title_hi": "नीच राशिस्थ ग्रह आजीविका पतन, दीनता, ऋण और कष्टदायक भ्रमण देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dignity",
+        "value": "DEBILITATED"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-18-O01",
+          "polarity": "CAUTION",
+          "en": "Downfall or setback in livelihood, distress, poor conduct, debt, reliance on lowly company, residence in unfavorable places, servitude, and futile wandering.",
+          "hi": "वृत्ति/आजीविका में पतन, दीनता, दुराचार, ऋणग्रस्तता, नीच संगति, प्रतिकूल देशवास, दासता और अनर्थकारी भ्रमण।",
+          "domains": [
+            "planetary_capacity",
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:261",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Combust planet indicates loss/distress in family/wealth, quarrels, and defamation",
+      "title_hi": "अस्त (मौढ्य) ग्रह स्त्री-पुत्र-धन हानि, व्यर्थ कलह और अपयश देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.combust",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-19-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened vulnerability regarding spouse, children, and wealth, fruitless quarrels, defamation, humiliation, and severe vitality strain.",
+          "hi": "स्त्री, संतान और धन की हानि, व्यर्थ विवाद, अपवाद, अपमान और गंभीर स्वास्थ्य/प्राण कष्ट की आशंका।",
+          "domains": [
+            "planetary_capacity",
+            "health",
+            "relationships",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text states 'मरणमचिरात्' (early death); rendered cautiously as severe vitality strain."
+      ]
+    },
+    {
+      "rule_id": "PH-09-19-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:261",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in neutral sign produces no special enhancement or attenuation",
+      "title_hi": "समराशिस्थ ग्रह कोई विशेष शुभ या अशुभ वृद्धि नहीं करता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dignity",
+        "value": "NEUTRAL"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-19-R02-O01",
+          "polarity": "NEUTRAL",
+          "en": "A planet placed in a neutral sign yields neither distinct bonus nor special penalty; baseline joy or sorrow remains steady.",
+          "hi": "समराशि में स्थित ग्रह विशेष फल नहीं देता; सामान्य सुख-दुःख यथावत बने रहते हैं।",
+          "domains": [
+            "planetary_capacity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-09-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:262",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Retrograde planet gives exaltation-like potency even in enemy or debilitated sign",
+      "title_hi": "वक्री ग्रह शत्रु या नीच राशि में भी उच्च के समान फल देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.retrograde",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-20-O01",
+          "polarity": "SUPPORT",
+          "en": "Retrograde motion confers strong delivery comparable to exaltation, even if the planet occupies an enemy or debilitation sign.",
+          "hi": "वक्री ग्रह शत्रु या नीच राशि में स्थित होने पर भी उच्च राशि के समान सशक्त फल देने की क्षमता रखता है।",
+          "domains": [
+            "planetary_capacity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text describes parity with exaltation strength; classical debate exists on benefic vs malefic retrogression."
+      ]
+    },
+    {
+      "rule_id": "PH-09-20-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:262",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Vargottama planet produces own-sign-equivalent strength and stability",
+      "title_hi": "वर्गोत्तम नवांशस्थ ग्रह स्वराशि के समान फल देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vargottama",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-09-20-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet occupying the same sign in both Rashi and Navamsha (Vargottama) delivers results comparable to being in its own sign.",
+          "hi": "वर्गोत्तम (राशि और नवांश में समान राशि) ग्रह स्वक्षेत्री ग्रह के समान शुभ और स्थिर फल देता है।",
+          "domains": [
+            "planetary_capacity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:263",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th and 7th houses from Lagna/Moon supported by benefics or own lords yield fulfillment",
+      "title_hi": "लग्न व चंद्र से पंचम-सप्तम भाव शुभ ग्रह या भावेश से युत/दृष्ट हों तो संतान व विवाह सिद्धि होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5_and_7_from_lagna_or_moon.benefic_or_own_lord_influence",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-01-O01",
+          "polarity": "SUPPORT",
+          "en": "Auspicious fulfillment regarding both children (5th) and marriage/spouse (7th); absence of such support hinders success.",
+          "hi": "पंचम और सप्तम भाव के शुभ योग से संतान और विवाह सुख की सिद्धि होती है; इसके विपरीत सिद्धि में बाधा आती है।",
+          "domains": [
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-01-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:263",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefics in 12th/4th/7th/8th from Venus and afflicted Venus endanger marital harmony",
+      "title_hi": "शुक्र से 12, 4, 7, 8 में पाप ग्रह तथा पापयुत/दृष्ट शुक्र वैवाहिक हानि का संकेत देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "malefic.house_from_venus",
+            "value": [
+              4,
+              7,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "venus.hemmed_by_benefics",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "venus.malefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-01-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Severe strain, separation, or loss affecting the spouse and marital life.",
+          "hi": "जीवनसाथी और वैवाहिक जीवन पर गंभीर कष्ट, वियोग या हानि की आशंका।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text states 'जायावधः' (death of wife); rendered cautiously as severe marital loss/strain."
+      ]
+    },
+    {
+      "rule_id": "PH-10-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:264",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Exchange/placement of 7th lord in 5th, 5th lord in 7th, or 8th lord in 7th harms marriage/progeny",
+      "title_hi": "सप्तमेश पंचम में, पंचमेश सप्तम में या अष्टमेश सप्तम में हो तो वैवाहिक या संतान कष्ट होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8_lord.house_from_lagna",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-02-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of loss/bereavement regarding spouse or childlessness/delay in progeny.",
+          "hi": "जीवनसाथी को हानि/वियोग अथवा संतानहीनता की आशंका।",
+          "domains": [
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical phrasing 'प्रणष्टवनितो / पत्नीविनाशं ध्रुवम्' rendered cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-10-02-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:264",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Waning Moon in 5th with malefics in 12th, 7th, and 1st indicates severe marriage/progeny strain",
+      "title_hi": "क्षीण चंद्र पंचम में तथा 12, 7, 1 में पाप ग्रह हों तो दांपत्य व संतान हानि होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.waning",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "malefic.house_from_lagna",
+            "value": [
+              1,
+              7,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-02-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Significant hardship or loss concerning spouse and children.",
+          "hi": "दांपत्य और संतान पक्ष में गंभीर बाधा या हानि का संकेत।",
+          "domains": [
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-02-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:264",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu and Sun in 7th indicate financial loss through association with women/partner",
+      "title_hi": "सप्तम में राहु और सूर्य होने से स्त्री-संसर्ग से धनहानि की आशंका होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "rahu.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "sun.house_from_lagna",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-02-R03-O01",
+          "polarity": "CAUTION",
+          "en": "Financial depletion or disputes arising through association with women or marital partnerships.",
+          "hi": "स्त्री-संपर्क या साझेदारी के माध्यम से धनहानि की संभावना।",
+          "domains": [
+            "marriage",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:265",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Specific afflicted placements in 7th (Venus/Scorpio, Mercury/Taurus, debilitated Jupiter, Saturn/Mars/Taurus) strain marriage",
+      "title_hi": "सप्तम में वृश्चिकस्थ शुक्र, वृषस्थ बुध, नीच गुरु या वृषस्थ शनि/मंगल दांपत्य हानि देते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "venus.house_from_lagna",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "venus.sign",
+                "value": "SCORPIO"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "mercury.house_from_lagna",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "mercury.sign",
+                "value": "TAURUS"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "jupiter.house_from_lagna",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "jupiter.dignity",
+                "value": "DEBILITATED"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "saturn.house_from_lagna",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "saturn.sign",
+                "value": "TAURUS"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "mars.house_from_lagna",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "mars.sign",
+                "value": "TAURUS"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-03-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicators of marital bereavement, separation, or severe discord.",
+          "hi": "वैवाहिक वियोग, कष्ट या जीवनसाथी को गंभीर हानि के शास्त्रीय संकेत।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR 'भुषगे' read as 'वृषगे' (Taurus); 'दृश्चकगे' read as 'वृश्चिकगे' (Scorpio). Classic wording rendered cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-10-03-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:265",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn and Mars in 7th in Cancer indicate a virtuous, auspicious spouse",
+      "title_hi": "सप्तम में कर्क राशिस्थ शनि और मंगल हों तो साध्वी व गुणवती पत्नी मिलती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "saturn.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "saturn.sign",
+            "value": "CANCER"
+          },
+          {
+            "op": "EQ",
+            "fact": "mars.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "mars.sign",
+            "value": "CANCER"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-03-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Despite natural malefic nature, Saturn and Mars placed in Cancer in the 7th indicate a virtuous and auspicious spouse.",
+          "hi": "कर्क राशिस्थ शनि और मंगल सप्तम में होने पर सदाचारिणी और शुभ जीवनसाथी की प्राप्ति होती है।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:266",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted, hemmed, debilitated, enemy-placed, or combust 7th house/lord causes marital setback",
+      "title_hi": "पापयुत/दृष्ट/मध्यस्थ, नीच, शत्रुराशिस्थ या अस्त सप्तम भाव/सप्तमेश से दांपत्य हानि होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_7.malefic_association_or_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.hemmed_by_malefics",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_7_lord.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.combust",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-04-O01",
+          "polarity": "CAUTION",
+          "en": "Loss, separation, or instability in marital partnership.",
+          "hi": "वैवाहिक सुख में कमी, वियोग या दांपत्य बाधा की आशंका।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-04-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:266",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted Venus in 10th, 5th, or 9th impairs marital harmony",
+      "title_hi": "दशम, पंचम या नवम में पापयुक्त शुक्र वैवाहिक जीवन में कष्ट देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "venus.house_from_lagna",
+            "value": [
+              5,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "venus.malefic_conjunct",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-04-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability, dissatisfaction, or impairment in spousal relations.",
+          "hi": "दांपत्य जीवन में अभाव, असंतोष या जीवनसाथी संबंधी कष्ट।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-04-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:266",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus in Mars or Saturn varga and aspected by them indicates unconventional attachments",
+      "title_hi": "मंगल/शनि वर्ग में स्थित और उनसे दृष्ट शुक्र परस्त्री-आसक्ति का संकेत देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "venus.in_mars_or_saturn_varga",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "venus.aspected_by_mars_or_saturn",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-04-R03-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward extramarital or unconventional romantic attachments.",
+          "hi": "विवाहेतर या असामान्य संबंधों की प्रवृत्ति।",
+          "domains": [
+            "marriage",
+            "relationships"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:267",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars/Saturn in 7th or eunuch planet in 7th strains marriage and progeny",
+      "title_hi": "सप्तम में मंगल/शनि या नपुंसक ग्रह होने से विवाह व संतान में बाधा आती है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "mars.house_from_lagna",
+                "value": 7
+              },
+              {
+                "op": "EQ",
+                "fact": "saturn.house_from_lagna",
+                "value": 7
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.occupied_by_neuter_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-05-O01",
+          "polarity": "CAUTION",
+          "en": "Delay, lack of spouse, or difficulty obtaining progeny.",
+          "hi": "विवाह या संतान प्राप्ति में विलंब अथवा अभाव की संभावना।",
+          "domains": [
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "First quarter OCR 'भृगुजशशिनोर्दाहीनो' is slightly corrupted; core condition of Mars/Saturn or neuter planet in 7th is clear."
+      ]
+    },
+    {
+      "rule_id": "PH-10-05-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:267",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "7th lord and Venus in dual signs or two planets in 7th suggest two marriages",
+      "title_hi": "सप्तमेश व शुक्र द्विस्वभाव राशि में हों या सप्तम में दो ग्रह हों तो दो विवाह का योग बनता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_7.planet_count",
+            "value": 2
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_7_lord.sign_modality",
+                "value": "DUAL"
+              },
+              {
+                "op": "EQ",
+                "fact": "venus.sign_modality",
+                "value": "DUAL"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-05-R02-O01",
+          "polarity": "NEUTRAL",
+          "en": "Classical indication of potential second marriage or multiple significant partnerships; planet count associated with Venus/7th lord informs number.",
+          "hi": "दो विवाह या एकाधिक प्रमुख संबंधों का शास्त्रीय संकेत; सप्तमेश व शुक्र से युत ग्रह संख्या का बोध कराते हैं।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:268",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong benefic 7th lord grants a virtuous spouse blessed with good children",
+      "title_hi": "बलवान शुभ सप्तमेश से साध्वी व सुपुत्रयुक्त पत्नी प्राप्त होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.natural_nature",
+            "value": "NATURAL_BENEFIC"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-06-O01",
+          "polarity": "SUPPORT",
+          "en": "A virtuous, devoted spouse blessed with good children.",
+          "hi": "सदाचारिणी, गुणवती और सुपुत्रों से युक्त जीवनसाथी की प्राप्ति।",
+          "domains": [
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-06-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:268",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Even a malefic in its own sign in 7th gives auspicious marital results",
+      "title_hi": "सप्तम में स्वराशिस्थ पाप ग्रह भी वैवाहिक सुख के लिए शुभ होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planet.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.natural_nature",
+            "value": "NATURAL_MALEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.dignity",
+            "value": "OWN"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-06-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Ownership strength mitigates natural maleficence, producing auspicious outcomes for the spouse.",
+          "hi": "स्वराशि के बल से पाप ग्रह भी जीवनसाथी के पक्ष में शुभ फल देता है।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-06-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:268",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Benefics in 7th (other than 6/8/12 lords) bring marital happiness",
+      "title_hi": "6/8/12 स्वामियों को छोड़कर सप्तम में स्थित शुभ ग्रह दांपत्य सुख देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planet.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.natural_nature",
+            "value": "NATURAL_BENEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.is_dusthana_lord",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-06-R03-O01",
+          "polarity": "SUPPORT",
+          "en": "Natural benefics occupying the 7th house promote marital happiness and harmony, provided they do not rule 6, 8, or 12.",
+          "hi": "दुःस्थान (6, 8, 12) के स्वामी न होते हुए सप्तम में स्थित शुभ ग्रह दांपत्य सुख लाते हैं।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:269",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefic influence on both 2nd and 7th houses harms marital happiness",
+      "title_hi": "द्वितीय और सप्तम दोनों भाव पापयुत या क्रूरदृष्ट हों तो वैवाहिक हानि होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_2.malefic_association_or_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.malefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-07-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened risk of marital distress or loss, especially under harsh/cruel aspects; in a woman's chart the 7th and 8th carry analogous weight.",
+          "hi": "विशेषतः क्रूर दृष्टि से वैवाहिक हानि या वियोग की आशंका; स्त्री की कुंडली में यही विचार सप्तम व अष्टम भाव से किया जाता है।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-07-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:269",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Benefic association or aspect on 2nd and 7th blesses the couple with fortune",
+      "title_hi": "द्वितीय व सप्तम शुभयुत/दृष्ट होने पर दंपती भाग्यवान होते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_2.benefic_association_or_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.benefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-07-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Both partners enjoy fortune, harmony, and prosperity in married life.",
+          "hi": "दांपत्य जीवन में दोनों पक्ष भाग्यशाली और सुख-समृद्धि से युक्त होते हैं।",
+          "domains": [
+            "marriage",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:270",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon with Saturn in 7th indicates remarriage or lack of spouse/children",
+      "title_hi": "सप्तम में शनि-युत चंद्र होने पर पुनर्विवाह अथवा पत्नी-संतान अभाव का योग बनता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.house_from_lagna",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "saturn.house_from_lagna",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-08-O01",
+          "polarity": "CAUTION",
+          "en": "Indication of a previously married partner (punarbhu), or absence of spouse/children.",
+          "hi": "पुनर्भू जीवनसाथी अथवा पत्नी/संतान के अभाव का शास्त्रीय संकेत।",
+          "domains": [
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-08-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:270",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Debilitated or enemy-sign malefics in 7th, 8th, or 2nd endanger spouse longevity",
+      "title_hi": "सप्तम, अष्टम या द्वितीय में नीच/शत्रुराशिस्थ पाप ग्रह जीवनसाथी के लिए कष्टकारी होते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.house_from_lagna",
+            "value": [
+              2,
+              7,
+              8
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.natural_nature",
+            "value": "NATURAL_MALEFIC"
+          },
+          {
+            "op": "IN",
+            "fact": "planet.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-08-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Severe vulnerability or distress affecting spouse's health and marital continuity.",
+          "hi": "जीवनसाथी के स्वास्थ्य व वैवाहिक स्थायित्व पर गंभीर संकट की आशंका।",
+          "domains": [
+            "marriage",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical phrasing 'स्त्रीपुंसोर्मृतिः' rendered cautiously as severe vulnerability."
+      ]
+    },
+    {
+      "rule_id": "PH-10-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:271",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "7th house, 7th lord, and Venus in even signs with strong uncombust 5th/7th lords bless marriage and progeny",
+      "title_hi": "समराशिस्थ सप्तम भाव, सप्तमेश व शुक्र तथा बलवान अस्त-रहित पंचम/सप्तमेश से संतानयुक्त विवाह सुख मिलता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_7.sign_parity",
+            "value": "EVEN"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.sign_parity",
+            "value": "EVEN"
+          },
+          {
+            "op": "EQ",
+            "fact": "venus.sign_parity",
+            "value": "EVEN"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.combust",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.combust",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7_lord.strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-09-O01",
+          "polarity": "SUPPORT",
+          "en": "Blesses the native with a well-matched spouse and progeny.",
+          "hi": "जातक को अनुकूल जीवनसाथी और संतान सुख की प्राप्ति होती है।",
+          "domains": [
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:272",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "2nd/7th/12th lords in kendras/trines aspected by Jupiter and benefics in 2/7/11 from 7th lord yield joyful marriage",
+      "title_hi": "2, 7, 12 के स्वामी केंद्र-त्रिकोण में गुरुदृष्ट तथा सप्तमेश से 2/7/11 में शुभ ग्रह हों तो सुखी व संतानयुक्त दांपत्य होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lords_2_7_12.in_kendra_or_trikona",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lords_2_7_12.aspected_by_jupiter",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "benefic.house_from_7th_lord",
+            "value": [
+              2,
+              7,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-10-O01",
+          "polarity": "SUPPORT",
+          "en": "A happy, prosperous marriage blessed with children.",
+          "hi": "सुख, समृद्धि और संतान से परिपूर्ण वैवाहिक जीवन।",
+          "domains": [
+            "marriage",
+            "children",
+            "happiness"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:273",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Spouse's Janma Rashi relates to navamsha trines of Lagna/7th lords or highest Moon Ashtakavarga sign",
+      "title_hi": "जीवनसाथी की जन्मराशि लग्न/सप्तमेश के नवांश त्रिकोण, उच्च/नीच राशि या चंद्र अष्टकवर्ग की सर्वाधिक बिंदुओं वाली राशि होती है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "analysis.target",
+        "value": "SPOUSE_JANMA_RASHI"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-11-O01",
+          "polarity": "NEUTRAL",
+          "en": "The spouse's birth sign often aligns with a trine to the Navamsha of the Lagna or 7th lord, their exaltation/debilitation sign, or the sign holding the highest bindus in the Moon's Ashtakavarga.",
+          "hi": "जीवनसाथी की जन्मराशि लग्न या सप्तमेश के नवांश त्रिकोण, उनके उच्च/नीच राशि अथवा चंद्र अष्टकवर्ग में सर्वाधिक बिंदु वाली राशि में हो सकती है।",
+          "domains": [
+            "marriage",
+            "compatibility"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Predictive matching heuristic rather than deterministic guarantee."
+      ]
+    },
+    {
+      "rule_id": "PH-10-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:274",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Direction of spouse indicated by signs of 7th occupant, 7th lord, and Venus",
+      "title_hi": "सप्तमस्थ ग्रह, सप्तमेश और शुक्र की राशियां जीवनसाथी की दिशा बताती हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "analysis.target",
+        "value": "SPOUSE_DIRECTION"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-12-O01",
+          "polarity": "NEUTRAL",
+          "en": "The direction associated with the spouse is inferred from the signs occupied by planets in the 7th house, the 7th lord, and Venus.",
+          "hi": "सप्तम भाव में स्थित ग्रह, सप्तमेश और शुक्र जिस राशि में हों, उनकी दिशा से जीवनसाथी की दिशा का विचार करें।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-12-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:274",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Marriage timing when Venus or 7th lord transits trine to Lagna lord's navamsha sign",
+      "title_hi": "जब शुक्र या सप्तमेश लग्नेश के नवांश से त्रिकोण में गोचर करते हैं तब विवाह योग बनता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "transit.venus.in_trikona_of_lagna_lord_navamsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.house_7_lord.in_trikona_of_lagna_lord_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-12-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Favorable transit trigger window for marriage.",
+          "hi": "विवाह घटित होने का अनुकूल गोचर समय।",
+          "domains": [
+            "marriage",
+            "timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source OCR 'नतुनाथभांश' clearly refers to 'तनुनाथभांश' (Lagna lord's navamsha)."
+      ]
+    },
+    {
+      "rule_id": "PH-10-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:275",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Marriage timing in dasha of 7th occupant/aspector/lord or when Lagna lord transits 7th",
+      "title_hi": "सप्तमस्थ ग्रह, सप्तमदृष्टा या सप्तमेश की दशा में अथवा लग्नेश के सप्तम गोचर में विवाह लाभ होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "dasha.lord_occupies_aspects_or_rules_7th",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.lagna_lord.house_from_lagna",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-13-O01",
+          "polarity": "SUPPORT",
+          "en": "Activation window for marriage or partnership formation.",
+          "hi": "विवाह या जीवनसाथी प्राप्ति का सक्रिय दशा/गोचर काल।",
+          "domains": [
+            "marriage",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:276",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Marriage timing by dasha of strongest among 7th lord/navamsha lord/Venus/Moon or Jupiter transit",
+      "title_hi": "सप्तमेश, उसके नवांशेश, शुक्र व चंद्र में बलवान की दशा या गुरु के सप्तमेश-नवांश त्रिकोण गोचर में विवाह होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "dasha.is_strongest_marriage_significator",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.jupiter.in_trikona_of_7th_lord_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-14-O01",
+          "polarity": "SUPPORT",
+          "en": "Primary classical dasha and Jupiter transit trigger for marriage.",
+          "hi": "विवाह के लिए प्रमुख दशा और गुरु गोचर संकेत।",
+          "domains": [
+            "marriage",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-10-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:277",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted 7th lord and 7th house together signify loss/harm to marriage",
+      "title_hi": "शत्रु/नीच/अस्त/पापदृष्ट सप्तमेश और पापयुत/दृष्ट सप्तम भाव वैवाहिक हानि देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "house_7_lord.dignity",
+                "value": [
+                  "ENEMY",
+                  "DEBILITATED"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_7_lord.combust",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_7_lord.malefic_aspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.malefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-10-15-O01",
+          "polarity": "CAUTION",
+          "en": "Loss, separation, or severe obstacles in marital life.",
+          "hi": "विवाह सुख में गंभीर क्षति, बाधा या वियोग की आशंका।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:278",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "House mapping for female horoscopy: 8th marital longevity, 9th children, 1st grace, 7th spouse, 4th union",
+      "title_hi": "स्त्री जातक में अष्टम से मांगल्य, नवम से संतान, लग्न से सौंदर्य, सप्तम से पति व चतुर्थ से सुख-संग का विचार करें",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "native.gender",
+        "value": "FEMALE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-01-O01",
+          "polarity": "NEUTRAL",
+          "en": "Rules for male charts apply to the female native or her spouse. Specifically, assess marital longevity/auspiciousness from 8th, progeny from 9th, physical grace from Lagna, spouse from 7th, and domestic union/happiness from 4th; benefics help and malefics afflict these houses.",
+          "hi": "पुरुष जातक के समान फल स्त्री या उसके पति पर लागू करें; विशेष रूप से अष्टम से मांगल्य, नवम से संतान, लग्न से रूप-लावण्य, सप्तम से पति और चतुर्थ से दांपत्य सुख देखें। शुभ ग्रह शुभ व पाप ग्रह अशुभ फल देते हैं।",
+          "domains": [
+            "methodology",
+            "marriage",
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:279",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: Lagna and Moon in even signs aspected by benefics yield fortune and noble character",
+      "title_hi": "स्त्री की कुंडली में लग्न व चंद्र समराशि में शुभदृष्ट हों तो संतान, पति, आभूषण, धन व उत्तम शील मिलता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.sign_parity",
+            "value": "EVEN"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign_parity",
+            "value": "EVEN"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_and_moon.benefic_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-02-O01",
+          "polarity": "SUPPORT",
+          "en": "Blessed with good children, spouse, ornaments, prosperity, and noble character.",
+          "hi": "उत्तम संतान, पति, आभूषण, समृद्धि और उत्कृष्ट चरित्र की प्राप्ति।",
+          "domains": [
+            "marriage",
+            "children",
+            "wealth",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-02-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:279",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: Lagna and Moon in odd signs afflicted by malefics yield assertive, harsh, austere traits",
+      "title_hi": "स्त्री की कुंडली में लग्न व चंद्र विषम राशि में पापयुत/दृष्ट हों तो पुरुषस्वभाव व कठोर प्रवृत्ति होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.sign_parity",
+            "value": "ODD"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.sign_parity",
+            "value": "ODD"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_and_moon.malefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-02-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Assertive/masculine temperament, independent or hard to bend, sharp/harsh speech, and risk of financial scarcity.",
+          "hi": "पुरुषवत स्वभाव, स्वतंत्र/अदम्य प्रवृत्ति, कठोर वाणी और आर्थिक अभाव की आशंका।",
+          "domains": [
+            "personality",
+            "marriage",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text uses strongly gendered/pejorative labels; paraphrased accurately and objectively."
+      ]
+    },
+    {
+      "rule_id": "PH-11-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:280",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: 7th in benefic sign/navamsha grants luminous, learned, wealthy spouse; opposite brings mismatch",
+      "title_hi": "सप्तम भाव शुभ राशि/नवांश में हो तो तेजस्वी, यशस्वी, विद्वान व धनी पति मिलता है; विपरीत में इसके प्रतिकूल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.in_benefic_sign_and_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-03-O01",
+          "polarity": "SUPPORT",
+          "en": "A radiant, respected, learned, and prosperous spouse.",
+          "hi": "तेजस्वी, यशस्वी, विद्वान और धनवान जीवनसाथी।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-03-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:280",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: fiery malefics in 7th indicate widowhood risk; mixed planets suggest remarriage",
+      "title_hi": "सप्तम में अग्नि तत्व पाप ग्रह हों तो वैधव्य आशंका; मिश्रित ग्रह हों तो पुनर्विवाह योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_7.occupied_by_fiery_malefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-03-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of severe marital separation/widowhood risk (if mixed with benefics, remarriage is indicated).",
+          "hi": "गंभीर दांपत्य वियोग/वैधव्य की शास्त्रीय चेतावनी; शुभ-अशुभ मिश्रण में पुनर्विवाह संकेत।",
+          "domains": [
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source includes 8th-house malefics vs 2nd-house benefics longevity contrast; presented cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-11-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:281",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: Moon in 5th in Scorpio, Virgo, Taurus, or Leo indicates few children",
+      "title_hi": "स्त्री के पंचम में वृश्चिक, कन्या, वृषभ या सिंह का चंद्र अल्प संतान योग देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "IN",
+            "fact": "moon.sign",
+            "value": [
+              "SCORPIO",
+              "VIRGO",
+              "TAURUS",
+              "LEO"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-04-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward fewer children or delayed progeny.",
+          "hi": "अल्प संतान या संतान प्राप्ति में विलंब का संकेत।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-04-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:281",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: 7th in Saturn/Mars/Sun sign/navamsha, or malefics in 4th/Lagna/Moon/Venus, strain marital stability",
+      "title_hi": "सप्तम में शनि/मंगल/सूर्य अंश-राशि या चतुर्थ में पाप ग्रह व शनि-मंगल वर्ग में लग्न/चंद्र/शुक्र दांपत्य अस्थिरता देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_7.in_saturn_mars_sun_sign_or_navamsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_4.malefic_conjunct",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna_moon_venus.in_saturn_or_mars_varga",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-04-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicators of reproductive/gynecological vulnerability and instability or non-conformity in marital fidelity.",
+          "hi": "स्वास्थ्य संवेदनशीलता तथा वैवाहिक जीवन में अस्थिरता या निष्ठा संबंधी चुनौती के शास्त्रीय संकेत।",
+          "domains": [
+            "marriage",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Archaic pejorative terms ('कुलटा', 'पुंश्चली') summarized neutrally as marital instability/non-conformity."
+      ]
+    },
+    {
+      "rule_id": "PH-11-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:282",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: 7th in benefic sign/navamsha or Moon in Lagna/4th with benefics brings auspicious virtue",
+      "title_hi": "सप्तम शुभ राशि/नवांश में या लग्न/चतुर्थ में शुभयुत चंद्र सौभाग्य व सद्गुण देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_7.in_benefic_sign_and_navamsha",
+                "value": true
+              },
+              {
+                "all": [
+                  {
+                    "op": "IN",
+                    "fact": "moon.house_from_lagna",
+                    "value": [
+                      1,
+                      4
+                    ]
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "moon.benefic_association_or_aspect",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-05-O01",
+          "polarity": "SUPPORT",
+          "en": "Grace, marital auspiciousness, virtue, and family harmony.",
+          "hi": "सौभाग्य, मांगल्य, सद्गुण और पारिवारिक सुख।",
+          "domains": [
+            "marriage",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-05-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:282",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Female chart: benefics in trines grant happiness/children/wealth; weak malefics in trines hinder progeny",
+      "title_hi": "त्रिकोण में शुभ ग्रह सुख-संतान-धन देते हैं जबकि निर्बल पाप ग्रह संतान कष्ट देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "IN",
+            "fact": "benefic.house_from_lagna",
+            "value": [
+              1,
+              5,
+              9
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-05-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness, children, prosperity, and noble qualities (conversely, weak malefics in trines warn of difficulty bearing or raising children).",
+          "hi": "सुख, संतान, समृद्धि और सद्गुण (इसके विपरीत निर्बल पाप ग्रह संतान प्राप्ति में कष्ट/बाधा का संकेत देते हैं)।",
+          "domains": [
+            "children",
+            "wealth",
+            "happiness"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:283",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_SYNTHESIZED",
+      "confidence": "MEDIUM",
+      "title_en": "Trimshamsha (D30) character matrix for Mars, Venus, and Mercury signs",
+      "title_hi": "मंगल, शुक्र व बुध राशियों के त्रिंशांश अनुसार स्त्री स्वभाव का शास्त्रीय विचार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "IN",
+            "fact": "lagna_or_moon.sign_lord",
+            "value": [
+              "MARS",
+              "VENUS",
+              "MERCURY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-06-O01",
+          "polarity": "NEUTRAL",
+          "en": "Classical D30 (Trimshamsha) divides each sign into 5 planetary segments (Mars/Saturn/Jupiter/Mercury/Venus order varying by odd/even parity) to delineate temperament ranging from virtuous, honored, wise, and artistic to sharp or troubled.",
+          "hi": "मंगल, शुक्र व बुध की राशियों में स्थित लग्न/चंद्र के 5 त्रिंशांश भागों (क्रमशः) के आधार पर शुभ-अशुभ चरित्र और गुणों का शास्त्रीय विचार किया जाता है।",
+          "domains": [
+            "personality",
+            "varga_d30"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Individual 5-division character labels are archaic and strongly pejorative; degree boundaries are implied by standard Parashari D30 convention rather than spelled out in the verse."
+      ]
+    },
+    {
+      "rule_id": "PH-11-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:284",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_SYNTHESIZED",
+      "confidence": "MEDIUM",
+      "title_en": "Trimshamsha (D30) character matrix for Moon, Jupiter, Saturn, and Sun signs",
+      "title_hi": "चंद्र, गुरु, शनि व सूर्य राशियों के त्रिंशांश अनुसार स्त्री स्वभाव का शास्त्रीय विचार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "IN",
+            "fact": "lagna_or_moon.sign_lord",
+            "value": [
+              "MOON",
+              "JUPITER",
+              "SATURN",
+              "SUN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-07-O01",
+          "polarity": "NEUTRAL",
+          "en": "Continuation of the classical D30 (Trimshamsha) temperament framework for Cancer (Moon), Sagittarius/Pisces (Jupiter), Capricorn/Aquarius (Saturn), and Leo (Sun).",
+          "hi": "चंद्र (कर्क), गुरु (धनु/मीन), शनि (मकर/कुंभ) और सूर्य (सिंह) की राशियों के त्रिंशांश अनुसार गुण, शिल्प, साधुता अथवा चुनौतियों का विचार।",
+          "domains": [
+            "personality",
+            "varga_d30"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Archaic pejorative labels omitted from literal judgment; standard D30 degree spans apply."
+      ]
+    },
+    {
+      "rule_id": "PH-11-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:285",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Weigh Trimshamsha results by relative strength of Moon versus Lagna",
+      "title_hi": "त्रिंशांश का फल चंद्र और लग्न के बलाबल का विचार करके कहना चाहिए",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "native.gender",
+        "value": "FEMALE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-08-O01",
+          "polarity": "NEUTRAL",
+          "en": "Trimshamsha (D30) indications should be evaluated from both the Moon and the Ascendant, prioritizing whichever is stronger.",
+          "hi": "त्रिंशांश का फल लग्न और चंद्र दोनों से देखकर, जो अधिक बली हो उसके अनुसार निर्णय करना चाहिए।",
+          "domains": [
+            "methodology",
+            "varga_d30"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:286",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Specific birth nakshatras noted classically as challenging for familial/marital harmony",
+      "title_hi": "ज्येष्ठा, मूला, आश्लेषा आदि कुछ नक्षत्र पारिवारिक व दांपत्य सामंजस्य में चुनौतीपूर्ण माने गए हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "IN",
+            "fact": "moon.nakshatra",
+            "value": [
+              "JYESHTHA",
+              "ASHLESHA",
+              "MULA",
+              "CHITRA",
+              "ARDRA",
+              "SHATABHISHA",
+              "KRITTIKA",
+              "PUSHYA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-09-O01",
+          "polarity": "CAUTION",
+          "en": "Classical tradition notes heightened sensitivity or friction regarding in-laws, marital continuity, or progeny in these birth stars; evaluate holistically with full chart strength before concluding.",
+          "hi": "परंपरागत मत में इन नक्षत्रों में पारिवारिक, दांपत्य या संतान पक्ष में संवेदनशीलता बताई गई है; संपूर्ण कुंडली के बल के साथ समग्र विचार आवश्यक है।",
+          "domains": [
+            "marriage",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR contains ambiguous nakshatra names ('असुरशूर्पजा' likely Vishakha/Mula, 'स्वराट्' unclear). Classical warnings rendered cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-11-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:287",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Moon-sign, 7th, Lagna, and 9th lords in good houses with benefics bring honor and marital bliss",
+      "title_hi": "चंद्रेश, सप्तमेश, लग्नेश और भाग्येश शुभ ग्रहों के साथ सुस्थान में बली हों तो सम्मान व दांपत्य सौभाग्य मिलता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "lords_moon_7_1_9.strong_in_good_houses_with_benefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-10-O01",
+          "polarity": "SUPPORT",
+          "en": "Honored among relatives, virtuous, graceful, fortunate, loved by spouse, and blessed with good children; marital auspiciousness remains strong as long as the 8th house is supported by benefics.",
+          "hi": "बंधुओं में पूज्य, पुण्यकर्म कुशल, सौंदर्य व सौभाग्य से युक्त, पतिप्रिय व सुपुत्रवती; अष्टम में शुभ प्रभाव से मांगल्य सुदृढ़ रहता है।",
+          "domains": [
+            "marriage",
+            "children",
+            "status",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-11-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:288",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Fertility timing: Moon in non-upachaya aspected by Mars yields fertile cycle; Jupiter in own upachaya favors conception",
+      "title_hi": "स्त्री के अनुपचय में चंद्र पर मंगल की दृष्टि ऋतुफल देती है; गुरु दृष्टि शुभ निषेक काल सूचित करती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "native.gender",
+            "value": "FEMALE"
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.moon.in_upachaya",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.moon.aspected_by_mars",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-11-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates a fertile menstrual cycle capable of conception; Jupiter's aspect from an upachaya sign signals an auspicious time for conception (avoiding parva/tyajya periods).",
+          "hi": "गर्भधारण योग्य शुभ ऋतुकाल का संकेत; उपचय से गुरु दृष्टि होने पर पर्वादि दोष रहित शुभ समय निषेक हेतु अनुकूल होता है।",
+          "domains": [
+            "children",
+            "timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:289",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Well-placed 5th lord and Jupiter with benefic support on 5th, or Lagna-5th lord link, grants children",
+      "title_hi": "लग्न व चंद्र से पंचमेश व गुरु सुस्थान में हों, पंचम शुभदृष्ट हो या लग्नेश-पंचमेश संबंध हो तो संतान सिद्धि होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_5_lord.well_placed_from_lagna_and_moon",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "jupiter.well_placed_from_lagna_and_moon",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_5.benefic_or_well_placed_lord_influence",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord_and_5th_lord.conjunct_mutual_aspect_or_exchange",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-01-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong classical promise of fulfillment of children.",
+          "hi": "संतान सुख की प्रबल शास्त्रीय सिद्धि।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:290",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th houses from Lagna/Jupiter/Moon afflicted without benefics, hemmed, with 5th lords in dusthanas, block progeny",
+      "title_hi": "लग्न, गुरु व चंद्र से पंचम पापयुत/दृष्ट, शुभदृष्टिहीन, पापमध्य और पंचमेश दुःस्थान में हों तो संतान बाधा होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses_5_from_lagna_jupiter_moon.malefic_influence_only",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "houses_5_from_lagna_jupiter_moon.hemmed_by_malefics",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lords_5_from_lagna_jupiter_moon.in_dusthana",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-02-O01",
+          "polarity": "CAUTION",
+          "en": "Severe obstruction or absence of biological progeny.",
+          "hi": "संतान प्राप्ति में अत्यंत कठिनाई या अभाव का योग।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:291",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefic in own sign in 5th still gives children; benefic in own sign with fierce planet harms progeny",
+      "title_hi": "पंचम में स्वराशिस्थ पाप ग्रह संतान देता है, परंतु स्वराशिस्थ शुभ ग्रह के साथ क्रूर ग्रह संतान हानि करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "planet.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.natural_nature",
+            "value": "NATURAL_MALEFIC"
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.dignity",
+            "value": "OWN"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-03-O01",
+          "polarity": "SUPPORT",
+          "en": "A natural malefic placed in its own sign in the 5th still grants children (many if accompanied by another malefic per text); conversely, a benefic in own sign conjunct a fierce planet risks harm to progeny.",
+          "hi": "पंचम में स्वराशि का पाप ग्रह संतान देता है; इसके विपरीत स्वराशिस्थ शुभ ग्रह के साथ उग्र पाप ग्रह संतान हानि का संकेत देता है।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-03-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:291",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th house in Scorpio, Taurus, Virgo, or Leo (alpa-suta signs) yields fewer children after delay",
+      "title_hi": "पंचम में वृश्चिक, वृषभ, कन्या या सिंह (अल्पसुत राशि) होने से विलंब से अल्प संतान होती है",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_5.sign",
+        "value": [
+          "SCORPIO",
+          "TAURUS",
+          "VIRGO",
+          "LEO"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-03-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Fewer children, often arriving later in life.",
+          "hi": "कालांतर में अल्प संतान प्राप्ति का योग।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:292",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Alpa-suta 5th with malefics in 1/8/12 or afflicted 5th from Jupiter brings children only after delay and effort",
+      "title_hi": "अल्पसुत राशि में सूर्य/पंचम भाव तथा 1/8/12 में पाप ग्रह होने से यत्नपूर्वक कालांतर में संतान होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "sun.sign",
+                "value": [
+                  "SCORPIO",
+                  "TAURUS",
+                  "VIRGO",
+                  "LEO"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "saturn.house_from_lagna",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "mars.house_from_lagna",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "house_5.sign",
+                "value": [
+                  "SCORPIO",
+                  "TAURUS",
+                  "VIRGO",
+                  "LEO"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "saturn_jupiter_mars.in_houses_1_8_12",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-04-O01",
+          "polarity": "CAUTION",
+          "en": "Progeny comes only after sustained effort and passage of time.",
+          "hi": "प्रयास और समय बीतने के बाद ही संतान प्राप्ति संभव होती है।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:293",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun/Mars/Venus alone in 5th in Cancer suggests progeny through a second marriage",
+      "title_hi": "कर्क राशि में पंचम भाव में अकेला सूर्य, मंगल या शुक्र द्वितीय स्त्री/विवाह से संतान देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.sign",
+            "value": "CANCER"
+          },
+          {
+            "op": "IN",
+            "fact": "house_5.solo_occupant",
+            "value": [
+              "SUN",
+              "MARS",
+              "VENUS"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-05-O01",
+          "polarity": "NEUTRAL",
+          "en": "Classical indication of progeny arising from a second spouse/marriage.",
+          "hi": "द्वितीय विवाह या जीवनसाथी से संतान प्राप्ति का शास्त्रीय संकेत।",
+          "domains": [
+            "children",
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-05-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:293",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th occupant in Cancer influences number/gender (Saturn/Moon many, Mercury few, Jupiter/5th lord daughters)",
+      "title_hi": "कर्क राशि के पंचम में शनि/चंद्र से अनेक संतान, बुध से अल्प संतान और गुरु/पंचमेश से अनेक कन्याएं होती हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.sign",
+            "value": "CANCER"
+          },
+          {
+            "op": "IN",
+            "fact": "house_5.occupant",
+            "value": [
+              "SATURN",
+              "MOON",
+              "MERCURY",
+              "JUPITER"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-05-R02-O01",
+          "polarity": "NEUTRAL",
+          "en": "In Cancer 5th: Saturn or Moon indicates many children; Mercury indicates few; Jupiter (or 5th lord in Cancer) indicates more daughters.",
+          "hi": "कर्क राशिस्थ पंचम में शनि/चंद्र अनेक संतान, बुध अल्प संतान और गुरु या पंचमेश अनेक कन्याओं का संकेत देते हैं।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:294",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefics, Venus, and Moon in 4/7/10 with malefics in 12/8/5/1 indicate lineage decline",
+      "title_hi": "चतुर्थ, सप्तम व दशम में पाप/शुक्र/चंद्र तथा 12, 8, 5, 1 में पाप ग्रह वंशक्षय योग बनाते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses_4_7_10.occupied_by_malefics_venus_moon",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "houses_12_8_5_1.occupied_by_malefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-06-O01",
+          "polarity": "CAUTION",
+          "en": "Severe classical warning against continuity of lineage (vamsa-kshaya).",
+          "hi": "वंश-परंपरा के क्षय का गंभीर शास्त्रीय संकेत।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:295",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefic in Lagna, Lagna lord in 5th, weak 5th lord, Moon in 4th causes childlessness",
+      "title_hi": "लग्न में पाप, लग्नेश पंचम में, निर्बल पंचमेश व चतुर्थ में चंद्र हो तो अपुत्र योग होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1.malefic_conjunct",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.strong",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.house_from_lagna",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-07-O01",
+          "polarity": "CAUTION",
+          "en": "Strong classical indication of difficulty or absence of progeny.",
+          "hi": "संतान अभाव या गंभीर बाधा का शास्त्रीय संकेत।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Second half notes odd-sign lord in 5th aspected by Sun with Moon causes grief regarding children."
+      ]
+    },
+    {
+      "rule_id": "PH-12-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:296",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th in Saturn/Mercury sign conjunct/aspected by Saturn & Mandi indicates adopted child",
+      "title_hi": "पंचम में शनि या बुध की राशि हो और उस पर शनि व मांदी का योग/दृष्टि हो तो दत्तक पुत्र योग बनता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_5.sign_lord",
+            "value": [
+              "SATURN",
+              "MERCURY"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.saturn_and_mandi_influence",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.strong",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.connected_to_lagna_or_7th_lord",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-08-O01",
+          "polarity": "NEUTRAL",
+          "en": "Indicates likelihood of adoption (dattatmaja) rather than biological continuity.",
+          "hi": "दत्तक संतान (गोद लेने) का शास्त्रीय योग।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:297",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th lord debilitated, enemy-placed, combust, or in/linked to 6/8/12 without benefic aspect harms progeny",
+      "title_hi": "नीच, शत्रुराशिस्थ, अस्त या 6/8/12 में/स्वामी से युत पंचमेश शुभदृष्टिहीन हो तो संतान हानि होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "house_5_lord.dignity",
+                "value": [
+                  "DEBILITATED",
+                  "ENEMY"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_5_lord.combust",
+                "value": true
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_5_lord.house_from_lagna",
+                "value": "DUSTHANA"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_5_lord.conjunct_dusthana_lord",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.benefic_aspect",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.benefic_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-09-O01",
+          "polarity": "CAUTION",
+          "en": "Obstruction or loss concerning children.",
+          "hi": "संतान सुख में बाधा या हानि की आशंका।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:298",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "5th lord, Jupiter, Mars, and Sun in masculine navamshas indicate many sons",
+      "title_hi": "पंचमेश, गुरु, मंगल और सूर्य पुरुष नवांश में हों तो अनेक पुत्रों का योग बनता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.navamsha_gender",
+            "value": "MASCULINE"
+          },
+          {
+            "op": "EQ",
+            "fact": "jupiter.navamsha_gender",
+            "value": "MASCULINE"
+          },
+          {
+            "op": "EQ",
+            "fact": "mars.navamsha_gender",
+            "value": "MASCULINE"
+          },
+          {
+            "op": "EQ",
+            "fact": "sun.navamsha_gender",
+            "value": "MASCULINE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-10-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates numerous sons; the virtue and excellence of children follow the strength of the 5th lord.",
+          "hi": "अनेक पुत्रों की प्राप्ति; संतान के गुण व श्रेष्ठता पंचमेश के बल पर निर्भर करती है।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:299",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Masculine/feminine signs, navamshas, and aspects on 5th house/lord indicate progeny gender balance",
+      "title_hi": "पंचम भाव व पंचमेश पुरुष/स्त्री राशि-नवांश और ग्रहों से युत/दृष्ट हों तो तदनुसार पुत्र/कन्या संतान होती है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "analysis.target",
+        "value": "PROGENY_GENDER_INDICATORS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-11-O01",
+          "polarity": "NEUTRAL",
+          "en": "Masculine signs, navamshas, and planetary influences on the 5th house and 5th lord favor male progeny; feminine signs, navamshas, and influences favor female progeny.",
+          "hi": "पंचम भाव व पंचमेश पर पुरुष राशि-नवांश व पुरुष ग्रहों का प्रभाव पुत्र संतान तथा स्त्री राशि-नवांश व स्त्री ग्रहों का प्रभाव कन्या संतान सूचित करता है।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:300",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Sun/Venus (for men) or Mars/Moon (for women) in own sign/navamsha and upachaya favor fertility",
+      "title_hi": "पुरुष के लिए सूर्य-शुक्र और स्त्री के लिए मंगल-चंद्र स्वराशि/नवांश व उपचय में बली हों तो गर्भधारण क्षमता प्रबल होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "native.gender",
+                "value": "MALE"
+              },
+              {
+                "op": "EQ",
+                "fact": "sun_and_venus.strong_own_sign_navamsha_upachaya",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "native.gender",
+                "value": "FEMALE"
+              },
+              {
+                "op": "EQ",
+                "fact": "mars_and_moon.strong_own_sign_navamsha_upachaya",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-12-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong biological fertility and capacity for conception.",
+          "hi": "उत्तम प्रजनन और गर्भधारण क्षमता का संकेत।",
+          "domains": [
+            "children",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:301",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Number of children estimated from non-enemy, non-debilitation navamshas of 5th/5th lord/Jupiter",
+      "title_hi": "शत्रु व नीच नवांश छोड़कर पंचमेश या गुरु की नवांश संख्या से संतान संख्या का विचार करें",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "analysis.target",
+        "value": "PROGENY_COUNT_METHOD"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-13-O01",
+          "polarity": "NEUTRAL",
+          "en": "Count navamshas associated with the 5th house, 5th lord, or Jupiter, excluding enemy and debilitation navamshas, to estimate the number of children.",
+          "hi": "पंचम भाव, पंचमेश अथवा गुरु के शत्रु व नीच नवांश छोड़कर शेष नवांशों से संतान की संख्या का अनुमान लगाया जाता है।",
+          "domains": [
+            "children",
+            "methodology"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact counting convention (navamsha index vs elapsed navamshas) needs canonical SME specification."
+      ]
+    },
+    {
+      "rule_id": "PH-12-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:302",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Beeja Sphuta (men) in odd sign/navamsha and Kshetra Sphuta (women) in even sign/navamsha indicate strong fertility",
+      "title_hi": "पुरुष का बीजस्फुट विषम राशि/नवांश में तथा स्त्री का क्षेत्रस्फुट सम राशि/नवांश में हो तो प्रबल संतान योग्यता होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "native.gender",
+                "value": "MALE"
+              },
+              {
+                "op": "EQ",
+                "fact": "beeja_sphuta.sign_parity",
+                "value": "ODD"
+              },
+              {
+                "op": "EQ",
+                "fact": "beeja_sphuta.navamsha_parity",
+                "value": "ODD"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "native.gender",
+                "value": "FEMALE"
+              },
+              {
+                "op": "EQ",
+                "fact": "kshetra_sphuta.sign_parity",
+                "value": "EVEN"
+              },
+              {
+                "op": "EQ",
+                "fact": "kshetra_sphuta.navamsha_parity",
+                "value": "EVEN"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-14-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong fertility indicated by Beeja Sphuta (Sun + Venus + Jupiter) for men or Kshetra Sphuta (Jupiter + Moon + Mars) for women; mixed parity yields results with effort.",
+          "hi": "बीजस्फुट (सूर्य+शुक्र+गुरु) और क्षेत्रस्फुट (गुरु+चंद्र+मंगल) के शुभ होने से प्रबल संतान योग्यता होती है; मिश्रित स्थिति में प्रयास से फल मिलता है।",
+          "domains": [
+            "children",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:303",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Derived Santan Tithi rule: Shukla auspicious tithi grants children easily; Amavasya/Chhidra/Vishti/Sthira karana obstructs",
+      "title_hi": "पांच गुना चंद्रमा में से सूर्य घटाकर प्राप्त संतान तिथि शुक्ल पक्ष में शुभ तथा अमावस्या/छिद्र तिथि/विष्टि/स्थिर करण में बाधक होती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "santan_tithi.paksha",
+            "value": "SHUKLA"
+          },
+          {
+            "op": "EQ",
+            "fact": "santan_tithi.is_auspicious",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-15-O01",
+          "polarity": "SUPPORT",
+          "en": "Children come easily during an auspicious Shukla Paksha derived tithi; Krishna Paksha, Amavasya, Chhidra tithi, Vishti, or Sthira karana indicate obstruction.",
+          "hi": "शुक्ल पक्ष की शुभ संतान तिथि में सहजता से संतान प्राप्ति होती है; कृष्ण पक्ष, अमावस्या, छिद्र तिथि, विष्टि या स्थिर करण में बाधा रहती है।",
+          "domains": [
+            "children"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR 'फुटादिशुहतं' corresponds to standard Santan Tithi formula: 5 * Moon_long - Sun_long."
+      ]
+    },
+    {
+      "rule_id": "PH-12-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:307",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Diagnose root cause (dosha) of childlessness from afflicted 5th lord, 5th occupant, or dusthana lord in 5th",
+      "title_hi": "नीच, शत्रु, अस्त या दुःस्थानगत पंचमेश तथा पंचमस्थ ग्रह से संतान बाधा के कारण (दोष) का निर्णय करें",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "house_5_lord.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5_lord.combust",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_5_lord.house_from_lagna",
+            "value": "DUSTHANA"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.occupied_by_dusthana_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-19-O01",
+          "polarity": "NEUTRAL",
+          "en": "When the 5th house or its lord is thus afflicted, classical tradition attributes the cause of obstruction to the deity, lineage factor, tree, or animal signified by that planet.",
+          "hi": "ऐसे पीड़ित पंचमेश या पंचमस्थ ग्रह के कारकत्व से संबंधित देवता, दोष, वृक्ष अथवा जीव के कारण संतान बाधा का विचार किया जाता है।",
+          "domains": [
+            "children",
+            "methodology"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:308",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Classical dosha attribution for childlessness involving Sun, Moon, Mars, or Mercury afflicting the 5th",
+      "title_hi": "सूर्य, चंद्र, मंगल या बुध के पंचम दोष से शास्त्रीय शाप/दोष का विचार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.has_affliction_context",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "afflicting_planet.name",
+            "value": [
+              "SUN",
+              "MOON",
+              "MARS",
+              "MERCURY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-20-O01",
+          "polarity": "CAUTION",
+          "en": "Traditional symbolic attribution: Sun (Shiva/Garuda/ancestral curse), Moon (mother/married woman/goddess displeasure), Mars (local deity/enemies/kin discord), Mercury (child/Vishnu/harm to cat).",
+          "hi": "पारंपरिक शास्त्रीय कारण: सूर्य (शिव/गरुड़/पितृ दोष), चंद्र (मातृ/सुवासिनी/देवी कोप), मंगल (ग्रामदेवता/शत्रु/ज्ञाति दोष), बुध (बाल/विष्णु दोष)।",
+          "domains": [
+            "children",
+            "karma_dosha"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Presented as traditional cultural/karmic interpretation rather than empirical causal claim."
+      ]
+    },
+    {
+      "rule_id": "PH-12-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:309",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Classical dosha attribution involving Jupiter, Venus, or Saturn afflicting the 5th",
+      "title_hi": "गुरु, शुक्र या शनि के पंचम दोष से शास्त्रीय शाप/दोष का विचार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.has_affliction_context",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "afflicting_planet.name",
+            "value": [
+              "JUPITER",
+              "VENUS",
+              "SATURN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-21-O01",
+          "polarity": "CAUTION",
+          "en": "Traditional symbolic attribution: Jupiter (offense to guru/Brahmin or cutting fruit trees), Venus (cutting flowering trees, harm to cow/virtuous woman), Saturn (cutting Ashvattha tree, Yama/ancestral spirits).",
+          "hi": "पारंपरिक शास्त्रीय कारण: गुरु (गुरु/ब्राह्मण द्रोह या फलदार वृक्ष काटना), शुक्र (पुष्पवृक्ष छेदन, गो/साध्वी दोष), शनि (अश्वत्थ वृक्ष छेदन, प्रेत/पितृ दोष)।",
+          "domains": [
+            "children",
+            "karma_dosha"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Presented as traditional cultural/karmic interpretation rather than empirical causal claim."
+      ]
+    },
+    {
+      "rule_id": "PH-12-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:310",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu, Ketu, or Gulika afflicting the 5th signify Sarpa, Brahmana, or Preta dosha",
+      "title_hi": "पंचम में राहु, केतु या गुलिक का योग सर्प, ब्राह्मण या प्रेत दोष का संकेत देता है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "rahu.house_from_lagna",
+                "value": 5
+              },
+              {
+                "op": "EQ",
+                "fact": "rahu.conjunct_with_5th_lord",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "ketu.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "gulika.house_from_lagna",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-22-O01",
+          "polarity": "CAUTION",
+          "en": "Traditional attribution: Rahu with 5th lord suggests Sarpa (serpent) dosha; Ketu suggests Brahmana dosha; Gulika suggests Preta (ancestral spirit) dosha.",
+          "hi": "पारंपरिक मत में राहु-पंचमेश योग सर्प दोष, केतु ब्राह्मण दोष तथा गुलिक प्रेत दोष का संकेत माना गया है।",
+          "domains": [
+            "children",
+            "karma_dosha"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:313",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Childbirth timing by dasha/antardasha of Lagna/7th/5th lords/Jupiter or Jupiter transit over 5th lord/Yamakantaka",
+      "title_hi": "लग्नेश, सप्तमेश, पंचमेश, गुरु या पंचमस्थ/दृष्टा की दशा में तथा गुरु के पंचमेश/यमकंटक गोचर में संतान सिद्धि होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "dasha.is_progeny_significator",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.jupiter.over_5th_lord_or_yamakantaka_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-25-O01",
+          "polarity": "SUPPORT",
+          "en": "Key dasha/antardasha and Jupiter transit timing window for childbirth.",
+          "hi": "संतान प्राप्ति का प्रमुख दशा/अंतर्दशा व गुरु गोचर समय।",
+          "domains": [
+            "children",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:314",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Childbirth timing when Lagna lord in transit connects with 5th lord or 5th house",
+      "title_hi": "गोचर में लग्नेश उच्च/स्वराशि में पंचमेश से युत हो या पंचम भाव/पंचमेश राशि में जाए तो संतान प्राप्ति होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "transit.lagna_lord.joins_5th_lord_in_own_or_exalted",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.lagna_lord.house_from_lagna",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.lagna_lord.in_5th_lord_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-26-O01",
+          "polarity": "SUPPORT",
+          "en": "Transit trigger window for the birth of a child.",
+          "hi": "संतान प्राप्ति के लिए अनुकूल गोचर समय।",
+          "domains": [
+            "children",
+            "timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-27-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:315",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Childbirth timing via combined Maha-dasha of Lagna, 7th, and 5th lords and 5th-related sub-periods",
+      "title_hi": "लग्न, सप्तम व पंचमेश के योग से प्राप्त दशा तथा पंचमस्थ/दृष्टा/पंचमेश के अंतर में संतान उत्पत्ति होती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "dasha.combined_lagna_7_5_mahadasha_active",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "antardasha.lord_occupies_aspects_or_rules_5th",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-27-O01",
+          "polarity": "SUPPORT",
+          "en": "Activated period for progeny birth.",
+          "hi": "संतान उत्पत्ति हेतु सक्रिय दशा/अंतर्दशा काल।",
+          "domains": [
+            "children",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-28-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:316",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Childbirth timing in dasha/antardasha of strongest among 5th lord, Jupiter, and their dispositors",
+      "title_hi": "पंचमेश, गुरु या उनके राश्यंश स्वामियों में से बली ग्रह की दशा/अंतर में संतान प्राप्ति होती है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.is_strongest_5th_jupiter_or_dispositor",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-28-O01",
+          "polarity": "SUPPORT",
+          "en": "Strongest progeny significator or its sign/navamsha dispositor triggers childbirth during its period.",
+          "hi": "पंचमेश, गुरु अथवा उनके राशि/नवांश स्वामियों में सर्वाधिक बली ग्रह की दशा में संतान प्राप्ति।",
+          "domains": [
+            "children",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-29-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:317",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Childbirth timing when Jupiter transits trine to navamsha sign of Jupiter or 5th lord",
+      "title_hi": "जब गुरु स्वयं के या पंचमेश के नवांश त्रिकोण में गोचर करे तब संतान जन्म होता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.jupiter.in_trikona_of_jupiter_or_5th_lord_navamsha",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-29-O01",
+          "polarity": "SUPPORT",
+          "en": "Jupiter transit trigger window for childbirth.",
+          "hi": "संतान जन्म के लिए गुरु का अनुकूल त्रिकोण गोचर।",
+          "domains": [
+            "children",
+            "timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-30-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:318",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Childbirth timing when Jupiter transits the sum of Janma Nakshatra lord and 5th lord longitudes (or trine)",
+      "title_hi": "जन्म नक्षत्रेश और पंचमेश के स्फुट योग अथवा उसके त्रिकोण में गुरु के गोचर से संतान उत्पत्ति होती है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.jupiter.at_or_trine_to_nakshatra_lord_plus_5th_lord",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-30-O01",
+          "polarity": "SUPPORT",
+          "en": "Transit trigger point calculated from the sum of longitudes of the Janma Nakshatra lord and the house lord.",
+          "hi": "जन्म नक्षत्रेश और संबंधित भावेश के स्फुट योग (या त्रिकोण) पर गुरु के गोचर से संतान प्राप्ति का संकेत।",
+          "domains": [
+            "children",
+            "timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'प्रत्ययर्क्षर्धिपस्य'; context strongly suggests 'पुत्रर्क्षाधिपस्य' (5th house lord). Needs scan proofread."
+      ]
+    },
+    {
+      "rule_id": "PH-12-31-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:319",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Birth timing from Nisheka (conception) Lagna via Sun's transit to 3rd or trine",
+      "title_hi": "निषेक लग्न से सूर्य के तृतीय या त्रिकोण राशि में गोचर पर जन्म का विचार करें",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "transit.sun.house_from_nisheka_lagna",
+            "value": 3
+          },
+          {
+            "op": "IN",
+            "fact": "transit.sun.house_from_nisheka_lagna",
+            "value": [
+              1,
+              5,
+              9
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-31-O01",
+          "polarity": "NEUTRAL",
+          "en": "Classical timing rule linking the Sun's transit from the conception (Nisheka/Adhana) Lagna to the time of birth.",
+          "hi": "निषेक (आधान) लग्न से सूर्य के तृतीय या त्रिकोण गोचर से जन्म समय का अनुमान।",
+          "domains": [
+            "timing",
+            "methodology"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-32-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:320",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Adhana (conception) Lagna aspected/conjunct by benefics indicates longevity and prosperity",
+      "title_hi": "आधान लग्न शुभदृष्ट/युत हो तो जातक दीर्घायु और ऐश्वर्यवान होता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "adhana_lagna.benefic_association_or_aspect",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-32-O01",
+          "polarity": "SUPPORT",
+          "en": "Benefic influence on the conception (Adhana) Lagna indicates long life and prosperity for the child.",
+          "hi": "आधान लग्न पर शुभ ग्रहों की दृष्टि/युति दीर्घायु और ऐश्वर्य का संकेत देती है।",
+          "domains": [
+            "longevity",
+            "wealth"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-33-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:321",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natal Moon estimated from Dwadasamsha (D12) of Moon at conception/query time",
+      "title_hi": "तत्कालीन चंद्र के द्वादशांश से जन्म चंद्र का शास्त्रीय अनुमान",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "analysis.target",
+        "value": "JANMA_CHANDRA_FROM_D12"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-33-O01",
+          "polarity": "NEUTRAL",
+          "en": "Count the Moon's Dwadasamsha (D12) sign from Aries or from the Moon's occupied sign to estimate the natal Moon sign.",
+          "hi": "आधान/प्रश्न काल के चंद्र द्वादशांश की संख्या के बराबर मेष या चंद्र राशि से गिनने पर जन्म चंद्र का अनुमान किया जाता है।",
+          "domains": [
+            "methodology",
+            "timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-12-34-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:322",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natal chart principles apply analogously to Prasna, adoption, Upanayana, marriage, menarche, and conception",
+      "title_hi": "प्रश्न, दत्तक, उपनयन, कन्यादान, प्रथम रजस्वला व आधान काल का फल भी जन्म लग्न के समान कहना चाहिए",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "chart.event_type",
+        "value": [
+          "PRASNA",
+          "ADOPTION",
+          "UPANAYANA",
+          "MARRIAGE",
+          "MENARCHE",
+          "CONCEPTION"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-12-34-O01",
+          "polarity": "NEUTRAL",
+          "en": "The same interpretive principles used for natal charts apply to horary (Prasna), adoption, Upanayana, marriage (Kanyadana), first menstruation, and conception charts, read alongside the natal Ascendant.",
+          "hi": "प्रश्न, दत्तक ग्रहण, उपनयन, कन्यादान, प्रथम रजस्वला और आधान काल की कुंडलियों का फल भी जन्म लग्न के समान विचारना चाहिए।",
+          "domains": [
+            "methodology"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

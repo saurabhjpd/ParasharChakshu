@@ -1,0 +1,4495 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH09-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 9",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-09-01-SIX-EXALTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:1",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Six exalted planets confer supreme sovereignty and dominion over many lands",
+      "title_hi": "छह उच्च ग्रह होने पर अनेक देशों का स्वामी व राजाधिराज योग",
+      "condition_tree": {
+        "op": "GTE",
+        "fact": "chart.exalted_planet_count",
+        "value": 6
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-01-SIX-EXALTED-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme authority, wide recognition, and leadership over extensive territories or organizations.",
+          "hi": "उच्चतम अधिकार, व्यापक सम्मान और अनेक क्षेत्रों पर नेतृत्व का प्रबल योग।",
+          "domains": [
+            "status",
+            "authority",
+            "leadership",
+            "fame"
+          ],
+          "events": [
+            "leadership_role",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-02-FIVE-EXALTED-JU-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:1",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Five exalted planets with Jupiter in Lagna confer powerful royal authority",
+      "title_hi": "पांच उच्च ग्रह और लग्न में गुरु से शक्तिशाली राजयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.exalted_planet_count",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-02-FIVE-EXALTED-JU-H1-O01",
+          "polarity": "SUPPORT",
+          "en": "Powerful leadership, strategic strength, and elevated social or institutional standing.",
+          "hi": "शक्तिशाली नेतृत्व, प्रभावशाली अधिकार और उच्च पद-प्रतिष्ठा की प्राप्ति।",
+          "domains": [
+            "status",
+            "authority",
+            "leadership"
+          ],
+          "events": [
+            "leadership_role",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-03-AQ-VE-OR-4EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Aquarius Lagna with Venus, or four exalted planets free of debilitation/cruel amshas, confers rulership",
+      "title_hi": "कुम्भ लग्न में शुक्र या नीच-क्रूर अंशहीन चार उच्च ग्रह होने पर भूमिपति योग",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lagna.sign",
+                "value": 11
+              },
+              {
+                "op": "EQ",
+                "fact": "VE.house",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "GTE",
+                "fact": "chart.exalted_planet_count",
+                "value": 4
+              },
+              {
+                "op": "EQ",
+                "fact": "chart.exalted_planets_free_of_deb_navamsha_and_cruel_d60",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-03-AQ-VE-OR-4EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "High status, land ownership, and sovereign-grade authority when exalted placements remain unblemished in subtle divisions.",
+          "hi": "उच्च पद, भूमि स्वामित्व और सूक्ष्म वर्गों में दोषरहित होने पर श्रेष्ठ नेतृत्व।",
+          "domains": [
+            "status",
+            "property",
+            "authority"
+          ],
+          "events": [
+            "leadership_role",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Shashtyamsha (D60) benefic/malefic classification varies slightly by classical table."
+      ]
+    },
+    {
+      "rule_id": "SC-09-04-TA-MO-6EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Taurus Lagna with Moon in Lagna and six exalted planets confers kingship",
+      "title_hi": "वृषभ लग्न में चन्द्र और छह उच्च ग्रह होने पर राजयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.sign",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "GTE",
+            "fact": "chart.exalted_planet_count",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-04-TA-MO-6EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Exceptional prominence, authority, and stable royal-grade stature.",
+          "hi": "असाधारण प्रतिष्ठा, स्थिर अधिकार और राजसी स्तर की उन्नति।",
+          "domains": [
+            "status",
+            "authority",
+            "leadership"
+          ],
+          "events": [
+            "leadership_role",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-05-OWN-SIGNS-ONE-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in own signs with an exalted planet confer kingly stature",
+      "title_hi": "सभी ग्रह स्वक्षेत्र में और एक उच्च ग्रह होने पर राजतुल्य योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.exalted_planet_count",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.remaining_planets_in_own_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-05-OWN-SIGNS-ONE-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong self-sufficiency, high honor, and status comparable to royalty.",
+          "hi": "दृढ़ आत्मबल, उच्च सम्मान और राजा के समान प्रतिष्ठा।",
+          "domains": [
+            "status",
+            "authority",
+            "fame"
+          ],
+          "events": [
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-06-STRONG-DIGNITIES-NO-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in moolatrikona, friendly, or retrograde state alongside exaltation without debilitation navamsha confer kingly rank",
+      "title_hi": "मूलत्रिकोण, मित्रक्षेत्र या वक्री ग्रहों के साथ उच्च ग्रह व नीचांश अभाव से राजतुल्य योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.exalted_planet_count",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.remaining_planets_moolatrikona_friend_or_retrograde",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.debilitated_navamsha_count",
+            "value": 0
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-06-STRONG-DIGNITIES-NO-DEB-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Elevated rank, capable execution, and recognition equivalent to leadership status.",
+          "hi": "उच्च पद, समर्थ कार्यक्षमता और नेतृत्व के समकक्ष मान-सम्मान।",
+          "domains": [
+            "status",
+            "authority",
+            "career"
+          ],
+          "events": [
+            "status_rise",
+            "leadership_role",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-07-ONE-EXALT-FRIEND-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Even one exalted planet aspected by a friend confers leadership and abundant wealth",
+      "title_hi": "मित्र ग्रह से दृष्ट एक उच्च ग्रह भी धनवान राजयोग देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.exalted_planet_count",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.exalted_planet_aspected_by_friend",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-07-ONE-EXALT-FRIEND-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "Significant authority, abundant wealth, and accomplishment aided by supportive allies.",
+          "hi": "प्रचुर धन, महत्वपूर्ण अधिकार और मित्रों के सहयोग से सिद्धि।",
+          "domains": [
+            "status",
+            "wealth",
+            "finance",
+            "relationships"
+          ],
+          "events": [
+            "wealth_gain",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-08-ENEMY-DEB-SIGNS-AFFLICTION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets placed in enemy or debilitation signs bring poverty, distress, and hardship",
+      "title_hi": "शत्रु या नीच राशिस्थ ग्रह दरिद्रता, दुःख व कष्ट देते हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "chart.planets_predominantly_in_enemy_or_debilitation",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-08-ENEMY-DEB-SIGNS-AFFLICTION-O01",
+          "polarity": "CAUTION",
+          "en": "Financial scarcity, reduced happiness, health vulnerability, and heavy obstacles or conflict.",
+          "hi": "आर्थिक तंगी, सुख में कमी, स्वास्थ्य संबंधी कष्ट और बाधाओं का संकेत।",
+          "domains": [
+            "finance",
+            "health",
+            "happiness",
+            "obstacles"
+          ],
+          "events": [
+            "financial_pressure",
+            "illness_risk",
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse states general enemy/debilitation sign condition without specifying exact minimum count of planets."
+      ]
+    },
+    {
+      "rule_id": "SC-09-09-VARGOTTAMA-VESI-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Vargottama birth, benefic in Vesi (2nd from Sun), occupied Kendras, and strong karakas are auspicious",
+      "title_hi": "वर्गोत्तम जन्म, वेशि में शुभ ग्रह, भरे हुए केंद्र और बली कारक शुभ फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.vargottama",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefic_in_vesi_from_sun",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.kendras_occupied",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-09-VARGOTTAMA-VESI-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Foundational strength, auspicious life trajectory, and reliable planetary support.",
+          "hi": "मजबूत आधार, शुभ जीवन दिशा और ग्रहों का स्थिर समर्थन।",
+          "domains": [
+            "fortune",
+            "status",
+            "yoga"
+          ],
+          "events": [
+            "fortune_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-10-LUNAR-YOGA-KEMADRUMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets other than Sun flanking Moon form Sunapha, Anapha, or Durudhara; empty flanks form Kemadruma unless cancelled",
+      "title_hi": "सूर्य को छोड़कर चन्द्र से द्वितीय/द्वादश ग्रह सुनफा-अनफा-दुरुधरा और अभाव में केमद्रुम (केंद्र/युति से भंग)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.flanked_excluding_sun",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_kendra_from_lagna",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_non_sun_planet",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        "Cancelled if Moon is in a Kendra from Lagna or conjunct another planet."
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-10-LUNAR-YOGA-KEMADRUMA-O01",
+          "polarity": "CAUTION",
+          "en": "Kemadruma yoga indicates periods of isolation, fluctuating support, or financial/emotional strain unless cancelled by Kendra placement or conjunction.",
+          "hi": "केमद्रुम योग सहयोग में कमी, मानसिक अकेलापन या आर्थिक अस्थिरता का संकेत देता है (केंद्र या ग्रह युति से भंग होता है)।",
+          "domains": [
+            "finance",
+            "mental_health",
+            "fortune",
+            "yoga"
+          ],
+          "events": [
+            "fortune_decline",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Text notes some authorities also accept cancellation via Kendra Navamsha, though it calls that view less established."
+      ]
+    },
+    {
+      "rule_id": "SC-09-11-ADHI-YOGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Adhi Yoga (benefics in 6th, 7th, and 8th from Moon) confers authority, prosperity, and longevity",
+      "title_hi": "चन्द्र से 6, 7, 8वें भाव में शुभ ग्रहों से अधियोग—राजपद, समृद्धि व दीर्घायु",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "MO.adhi_yoga_benefics_6_7_8",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-11-ADHI-YOGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Rise to kingly, ministerial, or leadership stature with prosperity, defeat of rivals, long life, and freedom from chronic fear or illness.",
+          "hi": "राजा, मंत्री या उच्च नेतृत्व पद, सुख-समृद्धि, शत्रु-विजय, दीर्घायु और रोग-भय से सुरक्षा।",
+          "domains": [
+            "status",
+            "authority",
+            "wealth",
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "leadership_role",
+            "status_rise",
+            "wealth_gain",
+            "vitality_boost",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-12-MO1-JU4-VE10-SA-STRONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 1st, Jupiter in 4th, Venus in 10th, and strong Saturn confer kingly stature",
+      "title_hi": "लग्न में चन्द्र, सुख में गुरु, कर्म में शुक्र और उच्च/स्वगृही शनि से राजतुल्य योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 10
+          },
+          {
+            "op": "IN",
+            "fact": "SA.dignity",
+            "value": [
+              "EXALTED",
+              "OWN_SIGN"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-12-MO1-JU4-VE10-SA-STRONG-O01",
+          "polarity": "SUPPORT",
+          "en": "Balanced authority, domestic contentment, career prestige, and enduring royal-grade status.",
+          "hi": "संतुलित अधिकार, पारिवारिक सुख, कार्यक्षेत्र में यश और स्थायी उच्च प्रतिष्ठा।",
+          "domains": [
+            "status",
+            "career",
+            "happiness",
+            "authority"
+          ],
+          "events": [
+            "status_rise",
+            "promotion",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-13-BENEFICS-H10-TO-H3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic planets occupying houses 10, 11, 12, 1, 2, and 3 confer kingly status",
+      "title_hi": "दशम, एकादश, द्वादश, लग्न, धन और तृतीय भाव में शुभ ग्रहों से राजतुल्य योग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "chart.benefics_in_houses_10_11_12_1_2_3",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-13-BENEFICS-H10-TO-H3-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong personal presence, rising income, professional standing, and royal-grade prosperity.",
+          "hi": "प्रभावशाली व्यक्तित्व, निरंतर धनागमन, कार्यक्षेत्र में उन्नति और उच्च सम्मान।",
+          "domains": [
+            "status",
+            "wealth",
+            "career",
+            "authority"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-14-BEN-KENDRA-MAL-UPACHAYA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in Kendras/Trikonas, malefics in 3rd/6th/11th, and strong Lagna lord confer kingly stature",
+      "title_hi": "केंद्र-त्रिकोण में शुभ, 3-6-11 में पाप ग्रह और बली लग्नेश से राजतुल्य योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.benefics_in_kendra_or_trikona",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_3_6_11",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-14-BEN-KENDRA-MAL-UPACHAYA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classic balanced strength yielding victory over competition, high status, and sustained prosperity.",
+          "hi": "प्रतिस्पर्धा पर विजय, उच्च प्रतिष्ठा और स्थायी समृद्धि देने वाला संतुलित योग।",
+          "domains": [
+            "status",
+            "authority",
+            "resilience",
+            "wealth"
+          ],
+          "events": [
+            "status_rise",
+            "leadership_role",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-15-JU-ME-CONNECTION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter conjunct or aspected by Mercury commands respect from rulers",
+      "title_hi": "बुध से युत या दृष्ट गुरु होने पर राजा भी आज्ञा शिरोधार्य करते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "JU.conjunct_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.aspects_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-15-JU-ME-CONNECTION-O01",
+          "polarity": "SUPPORT",
+          "en": "High intellectual authority, persuasive counsel, and respect from people in power.",
+          "hi": "उच्च बौद्धिक अधिकार, प्रभावी परामर्श और सत्ताधारियों से सम्मान।",
+          "domains": [
+            "status",
+            "authority",
+            "education",
+            "fame"
+          ],
+          "events": [
+            "status_rise",
+            "promotion",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-16-NEECHA-BHANGA-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated planet whose sign lord or exaltation lord occupies a Kendra produces a righteous sovereign",
+      "title_hi": "नीच ग्रह का राशिनाथ या उच्चनाथ लग्न से केंद्र में हो तो धार्मिक चक्रवर्ती राजयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.debilitated_planet_count",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "chart.debilitated_planet_sign_lord_in_kendra",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "chart.debilitated_planet_exaltation_lord_in_kendra",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-16-NEECHA-BHANGA-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Neecha-bhanga Rajayoga converts initial adversity into righteous authority and high leadership stature.",
+          "hi": "नीचभंग राजयोग प्रारंभिक चुनौतियों को धर्मनिष्ठ अधिकार और उच्च नेतृत्व में बदलता है।",
+          "domains": [
+            "status",
+            "authority",
+            "dharma",
+            "resilience"
+          ],
+          "events": [
+            "status_rise",
+            "leadership_role",
+            "fortune_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-17-MO-KENDRA-TRIKONA-JU-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 4th/7th/10th or Trikona aspected by strong Jupiter and Venus confers royal fortune",
+      "title_hi": "लग्न छोड़कर केंद्र या त्रिकोण में चन्द्र पर बली गुरु व शुक्र की दृष्टि से राजसमान भाग्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspects_MO",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.aspects_MO",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.JU_VE_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-17-MO-KENDRA-TRIKONA-JU-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "Exceptional fortune, popularity, comfort, and status comparable to a ruler.",
+          "hi": "असाधारण भाग्य, लोकप्रियता, सुख-सुविधाएं और राजतुल्य प्रतिष्ठा।",
+          "domains": [
+            "fortune",
+            "status",
+            "comfort",
+            "fame"
+          ],
+          "events": [
+            "fortune_rise",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-18-DEB-RASHI-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets debilitated in Rashi but exalted in Navamsha still confer royal fortune",
+      "title_hi": "राशि में नीच किन्तु नवांश में उच्च ग्रह राजसमान भाग्य प्रदान करते हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "chart.debilitated_rashi_exalted_d9",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-18-DEB-RASHI-EXALT-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Hidden strength in the Navamsha overcomes outward weakness to bestow rising fortune and high status.",
+          "hi": "नवांश की प्रबलता बाहरी कमजोरी को दूर कर भाग्योदय और उच्च प्रतिष्ठा देती है।",
+          "domains": [
+            "fortune",
+            "status",
+            "resilience"
+          ],
+          "events": [
+            "fortune_rise",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-19-EXALT-RASHI-DEB-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets exalted in Rashi but debilitated in Navamsha fail to confer full royal fortune",
+      "title_hi": "राशि में उच्च होने पर भी नीच नवांशस्थ ग्रह वैसा भाग्य नहीं देते",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "chart.exalted_rashi_debilitated_d9",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-19-EXALT-RASHI-DEB-D9-O01",
+          "polarity": "CAUTION",
+          "en": "Outward promise is undermined by subtle divisional weakness, limiting sustained high fortune.",
+          "hi": "बाहरी उच्चता होने पर भी सूक्ष्म वर्ग की कमजोरी से पूर्ण भाग्योदय बाधित होता है।",
+          "domains": [
+            "fortune",
+            "status",
+            "obstacles"
+          ],
+          "events": [
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-20-EXALT-HALF-TIMING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted strong planets in houses 1-6 bring fortune in early life; 7-12 in later life; mixed in both",
+      "title_hi": "पूर्व षट्क (1-6) में उच्च ग्रह पूर्वार्ध में, पश्चिम (7-12) में उत्तरार्ध में और मिश्रित से पूरे जीवन में भाग्य",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "chart.exalted_planets_in_houses_1_to_6",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-20-EXALT-HALF-TIMING-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong exalted placements in the first six houses favor prominence in the first half of life; in houses 7-12 they favor the second half; mixed distribution supports both halves.",
+          "hi": "1 से 6 भाव में उच्च ग्रह जीवन के पूर्वार्ध में, 7 से 12 में उत्तरार्ध में और दोनों में होने पर संपूर्ण जीवन में भाग्योदय।",
+          "domains": [
+            "fortune",
+            "status",
+            "dasha_timing"
+          ],
+          "events": [
+            "fortune_rise",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Life-half timing rule; verse pairs early (1-6), late (7-12), and mixed distributions."
+      ]
+    },
+    {
+      "rule_id": "SC-09-21-AGE-PART-MALEFIC-FALL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Cluster of malefics in debilitation navamsha and combustion in a life-third causes sorrow and loss of position",
+      "title_hi": "आयु के जिस खण्ड में नीचांशस्थ व अस्त पाप ग्रह अधिक हों, उसमें दुःख व पदभ्रंश होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.malefics_deb_navamsha_and_combust_count",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.in_corresponding_age_third",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-21-AGE-PART-MALEFIC-FALL-O01",
+          "polarity": "CAUTION",
+          "en": "During the corresponding third of life, compounded malefic weakness risks grief, setbacks, and loss of authority or position.",
+          "hi": "जीवन के संबंधित खण्ड में दुःख, बाधाएं और पद या अधिकार से च्युति का जोखिम।",
+          "domains": [
+            "status",
+            "career",
+            "dasha_timing",
+            "obstacles"
+          ],
+          "events": [
+            "career_obstruction",
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verses 17-19 define a threefold division of life mapped to houses starting from the 12th."
+      ]
+    },
+    {
+      "rule_id": "SC-09-22-JU-H1-ME-KENDRA-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in Lagna and Mercury in Kendra aspected by the 9th or Lagna lord confer kingly stature",
+      "title_hi": "लग्न में गुरु, केंद्र में बुध और उन पर भाग्येश या लग्नेश की दृष्टि से राजतुल्य योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "L9.aspects_JU_or_ME",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "L1.aspects_JU_or_ME",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-22-JU-H1-ME-KENDRA-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "Distinguished wisdom, fortunate support, and elevation to kingly rank.",
+          "hi": "विशिष्ट ज्ञान, भाग्य का सहयोग और राजतुल्य उच्च पद।",
+          "domains": [
+            "status",
+            "education",
+            "fortune",
+            "authority"
+          ],
+          "events": [
+            "status_rise",
+            "fortune_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-23-JU-H7-TRIKONA-L1-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in the 7th or a Trikona aspected by the Lagna lord confers kingly stature",
+      "title_hi": "सप्तम या त्रिकोण में स्थित गुरु लग्नेश से दृष्ट हो तो राजतुल्य योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "JU.house",
+            "value": [
+              5,
+              7,
+              9
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.aspects_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-23-JU-H7-TRIKONA-L1-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong personal alignment with wisdom and dharmic support brings high honor and authority.",
+          "hi": "लग्नेश और गुरु के संबंध से उच्च सम्मान, धर्मनिष्ठ सहयोग और प्रतिष्ठा।",
+          "domains": [
+            "status",
+            "dharma",
+            "relationships",
+            "fortune"
+          ],
+          "events": [
+            "status_rise",
+            "fortune_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-24-SA-STRONG-L10-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted or moolatrikona Saturn in Kendra/Trikona aspected by 10th lord confers royal honor",
+      "title_hi": "उच्च या मूलत्रिकोण शनि केंद्र-त्रिकोण में कर्मेश से दृष्ट हो तो राजसम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "IN",
+            "fact": "SA.dignity",
+            "value": [
+              "EXALTED",
+              "MOOLATRIKONA"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "L10.aspects_SA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-24-SA-STRONG-L10-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "Disciplined authority and durable career recognition equivalent to royal esteem.",
+          "hi": "अनुशासित अधिकार, स्थिर कार्यउन्नति और राजाओं जैसा सम्मान।",
+          "domains": [
+            "status",
+            "career",
+            "authority"
+          ],
+          "events": [
+            "promotion",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-25-L10-H8-HIGH-AMSHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Tenth lord in 8th in exaltation/friendly navamsha or Paravatamsha confers supreme status",
+      "title_hi": "कर्मेश अष्टम में उच्च/मित्र नवांश या पारावतांश में हो तो राजराज योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "L10.house",
+            "value": 8
+          },
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "L10.d9_dignity",
+                "value": [
+                  "EXALTED",
+                  "FRIEND"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "L10.paravatamsha",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-25-L10-H8-HIGH-AMSHA-O01",
+          "polarity": "SUPPORT",
+          "en": "Hidden resilience and strong divisional dignity elevate career authority to extraordinary heights.",
+          "hi": "अप्रत्याशित परिस्थितियों में भी उच्च वर्गबल से कार्यक्षेत्र में सर्वोच्च प्रतिष्ठा।",
+          "domains": [
+            "status",
+            "career",
+            "authority"
+          ],
+          "events": [
+            "status_rise",
+            "leadership_role",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-26-DEB-JU-H1-H8-RARAJA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Jupiter (or 9th lord) in Lagna or 8th with corresponding amsha noted as Rajayoga",
+      "title_hi": "लग्न या अष्टम में नीच गुरु अथवा धर्मेश तदनुरूप अंश में होने पर राजराज योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "JU.house",
+            "value": [
+              1,
+              8
+            ]
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "JU.dignity",
+            "value": "DEBILITATED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-26-DEB-JU-H1-H8-RARAJA-O01",
+          "polarity": "AMBIGUOUS",
+          "en": "Classical text states royal elevation, though practitioners note apparent tension with debilitation requiring careful cancellation/amsha check.",
+          "hi": "शास्त्रीय पाठ में राजराज योग कहा गया है, पर नीचत्व के कारण अंश व भंग स्थिति का सूक्ष्म परीक्षण आवश्यक है।",
+          "domains": [
+            "status",
+            "yoga"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Sanskrit text 'नीच गुरौ ... तथाविधांशसंयुक्ते' is concise; classical commentators often require neecha-bhanga or specific varga dignity."
+      ]
+    },
+    {
+      "rule_id": "SC-09-27-JU12-SA11-RARAJA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in 12th with Saturn in 11th (and Sun as 3rd lord, or Lagna lord in 12th with Jupiter) confers high authority",
+      "title_hi": "व्यय में गुरु, लाभ में शनि और सूर्य पराक्रमेश (या लग्नेश व्यय में गुरु के साथ) से राजराज योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 12
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-27-JU12-SA11-RARAJA-O01",
+          "polarity": "SUPPORT",
+          "en": "Gains through disciplined effort and elevated stature, potentially involving distant or institutional realms.",
+          "hi": "अनुशासित प्रयास से लाभ और उच्च पद-प्रतिष्ठा, संभावित रूप से दूरस्थ या संस्थानिक क्षेत्र में।",
+          "domains": [
+            "status",
+            "gains",
+            "authority"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second line also gives alternate pairing: Jupiter in 12th with Lagna lord."
+      ]
+    },
+    {
+      "rule_id": "SC-09-28-FIXED-LAGNA-L1-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Fixed Lagna with Lagna lord in 10th, Jupiter in 5th/Kendra, and Moon in Kendra confers kingship",
+      "title_hi": "स्थिर लग्न, लग्नेश दशम में और गुरु पंचम/केंद्र में चन्द्र के साथ होने पर राजयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.modality",
+            "value": "FIXED"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "L1.house",
+            "value": 10
+          },
+          {
+            "op": "IN",
+            "fact": "JU.house",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-28-FIXED-LAGNA-L1-H10-O01",
+          "polarity": "SUPPORT",
+          "en": "Steady, durable authority and strong administrative leadership.",
+          "hi": "स्थिर, दीर्घकालीन अधिकार और सशक्त प्रशासनिक नेतृत्व।",
+          "domains": [
+            "status",
+            "authority",
+            "career"
+          ],
+          "events": [
+            "leadership_role",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse mentions Jupiter in both 5th and Kendra ('पंचमे जीवसंयुक्ते चन्द्रे केन्द्रे बृहस्पतौ'); likely refers to Moon in 5th with Jupiter or both in key houses."
+      ]
+    },
+    {
+      "rule_id": "SC-09-29-ALL-H1-6-OR-L9-MO-H2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets in first six houses, or 9th lord in 2nd with Moon, confers kingship",
+      "title_hi": "सभी ग्रह पूर्व षट्क (1-6) में हों या भाग्येश चन्द्र के साथ धन भाव में हो तो राजयोग",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_in_houses_1_to_6",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "L9.house",
+                "value": 2
+              },
+              {
+                "op": "HOUSE",
+                "fact": "MO.house",
+                "value": 2
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-29-ALL-H1-6-OR-L9-MO-H2-O01",
+          "polarity": "SUPPORT",
+          "en": "Accumulation of fortune, wealth, and sovereign-like standing.",
+          "hi": "भाग्य, धन और राजतुल्य प्रतिष्ठा का संचय।",
+          "domains": [
+            "status",
+            "wealth",
+            "fortune"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "fortune_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-30-MO-DISP-KENDRA-TRIKONA-11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon's sign or navamsha lord in Kendra, 11th, or Trikona (or Kendra from Mercury) confers supreme rank",
+      "title_hi": "चन्द्र राशि या नवांश स्वामी केंद्र, लाभ, त्रिकोण अथवा बुध से केंद्र में हो तो राजराज योग",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "MO.dispositor_house",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "MO.d9_lord_house",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.dispositor_in_kendra_from_ME",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-30-MO-DISP-KENDRA-TRIKONA-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Well-supported mental and intellectual foundations producing high standing and royal-grade honor.",
+          "hi": "सशक्त मानसिक व बौद्धिक आधार से उच्च पद और राजतुल्य सम्मान।",
+          "domains": [
+            "status",
+            "authority",
+            "fortune"
+          ],
+          "events": [
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-31-MO-MA-H2-3-RA-H5",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon conjunct Mars in 2nd or 3rd with Rahu in 5th confers royal rank",
+      "title_hi": "द्वितीय या तृतीय भाव में चन्द्र-मंगल युति और पंचम में राहु होने पर राजराज योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              2,
+              3
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_MA",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-31-MO-MA-H2-3-RA-H5-O01",
+          "polarity": "SUPPORT",
+          "en": "Bold initiative, financial drive, and strategic brilliance leading to prominent status.",
+          "hi": "साहस, आर्थिक सक्रियता और रणनीतिक कुशलता से उच्च पद-प्रतिष्ठा।",
+          "domains": [
+            "status",
+            "wealth",
+            "authority"
+          ],
+          "events": [
+            "status_rise",
+            "wealth_gain",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-32-L9-D9-LORD-H4-5",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dispositor of the 9th lord's Navamsha placed in the 4th or 5th house confers foremost leadership",
+      "title_hi": "भाग्येश के नवांश स्वामी के सुख (4) या सुत (5) भाव में होने पर नृपश्रेष्ठ योग",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "L9.d9_lord_house",
+        "value": [
+          4,
+          5
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-32-L9-D9-LORD-H4-5-O01",
+          "polarity": "SUPPORT",
+          "en": "Deep dharmic fortune expressed through property, comfort, intellect, and superior leadership.",
+          "hi": "उच्च धर्म-भाग्य, सुख, बुद्धि और श्रेष्ठ नेतृत्व की प्राप्ति।",
+          "domains": [
+            "status",
+            "fortune",
+            "property",
+            "authority"
+          ],
+          "events": [
+            "fortune_rise",
+            "status_rise",
+            "leadership_role",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-33-MALEFIC-L10-SEQ-H1-6",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Tenth lord with malefic and planets arranged sequentially in houses 1-6 confer supreme rank",
+      "title_hi": "कर्मेश के साथ क्रूर ग्रह और लग्न से पूर्व षट्क (1-6) में क्रमशः ग्रहों से राजराज योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "L10.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.planets_sequential_in_1_to_6",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-33-MALEFIC-L10-SEQ-H1-6-O01",
+          "polarity": "SUPPORT",
+          "en": "Decisive executive capacity and rising sovereign authority.",
+          "hi": "निर्णायक कार्यकारी क्षमता और उच्च राजसी अधिकार।",
+          "domains": [
+            "status",
+            "authority",
+            "career"
+          ],
+          "events": [
+            "leadership_role",
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-34-CHARA-RULER-FOREIGN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:32",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Movable Lagna with Lagna lord in movable sign/navamsha and 9th lord in movable sign indicates leadership abroad",
+      "title_hi": "चर लग्न, चर राशि/अंश में लग्नेश और चर राशिस्थ भाग्येश से अन्य देश में राजयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna.modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.d9_modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "EQ",
+            "fact": "L9.modality",
+            "value": "MOVABLE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-34-CHARA-RULER-FOREIGN-O01",
+          "polarity": "SUPPORT",
+          "en": "Authority, prominence, and recognition achieved in distant or foreign lands (when paired with a Rajayoga).",
+          "hi": "अन्य देश या दूरस्थ स्थान में उच्च अधिकार, प्रतिष्ठा और नेतृत्व (राजयोग के साथ होने पर)।",
+          "domains": [
+            "status",
+            "travel",
+            "authority",
+            "relocation"
+          ],
+          "events": [
+            "foreign_travel",
+            "status_rise",
+            "leadership_role"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse 33 explicitly notes this foreign-ruler outcome applies only if Rajayoga is present."
+      ]
+    },
+    {
+      "rule_id": "SC-09-35-MO-UTTAMA-JU-SU-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:33",
+      "verse_start": "33",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in superior amsha, Jupiter free of debilitation navamsha, and Sun in auspicious shashtyamsha confer kingly rank",
+      "title_hi": "उत्तमांश में चन्द्र, नीचांशहीन गुरु और शुभ षष्ट्यंश में सूर्य से राजतुल्य योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.in_superior_amsha",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.in_debilitated_navamsha",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.in_benefic_d60",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-35-MO-UTTAMA-JU-SU-D60-O01",
+          "polarity": "SUPPORT",
+          "en": "Subtle divisional purity of Moon, Jupiter, and Sun bestows distinguished status and esteem.",
+          "hi": "चन्द्र, गुरु और सूर्य के शुभ सूक्ष्म वर्गबल से विशिष्ट पद व मान-सम्मान।",
+          "domains": [
+            "status",
+            "authority",
+            "fame"
+          ],
+          "events": [
+            "status_rise",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Relies on auspicious D60 (Shashtyamsha) classification."
+      ]
+    },
+    {
+      "rule_id": "SC-09-36-DEB-IN-GOOD-D60-OR-EXALT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Two to four debilitated planets placed in auspicious shashtyamsha or exaltation navamsha confer rulership",
+      "title_hi": "2 से 4 नीच ग्रह शुभ षष्ट्यंश या उच्च नवांश में हों तो भूमिपति योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.debilitated_planet_count",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.debilitated_planets_in_benefic_d60_or_exalted_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-36-DEB-IN-GOOD-D60-OR-EXALT-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong subtle divisional dignity redeems outward debilitation to confer authority and landed stature.",
+          "hi": "उत्तम षष्ट्यंश या उच्च नवांश बल से नीच ग्रह भी भूमिपति व नेतृत्व योग देते हैं।",
+          "domains": [
+            "status",
+            "property",
+            "authority",
+            "resilience"
+          ],
+          "events": [
+            "status_rise",
+            "leadership_role",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-37-DEB-D9-LORD-KENDRA-CHARA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:36",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord of a debilitated planet in Kendra/Trikona with movable Lagna/lord confers kingship",
+      "title_hi": "नीच ग्रह का नवांश स्वामी केंद्र-त्रिकोण में और चर लग्न/लग्नेश चरांश में हों तो राजयोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.debilitated_planet_count",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "chart.debilitated_planet_d9_lord_house",
+            "value": "KENDRA_OR_TRIKONA"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.modality",
+            "value": "MOVABLE"
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.d9_modality",
+            "value": "MOVABLE"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-37-DEB-D9-LORD-KENDRA-CHARA-O01",
+          "polarity": "SUPPORT",
+          "en": "Dynamic recovery from obstacles leading to prominence and leadership authority.",
+          "hi": "बाधाओं से उबरकर गतिशील उन्नति और उच्च नेतृत्व की प्राप्ति।",
+          "domains": [
+            "status",
+            "authority",
+            "resilience"
+          ],
+          "events": [
+            "status_rise",
+            "leadership_role",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-38-RA10-SA4-L9-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:37",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in 10th, Saturn in 4th aspected by 9th lord, and Lagna lord with debilitated planet indicate royal rank",
+      "title_hi": "दशम में राहु, चतुर्थ में शनि पर भाग्येश की दृष्टि और नीच ग्रह से युत लग्नेश होने पर राजसमान योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "L9.aspects_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.conjunct_debilitated_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-38-RA10-SA4-L9-ASPECT-O01",
+          "polarity": "AMBIGUOUS",
+          "en": "Classical text indicates high status through unconventional means, though wording 'भवे मन्दे' carries slight textual uncertainty.",
+          "hi": "अपरंपरागत माध्यम से उच्च प्रतिष्ठा का संकेत, यद्यपि पाठ 'भवे मन्दे' में आंशिक अस्पष्टता है।",
+          "domains": [
+            "status",
+            "authority",
+            "yoga"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Word 'भवे मन्दे' appears to mean Saturn in the 4th (or Bhava/house 4); alternate readings exist."
+      ]
+    },
+    {
+      "rule_id": "SC-09-39-JU-NODE-CHANDALA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:39",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter conjunct Ketu or Rahu and aspected by malefics (or in debilitation navamsha) harms ethical standing",
+      "title_hi": "राहु-केतु युत गुरु पाप ग्रहों से दृष्ट हो या नीचांश में हो तो आचार-धर्म की हानि (चाण्डाल योग)",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "JU.conjunct_RA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.conjunct_KE",
+                "value": true
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "JU.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.in_debilitated_navamsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.conjunct_debilitated_planet",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-39-JU-NODE-CHANDALA-O01",
+          "polarity": "CAUTION",
+          "en": "Erosion of traditional ethics, reputation, or spiritual discipline without mitigating benefic influences.",
+          "hi": "धार्मिक-नैतिक आचरण, प्रतिष्ठा या गुरु कृपा में कमी की सावधानी।",
+          "domains": [
+            "dharma",
+            "ethics",
+            "reputation",
+            "spirituality"
+          ],
+          "events": [
+            "humiliation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-40-JU-NODES-SA-VE-ME-LEARNED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:40",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter with Rahu, Ketu, and Saturn aspected by Venus or Mercury confers mastery of all learning",
+      "title_hi": "राहु-केतु-शनि युत गुरु पर शुक्र या बुध की दृष्टि होने पर सर्वविद्या व उच्च सम्मान",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.conjunct_SA",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "JU.conjunct_RA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.conjunct_KE",
+                "value": true
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "VE.aspects_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.aspects_JU",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-40-JU-NODES-SA-VE-ME-LEARNED-O01",
+          "polarity": "SUPPORT",
+          "en": "Transcends birth background to attain comprehensive knowledge and scholarly esteem.",
+          "hi": "पृष्ठभूमि से ऊपर उठकर सर्वविद्या की प्राप्ति और विद्वानों के समान सम्मान।",
+          "domains": [
+            "education",
+            "status",
+            "reputation",
+            "spirituality"
+          ],
+          "events": [
+            "status_rise",
+            "spiritual_growth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-41-MO-ARIES-SA-MA-POVERTY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:41",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Aries aspected by Saturn or Mars, or Moon in Lagna aspected by Saturn, warns of severe financial lack",
+      "title_hi": "मेष में चन्द्र शनि/मंगल से दृष्ट या लग्न में चन्द्र शनि से दृष्ट हो तो निर्धनता व अभाव",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MO.sign",
+                "value": 1
+              },
+              {
+                "any": [
+                  {
+                    "op": "EQ",
+                    "fact": "SA.aspects_MO",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MA.aspects_MO",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.aspects_MO",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-41-MO-ARIES-SA-MA-POVERTY-O01",
+          "polarity": "CAUTION",
+          "en": "Financial hardship, loss of grace/prosperity, or excessive scarcity/miserliness.",
+          "hi": "आर्थिक अभाव, श्रीहीनता या अत्यधिक संकोच-कृपणता की प्रवृत्ति।",
+          "domains": [
+            "finance",
+            "wealth",
+            "obstacles"
+          ],
+          "events": [
+            "financial_pressure",
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-42-HORA-MA-SA-KENDRA-SERVITUDE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:42",
+      "verse_start": "4",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars as hora lord with Saturn in Kendra/Lagna devoid of benefic aspect indicates servitude and hardship",
+      "title_hi": "होरापति मंगल, केंद्र/लग्न में शनि और शुभ दृष्टि के अभाव में दासता व भिक्षावृत्ति का भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.hora_lord",
+            "value": "MA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-42-HORA-MA-SA-KENDRA-SERVITUDE-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of subordination, financial dependence, and strenuous livelihood without benefic relief.",
+          "hi": "शुभ दृष्टि के अभाव में पराधीनता, आर्थिक संघर्ष और कठिन आजीविका का संकेत।",
+          "domains": [
+            "finance",
+            "career",
+            "status",
+            "obstacles"
+          ],
+          "events": [
+            "financial_pressure",
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-43-MO-PAPAKARTARI-SA7-DISEASE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:44",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon hemmed between malefics with Saturn in 7th warns of respiratory, spleen, or abdominal ailments",
+      "title_hi": "पापमध्यस्थ चन्द्र और सप्तम में शनि से श्वास, क्षय, प्लीहा, गुल्म या विद्रधि रोग का भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.papakartari",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-43-MO-PAPAKARTARI-SA7-DISEASE-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability to breathing difficulties, wasting, spleen, abdominal lump, or abscess complaints.",
+          "hi": "श्वास, क्षय, प्लीहा, गुल्म या पेट संबंधी रोगों के प्रति विशेष सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "illness_risk",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-44-SA2-MO10-MA7-IMPAIRMENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:45",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in 2nd, Moon in 10th, and Mars in 7th warn of physical impairment",
+      "title_hi": "द्वितीय में शनि, दशम में चन्द्र और सप्तम में मंगल से अंग-वैकल्य की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 2
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-44-SA2-MO10-MA7-IMPAIRMENT-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of bodily defect, physical weakness, or injury affecting vitality.",
+          "hi": "शारीरिक कमजोरी, अंग-वैकल्य या चोट की सावधानी।",
+          "domains": [
+            "health",
+            "safety"
+          ],
+          "events": [
+            "health_issue",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-45-SU-MO-MUTUAL-WASTING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:45",
+      "verse_start": "7",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Moon exchanging signs/navamshas or both occupying Cancer/Leo warn of physical wasting",
+      "title_hi": "सूर्य-चन्द्र परस्पर राशि/नवांश में या दोनों कर्क/सिंह राशि में हों तो तनुशोषण",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "SU_MO.mutual_sign_or_d9_exchange",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU_MO.both_in_sun_or_moon_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-45-SU-MO-MUTUAL-WASTING-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward fatigue, emaciation, or depleted bodily vitality.",
+          "hi": "शारीरिक दुर्बलता, थकान और जीवन-शक्ति में कमी के संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "vitality_risk",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-46-LUMINARIES-MA-SA-EYE-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:46",
+      "verse_start": "8",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in 8th, Moon in 6th, Mars in 2nd, and Saturn in 12th warn of severe eye affliction",
+      "title_hi": "अष्टम में सूर्य, षष्ठ में चन्द्र, द्वितीय में मंगल और द्वादश में शनि से नेत्रहानि का भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 6
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 2
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-46-LUMINARIES-MA-SA-EYE-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened risk of vision loss or eye disease due to aggravation of the strongest planet's humor.",
+          "hi": "प्रबल ग्रह के धातुकोप से दृष्टिहीनता या गंभीर नेत्र रोग की संभावना।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "eye_trouble",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-47-JU1-MA7-UNMADA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:47",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in Lagna with Mars in 7th warns of mental agitation or instability",
+      "title_hi": "लग्न में गुरु और सप्तम में मंगल होने पर उन्माद व मानसिक अस्थिरता का भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-47-JU1-MA7-UNMADA-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward intense mental agitation, impulsive reactions, or emotional imbalance.",
+          "hi": "तीव्र मानसिक उत्तेजना, उग्रता और भावनात्मक असंतुलन की प्रवृत्ति।",
+          "domains": [
+            "mental_health",
+            "health"
+          ],
+          "events": [
+            "health_issue",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-48-SA-SU-MO-MA-MENTAL-STRAIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:48",
+      "verse_start": "10",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in Lagna, Sun in 12th, and Moon/Mars in Trikona (or Saturn in 7th with Mars in Trikona) warn of restless mind",
+      "title_hi": "लग्न में शनि, व्यय में सूर्य, त्रिकोण में चन्द्र/मंगल (या सप्तम शनि व त्रिकोण मंगल) से उन्माद व चंचल बुद्धि",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 7
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "MA.house",
+                "value": "TRIKONA"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "SA.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SU.house",
+                "value": 12
+              },
+              {
+                "any": [
+                  {
+                    "op": "HOUSE_CATEGORY",
+                    "fact": "MO.house",
+                    "value": "TRIKONA"
+                  },
+                  {
+                    "op": "HOUSE_CATEGORY",
+                    "fact": "MA.house",
+                    "value": "TRIKONA"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-48-SA-SU-MO-MA-MENTAL-STRAIN-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of mental restlessness, confusion, or severe psychological strain.",
+          "hi": "मानसिक चंचलता, भ्रम और मनोवैज्ञानिक तनाव की सावधानी।",
+          "domains": [
+            "mental_health",
+            "health"
+          ],
+          "events": [
+            "health_issue",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-49-SU-MO-SA-JU-UNMADA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:49",
+      "verse_start": "11",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Moon in Lagna/Trikona with Saturn and Jupiter in Kendra on Saturday/Tuesday warn of mental disturbance",
+      "title_hi": "शनि/मंगलवार जन्म, लग्न-त्रिकोण में सूर्य-चन्द्र और केंद्र में शनि-गुरु से उन्मादबुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "SU.house",
+            "value": [
+              1,
+              5,
+              9
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              1,
+              5,
+              9
+            ]
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "IN",
+            "fact": "chart.vara",
+            "value": [
+              "SATURDAY",
+              "TUESDAY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-49-SU-MO-SA-JU-UNMADA-O01",
+          "polarity": "CAUTION",
+          "en": "Susceptibility to disturbed judgment, anxiety, or intense mental unrest.",
+          "hi": "निर्णय क्षमता में अस्थिरता, चिंता और तीव्र मानसिक अशांति का संकेत।",
+          "domains": [
+            "mental_health",
+            "health"
+          ],
+          "events": [
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-50-ME-MO-KENDRA-NO-BENEFIC-AMSHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:50",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury and Moon in Kendra devoid of benefic navamsha indicate delusion or confusion",
+      "title_hi": "केंद्र में बुध और चन्द्र शुभ अंश से हीन हों तो भ्रमयुक्त बुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.in_benefic_navamsha",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_benefic_navamsha",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-50-ME-MO-KENDRA-NO-BENEFIC-AMSHA-O01",
+          "polarity": "CAUTION",
+          "en": "Prone to misjudgment, overthinking, or lack of mental clarity.",
+          "hi": "निर्णय में भ्रम, अति-चिंतन और मानसिक स्पष्टता की कमी।",
+          "domains": [
+            "mental_health",
+            "education",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-51-SA-MO-SU-KENDRA-DEPENDENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:51",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn, Moon, and Sun together in Kendras indicate dullness and dependence on others' wealth",
+      "title_hi": "केंद्र में शनि, चन्द्र और सूर्य होने पर जड़ बुद्धि व पराये धन पर निर्भरता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SU.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-51-SA-MO-SU-KENDRA-DEPENDENT-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward mental inertia and reliance on external support for livelihood.",
+          "hi": "बौद्धिक जड़ता और आजीविका हेतु दूसरों के धन पर निर्भरता।",
+          "domains": [
+            "finance",
+            "education",
+            "career"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-52-L9-H12-DISP-H2-MAL3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:51",
+      "verse_start": "13",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ninth lord in 12th, its dispositor in 2nd, and malefics in 3rd indicate poor habits and moral lapses",
+      "title_hi": "भाग्येश व्यय में, उसका राशिनाथ धन में और तृतीय में पाप ग्रह हों तो कुभोजन व दुष्कर्म प्रवृत्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "L9.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "L9.dispositor_house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_house_3",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-52-L9-H12-DISP-H2-MAL3-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward unwholesome diet, poor judgment, and ethical lapses.",
+          "hi": "खराब खान-पान, अवांछित प्रवृत्ति और नैतिक संयम में कमी।",
+          "domains": [
+            "ethics",
+            "lifestyle",
+            "character",
+            "dharma"
+          ],
+          "events": [
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-53-L1-DEB-MANDI-H1-LONGEVITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:53",
+      "verse_start": "15",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord debilitated with malefics in 6th/8th and Mandi in Lagna devoid of benefic aspect threatens longevity and family line",
+      "title_hi": "नीच लग्नेश, 6-8 में पाप ग्रह और लग्न में शुभदृष्टिहीन मांदी होने पर कुल व आयु की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "L1.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_6_or_8",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MANDI.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MANDI.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-53-L1-DEB-MANDI-H1-LONGEVITY-O01",
+          "polarity": "CAUTION",
+          "en": "Severe vulnerability to health/longevity challenges and family strain without benefic protection.",
+          "hi": "शुभ दृष्टि के अभाव में स्वास्थ्य, आयु और कुल प्रतिष्ठा पर गंभीर संकट।",
+          "domains": [
+            "longevity",
+            "health",
+            "family"
+          ],
+          "events": [
+            "severe_health_risk",
+            "health_crisis"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-54-ALL-DEB-ENEMY-BEGGAR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:54",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets placed in debilitation or enemy signs indicate extreme financial deprivation",
+      "title_hi": "सभी ग्रह नीच या शत्रु राशि में होने पर दरिद्रता व भिक्षावृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "chart.all_planets_debilitated_or_enemy",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-54-ALL-DEB-ENEMY-BEGGAR-O01",
+          "polarity": "CAUTION",
+          "en": "Profound financial scarcity and lack of stable material support.",
+          "hi": "गंभीर आर्थिक तंगी और स्थिर भौतिक सहयोग का अभाव।",
+          "domains": [
+            "finance",
+            "wealth",
+            "obstacles"
+          ],
+          "events": [
+            "financial_pressure",
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-55-L1-H12-10-MALEFIC-MO-MA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:55",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 12th or 10th with malefic and Moon conjunct Mars warn of censure, exile, and distress",
+      "title_hi": "लग्नेश व्यय/दशम में पाप ग्रह से युत और चन्द्र-मंगल युति से निंदा, परदेशवास व कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "L1.house",
+            "value": [
+              10,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_MA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-55-L1-H12-10-MALEFIC-MO-MA-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of blame, forced relocation away from home, financial strain, and bodily discomfort.",
+          "hi": "आरोप, स्वस्थान से दूर रहना, आर्थिक दबाव और शारीरिक कष्ट की सावधानी।",
+          "domains": [
+            "reputation",
+            "relocation",
+            "finance",
+            "health"
+          ],
+          "events": [
+            "humiliation",
+            "relocation",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-56-SA-MA-H6-8-EPILEPSY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:56",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn conjunct Mars in the 6th or 8th house warns of seizures or chronic nervous affliction",
+      "title_hi": "षष्ठ या अष्टम में शनि-मंगल युति से अपस्मार (मिर्गी) या तंत्रिका रोग का भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "SA.house",
+            "value": [
+              6,
+              8
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.conjunct_MA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-56-SA-MA-H6-8-EPILEPSY-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability to episodic neurological/seizure-like conditions or acute health stress.",
+          "hi": "अपस्मार या तंत्रिका तंत्र संबंधी गंभीर स्वास्थ्य जोखिम।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "severe_health_risk",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-57-MAL-H8-MO-ME-EPILEPSY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:57",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All malefics in 8th house with Moon and Mercury in Kendra form a severe affliction yoga",
+      "title_hi": "सभी पाप ग्रह अष्टम में और चन्द्र-बुध केंद्र में होने पर अपस्मार व संतापदायक गद योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_malefics_in_house_8",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-57-MAL-H8-MO-ME-EPILEPSY-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of recurring health crises, nervous agitation, and sustained distress.",
+          "hi": "बार-बार स्वास्थ्य संकट, मानसिक व्यथा और संताप का संकेत।",
+          "domains": [
+            "health",
+            "mental_health"
+          ],
+          "events": [
+            "health_crisis",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-58-ME-MO-VE-KENDRA-RA1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:58",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury, Moon, and Venus in Kendras with Rahu in Lagna indicate lapse from righteous conduct",
+      "title_hi": "केंद्र में बुध-चन्द्र-शुक्र और लग्न में राहु होने पर आचार-सुकर्म हीनता (चाण्डाल योग)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "VE.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-58-ME-MO-VE-KENDRA-RA1-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency to neglect disciplined ethics, traditions, or balanced conduct.",
+          "hi": "अनुशासित आचार, परंपराओं और सत्कर्मों से विचलन की प्रवृत्ति।",
+          "domains": [
+            "ethics",
+            "character",
+            "dharma"
+          ],
+          "events": [
+            "humiliation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-59-MAL-H10-2-WEAK-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:59",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 10th or 2nd with weak Jupiter devoid of benefic aspect warn of decline and downfall",
+      "title_hi": "दशम या धन में पाप ग्रह और निर्बल गुरु शुभदृष्टिहीन हों तो परिभ्रंश व पतन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_10_or_2",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefic_aspect_absent",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-59-MAL-H10-2-WEAK-JU-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of professional setback, financial decline, or fall from position without benefic support.",
+          "hi": "शुभ सहयोग के अभाव में पद, प्रतिष्ठा या धन में गिरावट का जोखिम।",
+          "domains": [
+            "status",
+            "career",
+            "finance",
+            "obstacles"
+          ],
+          "events": [
+            "career_obstruction",
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-60-L9-AFFLICT-L1-LEO-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:60",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted 9th lord and Lagna lord in Sun's sign without benefic influence warn of family and wealth loss",
+      "title_hi": "पापयुत भाग्येश और सूर्य राशि में शुभदृष्टिहीन लग्नेश से संतान, धन व दांपत्य हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "L9.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.sign",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "L9.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-60-L9-AFFLICT-L1-LEO-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened risk of distress in progeny, finances, and partnership matters.",
+          "hi": "संतान, धन और वैवाहिक सुख में गंभीर हानि व परिवारिक संकट की सावधानी।",
+          "domains": [
+            "family",
+            "children",
+            "finance",
+            "marriage"
+          ],
+          "events": [
+            "child_distress",
+            "financial_pressure",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-61-MO-SA-AMSHA-FAMILY-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:61",
+      "verse_start": "23",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Kendra in Saturn's navamsha/conjunction aspected by Lagna lord warns of estrangement from home and family",
+      "title_hi": "केंद्र में चन्द्र शनि के नवांश या युति में लग्नेश से दृष्ट हो तो गृह, परिवार व गुण की हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.aspects_MO",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MO.in_saturn_navamsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_SA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-61-MO-SA-AMSHA-FAMILY-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of domestic displacement, estrangement from spouse/children, or diminished refinement.",
+          "hi": "गृह-परिवार से अलगाव, दांपत्य/संतान सुख में कमी और मानसिक कठोरता।",
+          "domains": [
+            "family",
+            "marriage",
+            "children",
+            "residence"
+          ],
+          "events": [
+            "family_conflict",
+            "relocation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-62-SA-KENDRA-MO1-JU12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:62",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in Kendra, Moon in Lagna, and Jupiter in 12th indicate financial scarcity",
+      "title_hi": "केंद्र में शनि, लग्न में चन्द्र और व्यय में गुरु से दरिद्रता व भिक्षावृत्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-62-SA-KENDRA-MO1-JU12-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward heavy expenditure, lack of resources, and struggling livelihood.",
+          "hi": "अधिक व्यय, संसाधनों की कमी और कठिन आजीविका का संकेत।",
+          "domains": [
+            "finance",
+            "wealth",
+            "obstacles"
+          ],
+          "events": [
+            "financial_pressure",
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-63-MO10-MAL8-HUMBLE-LIFE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:63",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 5th/2nd from Moon, malefics in 8th, and Moon in 10th indicate very humble livelihood",
+      "title_hi": "चन्द्र से पंचम/द्वितीय में लग्नेश, अष्टम में पाप ग्रह और दशम में चन्द्र से अति साधारण जीविका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "L1.house_from_MO",
+            "value": [
+              2,
+              5
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_house_8",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-63-MO10-MAL8-HUMBLE-LIFE-O01",
+          "polarity": "CAUTION",
+          "en": "Career and earnings remain modest or below expectations despite effort.",
+          "hi": "परिश्रम के बावजूद आजीविका व पद अत्यधिक साधारण या निम्न स्तर पर रहने का संकेत।",
+          "domains": [
+            "career",
+            "finance",
+            "status"
+          ],
+          "events": [
+            "career_obstruction",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-64-MAL-DUSTHANA-FROM-L1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:64",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 6th, 8th, and 12th from the Lagna lord cause displacement from birthplace",
+      "title_hi": "लग्नेश से 6, 8, 12वें भाव में पाप ग्रह हों तो जन्मभूमि से विस्थापन",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "L1.malefics_in_6_8_12_from_lord",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-64-MAL-DUSTHANA-FROM-L1-O01",
+          "polarity": "CAUTION",
+          "en": "Repeated displacement or separation from one's place of birth and roots.",
+          "hi": "जन्मभूमि व मूल स्थान से अलगाव अथवा विस्थापन का योग।",
+          "domains": [
+            "relocation",
+            "residence",
+            "travel"
+          ],
+          "events": [
+            "relocation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-65-JU-DEB-ENEMY-MISERY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:64",
+      "verse_start": "26",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in debilitation/enemy sign or navamsha (or Saturn in that navamsha) brings hardship and lack of fortune",
+      "title_hi": "नीच या शत्रु राशि/नवांश में गुरु अथवा तद्नवांश में शनि से दुःख, भाग्यहीनता व पारिवारिक अभाव",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "JU.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "JU.d9_dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "SA.d9_dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-65-JU-DEB-ENEMY-MISERY-O01",
+          "polarity": "CAUTION",
+          "en": "Struggles in domestic joy, fortune, and sustaining life with ease.",
+          "hi": "पारिवारिक सुख, संतान-दांपत्य और भाग्योदय में बाधा व कठिन जीवनयापन।",
+          "domains": [
+            "fortune",
+            "family",
+            "children",
+            "marriage"
+          ],
+          "events": [
+            "fortune_decline",
+            "child_distress"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-66-SU-EXALT-DEB-D9-FALL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:65",
+      "verse_start": "27",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Sun in debilitated Navamsha aspected by malefics pulls even royalty down to low status",
+      "title_hi": "उच्च सूर्य नीच नवांश में और पाप ग्रह से दृष्ट हो तो राजपुत्र को भी नीचत्व प्राप्त होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "SU.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.d9_sign",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-66-SU-EXALT-DEB-D9-FALL-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of status, honor, and institutional backing despite strong outward appearance.",
+          "hi": "बाहरी उच्चता के बावजूद सम्मान, अधिकार और पद में गंभीर पतन का जोखिम।",
+          "domains": [
+            "status",
+            "authority",
+            "reputation"
+          ],
+          "events": [
+            "fortune_decline",
+            "humiliation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-67-SU-DEEP-DEB-RAJAYOGA-BHANGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:67",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun at 10° Libra (deep debilitation) nullifies the results of numerous Rajayogas",
+      "title_hi": "तुला राशि के दशम अंश में सूर्य सहस्त्र राजयोगों का फल नष्ट करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.sign",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.degree_rounded",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-67-SU-DEEP-DEB-RAJAYOGA-BHANGA-O01",
+          "polarity": "CAUTION",
+          "en": "Deep solar debilitation severely undermines authority, royal yogas, and rise to prominence.",
+          "hi": "परम नीच सूर्य राजयोगों के शुभ फल को नष्ट कर पद-प्रतिष्ठा में अवरोध लाता है।",
+          "domains": [
+            "status",
+            "authority",
+            "yoga"
+          ],
+          "events": [
+            "fortune_decline",
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-68-VE-DEB-RAJAYOGA-BHANGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:68",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Venus destroys Rajayoga potential; ominous celestial phenomena also weaken yogas",
+      "title_hi": "नीचस्थ शुक्र भी राजयोग विनाशक होता है और उल्कापात आदि अशुभ घटनाएं योग भंग करती हैं",
+      "condition_tree": {
+        "op": "DIGNITY",
+        "fact": "VE.dignity",
+        "value": "DEBILITATED"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-68-VE-DEB-RAJAYOGA-BHANGA-O01",
+          "polarity": "CAUTION",
+          "en": "Weakens luxury, patronage, and Rajayoga fruition; external omens also dampen results.",
+          "hi": "राजयोग की पूर्ण सिद्धि, सुख-सुविधा और संरक्षण में कमी का संकेत।",
+          "domains": [
+            "status",
+            "comfort",
+            "yoga"
+          ],
+          "events": [
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half refers to birth-time celestial omens such as meteors (ulkapaata) which are not standard natal chart facts."
+      ]
+    },
+    {
+      "rule_id": "SC-09-69-VE-DEB-SU-MO-H7-SA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:69",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Venus (or in Saturn's navamsha) with Sun and Moon in 7th aspected by Saturn indicates constant servitude",
+      "title_hi": "नीच या शन्यंशस्थ शुक्र और सप्तम में शनि से दृष्ट सूर्य-चन्द्र से नित्य पराधीनता",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "DIGNITY",
+                "fact": "VE.dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "EQ",
+                "fact": "VE.in_saturn_navamsha",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 7
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.aspects_house_7",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-69-VE-DEB-SU-MO-H7-SA-O01",
+          "polarity": "CAUTION",
+          "en": "Ongoing subordination, lack of independence, and heavy obligation to others.",
+          "hi": "निरंतर दूसरों के अधीन कार्य, स्वतंत्रता की कमी और अत्यधिक दायित्व।",
+          "domains": [
+            "career",
+            "status",
+            "obstacles"
+          ],
+          "events": [
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-70-WANING-MO-VE7-SA1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:70",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon, Venus in 7th, and Saturn in Lagna warn of downfall or decline",
+      "title_hi": "क्षीण चन्द्र, सप्तम में शुक्र और लग्न में शनि से भ्रंशदशा व अवनति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 7
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-70-WANING-MO-VE7-SA1-O01",
+          "polarity": "CAUTION",
+          "en": "Decline in vitality, harmony, and social or professional standing.",
+          "hi": "ऊर्जा, सामंजस्य और सामाजिक-कार्यक्षेत्रीय प्रतिष्ठा में गिरावट।",
+          "domains": [
+            "status",
+            "marriage",
+            "health"
+          ],
+          "events": [
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-71-SA1-MO10-VE-ASPECT-BONDAGE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:70",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in Lagna and Moon in 10th aspected by Venus warn of restriction or confinement",
+      "title_hi": "लग्न में शनि और दशम में शुक्र से दृष्ट चन्द्र होने पर बंधन की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.aspects_MO",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-71-SA1-MO10-VE-ASPECT-BONDAGE-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of severe restriction, obligation, or loss of personal freedom.",
+          "hi": "गंभीर पाबंदी, बंधन या व्यक्तिगत स्वतंत्रता में कमी का संकेत।",
+          "domains": [
+            "legal",
+            "obstacles",
+            "career"
+          ],
+          "events": [
+            "career_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-72-LUMINARIES-H12-SA-TRIKONA-EYE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:71",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon or Sun in 12th with Saturn in Trikona (or Sun in 7th/8th) warns of weak eyesight",
+      "title_hi": "व्यय में चन्द्र/सूर्य और त्रिकोण में शनि (या 7-8 में सूर्य) से मन्दाक्षि रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.house",
+                "value": 12
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SU.house",
+                "value": 12
+              }
+            ]
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "TRIKONA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-72-LUMINARIES-H12-SA-TRIKONA-EYE-O01",
+          "polarity": "CAUTION",
+          "en": "Susceptibility to dim vision or eye ailments, worsened if placed in debilitation or enemy amshas.",
+          "hi": "नेत्र ज्योति में कमी या दृष्टि रोग की संभावना (नीच/शत्रु अंश में अधिक)।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "eye_trouble",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second clause has slight overlap mentioning Sun in 12th and 7th/8th; unclear span in final word 'नीचारिशश्वंशगतास्तथैव'."
+      ]
+    },
+    {
+      "rule_id": "SC-09-73-MAL-H4-5-LUMINARIES-BLIND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:72",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 4th/5th with Moon in 6th/8th/12th devoid of benefic aspect warn of blindness (cancelled by one benefic)",
+      "title_hi": "चतुर्थ-पंचम में पाप ग्रह और 6-8-12 में चन्द्र शुभदृष्टिहीन हो तो अंधता (एक शुभ दृष्टि से दोष भंग)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_4_and_5",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        "Even a single benefic aspect cancels the defect."
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-73-MAL-H4-5-LUMINARIES-BLIND-O01",
+          "polarity": "CAUTION",
+          "en": "Severe eye affliction or blindness indicated unless even a single benefic provides an aspect.",
+          "hi": "शुभ ग्रह की दृष्टि न होने पर गंभीर नेत्रदोष (एक भी शुभ ग्रह की दृष्टि से दोष निवारण)।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "eye_trouble",
+            "severe_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'द्विषच्चन्द्रेष्टरिष्फारिगतेऽधता' appears to refer to enemy sign / 8th / 12th / 6th placement."
+      ]
+    },
+    {
+      "rule_id": "SC-09-74-MO10-ME7-SA2-IMPAIR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:73",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 10th, Mercury in 7th, and Saturn in 2nd warn of physical impairment and kin estrangement",
+      "title_hi": "दशम में चन्द्र, सप्तम में बुध और द्वितीय में शनि से अंग-वैकल्य व स्वजनों से दूरी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 7
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-74-MO10-ME7-SA2-IMPAIR-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of limb/physical defect; if in debilitation or enemy portions, estrangement from relatives.",
+          "hi": "अंग-वैकल्य की आशंका; नीच या शत्रु भाग में होने पर स्वजनों से विच्छेद।",
+          "domains": [
+            "health",
+            "family"
+          ],
+          "events": [
+            "health_issue",
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'ज्ञातिच्युतिर्नीचसपत्नभाग' links kin estrangement to debilitation/enemy portions."
+      ]
+    },
+    {
+      "rule_id": "SC-09-75-MO-SA-MA-SKIN-DISEASE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:74",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in middle Sagittarius, Capricorn navamsha, Cancer, or Taurus afflicted by Saturn and Mars warns of skin disease",
+      "title_hi": "धनु मध्य, मकर अंश, कर्क या वृष के चन्द्र पर शनि-मंगल प्रभाव व शुभदृष्टि अभाव से चर्म रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "MO.sign",
+                "value": [
+                  2,
+                  4,
+                  9
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.d9_sign",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_MA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.aspects_MO",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspects_MO",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-75-MO-SA-MA-SKIN-DISEASE-O01",
+          "polarity": "CAUTION",
+          "en": "Susceptibility to chronic skin disorders without mitigating benefic aspect.",
+          "hi": "शुभ दृष्टि के अभाव में गंभीर चर्म रोग या त्वचा संबंधी कष्ट का संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "illness_risk",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-76-MO-WATER-D9-MANDI-GULMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:75",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Cancer, Aquarius, or Scorpio navamsha with Mandi warns of abdominal mass (gulma)",
+      "title_hi": "कर्क, कुम्भ या वृश्चिक नवांश में मांदी से युत चन्द्र होने पर गुल्म रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.d9_sign",
+            "value": [
+              4,
+              8,
+              11
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_MANDI",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-76-MO-WATER-D9-MANDI-GULMA-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability to abdominal tumor, lump, or persistent digestive mass.",
+          "hi": "उदर में गुल्म या गंभीर पाचन संबंधी समस्या की सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "digestive_issue",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'कुलीरकुम्भालिनांशुक्ते' clearly reads as Cancer-Aquarius-Scorpio navamsha."
+      ]
+    },
+    {
+      "rule_id": "SC-09-77-MO-H4-AFFLICT-THROAT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:75",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 4th in its own sign/navamsha afflicted by malefic warns of throat disease",
+      "title_hi": "चतुर्थ भाव में स्वराशि/नवांश में पापाक्रांत चन्द्र होने पर कंठ रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-77-MO-H4-AFFLICT-THROAT-O01",
+          "polarity": "CAUTION",
+          "en": "Tendency toward throat, chest, or upper-respiratory complaints.",
+          "hi": "कंठ, वक्ष या श्वास मार्ग से संबंधित रोग की संभावना।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "illness_risk",
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-78-MO-MAL-RA-QUARREL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:76",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon with malefic and Rahu while benefic is in 12th or 8th brings anger and quarrelsome temperament",
+      "title_hi": "पापयुत व राहुयुत चन्द्र और व्यय/अष्टम में शुभ ग्रह होने पर क्रोध, उन्माद व कलहप्रियता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_RA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefic_in_8_or_12",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-78-MO-MAL-RA-QUARREL-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened irritability, emotional agitation, and tendency toward frequent disputes.",
+          "hi": "अत्यधिक क्रोध, मानसिक उद्वेग और विवादप्रिय स्वभाव।",
+          "domains": [
+            "mental_health",
+            "conflict",
+            "character"
+          ],
+          "events": [
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-79-MO-MA-AFFLICT-HEART-PAIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:77",
+      "verse_start": "39",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon and Mars afflicted by malefics without benefic aspect (especially in 7th or Taurus/Cancer) warn of heart pain",
+      "title_hi": "शुभदृष्टिहीन पापाक्रांत चन्द्र-मंगल (या वृष/कर्क/सप्तम में) से हृत्शूल का भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-79-MO-MA-AFFLICT-HEART-PAIN-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability to chest discomfort or cardiac-related pain/strain.",
+          "hi": "हृदय शूल, छाती में पीड़ा या तनाव संबंधी स्वास्थ्य सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_issue",
+            "illness_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Term 'उन्मण्डलस्थौ' is slightly technical/obscure; core condition clearly involves afflicted Moon and Mars devoid of benefic aspect."
+      ]
+    },
+    {
+      "rule_id": "SC-09-80-SA-KENDRA-FORTUNE-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:78",
+      "verse_start": "40",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in Kendra/Lagna aspected by Jupiter, Moon, or Sun noted as causing fortune decline",
+      "title_hi": "लग्न/केंद्र में शनि गुरु, चन्द्र या सूर्य से दृष्ट हो तो भाग्यहानि का उल्लेख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "JU.aspects_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.aspects_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SU.aspects_SA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-80-SA-KENDRA-FORTUNE-LOSS-O01",
+          "polarity": "AMBIGUOUS",
+          "en": "Text warns of misfortune and loss of acquired wealth, though the rule phrasing is unusually terse and broad.",
+          "hi": "शास्त्रीय पाठ भाग्यहानि व धनक्षय की बात करता है, यद्यपि श्लोक की रचना अत्यंत संक्षिप्त है।",
+          "domains": [
+            "finance",
+            "fortune"
+          ],
+          "events": [
+            "fortune_decline",
+            "theft_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Syntax spanning verses 40b-41 ('केन्द्रे शनौ ... विलग्नगे') appears slightly elliptical or condensed."
+      ]
+    },
+    {
+      "rule_id": "SC-09-81-L9-H12-MAL-KENDRA-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:80",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic/9th lord in 12th with malefic in Kendra devoid of benefic aspect causes loss of wisdom and wealth",
+      "title_hi": "व्यय में शुभेश, केंद्र में पाप ग्रह और शुभदृष्टि के अभाव में ज्ञान-धनहीनता व कलह",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "L9.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefic_in_kendra",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefic_aspect_absent",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-81-L9-H12-MAL-KENDRA-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Dependence on others, physical weariness, diminished resources, and quarrelsome tendencies.",
+          "hi": "ज्ञान और धन में कमी, दूसरों पर निर्भरता, शारीरिक कष्ट और विवाद की प्रवृत्ति।",
+          "domains": [
+            "finance",
+            "education",
+            "conflict",
+            "health"
+          ],
+          "events": [
+            "financial_pressure",
+            "fortune_decline"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-82-MO-MA-VEHICLE-FEAR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:82",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Kendra with Mars or in 8th, or waning Moon in 4th, warns of fear or hazard from vehicles",
+      "title_hi": "केंद्र में मंगल से युत चन्द्र, अष्टम चन्द्र या चतुर्थ में क्षीण चन्द्र से वाहन भय",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "MO.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_MA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 8
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.house",
+                "value": 4
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.is_waning",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-82-MO-MA-VEHICLE-FEAR-O01",
+          "polarity": "CAUTION",
+          "en": "Need for extra caution regarding travel, conveyances, and vehicular safety.",
+          "hi": "वाहन, यात्रा और आवागमन में अतिरिक्त सावधानी आवश्यक।",
+          "domains": [
+            "safety",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-83-SU-H4-MALEFIC-HEAT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:83",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in 4th aspected by malefics causes excessive heat or burning discomfort",
+      "title_hi": "चतुर्थ में सूर्य पाप ग्रह से दृष्ट हो तो शरीर में दाह/उष्णता कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-83-SU-H4-MALEFIC-HEAT-O01",
+          "polarity": "CAUTION",
+          "en": "Discomfort from excess heat, feverish conditions, or domestic restlessness.",
+          "hi": "शरीर में अधिक गर्मी, दाह अथवा पारिवारिक सुख में उष्णता/तनाव।",
+          "domains": [
+            "health",
+            "happiness"
+          ],
+          "events": [
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-84-SU-MO-PISCES-WATER-HAZARD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:83",
+      "verse_start": "45",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon 9th from Sun, or Sun and Moon in Pisces aspected by malefics, warns of water hazard to father",
+      "title_hi": "सूर्य से नवम में चन्द्र या मीन राशि में पाप दृष्ट सूर्य-चन्द्र से पिता को जलभय",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "MO.house_from_SU",
+            "value": 9
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "SU.sign",
+                "value": 12
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.sign",
+                "value": 12
+              },
+              {
+                "op": "EQ",
+                "fact": "SU.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-84-SU-MO-PISCES-WATER-HAZARD-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of paternal vulnerability or hazard involving water.",
+          "hi": "पिता के लिए जल से संबंधित जोखिम या स्वास्थ्य संकट की सावधानी।",
+          "domains": [
+            "father",
+            "safety"
+          ],
+          "events": [
+            "paternal_distress",
+            "water_hazard"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-85-SA-MA-RA-OR-SA4-FEAR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:84",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn conjunct Mars and Rahu, or afflicted Saturn in 4th, warns of fear and danger",
+      "title_hi": "मंगल-राहु युत शनि अथवा चतुर्थ में शनि होने पर भय व संकट की आशंका",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "SA.conjunct_MA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.conjunct_RA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-85-SA-MA-RA-OR-SA4-FEAR-O01",
+          "polarity": "CAUTION",
+          "en": "Periods of anxiety, threat, or domestic instability requiring protective caution.",
+          "hi": "भय, असुरक्षा या गृह-सुख में अस्थिरता के प्रति सावधानी।",
+          "domains": [
+            "safety",
+            "happiness",
+            "obstacles"
+          ],
+          "events": [
+            "health_issue"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-86-JU-H8-DEB-THROAT-RISK",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:88",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Jupiter in the 8th house warns of severe throat or neck health crisis",
+      "title_hi": "अष्टम में नीच गुरु होने पर कंठ संबंधी गंभीर रोग या संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 8
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "JU.dignity",
+            "value": "DEBILITATED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-86-JU-H8-DEB-THROAT-RISK-O01",
+          "polarity": "CAUTION",
+          "en": "Serious vulnerability affecting the throat, neck, or vital passage.",
+          "hi": "गले, कंठ या जीवन-शक्ति से संबंधित गंभीर स्वास्थ्य जोखिम।",
+          "domains": [
+            "health",
+            "longevity"
+          ],
+          "events": [
+            "severe_health_risk",
+            "health_crisis"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-87-MO-VE-H12-7-LEFT-EYE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:88",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 12th or 7th conjunct Venus warns of affliction to the left eye",
+      "title_hi": "व्यय या सप्तम भाव में शुक्र से युत चन्द्र होने पर बाएं नेत्र में कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              7,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_VE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-87-MO-VE-H12-7-LEFT-EYE-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability to strain, injury, or impairment affecting the left eye.",
+          "hi": "बाएं नेत्र में पीड़ा, कमजोरी या दृष्टि दोष की संभावना।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "eye_trouble"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-88-MO-STRENGTH-HOUSE-STATE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:99",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Moon indicates a sturdy new residence, whereas waning/weak Moon indicates an old or worn house",
+      "title_hi": "बली चन्द्र सुदृढ़ नवीन घर और क्षीण चन्द्र जीर्ण-शीर्ण घर का संकेत देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "MO.is_strong",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-88-MO-STRENGTH-HOUSE-STATE-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong Moon favors a sturdy, newly built, well-maintained home; weak/waning Moon points to older or dilapidated housing.",
+          "hi": "बली चन्द्र मजबूत व नए घर तथा क्षीण चन्द्र पुराने या मरम्मत योग्य घर का सूचक है।",
+          "domains": [
+            "property",
+            "residence",
+            "comfort"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-89-SA-RA-KE-DUSTHANA-FIRE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:99",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn, Rahu, or Ketu in dusthana (6th/8th/12th) warns of fire hazard to the residence",
+      "title_hi": "दुःस्थान (6, 8, 12) में शनि, राहु या केतु होने पर निवास स्थान में अग्निभय",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "SA.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "RA.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "KE.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-89-SA-RA-KE-DUSTHANA-FIRE-O01",
+          "polarity": "CAUTION",
+          "en": "Fire safety caution advised for the residence or property.",
+          "hi": "घर या संपत्ति में अग्नि संबंधी जोखिम के प्रति सावधानी आवश्यक।",
+          "domains": [
+            "property",
+            "residence",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-09-90-L2-L11-FRIENDS-L1-DHARMA-WEALTH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch09_scan_verified.jsonl:100",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Second and eleventh lords friendly to the Lagna lord indicate wealth spent on righteous and sacred causes",
+      "title_hi": "धनेश और लाभेश लग्नेश के मित्र हों तो धन धर्म, विद्वानों व देवकार्यों में व्यय होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "L2.is_friend_of_L1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "L11.is_friend_of_L1",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-09-90-L2-L11-FRIENDS-L1-DHARMA-WEALTH-O01",
+          "polarity": "SUPPORT",
+          "en": "Income and savings flow naturally toward charitable, scholarly, religious, and meritorious purposes.",
+          "hi": "धन का सदुपयोग धार्मिक, परोपकारी और सत्कर्मों में होता है।",
+          "domains": [
+            "wealth",
+            "finance",
+            "dharma",
+            "spirituality"
+          ],
+          "events": [
+            "charitable_expenditure",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}
