@@ -26,6 +26,7 @@ COMPARISON_OPERATORS: frozenset[str] = frozenset(
 )
 JYOTISH_OPERATORS: frozenset[str] = frozenset(
     {
+        "HOUSE",
         "HOUSE_FROM",
         "SIGN",
         "SIGN_CATEGORY",
@@ -39,6 +40,7 @@ JYOTISH_OPERATORS: frozenset[str] = frozenset(
         "BENEFIC_INFLUENCE",
         "MALEFIC_INFLUENCE",
         "EXCHANGE",
+        "DISPOSITOR",
         "NATURAL_RELATIONSHIP",
         "TEMPORARY_RELATIONSHIP",
         "COMPOUND_RELATIONSHIP",
@@ -85,6 +87,7 @@ DYNAMIC_REFS: frozenset[str] = frozenset(
 HOUSE_CATEGORIES: dict[str, frozenset[int]] = {
     "KENDRA": frozenset({1, 4, 7, 10}),
     "TRIKONA": frozenset({1, 5, 9}),
+    "KENDRA_OR_TRIKONA": frozenset({1, 4, 5, 7, 9, 10}),
     "DUSTHANA": frozenset({6, 8, 12}),
     "UPACHAYA": frozenset({3, 6, 10, 11}),
     "MARAKA": frozenset({2, 7}),
@@ -225,6 +228,8 @@ def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResu
         return EvalResult(status=_eval_comparison(op, actual, expected), operator=op, fact=str(fact_key), actual=actual, expected=expected)
     if actual is None:
         return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
+    if op in ("HOUSE", "HOUSE_FROM", "SIGN", "VARGA_SIGN", "VARGA_HOUSE") and isinstance(expected, (list, tuple, set, frozenset)):
+        return EvalResult(status="MATCH" if actual in expected else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
     return EvalResult(status="MATCH" if actual == expected else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
 
 
