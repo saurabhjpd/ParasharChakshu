@@ -87,8 +87,6 @@ def test_v45_sc_ch13_rules_pos_neg_unknown() -> None:
 
 
 def test_v43_1_dasha_reading_endpoint_returns_200_json_and_postgres() -> None:
-    if not os.environ.get("PG_APP_PASSWORD"):
-        return
     client = TestClient(create_app())
     req = {
         "local": "1985-07-04T09:10:00",
@@ -165,8 +163,6 @@ def test_v51_deep_dignity_degree_fixes() -> None:
 
 
 def test_v52_postgres_candidate_evaluation_zero_invalid() -> None:
-    if not os.environ.get("PG_APP_PASSWORD"):
-        return
     from parashar.knowledge.v45_chart_facts import (
         evaluate_release_from_postgres,
         extract_chart_facts,

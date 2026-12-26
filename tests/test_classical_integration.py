@@ -15,7 +15,7 @@ from parashar.knowledge.dasha_clause_evaluator import (
 from scripts.sun_ablation_v82 import audit
 from scripts.sun_source_v82 import GROUPS
 
-GRAHAS = "SU MO MA RA JU SA ME KE VE".split()
+GRAHAS = ["SU", "MO", "MA", "RA", "JU", "SA", "ME", "KE", "VE"]
 
 
 def test_all_nine_branches_have_unique_unscored_outcomes():
@@ -55,7 +55,7 @@ def test_all_pairs_route_through_chart_matrix(md, ad):
     chart = SimpleNamespace(
         lagna={"sign": 1},
         planets=[
-            dict(id=p, sign=i + 1, house_whole=i + 1, longitude=30 * i + 1.0, shadbala_rupas=6.0)
+            {"id": p, "sign": i + 1, "house_whole": i + 1, "longitude": 30 * i + 1.0, "shadbala_rupas": 6.0}
             for i, p in enumerate(GRAHAS)
         ],
     )
@@ -135,7 +135,7 @@ def test_all_json_files_rebuild_and_stay_inside_source_ranges():
         "relationships",
     }
     actual_dirs = {p.name for p in classical_root.iterdir() if p.is_dir()}
-    assert actual_dirs == dasha_dirs | v9_v11_dirs | {"vargas"}
+    assert actual_dirs == dasha_dirs | v9_v11_dirs | {"vargas", "v45_converted"}
     actual_dasha = {p for d in dasha_dirs for p in (classical_root / d).glob("*.json")}
     assert expected == actual_dasha
 
@@ -163,12 +163,12 @@ def test_period_evaluation_across_8748_lagna_paths():
     for asc in range(1, 13):
         # Rotate one synthetic chart through all signs. Missing timing stays unknown.
         facts = [
-            dict(
-                id=p,
-                sign=(i * 5 + asc - 1) % 12 + 1,
-                longitude=((i * 5 + asc - 1) % 12) * 30 + 5,
-                shadbala_rupas=5 + i / 4,
-            )
+            {
+                "id": p,
+                "sign": (i * 5 + asc - 1) % 12 + 1,
+                "longitude": ((i * 5 + asc - 1) % 12) * 30 + 5,
+                "shadbala_rupas": 5 + i / 4,
+            }
             for i, p in enumerate(GRAHAS)
         ]
         for md, ad, pd in product(GRAHAS, repeat=3):

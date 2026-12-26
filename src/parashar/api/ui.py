@@ -1007,6 +1007,7 @@ UI_HTML = """<!doctype html>
       <button id="btn-print" class="secondary" type="button" onclick="window.print()">Print</button>
     </div>
     <p id="status" class="muted" style="margin:8px 0 0;" aria-live="polite"></p>
+    <aside id="candidate-research" hidden></aside>
     <div id="error-box" class="error-box" style="display:none;" role="alert"></div>
   </aside>
 
@@ -2680,6 +2681,10 @@ function renderDashboard() {
 }
 
 function renderAll() {
+  const panel = document.getElementById("candidate-research");
+  const research = PRED?.candidate_research;
+  panel.hidden = !research;
+  panel.textContent = research ? T("Research only • Unverified • Excluded from scores • Matching rules ", "केवल शोध हेतु • अप्रमाणित • अंकों पर प्रभाव नहीं • मेल खाते नियम ") + research.matched_count + " / " + research.total_rules_loaded : "";
   if (!DATA) return;
   renderDashboard();
   renderChart();

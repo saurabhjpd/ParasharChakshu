@@ -321,6 +321,11 @@ def _build_html(
         else display_zone.rsplit("/", 1)[-1].replace("_", " ")
     )
     ext = extended_data or {}
+    research_html = ""
+    if research := ext.get("candidate_research"):
+        label = "केवल शोध हेतु • अप्रमाणित • अंकों पर प्रभाव नहीं" if hi else "Research only • Unverified • Excluded from scores"
+        matches = "मेल खाते नियम" if hi else "Matching rules"
+        research_html = f"<p>{label}<br>{matches} {int(research['matched_count'])} / {int(research['total_rules_loaded'])}</p>"
 
     m = data["manifest"]
     inp = m["input"]
@@ -1350,6 +1355,7 @@ def _build_html(
   {attr_html}
   {ed_html}
   {body_html}
+  {research_html}
 </body>
 </html>"""
 

@@ -5,7 +5,7 @@ Extracts canonical astronomical facts from a ParasharChakshu Kundali + active
 rules through universal_condition_engine.eval_condition_tree().
 
 V50: Adds real degree_in_sign, canonical paramoccha/paramaneecha deep dignity
-     (±1.0° documented orb), house-lord placements (all 12 houses), dasha_lord.*,
+     (exact degree), house-lord placements (all 12 houses), dasha_lord.*,
      dasha.ad_lord_house_from_md, chart.lagna_sign, moon.sign, MO.is_waning.
 V52: Loads candidate rules EXCLUSIVELY from PostgreSQL (zero disk JSON reads).
 
@@ -28,28 +28,85 @@ from parashar.knowledge.planetary_nature_v44 import (
 )
 from parashar.knowledge.universal_condition_engine import eval_condition_tree
 
-SIGN_LIST: tuple[str, ...] = ("AR", "TA", "GE", "CN", "LE", "VI", "LI", "SC", "SG", "CP", "AQ", "PI")
-EXALT_SIGNS: dict[str, int] = {"SU": 1, "MO": 2, "MA": 10, "ME": 6, "JU": 4, "VE": 12, "SA": 7, "RA": 2, "KE": 8}
-DEBIL_SIGNS: dict[str, int] = {"SU": 7, "MO": 8, "MA": 4, "ME": 12, "JU": 10, "VE": 6, "SA": 1, "RA": 8, "KE": 2}
+SIGN_LIST: tuple[str, ...] = (
+    "AR",
+    "TA",
+    "GE",
+    "CN",
+    "LE",
+    "VI",
+    "LI",
+    "SC",
+    "SG",
+    "CP",
+    "AQ",
+    "PI",
+)
+EXALT_SIGNS: dict[str, int] = {
+    "SU": 1,
+    "MO": 2,
+    "MA": 10,
+    "ME": 6,
+    "JU": 4,
+    "VE": 12,
+    "SA": 7,
+    "RA": 2,
+    "KE": 8,
+}
+DEBIL_SIGNS: dict[str, int] = {
+    "SU": 7,
+    "MO": 8,
+    "MA": 4,
+    "ME": 12,
+    "JU": 10,
+    "VE": 6,
+    "SA": 1,
+    "RA": 8,
+    "KE": 2,
+}
 OWN_SIGNS: dict[str, tuple[int, ...]] = {
-    "SU": (5,), "MO": (4,), "MA": (1, 8), "ME": (3, 6),
-    "JU": (9, 12), "VE": (2, 7), "SA": (10, 11), "RA": (), "KE": (),
+    "SU": (5,),
+    "MO": (4,),
+    "MA": (1, 8),
+    "ME": (3, 6),
+    "JU": (9, 12),
+    "VE": (2, 7),
+    "SA": (10, 11),
+    "RA": (),
+    "KE": (),
 }
 
 # Canonical Parashari deep exaltation / deep debilitation: (sign_1based, exact_degree)
 DEEP_EXALT_DEG: dict[str, tuple[int, float]] = {
-    "SU": (1, 10.0), "MO": (2, 3.0), "MA": (10, 28.0),
-    "ME": (6, 15.0), "JU": (4, 5.0), "VE": (12, 27.0), "SA": (7, 20.0),
+    "SU": (1, 10.0),
+    "MO": (2, 3.0),
+    "MA": (10, 28.0),
+    "ME": (6, 15.0),
+    "JU": (4, 5.0),
+    "VE": (12, 27.0),
+    "SA": (7, 20.0),
 }
 DEEP_DEBIL_DEG: dict[str, tuple[int, float]] = {
-    "SU": (7, 10.0), "MO": (8, 3.0), "MA": (4, 28.0),
-    "ME": (12, 15.0), "JU": (10, 5.0), "VE": (6, 27.0), "SA": (1, 20.0),
+    "SU": (7, 10.0),
+    "MO": (8, 3.0),
+    "MA": (4, 28.0),
+    "ME": (12, 15.0),
+    "JU": (10, 5.0),
+    "VE": (6, 27.0),
+    "SA": (1, 20.0),
 }
-DEEP_DIGNITY_ORB_DEG = 1.0
+DEEP_DIGNITY_ORB_DEG = 1e-9  # numerical tolerance only
 
 FULL_PLANET_NAME: dict[str, str] = {
-    "SU": "SUN", "MO": "MOON", "MA": "MARS", "ME": "MERCURY",
-    "JU": "JUPITER", "VE": "VENUS", "SA": "SATURN", "RA": "RAHU", "KE": "KETU",
+    "SU": "SUN",
+    "MO": "MOON",
+    "MA": "MARS",
+    "ME": "MERCURY",
+    "JU": "JUPITER",
+    "VE": "VENUS",
+    "SA": "SATURN",
+    "RA": "RAHU",
+    "KE": "KETU",
 }
 
 
@@ -63,7 +120,9 @@ def _dignity_for_sign(planet: str, sign_1based: int) -> str:
     return "NEUTRAL"
 
 
-def _is_deep(planet: str, sign_1based: int, deg_in_sign: float | None, table: dict[str, tuple[int, float]]) -> bool | None:
+def _is_deep(
+    planet: str, sign_1based: int, deg_in_sign: float | None, table: dict[str, tuple[int, float]]
+) -> bool | None:
     if deg_in_sign is None or planet not in table:
         return None
     target_sign, target_deg = table[planet]
@@ -86,6 +145,13 @@ def extract_chart_facts(
     moon_is_waxing: bool | None = None,
 ) -> dict[str, Any]:
     """Build exact canonical fact dictionary for universal_condition_engine."""
+    if not all(
+        1 <= sign <= 12
+        for sign in [lagna_sign_1based, *planet_signs.values(), *(planet_d9_signs or {}).values()]
+    ):
+        raise ValueError("Expected 1-based signs")
+    if not all(0 <= degree < 30 for degree in (planet_degrees or {}).values()):
+        raise ValueError("Expected degrees within sign")
     facts: dict[str, Any] = {
         "lagna.sign": lagna_sign_1based,
         "lagna.sign_code": SIGN_LIST[lagna_sign_1based - 1],
@@ -95,7 +161,13 @@ def extract_chart_facts(
     su_sign = planet_signs.get("SU")
     if mo_sign is not None:
         facts["moon.sign"] = mo_sign
-        if moon_is_waxing is None and su_sign is not None and planet_degrees and "MO" in planet_degrees and "SU" in planet_degrees:
+        if (
+            moon_is_waxing is None
+            and su_sign is not None
+            and planet_degrees
+            and "MO" in planet_degrees
+            and "SU" in planet_degrees
+        ):
             mo_lon = (mo_sign - 1) * 30.0 + planet_degrees["MO"]
             su_lon = (su_sign - 1) * 30.0 + planet_degrees["SU"]
             moon_is_waxing = ((mo_lon - su_lon) % 360.0) < 180.0
@@ -111,11 +183,6 @@ def extract_chart_facts(
         is_deep_ex = _is_deep(p, sign, deg, DEEP_EXALT_DEG)
         is_deep_db = _is_deep(p, sign, deg, DEEP_DEBIL_DEG)
         dignity = _dignity_for_sign(p, sign)
-        if is_deep_ex:
-            dignity = "DEEP_EXALTED"
-        elif is_deep_db:
-            dignity = "DEEP_DEBILITATED"
-
         facts[f"{p}.sign"] = sign
         facts[f"{p}.house"] = house
         facts[f"{p}.house_from_lagna"] = house
@@ -190,7 +257,9 @@ def extract_chart_facts(
         ad_fn = functional_nature(ad_lord, lagna_sign_1based)
         facts["dasha.ad_lord_functional_nature"] = sorted(ad_fn)
         if md_lord and md_lord in planet_signs and ad_lord in planet_signs:
-            facts["dasha.ad_lord_house_from_md"] = ((planet_signs[ad_lord] - planet_signs[md_lord]) % 12) + 1
+            facts["dasha.ad_lord_house_from_md"] = (
+                (planet_signs[ad_lord] - planet_signs[md_lord]) % 12
+            ) + 1
     if pd_lord:
         facts["dasha.pd_lord"] = pd_lord
     if sukshma_lord:
@@ -214,16 +283,18 @@ def evaluate_v45_rules_against_facts(
             res = eval_condition_tree(r["condition_tree"], facts)
             counts[res.status] = counts.get(res.status, 0) + 1
             if res.status == "MATCH":
-                matched.append({
-                    "rule_id": r["rule_id"],
-                    "verse_uid": r["verse_uid"],
-                    "book": data.get("book_code"),
-                    "chapter": data.get("chapter"),
-                    "title_en": r.get("title_en"),
-                    "title_hi": r.get("title_hi"),
-                    "outcomes": r.get("outcomes", []),
-                    "scoring_eligibility": False,
-                })
+                matched.append(
+                    {
+                        "rule_id": r["rule_id"],
+                        "verse_uid": r["verse_uid"],
+                        "book": data.get("book_code"),
+                        "chapter": data.get("chapter"),
+                        "title_en": r.get("title_en"),
+                        "title_hi": r.get("title_hi"),
+                        "outcomes": r.get("outcomes", []),
+                        "scoring_eligibility": False,
+                    }
+                )
     return {
         "mode": "RESEARCH_ONLY_FILE",
         "scoring_eligibility": False,
@@ -233,47 +304,164 @@ def evaluate_v45_rules_against_facts(
     }
 
 
-def evaluate_release_from_postgres(
-    release_code: str,
-    facts: dict[str, Any],
-) -> dict[str, Any]:
-    """Evaluate a PostgreSQL candidate release EXCLUSIVELY from the database (zero JSON reads)."""
+def _leaves(node: dict[str, Any]) -> list[dict[str, Any]]:
+    for op in ("all", "any"):
+        if op in node:
+            return [leaf for child in node[op] for leaf in _leaves(child)]
+    if "not" in node:
+        return _leaves(node["not"])
+    return [node]
+
+
+def _normalise(node: dict[str, Any]) -> dict[str, Any]:
+    """Resolve unambiguous sign aliases and deep dignity without losing general dignity."""
+    for op in ("all", "any"):
+        if op in node:
+            return {op: [_normalise(c) for c in node[op]]}
+    if "not" in node:
+        return {"not": _normalise(node["not"])}
+    key = str(node.get("fact", ""))
+    value = node.get("value")
+    if (
+        key.endswith(".dignity")
+        and node.get("op") == "EQ"
+        and value in ("DEEP_EXALTED", "DEEP_DEBILITATED")
+    ):
+        return {
+            "fact": key.removesuffix(".dignity") + ".is_" + value.lower(),
+            "op": "EQ",
+            "value": True,
+        }
+    if key.endswith((".sign", "_sign")) and node.get("op") != "SIGN_CATEGORY":
+        names = (
+            "ARIES",
+            "TAURUS",
+            "GEMINI",
+            "CANCER",
+            "LEO",
+            "VIRGO",
+            "LIBRA",
+            "SCORPIO",
+            "SAGITTARIUS",
+            "CAPRICORN",
+            "AQUARIUS",
+            "PISCES",
+        )
+
+        def sign(x: Any) -> Any:
+            if x in names:
+                return names.index(x) + 1
+            if x in SIGN_LIST:
+                return SIGN_LIST.index(x) + 1
+            return x
+
+        return {
+            **node,
+            "value": [sign(x) for x in value] if isinstance(value, list) else sign(value),
+        }
+    return node
+
+
+def _evaluate(
+    tree: dict[str, Any], exceptions: list[dict[str, Any]], facts: dict[str, Any]
+) -> tuple[str, set[str]]:
+    from parashar.knowledge.universal_condition_engine import combine_any
+
+    tree = _normalise(tree)
+    exceptions = [
+        _normalise(e)
+        if isinstance(e, dict) and ({"fact", "all", "any", "not"} & e.keys())
+        else {"fact": "unresolved.prose_exception", "op": "EQ", "value": True}
+        for e in exceptions
+    ]
+    leaves = [leaf for t in [tree, *exceptions] for leaf in _leaves(t)]
+    keys = {str(leaf.get("fact") or leaf.get("key")) for leaf in leaves}
+    keys.update(str(leaf["value"]) for leaf in leaves if leaf.get("op") in ("LT_FACT", "GT_FACT"))
+    if any(key.startswith("prasna.") for key in keys) and "prasna.query_type" not in facts:
+        return "NOT_APPLICABLE", keys
+    contexts = [facts]
+    if "transit.planet" in keys and facts.get("transit.contexts"):
+        available = facts["transit.contexts"]
+        selected = set()
+        for leaf in _leaves(tree):
+            if leaf.get("fact") == "transit.planet":
+                if leaf.get("op") == "EQ":
+                    selected.add(leaf["value"])
+                elif leaf.get("op") == "IN":
+                    selected.update(leaf["value"])
+        contexts = [
+            {**facts, **available.get(name, {"transit.planet": name})}
+            for name in sorted(selected or available.keys())
+        ]
+    missing: set[str] = set()
+    results = []
+    for ctx in contexts:
+        missing.update(key for key in keys if ctx.get(key) is None)
+        status = eval_condition_tree(tree, ctx).status
+        if status == "MATCH" and exceptions:
+            exc = combine_any([eval_condition_tree(e, ctx).status for e in exceptions])
+            if exc == "MATCH":
+                status = "NO_MATCH"
+            elif exc != "NO_MATCH":
+                status = exc
+        results.append(status)
+    return combine_any(results), missing
+
+
+def evaluate_release_from_postgres(release_code: str, facts: dict[str, Any]) -> dict[str, Any]:
+    """Return isolated research evidence only, never a production judgement."""
+    from collections import Counter
+
     from parashar.knowledge.pg_backend_bridge import get_engine
 
-    eng = get_engine()
-    with eng.connect() as conn:
+    with get_engine().connect() as conn:
         rows = conn.execute(
-            text(
-                """
-                SELECT r.rule_id, r.source_id, r.book_code, r.is_executable,
-                       rv.condition_tree, rv.summary_en, rv.summary_hi,
-                       r.scoring_eligibility, r.expert_review_status
-                FROM knowledge.rules r
-                JOIN knowledge.rule_versions rv ON rv.rule_id = r.id
-                JOIN knowledge.release_members rm ON rm.rule_version_id = rv.id
-                JOIN knowledge.knowledge_releases kr ON kr.id = rm.release_id
-                WHERE kr.release_code = :rc
-                ORDER BY r.rule_id
-                """
-            ),
+            text("""
+        SELECT r.rule_id,r.source_id,r.book_code,v.condition_tree,v.summary_en,v.summary_hi,
+               r.expert_review_status,k.rule_count,
+               (SELECT jsonb_agg(jsonb_build_object('outcome_id',o.outcome_key,'en',o.text_en,'hi',o.text_hi,'polarity',o.polarity,'domains',o.domain_codes,'events',o.event_codes) ORDER BY o.outcome_key)
+                FROM knowledge.rule_outcomes o WHERE o.rule_version_id=v.id),
+               (SELECT jsonb_agg(e.condition_json) FROM knowledge.rule_exceptions e WHERE e.rule_version_id=v.id)
+        FROM knowledge.knowledge_releases k
+        JOIN knowledge.release_members m ON m.release_id=k.id
+        JOIN knowledge.rule_versions v ON v.id=m.rule_version_id
+        JOIN knowledge.rules r ON v.rule_id=r.id
+        WHERE k.release_code=:rc AND NOT k.is_active AND NOT r.scoring_eligibility
+        AND r.origin_group='v45_sanskrit_converted'
+        ORDER BY r.rule_id
+        """),
             {"rc": release_code},
         ).all()
-
-    matched: list[dict[str, Any]] = []
-    counts: dict[str, int] = {}
-    for rid, src_id, book, _is_exec, tree, sen, shi, scoring_elig, exp_status in rows:
-        res = eval_condition_tree(tree, facts)
-        counts[res.status] = counts.get(res.status, 0) + 1
-        if res.status == "MATCH":
-            matched.append({
-                "rule_id": rid,
-                "verse_uid": src_id,
-                "book": book,
-                "title_en": sen,
-                "title_hi": shi,
-                "scoring_eligibility": bool(scoring_elig),
-                "expert_review_status": exp_status,
-            })
+    if not rows or len(rows) != rows[0][7] or len({r[0] for r in rows}) != len(rows):
+        raise ValueError("Missing, active or incomplete candidate release")
+    matched = []
+    counts: Counter[str] = Counter()
+    missing_keys: Counter[str] = Counter()
+    without_outcomes = []
+    complete = 0
+    for rid, uid, book, tree, en, hi, review, _, outcomes, exceptions in rows:
+        status, missing = _evaluate(tree, exceptions or [], facts)
+        complete += int(not missing)
+        if status == "UNKNOWN":
+            missing_keys.update(sorted(missing))
+        if not outcomes:
+            without_outcomes.append(rid)
+            if status == "MATCH":
+                status = "WITHHELD"
+        counts[status] += 1
+        if status == "MATCH":
+            matched.append(
+                {
+                    "rule_id": rid,
+                    "verse_uid": uid,
+                    "book": book,
+                    "title_en": en,
+                    "title_hi": hi,
+                    "scoring_eligibility": False,
+                    "expert_review_status": review,
+                    "outcomes": outcomes,
+                }
+            )
     return {
         "mode": "RESEARCH_ONLY_POSTGRES",
         "release_code": release_code,
@@ -282,4 +470,7 @@ def evaluate_release_from_postgres(
         "status_counts": dict(sorted(counts.items())),
         "matched_count": len(matched),
         "matched": matched,
+        "complete_inputs": complete,
+        "missing_outcomes": without_outcomes,
+        "unknown_keys": dict(missing_keys.most_common()),
     }

@@ -1,0 +1,215 @@
+"""Opt-in candidate diagnostics. This module never writes production evidence or scores."""
+
+from datetime import UTC, datetime
+from typing import Any
+
+from parashar.astrocore.annual_timing import offset
+from parashar.astrocore.dasha import prana_periods, running_at, sookshma_periods
+from parashar.astrocore.evidence import parashari_aspect_strength
+from parashar.astrocore.kundali import Kundali
+from parashar.astrocore.panchang import vara_weekday_mon0
+from parashar.astrocore.strength import REQUIRED_SHADBALA_RUPAS
+from parashar.astrocore.sukshma import upagrahas
+from parashar.astrocore.vargas import navamsa_sign, whole_sign_house
+from parashar.contracts.ports import EphemerisConfig, EphemerisPort
+from parashar.knowledge.planetary_nature_v44 import natural_nature
+from parashar.knowledge.v45_chart_facts import (
+    FULL_PLANET_NAME,
+    evaluate_release_from_postgres,
+    extract_chart_facts,
+)
+from parashar.timeephem.timeconv import julian_day_ut
+
+RELEASE = "v52_research_01"
+
+
+def add_relations(f: dict[str, Any], signs: dict[str, int], strong: dict[str, bool]) -> None:
+    """Use complete whole-sign positions. Never infer absence from an incomplete chart."""
+    if not FULL_PLANET_NAME.keys() <= signs.keys():
+        return
+    moon = f.get("MO.is_waxing")
+    malefics = {
+        p
+        for p in FULL_PLANET_NAME
+        if natural_nature(p, moon_is_waxing=moon) in {"NATURAL_MALEFIC", "CONDITIONAL_MALEFIC"}
+    }
+    if moon is not None:
+        f["ME.natural_nature"] = natural_nature(
+            "ME", mercury_conjunct_malefic=any(signs[p] == signs["ME"] for p in malefics)
+        )
+
+    def aspect(p: str, target: int) -> bool:
+        return parashari_aspect_strength(p, signs[p], target) == 1.0
+
+    def relations(prefix: str, target: int, exclude: str | None = None) -> None:
+        if moon is None:
+            return
+        for nature in ("benefic", "malefic"):
+            bodies = {
+                p
+                for p in FULL_PLANET_NAME
+                if p != exclude
+                and f.get(f"{p}.natural_nature")
+                in {f"NATURAL_{nature.upper()}", f"CONDITIONAL_{nature.upper()}"}
+            }
+            present = any(signs[p] == target for p in bodies)
+            for key in (
+                [f"has_{nature}", f"{nature}_occupied"]
+                if exclude is None
+                else [f"with_{nature}", f"conjunct_{nature}"]
+            ):
+                f[f"{prefix}.{key}"] = present
+            # Only the seven classical grahas have unambiguous full aspects here.
+            f[f"{prefix}.aspected_by_{nature}"] = any(
+                aspect(p, target) for p in bodies - {"RA", "KE"}
+            )
+
+    for p in FULL_PLANET_NAME:
+        relations(p, signs[p], p)
+        if p in strong:
+            f[f"{p}.is_strong"] = f[f"{p}.strength_strong"] = strong[p]
+            f[f"{p}.is_weak"] = f[f"{p}.strength_weak"] = not strong[p]
+        for q in FULL_PLANET_NAME:
+            if p != q:
+                f[f"{p}.conjunct_{q}"] = signs[p] == signs[q]
+    md = f.get("dasha.md_lord")
+    for h in range(1, 13):
+        lord = f[f"L{h}.planet"]
+        target = (f["lagna.sign"] + h - 2) % 12 + 1
+        for prefix in (f"house.{h}", f"house_{h}", f"H{h}"):
+            f[prefix + ".lord"] = lord
+            relations(prefix, target)
+        if md:
+            f[f"dasha.md_lord_is_lord_{h}"] = md == lord
+        aliases = [
+            f"house_lord.{h}",
+            f"house_lord_{h}",
+            f"H{h}.lord",
+            f"L{h}",
+            f"house_{h}_lord",
+            f"lord_{h}",
+        ]
+        if h == 1:
+            aliases.append("lagna_lord")
+        for prefix in aliases:
+            for key in (
+                "house",
+                "house_from_lagna",
+                "sign",
+                "dignity",
+                "is_strong",
+                "is_weak",
+                "combust",
+                "retrograde",
+                "with_benefic",
+                "with_malefic",
+                "aspected_by_benefic",
+                "aspected_by_malefic",
+                "d9_sign",
+            ):
+                if f"{lord}.{key}" in f:
+                    f[f"{prefix}.{key}"] = f[f"{lord}.{key}"]
+        for i in range(1, 13):
+            other = f[f"L{i}.planet"]
+            if other == lord:
+                continue
+            same = signs[lord] == signs[other]
+            f[f"H{h}.lord.conjoined_with_house_lord_{i}"] = same
+            f[f"house_lord_{h}.conjunct_lord_{i}"] = same
+            f[f"H{h}.lord.aspected_by_house_lord_{i}"] = aspect(other, signs[lord])
+    f["moon.house_from_lagna"] = f["MO.house"]
+    for key in ("combust", "retrograde", "is_strong", "is_weak"):
+        if f"{md}.{key}" in f:
+            f["dasha_lord." + key] = f[f"{md}.{key}"]
+
+
+def transit_contexts(signs: dict[str, int], moon_sign: int) -> dict[str, dict[str, Any]]:
+    houses = {p: whole_sign_house(s, moon_sign) for p, s in signs.items() if p in FULL_PLANET_NAME}
+    result = {}
+    for p, h in houses.items():
+        ctx: dict[str, Any] = {"transit.planet": FULL_PLANET_NAME[p], "transit.house_from_moon": h}
+        if set(REQUIRED_SHADBALA_RUPAS) <= houses.keys():
+            for i in range(1, 13):
+                ctx[f"transit.vedha_occupied.house_{i}"] = any(
+                    q != p and houses[q] == i and {p, q} not in ({"SU", "SA"}, {"MO", "ME"})
+                    for q in REQUIRED_SHADBALA_RUPAS
+                )
+        result[FULL_PLANET_NAME[p]] = ctx
+    return result
+
+
+def research_snapshot(
+    k: Kundali,
+    pred: dict[str, Any],
+    instant: datetime,
+    eph: EphemerisPort,
+    cfg: EphemerisConfig,
+    gender: str,
+) -> dict[str, Any]:
+    instant = instant.astimezone(UTC)
+    t = offset(instant, k.birth_utc)
+    pd = running_at(k.dasha, t)[2]
+    sd = next(x for x in sookshma_periods(pd) if x.start <= t < x.end)
+    pr = next(x for x in prana_periods(sd) if x.start <= t < x.end)
+    md, ad, pl, sl, prl = pr.lords
+    lagna = int(k.lagna["sign"])
+    signs = {p["id"]: int(p["sign"]) for p in k.planets if p["id"] in FULL_PLANET_NAME}
+    lon = {p["id"]: float(p["longitude"]) for p in k.planets}
+    facts = extract_chart_facts(
+        lagna,
+        signs,
+        md_lord=md,
+        ad_lord=ad,
+        pd_lord=pl,
+        sukshma_lord=sl,
+        prana_lord=prl,
+        planet_degrees={p: v % 30 for p, v in lon.items()},
+        planet_d9_signs={p: navamsa_sign(v) for p, v in lon.items()},
+        planet_retrograde={
+            p["id"]: p["retrograde"] for p in k.planets if isinstance(p.get("retrograde"), bool)
+        },
+        planet_combust={
+            p["id"]: p["combust"] for p in k.planets if isinstance(p.get("combust"), bool)
+        },
+    )
+    if gender in ("M", "F"):
+        facts["native.gender"] = "MALE" if gender == "M" else "FEMALE"
+    strong = {
+        p: float(v["rupas"]) >= REQUIRED_SHADBALA_RUPAS[p]
+        for p, v in pred.get("shadbala", {}).items()
+        if p in REQUIRED_SHADBALA_RUPAS and v.get("rupas") is not None
+    }
+    add_relations(facts, signs, strong)
+    annual = pred.get("varshaphal_summary", {}).get("active_mudda_lord")
+    if annual:
+        facts["annual_dasha.lord"] = annual
+    sr = k.panchang["vara"].get("sunrise_utc")
+    ss = k.panchang.get("sunset_utc")
+    # Only use solar-derived points. The daytime slot estimate for Mandi is not a verified position.
+    points = upagrahas(
+        sr,
+        ss,
+        vara_weekday_mon0(k.panchang, k.birth_utc.weekday()),
+        float(k.lagna["longitude"]),
+        lon["SU"],
+    )["aprakasha"]
+    for name, v in points.items():
+        facts[f"upagraha.{name}.house_from_lagna"] = whole_sign_house(int(v // 30) + 1, lagna)
+    transits = {
+        p.body: int(p.longitude // 30) + 1
+        for p in eph.positions(float(julian_day_ut(instant)), cfg)
+    }
+    facts["transit.contexts"] = transit_contexts(transits, signs["MO"])
+    result = evaluate_release_from_postgres(RELEASE, facts)
+    result.update(
+        as_of_utc=instant.isoformat(),
+        period=list(pr.lords),
+        affects_score=False,
+        conventions=[
+            "annual_dasha=Mudda",
+            "strength=project Shadbala minimum",
+            "deep dignity=exact degree",
+            "full aspects=seven grahas",
+        ],
+    )
+    return result

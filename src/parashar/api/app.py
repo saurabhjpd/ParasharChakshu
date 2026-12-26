@@ -405,7 +405,10 @@ def create_app(
     eph: EphemerisPort | None = None,
     rate_limit_rpm: int = 600,
     db_path: str | Path | None = None,
+    enable_candidate_research: bool = False,
 ) -> FastAPI:
+    from parashar.decision_intelligence.candidate_research import research_snapshot
+
     app = FastAPI(title="Parashar Chakshu", version="0.2.0")
     store = LibraryStore(db_path=db_path)
     plat = PlatformService(db_path=db_path)
@@ -879,6 +882,10 @@ def create_app(
                 "report_meta": report_meta,
                 "chart_style": chart_style,
             }
+            if enable_candidate_research:
+                ext["candidate_research"] = research_snapshot(
+                    k, pred, report_instant, engine(), cfg, req.gender
+                )
         elif chart_style != "NORTH":
             ext = {"chart_style": chart_style}
         return render_kundali_pdf(
@@ -1814,6 +1821,10 @@ def create_app(
                                 end,
                             )
                 audit["research_status"] = "UNVALIDATED_EXCLUDED_FROM_SCORES"
+            if enable_candidate_research:
+                pred["candidate_research"] = research_snapshot(
+                    k, pred, prediction_instant, engine(), cfg, req.gender
+                )
             return pred
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
