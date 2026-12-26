@@ -1,0 +1,23 @@
+{
+  "recorded_at_utc": "2026-12-26T03:23:50.889676+00:00",
+  "base_commit": "60c11df7d01807ef822451e5681012662404d145",
+  "branch": "codex/v60-independent-review",
+  "command": "KNOWLEDGE_BACKEND=postgres PYTHONPATH=src:. /tmp/pcvenv/bin/pytest -q --junitxml=/tmp/parashar-v60-full.xml",
+  "full_suite": {
+    "collected": 1722,
+    "passed": 1722,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 3,
+    "duration_seconds": 1203.73,
+    "exit_code": 0
+  },
+  "static_gates": {
+    "verify_master_acceptance": "PASS",
+    "ruff_check_v54_v60": "PASS",
+    "mypy_src_parashar": "PASS (0 issues in 169 source files)",
+    "lint_imports": "PASS (1 kept, 0 broken)",
+    "git_diff_check": "PASS"
+  }
+}

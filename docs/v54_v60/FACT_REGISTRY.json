@@ -1,0 +1,4286 @@
+{
+  "generated_at_utc": "2026-12-26T03:06:34.057365+00:00",
+  "remaining_unknown_rule_count": 682,
+  "distinct_missing_fact_keys": 1040,
+  "missing_fact_key_frequency": [
+    {
+      "key": "disease_indicator.planet",
+      "rule_count": 8
+    },
+    {
+      "key": "tenth_lord_anchor.d9_lord",
+      "rule_count": 8
+    },
+    {
+      "key": "tenth_lord_from_strongest.navamsha_lord",
+      "rule_count": 7
+    },
+    {
+      "key": "unresolved.prose_exception",
+      "rule_count": 7
+    },
+    {
+      "key": "bhava_lord.house_from_lagna",
+      "rule_count": 6
+    },
+    {
+      "key": "transit.sign_navamsha_or_trine_of",
+      "rule_count": 6
+    },
+    {
+      "key": "transit.sign_or_trine_of",
+      "rule_count": 6
+    },
+    {
+      "key": "analysis.target",
+      "rule_count": 5
+    },
+    {
+      "key": "transit.navamsha_or_trine_of",
+      "rule_count": 5
+    },
+    {
+      "key": "dasha.planet_role",
+      "rule_count": 5
+    },
+    {
+      "key": "bhava_lord.combust",
+      "rule_count": 4
+    },
+    {
+      "key": "bhava_lord.dignity",
+      "rule_count": 4
+    },
+    {
+      "key": "transit.in_sign_or_navamsha_of",
+      "rule_count": 4
+    },
+    {
+      "key": "MO.is_full",
+      "rule_count": 4
+    },
+    {
+      "key": "lagna_stronger.sign",
+      "rule_count": 4
+    },
+    {
+      "key": "transit.from_karaka_has_bindu",
+      "rule_count": 3
+    },
+    {
+      "key": "planet.house_from_pakesha",
+      "rule_count": 3
+    },
+    {
+      "key": "synastry.father_janma_to_native_lagna",
+      "rule_count": 3
+    },
+    {
+      "key": "MO.in_benefic_varga",
+      "rule_count": 3
+    },
+    {
+      "key": "dasha.md_lord.shadbala_tier",
+      "rule_count": 3
+    },
+    {
+      "key": "bhava.lord_has_benefic_conj_or_aspect",
+      "rule_count": 3
+    },
+    {
+      "key": "dasha.md_lord.owned_houses",
+      "rule_count": 3
+    },
+    {
+      "key": "planet.MOON.full_or_bright",
+      "rule_count": 2
+    },
+    {
+      "key": "afflicting_planet.name",
+      "rule_count": 2
+    },
+    {
+      "key": "house_5.has_affliction_context",
+      "rule_count": 2
+    },
+    {
+      "key": "house_8.dominant_planet",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.benefic_association_or_aspect",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.lord_associates_or_aspects",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.malefic_association_or_aspect",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.lord_associated",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.malefic_aspect",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.malefic_conjunct",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.support_houses_benefic_occupied",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava_lord.benefic_association_or_aspect",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.benefic_aspect",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.occupied_by_dusthana_lord",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.lagna_sign_of",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.trine_of",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.in_sign_of",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.house_from_target_sign",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.dasha_lord_combust",
+      "rule_count": 2
+    },
+    {
+      "key": "dasha_lord.is_auspicious",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.sarvashtakavarga_bindus",
+      "rule_count": 2
+    },
+    {
+      "key": "sav.sign_bindus",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.number",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.planet_natural_nature",
+      "rule_count": 2
+    },
+    {
+      "key": "transit.dignity",
+      "rule_count": 2
+    },
+    {
+      "key": "yoga.pravrajya.planets_with_10th_lord_in_kendra_or_trikona",
+      "rule_count": 2
+    },
+    {
+      "key": "yoga.pravrajya.present",
+      "rule_count": 2
+    },
+    {
+      "key": "MO_lagna.d9_parity",
+      "rule_count": 2
+    },
+    {
+      "key": "lagna.is_stronger_than_MO",
+      "rule_count": 2
+    },
+    {
+      "key": "mandi_lagna.d9_parity",
+      "rule_count": 2
+    },
+    {
+      "key": "dasha.relation_to_pakesha",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava_lord.house",
+      "rule_count": 2
+    },
+    {
+      "key": "lagna.is_dry_sign",
+      "rule_count": 2
+    },
+    {
+      "key": "H1.lord.d9_lord.aspected_by_JU",
+      "rule_count": 2
+    },
+    {
+      "key": "H2.lord.in_mridvamsa",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord_3.in_papakartari",
+      "rule_count": 2
+    },
+    {
+      "key": "MA.in_papakartari",
+      "rule_count": 2
+    },
+    {
+      "key": "house_4.has_debilitated_planet",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord_3.rashi_d9_dispositor.d9_dispositor.dignity",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord_4.in_vaisheshikamsha",
+      "rule_count": 2
+    },
+    {
+      "key": "MA.d9_sign_parity",
+      "rule_count": 2
+    },
+    {
+      "key": "house_3.sign_parity",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord_3.d9_sign_parity",
+      "rule_count": 2
+    },
+    {
+      "key": "house_3.has_mandi",
+      "rule_count": 2
+    },
+    {
+      "key": "house_3.occupant",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord_4.d9_dispositor.house",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord.1.mutual_aspect_with_house_lord_5",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord.1.parivartana_with_house_lord_5",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord.5.d9_lord.aspected_by_benefic",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord.5.in_mridvamsa",
+      "rule_count": 2
+    },
+    {
+      "key": "MO.aspected_by_RA",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord.8.d3_lord.conjoined_with_SA",
+      "rule_count": 2
+    },
+    {
+      "key": "karaka.marriage.d9_dignity",
+      "rule_count": 2
+    },
+    {
+      "key": "karaka.marriage.with_malefic",
+      "rule_count": 2
+    },
+    {
+      "key": "house_lord.7.with_debilitated",
+      "rule_count": 2
+    },
+    {
+      "key": "planets.benefics_in_kendra_or_trikona",
+      "rule_count": 2
+    },
+    {
+      "key": "planets.malefics_in_3_6_11",
+      "rule_count": 2
+    },
+    {
+      "key": "planets.malefic_houses",
+      "rule_count": 2
+    },
+    {
+      "key": "house.8.influenced_by_benefic",
+      "rule_count": 2
+    },
+    {
+      "key": "yogas.bhagya_yoga",
+      "rule_count": 2
+    },
+    {
+      "key": "yogas.raja_yoga",
+      "rule_count": 2
+    },
+    {
+      "key": "house_12_or_lord.conjunct_SA_MANDI_GULIKA",
+      "rule_count": 2
+    },
+    {
+      "key": "house_12_or_lord.in_cruel_amsha",
+      "rule_count": 2
+    },
+    {
+      "key": "house_12_lord.in_cruel_shashtyamsha",
+      "rule_count": 2
+    },
+    {
+      "key": "chart.malefics_in_3_6_11",
+      "rule_count": 2
+    },
+    {
+      "key": "chart.all_planets_in_houses_1_to_6",
+      "rule_count": 2
+    },
+    {
+      "key": "lagna.is_in_gandanta",
+      "rule_count": 2
+    },
+    {
+      "key": "lagna.aspected_by_JU",
+      "rule_count": 2
+    },
+    {
+      "key": "JU.in_kendra_from_L1",
+      "rule_count": 2
+    },
+    {
+      "key": "birth.nakshatra_state",
+      "rule_count": 2
+    },
+    {
+      "key": "yoga.neecha_rajayoga_present",
+      "rule_count": 2
+    },
+    {
+      "key": "planet.between_lagna_and_moon",
+      "rule_count": 2
+    },
+    {
+      "key": "lagna_lord.aspected_by_kendra_trikona_benefic",
+      "rule_count": 2
+    },
+    {
+      "key": "lagna_lord_dispositor.aspected_by_benefic",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.lord_combust",
+      "rule_count": 2
+    },
+    {
+      "key": "bhava.lord_debilitated_or_enemy_sign",
+      "rule_count": 2
+    },
+    {
+      "key": "atmakaraka.conjunct_VE",
+      "rule_count": 2
+    },
+    {
+      "key": "MO.birth_nakshatra",
+      "rule_count": 2
+    },
+    {
+      "key": "MO.birth_in_gandanta",
+      "rule_count": 2
+    },
+    {
+      "key": "menarche.in_gandanta",
+      "rule_count": 2
+    },
+    {
+      "key": "nara_chakra.body_part",
+      "rule_count": 2
+    },
+    {
+      "key": "planet.all_vargas_weak_or_mrita",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.all_vargas_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_drekkana_lord.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_navamsha_lord.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_drekkana_lord.well_placed_or_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_dwadashamsha_lord.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_hora_lord.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_trimshamsha_lord.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.rays_destroyed",
+      "rule_count": 1
+    },
+    {
+      "key": "analysis.relationship_evaluation",
+      "rule_count": 1
+    },
+    {
+      "key": "career.strongest_reference_point",
+      "rule_count": 1
+    },
+    {
+      "key": "tenth_lord_navamsha_dispositor.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "tenth_house.lord_associates_or_aspects",
+      "rule_count": 1
+    },
+    {
+      "key": "tenth_lord_navamsha_dispositor.navamsha_modality",
+      "rule_count": 1
+    },
+    {
+      "key": "lunar_yoga.kemadruma_cancelled",
+      "rule_count": 1
+    },
+    {
+      "key": "lunar_yoga.planet_in_kendra_from_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "moon.in_kendra_with_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.all_benefics_in_upachaya_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.all_benefics_in_upachaya_from_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.benefics_consecutive_houses",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.benefics_span_house_count",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.dusthana_span_house_count",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.planets_consecutive_from_dusthana",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.dispositor_dispositor.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.dispositor_dispositor.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.dispositor.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.dispositor.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.benefics_in_6_7_8_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.dusthana_lords_strong_in_kendra_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_lords_weak_in_dusthana",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.dusthana_lords_weak_in_dusthana",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_lords_strong_in_kendra_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.bright_rayed_planet_in_good_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.bright_rayed_planets_in_susthana_count",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.planets_with_digbala_count",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.non_saturn_planets_with_digbala_count",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.MOON.aspected_by_exalted_or_own_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.MOON.bright",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.unafflicted_benefics_in_kendra_count",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.MOON.navamsha_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.strong_own_navamsha_benefic_aspected_no_deb_enemy_count",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.occupied_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.MOON.aspected_by_strong_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.MOON.in_auspicious_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.exalted_planet_aspected_by_friend_count",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.malefics_in_3_or_6_from_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.JUPITER.lords_any_of_2_5_11",
+      "rule_count": 1
+    },
+    {
+      "key": "deb_planet.exaltation_sign_planet.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.degree_equals_lagna_degree",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.degree_equals_bhava_madhya",
+      "rule_count": 1
+    },
+    {
+      "key": "interpretation.mode",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5_and_7_from_lagna_or_moon.benefic_or_own_lord_influence",
+      "rule_count": 1
+    },
+    {
+      "key": "venus.aspected_by_mars_or_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "venus.in_mars_or_saturn_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "house_7.occupied_by_neuter_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic.house_from_7th_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "lords_2_7_12.aspected_by_jupiter",
+      "rule_count": 1
+    },
+    {
+      "key": "lords_2_7_12.in_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.is_strongest_marriage_significator",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.benefic_or_well_placed_lord_influence",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5_lord.well_placed_from_lagna_and_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "jupiter.well_placed_from_lagna_and_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord_and_5th_lord.conjunct_mutual_aspect_or_exchange",
+      "rule_count": 1
+    },
+    {
+      "key": "houses_5_from_lagna_jupiter_moon.hemmed_by_malefics",
+      "rule_count": 1
+    },
+    {
+      "key": "houses_5_from_lagna_jupiter_moon.malefic_influence_only",
+      "rule_count": 1
+    },
+    {
+      "key": "lords_5_from_lagna_jupiter_moon.in_dusthana",
+      "rule_count": 1
+    },
+    {
+      "key": "houses_12_8_5_1.occupied_by_malefics",
+      "rule_count": 1
+    },
+    {
+      "key": "houses_4_7_10.occupied_by_malefics_venus_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.saturn_and_mandi_influence",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.sign_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5_lord.connected_to_lagna_or_7th_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5_lord.navamsha_gender",
+      "rule_count": 1
+    },
+    {
+      "key": "jupiter.navamsha_gender",
+      "rule_count": 1
+    },
+    {
+      "key": "mars.navamsha_gender",
+      "rule_count": 1
+    },
+    {
+      "key": "sun.navamsha_gender",
+      "rule_count": 1
+    },
+    {
+      "key": "mars_and_moon.strong_own_sign_navamsha_upachaya",
+      "rule_count": 1
+    },
+    {
+      "key": "sun_and_venus.strong_own_sign_navamsha_upachaya",
+      "rule_count": 1
+    },
+    {
+      "key": "beeja_sphuta.navamsha_parity",
+      "rule_count": 1
+    },
+    {
+      "key": "beeja_sphuta.sign_parity",
+      "rule_count": 1
+    },
+    {
+      "key": "kshetra_sphuta.navamsha_parity",
+      "rule_count": 1
+    },
+    {
+      "key": "kshetra_sphuta.sign_parity",
+      "rule_count": 1
+    },
+    {
+      "key": "santan_tithi.is_auspicious",
+      "rule_count": 1
+    },
+    {
+      "key": "santan_tithi.paksha",
+      "rule_count": 1
+    },
+    {
+      "key": "gulika.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "rahu.conjunct_with_5th_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.is_progeny_significator",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.jupiter.over_5th_lord_or_yamakantaka_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.lagna_lord.joins_5th_lord_in_own_or_exalted",
+      "rule_count": 1
+    },
+    {
+      "key": "antardasha.lord_occupies_aspects_or_rules_5th",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.combined_lagna_7_5_mahadasha_active",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.is_strongest_5th_jupiter_or_dispositor",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.jupiter.at_or_trine_to_nakshatra_lord_plus_5th_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun.house_from_nisheka_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "adhana_lagna.benefic_association_or_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.event_type",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.in_dinamrityu_or_vishaghati",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.benefic_association_or_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "moon.nakshatra",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.malefic_association_or_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.in_gandanta",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.in_rashi_sandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "moon.in_gandanta",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.in_mrityubhaga",
+      "rule_count": 1
+    },
+    {
+      "key": "kendras.benefic_occupied_or_aspected",
+      "rule_count": 1
+    },
+    {
+      "key": "kendras.malefic_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "moon.in_papakartari_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "houses_5_8.malefic_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_sign_lord.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_sign_lord.weak",
+      "rule_count": 1
+    },
+    {
+      "key": "longevity.modality_pairs_evaluated",
+      "rule_count": 1
+    },
+    {
+      "key": "benefics.in_kendras",
+      "rule_count": 1
+    },
+    {
+      "key": "malefics.in_apoklima",
+      "rule_count": 1
+    },
+    {
+      "key": "longevity.key_lord_pairs_relationship",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.strength",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_navamsa_lord.strength",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_navamsa_lord.strength",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_sign_lord.strength",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn_cycle_matches_longevity_bracket",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.strong_and_benefic_influenced",
+      "rule_count": 1
+    },
+    {
+      "key": "moon.strong_and_benefic_influenced",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_sign_lord.strong_and_benefic_influenced",
+      "rule_count": 1
+    },
+    {
+      "key": "disease_indicators.converging_count",
+      "rule_count": 1
+    },
+    {
+      "key": "sun.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "moon.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "mars.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "mercury.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "jupiter.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "venus.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "saturn.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "node_or_gulika.is_disease_indicator",
+      "rule_count": 1
+    },
+    {
+      "key": "luminary.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "luminary.saturn_or_mars_association_or_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "house_3_or_mercury_jupiter.saturn_or_mars_association_or_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "houses_7_8.lord_6_or_8_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "houses_7_8.malefic_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "house_8.death_cause_factors_present",
+      "rule_count": 1
+    },
+    {
+      "key": "house_8.rashi_and_d9_lord_sign_evaluated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_8.malefic_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "kendras.two_malefics_mutually_aspecting",
+      "rule_count": 1
+    },
+    {
+      "key": "classical_rebirth.lords_9_5_evaluated",
+      "rule_count": 1
+    },
+    {
+      "key": "twelfth_or_fifth_or_ninth_lord.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "relevant_lord.in_fixed_sign_and_navamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "relevant_lord.in_prishthodaya_adhomukha_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "relevant_lord.malefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "relevant_lord.relationship_to_lagna_lord_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.house_from_target_bhava",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava_lord.weak",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.conjunct_with_bhava_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.bhinnashtakavarga_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.compound_relationship_to_bhava_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.in_sandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.strongest_planet.present",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_navamsha_lord.present",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_navamsha_lord.present",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.conjunct_strong_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.well_placed",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.weak",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.well_placed",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.related_to_sun",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.related_to_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.related_to_jupiter",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.related_to_mercury",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.related_to_venus",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.related_to_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "second_lord.related_to_mars",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord_third_lord.mutual_exchange",
+      "rule_count": 1
+    },
+    {
+      "key": "house_3.is_odd_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "mars.in_odd_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "third_lord.in_odd_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "third_lord_and_mars.aspected_by_jupiter_sun_or_mars",
+      "rule_count": 1
+    },
+    {
+      "key": "fourth_lord.well_placed",
+      "rule_count": 1
+    },
+    {
+      "key": "fourth_lord_and_venus.linked_to_lagna_or_4th",
+      "rule_count": 1
+    },
+    {
+      "key": "venus.well_placed",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.targeted",
+      "rule_count": 1
+    },
+    {
+      "key": "mars_sun.conjunct_target",
+      "rule_count": 1
+    },
+    {
+      "key": "fourth_lord.conjunct_rahu_and_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.occupied_by_rahu_and_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "fourth_lord.conjunct_sixth_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.occupied_by_sixth_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "fifth_lord.in_benefic_sign_or_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "fifth_lord.in_vaisheshikamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.in_benefic_sign_or_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.occupied_by_sixth_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava_lord.conjunct_sixth_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "eighth_lord.weaker_than_lagna_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "configuration.aspected_by_jupiter",
+      "rule_count": 1
+    },
+    {
+      "key": "sun_moon_saturn_mars.in_trine_configuration",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10.occupied_by_sun_or_mars",
+      "rule_count": 1
+    },
+    {
+      "key": "tenth_lord.well_placed",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10.occupied_by_rahu_saturn_or_ketu",
+      "rule_count": 1
+    },
+    {
+      "key": "eleventh_lord.conjunct_bhava_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "eleventh_lord.in_target_bhava",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11.occupied_by_bhava_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "twelfth_lord.in_target_bhava",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava_lord.in_lagna_lord_sign_navamsha_or_trine",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.in_bhava_lord_sign_navamsha_or_trine",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord_bhava_lord.conjunct_or_mutual_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "transit_jupiter.in_bhava_lord_sign_navamsha_or_trine",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava_lord_lagna_lord.is_enemy_relationship",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord_bhava_lord.yoga_active",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.in_dvadashamsha_of",
+      "rule_count": 1
+    },
+    {
+      "key": "reference.frame",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.in_drekkana_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.moon_sign_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun_sign_navamsha_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.jupiter_in_navamsha_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn_in_dvadashamsha_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun_in_trine_of",
+      "rule_count": 1
+    },
+    {
+      "key": "natal.8th_lord_house",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.moon_in_nakshatra_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.moon_in_sign_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun_in_sign_of",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.house_from_natal_venus",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn_jupiter_sun_moon_all_in",
+      "rule_count": 1
+    },
+    {
+      "key": "evaluation.varga",
+      "rule_count": 1
+    },
+    {
+      "key": "navamsha_lord.strong",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.varga_placement",
+      "rule_count": 1
+    },
+    {
+      "key": "antardasha_lord.house_lord_of",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.in_rashi_end_sandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "antardasha_lord.relationship_to_lagna_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "antardasha_lord.relationship_to_md_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.is_mandi_or_gulika_dispositor",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.is_navamsha_lord_of_longevity_afflictors",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn_in_difficult_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.is_stronger_of_8th_navamsha_or_khara_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.jupiter_in_trine_to_mrityu_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.sign_rising_type",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.is_jupiter_or_moon_lord_or_lagna_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.moon_house_from_md_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.moon_sign_dignity_vs_md_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.jupiter_in_md_lord_own_or_exaltation_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun_in_md_lord_own_or_exaltation_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun_in_md_lord_debil_or_enemy_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.is_sva_bhukti",
+      "rule_count": 1
+    },
+    {
+      "key": "antardasha_lord.has_sambandha_with_md_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "antardasha_lord.same_functional_nature_as_md_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "pair.has_kendra_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "pair.has_sambandha",
+      "rule_count": 1
+    },
+    {
+      "key": "pair.has_trikona_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.is_trikona_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "antardasha_lord.is_maraka",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.has_raja_yoga",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.is_mandi_dispositor",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.motion_from_exaltation",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.has_auspicious_sign_or_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.house_from_target_bhava",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha_lord.is_lord_of_12th_from_target_bhava",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.moon_in_auspicious_md_position",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.kalachakra_gati",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.system",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.transition_rashi_sandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.phase",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.special_tara_system",
+      "rule_count": 1
+    },
+    {
+      "key": "moon.navamsha_lord.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.house_planet_count",
+      "rule_count": 1
+    },
+    {
+      "key": "muhurta.ashtakavarga_bindus_high",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.is_susthana_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn.in_trine_or_same_nakshatra",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn.nakshatra_matches_sun_9th_shodhya_pinda_mod27",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun.in_trine_or_same_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun.sign_matches_sun_8th_shodhya_pinda_mod12",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn.in_trine_or_same_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn.matches_moon_4th_shodhya_pinda_remainder",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sun.in_trine_of_navamsha_of_8th_from_4th_lord_from_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "ashtakavarga.mars.bindus_in_3rd_from_mars",
+      "rule_count": 1
+    },
+    {
+      "key": "ashtakavarga.mercury.bindus_in_4th_from_mercury",
+      "rule_count": 1
+    },
+    {
+      "key": "ashtakavarga.jupiter.bindus_in_5th_from_jupiter_excl_enemy_deb",
+      "rule_count": 1
+    },
+    {
+      "key": "contributing_planet.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "ashtakavarga.jupiter.shodhya_bindus_excl_malefic_signs",
+      "rule_count": 1
+    },
+    {
+      "key": "sign.natural_nature",
+      "rule_count": 1
+    },
+    {
+      "key": "ashtakavarga.venus.spouse_birth_sign_has_high_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "ashtakavarga.venus.spouse_birth_sign_has_low_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.jupiter.sign_matches_saturn_8th_from_lagna_shodhya_pinda",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saturn.sign_matches_saturn_8th_from_lagna_shodhya_pinda",
+      "rule_count": 1
+    },
+    {
+      "key": "age.years_matches_bindu_sum_lagna_to_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "age.years_matches_bindu_sum_saturn_to_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "sav.house_10_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "sav.house_11_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "sav.house_12_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "sav.house_1_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "sav.target_bhava_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "sav.sign_is_high_bindu",
+      "rule_count": 1
+    },
+    {
+      "key": "age.years_matches_lagna_to_mars_or_rahu_bindus_x7_mod27",
+      "rule_count": 1
+    },
+    {
+      "key": "age.years_matches_lagna_to_saturn_bindus_x7_mod27",
+      "rule_count": 1
+    },
+    {
+      "key": "age.years_matches_saturn_to_lagna_bindus_x7_mod27",
+      "rule_count": 1
+    },
+    {
+      "key": "age.years_matches_benefic_bindu_sum_formula",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_mars",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_mercury",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_sun",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_jupiter",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_venus",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_ketu",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.conjunct_rahu",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.in_tyajya_kala",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.active_association",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.yamakantaka.active_association",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.ardhaprahara.benefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.name",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.or_lord_conjunct_dhooma_group",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.dhooma.active_affliction",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.vyatipata.active_affliction",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.indrachapa.active_affliction",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.parivesha.active_affliction",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.dhooma_group.occupied_bhava_lord_dasha_active",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.dispositor_dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.dispositor_house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "upagraha.mandi.dispositor_is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.reference_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.house_12.occupied_by",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.vedha_occupied_excluding_saturn.house_12",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saptashalaka_vedha_target",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.saptashalaka_vedha_on_sensitive_nakshatra",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.vedha_tara_type",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.affects_janma_traya",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.celestial_event",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.aspected_by_enemy",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.aspected_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.gochara_quality",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.combust",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.ashtakavarga_bindus_high",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.latta_hits_janma_nakshatra",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.latta_hit_count_on_janma",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.sarvatobhadra_vedha_active",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.in_last_part_benefic_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "stellium.max_planets_in_single_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.moon.aspected_by_mars",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.moon.aspected_by_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.moon.drekkana_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_sign_lord.aspected_by_other_planets",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_sign_lord.aspected_by_saturn",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.pravrajya.dominant_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.raja_yoga.present",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.pravrajya.strong_planets_in_auspicious_houses",
+      "rule_count": 1
+    },
+    {
+      "key": "kalapurusha_sign.has_malefic_conjunction",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.in_cruel_d60",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.in_own_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "dominant_planet.code",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava_lord.is_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.malefic_in_6_8_12_from_bhava",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava_lord.house_from_bhava",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_in_1_4_7_10_9_2",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_in_JU_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.shadvarga_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord_ashtakavarga_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord_is_great_enemy_of_bhava_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord_in_maraka_group",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.SA_in_difficult_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_ad_mutual_6_8",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.SU_house_from_nisheka_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka_lagna.benefic_aspect_or_conjunction",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka_lagna.houses_9_2_5_male_or_benefic_aspected",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka_lagna.male_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka_lagna.benefic_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka_lagna.malefic_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka_lagna.occupants",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka.lagna_and_3rd_lord_in_3rd",
+      "rule_count": 1
+    },
+    {
+      "key": "nisheka.lagna_and_3rd_lord_in_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "kendra.RA_and_GU_conjunct",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.malefic_drekkana",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1.RA_or_KE_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1.multi_malefic_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.malefic_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.conjunct_kendra_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.shubha_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.very_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1.dry_planet_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.dry_planet_conjunct",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.in_dry_planet_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.in_dry_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1.multi_malefic_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_1.d9_lord_is_dry",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.fixed_planets_dominant",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.conjoined_with_gulika",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.multiple_malefics",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d9_lord.in_gopuramsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d9_lord.with_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.sign_lord.d9_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.sign_lord.d9_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.sign_lord.d9_lord.with_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d9_lord.sign_lord.d9_lord.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d9_lord.sign_lord.d9_lord.in_vaisheshikamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d9_lord.sign_lord.d9_lord.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic.aspected_by_H2_d9_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic.house",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic.in_vaisheshikamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d9_lord.sign_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d9_lord.sign_lord.is_friend_of_H2_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d9_lord.sign_lord.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.aspected_by_house_lord_11",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.conjoined_with_house_lord_11",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.d9_lord.d9_lord.aspected_by_house_lord_1",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.d9_lord.d9_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.d9_lord.d9_lord.with_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d9_lord.in_cruel_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d9_lord.with_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "H12.lord.d9_lord.aspected_by_house_lord_2",
+      "rule_count": 1
+    },
+    {
+      "key": "H12.lord.d9_lord.conjoined_with_house_lord_2",
+      "rule_count": 1
+    },
+    {
+      "key": "H12.lord.d9_lord.is_weak",
+      "rule_count": 1
+    },
+    {
+      "key": "H12.lord.d9_lord.with_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.sign_lord.d9_lord.in_cruel_d60",
+      "rule_count": 1
+    },
+    {
+      "key": "H11.lord.d9_lord.sign_lord.aspected_by_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "H11.lord.d9_lord.sign_lord.aspected_by_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "H11.lord.d9_lord.sign_lord.in_cruel_d60",
+      "rule_count": 1
+    },
+    {
+      "key": "H11.lord.conjoined_with_H10_d9_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d9_lord.aspected_by_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "H10.lord.d9_lord.d7_lord.aspected_by_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "H10.lord.d9_lord.d7_lord.aspected_by_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "H10.lord.d9_lord.d7_lord.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "H11.lord.in_benefic_d60",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.in_benefic_d60",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d3_lord.d9_lord.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d3_lord.d7_lord.in_vaisheshikamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H10.lord.d3_lord.d7_lord.in_airavatamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.in_mridvamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H11.lord.in_mridvamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H1.lord.d9_lord.in_mridvamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d3_lord.d9_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d3_lord.d9_lord.in_vaisheshikamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.d9_lord.conjoined_with_house_lord_6",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.aspected_by_ME",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.conjoined_with_ME",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.lord.aspected_by_debilitated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.d9_dispositor.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.d9_dispositor.house",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.d9_dispositor.is_combust",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.d9_dispositor.d9_dispositor.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.d9_dispositor.d9_dispositor.is_combust",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.rashi_d9_dispositor.d9_dispositor.is_combust",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.has_combust_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.is_water_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.rashi_dispositor.aspected_by_lord_4",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.rashi_dispositor.conjunct_lord_4",
+      "rule_count": 1
+    },
+    {
+      "key": "MA.conjunct_strong_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_3.has_strong_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.conjunct_strong_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.d9_dispositor.d9_dispositor.house",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.d9_dispositor.d9_dispositor.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.in_benefic_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.relation_with_lord_1",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.house_from_lord_1",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.aspects_own_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.conjunct_lord_9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_2.has_exalted_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "upachaya_3_6_11.has_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10.aspected_by_lord_1",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10.aspected_by_lord_9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10.has_exalted_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "MA.in_benefic_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.in_benefic_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.in_mridu_shashtiamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.conjunct_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_3.conjunct_mandi",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.is_water_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_3.in_yama_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_3.in_benefic_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_3.in_malefic_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.d9_chain_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.in_mridu_shashtiamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4_karaka.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.in_mridu_shashtiamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_4.occupant",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.d9_dispositor.d9_dispositor.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.d9_dispositor.d9_dispositor.is_combust",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.in_benefic_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.conjunct_combust",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.conjunct_debilitated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.conjunct_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.d9_dispositor.aspected_by_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_4.d9_dispositor.conjunct_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.d9_lord.with_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.associate.d9_lord.aspected_by_house_lord_1",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.associate.d9_lord.aspected_by_house_lord_2",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.associate.d9_lord.aspected_by_house_lord_9",
+      "rule_count": 1
+    },
+    {
+      "key": "house.5.papakartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.papakartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.associate.d9_lord.in_malefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.associate.d9_lord.with_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.associate.d9_lord.in_malefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.associate.d9_lord.in_malefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.in_cruel_amsa",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.aspected_by_h12_assoc_d9_d3_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.conjoined_with_h12_assoc_d9_d3_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house.4.all_malefics",
+      "rule_count": 1
+    },
+    {
+      "key": "moon_chart.house.8.has_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "houses.trines.all_malefics",
+      "rule_count": 1
+    },
+    {
+      "key": "house.5.aspected_by_house_lord_5",
+      "rule_count": 1
+    },
+    {
+      "key": "house.5.in_exaltation_amsa",
+      "rule_count": 1
+    },
+    {
+      "key": "house.5.shubhakartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.d9_lord.in_vaisheshikamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.in_mridvamsa",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.d3_lord.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.d3_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.d3_lord.is_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.in_odd_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.in_odd_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.in_even_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.in_even_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "ashtakavarga.h5_from_JU_or_lagna.valid_bindus",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.relationship_with_house_lord_5",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.d9_parivartana_with_house_lord_5",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.aspects_house_1",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.d9_lord.aspected_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.5.d9_lord.in_cruel_d60",
+      "rule_count": 1
+    },
+    {
+      "key": "house.1.contains_all_other_planets",
+      "rule_count": 1
+    },
+    {
+      "key": "house.1.afflicting_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.active_planet.is_relevant_karaka_or_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "SA.is_afflicted",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.8.d3_nature",
+      "rule_count": 1
+    },
+    {
+      "key": "SA.conjoined_with_gulika",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.8.d3_lord.conjoined_with_gulika",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.8.d3_lord.aspected_by_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.8.d3_lord.conjoined_with_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.8.d3_lord.in_MA_sign_or_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.d9_parivartana_with_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.mutual_aspect_with_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.parivartana_with_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "benefics.all_weak_or_afflicted",
+      "rule_count": 1
+    },
+    {
+      "key": "benefics.defeated_in_war",
+      "rule_count": 1
+    },
+    {
+      "key": "ME.in_water_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.in_water_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.sign_lord.aspected_by_ME",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.6.in_cruel_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.6.aspected_by_KE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.6.aspected_by_RA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.6.in_MA_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.conjunct_SA",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.aspected_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_lord.aspected_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_lord.in_papa_kartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_lord.is_combust",
+      "rule_count": 1
+    },
+    {
+      "key": "house.7.in_papa_kartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.in_papa_kartari",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.ME.house_from_H1L",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.MO.house_from_H7L",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.11.conjunct_house_lord_7",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.11.mutual_aspect_house_lord_7",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_chain_lord.in_paravatamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_chain_lord.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_chain_lord.with_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.2.dispositor_d60_lord.d60_is_mridu",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.2.dispositor_d60_lord.in_gopuramsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.2.dispositor_d60_lord.is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.d9_chain_lord.d60_is_mridu",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.d9_chain_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.d9_chain_lord.in_gopuramsha",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.with_debilitated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.in_shubha_kartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.in_benefic_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.in_benefic_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.VE.d60_is_mridu",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.VE.in_gopuramsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house.7.has_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.aspected_by_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.conjunct_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "house.1.has_nearby_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house.7.has_nearby_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.d60_is_mridu",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.2.in_paravatamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.in_paravatamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.d60_is_krura",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.with_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.house",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.weaker_than_H1L",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.weaker_than_H7L",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.equal_strength_H7L",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.is_enemy_of_H1L",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.is_friend_of_H1L",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.is_enemy_of_H7L",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.strongest.aspected_by_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.strongest.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.strongest.aspected_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "karaka.marriage.strongest.with_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.10.conjunct_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.malefic_conjunct_count",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.benefic_conjunct_count",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.JU.in_benefic_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.VE.in_benefic_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "house.7.in_dry_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.in_dry_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.with_dry_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_lord.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.7.d9_lord.in_benefic_varga",
+      "rule_count": 1
+    },
+    {
+      "key": "planets.in_kendra_with_saturn_count",
+      "rule_count": 1
+    },
+    {
+      "key": "planets.in_own_or_trikona_count",
+      "rule_count": 1
+    },
+    {
+      "key": "houses.6_7_8.occupied_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house.8.dignified_planets_count",
+      "rule_count": 1
+    },
+    {
+      "key": "planets.in_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "planets.in_paravatamsha_or_higher",
+      "rule_count": 1
+    },
+    {
+      "key": "houses.2_and_12.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "houses.2_and_12.with_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "planets.mixed_in_lagna_kendra_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.8_and_1.conjunct_house_lord_4",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.conjunct_house_lord_2",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.1.conjunct_house_lord_4",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_or_ad_lord_connected_to_H8L",
+      "rule_count": 1
+    },
+    {
+      "key": "SA.conjunct_RA_or_KE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.6",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.conjunct_MA_RA_or_SA",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.is_eclipsed_or_halo",
+      "rule_count": 1
+    },
+    {
+      "key": "houses.4_and_8.occupied_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house.8.influenced_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house.8.in_malefic_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.8.in_papakartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house.9.with_own_lord_or_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.conjunct_afflicted_MO_or_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.d9_lord_conjunct_afflicted_MO_or_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.in_paravatamsha_or_higher",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.in_paravatamsha_or_higher",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.in_benefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.influenced_by_JU_or_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.in_papakartari",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.influenced_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.in_papakartari",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.influenced_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.conjunct_SA_mandi_or_gulika",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.in_malefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.conjunct_debilitated_or_enemy",
+      "rule_count": 1
+    },
+    {
+      "key": "synastry.father_8th_lord_in_native_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "synastry.in_father_8th_lord_nakshatras",
+      "rule_count": 1
+    },
+    {
+      "key": "synastry.in_father_12th_lord_nakshatras",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.conjunct_house_lord_7",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.conjunct_dusthana_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.connected_with_enemy_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.10.dispositor_connected_to_H9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.10.dispositor_is_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord.9.d9_lord_aspected_by_JU_or_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "ME_JU_VE.navamsha_lords_in_house_8",
+      "rule_count": 1
+    },
+    {
+      "key": "ME_JU_VE.sign_dispositors_in_house_8",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic_lord.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic_lord.in_kendra",
+      "rule_count": 1
+    },
+    {
+      "key": "benefic_lord.in_water_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.aspected_by_house_9_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.in_gopuramsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.in_mridvamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.benefic_associated_or_aspected",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.in_shara_shashtyamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.d9_in_benefic_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.in_benefic_shashtyamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.in_malefic_sign_or_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.d9_lord.associated_with_SA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_lord.d9_lord.associated_with_house_6_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_10_or_lord.malefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.four_planet_dispositor_in_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.max_planets_in_kendra",
+      "rule_count": 1
+    },
+    {
+      "key": "sannyasa_lord.benefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "sannyasa_lord.conjunct_GULIKA",
+      "rule_count": 1
+    },
+    {
+      "key": "sannyasa_lord.conjunct_RA",
+      "rule_count": 1
+    },
+    {
+      "key": "sannyasa_lord.in_cruel_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_lord.dispositor.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_lord.dispositor.hemmed_by_benefics",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_lord.d9_lord.aspected_by_house_2_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_lord.d9_lord.is_natural_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_lord.d3_lord.aspected_by_house_10_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_lord.d3_lord.is_natural_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_or_lord.malefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_lord.present",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_or_3_lord.benefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_11_or_3_lord.malefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.d9_lord.hemmed_by_benefics",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.d9_lord.in_benefic_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.d9_lord.is_natural_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.in_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.associated_with_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.associated_with_house_5_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.associated_with_SU",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.associated_with_house_9_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_or_lord.multiple_malefics_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "stronger_luminary.d3_lord.present",
+      "rule_count": 1
+    },
+    {
+      "key": "stronger_luminary.d3_lord.dignity_evaluated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12.has_exalted_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_benefic.in_devalokamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_lord.in_auspicious_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_or_lord.benefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_or_lord.aspected_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "house_12_or_lord.malefic_associated",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_or_aspected_by_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_or_aspected_by_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.occupied_by_masculine_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_SU",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_ME",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_SA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_KE",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.associated_with_RA",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.deity_planet.in_exalted_or_friend_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "house_5.deity_planet.present",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.remaining_planets_in_own_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.debilitated_navamsha_count",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.remaining_planets_moolatrikona_friend_or_retrograde",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.exalted_planet_aspected_by_friend",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.planets_predominantly_in_enemy_or_debilitation",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.conjunct_non_sun_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.flanked_excluding_sun",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.in_kendra_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.adhi_yoga_benefics_6_7_8",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.benefics_in_houses_10_11_12_1_2_3",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.benefics_in_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "ME.aspects_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.debilitated_planet_exaltation_lord_in_kendra",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.debilitated_planet_sign_lord_in_kendra",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.debilitated_rashi_exalted_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.exalted_rashi_debilitated_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.exalted_planets_in_houses_1_to_6",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.malefics_deb_navamsha_and_combust_count",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.in_corresponding_age_third",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.dispositor_in_kendra_from_ME",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.in_debilitated_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.in_superior_amsha",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.in_benefic_d60",
+      "rule_count": 1
+    },
+    {
+      "key": "SU_MO.both_in_sun_or_moon_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "SU_MO.mutual_sign_or_d9_exchange",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_debilitated_or_enemy",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.benefic_aspect_absent",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.malefics_in_10_or_2",
+      "rule_count": 1
+    },
+    {
+      "key": "L1.malefics_in_6_8_12_from_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.house_from_SU",
+      "rule_count": 1
+    },
+    {
+      "key": "L11.is_friend_of_L1",
+      "rule_count": 1
+    },
+    {
+      "key": "L2.is_friend_of_L1",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.ordinal_from_janma",
+      "rule_count": 1
+    },
+    {
+      "key": "MA.house_from_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "SU.house_from_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1_lord.conjunct_SU",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_in_apoklima",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_weak",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.muhurta",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.severe_natural_omens",
+      "rule_count": 1
+    },
+    {
+      "key": "benefics_in_6_8_12",
+      "rule_count": 1
+    },
+    {
+      "key": "kendra_or_trikona.has_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "kendra_from_MO.has_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.at_any_three_sandhis",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.at_rashi_sandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.at_tithi_sandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.in_mrityuyoga",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.tithi",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.in_mrityubhaga",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.has_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_benefic.enemy_to_L1_and_MO_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.conjunction_MA_JU_SA_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.conjunction_SU_MO_MA_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.conjunction_SU_SA_MA_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1_lord.exchange_with_L8",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.in_father_nakshatra",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1_lord.is_papakartari",
+      "rule_count": 1
+    },
+    {
+      "key": "MO_sign_lord.house_from_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "house_8_lord.aspected_by_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "house_1_lord.conjunct_L8",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.in_benefic_d3",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_8.code",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.afflicted_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "ME.afflicted_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "VE.afflicted_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.is_night_birth",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.paksha",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.in_benefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.is_bright",
+      "rule_count": 1
+    },
+    {
+      "key": "benefics.in_benefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_1.aspected_by_svamsha_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "all_planets.in_shirshodaya_and_benefic_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.aspected_by_all_planets",
+      "rule_count": 1
+    },
+    {
+      "key": "celestial.agastya_rising",
+      "rule_count": 1
+    },
+    {
+      "key": "celestial.saptarshi_rising",
+      "rule_count": 1
+    },
+    {
+      "key": "benefics.house_from_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.aspected_by_dispositor",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.dispositor.aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.dispositor.house",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.afflicted_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.aspected_by_enemy",
+      "rule_count": 1
+    },
+    {
+      "key": "MO_sign_lord.conjunct_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "MO_sign_lord.house",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_in_houses_7_to_12",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.malefics_in_7_to_12",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.strong_benefics_in_1_to_6",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_odd_signs",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.benefics_in_kendra",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.count_in_1_4_5_7_8_9_10_11",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.malefics_outside_kendra_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.planets_in_trikona_count",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_in_one_sign",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.kendras_free_of_benefics",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.trikonas_free_of_malefics",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.JU_SA_MA_VE_mutual_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.benefics_in_all_4_kendras",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_deeply_exalted",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.benefics_in_vaisheshikamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.conjunct_debilitated",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.conjunct_exalted",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.dig_bala",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.drik_bala",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.kala_bala",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.naisargika_bala",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.varga_status",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.drekkana",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.sthana_bala",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_ad_shashtashtaka",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.ad_lord_dignity_exception",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.lagna_state",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.tithi_state",
+      "rule_count": 1
+    },
+    {
+      "key": "malefic_planet.aspected_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "malefic_planet.dignity",
+      "rule_count": 1
+    },
+    {
+      "key": "malefic_planet.house",
+      "rule_count": 1
+    },
+    {
+      "key": "malefic_planet.retrograde",
+      "rule_count": 1
+    },
+    {
+      "key": "benefics.house",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_2.code",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.aspected_by_d9_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "transit.over_janma_position",
+      "rule_count": 1
+    },
+    {
+      "key": "GK.house_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "MD.house_occupied",
+      "rule_count": 1
+    },
+    {
+      "key": "MO.aspects_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord.nature",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.conjunct_or_aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna.conjunct_or_aspected_by_own_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "lagna_lord.exalted",
+      "rule_count": 1
+    },
+    {
+      "key": "longevity.drekkana_punya_ge_4_rupas",
+      "rule_count": 1
+    },
+    {
+      "key": "malefics.houses",
+      "rule_count": 1
+    },
+    {
+      "key": "L8.aspects_lagna",
+      "rule_count": 1
+    },
+    {
+      "key": "L8.aspects_moon",
+      "rule_count": 1
+    },
+    {
+      "key": "MA.aspects_L1_MO_or_L8",
+      "rule_count": 1
+    },
+    {
+      "key": "SA.aspects_L1_MO_or_L8",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_benefic_support",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_bhavarohana",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_lords_dignified",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_mutual_relation",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_conjunct_dusthana_lords",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_lords_afflicted",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_lords_in_bhavasandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.lords_conjunct_in_9_or_10",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.lords_mutual_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.lords_parivartana",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.connected_with_H1_H4_H5_H7_lords",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.lords_free_from_11th_lordship",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.connected_with_L1_and_Moon_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.lords_in_mutual_kendra",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.lords_strong",
+      "rule_count": 1
+    },
+    {
+      "key": "H9_H10.lords_threefold_sambandha",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.key_lords_dignified_in_friend_own_exalt",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.key_lords_mutually_linked",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_in_H8",
+      "rule_count": 1
+    },
+    {
+      "key": "L1.drekkana_portion_evaluated",
+      "rule_count": 1
+    },
+    {
+      "key": "L1.in_house",
+      "rule_count": 1
+    },
+    {
+      "key": "L1.connected_with_VE_JU_ME",
+      "rule_count": 1
+    },
+    {
+      "key": "L1.exalted",
+      "rule_count": 1
+    },
+    {
+      "key": "L1.in_benefic_vargas",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.lord_of_H3_or_H12",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.lord_of_H8",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_afflicted_by_malefics_or_enemies",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_defeated_in_war",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_in_dusthana_or_sandhi",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_dignity_exalt_own_friend_rashi_or_d9",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_dispositor_exalted",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_hemmed_by_strong_benefics",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.lord_house",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.malefics_in_9_4_8_5_12_from_them",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.triple_factor_hemmed_by_malefics",
+      "rule_count": 1
+    },
+    {
+      "key": "bhava.triple_factor_weak_without_benefic_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.in_own_exalt_friend_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.vargottama_in_rashi_navamsha",
+      "rule_count": 1
+    },
+    {
+      "key": "dusthana.lords_enemy_debilitated_combust_defeated",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.dignity_exalt_own_friend",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.has_benefic_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "indu_lagna.occupied_by_unafflicted_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "indu_lagna.occupied_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.wealth_lords_connected_with_dusthana_lords",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.running_linked_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.all_planets_in_kendra_or_panaphara",
+      "rule_count": 1
+    },
+    {
+      "key": "chart.any_planet_in_apoklima",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.aspected_by_exalted_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.aspected_by_own_sign_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "H2.has_exalted_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "birth.within_two_ghatis_after_midnight",
+      "rule_count": 1
+    },
+    {
+      "key": "arudha_lagna.malefic_in_6_8_12",
+      "rule_count": 1
+    },
+    {
+      "key": "arudha_lagna.malefic_in_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "arudha_lagna.benefic_in_kendra_or_trikona",
+      "rule_count": 1
+    },
+    {
+      "key": "arudha_lagna.conjunct_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "progeny_padas.benefic_conj_or_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "progeny_reference.conj_or_aspected_by_SA",
+      "rule_count": 1
+    },
+    {
+      "key": "progeny_reference_lord.conj_or_aspected_by_SA",
+      "rule_count": 1
+    },
+    {
+      "key": "progeny_padas.linked_with_ME_SA_MA_mutual",
+      "rule_count": 1
+    },
+    {
+      "key": "progeny_padas.linked_with_SA_JU_conj",
+      "rule_count": 1
+    },
+    {
+      "key": "H8.conj_or_aspected_by_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "H8.occupied_by_benefics",
+      "rule_count": 1
+    },
+    {
+      "key": "upapada.occupied_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "upapada.occupied_by_debilitated_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "upapada_darapada.benefic_predominates",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_MA",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_full_MO",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_SU",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_JU",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_KE",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_ME",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_RA",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka.conjunct_SA",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka_H2.linked_with_SU_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka_H3.occupied_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka_H3.occupied_by_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka_H4.linked_with_MO_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "atmakaraka_H4.watery_planet_aspected_by_VE",
+      "rule_count": 1
+    },
+    {
+      "key": "arudha_lagna_H4.has_exalted_planet",
+      "rule_count": 1
+    },
+    {
+      "key": "arudha_lagna_H4.occupied_or_aspected_by_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.avastha_afflicted",
+      "rule_count": 1
+    },
+    {
+      "key": "JU.avastha_favourable",
+      "rule_count": 1
+    },
+    {
+      "key": "planet.conjoined_with_house_lord",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.ad_lord.owned_houses",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord.has_planetary_association",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord.is_functional_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord.malefic_association_predominant",
+      "rule_count": 1
+    },
+    {
+      "key": "annual_lagna.drekkana_index",
+      "rule_count": 1
+    },
+    {
+      "key": "remedy.delayed_menarche_age_16_plus",
+      "rule_count": 1
+    },
+    {
+      "key": "remedy.three_day_rite_performed",
+      "rule_count": 1
+    },
+    {
+      "key": "remedy.rudra_kala_antaka_mrityu_puja",
+      "rule_count": 1
+    },
+    {
+      "key": "native.survived_balarishta",
+      "rule_count": 1
+    },
+    {
+      "key": "remedy.japa_homa_grahamakha_performed",
+      "rule_count": 1
+    },
+    {
+      "key": "event.during_lunar_eclipse",
+      "rule_count": 1
+    },
+    {
+      "key": "event.during_solar_eclipse",
+      "rule_count": 1
+    },
+    {
+      "key": "event.in_tyajya_ghatis",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.kendra_trikona_lord_relation",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord_associated_with_maraka",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.md_lord_is_maraka_occupant_malefic",
+      "rule_count": 1
+    },
+    {
+      "key": "yoga.lagna_sign_lord_exchange",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.lord_has_stable_association",
+      "rule_count": 1
+    },
+    {
+      "key": "dasha.lord_is_functional_benefic",
+      "rule_count": 1
+    },
+    {
+      "key": "SA.house_from_lord_9",
+      "rule_count": 1
+    },
+    {
+      "key": "SA.navamsha_parity",
+      "rule_count": 1
+    },
+    {
+      "key": "VE.conjunct_nodes",
+      "rule_count": 1
+    },
+    {
+      "key": "house_lord_from_9_8th.conjunct_nodes",
+      "rule_count": 1
+    },
+    {
+      "key": "VE.malefics_in_4_8_from",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_7_and_VE.benefic_aspect",
+      "rule_count": 1
+    },
+    {
+      "key": "lord_7_and_VE.papakartari",
+      "rule_count": 1
+    }
+  ],
+  "operator_definitions_count": 29,
+  "operators": [
+    {
+      "code": "ALL",
+      "description": ""
+    },
+    {
+      "code": "ANY",
+      "description": ""
+    },
+    {
+      "code": "ASHTAKAVARGA",
+      "description": ""
+    },
+    {
+      "code": "ASPECTED_BY",
+      "description": ""
+    },
+    {
+      "code": "ASPECTS",
+      "description": ""
+    },
+    {
+      "code": "AVASTHA",
+      "description": ""
+    },
+    {
+      "code": "BETWEEN",
+      "description": ""
+    },
+    {
+      "code": "CONJUNCT",
+      "description": ""
+    },
+    {
+      "code": "DIGNITY",
+      "description": ""
+    },
+    {
+      "code": "EQ",
+      "description": ""
+    },
+    {
+      "code": "EXCHANGE",
+      "description": ""
+    },
+    {
+      "code": "EXISTS",
+      "description": ""
+    },
+    {
+      "code": "FUNCTIONAL_NATURE",
+      "description": ""
+    },
+    {
+      "code": "GT",
+      "description": ""
+    },
+    {
+      "code": "GTE",
+      "description": ""
+    },
+    {
+      "code": "HAS_CANCELLATION",
+      "description": ""
+    },
+    {
+      "code": "HAS_YOGA",
+      "description": ""
+    },
+    {
+      "code": "HOUSE_FROM",
+      "description": ""
+    },
+    {
+      "code": "IN",
+      "description": ""
+    },
+    {
+      "code": "IN_CATEGORY",
+      "description": ""
+    },
+    {
+      "code": "LT",
+      "description": ""
+    },
+    {
+      "code": "LTE",
+      "description": ""
+    },
+    {
+      "code": "NAVAMSHA_SIGN",
+      "description": ""
+    },
+    {
+      "code": "NEQ",
+      "description": ""
+    },
+    {
+      "code": "NOT",
+      "description": ""
+    },
+    {
+      "code": "NOT_IN",
+      "description": ""
+    },
+    {
+      "code": "OWNS_HOUSE",
+      "description": ""
+    },
+    {
+      "code": "SHADBALA",
+      "description": ""
+    },
+    {
+      "code": "STRENGTH",
+      "description": ""
+    }
+  ]
+}

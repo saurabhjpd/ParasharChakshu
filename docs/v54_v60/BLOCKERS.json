@@ -1,0 +1,34 @@
+{
+  "generated_at_utc": "2026-12-26T03:06:34.061064+00:00",
+  "overall_status": "PARTIALLY_COMPLETE",
+  "blockers": [
+    {
+      "id": "B01",
+      "category": "MISSING_FACT_PROVIDERS",
+      "severity": "HIGH",
+      "count": 682,
+      "summary": "682 Ranchi 12:00 candidate rules remain UNKNOWN across 1040 distinct missing fact keys (down from 792 in V53, -110 resolved, 0 new)."
+    },
+    {
+      "id": "B02",
+      "category": "SOURCE_REVIEW_REQUIRED",
+      "severity": "HIGH",
+      "count": 374,
+      "summary": "D60 classifications, divisional dignity counting, Avastha precedence, and 374 source ambiguity rows require independent classical source review."
+    },
+    {
+      "id": "B03",
+      "category": "EXPERT_APPROVAL",
+      "severity": "CRITICAL_FOR_SCORING",
+      "count": 0,
+      "summary": "0 rules are expert-approved; 0 rules are scoring-eligible. Candidate research remains opt-in and excluded from production scoring."
+    },
+    {
+      "id": "B04",
+      "category": "EMPIRICAL_ACCURACY",
+      "severity": "CRITICAL_FOR_CLAIMS",
+      "count": 0,
+      "summary": "Empirical predictive superiority over baseline remains unproven (first marriage pilot: -2.56 pp vs age baseline, decision=REJECT; 36-subject ROC AUC ~0.50-0.52)."
+    }
+  ]
+}
