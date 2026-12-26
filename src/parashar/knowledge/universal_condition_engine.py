@@ -150,8 +150,16 @@ def _eval_comparison(op: str, actual: Any, expected: Any) -> EvalStatus:
         return "UNKNOWN"
     try:
         if op == "EQ":
+            if isinstance(actual, (list, tuple, set, frozenset)) and not isinstance(
+                expected, (list, tuple, set, frozenset)
+            ):
+                return "MATCH" if expected in actual else "NO_MATCH"
             return "MATCH" if actual == expected else "NO_MATCH"
         if op == "NEQ":
+            if isinstance(actual, (list, tuple, set, frozenset)) and not isinstance(
+                expected, (list, tuple, set, frozenset)
+            ):
+                return "MATCH" if expected not in actual else "NO_MATCH"
             return "MATCH" if actual != expected else "NO_MATCH"
         if op == "IN":
             if isinstance(actual, (list, tuple, set, frozenset)) and isinstance(

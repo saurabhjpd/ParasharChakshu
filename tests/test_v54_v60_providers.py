@@ -181,3 +181,73 @@ def test_list_overlap_in_and_value_fact_evaluator() -> None:
         ).status
         == "UNKNOWN"
     )
+
+
+def test_v60_1_review_defects_fixed() -> None:
+    from parashar.decision_intelligence.v54_v58_providers import (
+        enrich_sc08_and_house_lord_facts,
+        enrich_wave_e_facts,
+    )
+    from parashar.knowledge.universal_condition_engine import eval_condition_tree
+    from parashar.knowledge.v45_chart_facts import extract_chart_facts
+
+    # Defect 1: EQ/NEQ with list-valued actual & scalar expected must not produce false NO_MATCH
+    assert (
+        eval_condition_tree(
+            {"op": "EQ", "fact": "transit.sign_or_trine_of", "value": "sphuta.jupiter_plus_rahu"},
+            {"transit.sign_or_trine_of": ["natal.8th_lord", "sphuta.jupiter_plus_rahu"]},
+        ).status
+        == "MATCH"
+    )
+    assert (
+        eval_condition_tree(
+            {"op": "EQ", "fact": "transit.sign_or_trine_of", "value": "sphuta.jupiter_plus_rahu"},
+            {"transit.sign_or_trine_of": ["natal.8th_lord"]},
+        ).status
+        == "NO_MATCH"
+    )
+    assert (
+        eval_condition_tree(
+            {"op": "NEQ", "fact": "transit.sign_or_trine_of", "value": "sphuta.jupiter_plus_rahu"},
+            {"transit.sign_or_trine_of": ["natal.8th_lord"]},
+        ).status
+        == "MATCH"
+    )
+
+    # Defect 2 & 3: real D3 lord computation + no hardcoded transit.in_drekkana_of="NONE"
+    from parashar.astrocore.vargas import varga_sign
+
+    signs = {"SU": 1, "MO": 2, "MA": 8, "ME": 3, "JU": 4, "VE": 7, "SA": 10, "RA": 6, "KE": 12}
+    lon = {p: (s - 1) * 30.0 + 12.0 for p, s in signs.items()}
+    facts = extract_chart_facts(
+        1,
+        signs,
+        md_lord="JU",
+        ad_lord="VE",
+        planet_d9_signs={p: varga_sign(v, 9) for p, v in lon.items()},
+    )
+    facts["transit.contexts"] = {"JUPITER": {}, "SATURN": {}, "MOON": {}, "SUN": {}}
+    # Missing Shadbala & aprakasha -> must omit D3 lord flags and transit.in_drekkana_of
+    enrich_wave_e_facts(facts, signs, lon, {}, {}, {"JU": 100.0, "SA": 280.0}, md="JU", ad="VE")
+    assert "stronger_luminary.d3_lord.present" not in facts
+    assert "transit.in_drekkana_of" not in facts["transit.contexts"]["SATURN"]
+    # With Shadbala & 5 aprakasha longitudes -> actually computes D3 lord & Drekkana check
+    facts["_aprakasha_longitudes"] = {"dhooma": 10.0, "vyatipata": 20.0, "parivesha": 30.0, "indrachapa": 40.0, "upaketu": 50.0}
+    enrich_wave_e_facts(facts, signs, lon, {}, {"SU": 7.0, "MO": 5.0}, {"JU": 100.0, "SA": 152.0}, md="JU", ad="VE")
+    assert "stronger_luminary.d3_lord.code" in facts
+    assert facts["stronger_luminary.d3_lord.present"] is True
+    assert facts["stronger_luminary.d3_lord.dignity_evaluated"] is True
+    assert facts["transit.contexts"]["SATURN"]["transit.in_drekkana_of"] == "sphuta.dhuma_five_upagraha_sum"
+
+    # Defect 4: missing prerequisite facts must not silently coerce to False
+    facts2 = extract_chart_facts(
+        1,
+        signs,
+        md_lord="JU",
+        ad_lord="VE",
+        planet_d9_signs={p: varga_sign(v, 9) for p, v in lon.items()},
+    )
+    enrich_sc08_and_house_lord_facts(facts2, signs, lon)
+    assert "house_1_lord.in_gopuramsha" not in facts2
+    assert "house_lord_1.in_vaisheshikamsha" not in facts2
+    assert "house_1_lord.in_cruel_shashtyamsha" not in facts2

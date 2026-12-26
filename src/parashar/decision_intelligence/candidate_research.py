@@ -197,6 +197,7 @@ def research_snapshot(
         float(k.lagna["longitude"]),
         lon["SU"],
     )["aprakasha"]
+    facts["_aprakasha_longitudes"] = dict(points)
     for name, v in points.items():
         facts[f"upagraha.{name}.house_from_lagna"] = whole_sign_house(int(v // 30) + 1, lagna)
     ephem_rows = {p.body: p for p in eph.positions(float(julian_day_ut(instant)), cfg)}
