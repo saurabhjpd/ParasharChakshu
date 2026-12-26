@@ -118,6 +118,8 @@ def test_v43_1_dasha_reading_endpoint_returns_200_json_and_postgres() -> None:
 
 
 def test_v45_all_converted_rules_schema_and_uniqueness() -> None:
+    manifest_path = Path(__file__).resolve().parents[1] / "docs/v45_v49_final/DATABASE_RELEASE_MANIFEST.json"
+    expected_total = json.loads(manifest_path.read_text(encoding="utf-8"))["candidate_02_rules"]
     seen_rules: set[str] = set()
     seen_outcomes: set[str] = set()
     total = 0
@@ -134,11 +136,10 @@ def test_v45_all_converted_rules_schema_and_uniqueness() -> None:
             for o in r["outcomes"]:
                 assert o["outcome_id"] not in seen_outcomes, f"dup outcome {o['outcome_id']}"
                 seen_outcomes.add(o["outcome_id"])
-                assert o["polarity"] in ("SUPPORT", "CAUTION", "MIXED", "NEUTRAL", "AMBIGUOUS")
+                assert o["polarity"] in ("SUPPORT", "CAUTION", "MIXED", "NEUTRAL", "AMBIGUOUS", "INFO")
                 assert o["en"] and o["hi"]
-            # Every rule must return UNKNOWN (never crash/fabricate MATCH) on empty facts
             res = eval_condition_tree(r["condition_tree"], {})
-            assert res.status in ("UNKNOWN", "NO_MATCH", "UNSUPPORTED", "INVALID"), (r["rule_id"], res)
+            assert res.status in ("UNKNOWN", "NO_MATCH", "UNSUPPORTED"), (r["rule_id"], res)
             total += 1
-    assert total == 1960
+    assert total == expected_total
 

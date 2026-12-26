@@ -1,0 +1,4342 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH02-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 2",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-02-02-BHAVA-SUP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "House occupied or aspected by its lord or benefics and free of malefics yields full results",
+      "title_hi": "शुभ ग्रह या स्वस्वामी से युत/दृष्ट और पाप-दृष्टि/योग रहित भाव पूर्ण फल देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "bhava.lord_associates_or_aspects",
+                "value": true
+              },
+              {
+                "op": "BENEFIC_INFLUENCE",
+                "fact": "bhava.benefic_association_or_aspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.malefic_association_or_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-02-BHAVA-SUP-O01",
+          "polarity": "SUPPORT",
+          "en": "The evaluated bhava delivers full, auspicious fruits across its significations.",
+          "hi": "विचाराधीन भाव अपने सभी कारकत्वों में पूर्ण व शुभ फल देता है।",
+          "domains": [
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Minor OCR span 'शुभैस्तत्तद्भावाः' is clear from standard Sandhi; second half covers malefic lords free of debility/combustion/enemy sign."
+      ]
+    },
+    {
+      "rule_id": "SC-02-02-MALEFIC-CLEAN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic house lords free of debilitation, combustion, and enemy sign still give auspicious results",
+      "title_hi": "नीच, अस्त व शत्रुराशि से रहित पाप ग्रह और भावेश भी शुभ फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "bhava_lord.is_malefic",
+            "value": true
+          },
+          {
+            "op": "NOT_IN",
+            "fact": "bhava_lord.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava_lord.combust",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-02-MALEFIC-CLEAN-O01",
+          "polarity": "SUPPORT",
+          "en": "Even malefic lords or planets confer favorable outcomes when strong and unafflicted by debilitation, combustion, or enemy signs.",
+          "hi": "नीच, अस्त और शत्रुराशि से मुक्त होने पर पाप भावेश/ग्रह भी शुभ फल प्रदान करते हैं।",
+          "domains": [
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source span 'निम्नमूढारिहीनैः' unambiguously denotes free of debility, combustion, and enemy sign."
+      ]
+    },
+    {
+      "rule_id": "SC-02-03-DUSTHANA-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics or bhava lords in 6th, 8th, or 12th harm the house; benefics there give reduced fruit",
+      "title_hi": "लग्न या भाव से 6, 8, 12 में पाप ग्रह/भावेश भाव को क्षीण करते हैं; शुभ ग्रह अल्प फल देते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "bhava_lord.house_from_bhava",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.malefic_in_6_8_12_from_bhava",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-03-DUSTHANA-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "The house loses potency and produces weakened or obstructed outcomes.",
+          "hi": "संबंधित भाव का बल घटता है और फल अल्प या बाधित होते हैं।",
+          "domains": [
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source span 'लग्नादिभावाद्विरिपुरन्ध्ररिष्फे' has an extra 'वि' syllable; intended reading is 'रिपुरन्ध्ररिष्फे' (houses 6, 8, 12)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-04-LORD-OR-DUSTHANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Bhava lord in 6/8/12 or dusthana lord occupying a bhava harms that bhava unless benefic-aspected",
+      "title_hi": "भावेश का 6/8/12 में होना या दुःस्थानपति का भाव में बैठना भाव-नाश करता है (शुभ दृष्टि से रक्षा)",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "IN",
+            "fact": "bhava_lord.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.occupied_by_dusthana_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "bhava.benefic_aspect",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-04-LORD-OR-DUSTHANA-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates weakening or loss of the significations of the concerned house.",
+          "hi": "संबंधित भाव के कारकत्वों में हानि या कमजोरी के संकेत।",
+          "domains": [
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "If aspected by benefics, the verse states 'तद्भवनस्य सौख्यम्' (comfort/protection of the house)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-05-BHAVA-PUSHTI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in 2, 4, 5, 7, 9, 10 from a bhava with lord association and no malefics fortify the bhava",
+      "title_hi": "भाव से त्रिकोण, द्वितीय, चतुर्थ, सप्तम, दशम में शुभ ग्रह, भावेश-युति व पाप-रहितता भाव को पुष्ट करती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "bhava.support_houses_benefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.malefic_aspect",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.lord_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava.malefic_conjunct",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-05-BHAVA-PUSHTI-O01",
+          "polarity": "SUPPORT",
+          "en": "Fortifies the house for steady prosperity and auspicious growth; opposite gives loss, mixed gives mixed results.",
+          "hi": "संबंधित भाव में पुष्टि, समृद्धि और शुभ वृद्धि; विपरीत स्थिति में हानि तथा मिश्रित ग्रहों से मिश्रित फल।",
+          "domains": [
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Support houses from target bhava: 2nd (स्व), 4th (सुख), 5th/9th (त्रिकोण), 7th (मदन), 10th (आस्पद)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-06-LORD-AFFLICTED-8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Bhava lord in 8th, combust, debilitated, or in enemy sign without benefic aspect destroys the bhava",
+      "title_hi": "भावेश अष्टमस्थ, अस्त, नीच या शत्रुराशिस्थ होकर शुभ-युति/दृष्टि से रहित हो तो भाव-नाश होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "bhava_lord.house",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "bhava_lord.combust",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "bhava_lord.dignity",
+                "value": [
+                  "DEBILITATED",
+                  "ENEMY"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "bhava_lord.benefic_association_or_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-06-LORD-AFFLICTED-8-O01",
+          "polarity": "CAUTION",
+          "en": "Severely impairs the house; even other occupying planets fail to deliver constructive fruit.",
+          "hi": "संबंधित भाव की गंभीर हानि होती है और अन्य ग्रहों के होने पर भी शुभ फल नहीं मिलते।",
+          "domains": [
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Minor OCR spelling 'तद्भवस्य' = 'तद्भावस्य' (of that bhava)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-07-WEALTH-SOURCE-10TH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Wealth source and livelihood derive from planets in 10th and navamsha of 10th lord from strongest anchor",
+      "title_hi": "लग्न/चन्द्र में बलवान से दशमस्थ ग्रह व सूर्य/लग्न/चन्द्र में बलवान से दशमेश के नवांश द्वारा आजीविका विचार",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EXISTS",
+            "fact": "tenth_from_stronger_lagna_moon.planets",
+            "value": true
+          },
+          {
+            "op": "EXISTS",
+            "fact": "tenth_lord_from_strongest_anchor.d9_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-07-WEALTH-SOURCE-10TH-O01",
+          "polarity": "INFO",
+          "en": "Financial inflows stem from the relations signified by planets in the 10th house (father, mother, enemy, friend, brother, or servant), and career is shaped by the Navamsha lord of the 10th lord.",
+          "hi": "लग्न/चन्द्र में बलवान से दशमस्थ ग्रहों के कारकत्व (पिता, माता, शत्रु, मित्र, भाई, भृत्य) से धनागमन और दशमेश के नवांश स्वामी से वृत्ति का विचार किया जाता है।",
+          "domains": [
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse instructs using the strongest among Sun, Lagna, and Moon as reference for the 10th lord's Navamsha dispositor."
+      ]
+    },
+    {
+      "rule_id": "SC-02-08-NAVAMSHA-SU-1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Sun's Navamsha: livelihood via medicine, gold, trade, water transport, gems, or diplomacy",
+      "title_hi": "सूर्य नवांश में दशमेश: औषधि, स्वर्ण, व्यापार, जलयान, रत्न-मोती या दूतकार्य से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "SU"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-08-NAVAMSHA-SU-1-O01",
+          "polarity": "INFO",
+          "en": "Career inclination toward medicine, gold, commerce, water-based trade/transport, pearls/gems, or intermediary/messenger work.",
+          "hi": "चिकित्सा/औषधि, स्वर्ण, वाणिज्य, जल-परिवहन, रत्न-मोती या दूत/मध्यस्थता से आजीविका।",
+          "domains": [
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-09-NAVAMSHA-SU-2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Sun's Navamsha: livelihood via mantras, scriptures, teaching, alchemy, or royal patronage",
+      "title_hi": "सूर्य नवांश में दशमेश: मंत्रोपदेश, रसवाद, शास्त्र-पुराण, ज्ञानोपदेश व राजसम्मान द्वारा वृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "SU"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-09-NAVAMSHA-SU-2-O01",
+          "polarity": "INFO",
+          "en": "Livelihood connected to mantras, alchemy/chemistry, arts, scriptures, Puranas, instruction, and recognition by authorities.",
+          "hi": "मंत्र, रसवाद, कला, शास्त्र-पुराण, ज्ञानोपदेश और शासन/अधिकारियों के सम्मान से जीविका।",
+          "domains": [
+            "career",
+            "spirituality",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Alternative/parallel verse to v8 for Sun's Navamsha; 'दिननायकाशे' = 'दिननायकां शे'."
+      ]
+    },
+    {
+      "rule_id": "SC-02-10-NAVAMSHA-MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Moon's Navamsha: livelihood via aquatic trade, agriculture, clay/arts, cloth, or patrons",
+      "title_hi": "चन्द्र नवांश में दशमेश: जलीय वस्तु व्यापार, कृषि, कला/मृत्कार्य, वस्त्र या राजकुल आश्रय से वृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "MO"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-10-NAVAMSHA-MO-O01",
+          "polarity": "INFO",
+          "en": "Livelihood from aquatic products, farming, clay/artisan or fine arts, garments, or patronage of noble/royal women.",
+          "hi": "जलोद्भव वस्तुओं के क्रय-विक्रय, कृषि, कला, वस्त्र व्यापार या प्रतिष्ठित महिलाओं के आश्रय से जीविका।",
+          "domains": [
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Minor OCR span 'मृद्वादविनोदमार्गात्' denotes clay/arts or entertainment-related livelihood."
+      ]
+    },
+    {
+      "rule_id": "SC-02-11-NAVAMSHA-MA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Mars's Navamsha: livelihood via metals, disputes, martial/fire work, or bold ventures",
+      "title_hi": "मंगल नवांश में दशमेश: धातु, विवाद/युद्ध, अग्नि कार्य, साहसपूर्ण उद्यम या अवैध मार्ग से वृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "MA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-11-NAVAMSHA-MA-O01",
+          "polarity": "MIXED",
+          "en": "Career involves metals/minerals, litigation, combat/security, fire-based work, risky/bold enterprise, or (if afflicted) illicit means.",
+          "hi": "धातु, विवाद, सैन्य/सुरक्षा, अग्नि-संबंधित कार्य, साहसी उद्यम या प्रतिकूल स्थिति में अवैध मार्ग से आजीविका।",
+          "domains": [
+            "career",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Corrupted syllable repetition in 'रणप्रहारात्तस्तदग्निवादात्'; clear sense is combat, fire, dispute."
+      ]
+    },
+    {
+      "rule_id": "SC-02-12-NAVAMSHA-ME",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Mercury's Navamsha: livelihood via crafts, poetry, astrology, scriptures, or priesthood",
+      "title_hi": "बुध नवांश में दशमेश: शिल्प, काव्य, आगम-शास्त्र, ज्योतिष-गणित, वेदाध्ययन या पुरोहिती से वृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "ME"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-12-NAVAMSHA-ME-O01",
+          "polarity": "SUPPORT",
+          "en": "Livelihood through skilled crafts, literature/poetry, scriptures, astrology/mathematics, Vedic study, recitation, or priestly duties.",
+          "hi": "शिल्प, काव्य, शास्त्र, ज्योतिष-गणित, वेदाध्ययन, जप या पुरोहित कार्य से जीविका।",
+          "domains": [
+            "career",
+            "education",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-13-NAVAMSHA-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Jupiter's Navamsha: livelihood via teaching, worship, scripture, ethics, or lending",
+      "title_hi": "गुरु नवांश में दशमेश: उपासना, अध्यापन, पुराण-शास्त्र, नीति, धर्मोपदेश या सूद-ब्याज से वृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "JU"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-13-NAVAMSHA-JU-O01",
+          "polarity": "SUPPORT",
+          "en": "Livelihood through teaching, priesthood/worship, Puranas, ethics/law, religious preaching, or money-lending/finance.",
+          "hi": "देव-पूजन, अध्यापन, पुराण-शास्त्र, नीति, धर्मोपदेश या वित्तीय लेन-देन (कुसीद) से जीविका।",
+          "domains": [
+            "career",
+            "education",
+            "spirituality",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR spelling 'कुसीदमहुः' = 'कुसीदमाहुः' (lending/interest)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-14-NAVAMSHA-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Venus's Navamsha: livelihood via gold, gems, vehicles, cattle, food/dairy, or women",
+      "title_hi": "शुक्र नवांश में दशमेश: स्वर्ण-रत्न, हाथी-घोड़े/वाहन, गो-व्यापार, दुग्ध-अन्न या स्त्री-संबंधी वृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "VE"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-14-NAVAMSHA-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "Livelihood from gold, rubies/gems, conveyances/animals, cattle, jaggery/rice/dairy trade, or engagements involving women.",
+          "hi": "स्वर्ण, रत्न, वाहन/पशु, गो-व्यापार, गुड़-चावल-दूध-दही व्यवसाय या स्त्रियों से जुड़े कार्यों द्वारा जीविका।",
+          "domains": [
+            "career",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-15-NAVAMSHA-SA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord in Saturn's Navamsha: livelihood via labor, crafts, woodwork, burden-bearing, or water trade",
+      "title_hi": "शनि नवांश में दशमेश: श्रम/निम्न कार्य, शिल्प, काष्ठकार्य, भारवहन, जल-व्यापार या विवाद-आधारित वृत्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_anchor.d9_lord",
+        "value": "SA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-15-NAVAMSHA-SA-O01",
+          "polarity": "MIXED",
+          "en": "Career inclines toward arduous/menial labor, woodwork/crafts, carrying burdens, harsh trades, water-related dealings, or conflict-oriented work.",
+          "hi": "कठोर श्रम, काष्ठ/शिल्प कार्य, भारवहन, कठोर व्यापार, जल-संबंधी व्यवसाय या विवाद से जुड़ी आजीविका।",
+          "domains": [
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source span 'दारुमयैर्वधाद्यैः' indicates woodwork and harsh/slaughter-related occupations."
+      ]
+    },
+    {
+      "rule_id": "SC-02-16-DASHA-STRONG-PLANET",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planet in own sign/navamsha/drekkana/moolatrikona, friend, exaltation, kendra, or vargottama gives good dasha",
+      "title_hi": "स्वक्षेत्र, स्वनवांश, मित्र, उच्च, स्वद्रेष्काण, केन्द्र, मूलत्रिकोण या वर्गोत्तम ग्रह अपनी दशा में शुभ फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.planet_is_active_lord",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "dasha_lord.dignity",
+                "value": [
+                  "OWN",
+                  "EXALTED",
+                  "MOOLATRIKONA",
+                  "FRIEND"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha_lord.own_navamsha",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha_lord.own_drekkana",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha_lord.vargottama",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "dasha_lord.house",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-16-DASHA-STRONG-PLANET-O01",
+          "polarity": "SUPPORT",
+          "en": "With temporal strength (kala-bala), the planet yields auspicious results even in its own antardasha.",
+          "hi": "कालबल से युक्त होने पर ऐसे ग्रह अपनी महादशा व स्व-अन्तर्दशा में भी शुभ फल देते हैं।",
+          "domains": [
+            "dasha_general",
+            "status",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-18-DASHA-ENEMY-ZERO-BINDU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dasha of bhava lord's great enemy or planet in zero-bindu sign destroys that bhava's significations",
+      "title_hi": "भावेश के अधिशत्रु या शून्य-बिन्दु राशिस्थ ग्रह की दशा भाव के कारकत्वों का नाश करती है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_great_enemy_of_bhava_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_ashtakavarga_bindus",
+            "value": 0
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-18-DASHA-ENEMY-ZERO-BINDU-O01",
+          "polarity": "CAUTION",
+          "en": "During its dasha, severe setbacks affect the physical, financial, or other significations of that house.",
+          "hi": "उसकी दशा में शरीर, धन आदि संबंधित भावों के कारकत्वों की हानि होती है।",
+          "domains": [
+            "bhava_strength",
+            "finance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Connected to v17's context of identifying malefic/vulnerable dasha lords; OCR span 'ब्रूयाद्देववित्प्राशनिकश्च' simply means 'the astrologer should predict'."
+      ]
+    },
+    {
+      "rule_id": "SC-02-19-DASHA-SATURN-MARAKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak dasha of Saturn, Gulika/Mandi lord, Kharesh, 8th lord, or their navamsha lords warns of severe peril",
+      "title_hi": "दुर्बल शनि, मान्दीश, खरेश, अष्टमेश या उनके नवांशेश की दशा तथा कष्ट राशि में शनि गोचर मृत्यु-तुल्य कष्ट देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_in_maraka_group",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "transit.SA_in_difficult_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-19-DASHA-SATURN-MARAKA-O01",
+          "polarity": "CAUTION",
+          "en": "Heightened vulnerability to grave health crisis or mortality risk when Saturn transits a difficult sign.",
+          "hi": "शनि के कष्टकर राशि में गोचर के दौरान गंभीर स्वास्थ्य संकट या मृत्यु-तुल्य कष्ट की आशंका।",
+          "domains": [
+            "health",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Maraka group from v17/v19: Saturn, Mandi/Gulika lord, 22nd drekkana lord (Kharesh), 8th lord, and their Navamsha lords. 'कष्टभे' = difficult/afflicted sign."
+      ]
+    },
+    {
+      "rule_id": "SC-02-20-DASHA-L2-MALEFIC-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic 2nd lord or malefic in 2nd: antardasha of SA/MA/RA/SU brings loss of wealth",
+      "title_hi": "पाप धनेश या द्वितीय भाव में पाप ग्रह: शनि, मंगल, राहु व सूर्य की अन्तर्दशा में धननाश",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lord_2.is_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_2.malefic_occupied",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "SA",
+              "MA",
+              "RA",
+              "SU"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-20-DASHA-L2-MALEFIC-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss or erosion of accumulated wealth during the antardasha of Saturn, Mars, Rahu, or Sun.",
+          "hi": "शनि, मंगल, राहु या सूर्य की अन्तर्दशा में धन की हानि के संकेत।",
+          "domains": [
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-21-DASHA-L2-MALEFIC-MD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mahadasha of malefic 2nd lord brings authority wrath, wealth loss, displacement, and kin discord",
+      "title_hi": "पाप धनेश की महादशा में राजकोप, धननाश, स्थानच्युति और स्वजनों से विरोध",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_2.is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_2",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-21-DASHA-L2-MALEFIC-MD-O01",
+          "polarity": "CAUTION",
+          "en": "Friction with authorities, varied financial losses, displacement, and conflict with close relatives.",
+          "hi": "राजकीय/प्रशासनिक कोप, विविध धनहानि, स्थान परिवर्तन और इष्टजनों से विरोध।",
+          "domains": [
+            "finance",
+            "family",
+            "career",
+            "legal"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-22-DASHA-MAL-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic Mahadasha with malefic Antardasha harms wealth, honour, children, and siblings",
+      "title_hi": "पाप ग्रह की महादशा व पाप ग्रह की अन्तर्दशा में भोग, धन, मान, संतान व भाइयों को हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_is_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "dasha.benefic_influence",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-22-DASHA-MAL-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Setbacks to comforts, finances, prestige, children, and siblings; averted by benefic association.",
+          "hi": "सुख-भोग, धन, मान, संतान और सहोदरों की हानि; शुभ प्रभाव होने पर दोष नहीं।",
+          "domains": [
+            "finance",
+            "status",
+            "children",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-23-DASHA-L2-BENEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in 2nd or benefic 2nd lord gives wealth, children's joy, and eloquent speech in its dasha",
+      "title_hi": "द्वितीय में शुभ ग्रह या शुभ धनेश अपनी दशा व शुभ अन्तर्दशा में धनलाभ, संतान सुख और वाणी-विलास देता है",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_2.benefic_occupied",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_2.is_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_2",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_is_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-23-DASHA-L2-BENEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "Financial gains, happiness through children, and eloquence during benefic antardashas.",
+          "hi": "धनलाभ, संतान सुख और वाक्-पटुता में वृद्धि।",
+          "domains": [
+            "finance",
+            "children"
+          ],
+          "events": [
+            "financial_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-24-DASHA-L3-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic 3rd lord conjoined with malefic brings fire, weapon, or theft distress in malefic AD",
+      "title_hi": "पाप-युत पाप तृतीयेश की दशा और पाप अन्तर्दशा में अग्नि, शस्त्र या चोर से दुःख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_3.is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_3.malefic_conjunct",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_3",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_is_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-24-DASHA-L3-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Caution against hazards from fire, sharp instruments, or theft, even if otherwise supportive.",
+          "hi": "अग्नि, शस्त्र या चोरी से हानि/कष्ट की सावधानी।",
+          "domains": [
+            "health",
+            "finance",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-25-DASHA-L3-MAL-STRIFE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic 3rd lord dasha causes strife, fire, theft, authority trouble, and mental distress",
+      "title_hi": "पाप तृतीयेश की दशा में कलह, अग्नि, चोर, राजकोप व मानसिक कष्ट (शुभ दृष्टि से राहत)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_3.is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_3",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "lord_3.benefic_aspect",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-25-DASHA-L3-MAL-STRIFE-O01",
+          "polarity": "CAUTION",
+          "en": "Disputes, risk from fire/theft/authorities, and mental heaviness unless aspected by benefics.",
+          "hi": "कलह, अग्नि-चोर-राजकोप से कष्ट और मानसिक जड़ता; शुभ दृष्टि होने पर यह प्रभाव कम हो जाता है।",
+          "domains": [
+            "legal",
+            "health",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-26-DASHA-L3-SIBLINGS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "3rd lord dasha with malefic antardasha harms siblings and causes discord with them",
+      "title_hi": "तृतीयेश की दशा में पाप अन्तर्दशा सहोदरों को हानि व उनसे विरोध कराती है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_3",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_is_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-26-DASHA-L3-SIBLINGS-O01",
+          "polarity": "CAUTION",
+          "en": "Setbacks for siblings and strained relations with brothers/sisters.",
+          "hi": "भाई-बहनों को कष्ट या उनसे विशेष विरोध की संभावना।",
+          "domains": [
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-27-DASHA-L4-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic 4th lord dasha with malefic, debilitated, or combust AD causes loss of place and kin harm",
+      "title_hi": "पाप चतुर्थेश की दशा व पाप/नीच/अस्त अन्तर्दशा में स्थानच्युति व बन्धु-हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_4.is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_4",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_is_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "EQ",
+                "fact": "dasha.ad_lord_combust",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-27-DASHA-L4-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Displacement from home/position and distress involving relatives or domestic peace.",
+          "hi": "स्थानच्युति और बन्धु-बान्धवों को कष्ट या पारिवारिक हानि।",
+          "domains": [
+            "property",
+            "family",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-28-DASHA-L5-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord dasha with malefic antardasha causes mental confusion and unwholesome food",
+      "title_hi": "पंचमेश की दशा व पाप अन्तर्दशा में बुद्धिभ्रम व कुत्सित भोजन (शुभ अन्तर्दशा से नहीं)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_5",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_is_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "dasha.ad_lord_is_benefic",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-28-DASHA-L5-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Clouded judgment, mental confusion, and poor dietary habits or discomfort.",
+          "hi": "बुद्धिभ्रम, निर्णय में अस्पष्टता और असंतुलित या दूषित आहार की स्थिति।",
+          "domains": [
+            "health",
+            "education"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-29-DASHA-L6-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord dasha with malefic antardasha causes trouble from authorities/fire/theft and illness",
+      "title_hi": "षष्ठेश की दशा व पाप अन्तर्दशा में राज-अग्नि-चोर बाधा व प्रमेह/गुल्म/क्षय/पित्त रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_6",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_is_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-29-DASHA-L6-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Obstacles from authorities, fire, or theft alongside urinary, abdominal, wasting, or bilious ailments.",
+          "hi": "राजकोप, अग्नि या चोरी से कष्ट तथा प्रमेह, गुल्म, क्षय या पित्त संबंधी रोग।",
+          "domains": [
+            "health",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-30-DASHA-L7-MAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic 7th lord dasha warns of marital discord/loss, foreign travel, urinary strain, and authority anger",
+      "title_hi": "पाप सप्तमेश की दशा में जीवनसाथी से विरोध/कष्ट, विदेश यात्रा, उदर-मूत्र रोग व राजकोप",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_7.is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_7",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-30-DASHA-L7-MAL-O01",
+          "polarity": "CAUTION",
+          "en": "Conflict with or health risk to spouse, travel away from home, digestive/urinary trouble, and friction with authorities.",
+          "hi": "दांपत्य विरोध या जीवनसाथी को गंभीर कष्ट, विदेश गमन, मल-मूत्र संबंधी रोग और राजकोप।",
+          "domains": [
+            "marriage",
+            "travel",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-31-DASHA-L8-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord dasha with Rahu, Mars, or Saturn antardasha threatens vitality, fame, wealth, and kin",
+      "title_hi": "अष्टमेश की दशा व राहु, मंगल या शनि की अन्तर्दशा में आयु, यश, धन व स्वजनों को हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_8",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "RA",
+              "MA",
+              "SA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-31-DASHA-L8-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Erosion of vitality, reputation, and wealth, with distress affecting spouse, children, relatives, or siblings.",
+          "hi": "आयु, यश और धन की हानि तथा जीवनसाथी, संतान, बन्धु व भाइयों को कष्ट।",
+          "domains": [
+            "health",
+            "longevity",
+            "finance",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-32-DASHA-L9-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:32",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord dasha with SA, MA, RA, or SU antardasha brings displacement, kin/sibling discord, and travel",
+      "title_hi": "नवमेश की दशा व शनि, मंगल, राहु या सूर्य की अन्तर्दशा में स्थानच्युति, बन्धु-सहोदर विरोध व विदेश यात्रा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_9",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "SA",
+              "MA",
+              "RA",
+              "SU"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-32-DASHA-L9-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Relocation or loss of position, discord with relatives and siblings, and journeys abroad.",
+          "hi": "स्थानच्युति, बन्धु और सहोदरों से मतभेद तथा विदेश यात्रा।",
+          "domains": [
+            "travel",
+            "family",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-33-DASHA-L10-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:33",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "10th lord dasha with malefic antardasha warns of confinement, grief, bad dreams, fever, and disrepute",
+      "title_hi": "दशमेश की दशा व पाप अन्तर्दशा में कारागृह-तुल्य बंधन, दुःख, दुःस्वप्न, शोक व अपकीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_10",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.ad_lord_is_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-33-DASHA-L10-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of restriction/confinement, anxiety, bad dreams, grief, bodily heat/distress, and reputational harm.",
+          "hi": "बंधन/कारागृह जैसी स्थिति, अनेक दुःख, दुःस्वप्न, शोक-संताप और अपयश।",
+          "domains": [
+            "career",
+            "status",
+            "legal",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-34-DASHA-L11-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:34",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "11th lord dasha with SU, MA, RA, or SA antardasha brings wealth loss and obstacles from authorities",
+      "title_hi": "एकादशेश की दशा व सूर्य, मंगल, राहु या शनि की अन्तर्दशा में धनहानि व राजकोप से कार्य-बाधा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_11",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "SU",
+              "MA",
+              "RA",
+              "SA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-34-DASHA-L11-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Loss of money and obstacles in undertakings due to conflict or displeasure of authorities.",
+          "hi": "धननाश तथा शासकीय/प्रशासनिक कोप से कार्यों और अर्थ में विघ्न।",
+          "domains": [
+            "finance",
+            "career"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-35-DASHA-L12-MAL-AD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "12th lord dasha with SA/SU/MA brings conflict and honour/wealth loss; RA AD adds enemy/serpent harm",
+      "title_hi": "व्ययेश की दशा व शनि/सूर्य/मंगल अन्तर्दशा में विरोध, कलह, मान-धन क्षय; राहु अन्तर्दशा में शत्रु-सर्प पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.md_lord_is_lord_12",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.ad_lord",
+            "value": [
+              "SA",
+              "SU",
+              "MA",
+              "RA"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-35-DASHA-L12-MAL-AD-O01",
+          "polarity": "CAUTION",
+          "en": "Opposition, quarrels, and loss of honour and wealth; Rahu antardasha specifically highlights affliction from enemies or serpents.",
+          "hi": "विरोध, कलह, मान और धन की हानि; राहु की अन्तर्दशा में शत्रु या सर्प से विशेष पीड़ा।",
+          "domains": [
+            "finance",
+            "status",
+            "legal"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source span 'कलिःक्षयौ' clearly reads as strife and loss/decline."
+      ]
+    },
+    {
+      "rule_id": "SC-02-36-DASHA-6-8-RELATION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:36",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "MD and AD lords in mutual 6/8 positions warn of displacement or severe peril",
+      "title_hi": "महादशा व अन्तर्दशा स्वामी परस्पर षष्ठाष्टम हों तो स्थानच्युति या मृत्यु-तुल्य कष्ट",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.md_ad_mutual_6_8",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-36-DASHA-6-8-RELATION-O01",
+          "polarity": "CAUTION",
+          "en": "Strong friction between dasha lords brings relocation, loss of standing, or severe health peril.",
+          "hi": "महादशा व अन्तर्दशा स्वामियों का परस्पर षष्ठाष्टम संबंध स्थानच्युति या गंभीर संकट देता है।",
+          "domains": [
+            "health",
+            "career",
+            "travel"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-38-NISHEKA-SUN-TRANSIT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth occurs when Sun transits the 3rd or a trine (5th/9th) from the Nisheka/Adhana lagna",
+      "title_hi": "निषेक/आधान लग्न से तृतीय या त्रिकोण (5/9) राशि में सूर्य के गोचर के समय जन्म होता है",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "transit.SU_house_from_nisheka_lagna",
+        "value": [
+          3,
+          5,
+          9
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-38-NISHEKA-SUN-TRANSIT-O01",
+          "polarity": "INFO",
+          "en": "Classical timing marker indicating the approximate solar month of childbirth from the conception chart.",
+          "hi": "आधान/निषेक कुंडली से जन्म समय का आकलन करने हेतु सूर्य गोचर का शास्त्रीय सूत्र।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-39-ADHANA-BENEFIC-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth lagna falls 5th from Adhana lagna; benefic aspect on Adhana lagna confers longevity and wealth",
+      "title_hi": "आधान लग्न से पंचम भाव जन्म लग्न होता है; आधान लग्न पर शुभ दृष्टि से दीर्घायु, ऐश्वर्य व धन प्राप्त होता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "nisheka_lagna.benefic_aspect_or_conjunction",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-39-ADHANA-BENEFIC-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "Conception lagna fortified by benefics indicates long life, prosperity, and wealth for the native.",
+          "hi": "आधान लग्न पर शुभ योग/दृष्टि जातक को दीर्घायु, ऐश्वर्य और धन प्रदान करती है।",
+          "domains": [
+            "longevity",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-40-NISHEKA-GENDER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th, 2nd, and 5th from Nisheka lagna aspected by benefics/male planets or male navamsha indicate male birth",
+      "title_hi": "निषेक लग्न से 9, 2, 5 भावों पर शुभ/पुरुष ग्रह दृष्टि या पुरुष नवांश से पुत्र जन्म (विपरीत होने पर कन्या)",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "nisheka_lagna.houses_9_2_5_male_or_benefic_aspected",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "nisheka_lagna.male_navamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-40-NISHEKA-GENDER-O01",
+          "polarity": "INFO",
+          "en": "Classical Nisheka indicator for male child; opposite configurations indicate female child.",
+          "hi": "पुत्र जन्म का शास्त्रीय निषेक योग; विपरीत योग होने पर कन्या जन्म।",
+          "domains": [
+            "children",
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Historical/classical Nisheka-chart rule recorded faithfully for source completeness."
+      ]
+    },
+    {
+      "rule_id": "SC-02-41-NISHEKA-PINDA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury or Saturn in Nisheka lagna aspected by malefics indicates underdeveloped form at birth",
+      "title_hi": "निषेक लग्न में पाप-दृष्ट बुध या शनि होने पर पिण्डाकृति जन्म (शुभ दृष्टि होने पर नहीं)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "nisheka_lagna.occupants",
+            "value": [
+              "ME",
+              "SA"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "nisheka_lagna.malefic_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "nisheka_lagna.benefic_aspect",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-41-NISHEKA-PINDA-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicator of physical malformation/underdevelopment at birth, averted if aspected by benefics.",
+          "hi": "जन्म के समय शारीरिक अविकसितता का संकेत; शुभ दृष्टि होने पर यह योग नहीं लगता।",
+          "domains": [
+            "health",
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-42-NISHEKA-TWINS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Nisheka lagna lord and 3rd lord in Lagna (or together in 3rd) indicate twin birth",
+      "title_hi": "निषेक लग्नेश व तृतीयेश लग्न में या एकसाथ तृतीय भाव में हों तो यमज (जुड़वाँ) जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "nisheka.lagna_and_3rd_lord_in_lagna",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "nisheka.lagna_and_3rd_lord_in_3rd",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-42-NISHEKA-TWINS-O01",
+          "polarity": "INFO",
+          "en": "Classical indicator for the birth of twins.",
+          "hi": "जुड़वाँ (यमज) संतान जन्म का शास्त्रीय योग।",
+          "domains": [
+            "children",
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-43-BIRTH-BREECH-CORD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 10th with Rahu in Lagna indicates breech birth; 8th lord with Rahu in Lagna indicates cord wrapping",
+      "title_hi": "लग्नेश दशम व लग्न में राहु हो तो पादजन्म; अष्टमेश राहुयुत लग्न में हो तो नालवेष्टित जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.house",
+                "value": 10
+              },
+              {
+                "op": "EQ",
+                "fact": "RA.house",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_8.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_8.conjunct_RA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-43-BIRTH-BREECH-CORD-O01",
+          "polarity": "CAUTION",
+          "en": "Classical birth-complication indicator: foot-first delivery (first clause) or umbilical cord wrapped around body (second clause).",
+          "hi": "जन्म के समय जटिलता का संकेत: प्रथम योग में पादजन्म और द्वितीय योग में नाल से लिपटा हुआ जन्म।",
+          "domains": [
+            "birth_circumstances",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-44-BIRTH-CORD-GULIKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu with Gulika in kendra, or lagna lord with 8th lord in malefic drekkana lagna, indicates cord wrapping",
+      "title_hi": "केन्द्र में राहु-गुलिक युति या क्रूर द्रेष्काण लग्न में अष्टमेश-लग्नेश युति से नालवेष्टित जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "kendra.RA_and_GU_conjunct",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.conjunct_lord_8",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna.malefic_drekkana",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-44-BIRTH-CORD-GULIKA-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates umbilical cord entanglement at the time of delivery.",
+          "hi": "प्रसव के समय नालवेष्टित जन्म का संकेत।",
+          "domains": [
+            "birth_circumstances",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-47-BIRTH-CORD-MALEFICS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna afflicted by malefics/Rahu/Ketu or in malefic sign indicates umbilical cord entanglement",
+      "title_hi": "लग्न पापग्रह व बहु पाप-दृष्ट, राहु/केतु युत या पापराशि में हो तो नालवेष्टित जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_1.malefic_occupied",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_1.multi_malefic_aspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.RA_or_KE_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.malefic_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-47-BIRTH-CORD-MALEFICS-O01",
+          "polarity": "CAUTION",
+          "en": "Classical sign of umbilical cord wrapped around the newborn.",
+          "hi": "जन्म के समय नालवेष्टित होने का शास्त्रीय योग।",
+          "domains": [
+            "birth_circumstances",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-48-BIRTH-CORD-PAPAKARTARI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:48",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu hemmed in Lagna, or Mars in Lagna aspected by Sun, or Saturn in Lagna aspected by Mars → cord wrapping",
+      "title_hi": "पापमध्य राहु लग्न में, या सूर्यदृष्ट मंगल लग्न में, या मंगलदृष्ट शनि लग्न में → नालवेष्टित जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "RA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "house_1.papakartari",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_SU",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "SA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.aspected_by_MA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-48-BIRTH-CORD-PAPAKARTARI-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indicator of umbilical cord wrapping around the limbs/body at birth.",
+          "hi": "जन्म के समय शरीर पर नाल लिपटने का शास्त्रीय योग।",
+          "domains": [
+            "birth_circumstances",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-54-KLIBA-YOGA-1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:54",
+      "verse_start": "54",
+      "verse_end": "54",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in Lagna in Mercury's sign with lagna lord also in Mercury's sign (classical kliba yoga)",
+      "title_hi": "लग्न में बुध-राशिस्थ सूर्य और लग्नेश भी बुध-राशि में हो (शास्त्रीय क्लीब/प्रजनन-अल्पता योग)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "SU.sign",
+            "value": [
+              3,
+              6
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.sign",
+            "value": [
+              3,
+              6
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-54-KLIBA-YOGA-1-O01",
+          "polarity": "CAUTION",
+          "en": "Classical yoga indicating diminished reproductive vitality; with Saturn-Mars conjunction, severe male infertility.",
+          "hi": "शास्त्रीय योग जो प्रजनन क्षमता में कमी का संकेत देता है; शनि-मंगल योग होने पर अधिक प्रभाव।",
+          "domains": [
+            "health",
+            "marriage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text uses 'सस्त्रीकनपुंसक/षंढ'; rendered neutrally as diminished reproductive vitality."
+      ]
+    },
+    {
+      "rule_id": "SC-02-57-KLIBA-YOGA-2",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:57",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord conjoined with Mercury and a benefic planet (classical kliba yoga note)",
+      "title_hi": "लग्नेश बुध और शुभ ग्रह से युक्त हो (शास्त्रीय प्रजनन-अल्पता योग का संक्षिप्त उल्लेख)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.conjunct_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.benefic_conjunct",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-57-KLIBA-YOGA-2-O01",
+          "polarity": "INFO",
+          "en": "Concluding summary verse referring to classical kliba yogas (note: textual condition is broad and requires full chart corroboration).",
+          "hi": "पूर्वोक्त शास्त्रीय क्लीब योगों का संक्षिप्त उल्लेख; व्यावहारिक फलादेश में सम्पूर्ण कुंडली का परीक्षण आवश्यक।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse summarizes six kliba yogas; final clause is unusually broad compared to classical texts."
+      ]
+    },
+    {
+      "rule_id": "SC-02-69-LAGNA-COMFORT-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:69",
+      "verse_start": "69",
+      "verse_end": "69",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in exalted, friendly, or own Navamsha with benefic yoga/aspect confers bodily well-being",
+      "title_hi": "लग्नेश उच्च, मित्र या स्वनवांश में शुभ-युत या शुभ-दृष्ट हो तो देह सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "lord_1.d9_dignity",
+                "value": [
+                  "EXALTED",
+                  "FRIEND",
+                  "OWN"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.benefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-69-LAGNA-COMFORT-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Physical vitality, bodily comfort, and sound constitution.",
+          "hi": "शारीरिक स्वास्थ्य, देह सुख और सुदृढ़ काया।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-70-LAGNA-COMFORT-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:70",
+      "verse_start": "70",
+      "verse_end": "70",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong lagna lord in kendra or trikona with benefic and unaspected by malefics gives bodily happiness",
+      "title_hi": "बली लग्नेश केन्द्र/त्रिकोण में शुभ-युत व पाप-दृष्टिरहित हो तो देह सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.strong",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.house",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.benefic_conjunct",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.malefic_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-70-LAGNA-COMFORT-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Robust bodily comfort, vitality, and general well-being.",
+          "hi": "उत्तम स्वास्थ्य, देह सुख और जीवन में प्रसन्नता।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-71-LAGNA-DEVALOKA-SU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:71",
+      "verse_start": "71",
+      "verse_end": "71",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in Devalokamsha, strong lagna lord, and exalted 9th lord confer great fortune and fame",
+      "title_hi": "देवलोकांशस्थ सूर्य, बली लग्नेश व उच्चस्थ भाग्येश से महाभाग्य और कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.shadvarga_amsha",
+            "value": "DEVALOKA"
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_9.dignity",
+            "value": "EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-71-LAGNA-DEVALOKA-SU-O01",
+          "polarity": "SUPPORT",
+          "en": "Exceptional good fortune, prominence, and lasting reputation.",
+          "hi": "अत्यंत शुभ भाग्य, प्रतिष्ठा और श्रेष्ठ यशप्राप्ति।",
+          "domains": [
+            "status",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-72-LAGNA-FORTUNE-WEALTH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:72",
+      "verse_start": "72",
+      "verse_end": "72",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Very strong lagna lord in auspicious varga/exaltation/own navamsha joined with a kendra lord gives prosperity and longevity",
+      "title_hi": "अतिबली लग्नेश शुभवर्ग/उच्च/स्वनवांश में केन्द्रेश-युत हो तो सद्भाग्य, कीर्ति, धनधान्य और दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.very_strong",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.shubha_varga",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.own_navamsha",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.conjunct_kendra_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-72-LAGNA-FORTUNE-WEALTH-O01",
+          "polarity": "SUPPORT",
+          "en": "Good fortune, renown, wealth, abundance, and long life.",
+          "hi": "सद्भाग्य, यश, धन-धान्य की समृद्धि और दीर्घायु।",
+          "domains": [
+            "status",
+            "finance",
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-73-LAGNA-MAL-OR-8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:73",
+      "verse_start": "73",
+      "verse_end": "73",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord conjoined with a malefic or placed in the 8th house destroys bodily comfort unless benefic-aspected",
+      "title_hi": "लग्नेश क्रूर-युत या अष्टमस्थ हो तो देह सुख की हानि (शुभ दृष्टि से भिन्न फल)",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.malefic_conjunct",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.house",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "lord_1.benefic_aspect",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-73-LAGNA-MAL-OR-8-O01",
+          "polarity": "CAUTION",
+          "en": "Diminished physical comfort and vitality; benefic aspect alters/mitigates the result.",
+          "hi": "शारीरिक सुख में कमी और स्वास्थ्य बाधा; शुभ दृष्टि होने पर फल बदल जाता है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-74-LAGNA-WITH-DUSTHANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:74",
+      "verse_start": "74",
+      "verse_end": "74",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in Lagna joined with a dusthana lord causes illness; weak lagna lord in kendra/trikona avoids it",
+      "title_hi": "लग्नेश लग्न में दुःस्थानपति से युक्त हो तो रोग; बलहीन लग्नेश केन्द्र/त्रिकोण में हो तो रोग नहीं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.conjunct_dusthana_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "all": [
+            {
+              "op": "EQ",
+              "fact": "lord_1.weak",
+              "value": true
+            },
+            {
+              "op": "IN",
+              "fact": "lord_1.house",
+              "value": [
+                1,
+                4,
+                5,
+                7,
+                9,
+                10
+              ]
+            }
+          ]
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-74-LAGNA-WITH-DUSTHANA-O01",
+          "polarity": "CAUTION",
+          "en": "Proneness to bodily ailments and recurring health strain.",
+          "hi": "शारीरिक रोग और स्वास्थ्य संबंधी कष्ट की संभावना।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-75-DISPOSITOR-DUSTHANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:75",
+      "verse_start": "75",
+      "verse_end": "75",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dispositor of lagna lord in a dusthana (6/8/12) yields a weak constitution",
+      "title_hi": "लग्नेश के राशिनाथ का दुःस्थान (6/8/12) में होना दुर्बल देह देता है (यही नियम अन्य भावों पर भी लागू)",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "lord_1.dispositor_house",
+        "value": [
+          6,
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-75-DISPOSITOR-DUSTHANA-O01",
+          "polarity": "CAUTION",
+          "en": "Weak physical stamina/constitution; generalizes to any bhava lord whose dispositor sits in a dusthana.",
+          "hi": "शारीरिक दुर्बलता; इसी प्रकार अन्य भावेशों के राशिनाथ के दुःस्थ होने पर संबंधित भाव क्षीण होता है।",
+          "domains": [
+            "health",
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-76-DECEPTION-THIEVES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:76",
+      "verse_start": "76",
+      "verse_end": "76",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in Lagna, Gulika in trine, lagna lord with Rahu/Gulika/malefic, or Rahu in Lagna warns of deception and theft",
+      "title_hi": "लग्न में पाप ग्रह, त्रिकोण में गुलिक, लग्नेश राहु/गुलिक/पाप-युत या लग्न में राहु → वंचना व चोर भय",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_1.malefic_occupied",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "GU.house",
+                "value": [
+                  5,
+                  9
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.conjunct_RA_or_GU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.malefic_conjunct",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-76-DECEPTION-THIEVES-O01",
+          "polarity": "CAUTION",
+          "en": "Vulnerability to deception, fraud, and loss through theft.",
+          "hi": "धोखाधड़ी, वंचना और चोरी का भय।",
+          "domains": [
+            "finance",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-77-SATURN-DECEPTION-HERNIA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:77",
+      "verse_start": "77",
+      "verse_end": "77",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn association/aspect brings deception/theft/authority fear; Rahu+Mars+Saturn in Lagna indicates brihadbija",
+      "title_hi": "शनि योग/दृष्टि से वंचना-चोर-राजभय; लग्न में राहु-मंगल-शनि होने पर बृहद्बीज (अण्डवृद्धि/हर्निया)",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "RA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.house",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-77-SATURN-DECEPTION-HERNIA-O01",
+          "polarity": "CAUTION",
+          "en": "Classical health warning of scrotal enlargement/hernia (brihadbija); first line reiterates deception/theft/authority fear from Saturn.",
+          "hi": "शास्त्रीय स्वास्थ्य संकेत: बृहद्बीज (अण्डवृद्धि/हर्निया); प्रथम पंक्ति शनि से वंचना, चोर और राजभय दोहराती है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR span 'भाति ध्रुवा' likely represents 'भीतिर्ध्रुवा' (certain fear)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-78-BRIHADBIJA-8TH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:78",
+      "verse_start": "78",
+      "verse_end": "78",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 8th with Rahu/Mandi, or Rahu in Lagna with Gulika in trine, or Mars+Mandi in 8th → brihadbija",
+      "title_hi": "अष्टम में राहु/मान्दि-युत लग्नेश, लग्न में राहु व त्रिकोण में गुलिक, या अष्टम में मंगल-मान्दि → बृहद्बीज",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.house",
+                "value": 8
+              },
+              {
+                "any": [
+                  {
+                    "op": "EQ",
+                    "fact": "lord_1.conjunct_RA",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "lord_1.conjunct_MA_MANDI",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "RA.house",
+                "value": 1
+              },
+              {
+                "op": "IN",
+                "fact": "GU.house",
+                "value": [
+                  5,
+                  9
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MA.house",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.conjunct_GU",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-78-BRIHADBIJA-8TH-O01",
+          "polarity": "CAUTION",
+          "en": "Classical bodily affliction indicator (scrotal enlargement / hernia / lower-abdominal swelling).",
+          "hi": "शास्त्रीय स्वास्थ्य संकेत: बृहद्बीज (अण्डवृद्धि या हर्निया)।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-80-HEAD-WOUND-MA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:80",
+      "verse_start": "80",
+      "verse_end": "80",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars as lagna lord in Lagna conjoined or aspected by malefics indicates head injury/scar",
+      "title_hi": "मंगल लग्नेश होकर लग्न में पाप-युत या पाप-दृष्ट हो तो सिर पर चोट/व्रण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.planet",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.malefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-80-HEAD-WOUND-MA-O01",
+          "polarity": "CAUTION",
+          "en": "Susceptibility to injury or scar on the head from stone, fall, or sharp instrument.",
+          "hi": "पत्थर, शस्त्र या आघात से सिर पर चोट या घाव का भय।",
+          "domains": [
+            "health",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-81-HEAD-WOUND-SA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:81",
+      "verse_start": "81",
+      "verse_end": "81",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in Lagna similarly afflicted indicates head injury via wind, fire, weapon, or fall",
+      "title_hi": "शनि लग्न में इसी प्रकार पीड़ित हो तो वात, अग्नि, शस्त्र या पतन से सिर पर चोट/व्रण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.planet",
+            "value": "SA"
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.malefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-81-HEAD-WOUND-SA-O01",
+          "polarity": "CAUTION",
+          "en": "Head injury or mark caused by fall, wind/nerve issues, fire, or sharp object.",
+          "hi": "वायु, अग्नि, शस्त्र या गिरने से सिर पर चोट या घाव की संभावना।",
+          "domains": [
+            "health",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Second half begins the head-size rule using rising ghatis (5 ghatis vs less), continued in v82."
+      ]
+    },
+    {
+      "rule_id": "SC-02-82-BODY-LEAN-DRY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:82",
+      "verse_start": "82",
+      "verse_end": "82",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dry planet in Lagna or dry sign rising yields a lean, slender body",
+      "title_hi": "लग्न में शुष्क ग्रह या शुष्क राशि का उदय होने पर कृश (दुबला) शरीर",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_1.dry_planet_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.is_dry_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-82-BODY-LEAN-DRY-O01",
+          "polarity": "INFO",
+          "en": "Tendency toward a thin, lean physical build.",
+          "hi": "शारीरिक बनावट दुबली/कृश होने का संकेत।",
+          "domains": [
+            "appearance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Dry planets classically = Sun, Mars, Saturn, Rahu, Ketu; dry signs = fiery/airy or Aries, Gemini, Leo, Virgo, etc. depending on tradition."
+      ]
+    },
+    {
+      "rule_id": "SC-02-83-BODY-LEAN-LORD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:83",
+      "verse_start": "83",
+      "verse_end": "83",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord with dry planet, in dry planet's sign, or in 8th in dry sign produces a very lean body",
+      "title_hi": "लग्नेश शुष्क-युत, शुष्क ग्रह की राशि में, या अष्टम में शुष्क राशिस्थ हो तो अति कृश व कष्टयुक्त देह",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.dry_planet_conjunct",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.in_dry_planet_sign",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.house",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.in_dry_sign",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-83-BODY-LEAN-LORD-O01",
+          "polarity": "CAUTION",
+          "en": "Very lean/slender constitution and physical discomfort.",
+          "hi": "अत्यधिक कृश शरीर और शारीरिक कष्ट की संभावना।",
+          "domains": [
+            "appearance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Minor OCR typo 'शुष्कम्युते' = 'शुष्कयुते'."
+      ]
+    },
+    {
+      "rule_id": "SC-02-84-BODY-LEAN-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:84",
+      "verse_start": "84",
+      "verse_end": "84",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dispositor of lagna lord's Navamsha being dry, or dry lagna with many malefics, causes leanness",
+      "title_hi": "लग्नेश के नवांशेश का शुष्क होना या शुष्क लग्न में अनेक पापग्रह होने से शरीर कृश होता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.d9_lord_is_dry",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lagna.is_dry_sign",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_1.multi_malefic_occupied",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-84-BODY-LEAN-D9-O01",
+          "polarity": "INFO",
+          "en": "Produces a thin/emaciated physical frame.",
+          "hi": "देह के कृश या दुबले होने का संकेत।",
+          "domains": [
+            "appearance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-85-BODY-STOUT-WATER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:85",
+      "verse_start": "85",
+      "verse_end": "85",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Watery sign rising with benefics or strong watery lagna lord with benefics produces a stout body",
+      "title_hi": "जल राशि लग्न में शुभ ग्रह हों या बली जलीय लग्नेश शुभ-युत हो तो स्थूल (पुष्ट) शरीर",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "lagna.sign",
+                "value": [
+                  4,
+                  8,
+                  12
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_1.benefic_occupied",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.strong",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.is_watery",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.benefic_conjunct",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-85-BODY-STOUT-WATER-O01",
+          "polarity": "INFO",
+          "en": "Tendency toward a full, stout, or well-built body.",
+          "hi": "शरीर के स्थूल या पुष्ट होने का संकेत।",
+          "domains": [
+            "appearance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR truncation 'चेत्तनुमाहुः' clearly intends 'चेत्तनुस्थौल्यमाहुः' from context of line 1."
+      ]
+    },
+    {
+      "rule_id": "SC-02-86-BODY-STOUT-LORD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:86",
+      "verse_start": "86",
+      "verse_end": "86",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in watery sign with benefic and watery-planet aspect, or navamsha lord in watery sign → stout body",
+      "title_hi": "जलराशिस्थ लग्नेश शुभयुत व जलग्रह से दृष्ट हो, या नवांशेश जलराशि में हो → स्थूल शरीर",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "lord_1.sign",
+                "value": [
+                  4,
+                  8,
+                  12
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.benefic_conjunct",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.watery_planet_aspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.d9_lord_sign",
+            "value": [
+              4,
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-86-BODY-STOUT-LORD-O01",
+          "polarity": "INFO",
+          "en": "Indicates a full/stout physical constitution (reinforced when Lagna is in a benefic sign).",
+          "hi": "पुष्ट व स्थूल शारीरिक गठन का संकेत।",
+          "domains": [
+            "appearance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-88-BODY-VERY-STOUT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:88",
+      "verse_start": "88",
+      "verse_end": "88",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in/aspecting watery Lagna with benefic influence produces pronounced corpulence",
+      "title_hi": "जलराशि लग्न में गुरु/शुभ दृष्टि और शुभग्रह योग होने पर अति स्थूलता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna.sign",
+            "value": [
+              4,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.JU_occupied_or_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.benefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-88-BODY-VERY-STOUT-O01",
+          "polarity": "INFO",
+          "en": "Strong inclination toward pronounced stoutness/fullness of body (combining v87-v88).",
+          "hi": "शरीर में अति स्थूलता या भारीपन होने का संकेत (श्लोक 87-88 संयुक्त)।",
+          "domains": [
+            "appearance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-88-SATURN-RAHU-SPIRIT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:88",
+      "verse_start": "88",
+      "verse_end": "88",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn conjoined with Rahu in Lagna indicates fear or disturbance from unseen/unsettling influences",
+      "title_hi": "लग्न में शनि-राहु की युति होने पर पिशाचबाधा या अज्ञात भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-88-SATURN-RAHU-SPIRIT-O01",
+          "polarity": "CAUTION",
+          "en": "Classical affliction signifying psychological distress, restlessness, or fear attributed to spirit influence.",
+          "hi": "मानसिक अशांति, अज्ञात भय या शास्त्रीय दृष्टि से पिशाचबाधा का संकेत।",
+          "domains": [
+            "health",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-89-SU-MA-SA-LAGNA-HEALTH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:89",
+      "verse_start": "89",
+      "verse_end": "89",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in Lagna aspected by Mars causes respiratory/wasting/tumor issues; Mars in Lagna aspected by SA+SU → weapon harm",
+      "title_hi": "लग्न में मंगलदृष्ट सूर्य → श्वास, क्षय, विद्रधि, गुल्म; लग्न में शनि-सूर्यदृष्ट मंगल → शस्त्राघात भय",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "SU.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "SU.aspected_by_MA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_SU",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-89-SU-MA-SA-LAGNA-HEALTH-O01",
+          "polarity": "CAUTION",
+          "en": "Sun-Mars: respiratory illness, wasting, abscess, or abdominal swelling. Mars-Saturn-Sun: vulnerability to cuts or weapons.",
+          "hi": "सूर्य-मंगल: श्वास, क्षय, विद्रधि या गुल्म रोग। मंगल-शनि-सूर्य: शस्त्र/औजार से चोट की आशंका।",
+          "domains": [
+            "health",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-90-KETU-LAGNA-FEAR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:90",
+      "verse_start": "90",
+      "verse_end": "90",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Ketu in Lagna aspected by multiple malefics warns of fear from thieves or unsettling influences",
+      "title_hi": "लग्न में बहुपापदृष्ट केतु होने पर पिशाच या चोर से निश्चित भय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "KE.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "KE.multi_malefic_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-90-KETU-LAGNA-FEAR-O01",
+          "polarity": "CAUTION",
+          "en": "Anxiety, fear of theft, or psychological unease.",
+          "hi": "चोर भय, मानसिक अस्थिरता या अज्ञात भय।",
+          "domains": [
+            "health",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-91-MOVABLE-FOREIGN-FORTUNE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:91",
+      "verse_start": "91",
+      "verse_end": "91",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Movable lagna, movable navamsha, and lagna lord in movable sign aspected by movable planet → wandering and foreign fortune",
+      "title_hi": "चर लग्न, चर नवांश व चरग्रह-दृष्ट चरस्थ लग्नेश होने पर संचारशीलता और विदेश में भाग्योदय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna.sign",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.sign",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.aspected_by_movable_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-91-MOVABLE-FOREIGN-FORTUNE-O01",
+          "polarity": "SUPPORT",
+          "en": "Restless, travel-loving temperament with strong prospects for fortune in foreign lands (combines v90b-v91).",
+          "hi": "भ्रमणशील स्वभाव और विदेश में विशेष भाग्योदय के संकेत (श्लोक 90ब-91 संयुक्त)।",
+          "domains": [
+            "travel",
+            "fortune",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-92-FIXED-HOMELAND-FORTUNE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:92",
+      "verse_start": "92",
+      "verse_end": "92",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Fixed lagna with fixed planets brings great fortune and wealth in homeland; mixed planets cause wandering",
+      "title_hi": "स्थिर लग्न व स्थिर ग्रह होने पर स्वदेश में बहुभाग्य व धनलाभ; मिश्रित ग्रहों से नाना प्रदेश में भ्रमण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "lagna.sign",
+            "value": [
+              2,
+              5,
+              8,
+              11
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.fixed_planets_dominant",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-92-FIXED-HOMELAND-FORTUNE-O01",
+          "polarity": "SUPPORT",
+          "en": "Prosperity, stability, and abundant wealth in one's native land.",
+          "hi": "स्वदेश में ही श्रेष्ठ भाग्य, स्थिरता और पर्याप्त धनप्राप्ति।",
+          "domains": [
+            "finance",
+            "property",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-93-LAGNA-LORD-BEARING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:93",
+      "verse_start": "93",
+      "verse_end": "93",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong/exalted lagna lord gives dignified bearing; weak lagna lord gives sluggishness (unless benefic-supported)",
+      "title_hi": "बली/उच्च लग्नेश गंभीर स्वभाव देता है; हीन होने पर जड़ता (शुभ दृष्टि/युति होने पर नहीं)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.dignity",
+            "value": "EXALTED"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-93-LAGNA-LORD-BEARING-O01",
+          "polarity": "SUPPORT",
+          "en": "Composed, dignified, and commanding demeanor.",
+          "hi": "गंभीर, संयमित और प्रभावशाली व्यक्तित्व।",
+          "domains": [
+            "personality",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Contrast clause: weak lagna lord yields dullness/sluggishness (जडः), mitigated by benefic aspect or conjunction."
+      ]
+    },
+    {
+      "rule_id": "SC-02-94-CHILDHOOD-VS-LIFELONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:94",
+      "verse_start": "94",
+      "verse_end": "94",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in Lagna with benefic aspect gives childhood happiness; abundant malefics in Lagna bring lifelong hardship",
+      "title_hi": "लग्न में शुभ-दृष्ट शुभग्रह से बाल्यकाल से सुख; लग्न में बहुपाप योग से जीवनभर दुःख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1.benefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.benefic_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.malefic_occupied",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-94-CHILDHOOD-VS-LIFELONG-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort and ease from early childhood (opposite with many malefics causes persistent hardship).",
+          "hi": "बाल्यकाल से ही सुख-सुविधा; इसके विपरीत लग्न में बहुपाप होने पर आजीवन कष्ट।",
+          "domains": [
+            "life_stage",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-95-LIFELONG-HAPPINESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:95",
+      "verse_start": "95",
+      "verse_end": "95",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in Vargottama, exalted navamsha, or friendly drekkana with benefic association/aspect gives lifelong joy",
+      "title_hi": "वर्गोत्तम, उच्च नवांश या मित्र द्रेष्काणस्थ लग्नेश शुभ-युत/दृष्ट हो तो आजीवन सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.vargottama",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.d9_dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.d3_dignity",
+                "value": "FRIEND"
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.benefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-95-LIFELONG-HAPPINESS-O01",
+          "polarity": "SUPPORT",
+          "en": "Sustained comfort, ease, and well-being throughout life.",
+          "hi": "संपूर्ण जीवन में सुख, संतोष और समृद्धि।",
+          "domains": [
+            "life_stage",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR spelling 'स्वसुहृद्द्काणे' = 'स्वसुहृद्द्रेष्काणे' (friendly drekkana)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-96-EARLY-MID-JOY-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:96",
+      "verse_start": "96",
+      "verse_end": "96",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in 1/11/12, strong lagna lord in kendra, and Jupiter in Simhasanamsha give early and middle-life joy",
+      "title_hi": "लग्न, एकादश, द्वादश में शुभग्रह, बली लग्नेश केन्द्र में व गुरु सिंहासनांश में हो तो आदि-मध्य जीवन में सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses_1_11_12.benefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.strong",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.shadvarga_amsha",
+            "value": "SIMHASANA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-96-EARLY-MID-JOY-JU-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness and stability during the early and middle stages of life.",
+          "hi": "जीवन के प्रारंभिक और मध्य भाग में सुख-समृद्धि।",
+          "domains": [
+            "life_stage",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-97-EARLY-MID-JOY-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:97",
+      "verse_start": "97",
+      "verse_end": "97",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic aspect on 1/2/7, lagna lord with benefic, and Venus in Paravatamsha give early and middle-life joy",
+      "title_hi": "लग्न, द्वितीय, सप्तम में शुभदृष्टि, शुभयुत लग्नेश व शुक्र पारावतांश में हो तो आदि-मध्य जीवन में सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses_1_2_7.benefic_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.benefic_conjunct",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.shadvarga_amsha",
+            "value": "PARAVATA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-97-EARLY-MID-JOY-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort and favorable circumstances in the first and middle phases of life.",
+          "hi": "जीवन के पूर्व और मध्य भाग में सुख और अनुकूलता।",
+          "domains": [
+            "life_stage",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR span 'लग्नार्थसात्थे' is likely 'लग्नार्थसप्ते' (houses 1, 2, 7)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-98-CHILDHOOD-JOY-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:98",
+      "verse_start": "98",
+      "verse_end": "98",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in kendra with strong lagna lord in Paravatamsha gives childhood joy and family/wealth happiness",
+      "title_hi": "गुरु केन्द्र में और बली लग्नेश पारावतांश में हो तो बाल्यकाल में सुख तथा स्त्री, पुत्र, मित्र व धन सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "JU.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.shadvarga_amsha",
+            "value": "PARAVATA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-98-CHILDHOOD-JOY-JU-O01",
+          "polarity": "SUPPORT",
+          "en": "Happy childhood along with fulfillment through spouse, children, friends, and wealth.",
+          "hi": "बाल्यकाल सुखमय तथा जीवनसाथी, संतान, मित्र और धन से सुख।",
+          "domains": [
+            "life_stage",
+            "family",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-99-MID-LATE-JOY-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:99",
+      "verse_start": "99",
+      "verse_end": "99",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in Devalokamsha, lagna lord in Gopuramsha, and Lagna aspected by benefics give mid-to-late-life joy",
+      "title_hi": "देवलोकांशस्थ शुक्र, गोपुरांशस्थ लग्नेश व शुभदृष्ट लग्न होने पर मध्य और उत्तर जीवन में सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "VE.shadvarga_amsha",
+            "value": "DEVALOKA"
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.shadvarga_amsha",
+            "value": "GOPURA"
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.benefic_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-99-MID-LATE-JOY-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness and comfort blossoming in the middle and later stages of life.",
+          "hi": "जीवन के मध्य और अंत भाग में विशेष सुख-समृद्धि।",
+          "domains": [
+            "life_stage",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-100-EARLY-PAIN-LATE-JOY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:100",
+      "verse_start": "100",
+      "verse_end": "100",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in Lagna, malefics in 2nd and kendra, lagna lord in Uttamamsha → hardship first, then happiness",
+      "title_hi": "लग्न में शुभ, धन व केन्द्र में पाप, और लग्नेश उत्तमांश में हो तो पहले दुःख और बाद में सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1.benefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_2.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.shadvarga_amsha",
+            "value": "UTTAMA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-100-EARLY-PAIN-LATE-JOY-O01",
+          "polarity": "MIXED",
+          "en": "Early struggles followed by comfort and stability later in life.",
+          "hi": "प्रारंभिक जीवन में कठिनाई, तत्पश्चात् सुख व स्थिरता।",
+          "domains": [
+            "life_stage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-101-EARLY-JOY-DEVALOKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:101",
+      "verse_start": "101",
+      "verse_end": "101",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic in Lagna, benefic in 2nd and 9th, lagna lord in Devalokamsha → childhood happiness (different later)",
+      "title_hi": "लग्न में पाप, द्वितीय व नवम में शुभ, लग्नेश देवलोकांश में हो तो बाल्यकाल में सुख (बाद में भिन्न)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_1.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_2.benefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_9.benefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.shadvarga_amsha",
+            "value": "DEVALOKA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-101-EARLY-JOY-DEVALOKA-O01",
+          "polarity": "MIXED",
+          "en": "Comfort in early childhood, shifting afterward.",
+          "hi": "बाल्यकाल में सुख, किंतु बाद के चरण में विपरीत या भिन्न स्थिति।",
+          "domains": [
+            "life_stage"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-102-GOOD-FAME-10TH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:102",
+      "verse_start": "102",
+      "verse_end": "102",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted lagna lord in 10th with Sun and benefics in Lagna confers noble reputation",
+      "title_hi": "उच्चस्थ लग्नेश दशम में और लग्न में सूर्य व शुभ ग्रह हों तो सत्कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.benefic_occupied",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-102-GOOD-FAME-10TH-O01",
+          "polarity": "SUPPORT",
+          "en": "Earns distinguished reputation and public esteem.",
+          "hi": "समाज में उत्तम यश, मान और सत्कीर्ति की प्राप्ति।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-103-ILL-FAME",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:103",
+      "verse_start": "103",
+      "verse_end": "103",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic lagna lord with Rahu in kendra, malefic in 10th, debilitated planet in Lagna aspected by Sun → ill-fame",
+      "title_hi": "पाप लग्नेश राहुयुत केन्द्र में, दशम में पाप व लग्न में सूर्यदृष्ट नीच ग्रह हो तो दुष्कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.conjunct_RA",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_10.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_1.debilitated_planet_aspected_by_SU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-103-ILL-FAME-O01",
+          "polarity": "CAUTION",
+          "en": "Risk of scandal, disrepute, or damaged public standing.",
+          "hi": "अपयश, बदनामी या सामाजिक प्रतिष्ठा में हानि की आशंका।",
+          "domains": [
+            "status",
+            "career"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-104-WIDELY-FAMOUS-AROHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:104",
+      "verse_start": "104",
+      "verse_end": "104",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord and 9th lord both in ascending strength (Arohi) with benefic association give wide fame",
+      "title_hi": "लग्नेश और भाग्येश दोनों आरोह वीर्य में शुभ-युत हों तो विख्यात कीर्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.dasha_direction",
+            "value": "AROHINI"
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_9.dasha_direction",
+            "value": "AROHINI"
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.benefic_conjunct",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-104-WIDELY-FAMOUS-AROHA-O01",
+          "polarity": "SUPPORT",
+          "en": "Prominence, wide recognition, and rising stature.",
+          "hi": "व्यापक यश, प्रसिद्धि और उत्कर्ष।",
+          "domains": [
+            "status",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-105-VENUS-LAGNA-HALVES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:105",
+      "verse_start": "105",
+      "verse_end": "105",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in Lagna gives comfort in the first half of life; malefics in 4th and 5th bring strain in the second half",
+      "title_hi": "लग्न में शुक्र हो तो जीवन के पूर्वार्द्ध में सुख; चतुर्थ व पंचम में पाप ग्रह हों तो उत्तरार्द्ध में दुःख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "VE.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_4.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.malefic_occupied",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-105-VENUS-LAGNA-HALVES-O01",
+          "polarity": "MIXED",
+          "en": "Ease and pleasure in the first half of life, followed by domestic or emotional strain in the second half.",
+          "hi": "जीवन के पूर्वार्द्ध में सुख-सुविधा और उत्तरार्द्ध में पारिवारिक/मानसिक दुःख।",
+          "domains": [
+            "life_stage",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-106-LAGNA-EXALTED-LONGEVITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:106",
+      "verse_start": "106",
+      "verse_end": "106",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted lagna lord in kendra/trikona with benefic yoga/aspect, or in own sign with 10th lord → fortune and longevity",
+      "title_hi": "उच्चस्थ लग्नेश केन्द्र/त्रिकोण में शुभ-युत/दृष्ट या स्वक्षेत्र में दशमेश-युत हो तो सद्भाग्य, कीर्ति, धन व दीर्घायु",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "IN",
+                "fact": "lord_1.house",
+                "value": [
+                  1,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.benefic_association_or_aspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.dignity",
+                "value": "OWN"
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.conjunct_lord_10",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-106-LAGNA-EXALTED-LONGEVITY-O01",
+          "polarity": "SUPPORT",
+          "en": "Good fortune, renown, wealth, abundance, and long life.",
+          "hi": "उत्तम भाग्य, यश, धन-धान्य और दीर्घायु।",
+          "domains": [
+            "longevity",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-107-LAGNA-STRONG-AYUS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:107",
+      "verse_start": "107",
+      "verse_end": "107",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Very strong lagna lord in kendra aspected by benefics (and free of malefic aspect) confers long life and wealth",
+      "title_hi": "अतिबली लग्नेश केन्द्र में शुभ-दृष्ट व पाप-दृष्टिरहित हो तो मृत्युभय से रक्षा, दीर्घायु, सद्गुण व लक्ष्मी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.very_strong",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.benefic_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.malefic_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-107-LAGNA-STRONG-AYUS-O01",
+          "polarity": "SUPPORT",
+          "en": "Overcomes mortality risks and grants long life, virtues, and abundant prosperity.",
+          "hi": "मृत्यु-संकट से रक्षा, सुदीर्घ आयु, अनेक गुण और समृद्ध लक्ष्मी की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "finance",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR/text reads 'शुभैरदृष्टः' in pada 1 alongside 'शुभखगैरवलोक्यमानः' in pada 2; standard intended reading is 'अशुभैरदृष्टः' (unaspected by malefics)."
+      ]
+    },
+    {
+      "rule_id": "SC-02-108-HEALTHY-LONG-LIFE-100",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:108",
+      "verse_start": "108",
+      "verse_end": "108",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "No malefics in kendras, trines, or 8th, with lagna lord and Jupiter in kendras → virtuous, disease-free long life",
+      "title_hi": "केन्द्र, त्रिकोण व अष्टम में पाप ग्रह न हों तथा लग्नेश व गुरु केन्द्र में हों तो निरोग व दीर्घायु (शतवर्ष)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "kendra_trikona_8.malefic_occupied",
+            "value": false
+          },
+          {
+            "op": "IN",
+            "fact": "lord_1.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "JU.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-108-HEALTHY-LONG-LIFE-100-O01",
+          "polarity": "SUPPORT",
+          "en": "Enjoys varied comforts, virtuous deeds, freedom from illness, and full classical lifespan (100 years).",
+          "hi": "विविध सुख, पुण्यकर्म, रोगमुक्ति और पूर्ण दीर्घायु (शतवर्ष) का योग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-109-SHORT-MED-AYUS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:109",
+      "verse_start": "109",
+      "verse_end": "109",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord much stronger than lagna lord with malefics in kendra, 8th, and 12th indicates short or medium lifespan",
+      "title_hi": "अष्टमेश लग्नेश से अतिबली हो और केन्द्र, 8, 12 में पाप ग्रह हों तो अल्प या मध्यायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_8.stronger_than_lord_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendra.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_12.malefic_occupied",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-109-SHORT-MED-AYUS-O01",
+          "polarity": "CAUTION",
+          "en": "Short or medium longevity indicated; higher longevity possible only by overcoming crises with concerted effort.",
+          "hi": "अल्प या मध्यम आयु का संकेत; गंभीर संकटों पर प्रयासपूर्वक विजय से ही अधिक आयु।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-111-MUNI-RENUNCIATE-JU-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:111",
+      "verse_start": "111",
+      "verse_end": "111",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets in Jupiter's Navamsha occupying kendras, 9th, or 2nd indicate early renunciation and scholarship",
+      "title_hi": "सभी ग्रह गुरु नवांश में केन्द्र, धर्म या धन भाव में हों तो बाल्यकाल में वैराग्य व बहुशास्त्र-रचना",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_in_JU_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_in_1_4_7_10_9_2",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-111-MUNI-RENUNCIATE-JU-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Renunciation early in life and authorship/mastery of numerous scriptures (classical hyperbolic longevity omitted).",
+          "hi": "बाल्यकाल में प्रव्रज्या/वैराग्य और अनेक शास्त्रों का ज्ञान व रचना।",
+          "domains": [
+            "spirituality",
+            "education"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text adds hyperbolic longevity ('युगांतमाहुः'); only predictive renunciation/scholarship outcome is retained."
+      ]
+    },
+    {
+      "rule_id": "SC-02-113-MUNI-YOGA-9TH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:113",
+      "verse_start": "113",
+      "verse_end": "113",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord in 9th in Mars's Navamsha aspected by Moon indicates a sage-like scholar",
+      "title_hi": "नवमेश नवम भाव में मंगल नवांश में होकर चन्द्र से दृष्ट हो तो मुनियोग व शास्त्रार्थकर्ता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lord_9.house",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_9.d9_lord",
+            "value": "MA"
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_9.aspected_by_MO",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-113-MUNI-YOGA-9TH-O01",
+          "polarity": "SUPPORT",
+          "en": "Profound scriptural insight and saintly/scholarly eminence (classical hyperbolic longevity omitted).",
+          "hi": "मुनियोग: गहन शास्त्रार्थ की क्षमता और आध्यात्मिक/विद्वत्तापूर्ण प्रतिष्ठा।",
+          "domains": [
+            "spirituality",
+            "education",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text adds hyperbolic longevity ('युगमदधाति'); interpreted only as spiritual/scholarly eminence."
+      ]
+    },
+    {
+      "rule_id": "SC-02-114-HAPPINESS-AFTER-20",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:114",
+      "verse_start": "114",
+      "verse_end": "114",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord, its Navamsha dispositor, or 11th lord in 2nd house confers happiness after age 20",
+      "title_hi": "लग्नेश, उसका नवांशेश या लाभेश द्वितीय भाव में हो तो 20 वर्ष के बाद सुख",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "lord_1.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.d9_lord_house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_11.house",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-114-HAPPINESS-AFTER-20-O01",
+          "polarity": "SUPPORT",
+          "en": "Comfort, stability, and prosperity rise after the 20th year of life.",
+          "hi": "आयु के बीसवें वर्ष के उपरांत सुख, स्थिरता और आर्थिक समृद्धि।",
+          "domains": [
+            "life_stage",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-115-HAPPINESS-AFTER-30",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:115",
+      "verse_start": "115",
+      "verse_end": "115",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha dispositor of lagna lord or 11th lord exalted in kendra/trikona confers happiness after age 30",
+      "title_hi": "लग्नेश का नवांशेश या लाभेश उच्च होकर केन्द्र/त्रिकोण में हो तो 30 वर्ष के बाद सुख",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.d9_lord_dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "IN",
+                "fact": "lord_1.d9_lord_house",
+                "value": [
+                  1,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_11.dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "IN",
+                "fact": "lord_11.house",
+                "value": [
+                  1,
+                  4,
+                  5,
+                  7,
+                  9,
+                  10
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-115-HAPPINESS-AFTER-30-O01",
+          "polarity": "SUPPORT",
+          "en": "Marked rise in comfort, fulfillment, and prosperity after the 30th year of life.",
+          "hi": "आयु के तीसवें वर्ष के उपरांत विशेष सुख और समृद्धि।",
+          "domains": [
+            "life_stage",
+            "finance",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-02-116-HAPPINESS-AFTER-16",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch02_scan_verified.jsonl:116",
+      "verse_start": "116",
+      "verse_end": "116",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in benefic sign aspected by benefics, or in Gopuramsha, confers happiness after age 16",
+      "title_hi": "लग्नेश शुभराशि में शुभदृष्ट हो या गोपुरांश में हो तो 16 वर्ष के बाद सुख",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lord_1.in_benefic_sign",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lord_1.benefic_aspect",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lord_1.shadvarga_amsha",
+            "value": "GOPURA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-02-116-HAPPINESS-AFTER-16-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness and favorable conditions manifest after the 16th year of life.",
+          "hi": "सोलहवें वर्ष के उपरांत सुख और अनुकूल परिस्थितियाँ प्राप्त होती हैं।",
+          "domains": [
+            "life_stage",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}

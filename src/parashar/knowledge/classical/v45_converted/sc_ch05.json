@@ -1,0 +1,6190 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH05-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 5",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-05-001-H4-SU-FATHER-WEALTH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in 4th house causes depletion of father's wealth",
+      "title_hi": "चतुर्थ भाव में सूर्य से पिता के धन की हानि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "SU.house",
+        "value": 4
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-001-H4-SU-FATHER-WEALTH-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates depletion or loss of father's wealth.",
+          "hi": "पिता के धन की हानि या उसमें कमी का संकेत।",
+          "domains": [
+            "family",
+            "finance"
+          ],
+          "events": [
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-002-H5-MO-MOTHER-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 5th house warns of maternal loss or distress",
+      "title_hi": "पंचम भाव में चन्द्र से माता को कष्ट या हानि की आशंका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "MO.house",
+        "value": 5
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-002-H5-MO-MOTHER-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of maternal distress or bereavement.",
+          "hi": "माता को कष्ट या मातृ-हानि की शास्त्रीय सावधानी।",
+          "domains": [
+            "family"
+          ],
+          "events": [
+            "family_loss_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical phrasing literally states mother's death; apply with full chart synthesis."
+      ]
+    },
+    {
+      "rule_id": "SC-05-003-H5-BENEFIC-PROGENY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in 5th aspected by benefic grants progeny",
+      "title_hi": "पंचम भाव में शुभ ग्रह व शुभ दृष्टि से संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.5.has_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-003-H5-BENEFIC-PROGENY-O01",
+          "polarity": "SUPPORT",
+          "en": "The 5th lord grants a child/son when a benefic occupies the 5th and receives benefic aspect.",
+          "hi": "पंचम भाव में शुभ ग्रह स्थित हो और उस पर शुभ दृष्टि हो तो पंचमेश संतान प्रदान करता है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-004-H5-JU-BENEFIC-PROGENY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house, its lord, or Jupiter joined/aspected by benefic grants progeny",
+      "title_hi": "पंचम भाव, पंचमेश या गुरु के शुभयुत/शुभदृष्ट होने पर संतान प्राप्ति",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house.5.has_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-004-H5-JU-BENEFIC-PROGENY-O01",
+          "polarity": "SUPPORT",
+          "en": "Undoubted attainment of progeny (putra-prapti).",
+          "hi": "निःसंदेह संतान (पुत्र) प्राप्ति का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-005-H1L-IN-H5-STRONG-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 5th with strong 5th lord and Jupiter grants progeny",
+      "title_hi": "लग्नेश पंचम में तथा बलवान पंचमेश व गुरु से संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-005-H1L-IN-H5-STRONG-JU-O01",
+          "polarity": "SUPPORT",
+          "en": "Full strength of 5th lord and Jupiter with lagna lord in the 5th assures progeny.",
+          "hi": "लग्नेश पंचम में हो और पंचमेश व गुरु पूर्ण बली हों तो संतान प्राप्ति निश्चित होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-006-JU-H5L-STRONG-H1L-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Jupiter as 5th lord (or aspected by lagna lord) grants progeny",
+      "title_hi": "पूर्णबली गुरु पंचमेश हों या लग्नेश से दृष्ट हों तो संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.planet",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_house_lord_1",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-006-JU-H5L-STRONG-H1L-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "Assures progeny when Jupiter as 5th lord holds full strength and/or receives the lagna lord's aspect.",
+          "hi": "पंचमेश गुरु पूर्ण बली हों और लग्नेश से दृष्ट हों तो संतान प्राप्ति होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-007-JU-H5L-VAISHESHIKAMSA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter and 5th lord in Vaisheshikamsa with benefic aspect grant progeny",
+      "title_hi": "गुरु व पंचमेश वैशेषिकांश में हों व शुभदृष्ट हों तो संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.in_vaisheshikamsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_vaisheshikamsa",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "JU.aspected_by_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-007-JU-H5L-VAISHESHIKAMSA-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong divisional dignity (Vaisheshikamsa) of Jupiter and 5th lord indicates progeny.",
+          "hi": "गुरु और पंचमेश के वैशेषिकांश में स्थित होने व शुभदृष्टि से संतान प्राप्ति कहें।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'putreshepi' represents sandhi 'putreshe api' (5th lord also)."
+      ]
+    },
+    {
+      "rule_id": "SC-05-008-H2L-IN-H5-JU-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong 2nd lord in 5th aspected by Jupiter grants progeny",
+      "title_hi": "पंचम भाव में पूर्णबली धनेश गुरु से दृष्ट हो तो संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.2.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.2.is_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.2.aspected_by_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-008-H2L-IN-H5-JU-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "The 2nd lord placed strongly in the 5th house with Jupiter's aspect ensures progeny.",
+          "hi": "द्वितीयेश पूर्ण बल के साथ पंचम में हो और गुरु से दृष्ट हो तो संतान प्राप्ति निश्चित है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-009-H1L-H5L-SAMBANDHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mutual relation between 1st and 5th lords grants progeny",
+      "title_hi": "लग्नेश और पंचमेश की युति, दृष्टि या परिवर्तन से संतान प्राप्ति",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.conjoined_with_house_lord_5",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.mutual_aspect_with_house_lord_5",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.parivartana_with_house_lord_5",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-009-H1L-H5L-SAMBANDHA-O01",
+          "polarity": "SUPPORT",
+          "en": "Conjunction, mutual aspect, or sign exchange between lagna lord and 5th lord assures progeny.",
+          "hi": "लग्नेश और पंचमेश युक्त हों, परस्पर दृष्ट हों या राशि परिवर्तन में हों तो संतान प्राप्ति होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-010-H1L-H5L-KENDRA-H2L-STRONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "1st and 5th lords in kendra with benefics and strong 2nd lord grant progeny",
+      "title_hi": "लग्नेश-पंचमेश शुभयुक्त केन्द्र में और बलवान धनेश से संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.1.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.5.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.2.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-010-H1L-H5L-KENDRA-H2L-STRONG-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates certainty of progeny when 1st and 5th lords occupy kendras with benefics and the 2nd lord is strong.",
+          "hi": "लग्नेश व पंचमेश शुभ ग्रहों के साथ केन्द्र में हों और द्वितीयेश बली हो तो संतान प्राप्ति होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-011-H5L-NAVAMSHA-LORD-BENEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha dispositor of 5th lord joined or aspected by benefic grants progeny",
+      "title_hi": "पंचमेश के नवांशेश के शुभयुत या शुभदृष्ट होने पर संतान प्राप्ति",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d9_lord.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d9_lord.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-011-H5L-NAVAMSHA-LORD-BENEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "Benefic association or aspect on the navamsha lord of the 5th lord assures progeny.",
+          "hi": "पंचमेश जिस नवांश में हो उसके स्वामी के शुभयुत या शुभदृष्ट होने से संतान प्राप्ति होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-012-H1L-H9L-H7-H2L-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "1st and 9th lords in 7th with 2nd lord in lagna grant progeny",
+      "title_hi": "लग्नेश-भाग्येश सप्तम में और धनेश लग्न में हों तो संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.2.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-012-H1L-H9L-H7-H2L-H1-O01",
+          "polarity": "SUPPORT",
+          "en": "Assures progeny through alignment of lagna, 9th, and 2nd lords across the 1st-7th axis.",
+          "hi": "लग्नेश व नवमेश सप्तम भाव में और द्वितीयेश लग्न में स्थित हो तो संतान प्राप्ति होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-013-H7L-ASSOCIATE-D9-LORD-ASPECTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord of planet joined with 7th lord aspected by 9th, 2nd, 1st lords grants progeny",
+      "title_hi": "सप्तमेशयुक्त ग्रह के नवांशेश पर नवमेश, धनेश व लग्नेश की दृष्टि से संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.7.associate.d9_lord.aspected_by_house_lord_9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.7.associate.d9_lord.aspected_by_house_lord_2",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.7.associate.d9_lord.aspected_by_house_lord_1",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-013-H7L-ASSOCIATE-D9-LORD-ASPECTED-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates attainment of progeny when the navamsha lord of a planet conjoined with the 7th lord receives aspects from the 9th, 2nd, and 1st lords.",
+          "hi": "सप्तमेश के साथ स्थित ग्रह के नवांशेश पर भाग्येश, धनेश और लग्नेश की दृष्टि होने पर संतान प्राप्ति होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-014-H5-PAPAKARTARI-PROGENY-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house and lord hemmed by malefics with afflicted Jupiter indicates loss of progeny",
+      "title_hi": "पापमध्य पंचम भाव व पंचमेश तथा पापयुक्त गुरु से संतान हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.5.papakartari",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.papakartari",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.with_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-014-H5-PAPAKARTARI-PROGENY-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of loss or severe obstruction regarding progeny.",
+          "hi": "संतान हानि या गंभीर संतान-बाधा की शास्त्रीय चेतावनी।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "child_loss_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'yadbhavet' read contextually as 'the house under consideration (5th)'."
+      ]
+    },
+    {
+      "rule_id": "SC-05-015-H9-H5-H7-D9-LORDS-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lords of planets joined with 9th, 5th, 7th lords in malefic amsas cause progeny loss",
+      "title_hi": "भाग्य, पंचम व सप्तमेश से युक्त ग्रहों के नवांशेश पापांश व पापयुक्त हों तो संतान हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.associate.d9_lord.in_malefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.associate.d9_lord.in_malefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.7.associate.d9_lord.in_malefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.associate.d9_lord.with_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-015-H9-H5-H7-D9-LORDS-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of loss or affliction to progeny when key navamsha dispositors of 9th, 5th, and 7th lord associates are malefically placed.",
+          "hi": "भाग्येश, पंचमेश व सप्तमेश से युक्त ग्रहों के नवांशेश पापांशगत और पापयुक्त हों तो संतान हानि कही गई है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "child_loss_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-016-H5L-CRUEL-AMSA-DEB-DUSTHANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in cruel amsa, debilitated/combust, dusthana, or malefic aspect warns of progeny loss",
+      "title_hi": "क्रूरांशगत, नीच/अस्त, दुःस्थ या पापदृष्ट पंचमेश से संतान हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_cruel_amsa",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.is_combust",
+                "value": true
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "house_lord.5.house",
+                "value": [
+                  6,
+                  8,
+                  12
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-016-H5L-CRUEL-AMSA-DEB-DUSTHANA-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of loss or hardship concerning children.",
+          "hi": "संतान हानि या संतान संबंधी गंभीर कष्ट की चेतावनी।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "child_loss_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-017-H5L-H12-D3-LORD-DISTRESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord connected with 12th-lord associate's D9/D3 lord indicates distress to child",
+      "title_hi": "व्ययेशयुक्त ग्रह के नवांशेश के द्रेष्काणेश से युक्त/दृष्ट पंचमेश होने पर संतान कष्ट",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.conjoined_with_h12_assoc_d9_d3_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_h12_assoc_d9_d3_lord",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-017-H5L-H12-D3-LORD-DISTRESS-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates affliction, worry, or distress regarding children.",
+          "hi": "संतान को पीड़ा या संतान विषयक चिंता का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "child_distress"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Refers to a chained divisional lordship: 12th-lord associate -> its navamsha lord -> its drekkana lord."
+      ]
+    },
+    {
+      "rule_id": "SC-05-018-H5L-DUSTHANA-CRUEL-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in dusthana with cruel D60 and malefic aspect warns of progeny loss",
+      "title_hi": "दुःस्थान, क्रूर षष्ट्यंश व पापदृष्ट पंचमेश से संतान हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.5.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_cruel_d60",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-018-H5L-DUSTHANA-CRUEL-D60-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of loss or serious misfortune to children.",
+          "hi": "संतान हानि या संतान संबंधी कष्ट का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "child_loss_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-019-H5L-MRIDVAMSA-GOPURAMSA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in Mridvamsha or Gopuramsha grants progeny",
+      "title_hi": "मृदंशादि या गोपुरांश में पंचमेश होने पर संतान सिद्धि",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_mridvamsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_gopuramsa",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-019-H5L-MRIDVAMSA-GOPURAMSA-O01",
+          "polarity": "SUPPORT",
+          "en": "High divisional dignity (Mridvamsha/Gopuramsha) of the 5th lord assures progeny.",
+          "hi": "पंचमेश के मृदंशादि या गोपुराद्यंश में होने से संतान सिद्धि निःसंदेह होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'mridamshadi' = Mridvamsha and comparable auspicious shashtyamsha/varga states."
+      ]
+    },
+    {
+      "rule_id": "SC-05-020-D9-LORDS-H5L-H1L-JU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lords of 5th lord in 1st, 1st lord in 5th, and Jupiter in kendra grant progeny",
+      "title_hi": "पंचमेश के नवांशेश लग्न में, लग्नेश के नवांशेश पंचम में तथा गुरु के नवांशेश केन्द्र में हों तो संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d9_lord.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.d9_lord.house",
+            "value": 5
+          },
+          {
+            "op": "IN",
+            "fact": "JU.d9_lord.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-020-D9-LORDS-H5L-H1L-JU-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical yoga strongly promising the birth of children.",
+          "hi": "महान मुनियों द्वारा कथित शुभ संतान प्राप्ति योग।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-021-H5L-H9L-PARAVATAMSA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th and 9th lords in Paravatamsha with benefic-aspected lagna lord grant progeny",
+      "title_hi": "पारावतांश में पंचमेश-भाग्येश तथा शुभदृष्ट लग्नेश से संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_paravatamsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.in_paravatamsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-021-H5L-H9L-PARAVATAMSA-O01",
+          "polarity": "SUPPORT",
+          "en": "High varga strength of the 5th and 9th lords with a protected lagna lord ensures progeny.",
+          "hi": "पंचमेश और भाग्येश के पारावतांश में तथा लग्नेश के शुभदृष्ट होने से संतान प्राप्ति होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-022-VAMSHA-VICCHEDA-MO-VE-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon, Venus, malefics in 10th, 7th, 4th with lagna lord joined Mercury warns of lineage break",
+      "title_hi": "दशम-सप्तम-चतुर्थ में क्रमशः चन्द्र-शुक्र-पाप व लग्नेश बुधयुक्त हो तो वंशविच्छेद योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "house.4.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.conjoined_with_ME",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-022-VAMSHA-VICCHEDA-MO-VE-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Classical lineage-interruption (vamsha-viccheda) yoga indicating difficulty continuing the family line.",
+          "hi": "शास्त्रीय वंश-विच्छेद योग; संतान परंपरा में बाधा का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "lineage_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-023-VAMSHA-VICCHEDA-MALEFIC-12-5-8",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 12th, 5th, and 8th indicate lineage break and poverty",
+      "title_hi": "बारहवें, पंचम व अष्टम में पाप ग्रह होने से वंशविच्छेद व धनहीनता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.12.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.8.has_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-023-VAMSHA-VICCHEDA-MALEFIC-12-5-8-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of obstruction to lineage and financial scarcity.",
+          "hi": "वंश-विच्छेद तथा धन की कमी का संकेत।",
+          "domains": [
+            "children",
+            "finance",
+            "family"
+          ],
+          "events": [
+            "lineage_obstruction",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half of verse also cites Moon+Jupiter in lagna with Mars or Saturn in 7th."
+      ]
+    },
+    {
+      "rule_id": "SC-05-024-VAMSHA-VICCHEDA-ALL-MALEFIC-H4",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All malefics in 4th (or across 1st, 12th, 5th, 8th) indicate lineage break",
+      "title_hi": "सभी पाप ग्रह चतुर्थ में या लग्न-द्वादश-पंचम-अष्टम में हों तो वंशविच्छेद",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house.4.all_malefics",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house.1.has_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house.12.has_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house.5.has_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house.8.has_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-024-VAMSHA-VICCHEDA-ALL-MALEFIC-H4-O01",
+          "polarity": "CAUTION",
+          "en": "Classical yoga warning of obstruction to family lineage.",
+          "hi": "वंश-विच्छेद अथवा संतान परंपरा में बाधा का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "lineage_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-025-VAMSHA-VICCHEDA-MO-H5-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 8th, 1st, 12th with Moon in 5th indicate lineage break",
+      "title_hi": "अष्टम, लग्न, द्वादश में पाप व पंचम में चन्द्र होने से वंशविच्छेद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.8.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.1.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.12.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-025-VAMSHA-VICCHEDA-MO-H5-MALEFIC-O01",
+          "polarity": "CAUTION",
+          "en": "Classical lineage-interruption yoga.",
+          "hi": "वंश-विच्छेद योग का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "lineage_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half also mentions Mercury+Venus in 7th, malefic in 4th, and Jupiter in 5th."
+      ]
+    },
+    {
+      "rule_id": "SC-05-026-VAMSHA-VICCHEDA-8TH-FROM-MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 8th from Moon indicate lineage break",
+      "title_hi": "चन्द्र से अष्टम में पाप ग्रह हों तो वंशविच्छेद",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "moon_chart.house.8.has_malefic",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-026-VAMSHA-VICCHEDA-8TH-FROM-MO-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of obstruction to progeny and family lineage.",
+          "hi": "वंश-विच्छेद व संतान बाधा का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "lineage_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half cites malefic in lagna, Moon in 4th, lagna lord in 5th."
+      ]
+    },
+    {
+      "rule_id": "SC-05-027-VAMSHA-VICCHEDA-WEAK-H5L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord devoid of strength warns of lineage break",
+      "title_hi": "बलहीन पंचमेश से वंशविच्छेद योग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_lord.5.is_weak",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-027-VAMSHA-VICCHEDA-WEAK-H5L-O01",
+          "polarity": "CAUTION",
+          "en": "Weakness of the 5th lord indicates difficulty sustaining progeny/lineage.",
+          "hi": "पंचमेश के बलहीन होने पर वंश-विच्छेद अथवा संतान सुख में कमी का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "lineage_obstruction"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half also cites waning Moon in lagna and combust Jupiter in Saturn's sign."
+      ]
+    },
+    {
+      "rule_id": "SC-05-028-ALL-MALEFICS-TRINES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All malefics in trines indicate early loss of child happiness",
+      "title_hi": "सभी पाप ग्रह त्रिकोण में हों तो प्रारंभ में संतान सुख की हानि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "houses.trines.all_malefics",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-028-ALL-MALEFICS-TRINES-O01",
+          "polarity": "CAUTION",
+          "en": "Early loss or denial of happiness from children.",
+          "hi": "पूर्व में ही संतान सुख का नाश या अभाव।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "child_distress"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half cites Mercury in 5th with malefic in 1st or 4th."
+      ]
+    },
+    {
+      "rule_id": "SC-05-029-MALEFICS-IN-H5-NO-JOY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics occupying 5th house deny child happiness",
+      "title_hi": "पंचम भाव में पाप ग्रह स्थित हों तो संतान सुख नहीं मिलता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house.5.has_malefic",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-029-MALEFICS-IN-H5-NO-JOY-O01",
+          "polarity": "CAUTION",
+          "en": "Native experiences lack or obstruction of happiness from children.",
+          "hi": "पंचम में पाप ग्रह होने से संतान सुख का अभाव कहा गया है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "child_distress"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half cites Mars in lagna, Saturn in 8th, Sun in 5th."
+      ]
+    },
+    {
+      "rule_id": "SC-05-030-LATE-PROGENY-SA-JU-MA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in lagna, Jupiter in 8th, Mars in 12th indicate delayed childbirth",
+      "title_hi": "लग्न में शनि, अष्टम में गुरु, व्यय में मंगल हो तो विलंब से संतान प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-030-LATE-PROGENY-SA-JU-MA-O01",
+          "polarity": "MIXED",
+          "en": "Childbirth occurs after delay; benefic aspects may confer progeny later in life.",
+          "hi": "विलंब से संतान प्राप्ति का संकेत; शुभ दृष्टि योग होने पर कालांतर में लाभ होता है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "delayed_childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-031-H5L-BENEFIC-WISE-ETHICAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:32",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic 5th lord, aspected by benefic, or in benefic sign confers wisdom and ethics",
+      "title_hi": "शुभ पंचमेश, शुभदृष्ट या शुभराशिस्थ होने पर बुद्धिमान व नीतिमान",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.is_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_benefic_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-031-H5L-BENEFIC-WISE-ETHICAL-O01",
+          "polarity": "SUPPORT",
+          "en": "Native is intelligent, principled, and skilled in policy/ethics.",
+          "hi": "जातक बुद्धिमान और नीतिमान होता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-032-H5-EXALTED-AMSA-SHARP-MIND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:33",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house/planet in exaltation amsa, aspected by 5th lord, hemmed by benefics yields sharp intellect",
+      "title_hi": "परमोच्चांश पंचम स्थान, स्वामी से दृष्ट व शुभमध्य हो तो तीव्र बुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.5.in_exaltation_amsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.aspected_by_house_lord_5",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.shubhakartari",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-032-H5-EXALTED-AMSA-SHARP-MIND-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers sharp, penetrating intellect (tivra-buddhi).",
+          "hi": "तीव्र बुद्धि की प्राप्ति का संकेत।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-033-JU-STRONG-H5L-BENEFIC-SHARP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:34",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong karaka, benefic-aspected 5th lord, or benefic in 5th yields sharp intellect",
+      "title_hi": "बलवान कारक, शुभदृष्ट पंचमेश या पंचम में शुभ ग्रह से तीव्र बुद्धि",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "JU.is_strong",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.has_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-033-JU-STRONG-H5L-BENEFIC-SHARP-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers keen intellectual sharpness.",
+          "hi": "जातक तीव्र बुद्धि वाला होता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-034-H5L-D9-LORD-SHARP-MIND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord's navamsha dispositor aspected by benefic or in Vaisheshikamsa gives sharp intellect",
+      "title_hi": "पंचमेश के नवांशेश के शुभदृष्ट या वैशेषिकांशस्थ होने पर तीव्र बुद्धि",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d9_lord.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d9_lord.in_vaisheshikamsa",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-034-H5L-D9-LORD-SHARP-MIND-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates sharp intellect and analytical capacity.",
+          "hi": "जातक की बुद्धि तीव्र और प्रखर होती है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-035-KARAKA-D9-LORD-KENDRA-TRIKONA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:36",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Karaka's navamsha lord in kendra/trikona aspected by 5th lord yields sharp intellect",
+      "title_hi": "कारक के नवांशेश केन्द्र/त्रिकोण में पंचमेश से दृष्ट हों तो तीव्र बुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "JU.d9_lord.house",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.d9_lord.aspected_by_house_lord_5",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-035-KARAKA-D9-LORD-KENDRA-TRIKONA-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers keen intellect and comprehension.",
+          "hi": "तीव्र बुद्धि और ग्रहणशक्ति का संकेत।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-036-H5-SHUBHAKARTARI-JU-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:37",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house hemmed/joined by benefics or Jupiter in kendra/trikona brings intellectual mastery",
+      "title_hi": "शुभमध्य व शुभयुत पंचम या केन्द्र/त्रिकोणस्थ गुरु से बुद्धि मार्ग में निपुणता",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house.5.shubhakartari",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house.5.has_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "JU.house",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-036-H5-SHUBHAKARTARI-JU-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Native excels in intellectual and scholarly disciplines.",
+          "hi": "जातक बुद्धि और विवेक के मार्ग में विशारद होता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-037-H5L-BENEFIC-JU-IN-H5",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic 5th lord with Jupiter in 5th and benefic hemming yields strong intellect",
+      "title_hi": "शुभ पंचमेश, पंचम में गुरु व शुभमध्य पंचम भाव से श्रेष्ठ बुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.is_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.shubhakartari",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-037-H5L-BENEFIC-JU-IN-H5-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers clarity, judgment, and strong intellect.",
+          "hi": "श्रेष्ठ बुद्धि और विवेक शक्ति प्रदान करता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-038-H5L-KENDRA-BENEFIC-EXALTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in kendra with benefic and exalted planet yields quick comprehension",
+      "title_hi": "केन्द्र में शुभ व उच्च ग्रहयुक्त पंचमेश से ग्रहणादि पटुता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.5.house",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.with_exalted_planet",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-038-H5L-KENDRA-BENEFIC-EXALTED-O01",
+          "polarity": "SUPPORT",
+          "en": "Native is adept at grasping new knowledge and skills quickly.",
+          "hi": "जातक ज्ञान ग्रहण करने में अत्यंत पटु होता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-039-H5L-KARAKA-MRIDVAMSA-MEMORY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord and karaka in Mridvamsha aspected by benefic yield strong memory",
+      "title_hi": "मृदंशादि में पंचमेश व कारक शुभदृष्ट हों तो धारणादि पटुता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_mridvamsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.in_mridvamsa",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.aspected_by_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-039-H5L-KARAKA-MRIDVAMSA-MEMORY-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers strong retention and memory (dharana-shakti).",
+          "hi": "जातक की स्मरण और धारणा शक्ति अत्यंत उत्तम होती है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-040-H5L-KARAKA-GOPURAMSA-MEMORY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord or karaka in Gopuramsha yields strong retention/memory",
+      "title_hi": "गोपुराद्यंश में स्थित होने पर धारणादि पटुता",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_gopuramsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.in_gopuramsa",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-040-H5L-KARAKA-GOPURAMSA-MEMORY-O01",
+          "polarity": "SUPPORT",
+          "en": "Continuation of verse 40: Gopuramsha or higher dignity grants strong memory and retention.",
+          "hi": "गोपुरादि अंशों में होने से जातक की धारणा शक्ति सुदृढ़ होती है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-041-KARAKA-D9-LORD-PERCEPTIVE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Karaka's navamsha lord in kendra/trikona aspected by karaka makes native perceptive",
+      "title_hi": "कारक के नवांशेश केन्द्र/त्रिकोण में कारकदृष्ट हों तो मेधावी व परेंगितज्ञ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "JU.d9_lord.house",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.d9_lord.aspected_by_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-041-KARAKA-D9-LORD-PERCEPTIVE-O01",
+          "polarity": "SUPPORT",
+          "en": "Native is brilliant and perceptive of others' unspoken intentions.",
+          "hi": "जातक मेधावी और दूसरों के मन की बात समझने वाला होता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-042-H5L-D3-LORD-BENEFIC-PERCEPTIVE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic drekkana lord associated with 5th lord/karaka in kendra/trikona yields perceptiveness",
+      "title_hi": "नाथ-कारकयुक्त शुभ द्रेष्काणेश केन्द्र/त्रिकोण में शुभदृष्ट हो तो इंगितज्ञ",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d3_lord.is_benefic",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.5.d3_lord.house",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d3_lord.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-042-H5L-D3-LORD-BENEFIC-PERCEPTIVE-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers sharp intuition and understanding of others' intent.",
+          "hi": "दूसरों के संकेत व भाव को शीघ्र समझने की क्षमता प्रदान करता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-043-H5-H5L-MALEFIC-BUDDHINASHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house and lord with malefics or cruel D60 warns of impaired intellect",
+      "title_hi": "पंचम भाव व पंचमेश पापयुक्त या क्रूर षष्ट्यंश में हों तो बुद्धिनाश",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house.5.has_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.with_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_cruel_d60",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-043-H5-H5L-MALEFIC-BUDDHINASHA-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of clouded judgment or impairment of intellect.",
+          "hi": "बुद्धि भ्रम या निर्णय क्षमता में कमी का संकेत।",
+          "domains": [
+            "education",
+            "health",
+            "personality"
+          ],
+          "events": [
+            "cognitive_strain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-044-H5L-DEB-COMBUST-CRUEL-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:45",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord debilitated, combust, in enemy sign, malefic aspected, cruel D60 impairs intellect",
+      "title_hi": "नीच, अस्त, शत्रुगृही, पापदृष्ट व क्रूर षष्ट्यंशस्थ पंचमेश से बुद्धिनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.5.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY_SIGN"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_cruel_d60",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-044-H5L-DEB-COMBUST-CRUEL-D60-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates severe strain on judgment and cognitive clarity.",
+          "hi": "निर्णय शक्ति और बुद्धि में हानि का संकेत।",
+          "domains": [
+            "education",
+            "health",
+            "personality"
+          ],
+          "events": [
+            "cognitive_strain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-045-H5-SA-H1L-SA-ASPECT-DULLNESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:46",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th with Saturn, lagna lord aspected by Saturn, 5th lord with malefic causes dullness",
+      "title_hi": "पंचम में शनि, लग्नेश शनिदृष्ट व पंचमेश पापयुक्त हो तो बुद्धिजाड्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.aspected_by_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.with_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-045-H5-SA-H1L-SA-ASPECT-DULLNESS-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates sluggishness or slowness of intellect (buddhi-jadya).",
+          "hi": "बुद्धि में जड़ता या मंदता का संकेत।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "cognitive_strain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-046-H5-SA-GULIKA-FORGETFULNESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th with Saturn and Mandi/Gulika devoid of benefics, 5th lord malefic-aspected causes forgetfulness",
+      "title_hi": "पंचम में शनि-मांदि-गुलिक (शुभरहित) व पापदृष्ट पंचमेश से विस्मृति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.has_gulika",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.has_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-046-H5-SA-GULIKA-FORGETFULNESS-O01",
+          "polarity": "CAUTION",
+          "en": "Native is prone to frequent forgetfulness (vismriti).",
+          "hi": "प्रायः भूलने की प्रवृत्ति (विस्मृति) का संकेत।",
+          "domains": [
+            "education",
+            "health"
+          ],
+          "events": [
+            "cognitive_strain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-047-KARAKA-BENEFIC-H5L-MALEFIC-FORGETFUL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:48",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Karaka with benefic but 5th lord with malefic or cruel D60 causes initial forgetfulness",
+      "title_hi": "कारक शुभयुक्त हो किन्तु पंचमेश पापयुक्त/क्रूर षष्ट्यंश में हो तो विस्मृतिपूर्वक बुद्धि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.with_benefic",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.with_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.in_cruel_d60",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-047-KARAKA-BENEFIC-H5L-MALEFIC-FORGETFUL-O01",
+          "polarity": "MIXED",
+          "en": "Intellect is capable due to strong karaka but initially prone to forgetfulness or lapses.",
+          "hi": "बुद्धि होने पर भी आरंभ में विस्मृति की प्रवृत्ति रहती है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "cognitive_strain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-048-H5-BENEFIC-JU-VE-COUNSELOR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:49",
+      "verse_start": "49",
+      "verse_end": "49",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in 5th (or 5th lord) aspected by Jupiter and Venus gives counsel to all",
+      "title_hi": "पंचम भाव या पंचमेश शुभ व गुरु-शुक्र से दृष्ट हों तो सबको बुद्धि देने वाला",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house.5.has_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house.5.aspected_by_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house.5.aspected_by_VE",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.aspected_by_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.aspected_by_VE",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-048-H5-BENEFIC-JU-VE-COUNSELOR-O01",
+          "polarity": "SUPPORT",
+          "en": "Native becomes an advisor or mentor who guides others with wisdom.",
+          "hi": "जातक दूसरों को सदबुद्धि और मार्गदर्शन देने वाला होता है।",
+          "domains": [
+            "education",
+            "career",
+            "status"
+          ],
+          "events": [
+            "mentorship"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-049-H5L-GOPURAMSA-REASONING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:50",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in Gopuramsha confers analytical reasoning skill",
+      "title_hi": "पंचमेश गोपुरांश में हों तो ऊहापोह समर्थ",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_lord.5.in_gopuramsa",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-049-H5L-GOPURAMSA-REASONING-O01",
+          "polarity": "SUPPORT",
+          "en": "Native is skilled in weighing pros and cons and logical deliberation (uhapoha).",
+          "hi": "जातक तर्क-वितर्क और ऊहापोह (विश्लेषण) में समर्थ होता है।",
+          "domains": [
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-050-KARAKA-LORD-H1L-ASPECT-MINISTER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:51",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Karaka's dispositor aspected by lagna lord with strong Jupiter makes royal minister",
+      "title_hi": "कारक स्थित राशि का स्वामी लग्नेश से दृष्ट और गुरु बली हो तो राजमंत्री व दाता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.sign_lord.aspected_by_house_lord_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-050-KARAKA-LORD-H1L-ASPECT-MINISTER-O01",
+          "polarity": "SUPPORT",
+          "en": "Native attains high ministerial/advisory office and is generous.",
+          "hi": "जातक राजमंत्री (उच्च सलाहकार) और दानी होता है।",
+          "domains": [
+            "career",
+            "status",
+            "finance"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-051-KARAKA-KENDRA-TRIKONA-GOPURAMSA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:52",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Karaka in kendra/trikona with 5th lord in Gopuramsha yields foresighted counselor",
+      "title_hi": "केन्द्र/त्रिकोण में कारक, पंचमेशयुक्त व गोपुराद्यंशस्थ हो तो आगामी सूचक मंत्री",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "JU.house",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.conjoined_with_house_lord_5",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.in_gopuramsa",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-051-KARAKA-KENDRA-TRIKONA-GOPURAMSA-O01",
+          "polarity": "SUPPORT",
+          "en": "Native serves as a prescient, far-sighted advisor or strategist.",
+          "hi": "जातक भविष्य का अनुमान लगाने वाला दूरदर्शी मंत्री/सलाहकार होता है।",
+          "domains": [
+            "career",
+            "status",
+            "education"
+          ],
+          "events": [
+            "promotion",
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-052-VE-ME-JU-TRIKALAJNA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:53",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus+Mercury in benefic amsa with Jupiter in own amsa/Mridvamsha yields prophetic insight",
+      "title_hi": "शुक्र-बुध शुभांश में दृष्ट व गुरु स्वांश/मृदंश में हों तो त्रिकालज्ञी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "VE.conjoined_with_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.in_benefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.in_own_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.in_mridvamsa",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-052-VE-ME-JU-TRIKALAJNA-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers deep insight into past, present, and future trends (trikalajna).",
+          "hi": "जातक त्रिकालज्ञ (भूत-वर्तमान-भविष्य का गहन ज्ञाता) होता है।",
+          "domains": [
+            "spirituality",
+            "education",
+            "personality"
+          ],
+          "events": [
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-053-FIRST-CHILD-SON-MALE-YOGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:54",
+      "verse_start": "54",
+      "verse_end": "54",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Masculine planets, signs, and navamsha of 5th lord indicate virtuous son first",
+      "title_hi": "पुंग्रह, पुंराशि व पुंनवांश में पंचमेश तथा शुभांश/शुभदृष्टि होने पर प्रथम सुपुत्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_odd_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_odd_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-053-FIRST-CHILD-SON-MALE-YOGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical indication of a virtuous male child as firstborn.",
+          "hi": "प्रथम संतान सुपुत्र होने का शास्त्रीय संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-054-FIRST-CHILD-DAUGHTER-FEMALE-YOGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:55",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Feminine planets, signs, and 5th house/lord indicate daughter first",
+      "title_hi": "स्त्रीराशि, स्त्रीग्रह व स्त्रीभाव में पंचमेश होने पर प्रथम कन्या",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_even_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_even_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-054-FIRST-CHILD-DAUGHTER-FEMALE-YOGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical indication of a daughter as firstborn; neutral amsa yields mixed/neutral indication.",
+          "hi": "प्रथम संतान कन्या होने का शास्त्रीय संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "childbirth"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second clause notes neutral/eunuch amsa (shandhamsha) separately."
+      ]
+    },
+    {
+      "rule_id": "SC-05-055-PROGENY-COUNT-ASHTAKAVARGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:56",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_METHOD",
+      "confidence": "HIGH",
+      "title_en": "Number of children estimated from Ashtakavarga bindus in 5th from karaka/lagna",
+      "title_hi": "कारक या लग्न से पंचम में बिंदु संख्या से संतान संख्या का अनुमान",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "ashtakavarga.h5_from_JU_or_lagna.valid_bindus",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-055-PROGENY-COUNT-ASHTAKAVARGA-O01",
+          "polarity": "NEUTRAL",
+          "en": "Estimate count of children using Ashtakavarga bindus in 5th from Jupiter/lagna after excluding debilitated, enemy, and combust planet bindus.",
+          "hi": "नीच, शत्रु व अस्त ग्रहों के बिंदु घटाकर कारक या पंचम स्थान के बिंदुओं से संतान संख्या जाननी चाहिए।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical quantitative heuristic; not a strict modern birth-count guarantee."
+      ]
+    },
+    {
+      "rule_id": "SC-05-056-H1L-H5L-FRIENDSHIP-CHILD-BOND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:58",
+      "verse_start": "58",
+      "verse_end": "58",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mutual relationship of 1st and 5th lords indicates harmony or friction with child",
+      "title_hi": "लग्नेश और पंचमेश की मैत्री/शत्रुता/समता के अनुसार संतान से संबंध",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_lord.1.relationship_with_house_lord_5",
+        "value": "FRIEND"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-056-H1L-H5L-FRIENDSHIP-CHILD-BOND-O01",
+          "polarity": "SUPPORT",
+          "en": "Friendship between lagna lord and 5th lord yields amity with children; enmity yields friction; neutrality yields balanced relations.",
+          "hi": "लग्नेश-पंचमेश में मित्रता होने से संतान से मित्रता, शत्रुता से विरोध और समता से सामान्य संबंध होते हैं।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Three-way mapping in verse: friend -> amity, enemy -> friction, neutral -> neutral."
+      ]
+    },
+    {
+      "rule_id": "SC-05-057-H1L-H5L-EXCHANGE-DEVOTED-CHILD",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:59",
+      "verse_start": "59",
+      "verse_end": "59",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "1st and 5th lords in mutual aspect or sign/navamsha exchange yield devoted child",
+      "title_hi": "लग्नेश-पंचमेश परस्पर दृष्ट या राशि/नवांश परिवर्तन में हों तो सेवाभावी संतान",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.mutual_aspect_with_house_lord_5",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.parivartana_with_house_lord_5",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.d9_parivartana_with_house_lord_5",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-057-H1L-H5L-EXCHANGE-DEVOTED-CHILD-O01",
+          "polarity": "SUPPORT",
+          "en": "Children are attentive, caring, and supportive of the native.",
+          "hi": "संतान माता-पिता की सेवा और शुश्रूषा करने वाली होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-058-H5L-IN-H1-OR-H1L-IN-H5-OBEDIENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:60",
+      "verse_start": "60",
+      "verse_end": "60",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in/aspecting lagna or lagna lord in 5th yields obedient child",
+      "title_hi": "पंचमेश लग्न में/लग्नदृष्ट हो या लग्नेश पंचम में हो तो आज्ञाकारी संतान",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspects_house_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-058-H5L-IN-H1-OR-H1L-IN-H5-OBEDIENT-O01",
+          "polarity": "SUPPORT",
+          "en": "Children are obedient and respect the native's guidance.",
+          "hi": "संतान आज्ञाकारी और वशानुगत होती है।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-059-H5L-DUSTHANA-MA-RA-ANTAGONIST",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:61",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in dusthana aspected by lagna lord, Mars, and Rahu yields hostile child",
+      "title_hi": "दुःस्थान में पंचमेश लग्नेश, मंगल व राहु से दृष्ट हो तो संतान पितृविरोधी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.5.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_house_lord_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.aspected_by_RA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-059-H5L-DUSTHANA-MA-RA-ANTAGONIST-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of ongoing criticism or hostility from children toward the father.",
+          "hi": "संतान द्वारा पिता की आलोचना या विरोध करने का संकेत।",
+          "domains": [
+            "children",
+            "family"
+          ],
+          "events": [
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-060-H5-JU-VE-SU-ORGANIZER",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:62",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house connected with Jupiter, Venus, or Sun makes native a unifier/organizer",
+      "title_hi": "पंचम भाव गुरु, शुक्र या सूर्य से युक्त हो या उनकी राशि हो तो योजयिता",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "JU.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.house",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.house",
+            "value": 5
+          },
+          {
+            "op": "IN",
+            "fact": "house.5.lord",
+            "value": [
+              "JU",
+              "VE",
+              "SU"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-060-H5-JU-VE-SU-ORGANIZER-O01",
+          "polarity": "SUPPORT",
+          "en": "Native acts as a connector, organizer, or brings people/efforts together.",
+          "hi": "जातक लोगों और कार्यों को जोड़ने वाला (योजयिता) होता है।",
+          "domains": [
+            "personality",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Term 'yojayita' literally means one who joins/organizes/arranges."
+      ]
+    },
+    {
+      "rule_id": "SC-05-061-H3L-H3-H5L-H4-HOSPITALITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:63",
+      "verse_start": "63",
+      "verse_end": "63",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "3rd lord in 3rd and 5th lord in 4th with benefic/exalted planet confers hospitality",
+      "title_hi": "तृतीयेश तृतीय में और पंचमेश चतुर्थ में शुभ/उच्चयुक्त हो तो भोजयिता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.3.house",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.house",
+            "value": 4
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.with_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.5.with_exalted_planet",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-061-H3L-H3-H5L-H4-HOSPITALITY-O01",
+          "polarity": "SUPPORT",
+          "en": "Native generously feeds and hosts others.",
+          "hi": "जातक दूसरों को भोजन कराने वाला और आतिथ्यप्रेमी होता है।",
+          "domains": [
+            "family",
+            "status",
+            "personality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-062-H5L-BENEFIC-FOOD-CHARITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:64",
+      "verse_start": "64",
+      "verse_end": "64",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord well-placed with benefics inspires food charity",
+      "title_hi": "पंचमेश शुभ स्थिति में व शुभयुक्त हो तो अन्नदान परायण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.in_benefic_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-062-H5L-BENEFIC-FOOD-CHARITY-O01",
+          "polarity": "SUPPORT",
+          "en": "Native is consistently inclined toward food charity (annadana).",
+          "hi": "जातक नित्य अन्नदान करने में तत्पर रहता है।",
+          "domains": [
+            "spirituality",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'yuktishe' likely refers to a parallel lord or textual variant for 'bhuktishe/bhogyishe'."
+      ]
+    },
+    {
+      "rule_id": "SC-05-063-H5-MALEFIC-HEART-AILMENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:65",
+      "verse_start": "65",
+      "verse_end": "65",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th house (heart) and its lord afflicted/hemmed by malefics indicate heart ailment",
+      "title_hi": "पंचम भाव (हृदय) व पंचमेश पापयुक्त व पापमध्य हों तो हृदयरोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.5.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.with_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.5.papakartari",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-063-H5-MALEFIC-HEART-AILMENT-O01",
+          "polarity": "CAUTION",
+          "en": "Classical health caution indicating vulnerability to cardiac/chest ailments.",
+          "hi": "हृदय या वक्षस्थल संबंधी रोग की शास्त्रीय सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-064-H5L-D9-LORD-CRUEL-D60-HEART-SURGERY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:66",
+      "verse_start": "66",
+      "verse_end": "66",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Navamsha lord of 5th lord in cruel D60 and aspected by cruel planet indicates heart injury/surgery",
+      "title_hi": "पंचमेश के नवांशेश क्रूर षष्ट्यंश व क्रूरदृष्ट हों तो हृदय में शल्य/पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d9_lord.in_cruel_d60",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.d9_lord.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-064-H5L-D9-LORD-CRUEL-D60-HEART-SURGERY-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates risk of sharp/surgical affliction involving the heart region.",
+          "hi": "हृदय प्रदेश में शल्य या तीक्ष्ण कष्ट की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-065-H5L-IN-H8-DEB-HEART-AILMENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:67",
+      "verse_start": "67",
+      "verse_end": "67",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "5th lord in 8th, with 8th lord, or debilitated/enemy/combust warns of heart ailment",
+      "title_hi": "पंचमेश अष्टम में, अष्टमेशयुक्त या नीच/शत्रु/अस्त हो तो हृदयरोग",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.conjoined_with_house_lord_8",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.5.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY_SIGN"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.5.is_combust",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-065-H5L-IN-H8-DEB-HEART-AILMENT-O01",
+          "polarity": "CAUTION",
+          "en": "Classical warning of cardiac/emotional strain requiring health vigilance.",
+          "hi": "हृदय संबंधी कष्ट के प्रति सावधानी का संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-066-H6L-MALEFIC-H1-H8-WOUND",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:69",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord with malefic in 1st, 8th, or 10th causes body wound/scar",
+      "title_hi": "क्रूरयुक्त षष्ठेश लग्न, अष्टम या दशम में हो तो शरीर में व्रण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.with_malefic",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.6.house",
+            "value": [
+              1,
+              8,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-066-H6L-MALEFIC-H1-H8-WOUND-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates wounds, scars, or surgical marks on the body (benefic aspect modifies outcome).",
+          "hi": "शरीर में व्रण या घाव का संकेत; शुभ दृष्टि होने पर प्रभाव भिन्न/कम हो सकता है।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'vranapradoge' at end of line; benefic aspect clause noted."
+      ]
+    },
+    {
+      "rule_id": "SC-05-067-H1L-MA-ME-H4-H12-ANAL-AILMENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:72",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord, Mars, Mercury together in 4th or 12th aspecting 6th indicate anal ailment",
+      "title_hi": "लग्नेश, मंगल व बुध चतुर्थ या व्यय में षष्ठ को देखते हों तो अपानरोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.1.house",
+            "value": [
+              4,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.conjoined_with_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.conjoined_with_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.aspects_house_6",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-067-H1L-MA-ME-H4-H12-ANAL-AILMENT-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates risk of lower-digestive/anal ailments (apanaroga).",
+          "hi": "अपान (गुदा/पाचन) संबंधी रोग की संभावना।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-068-MO-ME-H1L-RA-KE-H1-SKIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:73",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon, Mercury, lagna lord with Rahu/Ketu in lagna warn of skin disorder",
+      "title_hi": "चन्द्र, बुध, लग्नेश राहु-केतु सहित लग्न में हों तो कुष्ठरोग की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.house",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "RA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "KE.house",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-068-MO-ME-H1L-RA-KE-H1-SKIN-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of chronic skin disorder (kushtha); benefic aspect modifies severity.",
+          "hi": "त्वचा/कुष्ठ रोग की शास्त्रीय सावधानी; शुभ दृष्टि प्रभाव को परिवर्तित कर सकती है।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear word 'vaishyam' likely OCR variant for a qualifier of kushtha."
+      ]
+    },
+    {
+      "rule_id": "SC-05-069-ALL-PLANETS-EXCEPT-H1L-IN-H1",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:74",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets except lagna lord placed in lagna warn of skin disorder",
+      "title_hi": "लग्नेश को छोड़कर सभी ग्रह लग्न में हों तो कुष्ठरोग की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "NEQ",
+            "fact": "house_lord.1.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house.1.contains_all_other_planets",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-069-ALL-PLANETS-EXCEPT-H1L-IN-H1-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of skin affliction; text notes the same rule applies to relatives via their karakas.",
+          "hi": "लग्नेश के अतिरिक्त समस्त ग्रह लग्न में हों तो त्वचा रोग का संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-070-SKIN-DISORDER-DOSHA-BY-PLANET",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:75",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Skin disorder dosha determined by Mars (pitta), Saturn (cold/vata), or Sun (blood)",
+      "title_hi": "मंगल से पैत्तिक, शनि से शीत/वातज और सूर्य से रक्तज कुष्ठरोग",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house.1.afflicting_planet",
+        "value": [
+          "MA",
+          "SA",
+          "SU"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-070-SKIN-DISORDER-DOSHA-BY-PLANET-O01",
+          "polarity": "CAUTION",
+          "en": "Mars indicates bilious/inflammatory skin issues; Saturn indicates cold/chronic; Sun indicates blood-related skin issues.",
+          "hi": "मंगल के योग से पैत्तिक, शनि के योग से शीत/वातज और सूर्य के योग से रक्तज त्वचा रोग कहा जाता है।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-071-H1L-H6L-SU-MO-MA-AILMENTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:76",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord and 6th lord with Sun (fever), Moon (water), or Mars (injury/boils)",
+      "title_hi": "लग्नेश व षष्ठेश सूर्ययुक्त ज्वर, चन्द्रयुक्त जलरोग, मंगलयुक्त युद्ध/स्फोट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.conjoined_with_house_lord_6",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_SU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_MO",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_MA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-071-H1L-H6L-SU-MO-MA-AILMENTS-O01",
+          "polarity": "CAUTION",
+          "en": "Conjunction with Sun warns of fever; Moon warns of water-related illness/swelling; Mars warns of injury, boils, or conflict.",
+          "hi": "सूर्य के साथ ज्वर, चन्द्र के साथ जल से कष्ट व मंगल के साथ चोट, विस्फोट या संघर्ष की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk",
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-072-H1L-H6L-ME-JU-VE-SA-OUTCOMES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:77",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord and 6th lord with Mercury, Jupiter, Venus, or Saturn give distinct health outcomes",
+      "title_hi": "लग्नेश-षष्ठेश बुध/गुरु/शुक्र/शनि युक्त होने पर क्रमशः मानसिक, निरोगता, दांपत्य व वात परिणाम",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.conjoined_with_house_lord_6",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_ME",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_JU",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_VE",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_SA",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-072-H1L-H6L-ME-JU-VE-SA-OUTCOMES-O01",
+          "polarity": "MIXED",
+          "en": "With Mercury: mental distress; with Jupiter: freedom from disease (supportive); with Venus: spouse trouble; with Saturn: lower-limb/vata ailment.",
+          "hi": "बुध से मानसिक रोग, गुरु से निरोगता (शुभ), शुक्र से पत्नी को कष्ट और शनि से वात/निचले अंग का रोग।",
+          "domains": [
+            "health",
+            "marriage"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-073-H1L-H6L-NODES-HAZARDS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:78",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord and 6th lord with Rahu/Ketu warn of poison, theft, fire, or accidents",
+      "title_hi": "लग्नेश-षष्ठेश राहु/केतुयुक्त हों तो सर्प, चोर, अग्नि व वातभय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.conjoined_with_house_lord_6",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_RA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.conjoined_with_KE",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-073-H1L-H6L-NODES-HAZARDS-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of snake/poison hazards, theft, fire, wind/nerve issues, and accidents.",
+          "hi": "सर्प/विष पीड़ा, चोर-अग्नि भय और वातजन्य दुर्घटना की चेतावनी।",
+          "domains": [
+            "health",
+            "legal"
+          ],
+          "events": [
+            "accident_risk",
+            "theft_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Last pada transitions into v12 (6th lord with Mercury & Gulika in lagna)."
+      ]
+    },
+    {
+      "rule_id": "SC-05-074-H6L-MA-NO-BENEFIC-H7L-VE-H6",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:79",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord with Mars without benefic aspect warns of genital ailment; 7th lord+Venus in 6th affects spouse",
+      "title_hi": "शुभदृष्टिहीन मंगल-षष्ठेश से लिंगरोग; षष्ठ में सप्तमेश-शुक्र से दांपत्य क्षमता में कमी",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.conjoined_with_MA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.aspected_by_benefic",
+                "value": false
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.7.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "VE.house",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-074-H6L-MA-NO-BENEFIC-H7L-VE-H6-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of genital injury/surgery (Mars+6th lord unmitigated) or marital potency/fertility difficulty (7th lord+Venus in 6th).",
+          "hi": "जननांग संबंधी रोग/शल्य अथवा दांपत्य प्रजनन क्षमता में कमी की सावधानी।",
+          "domains": [
+            "health",
+            "marriage"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-075-H6L-H1L-SA-NODES-CONFINEMENT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:80",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th and lagna lords with Saturn (or Rahu/Ketu) in kendra/trikona warn of confinement",
+      "title_hi": "षष्ठेश-लग्नेश शनि या राहु-केतु सहित केन्द्र/त्रिकोण में हों तो बंधन योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.conjoined_with_house_lord_1",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "house_lord.6.house",
+            "value": [
+              1,
+              4,
+              7,
+              10,
+              5,
+              9
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.conjoined_with_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.conjoined_with_RA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.conjoined_with_KE",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-075-H6L-H1L-SA-NODES-CONFINEMENT-O01",
+          "polarity": "CAUTION",
+          "en": "Classical confinement/imprisonment (bandhana) yoga; stronger with Rahu/Ketu (fetters).",
+          "hi": "बंधन अथवा कारावास (निगड) का शास्त्रीय योग।",
+          "domains": [
+            "legal",
+            "career"
+          ],
+          "events": [
+            "confinement_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-076-TIMING-KARAKA-BHAVA-DASHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:81",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_METHOD",
+      "confidence": "HIGH",
+      "title_en": "Relative-specific results manifest in the dasha or antardasha of the relevant karaka/house lord",
+      "title_hi": "पित्रादि संबंधी फल संबंधित कारक/भावेश की दशा या अंतर्दशा में प्रकट होते हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.active_planet.is_relevant_karaka_or_lord",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-076-TIMING-KARAKA-BHAVA-DASHA-O01",
+          "polarity": "NEUTRAL",
+          "en": "Timing principle: afflictions or results indicated for father and other relatives ripen during the dasha or antardasha of the corresponding house lord or karaka.",
+          "hi": "काल-निर्धारण सूत्र: पिता आदि संबंधियों के फल उनके कारक या भावेश की महादशा/अंतर्दशा (परिपाककाल) में फलित होते हैं।",
+          "domains": [
+            "family",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Unclear span 'pitradinatkarakabhavanathaih' read as 'pitradinam karakabhavanathaih'."
+      ]
+    },
+    {
+      "rule_id": "SC-05-077-HAND-INJURY-SA-H9-JU-H3-SU-8-12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:82",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in 9th or Jupiter in 3rd with Sun in 8th/12th warns of hand injury",
+      "title_hi": "नवम में शनि या तृतीय में गुरु व अष्टम/व्यय में सूर्य से कर-हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "SA.house",
+                "value": 9
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.house",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "SU.house",
+            "value": [
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-077-HAND-INJURY-SA-H9-JU-H3-SU-8-12-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of hand/arm injury or loss.",
+          "hi": "हाथ/भुजा में गंभीर चोट या हानि की शास्त्रीय सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second line continues into v16 regarding Moon in 7th/8th with Mars/Jupiter."
+      ]
+    },
+    {
+      "rule_id": "SC-05-078-FOOT-INJURY-RA-SA-ME-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:83",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu, Saturn, and Mercury in 10th house warn of foot injury/loss",
+      "title_hi": "दशम भाव में राहु, शनि व बुध से पदच्छेद (पैर में चोट) योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "RA.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.house",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-078-FOOT-INJURY-RA-SA-ME-H10-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of serious foot/leg injury.",
+          "hi": "पैर में गंभीर चोट या अंग-हानि की शास्त्रीय सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second line feeds directly into v17 (head injury in cruel shashtyamsha)."
+      ]
+    },
+    {
+      "rule_id": "SC-05-079-HEAD-INJURY-CRUEL-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:84",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun aspected by Venus/Jupiter with Mars/Saturn/Rahu in cruel D60 warns of head injury",
+      "title_hi": "क्रूर षष्ट्यंश में मंगल/शनि/राहु व शुक्र-गुरु दृष्ट सूर्य से शिर-हानि",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_VE",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_JU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.conjoined_with_RA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.in_cruel_d60",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-079-HEAD-INJURY-CRUEL-D60-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of head injury (shirashcheda).",
+          "hi": "सिर में गंभीर चोट या आघात की शास्त्रीय चेतावनी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second line mentions Saturn in lagna, Rahu in 7th, Venus in 10th with unclear phrase 'karmanvitam'."
+      ]
+    },
+    {
+      "rule_id": "SC-05-080-WANING-MO-H7-LIMB-INJURY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:85",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon in 7th house warns of hand/foot injury",
+      "title_hi": "सप्तम भाव में क्षीण चन्द्र से हाथ-पैर में चोट की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-080-WANING-MO-H7-LIMB-INJURY-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of injury to hands or feet.",
+          "hi": "हाथ या पैर में चोट या अंग-हानि की शास्त्रीय सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second half cites Mars in lagna/own navamsha with Sun and waning Moon."
+      ]
+    },
+    {
+      "rule_id": "SC-05-081-RA-ME-COMBUST-ABDOMEN-INJURY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:86",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu and Mercury combust by Sun warn of abdominal wound/incision",
+      "title_hi": "राहु-बुध के सूर्य से अस्त होने पर उदर भेद की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "ME.conjoined_with_RA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.is_combust",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-081-RA-ME-COMBUST-ABDOMEN-INJURY-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of abdominal wound or surgical incision.",
+          "hi": "उदर में घाव या शल्य-भेद की शास्त्रीय सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Second line links into v20."
+      ]
+    },
+    {
+      "rule_id": "SC-05-082-SA-H1-RA-SU-DARK-MO-ABDOMEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:87",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in lagna without benefic aspect with Rahu, Sun, and Amavasya Moon warns of weapon wound to abdomen",
+      "title_hi": "शुभदृष्टिहीन शनि लग्न में व राहु-सूर्य-अमावस चन्द्र से कुक्षि में शस्त्रघात",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjoined_with_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjoined_with_RA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-082-SA-H1-RA-SU-DARK-MO-ABDOMEN-O01",
+          "polarity": "CAUTION",
+          "en": "Continuation of v19: warns of abdominal injury by sharp instrument/weapon.",
+          "hi": "उदर प्रदेश में शस्त्र से आघात या शल्यक्रिया की शास्त्रीय चेतावनी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-083-WANING-MO-RA-SA-HEAD-SHORT-STATURE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:88",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning Moon aspected by Rahu and Saturn warns of head injury; Saturn in lagna with Mercury in own sign indicates short stature",
+      "title_hi": "राहुदृष्ट क्षीण चन्द्र व शनि से सिर में चोट; लग्न में शनि व स्वगृही बुध से अति ह्रस्व कद",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MO.is_waning",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.aspected_by_RA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.is_afflicted",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "SA.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.dignity",
+                "value": "OWN_SIGN"
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.house",
+                "value": 4
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-083-WANING-MO-RA-SA-HEAD-SHORT-STATURE-O01",
+          "polarity": "CAUTION",
+          "en": "First yoga warns of head injury; second yoga (Saturn in lagna, Mercury own sign, Mars+Mercury in 4th) classically indicates very short stature.",
+          "hi": "प्रथम योग सिर में चोट का संकेत; द्वितीय योग अति ह्रस्व (छोटे) कद का शास्त्रीय संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-084-MO-DUSTHANA-H1L-SA-GULIKA-DURMARANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:89",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 6th/8th/12th aspected by lagna lord with Saturn and Gulika warns of harsh death",
+      "title_hi": "षष्ठ/अष्टम/व्यय में चन्द्र लग्नेशदृष्ट व शनि-मांदि-गुलिकयुक्त हो तो दुर्मरण योग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              6,
+              8,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_house_lord_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjoined_with_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjoined_with_gulika",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-084-MO-DUSTHANA-H1L-SA-GULIKA-DURMARANA-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of unnatural or difficult death (durmarana).",
+          "hi": "दुर्मरण अथवा कठिन अंत की शास्त्रीय सावधानी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-085-SA-DEB-ENEMY-CRUEL-D60-DURMARANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:90",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in debilitated/enemy/combust amsa, malefic-aspected, cruel D60 warns of harsh death",
+      "title_hi": "नीच/शत्रु/अस्त अंशस्थ शनि पापदृष्ट व क्रूर षष्ट्यंश में हो तो दुर्मरण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "SA.dignity",
+            "value": [
+              "DEBILITATED",
+              "ENEMY_SIGN"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.in_cruel_d60",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-085-SA-DEB-ENEMY-CRUEL-D60-DURMARANA-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of unnatural or difficult death (durmarana).",
+          "hi": "दुर्मरण अथवा कठिन अंत की शास्त्रीय सावधानी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-086-H8L-PASHA-SARPA-D3-DEATH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:91",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord in Pasha or Sarpa drekkana warns of death via disease or binding",
+      "title_hi": "अष्टमेश पाश या सर्पादि द्रेष्काण में हो तो व्याधि या बंधन से मरण",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_lord.8.d3_nature",
+        "value": "PASHA_SARPA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-086-H8L-PASHA-SARPA-D3-DEATH-O01",
+          "polarity": "CAUTION",
+          "en": "Classical indication of mortality risk associated with chronic disease or binding/strangulation.",
+          "hi": "रोग या बंधन (उद्बंधन) से मरण की शास्त्रीय सावधानी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Unclear compound 'vyadhirudvandhanmaranam' read as 'disease or hanging/binding'."
+      ]
+    },
+    {
+      "rule_id": "SC-05-087-H8L-D3-LORD-SA-GULIKA-WEAPON",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:92",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Drekkana lord of 8th lord or Saturn joined with Saturn/Mandi/Gulika warns of weapon danger",
+      "title_hi": "अष्टमेश के द्रेष्काणेश या शनि के शनि-मांदि-गुलिक से युक्त होने पर आयुध भय",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.d3_lord.conjoined_with_SA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.conjoined_with_gulika",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.d3_lord.conjoined_with_gulika",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-087-H8L-D3-LORD-SA-GULIKA-WEAPON-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of severe danger from weapons/sharp instruments.",
+          "hi": "आयुध (शस्त्र) से गंभीर आघात या प्राणभय की शास्त्रीय सावधानी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk",
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR 'hryudhanmaranam' likely corresponds to 'hyayudhanmaranam' (death by weapon)."
+      ]
+    },
+    {
+      "rule_id": "SC-05-088-H6L-H8L-MA-H3L-BATTLE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:93",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th/8th lord or Mars with 3rd lord, Saturn/Mandi/Gulika in cruel amsa warns of conflict fatality",
+      "title_hi": "षष्ठेश/अष्टमेश या मंगल तृतीयेश, शनि-मांदि-गुलिक व क्रूरांश में हो तो युद्ध में मरण",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.conjoined_with_house_lord_3",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.conjoined_with_house_lord_3",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.conjoined_with_house_lord_3",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.conjoined_with_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.in_cruel_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-088-H6L-H8L-MA-H3L-BATTLE-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of fatal danger in battle or violent conflict.",
+          "hi": "युद्ध या भीषण संघर्ष में प्राणहानि की शास्त्रीय चेतावनी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk",
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-089-D3-LORD-SA-MA-SIGN-BATTLE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:94",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Drekkana lord with Saturn and Mars in Mars's sign/navamsha warns of conflict fatality",
+      "title_hi": "शनियुक्त द्रेष्काणेश मंगल से दृष्ट/युक्त व मंगल की राशि/नवांश में हो तो युद्ध में मरण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.d3_lord.conjoined_with_SA",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.d3_lord.conjoined_with_MA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.8.d3_lord.aspected_by_MA",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.8.d3_lord.in_MA_sign_or_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-089-D3-LORD-SA-MA-SIGN-BATTLE-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of fatal danger in battle or conflict.",
+          "hi": "युद्ध या संघर्ष में मृत्यु की शास्त्रीय सावधानी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk",
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-090-SU-MA-MUTUAL-EXCHANGE-DUEL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:95",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Mars mutually aspecting or in sign/navamsha exchange warn of duel fatality",
+      "title_hi": "सूर्य और मंगल परस्पर दृष्ट या राशि/नवांश परिवर्तन में हों तो द्वंद्वयुद्ध से मरण",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "SU.mutual_aspect_with_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.parivartana_with_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.d9_parivartana_with_MA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-090-SU-MA-MUTUAL-EXCHANGE-DUEL-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of severe danger from duel, confrontation, or direct combat.",
+          "hi": "द्वंद्वयुद्ध या सीधे संघर्ष में गंभीर प्राणभय की चेतावनी।",
+          "domains": [
+            "longevity",
+            "legal"
+          ],
+          "events": [
+            "vitality_risk",
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-091-H8-MANY-MALEFICS-MA-D60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:96",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Multiple malefics in 8th in Mars's sign/navamsha and cruel D60 warn of sudden death",
+      "title_hi": "अष्टम में मंगल राशि/नवांश व क्रूर षष्ट्यंशगत अनेक पाप ग्रह हों तो सद्यः मरण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.8.multiple_malefics",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.8.in_MA_sign_or_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.8.in_cruel_d60",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-091-H8-MANY-MALEFICS-MA-D60-O01",
+          "polarity": "CAUTION",
+          "en": "Classical balarishta/sudden-death caution requiring full longevity synthesis.",
+          "hi": "सद्यः (शीघ्र/आकस्मिक) मरण की शास्त्रीय सावधानी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-092-ALL-BENEFICS-AFFLICTED-DEFEATED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:97",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All benefics debilitated/combust/enemy, defeated in war, malefic amsa warns of sudden death",
+      "title_hi": "सभी शुभ ग्रह नीच/अस्त/शत्रु, युद्ध में पराजित व पापांशगत हों तो सद्यः मरण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "benefics.all_weak_or_afflicted",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "benefics.defeated_in_war",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-092-ALL-BENEFICS-AFFLICTED-DEFEATED-O01",
+          "polarity": "CAUTION",
+          "en": "Severe lack of benefic protection classically warns of sudden fatality.",
+          "hi": "शुभ ग्रहों की रक्षा के अभाव में आकस्मिक मरण की शास्त्रीय चेतावनी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-093-SA-RA-SU-H8L-ASPECT-CRUEL-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:98",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn, Rahu, and Sun aspected by 8th lord in cruel amsa and combust warn of sudden death",
+      "title_hi": "शनि, राहु व सूर्य अष्टमेश से दृष्ट, क्रूरांशगत व अस्त हों तो सद्यः मरण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.aspected_by_house_lord_8",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.aspected_by_house_lord_8",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.aspected_by_house_lord_8",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.in_cruel_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-093-SA-RA-SU-H8L-ASPECT-CRUEL-D9-O01",
+          "polarity": "CAUTION",
+          "en": "Classical sudden-death caution when Saturn, Rahu, and Sun are afflicted by the 8th lord.",
+          "hi": "सद्यः मरण की शास्त्रीय सावधानी।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-094-H6-SU-MALEFIC-NAVEL-PITTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:99",
+      "verse_start": "32",
+      "verse_end": "32",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun in 6th house joined and aspected by malefics warns of bilious navel ulcer",
+      "title_hi": "रोगस्थान (षष्ठ) में सूर्य पापयुक्त व पापदृष्ट हो तो नाभि में पैत्तिक व्रण",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SU.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-094-H6-SU-MALEFIC-NAVEL-PITTA-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of pitta/inflammatory ulcer or wound near the navel.",
+          "hi": "नाभि प्रदेश में पैत्तिक व्रण या सूजन का संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "OCR 'ragasthanagate' is clearly 'rogasthanagate' (6th house)."
+      ]
+    },
+    {
+      "rule_id": "SC-05-095-H6-MO-VATA-MA-RAKTAPITTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:100",
+      "verse_start": "33",
+      "verse_end": "33",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted Moon in 6th warns of vata disorder; afflicted Mars warns of raktapitta",
+      "title_hi": "षष्ठ में क्रूरदृष्ट चन्द्र से वात रोग और मंगल से रक्तपित्त रोग",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MO.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MA.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "MA.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-095-H6-MO-VATA-MA-RAKTAPITTA-O01",
+          "polarity": "CAUTION",
+          "en": "Afflicted Moon in 6th gives vata ailments; afflicted Mars gives blood-bile (raktapitta) issues.",
+          "hi": "षष्ठ में पापदृष्ट चन्द्र से वात पीड़ा और मंगल से रक्तपित्त रोग होता है।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-096-H6-ME-JU-VE-AILMENTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:101",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted Mercury in 6th gives phlegm-vata; Jupiter gives abscess; Venus gives diarrhea/dysentery",
+      "title_hi": "षष्ठ में बुध से श्लेष्मवात, गुरु से विद्रधि व शुक्र से मूलातिसार",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "ME.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "JU.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "VE.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "VE.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-096-H6-ME-JU-VE-AILMENTS-O01",
+          "polarity": "CAUTION",
+          "en": "Mercury: phlegm-vata; Jupiter: abscess (vidradhi); Venus: acute diarrhea/dysentery (mulatisara).",
+          "hi": "बुध से श्लेष्मवात, गुरु से विद्रधि (फोड़ा) और शुक्र से अतिसार रोग की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-097-H6-SA-GULMA-NODES-BADHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:102",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted Saturn in 6th gives abdominal lump; Rahu/Ketu give subtle/mental affliction",
+      "title_hi": "षष्ठ में शनि से गुल्मरोग और राहु-केतु से पैशाचिकी बाधा",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "SA.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "SA.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "RA.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "KE.house",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-097-H6-SA-GULMA-NODES-BADHA-O01",
+          "polarity": "CAUTION",
+          "en": "Saturn warns of abdominal lump/gulma; Rahu/Ketu warn of subtle, psychological, or haunting-type affliction (paishachiki badha).",
+          "hi": "शनि से गुल्म रोग और राहु-केतु से मानसिक/पैशाचिकी बाधा की आशंका।",
+          "domains": [
+            "health",
+            "spirituality"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-098-H6-MO-MA-SU-AILMENTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:103",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon+Mars in 6th warn of confusion/anemia; Mars+Moon+Sun warn of colic/eruption",
+      "title_hi": "षष्ठ में चन्द्र-मंगल से भ्रांति/पांडुरोग; मंगल-चन्द्र-सूर्य से शूल/विसर्प रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.house",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-098-H6-MO-MA-SU-AILMENTS-O01",
+          "polarity": "CAUTION",
+          "en": "Moon+Mars in 6th: confusion or anemia; when also conjoined with Sun: colic pain or spreading skin eruption (visarpa).",
+          "hi": "चन्द्र-मंगल से भ्रम या पांडुरोग; सूर्य भी हो तो शूल व विसर्प रोग की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-099-H6-MA-ME-VE-MO-WASTING",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:104",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars+Mercury in 6th aspected by Venus/Moon in cruel amsa warns of wasting disease",
+      "title_hi": "षष्ठ में मंगल-बुध, शुक्र-चन्द्रदृष्ट व क्रूरांशगत हों तो क्षयरोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MA.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.aspected_by_VE",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.aspected_by_MO",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.in_cruel_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-099-H6-MA-ME-VE-MO-WASTING-O01",
+          "polarity": "CAUTION",
+          "en": "Classical caution of wasting/consumption disease (kshayaroga).",
+          "hi": "क्षय (कमजोरी/तपेदिक) रोग की शास्त्रीय सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-100-H6-SA-MA-SU-RA-CHRONIC-ILLNESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:105",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn+Mars in 6th aspected by Sun/Rahu with weak lagna lord indicates chronic illness",
+      "title_hi": "षष्ठ में शनि-मंगल सूर्य-राहुदृष्ट व लग्नेश बलहीन हो तो दीर्घरोगी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_RA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-100-H6-SA-MA-SU-RA-CHRONIC-ILLNESS-O01",
+          "polarity": "CAUTION",
+          "en": "Native is susceptible to prolonged or chronic illness (dirgharogi).",
+          "hi": "लंबे समय तक चलने वाले दीर्घरोग की संभावना।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-101-H6-SA-GULIKA-RESPIRATORY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:106",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn+Gulika in 6th aspected by Sun, Mars, Rahu without benefic indicates respiratory ailment",
+      "title_hi": "षष्ठ में शनि-गुलिक सूर्य-मंगल-राहुदृष्ट व शुभरहित हों तो श्वास-कास-क्षय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.has_gulika",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_RA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.has_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-101-H6-SA-GULIKA-RESPIRATORY-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of asthma, chronic cough, or wasting respiratory disease.",
+          "hi": "श्वास, खांसी व क्षय जैसे श्वसन रोगों की सावधानी।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-102-H6-MO-WATER-SIGN-URINARY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:107",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in watery sign in 6th with lord aspected by Mercury in watery sign warns of urinary difficulty",
+      "title_hi": "षष्ठ जलराशिस्थ चन्द्र व उसका स्वामी जलराशिस्थ बुध से दृष्ट हो तो मूत्रकृच्छ्र",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_water_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.sign_lord.aspected_by_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.in_water_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-102-H6-MO-WATER-SIGN-URINARY-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates vulnerability to urinary disorders (mutrakricchra).",
+          "hi": "मूत्रकृच्छ्र आदि मूत्र संबंधी रोग की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-103-H6-MO-H8-SA-H12-MALEFIC-CATARRH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:108",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 6th, Saturn in 8th, malefic in 12th, lagna lord in malefic amsa warns of nasal/catarrh ailment",
+      "title_hi": "षष्ठ में चन्द्र, अष्टम में शनि, व्यय में पाप व पापांशगत लग्नेश से पीनस रोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "house.12.has_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.in_malefic_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-103-H6-MO-H8-SA-H12-MALEFIC-CATARRH-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates chronic nasal congestion, sinus, or catarrh ailment (pinasa).",
+          "hi": "पीनस (साइनस/जुकाम) रोग की आशंका।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-104-WEAK-H6L-OR-MA-H1-HEAD-GULMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:109",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak 6th lord or Mars in lagna warns of head/face disease, tumor, or abscess",
+      "title_hi": "बलहीन षष्ठेश या लग्न में मंगल होने पर शिर/मुख रोग, गुल्म या विद्रधि",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.is_weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-104-WEAK-H6L-OR-MA-H1-HEAD-GULMA-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of headaches/head injury, facial disease, abdominal lump, or abscess.",
+          "hi": "सिरदर्द, मुख रोग, गुल्म या विद्रधि की संभावना।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-105-H6L-KENDRA-MALEFIC-ENEMIES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:111",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord in kendra aspected by malefic or many malefics in 6th brings enemy trouble",
+      "title_hi": "केन्द्र में पापदृष्ट षष्ठेश या षष्ठ में अनेक पाप ग्रहों से शत्रुपीड़ा",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "house_lord.6.house",
+                "value": [
+                  1,
+                  4,
+                  7,
+                  10
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.multiple_malefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-105-H6L-KENDRA-MALEFIC-ENEMIES-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates trouble, conflict, or harassment from enemies/opponents.",
+          "hi": "शत्रुओं या विरोधियों से पीड़ा का संकेत।",
+          "domains": [
+            "legal",
+            "career"
+          ],
+          "events": [
+            "enemy_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-106-H1L-H6L-EXCHANGE-SA-GULIKA-ENEMIES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:112",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "1st and 6th lord exchange with Saturn/Mandi/Gulika brings enemy trouble",
+      "title_hi": "लग्नेश-षष्ठेश का परिवर्तन व शनि-मांदि-गुलिक से शत्रुपीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.conjoined_with_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.conjoined_with_gulika",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-106-H1L-H6L-EXCHANGE-SA-GULIKA-ENEMIES-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates persistent trouble or litigation from enemies.",
+          "hi": "शत्रुओं से निरंतर पीड़ा और विवाद की आशंका।",
+          "domains": [
+            "legal",
+            "career"
+          ],
+          "events": [
+            "enemy_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-107-WEAK-H6L-MALEFIC-HEMMED-ENEMIES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:113",
+      "verse_start": "46",
+      "verse_end": "46",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak 6th lord aspected or hemmed by malefics brings enemy trouble",
+      "title_hi": "बलहीन षष्ठेश पापदृष्ट या पापमध्य हो तो शत्रुपीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.is_weak",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.aspected_by_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.papakartari",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-107-WEAK-H6L-MALEFIC-HEMMED-ENEMIES-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates trouble or pressure from enemies and competitors.",
+          "hi": "शत्रुओं व प्रतिस्पर्धियों से परेशानी का संकेत।",
+          "domains": [
+            "legal",
+            "career"
+          ],
+          "events": [
+            "enemy_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-108-H6L-DUSTHANA-STRONG-H1L-VICTORY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:114",
+      "verse_start": "47",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord in dusthana/debilitated/combust/enemy with strong lagna lord destroys enemies",
+      "title_hi": "दुःस्थान/नीच/अस्त/शत्रुगत षष्ठेश व बलवान लग्नेश से शत्रुनाश",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "house_lord.6.house",
+                "value": [
+                  6,
+                  8,
+                  12
+                ]
+              },
+              {
+                "op": "IN",
+                "fact": "house_lord.6.dignity",
+                "value": [
+                  "DEBILITATED",
+                  "ENEMY_SIGN"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.is_combust",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-108-H6L-DUSTHANA-STRONG-H1L-VICTORY-O01",
+          "polarity": "SUPPORT",
+          "en": "Native overcomes and defeats enemies/opponents decisively.",
+          "hi": "जातक बलवान होकर शत्रुओं पर विजय प्राप्त करता है।",
+          "domains": [
+            "legal",
+            "career",
+            "status"
+          ],
+          "events": [
+            "enemy_defeat"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-109-H6L-BENEFIC-ENEMY-FRIENDSHIP",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:115",
+      "verse_start": "48",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord conjoined/aspected by benefic in benefic sign turns enemies into friends",
+      "title_hi": "षष्ठेश शुभदृष्ट, शुभयुत व शुभराशि में हो तो शत्रु से मैत्री",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.in_benefic_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-109-H6L-BENEFIC-ENEMY-FRIENDSHIP-O01",
+          "polarity": "SUPPORT",
+          "en": "Conflict resolves into reconciliation and friendship with opponents.",
+          "hi": "शत्रुओं के साथ भी मित्रता और समझौता स्थापित होता है।",
+          "domains": [
+            "legal",
+            "status",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-110-H6L-WEAKER-THAN-H1L-BENEFIC-AMITY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:116",
+      "verse_start": "49",
+      "verse_end": "49",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord weaker than lagna lord and supported by benefics brings amity with enemies",
+      "title_hi": "लग्नेश से बलहीन व शुभयुक्त/शुभदृष्ट षष्ठेश से शत्रुमैत्री",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.weaker_than_house_lord_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-110-H6L-WEAKER-THAN-H1L-BENEFIC-AMITY-O01",
+          "polarity": "SUPPORT",
+          "en": "Opponents pose no lasting harm and turn amicable.",
+          "hi": "शत्रु शांत होकर मित्रवत् व्यवहार करते हैं।",
+          "domains": [
+            "legal",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-111-H1L-H6L-H8-OR-H1-KIN-TROUBLE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:117",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 8th aspected by 6th lord, or both in lagna, brings kin conflict",
+      "title_hi": "अष्टम में षष्ठेशदृष्ट लग्नेश या दोनों लग्न में हों तो ज्ञातिपीड़ा",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.house",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.aspected_by_house_lord_6",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.house",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-111-H1L-H6L-H8-OR-H1-KIN-TROUBLE-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates friction, disputes, or trouble from kinsmen/relatives (jnati-pida).",
+          "hi": "जाति-बिरादरी या संबंधियों (ज्ञातिजनों) से पीड़ा व मतभेद।",
+          "domains": [
+            "family",
+            "legal"
+          ],
+          "events": [
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-112-JU-VE-H1-H6L-MALEFIC-KIN-TROUBLE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:118",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter and Venus in lagna with 6th lord aspected by Saturn, Mars, Rahu bring kin trouble",
+      "title_hi": "लग्न में गुरु-शुक्र षष्ठेशयुक्त व शनि-मंगल-राहु से दृष्ट हों तो ज्ञातिपीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "house.1.aspected_by_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.1.aspected_by_MA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.1.aspected_by_RA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-112-JU-VE-H1-H6L-MALEFIC-KIN-TROUBLE-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates harassment or disputes involving kinsmen/relatives.",
+          "hi": "ज्ञातिजनों (संबंधियों) से पीड़ा और विवाद की आशंका।",
+          "domains": [
+            "family",
+            "legal"
+          ],
+          "events": [
+            "family_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-113-H1L-BENEFIC-H6-MO-KIN-HARMONY",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:119",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord with benefic, Moon/benefic in 6th, benefic in kendra/trikona bring kin harmony",
+      "title_hi": "शुभयुक्त लग्नेश, षष्ठ में चन्द्र/शुभ व केन्द्र/त्रिकोण में शुभ से ज्ञातिसुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.with_benefic",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MO.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "house.6.has_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "houses.kendra_trikona.has_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-113-H1L-BENEFIC-H6-MO-KIN-HARMONY-O01",
+          "polarity": "SUPPORT",
+          "en": "Native lives harmoniously and peacefully with kinsmen and relatives.",
+          "hi": "जातक अपने संबंधियों के साथ सुखपूर्वक जीवन व्यतीत करता है।",
+          "domains": [
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-114-H6L-EXALTED-BENEFIC-MANY-KIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:120",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord exalted/with Jupiter, joined/aspected by benefics in Mridvamsha gives many kinsmen",
+      "title_hi": "षष्ठेश उच्च/गुरुयुक्त, शुभयुक्त/शुभदृष्ट व मृदंशादि में हो तो अनेक ज्ञातिजन",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.conjoined_with_JU",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.with_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.in_mridvamsa",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-114-H6L-EXALTED-BENEFIC-MANY-KIN-O01",
+          "polarity": "SUPPORT",
+          "en": "Native has a large, supportive network of relatives/kinsmen.",
+          "hi": "जातक के अनेक और सहायक संबंधी/ज्ञातिजन होते हैं।",
+          "domains": [
+            "family",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-115-H6L-MALEFIC-CRUEL-KIN-LOSS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:121",
+      "verse_start": "54",
+      "verse_end": "54",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord with malefic, cruel amsa, debilitated/combust without benefic aspect brings kin decline",
+      "title_hi": "पापयुक्त, क्रूरांश/नीच/अस्त व शुभरहित षष्ठेश से ज्ञातिक्षय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.with_malefic",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.in_cruel_d9",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.dignity",
+                "value": "DEBILITATED"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.is_combust",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.aspected_by_benefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-115-H6L-MALEFIC-CRUEL-KIN-LOSS-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of decline, estrangement, or loss among kinsmen.",
+          "hi": "संबंधियों (ज्ञातियों) की हानि या उनसे दूरी का संकेत।",
+          "domains": [
+            "family"
+          ],
+          "events": [
+            "family_loss_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-116-H1L-PARAVATAMSA-OUTSHINES-KIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:122",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in Paravatamsha aspected by benefic or weak 6th lord elevates native above kinsmen",
+      "title_hi": "लग्नेश पारावतांश में शुभदृष्ट या षष्ठेश बलहीन हो तो ज्ञातियों से उत्कर्ष",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.in_paravatamsa",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.1.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.is_weak",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-116-H1L-PARAVATAMSA-OUTSHINES-KIN-O01",
+          "polarity": "SUPPORT",
+          "en": "Native rises in stature and prospers above kinsmen/rivals.",
+          "hi": "जातक अपने संबंधियों की तुलना में अधिक उन्नति और प्रतिष्ठा प्राप्त करता है।",
+          "domains": [
+            "status",
+            "family"
+          ],
+          "events": [
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-117-H9L-IN-H6-H6L-SA-MA-THEFT-FIRE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:123",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "9th lord in 6th aspected by 6th lord with Saturn+Mars warns of theft/fire trouble",
+      "title_hi": "षष्ठ में भाग्येश षष्ठेशदृष्ट व शनि-मंगलयुक्त षष्ठेश से चोर व अग्नि पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.9.aspected_by_house_lord_6",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.conjoined_with_SA",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.conjoined_with_MA",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-117-H9L-IN-H6-H6L-SA-MA-THEFT-FIRE-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of loss or disturbance caused by theft or fire.",
+          "hi": "चोरी अथवा अग्नि से हानि व पीड़ा की सावधानी।",
+          "domains": [
+            "finance",
+            "property",
+            "legal"
+          ],
+          "events": [
+            "theft_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-118-H6L-GOPURAMSA-BENEFACTOR-KIN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:124",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord in Gopuramsha aspected by Sun with strong lagna lord makes native benefactor to kin",
+      "title_hi": "षष्ठेश गोपुरांश में सूर्यदृष्ट और लग्नेश बली हो तो ज्ञातियों का उपकारक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.in_gopuramsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.aspected_by_SU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.1.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-118-H6L-GOPURAMSA-BENEFACTOR-KIN-O01",
+          "polarity": "SUPPORT",
+          "en": "Native supports and benefits relatives and extended family.",
+          "hi": "जातक अपने संबंधियों का भला और उपकार करने वाला होता है।",
+          "domains": [
+            "family",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-119-H6-BENEFIC-SAVORY-TASTE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:125",
+      "verse_start": "58",
+      "verse_end": "58",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in 6th aspected by benefic and 6th lord with benefic gives fondness for savory foods",
+      "title_hi": "षष्ठ में शुभ ग्रह शुभदृष्ट व शुभयुक्त षष्ठेश हो तो सूपदंश (स्वादिष्ट) प्रिय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house.6.has_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house.6.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.with_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-119-H6-BENEFIC-SAVORY-TASTE-O01",
+          "polarity": "NEUTRAL",
+          "en": "Native enjoys rich, savory condiments and well-seasoned food.",
+          "hi": "जातक स्वादिष्ट व्यंजन और सूपदंश (सहायक पकवान) का प्रेमी होता है।",
+          "domains": [
+            "personality",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-120-H6-JU-ME-MRIDVAMSA-SAVORY-TASTE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:126",
+      "verse_start": "59",
+      "verse_end": "59",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter or Mercury in 6th (or their signs in Mridvamsha) gives fondness for savory foods",
+      "title_hi": "षष्ठ में गुरु/बुध या उनकी राशि मृदंशादि में हो तो उपदंशप्रिय",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "JU.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.house",
+            "value": 6
+          },
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "house.6.lord",
+                "value": [
+                  "JU",
+                  "ME"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.in_mridvamsa",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-120-H6-JU-ME-MRIDVAMSA-SAVORY-TASTE-O01",
+          "polarity": "NEUTRAL",
+          "en": "Native consistently favors savory, tasty accompaniments and meals.",
+          "hi": "जातक नित्य स्वादिष्ट व्यंजन व उपदंश पसंद करता है।",
+          "domains": [
+            "personality",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-121-H6L-JU-VE-GOPURAMSA-SWEET",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:127",
+      "verse_start": "60",
+      "verse_end": "60",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter or Venus as 6th lord in Gopuramsha gives fondness for sweets",
+      "title_hi": "गुरु या शुक्र षष्ठेश होकर गोपुराद्यंश में हों तो मधुरप्रिय",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "house_lord.6.planet",
+            "value": [
+              "JU",
+              "VE"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.in_gopuramsa",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-121-H6L-JU-VE-GOPURAMSA-SWEET-O01",
+          "polarity": "NEUTRAL",
+          "en": "Native enjoys sweet foods and flavors.",
+          "hi": "जातक को मीठा (मधुर) भोजन विशेष प्रिय होता है।",
+          "domains": [
+            "personality",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-122-H6-VE-ME-BENEFIC-SWEET",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:128",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in 6th with Mercury, strong and benefic-aspected in benefic amsa, favors sweets",
+      "title_hi": "षष्ठ में बुधयुक्त शुक्र, बलवान व शुभदृष्ट/शुभांशस्थ हो तो मधुरभाक्",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "VE.house",
+            "value": 6
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.conjoined_with_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.in_benefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.is_strong",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-122-H6-VE-ME-BENEFIC-SWEET-O01",
+          "polarity": "NEUTRAL",
+          "en": "Native regularly enjoys sweet foods.",
+          "hi": "जातक सदैव मधुर भोजन का सेवन करता है।",
+          "domains": [
+            "personality",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-123-H6-ME-MALEFIC-OR-VE-ME-SOUR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:129",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic-aspected Mercury avoids sweets; Venus+Mercury in 6th favor sour tastes",
+      "title_hi": "पापदृष्ट बुध मधुररहित; षष्ठ में बुध-शुक्र युति अम्लप्रिय",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "ME.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.aspected_by_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "VE.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.house",
+                "value": 6
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-123-H6-ME-MALEFIC-OR-VE-ME-SOUR-O01",
+          "polarity": "NEUTRAL",
+          "en": "Malefic-aspected Mercury diminishes taste for sweets; Venus+Mercury in 6th give preference for sour foods.",
+          "hi": "पापदृष्ट बुध से मीठे में अरुचि; षष्ठ में शुक्र-बुध युति से खट्टे (अम्ल) स्वाद में रुचि।",
+          "domains": [
+            "personality",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-124-H6-VE-MA-SU-SOUR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:130",
+      "verse_start": "63",
+      "verse_end": "63",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in 6th aspected by/joined with Mars or Sun gives preference for sour tastes",
+      "title_hi": "षष्ठ में शुक्र मंगलयुक्त/मंगलदृष्ट या सूर्यदृष्ट हो तो अम्लभाक्",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "VE.house",
+            "value": 6
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "VE.aspected_by_MA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "VE.conjoined_with_MA",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "VE.aspected_by_SU",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-124-H6-VE-MA-SU-SOUR-O01",
+          "polarity": "NEUTRAL",
+          "en": "Native favors sour or tangy foods.",
+          "hi": "जातक खट्टे (अम्ल) भोजन का प्रेमी होता है।",
+          "domains": [
+            "personality",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-05-125-H6L-MA-NODES-DECEIT-THEFT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch05_scan_verified.jsonl:131",
+      "verse_start": "64",
+      "verse_end": "64",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "6th lord aspected by Mars, Rahu, Ketu, or in Mars's sign warns of deceit/theft",
+      "title_hi": "षष्ठेश मंगल, राहु-केतु से दृष्ट या मंगल राशि में हो तो छल/चौर्य पीड़ा",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_lord.6.aspected_by_MA",
+                "value": true
+              },
+              {
+                "any": [
+                  {
+                    "op": "EQ",
+                    "fact": "house_lord.6.aspected_by_RA",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "house_lord.6.aspected_by_KE",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord.6.in_MA_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-05-125-H6L-MA-NODES-DECEIT-THEFT-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of vulnerability to deception, fraud, or theft.",
+          "hi": "धोखाधड़ी (विप्रलंभ), छल या चोरी से हानि की सावधानी।",
+          "domains": [
+            "finance",
+            "legal"
+          ],
+          "events": [
+            "theft_risk",
+            "fraud_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Compound 'vipralambhadi-chaurya-bhak' indicates experiencing deception/theft (either as victim or entanglement)."
+      ]
+    }
+  ]
+}

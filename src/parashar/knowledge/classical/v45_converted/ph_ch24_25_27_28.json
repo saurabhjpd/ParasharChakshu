@@ -1,0 +1,1517 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH24-28-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 24,25,27,28",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-24-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:715",
+      "verse_start": "2",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transit over Sun Shodhya Pinda nakshatra (or its trines) brings paternal hardship",
+      "title_hi": "सूर्य के शोध्यपिण्ड से प्राप्त नक्षत्र या उसके त्रिकोण में शनि गोचर से पितृक्लेश होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "transit.saturn.nakshatra_matches_sun_9th_shodhya_pinda_mod27", "value": true},
+          {"op": "EQ", "fact": "transit.saturn.in_trine_or_same_nakshatra", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-02-O01",
+          "polarity": "CAUTION",
+          "en": "When Saturn transits the nakshatra derived from Sun's Shodhya Pinda multiplied by 9th-from-Sun bindus (mod 27), or its trines, paternal hardship or loss of a father-like figure is classically indicated.",
+          "hi": "सूर्य के शोध्यपिण्ड को सूर्य से नवम भाव के बिन्दुओं से गुणा कर 27 से भाग देने पर प्राप्त नक्षत्र अथवा उसके त्रिकोण में शनि गोचर करने पर पितृक्लेश या पितृतुल्य व्यक्ति की हानि का संकेत बताया गया है।",
+          "domains": ["family", "father", "transit_timing"],
+          "events": ["paternal_hardship"]
+        }
+      ],
+      "ambiguities": [
+        "Spans vv. 1–3 (paired with verse_uid PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:714 and :716); classical mortality phrasing framed cautiously as hardship/loss.",
+        "Wikisource MEDIUM confidence; 'भवेष्यति' / 'शोध्यशिषाणां' OCR variants noted."
+      ]
+    },
+    {
+      "rule_id": "PH-24-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:717",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dasha of 4th lord from Lagna or its navamsha lord indicates paternal adversity",
+      "title_hi": "लग्न से चतुर्थेश या उसके नवांशेश की दशा में पितृक्लेश या पितृतुल्य हानि",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "dasha.lord_is_4th_lord_navamsha_lord", "value": true},
+          {"op": "EQ", "fact": "dasha.lord_is_4th_lord_from_lagna", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-04-O01",
+          "polarity": "CAUTION",
+          "en": "The dasha of the navamsha dispositor of the 4th lord from Lagna, or of the 4th lord itself, classically indicates loss or serious adversity for the father or a father-like figure.",
+          "hi": "लग्न से सुखेश (चतुर्थेश) के नवांशेश की दशा में या सुखेश की दशा में पिता अथवा पितृतुल्य व्यक्ति को गंभीर कष्ट या वियोग का संकेत माना गया है।",
+          "domains": ["family", "father", "dasha_timing"],
+          "events": ["paternal_hardship"]
+        }
+      ],
+      "ambiguities": [
+        "Note: classical text reads 'सुखेश्वर' (4th lord, which is 8th from the 9th house of father); dasha system not explicitly named (commonly Vimshottari)."
+      ]
+    },
+    {
+      "rule_id": "PH-24-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:718",
+      "verse_start": "5",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun transit over sign derived from Sun Shodhya Pinda × 8th-from-Sun bindus (mod 12)",
+      "title_hi": "सूर्य के शोध्यपिण्ड × अष्टम बिन्दु ÷ 12 से प्राप्त राशि/त्रिकोण में सूर्य गोचर से पितृ-संकट",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "transit.sun.sign_matches_sun_8th_shodhya_pinda_mod12", "value": true},
+          {"op": "EQ", "fact": "transit.sun.in_trine_or_same_sign", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-05-O01",
+          "polarity": "CAUTION",
+          "en": "Multiplying Sun's Shodhya Pinda by bindus in the 8th from Sun and dividing by 12 yields a sign; Sun transiting that sign or its trines marks grave vulnerability for the father (analogous method stated for other planets).",
+          "hi": "सूर्य के शोध्यपिण्ड को सूर्य से अष्टम के बिन्दुओं से गुणा कर 12 से भाग देने पर शेष राशि या उसके त्रिकोण में सूर्य के गोचर काल में पिता के लिए गंभीर संकट का संकेत बताया गया है; यही नियम अन्य ग्रहों पर भी घटित करने को कहा गया है।",
+          "domains": ["family", "father", "longevity", "transit_timing"],
+          "events": ["paternal_crisis"]
+        }
+      ],
+      "ambiguities": [
+        "Spans vv. 5–6 (paired with verse_uid PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:719); mortality wording presented cautiously."
+      ]
+    },
+    {
+      "rule_id": "PH-24-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:720",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transit over Moon Shodhya Pinda × 4th-from-Moon bindus remainder indicates maternal loss",
+      "title_hi": "चन्द्र के शोध्यपिण्ड × चतुर्थ बिन्दु के शेष स्थान/त्रिकोण में शनि गोचर से मातृहानि",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "transit.saturn.matches_moon_4th_shodhya_pinda_remainder", "value": true},
+          {"op": "EQ", "fact": "transit.saturn.in_trine_or_same_sign", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-07-O01",
+          "polarity": "CAUTION",
+          "en": "When Saturn transits the sign (or its trines) obtained from Moon's Shodhya Pinda multiplied by bindus in the 4th from Moon, hardship or loss to the mother is indicated.",
+          "hi": "चन्द्र के शोध्यपिण्ड को चन्द्र से चतुर्थ के बिन्दुओं से गुणा कर शेष प्राप्त राशि या उसके त्रिकोण में शनि के गोचर काल में माता को कष्ट या हानि के संकेत मिलते हैं।",
+          "domains": ["family", "mother", "transit_timing"],
+          "events": ["maternal_hardship"]
+        }
+      ],
+      "ambiguities": [
+        "Text reads 'सारावशेषितम्' (likely a corruption for divisor 12 or 27 as in vv. 2/5); exact divisor requires commentator convention."
+      ]
+    },
+    {
+      "rule_id": "PH-24-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:721",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun transit over trine of navamsha of 8th-from-4th lord from Moon indicates maternal separation",
+      "title_hi": "चन्द्र से चतुर्थ-अष्टमेश के नवांश त्रिकोण में सूर्य गोचर मास में मातृवियोग",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "transit.sun.in_trine_of_navamsha_of_8th_from_4th_lord_from_moon", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-08-O01",
+          "polarity": "CAUTION",
+          "en": "In the month when the Sun transits the trine of the navamsha occupied by the lord of the 8th from the 4th from Moon, separation or loss of the mother is indicated (analogously from Lagna for the father).",
+          "hi": "चन्द्र से चतुर्थ के अष्टमेश के नवांश के त्रिकोण में जब सूर्य गोचर करे, उस मास में माता से वियोग का संकेत बताया गया है; इसी प्रकार लग्न से पिता के विषय में विचार करें।",
+          "domains": ["family", "mother", "father", "transit_timing"],
+          "events": ["parental_separation"]
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'विदेसाधिपे' (likely 'दिनेशाधिपे' = Sun) and 'निर्दिश्लेल्लग्नतः' (for 'निर्दिशेल्लग्नतः')."
+      ]
+    },
+    {
+      "rule_id": "PH-24-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:722",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Bindus in 3rd from Mars indicate number of siblings",
+      "title_hi": "मंगल के अष्टकवर्ग में मंगल से तृतीय राशि के बिन्दु भ्रातृगण का बोध कराते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "GT", "fact": "ashtakavarga.mars.bindus_in_3rd_from_mars", "value": 0}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-09-O01",
+          "polarity": "NEUTRAL",
+          "en": "The number of siblings is classically estimated from the bindus present in the 3rd sign from Mars in Mars's Ashtakavarga.",
+          "hi": "मंगल से तृतीय राशि में स्थित अष्टकवर्ग बिन्दुओं की संख्या से भाई-बहनों की संख्या का आकलन बताया गया है।",
+          "domains": ["siblings", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text does not specify whether to use raw Bhinnashtakavarga bindus or Shodhana-reduced bindus."
+      ]
+    },
+    {
+      "rule_id": "PH-24-09-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:722",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Bindus in 4th from Mercury indicate maternal relatives/uncles",
+      "title_hi": "बुध के अष्टकवर्ग में बुध से चतुर्थ राशि के बिन्दु बन्धुगण या मातुल संख्या दर्शाते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "GT", "fact": "ashtakavarga.mercury.bindus_in_4th_from_mercury", "value": 0}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-09-O02",
+          "polarity": "NEUTRAL",
+          "en": "The number of maternal uncles or close relatives is classically estimated from the bindus in the 4th sign from Mercury in Mercury's Ashtakavarga.",
+          "hi": "बुध से चतुर्थ राशि में स्थित अष्टकवर्ग बिन्दुओं से बन्धुगण अथवा मातुल की संख्या का विचार बताया गया है।",
+          "domains": ["relatives", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text does not clarify raw vs Shodhana-reduced bindus, nor whether 'बन्धुगण' means all relatives or specifically maternal uncles."
+      ]
+    },
+    {
+      "rule_id": "PH-24-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:723",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Progeny count from 5th-from-Jupiter bindus excluding enemy/debilitated contributors",
+      "title_hi": "गुरु से पञ्चम स्थान के बिन्दुओं (शत्रु/नीच ग्रह योगदान घटाकर) से सन्तान संख्या",
+      "condition_tree": {
+        "all": [
+          {"op": "GTE", "fact": "ashtakavarga.jupiter.bindus_in_5th_from_jupiter_excl_enemy_deb", "value": 0}
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "contributing_planet.dignity", "value": ["ENEMY", "DEBILITATED"]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-10-O01",
+          "polarity": "NEUTRAL",
+          "en": "The bindus in the 5th sign from Jupiter (excluding bindus contributed by planets placed in enemy or debilitation signs) classically estimate the number of children.",
+          "hi": "गुरु से पञ्चम स्थान में स्थित बिन्दुओं में से शत्रु या नीच राशिस्थ ग्रहों से प्राप्त बिन्दु घटाने पर शेष संख्या से सन्तान की संख्या कही गई है।",
+          "domains": ["children", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'स्यक्त्वा' for 'त्यक्त्वा'. Historical count heuristic; not deterministic in modern family planning contexts."
+      ]
+    },
+    {
+      "rule_id": "PH-24-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:724",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Progeny count from Jupiter's Shodhana-reduced Ashtakavarga excluding malefic signs",
+      "title_hi": "गुरु के अष्टकवर्ग में शोधन के पश्चात क्रूर राशि के बिन्दु घटाकर सन्तान विचार",
+      "condition_tree": {
+        "all": [
+          {"op": "GTE", "fact": "ashtakavarga.jupiter.shodhya_bindus_excl_malefic_signs", "value": 0}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "sign.natural_nature", "value": "CRUEL_MALEFIC"}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-11-O01",
+          "polarity": "NEUTRAL",
+          "en": "In Jupiter's Ashtakavarga after Shodhana, the remaining bindus excluding those in malefic/cruel signs are classically taken to indicate progeny count.",
+          "hi": "गुरु के अष्टकवर्ग में शोधन के बाद बचे हुए बिन्दुओं में से क्रूर राशि के बिन्दु छोड़कर शेष को सन्तान संख्या का सूचक माना गया है।",
+          "domains": ["children", "family"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Whether 'क्रूरराशि' refers to signs occupied by natural malefics or odd/masculine signs is left unspecified in this verse."
+      ]
+    },
+    {
+      "rule_id": "PH-24-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:725",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Spouse's birth sign strength in Venus's Ashtakavarga governs prosperity and lineage growth",
+      "title_hi": "शुक्र के अष्टकवर्ग में अधिक बिन्दु वाली राशि से भार्या हो तो वंश-वृद्धि, अल्प में ह्रास",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "ashtakavarga.venus.spouse_birth_sign_has_high_bindus", "value": true}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "ashtakavarga.venus.spouse_birth_sign_has_low_bindus", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-12-O01",
+          "polarity": "SUPPORT",
+          "en": "If the spouse is born in a sign (or direction) with abundant bindus in Venus's Ashtakavarga, lineage growth and prosperity are indicated; few bindus indicate diminished wealth and progeny.",
+          "hi": "शुक्र के अष्टकवर्ग में जिस राशि में अधिक बिन्दु हों उस राशि में जन्मी भार्या से वंश की वृद्धि व समृद्धि होती है; अल्प बिन्दु होने पर धन और सन्तान में कमी का संकेत है।",
+          "domains": ["marriage", "wealth", "children"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact threshold separating 'फलाधिकं' (high) and 'अल्पे' (low) bindus in Venus BAV is not specified (commonly >=5 vs <=3)."
+      ]
+    },
+    {
+      "rule_id": "PH-24-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:726",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn or Jupiter transit over sign derived from Saturn Shodhya Pinda × 8th-from-Lagna bindus",
+      "title_hi": "शनि के शोध्यपिण्ड × लग्न से अष्टम बिन्दु से प्राप्त शेष राशि में शनि या गुरु गोचर से आयु-संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "EQ", "fact": "transit.saturn.sign_matches_saturn_8th_from_lagna_shodhya_pinda", "value": true},
+              {"op": "EQ", "fact": "transit.jupiter.sign_matches_saturn_8th_from_lagna_shodhya_pinda", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-13-O01",
+          "polarity": "CAUTION",
+          "en": "When Saturn or Jupiter transits the remainder sign derived from Saturn's Shodhya Pinda multiplied by bindus in the 8th from Lagna, grave risk to health or longevity is classically indicated.",
+          "hi": "शनि के शोध्यपिण्ड को लग्न से अष्टम के बिन्दुओं से गुणा कर प्राप्त शेष राशि में शनि या गुरु के गोचर काल में आयु-संकट या गंभीर स्वास्थ्य विपत्ति की आशंका बताई गई है।",
+          "domains": ["longevity", "health", "transit_timing"],
+          "events": ["longevity_crisis"]
+        }
+      ],
+      "ambiguities": [
+        "Verse text 'सुखैः हृत्वा' is ambiguous (likely divisor 12 or 4/27 in variant readings); classical mortality phrasing softened to longevity/health risk."
+      ]
+    },
+    {
+      "rule_id": "PH-24-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:727",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Years matching summed bindus from Lagna to Saturn and Saturn to Lagna bring adversity",
+      "title_hi": "लग्न से शनि तक और शनि से लग्न तक के बिन्दु-योग समान वर्ष में विपत्ति का संकेत",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "age.years_matches_bindu_sum_lagna_to_saturn", "value": true},
+          {"op": "EQ", "fact": "age.years_matches_bindu_sum_saturn_to_lagna", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-14-O01",
+          "polarity": "CAUTION",
+          "en": "The year corresponding to the sum of Ashtakavarga bindus from Lagna to Saturn, or from Saturn to Lagna, is classically marked by calamity or loss.",
+          "hi": "लग्न से शनि तक के अष्टकवर्ग बिन्दुओं के योग के समान वर्ष में विपत्ति, तथा शनि से लग्न तक के बिन्दुओं के योग समान वर्ष में हानि या कष्ट का संकेत बताया गया है।",
+          "domains": ["longevity", "health", "timing"],
+          "events": ["adversity_year"]
+        }
+      ],
+      "ambiguities": [
+        "Does not specify whether to use Saturn's Bhinnashtakavarga or Sarvashtakavarga, nor whether endpoints are inclusive/exclusive."
+      ]
+    },
+    {
+      "rule_id": "PH-24-37-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:749",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sarvashtakavarga sign with more than 30 bindus yields auspicious results",
+      "title_hi": "सर्वाष्टकवर्ग में 30 से अधिक बिन्दु वाली राशि शुभ फल देती है",
+      "condition_tree": {
+        "all": [
+          {"op": "GT", "fact": "sav.sign_bindus", "value": 30}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-37-O01",
+          "polarity": "SUPPORT",
+          "en": "Signs holding more than 30 bindus in Sarvashtakavarga are auspicious and supportive for planets placed in or transiting them.",
+          "hi": "सर्वाष्टकवर्ग में जिन राशियों में 30 से अधिक बिन्दु हों, वे शुभ फल देने वाली होती हैं।",
+          "domains": ["sav_strength", "transit_timing"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Boundary value exactly 30 is ambiguous (falls between 'त्रिंशाधिक' >30 and 'पञ्चविंशात्परं' >25)."
+      ]
+    },
+    {
+      "rule_id": "PH-24-37-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:749",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sarvashtakavarga sign with 26–30 bindus yields moderate results; below 25 brings hardship",
+      "title_hi": "सर्वाष्टकवर्ग में 25 से अधिक व 30 तक मध्यम, तथा 25 से कम बिन्दु कष्टप्रद फल देते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "LT", "fact": "sav.sign_bindus", "value": 25}
+        ]
+      },
+      "exceptions": [
+        {"op": "GTE", "fact": "sav.sign_bindus", "value": 25}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-37-O02",
+          "polarity": "CAUTION",
+          "en": "Signs with fewer than 25 Sarvashtakavarga bindus tend to yield difficult or strained results (26–30 are moderate).",
+          "hi": "सर्वाष्टकवर्ग में 25 से कम बिन्दु वाली राशियों में कष्टप्रद या कमजोर फल मिलते हैं (25 से 30 के बीच मध्यम फल)।",
+          "domains": ["sav_strength", "transit_timing"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact boundary value 25 (between 'पञ्चविंशात्परं' and 'तस्मादधः') requires canonical convention."
+      ]
+    },
+    {
+      "rule_id": "PH-24-38-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:750",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Prosperity pattern: 11th > 10th, 12th < 11th, and Lagna > 12th in SAV bindus",
+      "title_hi": "दशम से लाभ अधिक, लाभ से व्यय कम और व्यय से लग्न अधिक बिन्दु होने पर धन-भोग प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {"op": "GT_FACT", "fact": "sav.house_11_bindus", "value": "sav.house_10_bindus"},
+          {"op": "LT_FACT", "fact": "sav.house_12_bindus", "value": "sav.house_11_bindus"},
+          {"op": "GT_FACT", "fact": "sav.house_1_bindus", "value": "sav.house_12_bindus"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-38-O01",
+          "polarity": "SUPPORT",
+          "en": "When SAV bindus in the 11th exceed the 10th, the 12th are fewer than the 11th, and the Lagna exceeds the 12th, the native enjoys wealth and material comforts.",
+          "hi": "दशम भाव से लाभ भाव में अधिक बिन्दु, लाभ भाव से व्यय भाव में कम बिन्दु, तथा व्यय भाव से लग्न में अधिक बिन्दु होने पर जातक भोगवान और धनवान होता है।",
+          "domains": ["wealth", "finance", "sav_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'मध्यात्' denotes the 10th house (Midheaven/Madhya Bhava) in classical Jyotish."
+      ]
+    },
+    {
+      "rule_id": "PH-24-39-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:751",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Higher SAV bindus strengthen any house 1–12; lower bindus indicate weakness",
+      "title_hi": "लग्न से व्यय तक अधिक बिन्दु वाले भाव शुभ और न्यून बिन्दु वाले भाव दोषयुक्त होते हैं",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "bhava.number", "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]},
+          {"op": "GT", "fact": "sav.target_bhava_bindus", "value": 28}
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "bhava.number", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-39-O01",
+          "polarity": "SUPPORT",
+          "en": "Across houses 1 through 12, abundant SAV bindus signify auspicious fulfillment of that house's affairs, while low bindus indicate defects or deficiency (see v. 40 exception for 6, 8, 12).",
+          "hi": "लग्न से व्यय तक सभी भावों में अधिक बिन्दु उस भाव के शुभ फल और कम बिन्दु दोष या कमी को दर्शाते हैं (6, 8, 12 का अपवाद श्लोक 40 में दिया गया है)।",
+          "domains": ["bhava_strength", "sav_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Numeric threshold 28 is a conventional average (337/12 ≈ 28.08); verse says only 'अधिके' (more) vs 'हीने' (less)."
+      ]
+    },
+    {
+      "rule_id": "PH-24-40-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:752",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Exclude 6th, 8th, 12th from 'higher bindus = better' rule; prefer high-bindu signs for muhurta",
+      "title_hi": "6, 8, 12 भावों को छोड़कर शेष में अधिक बिन्दु शुभ हैं; श्रेष्ठ राशियों में शुभ कार्य करें",
+      "condition_tree": {
+        "all": [
+          {"op": "NOT_IN", "fact": "bhava.number", "value": [6, 8, 12]},
+          {"op": "EQ", "fact": "sav.sign_is_high_bindu", "value": true}
+        ]
+      },
+      "exceptions": [
+        {"op": "IN", "fact": "bhava.number", "value": [6, 8, 12]}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-40-O01",
+          "polarity": "SUPPORT",
+          "en": "Apply the positive interpretation of high SAV bindus to houses other than the 6th, 8th, and 12th, and initiate auspicious undertakings during signs with superior bindu counts.",
+          "hi": "षष्ठ, अष्टम व व्यय भाव को छोड़कर शेष भावों में अधिक बिन्दु शुभ मानें और श्रेष्ठ बिन्दु वाली राशियों में शुभ कार्य सम्पन्न करें।",
+          "domains": ["muhurta", "sav_strength"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Does not explicitly state whether low bindus in 6/8/12 are strictly favorable or simply excluded from direct positive grading."
+      ]
+    },
+    {
+      "rule_id": "PH-24-41-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:753",
+      "verse_start": "41",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Age matching (bindu sum Lagna–Saturn × 7 ÷ 27) brings sorrow or illness",
+      "title_hi": "लग्न से शनि तक के बिन्दु-योग को 7 से गुणा कर 27 से भाग देने पर प्राप्त वर्ष में दुःख या रोग",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "age.years_matches_lagna_to_saturn_bindus_x7_mod27", "value": true},
+          {"op": "EQ", "fact": "age.years_matches_saturn_to_lagna_bindus_x7_mod27", "value": true},
+          {"op": "EQ", "fact": "age.years_matches_lagna_to_mars_or_rahu_bindus_x7_mod27", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-41-O01",
+          "polarity": "CAUTION",
+          "en": "In the year matching the quotient of (sum of bindus from Lagna to Saturn, or Saturn to Lagna, multiplied by 7 and divided by 27), sorrow or illness is indicated; the same applies to Mars and Rahu.",
+          "hi": "लग्न से शनि तक (या शनि से लग्न तक) के बिन्दुओं के योग को 7 से गुणा कर 27 से भाग देने पर प्राप्त संख्या के समान वर्ष में दुःख या रोग होता है; यही नियम मंगल और राहु पर भी लागू है।",
+          "domains": ["health", "timing"],
+          "events": ["illness_or_sorrow_year"]
+        }
+      ],
+      "ambiguities": [
+        "Spans vv. 41–42 (paired with verse_uid PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:754).",
+        "Ambiguous whether 'सप्तविंशहृतात्फलम्' refers to the quotient or remainder mod 27, and whether SAV or BAV is used."
+      ]
+    },
+    {
+      "rule_id": "PH-24-43-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:755",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Year matching benefic Ashtakavarga sum brings children, wealth, and happiness",
+      "title_hi": "शुभ ग्रहों के बिन्दु-योग के समान वर्ष में पुत्र, धन और सुख की प्राप्ति",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "age.years_matches_benefic_bindu_sum_formula", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-24-43-O01",
+          "polarity": "SUPPORT",
+          "en": "In the year corresponding to the summed Ashtakavarga calculation involving benefics (following vv. 41–42), auspicious gains such as children, wealth, and happiness are indicated.",
+          "hi": "शुभ ग्रहों के लिए इसी विधि से प्राप्त बिन्दु-योग समान वर्ष में पुत्र, धन और सुख आदि शुभ फलों की प्राप्ति होती है।",
+          "domains": ["wealth", "children", "happiness", "timing"],
+          "events": ["auspicious_year"]
+        }
+      ],
+      "ambiguities": [
+        "Verse does not explicitly repeat the ×7 ÷27 step or specify whether the sum spans Lagna to benefic or benefic to Lagna."
+      ]
+    },
+    {
+      "rule_id": "PH-25-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 1st house (Lagna)",
+      "title_hi": "लग्न में मान्दि (गुलिक) होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 1}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-08-O01",
+          "polarity": "CAUTION",
+          "en": "Mandi in the Ascendant classically indicates harsh or unethical tendencies, lack of humility and scriptural learning, eye defect, limited intellect or progeny, large appetite, lack of comfort, impulsiveness, anger, timidity, and reduced vitality.",
+          "hi": "लग्न में मान्दि होने पर जातक क्रूर, विनय व शास्त्रज्ञान से हीन, नेत्र-दोषयुक्त, अल्पबुद्धि या अल्पपुत्र, अधिक भोजन करने वाला, सुखहीन, कोपी, भीरु और अल्पजीवी प्रवृत्ति का बताया गया है।",
+          "domains": ["personality", "health", "longevity", "children"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical description is strongly pejorative; mitigation by benefic aspects or strong Lagna lord is not stated in this verse."
+      ]
+    },
+    {
+      "rule_id": "PH-25-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 2nd house",
+      "title_hi": "द्वितीय भाव (धन) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 2}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-09-O01",
+          "polarity": "CAUTION",
+          "en": "Mandi in the 2nd house indicates lack of pleasant speech, quarrelsome nature, diminished wealth and grains, residence away from homeland, and poor eloquence in debate.",
+          "hi": "धन भाव में मान्दि होने पर जातक कटुभाषी, कलहप्रिय, धन-धान्य से हीन, परदेशवासी तथा तर्क-वितर्क या वाणी में कमजोर होता है।",
+          "domains": ["speech", "finance", "foreign_residence"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 3rd house",
+      "title_hi": "तृतीय भाव (सहज) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 3}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-10-O01",
+          "polarity": "MIXED",
+          "en": "Mandi in the 3rd house brings pride, arrogance, anger, intense drive/agitation for earning wealth, freedom from sorrow and fear, and lack of (or separation from) siblings.",
+          "hi": "तृतीय भाव में मान्दि होने पर जातक गर्व, मद व क्रोधयुक्त, धनार्जन में अति-व्यग्र, शोक-भय से रहित और भाई-बहनों से हीन होता है।",
+          "domains": ["personality", "siblings", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-11-H04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 4th house",
+      "title_hi": "चतुर्थ भाव (सुख) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 4}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-11-O04",
+          "polarity": "CAUTION",
+          "en": "Mandi in the 4th house indicates deprivation of relatives, vehicles/conveyances, and wealth.",
+          "hi": "चतुर्थ भाव में मान्दि होने पर जातक बन्धु, वाहन और धन के सुख से हीन होता है।",
+          "domains": ["family", "vehicles", "finance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-11-H05",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 5th house",
+      "title_hi": "पञ्चम भाव (पुत्र) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 5}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-11-O05",
+          "polarity": "CAUTION",
+          "en": "Mandi in the 5th house indicates a fickle mind, limited intellect, and reduced longevity.",
+          "hi": "पञ्चम भाव में मान्दि होने पर जातक चंचल मन वाला, अल्पबुद्धि और अल्पजीवी होता है।",
+          "domains": ["intellect", "longevity", "children"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-11-H06",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 6th house",
+      "title_hi": "षष्ठ भाव (रिपु) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 6}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-11-O06",
+          "polarity": "SUPPORT",
+          "en": "Gulika in the 6th house makes the native a vanquisher of many enemies, interested in occult/spirit lore, endowed with excellent children, and valorous.",
+          "hi": "षष्ठ भाव में गुलिक होने पर जातक अनेक शत्रुओं का नाश करने वाला, भूतविद्या में रुचि रखने वाला, श्रेष्ठ सन्तान से युक्त और शूरवीर होता है।",
+          "domains": ["enemies", "children", "valor", "occult"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gulika in the 7th house",
+      "title_hi": "सप्तम भाव (कलत्र) में गुलिक होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 7}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-12-O01",
+          "polarity": "CAUTION",
+          "en": "Gulika in the 7th house indicates quarrelsomeness, multiple marriages/partners, hostility toward people, ingratitude, limited knowledge, and mild irritability.",
+          "hi": "सप्तम भाव में गुलिक होने पर जातक कलही, बहुभार्यक, लोकद्वेषी, कृतघ्न, अल्पज्ञ और कुछ क्रोधी स्वभाव का होता है।",
+          "domains": ["marriage", "relationships", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-13-H08",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 8th house",
+      "title_hi": "अष्टम भाव में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 8}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-13-O08",
+          "polarity": "CAUTION",
+          "en": "Mandi in the 8th house indicates defective eyes or face and short stature.",
+          "hi": "अष्टम भाव में मान्दि होने पर जातक नेत्र या मुख विकारयुक्त और छोटे कद वाला होता है।",
+          "domains": ["health", "appearance"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-13-H09",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 9th house",
+      "title_hi": "नवम भाव (धर्म) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 9}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-13-O09",
+          "polarity": "CAUTION",
+          "en": "Mandi in the 9th house indicates separation from preceptor/father (guru) and children.",
+          "hi": "नवम भाव में मान्दि होने पर जातक गुरु (या पिता) और सन्तान के वियोग का सामना करता है।",
+          "domains": ["family", "father", "children", "dharma"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'गुरु' in 9th house context can mean father, preceptor, or Jupiter-signified elders."
+      ]
+    },
+    {
+      "rule_id": "PH-25-13-H10",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 10th house",
+      "title_hi": "दशम भाव (कर्म) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 10}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-13-O10",
+          "polarity": "CAUTION",
+          "en": "Mandi in the 10th house indicates deeds that fail to yield auspicious results and questionable generosity/conduct.",
+          "hi": "दशम भाव में मान्दि होने पर जातक के कर्म शुभ फल नहीं देते और दान-शीलता आदि प्रभावित होते हैं।",
+          "domains": ["career", "karma"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text reads 'विदानः' (variant readings include 'अदानः' / 'विहीनो' = lacking charity or lacking auspicious deeds)."
+      ]
+    },
+    {
+      "rule_id": "PH-25-13-H11",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mandi (Gulika) in the 11th house",
+      "title_hi": "एकादश भाव (लाभ) में मान्दि होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 11}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-13-O11",
+          "polarity": "SUPPORT",
+          "en": "Mandi in the 11th house bestows happiness, children, great vigor/radiance, and luster.",
+          "hi": "एकादश भाव में मान्दि होने पर जातक सुख, सन्तान, अत्यन्त तेज और कान्ति से युक्त होता है।",
+          "domains": ["gains", "happiness", "children", "vitality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gulika in the 12th house",
+      "title_hi": "द्वादश भाव (व्यय) में गुलिक होने का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.mandi.house_from_lagna", "value": 12}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-14-O01",
+          "polarity": "CAUTION",
+          "en": "Gulika in the 12th house indicates detachment from sensory pleasures, poverty/indigence, and excessive expenditure.",
+          "hi": "द्वादश भाव में गुलिक होने पर जातक विषय-सुखों से विरक्त, दीन और अधिक व्यय करने वाला होता है।",
+          "domains": ["finance", "expenses", "comfort"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Second half of verse states a birth-time rectification maxim (birth Lagna lies in the trine or navamsha of Gulika)."
+      ]
+    },
+    {
+      "rule_id": "PH-25-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gulika conjunct Sun, Moon, Mars, or Mercury",
+      "title_hi": "सूर्य, चन्द्र, मंगल या बुध के साथ गुलिक युति का फल",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_sun", "value": true},
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_moon", "value": true},
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_mars", "value": true},
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_mercury", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-15-O01",
+          "polarity": "CAUTION",
+          "en": "Gulika conjunct Sun indicates severe harm/conflict toward father; conjunct Moon, distress to mother; conjunct Mars, separation from siblings; conjunct Mercury, mental agitation or instability.",
+          "hi": "सूर्य से युत गुलिक पिता को भारी कष्ट/विरोध, चन्द्र से युत माता को क्लेश, मंगल से युत भ्रातृवियोग और बुध से युत मानसिक उद्विग्नता या उन्माद प्रवृत्ति देता है।",
+          "domains": ["family", "mental_health", "father", "mother", "siblings"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical phrasing 'पितृहन्ता' and 'सोन्मादी' softened to severe conflict/harm and mental agitation."
+      ]
+    },
+    {
+      "rule_id": "PH-25-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gulika conjunct Jupiter, Venus, or Saturn",
+      "title_hi": "गुरु, शुक्र या शनि के साथ गुलिक युति का फल",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_jupiter", "value": true},
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_venus", "value": true},
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_saturn", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-16-O01",
+          "polarity": "CAUTION",
+          "en": "Gulika conjunct Jupiter indicates unorthodox/heretical conduct; conjunct Venus, association with ignoble partners; conjunct Saturn, chronic skin disease and reduced longevity.",
+          "hi": "गुरु से युत गुलिक पाखण्ड प्रवृत्ति, शुक्र से युत निम्न संगति तथा शनि से युत कुष्ठ/त्वचा रोग और अल्पायु का संकेत देता है।",
+          "domains": ["dharma", "relationships", "health", "longevity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source unclear_spans: ['शनिपुत्रें'] (minor anusvara/punctuation OCR artifact for 'शनिपुत्रे')."
+      ]
+    },
+    {
+      "rule_id": "PH-25-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gulika conjunct Rahu, Ketu, or Tyajya kala",
+      "title_hi": "राहु, केतु या त्याज्यकाल के साथ गुलिक युति का फल",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_rahu", "value": true},
+          {"op": "EQ", "fact": "upagraha.mandi.conjunct_ketu", "value": true},
+          {"op": "EQ", "fact": "upagraha.mandi.in_tyajya_kala", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-17-O01",
+          "polarity": "CAUTION",
+          "en": "Mandi conjunct Rahu indicates poison/toxicity-related illness; conjunct Ketu, affliction from fire; rising with Tyajya kala reduces even a king to begging/extreme deprivation.",
+          "hi": "राहु से युत मान्दि विषरोग, केतु से युत अग्नि-पीड़ा और त्याज्यकाल से युत गुलिक राजा को भी भिक्षावृत्ति जैसी दीनता की ओर ले जा सकता है।",
+          "domains": ["health", "accidents", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Gulika gives strongest defects; Yamakantaka gives strongest auspiciousness; others act at half Mandi strength",
+      "title_hi": "गुलिक दोष देने में व यमकण्टक शुभ देने में बली है; अन्य उपग्रह मान्दि के आधे बल से कष्ट देते हैं",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "upagraha.mandi.active_association", "value": true},
+          {"op": "EQ", "fact": "upagraha.yamakantaka.active_association", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-18-O01",
+          "polarity": "MIXED",
+          "en": "Association with Gulika consistently produces defects/afflictions (strongest malefic among Upagrahas), Yamakantaka consistently yields auspiciousness (strongest benefic), and other Upagrahas impart adversity at half the strength of Mandi.",
+          "hi": "गुलिक का संयोग सर्वत्र दोष (उपग्रहों में सबसे बली दोषकारक), यमकण्टक का संयोग सर्वत्र शुभ (सबसे बली शुभकारक) देता है, और अन्य उपग्रह मान्दि के आधे बल से व्यसन/कष्ट देते हैं।",
+          "domains": ["upagraha_strength", "general"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Spans vv. 18–19 (paired with verse_uid PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:19)."
+      ]
+    },
+    {
+      "rule_id": "PH-25-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planetary nature of Gulika, Yamakantaka, Ardhaprahara, and Kala",
+      "title_hi": "गुलिक शनि-सदृश, यमकण्टक गुरु-सदृश, अर्धप्रहार बुध-सदृश व काल राहु-सदृश फल देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "upagraha.name", "value": ["GULIKA", "YAMAKANTAKA", "ARDHAPRAHARA", "KALA"]}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "upagraha.ardhaprahara.benefic_associated", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-20-O01",
+          "polarity": "NEUTRAL",
+          "en": "Gulika acts like Saturn (Mrityu/affliction), Yamakantaka like Jupiter (life-support), Ardhaprahara like Mercury (auspicious if linked with benefics, else inauspicious), and Kala like Rahu.",
+          "hi": "गुलिक शनि के समान (मृत्यु/कष्टकारक), यमकण्टक गुरु के समान (जीवन-सहायक), अर्धप्रहार बुध के समान (शुभ से युत होने पर शुभ, अन्यथा अशुभ) तथा काल राहु के समान फल देता है।",
+          "domains": ["upagraha_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Spans vv. 20–21 (paired with verse_uid PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:21)."
+      ]
+    },
+    {
+      "rule_id": "PH-25-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Houses and lords conjunct Dhooma-group Upagrahas suffer harm (Parashara)",
+      "title_hi": "धूमादि उपग्रहों से युत भाव व भावेश नष्ट/क्षीण होते हैं (पराशर मत)",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "bhava.or_lord_conjunct_dhooma_group", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-22-O01",
+          "polarity": "CAUTION",
+          "en": "According to Parashara, houses and their lords conjunct the Dhooma-group Upagrahas (Dhooma, Vyatipata, Parivesha, Indrachapa, Upaketu) suffer harm or diminution.",
+          "hi": "पराशर के मत से जो भाव अपने स्वामी सहित धूमादि उपग्रहों से युत हों, उन भावों की हानि या क्षय होता है।",
+          "domains": ["bhava_strength", "upagraha_nature"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical phrasing 'नाशतां यान्ति' (destruction) softened to harm/diminution."
+      ]
+    },
+    {
+      "rule_id": "PH-25-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Significations of Dhooma and Vyatipata",
+      "title_hi": "धूम और व्यतीपात के विशेष अनिष्ट फल",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "upagraha.dhooma.active_affliction", "value": true},
+          {"op": "EQ", "fact": "upagraha.vyatipata.active_affliction", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-23-O01",
+          "polarity": "CAUTION",
+          "en": "Dhooma causes constant heat/fever, fear of fire, and mental anguish; Vyatipata indicates fear from beasts and risk of fatal injury from quadrupeds.",
+          "hi": "धूम से निरन्तर ताप/ज्वर, अग्निभय व मनोव्यथा; व्यतीपात से हिंसक पशुओं का भय और चतुष्पाद से घातक हानि की आशंका होती है।",
+          "domains": ["health", "accidents", "mental_health"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Significations of Parivesha and Indrachapa",
+      "title_hi": "परिवेष और इन्द्रचाप के विशेष अनिष्ट फल",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "upagraha.parivesha.active_affliction", "value": true},
+          {"op": "EQ", "fact": "upagraha.indrachapa.active_affliction", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-24-O01",
+          "polarity": "CAUTION",
+          "en": "Parivesha brings fear of water, water-borne illness, and confinement/bondage; Indrachapa brings injury from stones, weapon wounds, and downfall.",
+          "hi": "परिवेष से जलभय, जलजनित रोग व बन्धन; इन्द्रचाप से पत्थर से आघात, शस्त्र से क्षत और पतन का भय होता है।",
+          "domains": ["health", "accidents", "legal"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Significations of Upaketu (Ketu) and dasha timing of Dhooma-group Upagrahas",
+      "title_hi": "धूमकेतु (उपकेतु) के फल व धूमादि उपग्रहों का दशाकाल",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "upagraha.dhooma_group.occupied_bhava_lord_dasha_active", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-25-O01",
+          "polarity": "CAUTION",
+          "en": "Upaketu (Ketu) indicates falls, physical blows, failure of undertakings, and fear of lightning. Each Dhooma-group Upagraha manifests its effects during the dasha of the house/lord it occupies.",
+          "hi": "उपकेतु (केतु) से पतन, आघात, कार्यनाश और बिजली का भय होता है। धूमादि उपग्रह जिस भाव में स्थित हों उसकी/उसके स्वामी की दशा में अपना फल देते हैं।",
+          "domains": ["accidents", "career", "dasha_timing"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-25-26-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:26",
+      "verse_start": "26",
+      "verse_end": "26",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Upaketu (Ketu) results sequentially across the houses from Lagna",
+      "title_hi": "लग्न से क्रमानुसार विभिन्न भावों में उपकेतु (केतु) का फल",
+      "condition_tree": {
+        "all": [
+          {"op": "IN", "fact": "upagraha.upaketu.house_from_lagna", "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-26-O01",
+          "polarity": "MIXED",
+          "en": "Sequentially from Lagna: short-lived (1), ugly/bad face (2), courageous (3), unhappy (4), loss of children (5), troubled by enemies (6), impaired passion/marriage (7), unnatural death (8), averse to dharma/fond of wandering (9–10), gains/wealth (11), flawed/afflicted (12).",
+          "hi": "लग्न से क्रमशः: अल्पायु (1), कुमुख (2), पराक्रमी (3), दुःखी (4), सन्तान-हानि (5), शत्रु-पीड़ा (6), काम/दाम्पत्य क्षीण (7), दुर्मार्ग से संकट (8), धर्म-प्रतिकूल व भ्रमणशील (9–10), लाभान्वित (11), दोषयुक्त (12)।",
+          "domains": ["general", "bhava_strength", "longevity", "gains"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse compresses 12 house results into roughly 10–11 distinct phrases; exact mapping of 'धर्मादिप्रतिकूलताटनरुचिः' across houses 9 and 10 varies among commentators."
+      ]
+    },
+    {
+      "rule_id": "PH-25-30-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_ch25_kundalivigyan.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Gulika dispositor in kendra or trine produces high authority and renown",
+      "title_hi": "गुलिक का राशिनाथ केन्द्र/त्रिकोण में बली व स्व/उच्च/मित्र राशिस्थ हो तो राजसदृश ऐश्वर्य व यश",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {"op": "HOUSE_CATEGORY", "fact": "upagraha.mandi.dispositor_house_from_lagna", "value": "KENDRA"},
+              {"op": "HOUSE_CATEGORY", "fact": "upagraha.mandi.dispositor_house_from_lagna", "value": "TRIKONA"}
+            ]
+          },
+          {"op": "EQ", "fact": "upagraha.mandi.dispositor_is_strong", "value": true},
+          {"op": "IN", "fact": "upagraha.mandi.dispositor_dignity", "value": ["OWN", "EXALTED", "FRIEND"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-25-30-O01",
+          "polarity": "SUPPORT",
+          "en": "When the lord of the sign occupied by Gulika is strong in a kendra or trine and placed in its own, exalted, or friendly sign, the native attains high command/leadership, attractiveness, widespread renown, and sovereign-like stature.",
+          "hi": "गुलिक के राशिनाथ के केन्द्र या त्रिकोण में बली होकर स्व, उच्च या मित्र राशि में स्थित होने पर जातक सेनानायक तुल्य अधिकार, आकर्षक व्यक्तित्व, व्यापक यश और उच्च राजसी पद प्राप्त करता है।",
+          "domains": ["leadership", "fame", "raja_yoga"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-27-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:805",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Four planets including 10th lord in kendra/trine, or benefic last-part Lagna with Jupiter in kendra/trine, yields liberation",
+      "title_hi": "दशमेश सहित 4 ग्रह केन्द्र/त्रिकोण में हों, या शुभ नवमांश अंतिम लग्न व केन्द्र/त्रिकोण में गुरु हो तो मुक्तियोग",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "GTE", "fact": "yoga.pravrajya.planets_with_10th_lord_in_kendra_or_trikona", "value": 4}
+            ]
+          },
+          {
+            "all": [
+              {"op": "EQ", "fact": "lagna.in_last_part_benefic_navamsha", "value": true},
+              {
+                "any": [
+                  {"op": "HOUSE_CATEGORY", "fact": "planet.jupiter.house_from_lagna", "value": "KENDRA"},
+                  {"op": "HOUSE_CATEGORY", "fact": "planet.jupiter.house_from_lagna", "value": "TRIKONA"}
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-01-O01",
+          "polarity": "SUPPORT",
+          "en": "Four planets including the 10th lord placed in kendras or trines indicate renunciation/liberation; alternatively, Lagna in the concluding benefic portion of a sign with Jupiter in a kendra or trine also indicates liberation.",
+          "hi": "दशमेश सहित चार ग्रह केन्द्र या त्रिकोण में हों तो मुक्ति/प्रव्रज्या योग बनता है; अथवा लग्न राशि के अंत में शुभ अंश में हो और गुरु केन्द्र/त्रिकोण में हो तो भी मुक्ति का योग बनता है।",
+          "domains": ["spirituality", "renunciation"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'खनोथे' for 'खनाथे' (10th lord). Exact meaning of 'लग्ने गृहान्ते सति सौम्यभागे' (final navamsha vs final degrees) is left open."
+      ]
+    },
+    {
+      "rule_id": "PH-27-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:806",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Four or more planets in one sign produce renunciation governed by the strongest planet",
+      "title_hi": "एक राशि में 4 या अधिक ग्रह होने पर उनमें बली ग्रह के अनुसार प्रव्रज्या (दशमेश होने पर दशमेश-तुल्य)",
+      "condition_tree": {
+        "all": [
+          {"op": "GTE", "fact": "stellium.max_planets_in_single_sign", "value": 4}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-02-O01",
+          "polarity": "NEUTRAL",
+          "en": "When four or more planets occupy a single sign, renunciation takes the form signified by the strongest planet among them (some authorities say if the 10th lord is present, it follows the 10th lord).",
+          "hi": "एक ही राशि में चार या अधिक ग्रह स्थित हों तो उनमें सबसे बली ग्रह के अनुसार प्रव्रज्या कही जाती है; कुछ आचार्यों के मत से यदि दशमेश सम्मिलित हो तो दशमेश के अनुसार प्रव्रज्या होती है।",
+          "domains": ["spirituality", "renunciation"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse explicitly notes a classical school divergence: strongest planet vs 10th lord when included."
+      ]
+    },
+    {
+      "rule_id": "PH-27-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:807",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Saturn drekkana aspected by Mars and Saturn (or Mars navamsha aspected by Saturn) gives asceticism",
+      "title_hi": "शनि द्रेष्काणस्थ चन्द्र मंगल-शनि दृष्ट या मंगल नवांशस्थ चन्द्र शनि दृष्ट होने पर तापस योग",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {"op": "EQ", "fact": "planet.moon.drekkana_lord", "value": "SATURN"},
+              {"op": "EQ", "fact": "planet.moon.aspected_by_mars", "value": true},
+              {"op": "EQ", "fact": "planet.moon.aspected_by_saturn", "value": true}
+            ]
+          },
+          {
+            "all": [
+              {"op": "EQ", "fact": "planet.moon.navamsha_lord", "value": "MARS"},
+              {"op": "EQ", "fact": "planet.moon.aspected_by_saturn", "value": true}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-03-O01",
+          "polarity": "NEUTRAL",
+          "en": "Moon in Saturn's drekkana aspected by both Mars and Saturn makes the native an ascetic; Moon in Mars's navamsha aspected by Saturn gives renunciation matching the navamsha lord.",
+          "hi": "शनि के द्रेष्काण में स्थित चन्द्र मंगल और शनि से दृष्ट हो तो जातक तापस होता है; अथवा मंगल के नवांश में स्थित चन्द्र शनि से दृष्ट हो तो नवांशनाथ के तुल्य प्रव्रज्या होती है।",
+          "domains": ["spirituality", "renunciation"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Note classical phrasing 'दृष्टो' means Parashari/Graha Drishti (not Jaimini Rashi Drishti)."
+      ]
+    },
+    {
+      "rule_id": "PH-27-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:808",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon-sign lord aspected solely by Saturn causes initiation into one's own order",
+      "title_hi": "जन्मराशीश केवल शनि से दृष्ट हो तो आत्मीय दीक्षा/प्रव्रज्या होती है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "moon_sign_lord.aspected_by_saturn", "value": true},
+          {"op": "EQ", "fact": "moon_sign_lord.aspected_by_other_planets", "value": false}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-04-O01",
+          "polarity": "NEUTRAL",
+          "en": "When the lord of the Moon sign (Janmadhipa) is aspected by Saturn and unaspected by all other planets, the native surely receives initiation into a spiritual order.",
+          "hi": "जन्मराशि का स्वामी (जन्माधिप) केवल शनि से दृष्ट हो और अन्य किसी ग्रह से दृष्ट न हो तो मनुष्य अवश्य आत्मीय दीक्षा ग्रहण करता है।",
+          "domains": ["spirituality", "renunciation"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'जन्माधिपः' is conventionally the Moon-sign lord, though some texts also check the Lagna lord."
+      ]
+    },
+    {
+      "rule_id": "PH-27-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:809",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Type of renunciation/sect indicated by the dominant Pravrajya planet",
+      "title_hi": "प्रव्रज्याकारक बली ग्रह के अनुसार संन्यास/सम्प्रदाय का स्वरूप",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "yoga.pravrajya.present", "value": true},
+          {"op": "IN", "fact": "yoga.pravrajya.dominant_planet", "value": ["SUN", "MOON", "MARS", "MERCURY", "JUPITER", "VENUS", "SATURN"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-05-O01",
+          "polarity": "NEUTRAL",
+          "en": "By dominant planet: Sun → yogi/initiate; Moon → pilgrim/wandering ascetic; Mars → practitioner of harsh mantras or Buddhist/alternate order; Mercury → follower of another doctrine/sect; Jupiter → Vedanta knower or eminent sage; Venus → sect-marked ascetic, vow-lapsed, or performer livelihood; Saturn → fallen/outcaste or unorthodox ascetic.",
+          "hi": "बली ग्रह के अनुसार: सूर्य → योगी/दीक्षित; चन्द्र → तीर्थयात्री; मंगल → कठिन/दुर्मन्त्रज्ञ या बौद्ध-श्रमण; बुध → अन्य मत में प्रविष्ट; गुरु → वेदान्तज्ञानी/यतिवर; शुक्र → लिङ्गधारी, व्रात्य या शैलूषवृत्ति; शनि → पतित या पाखण्डी साधु।",
+          "domains": ["spirituality", "renunciation"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR text 'बौधाश्र्यमवनीसुतो' / 'भृगुलिङ्गवृत्त' shows minor sandhi/printing variants; classical sectarian labels retained neutrally."
+      ]
+    },
+    {
+      "rule_id": "PH-27-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:810",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong waxing Moon aspecting weak Lagna lord makes a sorrowful, deprived ascetic",
+      "title_hi": "शुक्लपक्ष का अतिबली चन्द्र निर्बल लग्नेश को देखे तो दुःखी व साधनहीन तपस्वी",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.moon.paksha", "value": "SHUKLA"},
+          {"op": "EQ", "fact": "planet.moon.very_strong", "value": true},
+          {"op": "EQ", "fact": "lagna_lord.is_weak", "value": true},
+          {"op": "EQ", "fact": "planet.moon.aspects_lagna_lord", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-06-O01",
+          "polarity": "CAUTION",
+          "en": "If a very strong waxing (Shukla Paksha) Moon aspects a weak Lagna lord, the native becomes an ascetic afflicted by sorrow and grief, lacking wealth and followers, and obtaining food and drink with difficulty.",
+          "hi": "शुक्लपक्ष में अत्यन्त बली चन्द्र यदि बलहीन लग्नेश को देखे तो जातक दुःखी, शोकतप्त, धन-जन से हीन और कठिनाई से अन्न-जल पाने वाला तपस्वी होता है।",
+          "domains": ["spirituality", "finance", "comfort"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-27-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:811",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Raja Yoga combined with Pravrajya (Muni) Yoga produces an initiated, virtuous ruler",
+      "title_hi": "प्रव्रज्या (मुनि) योग के साथ राजयोग हो तो अशुभ नाश होकर दीक्षित व साधुशील राजा होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "yoga.pravrajya.present", "value": true},
+          {"op": "EQ", "fact": "yoga.raja_yoga.present", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-07-O01",
+          "polarity": "SUPPORT",
+          "en": "If a Raja Yoga co-occurs with a stated Pravrajya/Muni Yoga, it uproots all inauspicious effects and produces an initiated, virtuous ruler honored by other kings.",
+          "hi": "प्रव्रज्या/मुनि योग में यदि राजयोग भी हो तो सभी अशुभ फल नष्ट होकर जातक दीक्षित, साधुशील और अन्य राजाओं द्वारा सम्मानित शासक बनता है।",
+          "domains": ["raja_yoga", "spirituality", "leadership"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'प्रणतनृपहिरोभिः' for 'प्रणतनृपशिरोभिः'."
+      ]
+    },
+    {
+      "rule_id": "PH-27-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:812",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Four planets with 10th lord in kendra/trine, or three strong planets in good houses, brings sannyasa",
+      "title_hi": "दशमेश सहित 4 ग्रह केन्द्र/त्रिकोण में या 3 बली ग्रह शुभ स्थानों में हों तो संन्यास-सिद्धि",
+      "condition_tree": {
+        "any": [
+          {"op": "GTE", "fact": "yoga.pravrajya.planets_with_10th_lord_in_kendra_or_trikona", "value": 4},
+          {"op": "GTE", "fact": "yoga.pravrajya.strong_planets_in_auspicious_houses", "value": 3}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-27-08-O01",
+          "polarity": "SUPPORT",
+          "en": "Four planets including the 10th lord in kendras/trines, or three strong planets in good houses, bring attainment of sannyasa. Predominance of benefics in auspicious houses makes the renunciation honored and approved by the virtuous; otherwise it is censured.",
+          "hi": "दशमेश सहित चार ग्रह केन्द्र/त्रिकोण में हों अथवा तीन बली ग्रह शुभ स्थानों में हों तो संन्यास की सिद्धि होती है। शुभ ग्रहों के बाहुल्य व शुभ स्थान स्थिति से संन्यास सम्मानित व सज्जन-सम्मत होता है; अन्यथा निन्दित।",
+          "domains": ["spirituality", "renunciation", "reputation"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'सब्द्बाहुल्यवशाच्च' for 'सद्बाहुल्यवशाच्च' and 'सताम्भिमतां' for 'सतामभिमतां'."
+      ]
+    }
+  ]
+}

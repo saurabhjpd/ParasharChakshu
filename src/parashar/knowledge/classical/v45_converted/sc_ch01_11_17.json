@@ -1,0 +1,2535 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH01-11-17-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 1,11,17",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-01-01-KALAPURUSHA-AFFLICTION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic-afflicted Kalapurusha sign harms its corresponding body part",
+      "title_hi": "पापान्वित कालपुरुष राशि से संबंधित शरीर के अंग को हानि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "kalapurusha_sign.has_malefic_conjunction",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-01-KALAPURUSHA-AFFLICTION-O01",
+          "polarity": "CAUTION",
+          "en": "Whichever sign from Aries to Pisces is conjoined with malefic planets indicates vulnerability or harm to the corresponding body part (head, face, throat, chest, belly, waist, pelvis, private parts, thighs, knees, calves, feet).",
+          "hi": "मेष से मीन तक जिस राशि में पापग्रह स्थित होते हैं, कालपुरुष के तदनुरूप अंग (सिर, मुख, गला, हृदय, उदर, कटि, बस्ति, गुह्यांग, जंघा, घुटने, पिंडली, पैर) में पीड़ा या हानि की आशंका रहती है।",
+          "domains": [
+            "health"
+          ],
+          "events": [
+            "health_risk",
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source maps signs 1-12 sequentially to body parts; verse states 'papanvitam yat tad upaiti nasham' without specifying individual malefics."
+      ]
+    },
+    {
+      "rule_id": "SC-01-02-CRUEL-D60-DESTROYS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:29",
+      "verse_start": "21",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in cruel Shashtyamsha (D60) spoil results despite strength or dignity",
+      "title_hi": "क्रूर षष्ट्यंशस्थ ग्रह पूर्ण बल व उच्चादि स्थिति में भी शुभफल नष्ट करते हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.in_cruel_d60",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-02-CRUEL-D60-DESTROYS-O01",
+          "polarity": "CAUTION",
+          "en": "Planets occupying cruel/malefic Shashtyamsha (D60) divisions undermine or destroy their promised results even when endowed with full strength, exaltation, mulatrikona, own sign, kendra, vargottama, friendly, or trine placement.",
+          "hi": "क्रूर षष्ट्यंश (D60) में स्थित ग्रह पूर्ण बल, उच्च, मूलत्रिकोण, स्वक्षेत्र, केंद्र, उत्तम नवांश, मित्रक्षेत्र या त्रिकोण में होते हुए भी अपने शुभ परिणामों का नाश कर देते हैं।",
+          "domains": [
+            "fortune",
+            "obstacles",
+            "dasha_timing"
+          ],
+          "events": [
+            "adversity",
+            "task_failure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Applies generally to planets across the seven vargas when D60 is cruel."
+      ]
+    },
+    {
+      "rule_id": "SC-01-03-PARIJATADI-DESTRUCTION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:30",
+      "verse_start": "23",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Weak, combust, debilitated, enemy, dusthana, or Marana-avastha planets destroy Parijatadi yogas",
+      "title_hi": "दुःस्थान, शत्रुराशि, नीच, अस्त, बलहीन या मरणावस्थ ग्रह पारिजातादि योग नष्ट करते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "planet.house",
+            "value": "DUSTHANA"
+          },
+          {
+            "op": "IN",
+            "fact": "planet.dignity",
+            "value": [
+              "ENEMY",
+              "DEBILITATED"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.combust",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.is_strong",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "planet.baladi_avastha",
+            "value": "MRITA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-03-PARIJATADI-DESTRUCTION-O01",
+          "polarity": "CAUTION",
+          "en": "Planets placed in dusthanas (6/8/12), enemy signs, debilitation, combustion, lacking strength, or in Marana (dead) avastha nullify the benefits of Parijatadi Dashavarga yogas.",
+          "hi": "दुःस्थान (6/8/12), शत्रुराशि, नीच, अस्त, बलहीन अथवा मरणावस्था में स्थित ग्रह पारिजातादि दशवर्ग योगों के शुभफल नष्ट कर देते हैं।",
+          "domains": [
+            "yoga",
+            "obstacles",
+            "fortune"
+          ],
+          "events": [
+            "fortune_decline",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-04-AIRAVATA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Airavatamsha (9 auspicious vargas) confers sovereign status and all prosperity",
+      "title_hi": "ऐरावतांश (9 शुभ वर्ग) में सार्वभौम पद और सर्वैश्वर्य की प्राप्ति",
+      "condition_tree": {
+        "op": "GTE",
+        "fact": "planet.dashavarga_count",
+        "value": 9
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-04-AIRAVATA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet attaining Airavatamsha (9 favorable divisions among Dashavargas) indicates sovereign authority and complete prosperity.",
+          "hi": "दशवर्ग में ऐरावतांश (9 वर्ग) प्राप्त होने पर सार्वभौम प्रतिष्ठा और समस्त ऐश्वर्य प्राप्त होते हैं।",
+          "domains": [
+            "status",
+            "authority",
+            "wealth",
+            "yoga"
+          ],
+          "events": [
+            "leadership_role",
+            "wealth_gain",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Varga count definition from ch01 v.25-27; result stated in v.28."
+      ]
+    },
+    {
+      "rule_id": "SC-01-05-DEVALOKA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Devalokamsha (7 auspicious vargas) confers generosity and royal stature",
+      "title_hi": "देवलोक अंश (7 शुभ वर्ग) में महादानशीलता और राजकीय प्रतिष्ठा",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dashavarga_count",
+        "value": 7
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-05-DEVALOKA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet attaining Devalokamsha (7 favorable divisions) confers great philanthropy, authority, and kingly stature.",
+          "hi": "देवलोक अंश (7 वर्ग) में स्थित ग्रह जातक को महान दानी और राजा तुल्य प्रतिष्ठा प्रदान करता है।",
+          "domains": [
+            "status",
+            "authority",
+            "dharma",
+            "yoga"
+          ],
+          "events": [
+            "status_rise",
+            "leadership_role",
+            "charitable_expenditure"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Chamara (8) and Vaisheshika (10) are defined in v.26-27 but omitted from fruit statements in v.28-31; not invented here."
+      ]
+    },
+    {
+      "rule_id": "SC-01-06-PARAVATA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Paravatamsha (6 auspicious vargas) confers regional rulership and mastery of scriptures",
+      "title_hi": "पारावतांश (6 शुभ वर्ग) में माण्डलिक पद और सर्वशास्त्र निपुणता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dashavarga_count",
+        "value": 6
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-06-PARAVATA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet in Paravatamsha (6 favorable divisions) produces a regional ruler or distinguished leader who is deeply learned in all scriptures.",
+          "hi": "पारावतांश (6 वर्ग) जातक को क्षेत्राधिपति (माण्डलिक) और समस्त शास्त्रों का ज्ञाता बनाता है।",
+          "domains": [
+            "status",
+            "education",
+            "authority",
+            "yoga"
+          ],
+          "events": [
+            "leadership_role",
+            "academic_success",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-07-SIMHASANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Simhasanamsha (5 auspicious vargas) confers land rulership and wide acclaim",
+      "title_hi": "सिंहासनांश (5 शुभ वर्ग) में भूमिपति पद और सर्वत्र प्रशंसा",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dashavarga_count",
+        "value": 5
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-07-SIMHASANA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet in Simhasanamsha (5 favorable divisions) produces a great landowner or ruler praised by all.",
+          "hi": "सिंहासनांश (5 वर्ग) में जातक भूमिपति, महान और सबके द्वारा प्रशंसित होता है।",
+          "domains": [
+            "status",
+            "property",
+            "reputation",
+            "yoga"
+          ],
+          "events": [
+            "property_gain",
+            "status_rise",
+            "leadership_role"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-08-GOPURA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Gopuramsha (4 auspicious vargas) confers enduring wealth and mastery of learning",
+      "title_hi": "गोपुरांश (4 शुभ वर्ग) में नित्य धनसम्पत्ति और सर्वविद्या निपुणता",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dashavarga_count",
+        "value": 4
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-08-GOPURA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet in Gopuramsha (4 favorable divisions) makes the native consistently wealthy and proficient in all branches of knowledge.",
+          "hi": "गोपुरांश (4 वर्ग) जातक को निरंतर धनवान और समस्त विद्याओं में निपुण बनाता है।",
+          "domains": [
+            "wealth",
+            "education",
+            "yoga"
+          ],
+          "events": [
+            "wealth_gain",
+            "academic_success"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-09-UTTAMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Uttamamsha (3 auspicious vargas) confers all-round prosperity",
+      "title_hi": "उत्तमांश (3 शुभ वर्ग) में सकल सम्पत्ति की प्राप्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dashavarga_count",
+        "value": 3
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-09-UTTAMA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet in Uttamamsha (3 favorable divisions) grants complete, well-rounded prosperity.",
+          "hi": "उत्तमांश (3 वर्ग) में स्थित ग्रह सकल सम्पत्ति प्रदान करता है।",
+          "domains": [
+            "wealth",
+            "fortune",
+            "yoga"
+          ],
+          "events": [
+            "wealth_gain",
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-10-PARIJATA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Parijatamsha (2 auspicious vargas) confers wealth",
+      "title_hi": "पारिजातांश (2 शुभ वर्ग) में धनसमृद्धि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.dashavarga_count",
+        "value": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-10-PARIJATA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet in Parijatamsha (2 favorable divisions) endows the native with wealth.",
+          "hi": "पारिजातांश (2 वर्ग) जातक को धनवान बनाता है।",
+          "domains": [
+            "wealth",
+            "finance",
+            "yoga"
+          ],
+          "events": [
+            "financial_gain",
+            "wealth_gain"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-11-SVAMSHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:32",
+      "verse_start": "28",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Svamsha (own varga) confers fame, intelligence, and all comforts",
+      "title_hi": "स्वांश में यश, बुद्धि और समस्त सुखों की प्राप्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.in_own_varga",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-11-SVAMSHA-O01",
+          "polarity": "SUPPORT",
+          "en": "A planet placed in its own varga (Svamsha) produces fame, intelligence, and all-round comfort.",
+          "hi": "स्वांश में स्थित ग्रह जातक को यशस्वी, बुद्धिमान और सर्वसुखसम्पन्न बनाता है।",
+          "domains": [
+            "reputation",
+            "comfort",
+            "education",
+            "yoga"
+          ],
+          "events": [
+            "comfort_gain",
+            "status_rise",
+            "intellectual_strength"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-12-PLANET-VOCATION",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:45",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strongest planet's cabinet role shapes the native's livelihood",
+      "title_hi": "प्रबल ग्रह के मंत्रिमंडल पद के अनुरूप जातक की आजीविका",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "dominant_planet.code",
+        "value": [
+          "SU",
+          "MO",
+          "MA",
+          "ME",
+          "JU",
+          "VE",
+          "SA"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-12-PLANET-VOCATION-O01",
+          "polarity": "MIXED",
+          "en": "The native tends toward the livelihood corresponding to the predominant planet's classical role: Sun/Moon = rulership/leadership, Mars = military/command, Mercury = royal/youthful administration, Jupiter/Venus = counsel/ministry, Saturn = service/subordinate work.",
+          "hi": "जातक की आजीविका प्रमुख ग्रह की भूमिका के अनुरूप होती है: सूर्य/चन्द्र = राजकार्य, मंगल = सेनापति/सुरक्षा, बुध = राजकुमार तुल्य प्रशासन, गुरु/शुक्र = मंत्रित्व/परामर्श, शनि = सेवावृत्ति।",
+          "domains": [
+            "career",
+            "status"
+          ],
+          "events": [
+            "leadership_role",
+            "business_activity"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse assigns vocational archetypes without specifying the strength tie-breaker among multiple strong planets."
+      ]
+    },
+    {
+      "rule_id": "SC-01-13-GENDER-ODD-AMSHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:77",
+      "verse_start": "118",
+      "verse_end": "118",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Odd Navamsha of strong Lagna (via Mandi) or Moon indicates male birth",
+      "title_hi": "बलवान लग्न (मांदिवश) या चन्द्र के विषम नवांश में पुरुष जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lagna.is_stronger_than_MO",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "mandi_lagna.d9_parity",
+                "value": "ODD"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lagna.is_stronger_than_MO",
+                "value": false
+              },
+              {
+                "op": "EQ",
+                "fact": "MO_lagna.d9_parity",
+                "value": "ODD"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-13-GENDER-ODD-AMSHA-O01",
+          "polarity": "MIXED",
+          "en": "When Lagna is stronger, determine the reference lagna via Mandi; when Moon is stronger, via Moon. An odd Navamsha indicates male birth.",
+          "hi": "लग्न बलवान हो तो मांदि के अनुसार और चन्द्र बलवान हो तो चन्द्र के अनुसार विलग्न का निर्णय करें; विषम नवांश होने पर पुरुष जन्म होता है।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Traditional birth-gender heuristic; verse wording also refers to 'tadamshe' (its navamsha/division)."
+      ]
+    },
+    {
+      "rule_id": "SC-01-14-GENDER-EVEN-AMSHA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:77",
+      "verse_start": "118",
+      "verse_end": "118",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Even Navamsha of strong Lagna (via Mandi) or Moon indicates female birth",
+      "title_hi": "बलवान लग्न (मांदिवश) या चन्द्र के सम नवांश में स्त्री जन्म",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lagna.is_stronger_than_MO",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "mandi_lagna.d9_parity",
+                "value": "EVEN"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "lagna.is_stronger_than_MO",
+                "value": false
+              },
+              {
+                "op": "EQ",
+                "fact": "MO_lagna.d9_parity",
+                "value": "EVEN"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-14-GENDER-EVEN-AMSHA-O01",
+          "polarity": "MIXED",
+          "en": "When Lagna is stronger, determine the reference lagna via Mandi; when Moon is stronger, via Moon. An even Navamsha indicates female birth.",
+          "hi": "लग्न बलवान हो तो मांदि के अनुसार और चन्द्र बलवान हो तो चन्द्र के अनुसार विलग्न का निर्णय करें; सम नवांश होने पर स्त्री जन्म होता है।",
+          "domains": [
+            "birth_circumstances"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Traditional birth-gender heuristic."
+      ]
+    },
+    {
+      "rule_id": "SC-01-15-PACHAKA-RESULTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:82",
+      "verse_start": "127",
+      "verse_end": "128",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Pachaka planet grants comfort, wealth, land, courage, learning, and royal honour",
+      "title_hi": "पाचक ग्रह से सुख, धन, भूमि लाभ, धैर्य, विद्या और राजकीय सम्मान",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.planet_role",
+        "value": "PACHAKA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-15-PACHAKA-RESULTS-O01",
+          "polarity": "SUPPORT",
+          "en": "During the period of a Pachaka planet (when friendly/favorable), the native gains fine food, clothes, ornaments, royal favor, wealth, land, great comfort, courage, enthusiasm, strength, complete fortune, and learned assemblies.",
+          "hi": "पाचक ग्रह की अनुकूल स्थिति में मिष्टान्न, वस्त्र, आभूषण, राजकीय व धन-भूमि लाभ, अत्यधिक सुख, धैर्य, उत्साह, शक्ति, समग्र भाग्य, विद्या और राजसम्मान प्राप्त होते हैं।",
+          "domains": [
+            "wealth",
+            "property",
+            "status",
+            "comfort",
+            "dasha_timing"
+          ],
+          "events": [
+            "financial_gain",
+            "property_gain",
+            "comfort_gain",
+            "promotion"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse notes results are modified when the Pachaka is not friendly."
+      ]
+    },
+    {
+      "rule_id": "SC-01-16-BODHAKA-RESULTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:83",
+      "verse_start": "129",
+      "verse_end": "129",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Bodhaka planet grants unexpected fortune through compassion and discipline",
+      "title_hi": "बोधक ग्रह से दया व तप के माध्यम से अचिन्त्य भाग्य की प्राप्ति",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.planet_role",
+        "value": "BODHAKA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-16-BODHAKA-RESULTS-O01",
+          "polarity": "SUPPORT",
+          "en": "The Bodhaka planet bestows unexpected, remarkable fortune acquired through compassion and penance/discipline, yielding full results in its period.",
+          "hi": "बोधक संज्ञक ग्रह दया और तप से प्राप्त अचिन्त्य भाग्य तथा पूर्ण पर्याप्त शुभफल प्रदान करता है।",
+          "domains": [
+            "fortune",
+            "spirituality",
+            "dharma",
+            "dasha_timing"
+          ],
+          "events": [
+            "fortune_rise",
+            "religious_merit"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-17-KARAKA-FRIENDLY-MIXED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:84",
+      "verse_start": "130",
+      "verse_end": "130",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Friendly/neutral Karaka planet brings mixed fortune alongside domestic/health troubles",
+      "title_hi": "मित्रसम कारक ग्रह से मिश्रित भाग्य तथा पारिवारिक व रोग पीड़ा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.planet_role",
+            "value": "KARAKA"
+          },
+          {
+            "op": "IN",
+            "fact": "dasha.relation_to_pakesha",
+            "value": [
+              "FRIEND",
+              "NEUTRAL"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-17-KARAKA-FRIENDLY-MIXED-O01",
+          "polarity": "MIXED",
+          "en": "When the Karaka (Sakaraka) planet is friendly or neutral, results are mixed: intermittent weak fortune, distress to spouse/wealth/relatives/children, illness, trouble from thieves or fire, and quarrels.",
+          "hi": "सकारक ग्रह मित्र या सम हो तो कभी क्षीण भाग्य, स्त्री-धन-बंधु-पुत्र व रोग से पीड़ा, चोर व अग्नि का भय और लोगों से कलह होता है।",
+          "domains": [
+            "fortune",
+            "family",
+            "health",
+            "conflict",
+            "dasha_timing"
+          ],
+          "events": [
+            "health_caution",
+            "family_conflict",
+            "theft_risk",
+            "conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-18-KARAKA-ENEMY-ADVERSE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:85",
+      "verse_start": "131",
+      "verse_end": "131",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Inimical Karaka planet causes severe distress and loss of position",
+      "title_hi": "शत्रुसम कारक ग्रह से तीव्र दुःख और स्वपदच्युति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "dasha.planet_role",
+            "value": "KARAKA"
+          },
+          {
+            "op": "EQ",
+            "fact": "dasha.relation_to_pakesha",
+            "value": "ENEMY"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-18-KARAKA-ENEMY-ADVERSE-O01",
+          "polarity": "CAUTION",
+          "en": "When the Karaka (Sakaraka) planet is inimical, it produces strongly adverse results: severe distress from thieves, fire, relatives, and rulers/authorities, along with loss of one's position.",
+          "hi": "शत्रुसम सकारक ग्रह विशेष विपरीत फल देता है—चोर, अग्नि, बंधु व शासन से अत्यधिक दुःख तथा अपने पद से पतन।",
+          "domains": [
+            "status",
+            "career",
+            "safety",
+            "conflict",
+            "dasha_timing"
+          ],
+          "events": [
+            "status_loss",
+            "theft_risk",
+            "adversity",
+            "legal_dispute"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-19-VEDHAKA-RESULTS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:86",
+      "verse_start": "132",
+      "verse_end": "132",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Vedhaka planet causes foreign travel and loss of wealth",
+      "title_hi": "वेधक ग्रह से विदेश यात्रा और धननाश",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "dasha.planet_role",
+        "value": "VEDHAKA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-19-VEDHAKA-RESULTS-O01",
+          "polarity": "CAUTION",
+          "en": "A Vedhaka planet brings foreign travel or exile along with loss of wealth.",
+          "hi": "वेधक संज्ञक ग्रह विदेश गमन और धनहानि कराता है।",
+          "domains": [
+            "travel",
+            "finance",
+            "dasha_timing"
+          ],
+          "events": [
+            "foreign_travel",
+            "wealth_loss"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Clause 'tatphalam anyathanyah' indicates contrary results under other planets."
+      ]
+    },
+    {
+      "rule_id": "SC-01-20-PAKESHA-6-8-12-SHATRU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:89",
+      "verse_start": "136",
+      "verse_end": "136",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in 6th, 8th, or 12th from dasha lord (Pakesha) act as its enemies",
+      "title_hi": "पाकेश से 6, 8, 12 भावों में स्थित ग्रह शत्रुफलदायक",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "planet.house_from_pakesha",
+        "value": [
+          6,
+          8,
+          12
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-20-PAKESHA-6-8-12-SHATRU-O01",
+          "polarity": "CAUTION",
+          "en": "During a dasha, planets situated in the 6th, 8th, or 12th house from the dasha lord (Pakesha) act as its enemy/adverse agents.",
+          "hi": "पाकेश (दशानाथ) से छठे, आठवें या बारहवें भाव में स्थित ग्रह उसके शत्रु व अनिष्टकारक होते हैं।",
+          "domains": [
+            "dasha_timing",
+            "obstacles"
+          ],
+          "events": [
+            "adversity",
+            "enemy_conflict"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-21-PAKESHA-2-3-4-5-9-10-11-SHOBHANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:89",
+      "verse_start": "136",
+      "verse_end": "136",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in 2/3/4/5/9/10/11 from dasha lord (Pakesha) act auspiciously",
+      "title_hi": "पाकेश से 2, 3, 4, 5, 9, 10, 11 भावों में स्थित ग्रह शुभदायक",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "planet.house_from_pakesha",
+        "value": [
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-21-PAKESHA-2-3-4-5-9-10-11-SHOBHANA-O01",
+          "polarity": "SUPPORT",
+          "en": "During a dasha, planets occupying the 2nd, 3rd, 4th, 5th, 9th, 10th, or 11th house from the dasha lord (Pakesha) are termed Shobhana (auspicious).",
+          "hi": "पाकेश (दशानाथ) से धन (2), सहोदर (3), बंधु (4), आत्मज (5), भाग्य (9), दशम (10) या लाभ (11) भाव में स्थित ग्रह शोभन (शुभफलदायक) कहलाते हैं।",
+          "domains": [
+            "dasha_timing",
+            "fortune"
+          ],
+          "events": [
+            "fortune_rise",
+            "goal_fulfillment"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-22-PAKESHA-7-ASHUBHADA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:89",
+      "verse_start": "136",
+      "verse_end": "136",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in 7th from dasha lord (Pakesha) give inauspicious results",
+      "title_hi": "पाकेश से सप्तम भाव में स्थित ग्रह अशुभफलदायक",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.house_from_pakesha",
+        "value": 7
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-22-PAKESHA-7-ASHUBHADA-O01",
+          "polarity": "CAUTION",
+          "en": "During a dasha, a planet located in the 7th (kama) house from the dasha lord (Pakesha) produces inauspicious results.",
+          "hi": "पाकेश (दशानाथ) से सप्तम (काम) भाव में स्थित ग्रह अशुभफलदायक होता है।",
+          "domains": [
+            "dasha_timing",
+            "obstacles"
+          ],
+          "events": [
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-01-23-PAKESHA-MALEFIC-SHATRU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch01_scan_verified.jsonl:90",
+      "verse_start": "137",
+      "verse_end": "137",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic association turns a planet inimical; well-placed benefic becomes exceedingly auspicious",
+      "title_hi": "पापयुक्त ग्रह शत्रुवत् तथा शुभस्थानस्थ शुभ ग्रह अतिशोभन फल देता है",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "planet.conjunct_malefic",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "planet.is_benefic",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "planet.house_from_pakesha",
+                "value": [
+                  2,
+                  3,
+                  4,
+                  5,
+                  9,
+                  10,
+                  11
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-01-23-PAKESHA-MALEFIC-SHATRU-O01",
+          "polarity": "MIXED",
+          "en": "A planet associated with malefics acts as an enemy even if placed favorably, while a benefic in a good house position becomes exceedingly auspicious (Atishobhana); results should be judged in accordance with house placement.",
+          "hi": "पापग्रहों से युक्त ग्रह शत्रुवत् होता है, जबकि शुभ स्थान में स्थित शुभ ग्रह अतिशोभन फलदायक बनता है; फलकथन स्थान के अनुरूप करना चाहिए।",
+          "domains": [
+            "dasha_timing",
+            "fortune",
+            "obstacles"
+          ],
+          "events": [
+            "fortune_rise",
+            "adversity"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-01-JU-LAGNA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:1",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in Lagna overcomes weak planets and cancels arishta",
+      "title_hi": "लग्नस्थित देवगुरु सभी दोष व अरिष्ट का शमन करते हैं",
+      "condition_tree": {
+        "op": "HOUSE",
+        "fact": "JU.house",
+        "value": 1
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-01-JU-LAGNA-O01",
+          "polarity": "SUPPORT",
+          "en": "Jupiter placed in the Lagna (ascendant) overcomes weak/afflicting planets and cancels all evils/arishta, like a single bow to Shiva dispelling all sins.",
+          "hi": "लग्न में स्थित देवगुरु बृहस्पति निर्बल व दोषकारक ग्रहों का प्रभाव शांत कर समस्त अरिष्ट नष्ट कर देते हैं।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-02-L1-KENDRA-BENEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong Lagna lord in kendra with benefic influence gives fortune and longevity",
+      "title_hi": "बलवान लग्नेश केंद्र में शुभयुत-दृष्ट हो तो भाग्य और दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord_1.is_strong",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "house_lord_1.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "BENEFIC_INFLUENCE",
+            "fact": "house_lord_1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord_1.aspected_by_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-02-L1-KENDRA-BENEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "When the Lagna lord is very strong, placed in a kendra, conjoined with and aspected by benefics, and free from malefic aspect, the native is fortunate and enjoys long life.",
+          "hi": "अत्यंत बलवान लग्नेश केंद्र में शुभग्रहों से युत व दृष्ट हो तथा पापदृष्टि से रहित हो तो जातक भाग्यवान और दीर्घायु होता है।",
+          "domains": [
+            "longevity",
+            "fortune",
+            "health"
+          ],
+          "events": [
+            "vitality_boost",
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-03-MO-8L-BENEFIC-D3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon as 8th lord in a benefic drekkana protects the newborn",
+      "title_hi": "रन्ध्रनाथ चन्द्र शुभ द्रेष्काण में हो तो शिशु की निरंतर रक्षा",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_lord_8.code",
+            "value": "MO"
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_benefic_d3",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-03-MO-8L-BENEFIC-D3-O01",
+          "polarity": "SUPPORT",
+          "en": "The Moon as the 8th lord placed in a benefic drekkana diligently protects the newborn child day and night.",
+          "hi": "अष्टमेश चन्द्र यदि शुभ द्रेष्काण में स्थित हो तो वह दिन-रात शिशु की रक्षा करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-04-FULL-MO-VE-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Full Moon in benefic sign/navamsha, especially aspected by Venus, cancels all arishta",
+      "title_hi": "पूर्ण चन्द्र शुभ क्षेत्र-नवांश में शुक्रदृष्ट हो तो सर्वारिष्ट नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "MO.in_benefic_sign",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.in_benefic_d9",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_VE",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-04-FULL-MO-VE-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "A full Moon placed in a benefic sign or navamsha—especially when aspected by Venus—destroys all arishta.",
+          "hi": "सम्पूर्ण चन्द्र शुभ राशि या शुभ नवांश में हो और विशेषतः शुक्र से दृष्ट हो तो समस्त अरिष्ट नष्ट हो जाते हैं।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-05-BENEFIC-KENDRA-PURE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "One strong un-afflicted benefic in a kendra immediately cancels arishta",
+      "title_hi": "केंद्र में एक भी बलवान शुद्ध शुभग्रह अरिष्ट भंग करता है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "JU.is_strong",
+                "value": true
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "JU.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.afflicted_by_malefic",
+                "value": false
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "VE.is_strong",
+                "value": true
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "VE.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "VE.afflicted_by_malefic",
+                "value": false
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "ME.is_strong",
+                "value": true
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "ME.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.afflicted_by_malefic",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-05-BENEFIC-KENDRA-PURE-O01",
+          "polarity": "SUPPORT",
+          "en": "Even a single strong benefic (Jupiter, Venus, or Mercury) occupying a kendra, free from malefic conjunction or aspect, immediately cancels arishta.",
+          "hi": "गुरु, शुक्र या बुध में से कोई एक भी बलवान ग्रह केंद्र में होकर पापदृष्टि व पापयोग से हीन हो तो तुरंत अरिष्ट भंग करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-06-MO-ENEMY-BENEFIC-D3",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Even in an enemy sign, Moon in a benefic drekkana pacifies arishta",
+      "title_hi": "शत्रुराशिस्थ चन्द्र भी शुभ द्रेष्काण में अरिष्ट शांत करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "MO.dignity",
+            "value": "ENEMY"
+          },
+          {
+            "op": "IN",
+            "fact": "MO.d3_lord",
+            "value": [
+              "JU",
+              "VE",
+              "ME"
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-06-MO-ENEMY-BENEFIC-D3-O01",
+          "polarity": "SUPPORT",
+          "en": "Even if the Moon sits in an enemy sign, occupying the drekkana of Jupiter, Venus, or Mercury pacifies arishta and affliction.",
+          "hi": "शत्रुराशि में स्थित होने पर भी यदि चन्द्र गुरु, शुक्र या बुध के द्रेष्काण में हो तो अरिष्ट और पाप का शमन करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-07-MO-6-8-PAKSHA-DAYNIGHT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in 6th/8th still protects depending on paksha, day/night, and aspect",
+      "title_hi": "षष्ठाष्टम चन्द्र पक्ष व दिन-रात्रि भेद और दृष्टि के अनुसार रक्षा करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              6,
+              8
+            ]
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "chart.paksha",
+                    "value": "SHUKLA"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "chart.is_night_birth",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MO.aspected_by_benefic",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "chart.paksha",
+                    "value": "KRISHNA"
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "chart.is_night_birth",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-07-MO-6-8-PAKSHA-DAYNIGHT-O01",
+          "polarity": "SUPPORT",
+          "en": "Even if the Moon occupies the 6th or 8th house, in Shukla Paksha night birth (aspected by benefics) or Krishna Paksha day birth, the newborn is protected.",
+          "hi": "छठे या आठवें भाव में चन्द्र होने पर भी शुक्लपक्ष रात्रिजन्म (शुभदृष्ट) अथवा कृष्णपक्ष दिवसजन्म में शिशु की रक्षा होती है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Printed ligature 'पापैर्वति' in source verse creates minor textual ambiguity regarding Krishna Paksha aspect condition."
+      ]
+    },
+    {
+      "rule_id": "SC-11-08-BRIGHT-MO-BENEFIC-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Bright Moon in benefic navamsha and aspected by benefics removes all arishta",
+      "title_hi": "दीप्तिमान चन्द्र शुभ नवांश में शुभदृष्ट हो तो निःशेष अरिष्ट नाश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_bright",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_benefic_d9",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-08-BRIGHT-MO-BENEFIC-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "A bright/full Moon placed in a benefic navamsha and aspected by benefics swiftly destroys all arishta like Garuda destroying venom.",
+          "hi": "पूर्ण दीप्तिमान चन्द्र शुभग्रह के नवांश में और शुभदृष्ट हो तो समस्त अरिष्ट तुरंत नष्ट हो जाते हैं।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-09-JU-KENDRA-BENEFIC-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Radiant Jupiter in kendra and benefics in benefic navamshas remove all dosha",
+      "title_hi": "तेजस्वी गुरु केंद्र में और शुभग्रह शुभनवांश में समस्त दोष दूर करते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "JU.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "JU.is_strong",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "benefics.in_benefic_d9",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-09-JU-KENDRA-BENEFIC-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "Radiant Jupiter in a kendra protects the newborn; natural benefics (Jupiter, Moon, Venus, Mercury) occupying benefic navamshas eliminate all afflictions.",
+          "hi": "केंद्रस्थ तेजस्वी बृहस्पति शिशु की रक्षा करते हैं तथा शुभ नवांश में स्थित गुरु, चन्द्र, शुक्र व बुध समस्त दोषों का नाश करते हैं।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-10-JANMADHIPA-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Birth lord in kendra with benefic aspect (or aspected by strong benefics) cancels arishta",
+      "title_hi": "जन्माधिप केंद्र में शुभदृष्ट हो अथवा स्वांशस्थ शुभग्रहों से दृष्ट हो तो अरिष्ट नाश",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "house_lord_1.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord_1.is_benefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_lord_1.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord_1.aspected_by_svamsha_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-10-JANMADHIPA-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "If the birth/Lagna lord is benefic, placed in a kendra, and aspected by benefics—or otherwise aspected by benefics occupying their own navamshas—it protects the child and cancels arishta.",
+          "hi": "जन्माधिप (लग्नेश) शुभ होकर केंद्र में शुभदृष्ट हो या स्वांशस्थ शुभग्रहों द्वारा दृष्ट हो तो अरिष्ट नष्ट कर शिशु की रक्षा करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-11-RA-3-6-BENEFIC-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in 3rd or 6th house, un-afflicted and aspected by benefics, destroys all arishta",
+      "title_hi": "तृतीय या षष्ठ भाव में पापरहित शुभदृष्ट राहु सर्वारिष्ट नाश करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "RA.house",
+            "value": [
+              3,
+              6
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.conjunct_malefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "RA.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-11-RA-3-6-BENEFIC-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "Rahu in the 3rd or 6th house from Lagna, free of malefics and aspected by benefics, swiftly sweeps away all arishta like wind scattering cotton.",
+          "hi": "लग्न से तृतीय या षष्ठ भाव में स्थित पापरहित व शुभदृष्ट राहु समस्त अरिष्ट को शीघ्र नष्ट कर देता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-12-SHIRSHODAYA-BENEFIC-D9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Planets in shirshodaya signs and benefic D9, or pure full Moon aspected by benefics, cancel arishta",
+      "title_hi": "शीर्षोदय राशि व शुभनवांशस्थ ग्रह अथवा शुभदृष्ट पूर्णचन्द्र अरिष्ट हरते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "all_planets.in_shirshodaya_and_benefic_d9",
+            "value": true
+          },
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "MO.is_full",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.conjunct_malefic",
+                "value": false
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-12-SHIRSHODAYA-BENEFIC-D9-O01",
+          "polarity": "SUPPORT",
+          "en": "All planets placed in shirshodaya (head-rising) signs and benefic navamshas, or a full Moon separated from malefics and aspected by benefics, swiftly removes all arishta.",
+          "hi": "सभी ग्रह शीर्षोदय राशियों व शुभ नवांशों में हों अथवा पूर्ण चन्द्र पापरहित व शुभदृष्ट हो तो समस्त अरिष्ट तुरंत दूर होते हैं।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-13-FULL-MO-ALL-ASPECT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Full Moon aspected by all planets swiftly removes all doshas",
+      "title_hi": "सभी ग्रहों से दृष्ट पूर्णचन्द्र समस्त दोषों को नष्ट करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_all_planets",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-13-FULL-MO-ALL-ASPECT-O01",
+          "polarity": "SUPPORT",
+          "en": "A full Moon receiving the aspect of all planets swiftly destroys all doshas and afflictions at birth.",
+          "hi": "सभी ग्रहों द्वारा दृष्ट परिपूर्ण चन्द्रमा जन्म के समस्त दोषों को तुरंत नष्ट कर देता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source colophon prints verse number as 15 (misprint for 13)."
+      ]
+    },
+    {
+      "rule_id": "SC-11-14-STRONG-BENEFIC-WEAK-MALEFIC",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Very strong benefics, weak malefics, and benefic-aspected Lagna remove calamities",
+      "title_hi": "अतिबली शुभग्रह, निर्बल पापग्रह व शुभदृष्ट लग्न समस्त आपदाओं का हरण करते हैं",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "benefics.very_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "malefics.weak",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.in_benefic_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-14-STRONG-BENEFIC-WEAK-MALEFIC-O01",
+          "polarity": "SUPPORT",
+          "en": "When benefics are very strong, malefics are weak, and Lagna falls in a benefic sign aspected by benefics, birth is free of calamities.",
+          "hi": "शुभग्रह अत्यंत बलवान, पापग्रह निर्बल और लग्न शुभराशि में शुभदृष्ट हो तो जन्म समस्त आपदाओं से मुक्त रहता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-15-AGASTYA-SAPTAPARSHI-RISE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rising of Agastya (Canopus) or Saptarshi stars destroys all arishta",
+      "title_hi": "अगस्त्य या सप्तर्षि के उदय काल में सर्वारिष्ट का नाश",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "celestial.agastya_rising",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "celestial.saptarshi_rising",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-15-AGASTYA-SAPTAPARSHI-RISE-O01",
+          "polarity": "SUPPORT",
+          "en": "At the rising of Agastya (Canopus) or the Saptarshi stars (Marichi etc.), all arishta vanishes like darkness at sunrise.",
+          "hi": "अगस्त्य मुनि या मरीचि आदि सप्तर्षियों के उदय होने पर समस्त अरिष्ट सूर्योदय के अंधकार की तरह नष्ट हो जाता है।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Celestial/astronomical rising phenomenon rather than a standard planetary house placement."
+      ]
+    },
+    {
+      "rule_id": "SC-11-16-RA-LAGNA-AR-TA-CN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Rahu in Aries, Taurus, or Cancer Lagna protects from all afflictions",
+      "title_hi": "मेष, वृष या कर्क लग्नस्थ राहु समस्त पीड़ाओं से रक्षा करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "lagna.sign",
+            "value": [
+              1,
+              2,
+              4
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-16-RA-LAGNA-AR-TA-CN-O01",
+          "polarity": "SUPPORT",
+          "en": "Rahu occupying the Lagna in Aries, Taurus, or Cancer protects the native from all pains and afflictions.",
+          "hi": "मेष, वृषभ या कर्क लग्न में स्थित राहु जातक की समस्त पीड़ाओं से रक्षा करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-17-WEAK-MO-BENEFIC-VARGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Even a waning Moon in a benefic varga and aspected by benefics cancels arishta",
+      "title_hi": "क्षीण चन्द्र भी शुभवर्ग में शुभदृष्ट हो तो अरिष्ट का हरण करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_waning",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_benefic_varga",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-17-WEAK-MO-BENEFIC-VARGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Even a waning/weak Moon, when placed in a benefic varga and aspected by benefics, cancels arishta.",
+          "hi": "क्षीण चन्द्र भी यदि शुभग्रहों के वर्ग में स्थित होकर शुभदृष्ट हो तो अरिष्ट नष्ट करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-18-BENEFIC-6-7-8-FROM-MO",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in 6th, 7th, or 8th from Moon remove distressing results",
+      "title_hi": "चन्द्र से 6, 7 या 8वें भाव में स्थित शुभग्रह कष्टफल हरते हैं",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "benefics.house_from_MO",
+        "value": [
+          6,
+          7,
+          8
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-18-BENEFIC-6-7-8-FROM-MO-O01",
+          "polarity": "SUPPORT",
+          "en": "Benefic planets placed in the 6th, 7th, or 8th house from the Moon remove distressing or difficult outcomes.",
+          "hi": "चन्द्रमा से छठे, सातवें या आठवें भाव में स्थित शुभग्रह कष्टफल का नाश करते हैं।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-19-MO-MALEFIC-SIGN-DISPOSITOR",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in malefic sign aspected by its sign lord and in benefic varga protects",
+      "title_hi": "पापराशिस्थ चन्द्र अपने स्वामी से दृष्ट व शुभवर्ग में हो तो रक्षक होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.in_malefic_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_dispositor",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.in_benefic_varga",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-19-MO-MALEFIC-SIGN-DISPOSITOR-O01",
+          "polarity": "SUPPORT",
+          "en": "When the Moon sits in a malefic sign, is aspected by its own sign lord, and occupies benefic vargas, it safeguards the child like a miser guarding wealth.",
+          "hi": "पापराशि में स्थित चन्द्र अपने राशिस्वामी से दृष्ट और शुभग्रहों के वर्ग में हो तो वह शिशु की रक्षा करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-20-MO-LORD-LAGNA-OR-EXALTED-VE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon's dispositor in Lagna with benefic aspect, or exalted Moon aspected by Venus, cancels arishta",
+      "title_hi": "चन्द्रराशीश लग्न में शुभदृष्ट हो या उच्च चन्द्र शुक्रदृष्ट हो तो अरिष्ट नाश",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MO.dispositor.house",
+                "value": 1
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.dispositor.aspected_by_benefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "DIGNITY",
+                "fact": "MO.dignity",
+                "value": "EXALTED"
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.aspected_by_VE",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-20-MO-LORD-LAGNA-OR-EXALTED-VE-O01",
+          "polarity": "SUPPORT",
+          "en": "If the lord of the Moon's sign is in Lagna aspected by benefics, or if the Moon is exalted and aspected by Venus, arishta is destroyed.",
+          "hi": "चन्द्रमा जिस राशि में हो उसका स्वामी लग्न में शुभदृष्ट हो अथवा उच्च का चन्द्र शुक्र से दृष्ट हो तो अरिष्ट नष्ट होता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-11-21-FULL-MO-DIGNIFIED-PURE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch11_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Dignified full Moon in benefic varga free from enemy/malefic influence cancels severe arishta",
+      "title_hi": "उच्च-स्वगृह-मित्रवर्गस्थ शुभदृष्ट पूर्णचन्द्र सुदुस्तर अरिष्ट नष्ट करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "MO.dignity",
+                "value": [
+                  "EXALTED",
+                  "OWN",
+                  "FRIEND"
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "MO.in_benefic_varga",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_enemy",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.afflicted_by_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-11-21-FULL-MO-DIGNIFIED-PURE-O01",
+          "polarity": "SUPPORT",
+          "en": "A full Moon in exaltation, own sign, friendly/own varga, or benefic varga, aspected by benefics and free from enemy or malefic conjunction/aspect, cancels even severe arishta like the Sun melting frost.",
+          "hi": "उच्च, स्वगृह, मित्रवर्ग या शुभवर्ग में स्थित पूर्ण चन्द्र शुभदृष्ट हो तथा शत्रु व पापग्रहों के युति-दृष्टि से रहित हो तो अत्यंत कठिन अरिष्ट का भी नाश करता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": [
+            "health_recovery",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-01-NAKSHATRA-VRIDDHI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:1",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waxing/increasing birth nakshatra confers prosperity, longevity, and health",
+      "title_hi": "वृद्धिभावगत जन्म नक्षत्र से श्री, आयु और आरोग्य",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "birth.nakshatra_state",
+        "value": "VRIDDHI"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-01-NAKSHATRA-VRIDDHI-O01",
+          "polarity": "SUPPORT",
+          "en": "When the birth nakshatra is in a waxing/increasing state (Vriddhi), prosperity, longevity, and good health are assured.",
+          "hi": "जन्म नक्षत्र यदि वृद्धिभाव को प्राप्त हो तो जातक को निश्चय ही लक्ष्मी (श्री), आयु और आरोग्य प्राप्त होते हैं।",
+          "domains": [
+            "fortune",
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "wealth_gain",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-02-TITHI-NAKSHATRA-KSHAYA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Waning/diminishing tithi, nakshatra, or lagna causes decline with escalating weight",
+      "title_hi": "क्षयभावगत तिथि-नक्षत्र-लग्न से हानि (क्रमशः 1, 10 व 1 लाख गुणा प्रभाव)",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "birth.tithi_state",
+            "value": "KSHAYA"
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.nakshatra_state",
+            "value": "KSHAYA"
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.lagna_state",
+            "value": "KSHAYA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-02-TITHI-NAKSHATRA-KSHAYA-O01",
+          "polarity": "CAUTION",
+          "en": "When tithi, nakshatra, or lagna is in a diminishing state (Kshaya), decline follows; the verse specifies relative weight: tithi = 1x, nakshatra = 10x, lagna = 100,000x.",
+          "hi": "तिथि, नक्षत्र या लग्न क्षयभाव में हों तो क्षय/हानि होती है; प्रभाव में तिथि एकगुणा, नक्षत्र दशगुणा और लग्न लक्षगुणा माना गया है।",
+          "domains": [
+            "fortune",
+            "health",
+            "obstacles"
+          ],
+          "events": [
+            "fortune_decline",
+            "health_caution"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-03-ALL-MALEFICS-KENDRA-HEALTH",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All malefics in kendras bring poverty, sorrow, and chronic visceral/respiratory ailments",
+      "title_hi": "सभी पापग्रह केंद्र में हों तो दरिद्रता, दुःख व श्वास-क्षय-उदर आदि रोग",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "malefics.all_in_kendra",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-03-ALL-MALEFICS-KENDRA-HEALTH-O01",
+          "polarity": "CAUTION",
+          "en": "If all malefic planets occupy kendras (1/4/7/10) at birth, efforts become fruitless and the native suffers poverty, manifold distress, respiratory/wasting disorders, spleen, rectal, and abdominal ailments.",
+          "hi": "जन्म के समय सभी पापग्रह केंद्र में स्थित हों तो शुभफल नष्ट होते हैं तथा दरिद्रता, अनेक दुःख, श्वास, क्षय, प्लीहा, गुदा और उदर रोग होते हैं।",
+          "domains": [
+            "health",
+            "finance",
+            "obstacles"
+          ],
+          "events": [
+            "health_risk",
+            "illness_risk",
+            "financial_pressure"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-04-MALEFIC-10-DEB-RETRO-SPOUSE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated, retrograde, malefic-aspected malefic in 10th indicates spouse loss",
+      "title_hi": "दशम भाव में अतिनीच, वक्री व पापदृष्ट पापग्रह से कलत्र नाश का संकेत",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "malefic_planet.house",
+            "value": 10
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "malefic_planet.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "EQ",
+            "fact": "malefic_planet.retrograde",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "malefic_planet.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-04-MALEFIC-10-DEB-RETRO-SPOUSE-O01",
+          "polarity": "CAUTION",
+          "en": "A malefic planet occupying the 10th house in deep debilitation, retrograde, and aspected by malefics is said to indicate loss or severe distress of the spouse.",
+          "hi": "दशम (कर्म) भाव में पापग्रह अत्यंत नीच, वक्री और पापग्रहों से दृष्ट हो तो कलत्र (जीवनसाथी) की हानि/पीड़ा का संकेत है।",
+          "domains": [
+            "marriage",
+            "family"
+          ],
+          "events": [
+            "spouse_loss_risk",
+            "spouse_health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-05-ALL-MALEFICS-KENDRA-STATUS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All malefics in kendras bring grief, enmity, impairment, poverty, infamy, and short life",
+      "title_hi": "केंद्रस्थ सभी पापग्रह दुःख, लोकविद्वेष, दरिद्रता, अपयश व अल्पायु देते हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "malefics.all_in_kendra",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-05-ALL-MALEFICS-KENDRA-STATUS-O01",
+          "polarity": "CAUTION",
+          "en": "All malefics placed in kendras indicate sorrow, dullness, public enmity, eye or limb impairment, poverty, loss of honor, short lifespan, irreverence, and infamy.",
+          "hi": "सभी पापग्रह केंद्र में होने पर दुःख, मूढ़ता, लोकद्वेष, नेत्र/अंग दोष, निर्धनता, मानहानि, अल्पायु, धर्मविद्वेष और अपकीर्ति उत्पन्न होती है।",
+          "domains": [
+            "status",
+            "longevity",
+            "finance",
+            "reputation"
+          ],
+          "events": [
+            "status_loss",
+            "reputation_loss",
+            "financial_pressure",
+            "health_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-06-SHANKARA-MALEFICS-KENDRA-AYU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Per Shankaracharya: all malefics in kendras indicate short life even if one is Lagna lord",
+      "title_hi": "शंकराचार्य मत: सभी पापग्रह केंद्र में हों तो लग्नेश होने पर भी अल्पायु",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "malefics.all_in_kendra",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-06-SHANKARA-MALEFICS-KENDRA-AYU-O01",
+          "polarity": "CAUTION",
+          "en": "According to Shankaracharya's view, if all malefics occupy kendras (1/4/7/10) at birth, lifespan is short even if one of them happens to be the Lagna lord.",
+          "hi": "शंकराचार्य के मत से जन्मकाल में यदि सभी पापग्रह 1, 4, 7, 10 (केंद्र) में स्थित हों—चाहे उनमें से कोई एक लग्नेश ही क्यों न हो—तो आयु स्वल्प होती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "severe_health_risk",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-07-NEECHA-RAJAYOGA-AFFLICTED",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Afflicted debilitated-planet raja-yoga still yields sorrow and shortened lifespan",
+      "title_hi": "स्वनीचभागादि महीपयोग में भी पापपीड़ा से दुःख व अल्पायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.neecha_rajayoga_present",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "malefics.all_in_kendra",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-07-NEECHA-RAJAYOGA-AFFLICTED-O01",
+          "polarity": "CAUTION",
+          "en": "Even when a debilitated-planet raja-yoga (svanichabhagadi mahipayoga) is present, the same severe kendra-malefic affliction yields sorrow and reduced lifespan.",
+          "hi": "स्वनीचभागादि राजयोग होने पर भी उपर्युक्त केंद्रगत पापयोग की स्थिति में दुःख और स्वल्पायु प्राप्त होती है।",
+          "domains": [
+            "longevity",
+            "yoga",
+            "obstacles"
+          ],
+          "events": [
+            "fortune_decline",
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-08-PARENTS-CHILDHOOD-DISTRESS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Same severe affliction causes childhood loss of parents, begging, and bodily harm",
+      "title_hi": "उसी दारुण योग में बाल्यावस्था में माता-पिता की हानि, भिक्षावृत्ति व अंगहानि",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "malefics.all_in_kendra",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-08-PARENTS-CHILDHOOD-DISTRESS-O01",
+          "polarity": "CAUTION",
+          "en": "Under the same severe kendra-malefic configuration, the native faces loss/distress of parents in childhood, subsistence by begging, and bodily injury or impairment.",
+          "hi": "उसी अशुभ स्थिति में बाल्यावस्था में माता-पिता का मरण/कष्ट, भिक्षा से उदरपूर्ति और अंगहानि होती है।",
+          "domains": [
+            "family",
+            "health",
+            "finance",
+            "obstacles"
+          ],
+          "events": [
+            "paternal_distress",
+            "financial_pressure",
+            "injury_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-09-NEECHA-RAJAYOGA-BENEFIC-SAVES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefic in kendra or trine makes a debilitated-planet raja-yoga successful",
+      "title_hi": "केंद्र या त्रिकोण में शुभग्रह होने पर नीचभागादि राजयोग सफल होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.neecha_rajayoga_present",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "benefics.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "benefics.house",
+                "value": "TRIKONA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-09-NEECHA-RAJAYOGA-BENEFIC-SAVES-O01",
+          "polarity": "SUPPORT",
+          "en": "Even if born under a debilitated-planet raja-yoga, the presence of a benefic in a kendra or trine (1/4/5/7/9/10) renders it a genuine, successful Raja Yoga.",
+          "hi": "स्वनीचभागादि राजयोग में जन्म होने पर भी यदि केंद्र या त्रिकोण में शुभग्रह स्थित हो तो सद्राजयोग सफल होता है।",
+          "domains": [
+            "yoga",
+            "status",
+            "fortune"
+          ],
+          "events": [
+            "yoga_activation",
+            "status_rise",
+            "fortune_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-10-NEECHA-RAJAYOGA-JU-2L",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated raja-yoga attains land rulership if Lagna/navamsha is aspected by own lord and Jupiter (2L)",
+      "title_hi": "स्वांशदृष्ट लग्न व धनेश गुरु की दृष्टि से नीचभागादि राजयोग में भूमि-आधिपत्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "yoga.neecha_rajayoga_present",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_d9_lord",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_lord_2.code",
+            "value": "JU"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.aspected_by_JU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-10-NEECHA-RAJAYOGA-JU-2L-O01",
+          "polarity": "SUPPORT",
+          "en": "Even under a debilitated-planet raja-yoga, if the planet in Lagna (in its ordered navamsha) is aspected by its navamsha lord and by Jupiter as the 2nd lord, the native attains lordship over land.",
+          "hi": "स्वनीचभागादि राजयोग में जन्म होने पर भी यदि लग्नस्थ ग्रह स्वांशस्वामी से दृष्ट हो तथा धनेश बृहस्पति की दृष्टि हो तो जातक भूमि का स्वामित्व प्राप्त करता है।",
+          "domains": [
+            "property",
+            "status",
+            "yoga"
+          ],
+          "events": [
+            "property_gain",
+            "leadership_role",
+            "yoga_activation"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-17-11-TRANSIT-OVER-JANMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch17_scan_verified.jsonl:15",
+      "verse_start": "badhak_1",
+      "verse_end": "badhak_1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Daily transit effects of planets over the natal position/star",
+      "title_hi": "जन्मस्थान/नक्षत्र पर ग्रहों के गोचर के विविध प्रभाव",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.over_janma_position",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-17-11-TRANSIT-OVER-JANMA-O01",
+          "polarity": "MIXED",
+          "en": "Planets transiting over the natal position/nakshatra successively produce heat/distress (SU), radiance (ME), loss (RA), steadiness (JU), dissolution/setback (KE), loss of fame (MO), joy (SA), death/crisis (VE), and star-strength (MA) per printed sequence.",
+          "hi": "जन्मराशि/नक्षत्र पर गोचर करते हुए सूर्य, बुध, राहु, गुरु, केतु, चन्द्र, शनि, शुक्र और मंगल क्रमशः ताप, कान्ति, क्षति, धृति, लय, कीर्तिहानि, प्रमोद, मृत्यु (संकट) और ताराबल प्रदान करते हैं।",
+          "domains": [
+            "timing",
+            "health",
+            "reputation",
+            "fortune"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Printed verse pairs 9 planets with 9 effects in sequence, but some pairings (e.g., Saturn=pramoda, Venus=mrityu) may reflect a textual transposition or specific badhaka/gochara scheme; requires expert review."
+      ]
+    }
+  ]
+}

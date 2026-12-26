@@ -1,0 +1,37 @@
+{
+  "branch": "codex/v43-1-v49-classical-predictive-completion",
+  "baseline_release": "v36.0.0",
+  "baseline_rules": 10632,
+  "candidate_01_release": "v45_candidate_01",
+  "candidate_01_rules": 1960,
+  "candidate_02_release": "v45_candidate_02_complete",
+  "candidate_02_rules": 2892,
+  "candidate_02_is_active": false,
+  "candidate_02_scoring_eligibility": false,
+  "candidate_02_expert_review_status": "PENDING",
+  "by_book": {
+    "SARVARTHA_CHINTAMANI": {"chapters_read": "17/17", "rules": 1682, "converted_verses": 1567},
+    "PHALADEEPIKA": {"chapters_read": "28/28", "rules": 956, "converted_verses": 575},
+    "UTTARA_KALAMRITA": {"chapters_read": "9/9", "rules": 254, "converted_verses": 117}
+  },
+  "batch_files": 36,
+  "total_source_verses": 3076,
+  "unique_converted_verses": 2259,
+  "ledger_status_counts": {
+    "CONVERTED_TO_DRAFT_RULE": 2259,
+    "DEFINITION_OR_CALCULATION": 251,
+    "NON_PREDICTIVE_SKIPPED": 50,
+    "OCR_UNCERTAIN_PENDING_REVIEW": 36,
+    "PENDING_SEMANTIC_CONVERSION": 480
+  },
+  "operator_audit": {
+    "total_rules": 2892,
+    "schema_valid": 2892,
+    "bilingual_complete": 2892,
+    "operator_supported": 2892,
+    "safe_empty_facts": 2892,
+    "core_fact_prefix_matched": 1517,
+    "unregistered_ops": 0
+  },
+  "backup_verified": "parashar_knowledge_v45_20261226T010033Z.dump"
+}

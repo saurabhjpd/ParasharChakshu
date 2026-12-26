@@ -1,0 +1,1121 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH01-05-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 1-5",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-02-36-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:54",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in 1, 5, 6, 7, 11, or 12 indicates increase of water in growth/water-related inquiries",
+      "title_hi": "चंद्रमा 1, 5, 6, 7, 11 या 12वें भाव में हो तो वृद्धि/जल संबंधी कार्यों में जल की वृद्धि का संकेत देता है",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "moon.house_from_lagna",
+        "value": [1, 5, 6, 7, 11, 12]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-02-36-O01",
+          "polarity": "SUPPORT",
+          "en": "In matters of water-seeking or growth-oriented undertakings, indicates abundant water and positive growth.",
+          "hi": "जल-खोज या वृद्धि संबंधी कार्यों में प्रचुर जल और अनुकूल वृद्धि के संकेत मिलते हैं।",
+          "domains": ["muhurta", "prashna"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "First half of 2.36 defines duhstha vs sustha planetary states (skipped as definition); second half is a concise Muhurta/Prashna rule."
+      ]
+    },
+    {
+      "rule_id": "PH-03-08-PARIJATA",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:62",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Parijatamsha confers nobility, skill, virtue, wealth, and happiness",
+      "title_hi": "पारिजातांश में स्थित ग्रह श्रेष्ठता, शिल्प-कौशल, गुण, धन और सुख प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vaisheshikamsha",
+        "value": "PARIJATA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-08-PARIJATA-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates noble conduct, artistic or technical skill, good qualities, wealth, comfort, and prosperity.",
+          "hi": "श्रेष्ठ आचरण, शिल्प/कौशल, सद्गुण, धन, सुख और ऐश्वर्य के संकेत देता है।",
+          "domains": ["planetary_capacity", "wealth", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact varga set (Saptavarga vs Dashavarga vs 13-varga) for counting Parijatamsha (2 strong vargas) requires canonical engine convention."
+      ]
+    },
+    {
+      "rule_id": "PH-03-08-UTTAMA",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:62",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Uttamamsha confers good conduct, humility, and skill",
+      "title_hi": "उत्तमांश में स्थित ग्रह सदाचार, विनयशीलता और निपुणता प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vaisheshikamsha",
+        "value": "UTTAMA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-08-UTTAMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Promotes upright conduct, humility, and proficiency in one's pursuits.",
+          "hi": "सदाचार, विनम्रता और कार्य-निपुणता में वृद्धि होती है।",
+          "domains": ["planetary_capacity", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse counts Uttamamsha as 3 strong vargas per 3.7."
+      ]
+    },
+    {
+      "rule_id": "PH-03-08-GOPURA",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:62",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Gopuramsha gives auspicious intellect and favorable standing",
+      "title_hi": "गोपुरांश में स्थित ग्रह शुभ बुद्धि प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vaisheshikamsha",
+        "value": "GOPURA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-08-GOPURA-O01",
+          "polarity": "SUPPORT",
+          "en": "Bestows auspicious, constructive intellect and discernment.",
+          "hi": "शुभ और सकारात्मक बुद्धि तथा विवेक की प्राप्ति होती है।",
+          "domains": ["planetary_capacity", "intellect"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Phrase 'स्वक्षेत्रगो मन्दिरं' in the same pada may indicate residence/property for own-sign placement or a textual variant; deferred to SME proofread."
+      ]
+    },
+    {
+      "rule_id": "PH-03-08-SIMHASANA",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:62",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Simhasanamsha gives high authority and royal favor",
+      "title_hi": "सिंहासनांश में स्थित ग्रह राजकृपा और राजा-तुल्य पद प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vaisheshikamsha",
+        "value": "SIMHASANA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-08-SIMHASANA-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates favor from high authorities and sovereign-like standing or leadership.",
+          "hi": "उच्च अधिकारियों/शासन से सम्मान और नेतृत्व या उच्च पद की संभावना बनती है।",
+          "domains": ["planetary_capacity", "status", "career"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'भूपालपुल्यं' for 'भूपालतु्ल्यं' (king-like)."
+      ]
+    },
+    {
+      "rule_id": "PH-03-09-PARAVATA",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:63",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Paravatamsha bestows fine conveyances and prosperity",
+      "title_hi": "पारावतांश में स्थित ग्रह श्रेष्ठ वाहन और ऐश्वर्य प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vaisheshikamsha",
+        "value": "PARAVATA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-09-PARAVATA-O01",
+          "polarity": "SUPPORT",
+          "en": "Brings high-quality conveyances, material comfort, and notable prosperity.",
+          "hi": "उत्तम वाहन, भौतिक सुख और विशेष समृद्धि प्राप्त होती है।",
+          "domains": ["planetary_capacity", "wealth", "comfort"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-03-09-DEVALOKA",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:63",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Devalokamsha gives enduring fame and broad leadership",
+      "title_hi": "देवलोकांश में स्थित ग्रह सुयश और व्यापक नेतृत्व प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vaisheshikamsha",
+        "value": "DEVALOKA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-09-DEVALOKA-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers noble reputation and wide-ranging authority or influence.",
+          "hi": "उत्कृष्ट यश, प्रतिष्ठा और व्यापक अधिकार या नेतृत्व प्राप्त होता है।",
+          "domains": ["planetary_capacity", "status", "fame"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-03-09-AIRAVATA",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:63",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Airavatamsha gives reverence from leaders and eminent fortune",
+      "title_hi": "ऐरावतांश में स्थित ग्रह उच्च जनों से सम्मान और श्रेष्ठ भाग्य प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.vaisheshikamsha",
+        "value": "AIRAVATA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-09-AIRAVATA-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates high honor among leaders, elevated stature, and abundant fortune.",
+          "hi": "श्रेष्ठ जनों/शासकों द्वारा सम्मान, उच्च प्रतिष्ठा और प्रचुर सौभाग्य के योग बनते हैं।",
+          "domains": ["planetary_capacity", "status", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Fourth pada mentions wealth, grains, children, and rulership (सद्भाग्यं धनधान्यपुत्रसहितं भूपं) likely completing Airavata or an omitted higher varga (e.g., Suraloka/Sridhama); verify against print edition."
+      ]
+    },
+    {
+      "rule_id": "PH-03-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:64",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet weak or in Mrita avastha across all vargas yields loss and hardship",
+      "title_hi": "सभी वर्गों में निर्बल या मृत अवस्था में स्थित ग्रह हानि, दुःख और बाधा देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.all_vargas_weak_or_mrita",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-10-O01",
+          "polarity": "CAUTION",
+          "en": "Severe attenuation across divisional charts brings loss, distress, and adverse outcomes in the planet's significations.",
+          "hi": "सभी वर्गों में कमजोरी से संबंधित ग्रह के कारकत्वों में हानि, कष्ट और प्रतिकूल परिणाम की संभावना रहती है।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Graduated outcomes for intermediate counts of weak/strong vargas are listed tersely in sequence; SME mapping recommended."
+      ]
+    },
+    {
+      "rule_id": "PH-03-10-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:64",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet strong across all vargas yields royal favor, wealth, and high status",
+      "title_hi": "सभी वर्गों में बलवान ग्रह राजकृपा, धन और उच्च पद प्रदान करता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.all_vargas_strong",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-10-O02",
+          "polarity": "SUPPORT",
+          "en": "Consistent strength across divisional charts produces high status, wealth, and authoritative support.",
+          "hi": "सभी वर्गों में बल होने से उच्च पद, धन और शासन/वरिष्ठों का समर्थन प्राप्त होता है।",
+          "domains": ["planetary_capacity", "wealth", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Final pada also briefly summarizes Baladi avastha fruits (Bala=growing, Kumara=happy, Taruna=kingly, Vriddha=diseased, Mrita=loss)."
+      ]
+    },
+    {
+      "rule_id": "PH-03-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:65",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Predominance of benefic influence in Shadvargas promotes prosperity and longevity",
+      "title_hi": "षड्वर्गों में शुभ ग्रहों का अधिक गुण होने से समृद्धि और दीर्घायु होती है",
+      "condition_tree": {
+        "op": "GT",
+        "fact": "lagna.shadvarga_benefic_count",
+        "value": 3
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates material prosperity, well-being, and long life.",
+          "hi": "धन-समृद्धि, सुख और दीर्घायु के अनुकूल संकेत बनते हैं।",
+          "domains": ["longevity", "wealth", "planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Threshold '>3' reflects 'अधिकगुणैः' (majority of 6 vargas); verify exact scoring rule."
+      ]
+    },
+    {
+      "rule_id": "PH-03-11-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:65",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Predominance of malefic/cruel amshas in Lagna weakens vitality and temperament",
+      "title_hi": "लग्न में क्रूर अंशों की बहुलता से दीनता, अल्प जीवन-शक्ति और कुटिल प्रवृत्ति होती है",
+      "condition_tree": {
+        "op": "GT",
+        "fact": "lagna.shadvarga_malefic_count",
+        "value": 3
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-11-O02",
+          "polarity": "CAUTION",
+          "en": "Suggests vulnerability in vitality, resource hardship, and a sharper or guarded temperament.",
+          "hi": "जीवन-शक्ति में कमी, साधनों में संघर्ष और कठोर या चतुर प्रवृत्ति का संकेत मिलता है।",
+          "domains": ["longevity", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text uses 'अल्पजीवः'; softened responsibly as reduced vitality rather than fatalistic lifespan claim."
+      ]
+    },
+    {
+      "rule_id": "PH-03-11-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:65",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Navamsha, Drekkana, and Lagna lords confer happiness, status, and fortune",
+      "title_hi": "नवांशेश, द्रेष्काणेश और लग्नेश के बलवान होने पर सुख, राजतुल्य पद और सौभाग्य मिलता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna_lord.strong", "value": true},
+          {"op": "EQ", "fact": "lagna_drekkana_lord.strong", "value": true},
+          {"op": "EQ", "fact": "lagna_navamsha_lord.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-11-O03",
+          "polarity": "SUPPORT",
+          "en": "Promotes overall happiness, elevated status, and good fortune.",
+          "hi": "जीवन में सुख, उच्च प्रतिष्ठा और सौभाग्य प्राप्त होता है।",
+          "domains": ["status", "personality", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse states each lord separately yields progressive results (Navamsha lord -> happy, Drekkana lord -> king-like, Lagna lord -> fortunate ruler); combined here as conservative AND rule."
+      ]
+    },
+    {
+      "rule_id": "PH-03-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:66",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natural malefic in Sun's Hora in an odd sign confers strength, boldness, and wealth",
+      "title_hi": "विषम राशि में सूर्य-होरा में स्थित क्रूर ग्रह बल, साहस और धन प्रदान करता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_MALEFIC"},
+          {"op": "EQ", "fact": "planet.rashi_parity", "value": "ODD"},
+          {"op": "EQ", "fact": "planet.hora_lord", "value": "SUN"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-12-O01",
+          "polarity": "SUPPORT",
+          "en": "Produces strength, forceful or assertive disposition, and wealth accumulation.",
+          "hi": "शक्ति, दृढ़/प्रखर स्वभाव और धन वृद्धि के संकेत मिलते हैं।",
+          "domains": ["wealth", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-03-12-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:66",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natural benefic in Moon's Hora in an even sign confers grace, humility, pleasant speech, and fortune",
+      "title_hi": "सम राशि में चंद्र-होरा में स्थित शुभ ग्रह कांति, विनय, मधुर वाणी और सौभाग्य देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.natural_nature", "value": "NATURAL_BENEFIC"},
+          {"op": "EQ", "fact": "planet.rashi_parity", "value": "EVEN"},
+          {"op": "EQ", "fact": "planet.hora_lord", "value": "MOON"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-12-O02",
+          "polarity": "SUPPORT",
+          "en": "Confers charm, humility, agreeable speech, and good fortune.",
+          "hi": "तेज, विनम्रता, प्रिय वाणी और सौभाग्य की प्राप्ति होती है।",
+          "domains": ["personality", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse notes mixed placements produce moderate/mixed results."
+      ]
+    },
+    {
+      "rule_id": "PH-03-12-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:66",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Lagna, Moon, and both their lords give longevity, ease, and fame",
+      "title_hi": "लग्न, चंद्रमा और दोनों के स्वामी बलवान हों तो दीर्घायु, सुख और यश प्राप्त होता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "lagna.strong", "value": true},
+          {"op": "EQ", "fact": "moon.strong", "value": true},
+          {"op": "EQ", "fact": "lagna_lord.strong", "value": true},
+          {"op": "EQ", "fact": "moon_sign_lord.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-12-O03",
+          "polarity": "SUPPORT",
+          "en": "Indicates long life, freedom from persistent sorrow, and enduring renown.",
+          "hi": "दीर्घायु, दुःख-निवृत्ति और यशस्वी जीवन के संकेत बनते हैं।",
+          "domains": ["longevity", "fame", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-03-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:68",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Quadruped Lagna Drekkana indicates financial strain and harshness",
+      "title_hi": "चतुष्पाद द्रेष्काण लग्न में होने पर धनहीनता और कठोरता के संकेत होते हैं",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.drekkana_type",
+        "value": "CHATUSHPADA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-14-O01",
+          "polarity": "CAUTION",
+          "en": "Traditionally associated with financial hardship, harshness, or social friction.",
+          "hi": "पारंपरिक रूप से आर्थिक तंगी, कठोरता या सामाजिक विरोध की संभावना बताई गई है।",
+          "domains": ["wealth", "personality"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Second half of 3.14 lists qualitative ordering (low/medium/good) of the three Drekkanas for dual, movable, and fixed signs; kept separate from the quadruped rule."
+      ]
+    },
+    {
+      "rule_id": "PH-03-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:69",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Lagna Hora/Drekkana/Dwadashamsha/Trimshamsha lord confers virtue, longevity, wealth, and honor",
+      "title_hi": "लग्न के द्रेष्काणेश, त्रिंशांशेश, द्वादशांशेश या होरेश के शुभ/बलवान होने से गुण, दीर्घायु, धन और यश मिलता है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "lagna_drekkana_lord.well_placed_or_strong", "value": true},
+          {"op": "EQ", "fact": "lagna_trimshamsha_lord.strong", "value": true},
+          {"op": "EQ", "fact": "lagna_dwadashamsha_lord.strong", "value": true},
+          {"op": "EQ", "fact": "lagna_hora_lord.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-15-O01",
+          "polarity": "SUPPORT",
+          "en": "Supports noble qualities, purity, skill, longevity, compassion, progeny, wealth, fame, and high comfort.",
+          "hi": "सद्गुण, शुद्धता, कौशल, दीर्घायु, दया, संतान, धन, यश और राजसी सुख प्राप्त होते हैं।",
+          "domains": ["personality", "longevity", "wealth", "fame"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse specifies for Drekkana lord: own varga, joined with benefic, exalted, or friend sign; extended by analogy ('तद्वत्') to the other three varga lords."
+      ]
+    },
+    {
+      "rule_id": "PH-03-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:71",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in its own or a friendly Drekkana bestows auspicious appearance and character",
+      "title_hi": "चंद्रमा स्व या मित्र द्रेष्काण में होने पर शुभ रूप और गुण प्रदान करता है",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "moon.drekkana_dignity",
+        "value": ["OWN", "FRIEND"]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-17-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers auspicious appearance, refined virtues, and wholesome growth.",
+          "hi": "कल्याणकारी रूप, उत्तम गुण और शुभ विकास प्राप्त होता है।",
+          "domains": ["personality", "appearance"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Other Drekkanas impart qualities of that Drekkana lord."
+      ]
+    },
+    {
+      "rule_id": "PH-03-17-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:71",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in own Trimshamsha gives its karakatvas; exalted and friend-supported yields wealth and leadership",
+      "title_hi": "स्वत्रिंशांशगत ग्रह अपने कारकत्व फल देता है; उनमें एक भी उच्च और मित्रयुत/दृष्ट हो तो धन और उच्च पद देता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.in_own_trimshamsha", "value": true},
+          {"op": "EQ", "fact": "planet.dignity", "value": "EXALTED"},
+          {"op": "EQ", "fact": "planet.friend_association_or_aspect", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-17-O02",
+          "polarity": "SUPPORT",
+          "en": "Strongly delivers its natural significations and elevates the native to wealth and high authority.",
+          "hi": "ग्रह अपने कारकत्वों का पूर्ण फल देता है और जातक को धन व उच्च नेतृत्व प्रदान करता है।",
+          "domains": ["planetary_capacity", "wealth", "status"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-03-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:74",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Pradeepta (exalted) Deeptadi avastha gives full auspicious results",
+      "title_hi": "प्रदीप्त (उच्च) अवस्था में स्थित ग्रह पूर्ण शुभ फल देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.deeptadi_avastha",
+        "value": "PRADEEPTA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-20-O01",
+          "polarity": "SUPPORT",
+          "en": "Delivers full auspicious fruit corresponding to its strength and significations.",
+          "hi": "अपने बल और कारकत्वों के अनुरूप पूर्ण शुभ फल प्रदान करता है।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Intermediate Deeptadi avasthas (defined in 3.18–3.19) deliver proportional auspicious or inauspicious results."
+      ]
+    },
+    {
+      "rule_id": "PH-03-20-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:74",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet in Vikala (combust) Deeptadi avastha yields zero auspicious results",
+      "title_hi": "विकल (अस्त) अवस्था में स्थित ग्रह शून्य शुभ फल देता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "planet.deeptadi_avastha",
+        "value": "VIKALA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-03-20-O02",
+          "polarity": "CAUTION",
+          "en": "Auspicious delivery is nullified or severely impeded due to combustion (Vikala avastha).",
+          "hi": "अस्त (विकल अवस्था) के कारण ग्रह की शुभ फलदान क्षमता शून्य या अत्यंत क्षीण हो जाती है।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact combustion orb degrees are not specified in 3.19–3.20."
+      ]
+    },
+    {
+      "rule_id": "PH-04-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:78",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Retrograde planet with bright rays retains strength even in debilitation or enemy sign",
+      "title_hi": "वक्रगत और दीप्त रश्मि वाला ग्रह नीच या शत्रु राशि/अंश में होने पर भी बलवान रहता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.retrograde", "value": true},
+          {"op": "EQ", "fact": "planet.combust", "value": false},
+          {"op": "IN", "fact": "planet.dignity", "value": ["DEBILITATED", "ENEMY"]}
+        ]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "planet.combust", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-04-04-O01",
+          "polarity": "SUPPORT",
+          "en": "Retains substantial functional potency (cheshta strength) despite weak sign or navamsha dignity.",
+          "hi": "नीच या शत्रु राशि में होते हुए भी वक्री एवं उज्ज्वल होने से ग्रह में पर्याप्त बल बना रहता है।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Source compares bright retrograde planet to the Moon in strength; exact ray-brightness metric maps to non-combust / undefeated status."
+      ]
+    },
+    {
+      "rule_id": "PH-04-04-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:78",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Planet whose rays are destroyed loses strength even in exaltation, own, or friend sign",
+      "title_hi": "हत-दीधिति (अस्त/पराजित) ग्रह उच्च, स्व या मित्र राशि में होने पर भी निर्बल हो जाता है",
+      "condition_tree": {
+        "all": [
+          {"op": "EQ", "fact": "planet.rays_destroyed", "value": true},
+          {"op": "IN", "fact": "planet.dignity", "value": ["EXALTED", "OWN", "FRIEND"]}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-04-04-O02",
+          "polarity": "CAUTION",
+          "en": "Even favorable sign dignity fails to prevent weakness when planetary rays are eclipsed or defeated.",
+          "hi": "उच्च, स्व या मित्र राशि में होने पर भी रश्मि-हीनता (अस्त/पराजय) से ग्रह निर्बल हो जाता है।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Term 'हतदीधितिः' covers combustion and planetary war defeat."
+      ]
+    },
+    {
+      "rule_id": "PH-04-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:80",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna is fortified when its lord is in Upachaya or Lagna is influenced by benefics without malefics",
+      "title_hi": "लग्नेश उपचय में हो या लग्न गुरु, बुध, शुक्र या अपने स्वामी से युत/दृष्ट व पाप-रहित हो तो लग्न अति बलवान होता है",
+      "condition_tree": {
+        "any": [
+          {"op": "IN", "fact": "lagna_lord.house_from_lagna", "value": [3, 6, 10, 11]},
+          {
+            "all": [
+              {"op": "EQ", "fact": "lagna.influenced_by_lord_jup_mer_ven", "value": true},
+              {"op": "EQ", "fact": "lagna.influenced_by_other_planets", "value": false}
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-04-06-O01",
+          "polarity": "SUPPORT",
+          "en": "Significantly increases the vitality, resilience, and foundational strength of the Lagna.",
+          "hi": "लग्न की शक्ति, स्थिरता और जीवन-क्षमता में विशेष वृद्धि होती है।",
+          "domains": ["bhava_strength", "personality", "health"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "First pada of 4.6 gives sign-form strength weights (human=1, Scorpio=0.25, others=0.5) and final pada notes day/night sign strength."
+      ]
+    },
+    {
+      "rule_id": "PH-04-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:81",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dignity-based proportionality of planetary fruit (exalted full down to debilitated/combust fruitless)",
+      "title_hi": "उच्च में पूर्ण, मूलत्रिकोण में त्रिपाद, स्व में अर्द्ध, मित्र में पाद, शत्रु में अल्प तथा नीच/अस्त में निष्फल होता है",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "planet.dignity",
+        "value": ["EXALTED", "MOOLATRIKONA", "OWN", "FRIEND", "ENEMY", "DEBILITATED"]
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "planet.combust", "value": true}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-04-07-O01",
+          "polarity": "NEUTRAL",
+          "en": "Proportional delivery scale: Exalted 100%, Moolatrikona 75%, Own 50%, Friend 25%, Enemy minimal, Debilitated or Combust null.",
+          "hi": "फलानुपात: उच्च 100%, मूलत्रिकोण 75%, स्वराशि 50%, मित्रराशि 25%, शत्रुराशि अल्प, नीच या अस्त निष्फल।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Quantitative weighting guideline; note exceptions such as cancellation of debilitation (Neechabhanga) or retrogression (4.4)."
+      ]
+    },
+    {
+      "rule_id": "PH-04-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:84",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Natural friendship/enmity is primary for results; temporary relationship is secondary",
+      "title_hi": "नैसर्गिक शत्रु-मित्रता फल में मुख्य प्रमाण है; तात्कालिक मित्रता कार्यवश अनित्य मानी जाती है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "analysis.relationship_evaluation",
+        "value": "NAISARGIKA_PRIMARY"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-04-10-O01",
+          "polarity": "NEUTRAL",
+          "en": "Weight natural planetary friendship/enmity more heavily than temporary placement-based friendship when judging lasting results.",
+          "hi": "स्थायी फल-निर्णय में तात्कालिक की अपेक्षा नैसर्गिक मित्रता-शत्रुता को प्रधानता देनी चाहिए।",
+          "domains": ["planetary_capacity"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Compare with compound (Panchadha) friendship traditions used elsewhere; this verse explicitly emphasizes Naisargika as primary."
+      ]
+    },
+    {
+      "rule_id": "PH-04-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:85",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter leads in removing blemishes and increasing good; lunar strength is the seed of all strength",
+      "title_hi": "दोष-निवारण और शुभ वृद्धि में गुरु सर्वाधिक बली है; चंद्रबल समस्त ग्रहबल का बीज है",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "jupiter.strong", "value": true},
+          {"op": "EQ", "fact": "moon.strong", "value": true}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-04-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Jupiter strongly mitigates afflictions (with Venus at 1/2 and Mercury at 1/4 of Jupiter's corrective power); a strong Moon underpins all planetary capacity.",
+          "hi": "गुरु दोषों का निवारण करने में सर्वाधिक सक्षम है (शुक्र उसका आधा व बुध चतुर्थांश), और बलवान चंद्रमा समस्त ग्रहों के बल का आधार होता है।",
+          "domains": ["planetary_capacity", "mitigation"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse phrase 'तद्वीर्यपाददलशक्तिभृतौ ज्ञशुक्रौ' pairs Mercury with quarter (pada) and Venus with half (dala) of Jupiter's protective strength."
+      ]
+    },
+    {
+      "rule_id": "PH-05-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:99",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Determine livelihood source from planets in 10th and nature of work from Navamsha lord of 10th lord",
+      "title_hi": "सूर्य, चंद्र और लग्न में जो बलवान हो उससे दशमस्थ ग्रहों तथा दशमेश के नवांशेश से आजीविका का विचार करें",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "career.strongest_reference_point",
+        "value": "MAX_OF_SUN_MOON_LAGNA"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-01-O01",
+          "polarity": "NEUTRAL",
+          "en": "Identifies the channel of earnings from planets in the 10th (father, mother, enemy, friend, sibling, spouse, or servant) and the vocation from the Navamsha dispositor of the 10th lord from the strongest of Sun, Moon, or Lagna.",
+          "hi": "सूर्य, चंद्र या लग्न में बली संदर्भ से दशमस्थ ग्रहों द्वारा आय का स्रोत और दशमेश के नवांश स्वामी द्वारा आजीविका का स्वरूप निर्धारित होता है।",
+          "domains": ["career", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Foundational interpretive procedure introducing 5.2–5.8."
+      ]
+    },
+    {
+      "rule_id": "PH-05-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:100",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "10th lord in Sun's Navamsha: livelihood via fruits, mantra, wool, medicine, metals, or royal service",
+      "title_hi": "दशमेश सूर्य के नवांश में हो तो फल, मंत्र, कंबल, औषधि, धातु या राजसेवा से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_from_strongest.navamsha_lord",
+        "value": "SUN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-02-O01",
+          "polarity": "NEUTRAL",
+          "en": "Livelihood linked to fruit-bearing trees, mantra/recitation, speculation/gambling, wool, medicines, metals, or service/honor from rulers/government.",
+          "hi": "आजीविका फलदार वृक्ष, मंत्र-जप, द्यूत/चतुराई, ऊनी वस्त्र, औषधि, धातु-कार्य या शासन/राजसेवा से संभावित है।",
+          "domains": ["career", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-05-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:101",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "10th lord in Moon's Navamsha: livelihood via water products, agriculture, dairy, travel, women, or cloth",
+      "title_hi": "दशमेश चंद्र के नवांश में हो तो जलज वस्तु, कृषि, पशुपालन, तीर्थाटन, स्त्री-आश्रय या वस्त्र व्यापार से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_from_strongest.navamsha_lord",
+        "value": "MOON"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-03-O01",
+          "polarity": "NEUTRAL",
+          "en": "Livelihood through aquatic goods trade, farming, cattle/dairy, pilgrimage or travel, reliance on women, or textile trade.",
+          "hi": "आजीविका जलीय पदार्थों के व्यापार, कृषि, गो-महिषी/दुग्ध, तीर्थाटन/यात्रा, स्त्रियों के सहयोग या वस्त्र-व्यापार से हो सकती है।",
+          "domains": ["career", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-05-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:102",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "10th lord in Mars's Navamsha: livelihood via metals, combat, fire/kitchen, land, gold, or weapons",
+      "title_hi": "दशमेश मंगल के नवांश में हो तो धातु, युद्ध, रसोई/अग्नि, भूमि, स्वर्ण या आयुध-साहस से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_from_strongest.navamsha_lord",
+        "value": "MARS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-04-O01",
+          "polarity": "NEUTRAL",
+          "en": "Livelihood via metals/minerals, defense or combat, culinary/fire work, land/real estate, gold, daring/weaponry, or unconventional/foreign associations.",
+          "hi": "आजीविका धातु/खनिज, सैन्य/संघर्ष, पाककला/अग्नि, भूमि, स्वर्ण, साहसिक/आयुध कार्य या विदेश/असामान्य माध्यम से संभावित है।",
+          "domains": ["career", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-05-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:103",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "10th lord in Mercury's Navamsha: livelihood via poetry, scriptures, writing, astrology/math, or priesthood",
+      "title_hi": "दशमेश बुध के नवांश में हो तो काव्य, शास्त्र, लेखन, ज्योतिष-गणित या वेदाध्ययन/पौरोहित्य से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_from_strongest.navamsha_lord",
+        "value": "MERCURY"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-05-O01",
+          "polarity": "NEUTRAL",
+          "en": "Livelihood through literature/poetry, scriptures, writing/clerical skills, astrology or mathematics, and teaching/chanting or priestly services.",
+          "hi": "आजीविका काव्य, शास्त्र, लेखन/लिपि कार्य, ज्योतिष-गणित ज्ञान या वेदाध्ययन/पुरोहित कर्म से हो सकती है।",
+          "domains": ["career", "wealth", "education"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-05-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:104",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "10th lord in Jupiter's Navamsha: livelihood via scholars/deities, state favor, scriptures/ethics, or finance/lending",
+      "title_hi": "दशमेश गुरु के नवांश में हो तो विद्वान/देव-सेवा, राजकृपा, शास्त्र-नीति, धर्मोपदेश या ब्याज/वित्त से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_from_strongest.navamsha_lord",
+        "value": "JUPITER"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-06-O01",
+          "polarity": "NEUTRAL",
+          "en": "Livelihood linked to learned/spiritual institutions, favor of authorities, Puranas/scriptures/law/ethics, religious instruction, or money-lending/banking.",
+          "hi": "आजीविका विद्वान/धार्मिक संस्थान, उच्च अधिकारियों की कृपा, पुराण-शास्त्र/नीति, धर्मोपदेश या वित्त/ब्याज कार्य से संभावित है।",
+          "domains": ["career", "wealth", "education"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-05-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:105",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "10th lord in Venus's Navamsha: livelihood via women, livestock, arts/music, silver, perfumes, garments, or poetry",
+      "title_hi": "दशमेश शुक्र के नवांश में हो तो स्त्री, पशुधन, संगीत-नृत्य, रजत, सुगंध, वस्त्र-अलंकार, मंत्रित्व या कविता से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_from_strongest.navamsha_lord",
+        "value": "VENUS"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-07-O01",
+          "polarity": "NEUTRAL",
+          "en": "Livelihood via women, cattle/horses, performing arts (music, dance, drama), silver, fragrances, dairy, ornaments/clothing, advisory roles, or poetry.",
+          "hi": "आजीविका स्त्रियों के संपर्क, पशुधन, संगीत-नृत्य-नाट्य, चाँदी, सुगंध, दुग्ध, वस्त्र-आभूषण, सलाहकार कार्य या काव्य से संभावित है।",
+          "domains": ["career", "wealth", "arts"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-05-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:106",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "10th lord in Saturn's Navamsha: livelihood via roots/fruits, physical labor, service, crafts, or woodwork",
+      "title_hi": "दशमेश शनि के नवांश में हो तो कंद-मूल, परिश्रम, सेवा, भारवहन, शिल्प या काष्ठ-कार्य से आजीविका",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_from_strongest.navamsha_lord",
+        "value": "SATURN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-08-O01",
+          "polarity": "NEUTRAL",
+          "en": "Livelihood via roots/fruits, strenuous labor, service/employment, coarse grains, transport/load-bearing, crafts, or timber/carpentry.",
+          "hi": "आजीविका कंद-मूल/फल, कठोर श्रम, सेवा-कार्य, मोटे अनाज, भारवहन, शिल्प या काष्ठ-कार्य से संभावित है।",
+          "domains": ["career", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text also mentions harsh/lowly occupations classically ('कुत्सितमार्गवृत्त्या', 'वधाद्यैः'); contextualize appropriately for modern vocations."
+      ]
+    },
+    {
+      "rule_id": "PH-05-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:107",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strength of 10th lord's Navamsha dispositor determines ease vs scarcity of livelihood",
+      "title_hi": "दशमेश के नवांशेश के बलवान होने पर सहज आजीविका और निर्बल होने पर अल्प फल प्राप्त होता है",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "tenth_lord_navamsha_dispositor.strong",
+        "value": true
+      },
+      "exceptions": [
+        {"op": "EQ", "fact": "tenth_lord_navamsha_dispositor.strong", "value": false}
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-09-O01",
+          "polarity": "SUPPORT",
+          "en": "When the Navamsha dispositor of the 10th lord is strong, livelihood and earnings come effortlessly; when weak, results are meager.",
+          "hi": "नवांशेश बलवान होने पर बिना विशेष कष्ट के आजीविका प्राप्त होती है; निर्बल होने पर फल अल्प मिलता है।",
+          "domains": ["career", "wealth"],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-05-09-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:107",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Location of career: homeland if 10th lord/own-lord or fixed Navamsha; foreign if influenced by others",
+      "title_hi": "दशमेश स्वस्वामी युत/दृष्ट या स्थिर नवांश में हो तो स्वदेश में, अन्यथा परदेश में आजीविका",
+      "condition_tree": {
+        "any": [
+          {"op": "EQ", "fact": "tenth_house.lord_associates_or_aspects", "value": true},
+          {"op": "EQ", "fact": "tenth_lord_navamsha_dispositor.navamsha_modality", "value": "FIXED"}
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-05-09-O02",
+          "polarity": "NEUTRAL",
+          "en": "Indicates livelihood in one's native land/homeland; absence of own-lord connection with influence from other planets points to foreign/distant lands.",
+          "hi": "स्वदेश में आजीविका के संकेत देता है; अन्य ग्रहों के प्रभाव व स्वस्वामी के अभाव में परदेश/दूर स्थान से आजीविका संभावित है।",
+          "domains": ["career", "travel"],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text also mentions direction of livelihood follows the direction associated with the Navamsha sign ('अंशस्योक्तदिशं वदेत्')."
+      ]
+    }
+  ]
+}

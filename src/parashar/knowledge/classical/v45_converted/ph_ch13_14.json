@@ -1,0 +1,2321 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-PH-CH13-14-B01",
+  "book_code": "PHALADEEPIKA",
+  "chapter": "Adhyaya 13-14",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "PH-13-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:330",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Birth in Dinamrityu/Vishaghati or afflicted Pushya/Purvashadha/Chitra/Mula/Ashlesha without benefic Lagna link",
+      "title_hi": "दिनमृत्यु/विषघटी या पुष्य, पूर्वाषाढ़ा, चित्रा, मूल, आश्लेषा में जन्म (लग्न शुभ-संबंध रहित) से कुल/परिजन पर कष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "birth.in_dinamrityu_or_vishaghati",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "moon.nakshatra",
+                "value": [
+                  "PUSHYA",
+                  "PURVASHADHA",
+                  "CHITRA",
+                  "MULA",
+                  "ASHLESHA"
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna.benefic_association_or_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "lagna.benefic_association_or_aspect",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-08-O01",
+          "polarity": "CAUTION",
+          "en": "Classically indicates vulnerability or loss affecting specific relatives depending on the nakshatra pada (father, mother, child, maternal uncle, or lineage/wealth); Mula 4th pada affects wealth, Ashlesha reverses Mula's order.",
+          "hi": "शास्त्रीय मान्यतानुसार नक्षत्र-पद के अनुसार पिता, माता, संतान, मामा अथवा कुल/संपत्ति पर कष्ट या हानि की आशंका रहती है; मूल के चतुर्थ पाद में धन-हानि और आश्लेषा में मूल से विपरीत फल कहा गया है।",
+          "domains": [
+            "longevity",
+            "family"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text uses 'अम्बुभे' (Purvashadha, presided by Apah) and 'त्वाष्ट्रे' (Chitra, presided by Tvashtr).",
+        "Classical fatal wording ('मृत्युः/हन्यात्') softened as vulnerability/loss; exact pada-to-relative mapping follows traditional commentary.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-13-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:331",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Birth at Rashi Sandhi or Gandanta afflicted by malefics causes severe balarishta",
+      "title_hi": "पाप ग्रह से युत या दृष्ट राशि-संधि अथवा गंडांत में जन्म से गंभीर बालारिष्ट की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lagna.in_rashi_sandhi",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "moon.in_gandanta",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna.in_gandanta",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.malefic_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-09-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates severe early-life vulnerability (balarishta); for Gandanta specifically, the verse notes that if the native survives, great prominence or leadership may follow.",
+          "hi": "प्रारंभिक जीवन में गंभीर अरिष्ट या स्वास्थ्य-संकट की संभावना रहती है; गंडांत के लिए श्लोक कहता है कि यदि जातक बच जाए तो उच्च पद या राजतुल्य स्थिति प्राप्त हो सकती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact degree orb for Rashi Sandhi and Gandanta requires canonical convention.",
+        "Verse also mentions 'सन्धिचतुष्टये' (the four junction points) afflicted by malefics.",
+        "Wikisource MEDIUM confidence; scan proofread pending."
+      ]
+    },
+    {
+      "rule_id": "PH-13-09-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:331",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon in Mrityubhaga degree positioned in a Kendra or the 8th house",
+      "title_hi": "मृत्युभाग में स्थित चंद्रमा यदि केंद्र (1,4,7,10) या अष्टम भाव में हो तो आयु पर संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.in_mrityubhaga",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "moon.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "moon.house_from_lagna",
+                "value": 8
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-09-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates heightened risk to health and longevity when the Moon occupies its fatal degree (Mrityubhaga) in a Kendra or the 8th house.",
+          "hi": "चंद्रमा के मृत्युभाग अंश पर केंद्र अथवा अष्टम भाव में होने से स्वास्थ्य एवं आयु संबंधी जोखिम बढ़ जाता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reading 'मृर्त्योभार्गगते च सा साति विधौ' corresponds to 'मृत्योर्भागगते च सति विधौ'.",
+        "Mrityubhaga degree table depends on the Katapayadi values in verse 13.10."
+      ]
+    },
+    {
+      "rule_id": "PH-13-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:333",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna positioned in its sign's Mrityubhaga degree weakens longevity",
+      "title_hi": "लग्न अपने राशि के मृत्युभाग अंश में होने पर आयु में क्षीणता का संकेत",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "lagna.in_mrityubhaga",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-11-O01",
+          "polarity": "CAUTION",
+          "en": "Birth with the Ascendant at its sign's Mrityubhaga degree classically signifies reduced longevity or acute life-force vulnerability.",
+          "hi": "मेषादि राशियों के निर्धारित मृत्युभाग अंश में लग्न होने पर जातक की आयु में क्षीणता या संकट का शास्त्रीय संकेत मिलता है।",
+          "domains": [
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Katapayadi encoded degree list in verse 13.11 contains minor Wikisource OCR variations ('गोत्र', 'भाग्या'); verify exact degrees against printed edition before numerical encoding."
+      ]
+    },
+    {
+      "rule_id": "PH-13-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:334",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefics in 8th/Kendras (or 1st-8th / 1st-7th) or Moon hemmed/weak in 6-8-12 without benefic Kendra relief",
+      "title_hi": "पाप ग्रह अष्टम/केंद्र (या 1-8 / 1-7) में हों, या चंद्रमा पापकर्तरी/दुःस्थान में निर्बल हो और केंद्र में शुभ ग्रह न हों",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "house_8.malefic_occupied",
+                    "value": true
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "kendras.malefic_occupied",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "moon.in_papakartari_lagna",
+                "value": true
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "moon.weak",
+                    "value": true
+                  },
+                  {
+                    "op": "IN",
+                    "fact": "moon.house_from_lagna",
+                    "value": [
+                      6,
+                      8,
+                      12
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "kendras.benefic_occupied_or_aspected",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "kendras.benefic_occupied_or_aspected",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-12-O01",
+          "polarity": "CAUTION",
+          "en": "Classic balarishta combination indicating severe early-life vulnerability when malefic pressure lacks benefic support in the Kendras.",
+          "hi": "केंद्र में शुभ ग्रहों के योग/दृष्टि के अभाव में यह बालारिष्ट योग प्रारंभिक जीवन में गंभीर स्वास्थ्य-संकट का संकेत देता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource OCR has minor sandhi typos ('अब्जेवोग्रमध्ये', 'स्यादशु'); meaning is standard balarishta phrasing."
+      ]
+    },
+    {
+      "rule_id": "PH-13-12-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:334",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Waning afflicted Moon in 1/5/7/9 with malefics in 7th/8th and no benefic relief",
+      "title_hi": "पापयुत क्षीण चंद्रमा 1, 5, 7 या 9 भाव में हो तथा 7/8 में पाप ग्रह हों और शुभ योग/दृष्टि न हो",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.paksha_strength",
+            "value": "WANING"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.malefic_associated",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "moon.house_from_lagna",
+            "value": [
+              1,
+              5,
+              7,
+              9
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "houses_7_8.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "kendras.benefic_occupied_or_aspected",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "op": "EQ",
+          "fact": "kendras.benefic_occupied_or_aspected",
+          "value": true
+        }
+      ],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-12-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Severe early-life danger (balarishta) caused by the afflicted waning Moon in angular/trinal positions combined with malefics in the 7th/8th.",
+          "hi": "क्षीण एवं पापयुत चंद्रमा के तनु/मद/गुरु/धी (1,7,9,5) भाव में होने तथा सप्तम-अष्टम में पाप ग्रह होने से बालारिष्ट की गंभीर संभावना बनती है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'तनुमदगुरुधीभाजि' explicitly enumerates houses 1 (tanu), 7 (mada), 9 (guru), and 5 (dhi)."
+      ]
+    },
+    {
+      "rule_id": "PH-13-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:335",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Weak Moon-sign lord or Lagna lord in dusthana with malefics in 5th and 8th signals timed child arishta",
+      "title_hi": "जन्मेश या लग्नेश निर्बल होकर दुःस्थान में हो तथा 5 व 8 भाव में पाप ग्रह हों तो दशा/अंश के अनुसार बालारिष्ट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "moon_sign_lord.weak",
+                    "value": true
+                  },
+                  {
+                    "op": "HOUSE_CATEGORY",
+                    "fact": "moon_sign_lord.house_from_lagna",
+                    "value": "DUSTHANA"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "lagna_lord.weak",
+                    "value": true
+                  },
+                  {
+                    "op": "HOUSE_CATEGORY",
+                    "fact": "lagna_lord.house_from_lagna",
+                    "value": "DUSTHANA"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "houses_5_8.malefic_occupied",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-13-O01",
+          "polarity": "CAUTION",
+          "en": "Signals early-life health risk timed by the sign number in years (Janmesha/Lagnesha), months (drekkana lord), or days (navamsa lord); the verse cautions that multiple yogas (dvi-try-adi) must be synthesized before concluding.",
+          "hi": "निर्बल जन्मेश/लग्नेश के दुःस्थान में होने पर राशि-संख्या के अनुसार वर्षों, द्रेष्काणेश से महीनों व नवांशेश से दिनों में अरिष्ट संभावित है; श्लोक अनेक योगों के समन्वय के बाद ही निर्णय का निर्देश देता है।",
+          "domains": [
+            "longevity",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text requires weighing multiple concurrent arishta yogas ('द्वित्र्यादियोगान्बहूनालोच्य') before predicting."
+      ]
+    },
+    {
+      "rule_id": "PH-13-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:336",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Longevity bracket from modality pairing of Lagna/Moon, their lords, Lagna/8th lords, and D3/D9/D12",
+      "title_hi": "लग्न-चंद्र, उनके स्वामी, लग्नेश-अष्टमेश एवं द्रेष्काण/नवांश/द्वादशांश की चर-स्थिर-द्विस्वभाव युति से आयु-वर्ग निर्णय",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "longevity.modality_pairs_evaluated",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-14-O01",
+          "polarity": "NEUTRAL",
+          "en": "Determines long (Dirgha), medium (Madhya), or short (Alpa) longevity from the movable/fixed/dual nature of paired factors: Lagna & Moon signs, their lords, Lagna lord & 8th lord, and their respective Drekkana, Navamsa, and Dwadashamsa placements.",
+          "hi": "लग्न व चंद्र राशि, उनके स्वामी, लग्नेश व अष्टमेश तथा द्रेष्काण, नवांश एवं द्वादशांश के चर/स्थिर/द्विस्वभाव संयोग से दीर्घ, मध्यम या अल्प आयु का निर्धारण होता है।",
+          "domains": [
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse gives compressed pairing order ('चरनगद्व्यङ्गैश्चरेऽथ स्थिरे...द्वन्द्वचरस्थिरैरुभयभैः'); standard Jaimini/Parashari mapping (CC/FS=Long, SS/CD=Short, DD/CS=Medium) is usually applied via commentary.",
+        "Wikisource OCR has minor typo 'तदधीसयोरपि' for 'तदधीशयोरपि'."
+      ]
+    },
+    {
+      "rule_id": "PH-13-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:337",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna lord & benefics in Kendras/Panapharas/Apoklimas give Long/Medium/Short life; 8th lord & malefics reverse",
+      "title_hi": "लग्नेश व शुभ ग्रह केंद्र/पणफर/आपोक्लिम में क्रमशः दीर्घ/मध्यम/अल्प आयु देते हैं; अष्टमेश व पाप ग्रह विपरीत फल देते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "lagna_lord.house_from_lagna",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "benefics.in_kendras",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "eighth_lord.house_from_lagna",
+                "value": "APOKLIMA"
+              },
+              {
+                "op": "EQ",
+                "fact": "malefics.in_apoklima",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-15-O01",
+          "polarity": "SUPPORT",
+          "en": "Strongest longevity support occurs when Lagna lord and benefics occupy Kendras (medium in Panapharas 2/5/8/11, short in Apoklimas 3/6/9/12), while the 8th lord and malefics show the reverse pattern (long in Apoklimas, medium in Panapharas, short in Kendras).",
+          "hi": "लग्नेश व शुभ ग्रह केंद्र में दीर्घ, पणफर (2,5,8,11) में मध्यम व आपोक्लिम (3,6,9,12) में अल्प आयु देते हैं; इसके विपरीत अष्टमेश व पाप ग्रह आपोक्लिम में दीर्घ, पणफर में मध्यम व केंद्र में अल्प आयु देते हैं।",
+          "domains": [
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Rule encodes the Long-life branch; Panaphara = Medium and Apoklima = Short follow symmetrically from the verse."
+      ]
+    },
+    {
+      "rule_id": "PH-13-15-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:337",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mutual friendship among Moon lord/8th lord, Lagna lord/8th lord, and Sun/Lagna lord supports longevity",
+      "title_hi": "जन्मेश-अष्टमेश, लग्नेश-अष्टमेश और सूर्य-लग्नेश की मैत्री से दीर्घ, समता से मध्यम व शत्रुता से अल्प आयु",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "longevity.key_lord_pairs_relationship",
+        "value": "FRIEND"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-15-R02-O01",
+          "polarity": "SUPPORT",
+          "en": "Mutual friendship between key pairs (Moon-sign lord & 8th lord, Lagna lord & 8th lord, Sun & Lagna lord) indicates long life; neutrality indicates medium life; enmity indicates short life.",
+          "hi": "जन्मेश-अष्टमेश, लग्नेश-अष्टमेश और सूर्य-लग्नेश के मध्य मित्रता दीर्घायु, सम संबंध मध्यम आयु तथा शत्रुता अल्पायु का संकेत देती है।",
+          "domains": [
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse does not specify natural (naisargika) vs compound (panchadha) friendship; SME convention required."
+      ]
+    },
+    {
+      "rule_id": "PH-13-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:338",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Lagna/Moon lords and their Navamsa lords stronger than respective 8th lords grant long life",
+      "title_hi": "लग्नेश, लग्ननवांशेश, जन्मेश व जन्मनवांशेश अपने-अपने अष्टमेश से बली हों तो दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GT",
+            "fact": "lagna_lord.strength",
+            "value_fact": "eighth_lord_from_lagna.strength"
+          },
+          {
+            "op": "GT",
+            "fact": "lagna_navamsa_lord.strength",
+            "value_fact": "eighth_lord_from_lagna_navamsa.strength"
+          },
+          {
+            "op": "GT",
+            "fact": "moon_sign_lord.strength",
+            "value_fact": "eighth_lord_from_moon.strength"
+          },
+          {
+            "op": "GT",
+            "fact": "moon_navamsa_lord.strength",
+            "value_fact": "eighth_lord_from_moon_navamsa.strength"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-16-O01",
+          "polarity": "SUPPORT",
+          "en": "When the Lagna lord, Lagna-Navamsa lord, Moon-sign lord, and Moon-Navamsa lord surpass their respective 8th lords in strength, long life is indicated; the reverse indicates reduced longevity.",
+          "hi": "लग्नेश, लग्ननवांशेश, जन्मेश और जन्मनवांशेश यदि अपने-अपने अष्टमेश से अधिक बलवान हों तो दीर्घायु होती है; विपरीत स्थिति में आयु कम कही जाती है।",
+          "domains": [
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Exact planetary strength metric (Shadbala vs dignity/aspect) requires canonical convention."
+      ]
+    },
+    {
+      "rule_id": "PH-13-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:339",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th lord stronger than Lagna lord in a Kendra with malefics in 8th/12th reduces longevity",
+      "title_hi": "लग्नेश से अतिबली अष्टमेश केंद्र में हो तथा 8 व 12 भाव में पाप ग्रह हों तो अल्प/मध्यम आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GT",
+            "fact": "eighth_lord.strength",
+            "value_fact": "lagna_lord.strength"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "eighth_lord.house_from_lagna",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "houses_8_12.malefic_occupied",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-17-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates short or medium longevity; the verse notes the native may still attain extended life only through intense struggle or crisis.",
+          "hi": "जातक की आयु अल्प अथवा मध्यम होती है, या कठिन संघर्ष एवं संकटों के पश्चात् ही दीर्घायु प्राप्त हो पाती है।",
+          "domains": [
+            "longevity"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Final phrase 'उत्साहसंकटवशात्परमायुरेति' may reflect minor variation in printed editions (some read 'उत्पातः/संकट')."
+      ]
+    },
+    {
+      "rule_id": "PH-13-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:340",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn transit cycles correspond to critical periods by longevity bracket",
+      "title_hi": "आयु-योग के अनुसार शनि के प्रथम (अल्पायु), द्वितीय (मध्यम) एवं तृतीय (दीर्घायु) चक्र में संकटकाल",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "transit.saturn_cycle_matches_longevity_bracket",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-18-O01",
+          "polarity": "CAUTION",
+          "en": "The critical longevity period falls during Saturn's 1st revolution in Alpayu, 2nd revolution in Madhyayu, and 3rd revolution in Dirghayu, refined via Dasha/Bhukti and natal Saturn, Jupiter, Sun, and Moon.",
+          "hi": "अल्पायु योग में शनि के प्रथम चक्र, मध्यमायु में द्वितीय चक्र तथा दीर्घायु में तृतीय चक्र में गंभीर संकट की संभावना होती है; इसका सूक्ष्म विचार दशा-भुक्ति व शनि-गुरु-सूर्य-चंद्र की स्थिति से करना चाहिए।",
+          "domains": [
+            "longevity",
+            "dasha_timing"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "One Saturn sidereal revolution is approximately 29.5 years."
+      ]
+    },
+    {
+      "rule_id": "PH-13-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:341",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted, combust, debilitated, or enemy-sign Lagna lord transiting dusthana/Lagna signals crisis",
+      "title_hi": "पापयुत, अस्त, नीच या शत्रुराशिगत लग्नेश गोचर में दुःस्थान या लग्न से गुजरे तो गंभीर स्वास्थ्य-संकट",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "op": "EQ",
+                "fact": "lagna_lord.malefic_associated",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "lagna_lord.combust",
+                "value": true
+              },
+              {
+                "op": "IN",
+                "fact": "lagna_lord.dignity",
+                "value": [
+                  "DEBILITATED",
+                  "ENEMY"
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "transit.lagna_lord_house",
+                "value": "DUSTHANA"
+              },
+              {
+                "op": "EQ",
+                "fact": "transit.lagna_lord_house",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-19-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates a severe health or longevity crisis; the same principle may be evaluated from the Navamsa, Drekkana, and Moon-lagna lords.",
+          "hi": "गोचरवश ऐसी स्थिति में गंभीर स्वास्थ्य/आयु संकट की आशंका रहती है; यही विचार नवांश, द्रेष्काण और चंद्र-लग्न से भी करना चाहिए।",
+          "domains": [
+            "longevity",
+            "dasha_timing",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Verse combines natal affliction of Lagna lord with transit through 6/8/12 or Lagna."
+      ]
+    },
+    {
+      "rule_id": "PH-13-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:342",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Strong Moon, Moon-sign lord, and Lagna lord with benefic influence indicate thriving vitality",
+      "title_hi": "चंद्रमा, चंद्रराशीश और लग्नेश तीनों गुणवान व शुभग्रह दृष्ट/युत हों तो उत्कृष्ट जीवन-काल",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.strong_and_benefic_influenced",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "moon_sign_lord.strong_and_benefic_influenced",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.strong_and_benefic_influenced",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-20-O01",
+          "polarity": "SUPPORT",
+          "en": "All three pillars (Moon, Moon-sign lord, Lagna lord) fortified by benefics signify a period or life rich in vitality, merit, and favorable quality.",
+          "hi": "चंद्रमा, चंद्रराशीश एवं लग्नेश के बलवान व शुभप्रभावित होने पर वह काल तथा जीवन गुण, बल व शुभत्व से युक्त होता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "bhava_strength"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-13-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:343",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Very strong Lagna lord in Kendra, benefic-aspected and free of malefic aspect, grants long life and prosperity",
+      "title_hi": "अतिबली लग्नेश केंद्र में शुभदृष्ट व पाप-अदृष्ट हो तो दीर्घायु, सद्गुण एवं राजलक्ष्मी",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.very_strong",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "lagna_lord.house_from_lagna",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.benefic_aspect",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "lagna_lord.malefic_aspect",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-21-O01",
+          "polarity": "SUPPORT",
+          "en": "Overcomes early danger and confers long life accompanied by numerous virtues and elevated prosperity/authority.",
+          "hi": "मृत्यु-भय को दूर कर अनेक गुणों, उन्नत समृद्धि (राजलक्ष्मी) और दीर्घायु की प्राप्ति कराता है।",
+          "domains": [
+            "longevity",
+            "status",
+            "finance"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-13-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:344",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Exceptionally strong, bright Jupiter in the Lagna neutralizes numerous severe afflictions",
+      "title_hi": "अतिबलवान एवं दीप्तिमान बृहस्पति लग्न में स्थित होकर अनेक कठिन अरिष्टों का शमन करता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "jupiter.house_from_lagna",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "jupiter.very_strong",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "jupiter.combust",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-22-O01",
+          "polarity": "SUPPORT",
+          "en": "Strong, bright Jupiter in the Ascendant acts as a supreme protective factor (arishtabhanga), neutralizing many difficult afflictions single-handedly.",
+          "hi": "लग्न में अत्यंत बली व अ-अस्त बृहस्पति अकेले ही अनेक दुस्तर अरिष्टों और दोषों को शांत करने में समर्थ होता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "protection"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'स्फुरदंशुजालो' denotes bright/radiant rays (uncombust and well-dignified)."
+      ]
+    },
+    {
+      "rule_id": "PH-13-23-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:345",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Waxing Moon in 1/4/5/7/9/10/11 in sign or navamsa of Sun, Moon, or Jupiter dispels afflictions",
+      "title_hi": "शुक्ल पक्ष का चंद्रमा 1,4,5,7,9,10,11 भाव में सूर्य/चंद्र/गुरु की राशि या नवांश में हो तो सर्वदोषनाशक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.paksha_strength",
+            "value": "WAXING"
+          },
+          {
+            "op": "IN",
+            "fact": "moon.house_from_lagna",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "any": [
+              {
+                "op": "IN",
+                "fact": "moon.sign_lord",
+                "value": [
+                  "SUN",
+                  "MOON",
+                  "JUPITER"
+                ]
+              },
+              {
+                "op": "IN",
+                "fact": "moon.navamsa_lord",
+                "value": [
+                  "SUN",
+                  "MOON",
+                  "JUPITER"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-23-O01",
+          "polarity": "SUPPORT",
+          "en": "Promotes virtuous action and continuously removes all chart afflictions, strengthening longevity and overall resilience.",
+          "hi": "उत्तम कर्मों की प्रवृत्ति देते हुए समस्त दोषों व अरिष्टों का निवारण करता है और आयु की रक्षा करता है।",
+          "domains": [
+            "longevity",
+            "protection"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'मूर्तेस्त्रिकोणागमकण्टकेषु' specifies trines (5,9), 11th (agama), and kendras (1,4,7,10)."
+      ]
+    },
+    {
+      "rule_id": "PH-13-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:346",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "No malefics in Kendras/Trines/8th with Lagna lord and Jupiter in Kendras grants full, healthy longevity",
+      "title_hi": "केंद्र, त्रिकोण व अष्टम में पाप ग्रह न हों तथा लग्नेश व गुरु केंद्र में हों तो निरोग दीर्घायु व सुख",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "kendras_trines_8.malefic_occupied",
+            "value": false
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "lagna_lord.house_from_lagna",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "jupiter.house_from_lagna",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-13-24-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers varied comforts, virtuous conduct, relative freedom from disease, and full longevity (classically up to 100 years).",
+          "hi": "विविध सुखों का उपभोग, पुण्यकर्म, रोगमुक्ति एवं पूर्ण शतायु होने का शुभ योग बनता है।",
+          "domains": [
+            "longevity",
+            "health",
+            "happiness"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-01-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:348",
+      "verse_start": "1",
+      "verse_end": "1",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Disease inquiry is synthesized from planets in 6/8/12, the 6th lord, and its associates",
+      "title_hi": "रोग-विचार 6, 8, 12 भावस्थित ग्रहों, षष्ठेश व उससे युत ग्रहों के द्वित्र्यादि संवाद से करें",
+      "condition_tree": {
+        "op": "GE",
+        "fact": "disease_indicators.converging_count",
+        "value": 2
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-01-O01",
+          "polarity": "NEUTRAL",
+          "en": "Health vulnerabilities should be judged from planets occupying the 6th, 8th, or 12th houses, the 6th lord, and planets associated with it, looking for convergence of two or more factors.",
+          "hi": "रोग का निर्णय छठे, आठवें व बारहवें भाव में स्थित ग्रहों, षष्ठेश और उससे युत ग्रहों में से दो या अधिक के संवाद से करना चाहिए।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Methodological framing rule governing verses 14.2–14.9."
+      ]
+    },
+    {
+      "rule_id": "PH-14-02-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:349",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun as disease indicator signifies pitta/fever, eye, skin, bone, heart, or authority/fire-related stress",
+      "title_hi": "रोगकारक सूर्य पित्तज्वर, ताप, नेत्ररोग, त्वग्दोष, अस्थि, हृदय तथा अग्नि/शत्रु/राजभय का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "disease_indicator.planet",
+            "value": "SUN"
+          },
+          {
+            "op": "EQ",
+            "fact": "sun.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-02-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to pitta/bilious fever, body heat, epilepsy, heart/chest trouble, eye ailments, skin issues, bone issues, injury from wood/fire/weapons/poison, distress involving spouse/children, quadrupeds, thieves, or authority figures.",
+          "hi": "पित्त व उष्ण ज्वर, देह-ताप, अपस्मार, हृदय-रोग, नेत्र-पीड़ा, शत्रु-भय, त्वग्दोष, अस्थि-विकार, काष्ठ/अग्नि/शस्त्र/विष-पीड़ा, संतान/स्त्री कष्ट तथा चोर या राजभय के संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text also lists supernatural fears (dharmadeva, serpents, bhutesha/bhuta); retained for source fidelity, not modern medical diagnosis."
+      ]
+    },
+    {
+      "rule_id": "PH-14-03-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:350",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Moon as disease indicator signifies sleep/lethargy, kapha, digestion, blood/water issues, or jaundice",
+      "title_hi": "रोगकारक चंद्रमा निद्रा, आलस्य, कफ, अतिसार, शीतज्वर, अग्निमांद्य, कामला, रक्तविकार व जलभय का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "disease_indicator.planet",
+            "value": "MOON"
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-03-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to drowsiness, lethargy, kapha imbalances, diarrhea, eruptions, cold fever, weak digestion, loss of appetite, jaundice, gynecological complaints, emotional restlessness, blood disorders, water hazards, or injury from horned/aquatic creatures.",
+          "hi": "निद्रा, आलस्य, कफ, अतिसार, पिटिका, शीतज्वर, अग्निमांद्य, अरुचि, कामला, स्त्री-संबंधी कष्ट, मानसिक अशांति, रक्तविकार, जलभय तथा शृंगी/जलचर से हानि के संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text mentions balagraha, durga, kinnara, dharmadeva, serpent, and yakshi fears; Wikisource OCR has minor typos ('योषिव्द्यथाकामिलाः', 'चेतः शान्तिम' meaning restlessness/loss of peace)."
+      ]
+    },
+    {
+      "rule_id": "PH-14-04-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:351",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mars as disease indicator signifies thirst, blood/pitta fever, burns/weapons, eyes, marrow, or conflicts",
+      "title_hi": "रोगकारक मंगल तृष्णा, रक्तकोप, पित्तज्वर, अग्नि/विष/शस्त्र, कुष्ठ, नेत्ररोग, गुल्म व विवाद-पीड़ा का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "disease_indicator.planet",
+            "value": "MARS"
+          },
+          {
+            "op": "EQ",
+            "fact": "mars.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-04-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to excessive thirst, blood/pitta fever, fire/poison/weapon injury, severe skin disease, eye ailments, abdominal tumors (gulma), epilepsy, marrow/fracture issues, upper-body ailments, and conflict with siblings/children/friends/enemies or theft/authority.",
+          "hi": "तृष्णा, रक्तकोप, पित्तज्वर, अग्नि/विष/शस्त्र-पीड़ा, चर्मरोग, नेत्ररोग, गुल्म, अपस्मार, मज्जा-क्षति/अस्थिभंग, ऊर्ध्वांग रोग तथा भाई/पुत्र/मित्र/शत्रु से विवाद व चोर/राजपीड़ा के संकेत।",
+          "domains": [
+            "health",
+            "conflict"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text includes rakshas/gandharva/ghora-graha fear; not a modern medical diagnosis."
+      ]
+    },
+    {
+      "rule_id": "PH-14-05-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:352",
+      "verse_start": "5",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Mercury as disease indicator signifies mental confusion, speech, eyes, throat/nose, tridosha fever, or skin",
+      "title_hi": "रोगकारक बुध भ्रांति, दुर्वचन, नेत्र, गले/नासिका रोग, त्रिदोष ज्वर, त्वग्दोष, पांडु व दुःस्वप्न का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "disease_indicator.planet",
+            "value": "MERCURY"
+          },
+          {
+            "op": "EQ",
+            "fact": "mercury.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-05-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to confusion, harsh speech issues, eye/throat/nasal ailments, fever of pitta/kapha/vata, poison, skin disorders, anemia/pallor (pandu), bad dreams, eczema/itching, falls/burns, harshness, bondage, or fatigue.",
+          "hi": "भ्रांति, कटुवचन दोष, नेत्र-गला-नासिका रोग, पित्त/कफ/वात ज्वर, विष, त्वग्दोष, पांडुरोग, दुःस्वप्न, विचर्चिका, अग्नि/पतन, बंधन व थकान के संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text mentions gandharva/kshitiharmya-vahi graha afflictions; OCR reads 'गलध्राणोत्थरोगं' for 'गलघ्राणोत्थरोगं'."
+      ]
+    },
+    {
+      "rule_id": "PH-14-06-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:353",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Jupiter as disease indicator signifies gulma, intestinal/fever, grief, kapha, ear ailments, or disrespect consequences",
+      "title_hi": "रोगकारक गुरु गुल्म, आंत्रज्वर, शोक, मोह, कफज व कर्णरोग तथा गुरुजन/देवस्थान अपचारजनित कष्ट का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "disease_indicator.planet",
+            "value": "JUPITER"
+          },
+          {
+            "op": "EQ",
+            "fact": "jupiter.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-06-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to abdominal/glandular swelling (gulma), intestinal fever, grief/delusion, kapha ailments, and ear pain; classically linked to disrespect toward deities, sacred places, elders, or wise mentors.",
+          "hi": "गुल्म, आंत्रज्वर, शोक, मोह, कफजनित रोग, कर्णपीड़ा तथा देवस्थान/गुरुजन/बुधजनों के अपचार या शाप से उत्पन्न कष्ट के संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text references curses and kinnara/yaksha/serpent/vidyadhara afflictions."
+      ]
+    },
+    {
+      "rule_id": "PH-14-07-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:354",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus as disease indicator signifies anemia, kapha/vata, eye, urinary/diabetes, reproductive, or wasting disorders",
+      "title_hi": "रोगकारक शुक्र पांडु, कफ-वात, नेत्र, प्रमेह, गुह्यरोग, मूत्रकृच्छ्र, शुक्रक्षय व शोष का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "disease_indicator.planet",
+            "value": "VENUS"
+          },
+          {
+            "op": "EQ",
+            "fact": "venus.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-07-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to anemia/pallor (pandu), kapha-vata imbalance, eye ailments, urinary/diabetic disorders (prameha), dysuria, reproductive/venereal issues, wasting (shosha), loss of vitality/luster, and strained bonds with partner or close friends.",
+          "hi": "पांडुरोग, कफ-वात प्रकोप, नेत्र-कष्ट, प्रमेह, गुह्यरोग, मूत्रकृच्छ्र, वीर्य/शुक्र क्षय, शोष, कांति-हानि तथा पत्नी या प्रिय मित्र से वियोग/विवाद के संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text references yogini/yakshi/matrigana fears; OCR reads 'शुक्लस्रुतिम्' for 'शुक्रस्रुतिम्' and 'विर्हति' for 'विहतिं'."
+      ]
+    },
+    {
+      "rule_id": "PH-14-08-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:355",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Saturn as disease indicator signifies vata/kapha, foot/limb injury, lethargy, abdominal/flank/heart pain, or falls",
+      "title_hi": "रोगकारक शनि वात-कफ, पाद/अंग क्षति, तंद्रा, श्रम, कुक्षि/पार्श्व/हृदय ताप तथा वृक्ष/पाषाण आघात का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "disease_indicator.planet",
+            "value": "SATURN"
+          },
+          {
+            "op": "EQ",
+            "fact": "saturn.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-08-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to vata-kapha disorders, foot/limb injury, lethargy, exhaustion, confusion, abdominal pain, internal heat, flank pain, heart distress, loss of servants/support, distress involving spouse/children, or injury from trees/stones.",
+          "hi": "वात-कफ विकार, पैर/अंग-क्षति, तंद्रा, थकान, भ्रांति, कुक्षि-पीड़ा, अंतर्दाह, पार्श्वशूल, हृत्ताप, सेवक-हानि, पत्नी/पुत्र कष्ट तथा वृक्ष/पत्थर से चोट के संकेत।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical text includes pishacha/kashmala-gana afflictions."
+      ]
+    },
+    {
+      "rule_id": "PH-14-09-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:356",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu, Ketu, and Gulika as disease indicators signify heart/skin/poison, enmity/sharp fear, and toxic/impurity ills",
+      "title_hi": "रोगकारक राहु (हृत्ताप/कुष्ठ/कृत्रिम विष/पादपीड़ा), केतु (विरोध/शत्रुभय) एवं गुलिक (विष/अशौचजनित देहपीड़ा)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "disease_indicator.planet",
+            "value": [
+              "RAHU",
+              "KETU",
+              "GULIKA"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "node_or_gulika.is_disease_indicator",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-09-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu indicates heart heat, leprosy/skin affliction, mental distortion, artificial poison, foot pain, snake/spirit fear, and spouse/child distress. Ketu indicates conflicts with authority/groups and enemy fear. Gulika indicates impurity-related bodily distress, poison, and spirit fears.",
+          "hi": "राहु हृत्ताप, कुष्ठ, मतिभ्रम, कृत्रिम विष, पादपीड़ा, सर्प/पिशाच भय व स्त्री-पुत्र कष्ट; केतु समाज/शत्रु विरोध एवं भय; तथा गुलिक विष, अशौचजनित देहपीड़ा व प्रेतभय का सूचक है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical verse combines three indicators (Rahu, Ketu, Gulika) with distinct supernatural/toxic categories."
+      ]
+    },
+    {
+      "rule_id": "PH-14-10-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:357",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun or Moon in 2nd or 12th house conjunct/aspected by Saturn or Mars indicates eye ailments",
+      "title_hi": "द्वितीय या द्वादश भाव में सूर्य/चंद्रमा यदि शनि या मंगल से युत अथवा दृष्ट हों तो नेत्ररोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "luminary.house_from_lagna",
+            "value": [
+              2,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "luminary.saturn_or_mars_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-10-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to eye ailments or vision trouble.",
+          "hi": "नेत्र-पीड़ा अथवा दृष्टि-संबंधी रोग होने की संभावना रहती है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'व्ययधने' specifies houses 12 and 2; 'मन्दारान्वितवीक्षिते' specifies conjunction or aspect of Saturn/Mars."
+      ]
+    },
+    {
+      "rule_id": "PH-14-10-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:357",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted 3rd house/Jupiter-Mercury indicators with Saturn or Mars signify ear ailments",
+      "title_hi": "तृतीय भाव (या बुध/गुरु) यदि शनि या मंगल से युत/दृष्ट हो तो कर्णरोग की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_3_or_mercury_jupiter.saturn_or_mars_association_or_aspect",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-10-R02-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to ear ailments or hearing trouble.",
+          "hi": "कर्ण-रोग अथवा श्रवण-संबंधी पीड़ा की संभावना रहती है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource OCR reads 'शौर्याङ्गिरसो यमार सहिता दृष्टा यदि श्रोत्ररुक्'; standard editions vary between 'सौम्याङ्गिरसौ' (Mercury & Jupiter) and 'शौर्य' (3rd house) + 'अङ्गिरस' (Jupiter)."
+      ]
+    },
+    {
+      "rule_id": "PH-14-10-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:357",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefic in 5th house associated with 6th or 8th lord indicates abdominal ailments",
+      "title_hi": "पापयुत पंचम भाव यदि षष्ठेश या अष्टमेश से संबद्ध हो तो उदररोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "house_5.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_5.lord_6_or_8_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-10-R03-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to stomach or abdominal disorders.",
+          "hi": "उदर-विकार अथवा पाचन संबंधी रोग की संभावना रहती है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-10-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:357",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Malefic-afflicted 7th/8th house linked with 6th/8th lord gives anorectal/pelvic ailment; Venus adds urogenital risk",
+      "title_hi": "पापयुत सप्तम या अष्टम भाव षष्ठेश/अष्टमेश से संबद्ध हो तो गुदरोग; शुक्र के योग से गुह्यरोग",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "houses_7_8.malefic_occupied",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "houses_7_8.lord_6_or_8_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-10-R04-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates susceptibility to anorectal or lower-pelvic ailments; if Venus is also associated, urogenital/reproductive ailments are indicated.",
+          "hi": "गुदा/श्रोणि क्षेत्र से संबंधित रोग की संभावना रहती है; शुक्र का संबंध होने पर गुह्यरोग का संकेत होता है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-11-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:358",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Sun in 6th or 8th house signals fever; Mars/Ketu signal wounds",
+      "title_hi": "छठे या आठवें भाव में सूर्य ज्वरभय तथा मंगल या केतु व्रण/घाव का संकेत देते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "planet.id",
+                "value": "SUN"
+              },
+              {
+                "op": "IN",
+                "fact": "planet.house_from_lagna",
+                "value": [
+                  6,
+                  8
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "planet.id",
+                "value": [
+                  "MARS",
+                  "KETU"
+                ]
+              },
+              {
+                "op": "IN",
+                "fact": "planet.house_from_lagna",
+                "value": [
+                  6,
+                  8
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-11-O01",
+          "polarity": "CAUTION",
+          "en": "In the 6th or 8th house, the Sun indicates vulnerability to fever/inflammatory heat, while Mars or Ketu indicate vulnerability to wounds, injuries, or ulcers.",
+          "hi": "छठे या आठवें भाव में सूर्य ज्वर/उष्णता का तथा मंगल या केतु घाव, चोट अथवा व्रण का संकेत देते हैं।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-11-R02",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:358",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Venus, Jupiter, or Saturn in 6th or 8th house indicates urogenital, wasting, or vata ailments respectively",
+      "title_hi": "छठे या आठवें भाव में शुक्र गुह्यरोग, गुरु क्षय तथा शनि वातरोग का सूचक",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "planet.id",
+            "value": [
+              "VENUS",
+              "JUPITER",
+              "SATURN"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "planet.house_from_lagna",
+            "value": [
+              6,
+              8
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-11-R02-O01",
+          "polarity": "CAUTION",
+          "en": "In the 6th or 8th house: Venus indicates urogenital/reproductive ailments; Jupiter indicates wasting/depletion (kshaya); Saturn indicates vata/wind-related ailments.",
+          "hi": "छठे या आठवें भाव में शुक्र गुह्यरोग, बृहस्पति क्षयरोग/दुर्बलता तथा शनि वात-विकार का संकेत देते हैं।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-11-R03",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:358",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu in 6th/8th aspected by Mars gives skin eruptions; Saturn with Moon gives gulma",
+      "title_hi": "छठे/आठवें भाव में मंगलदृष्ट राहु पिटिका (फुंसी) तथा चंद्रयुत शनि गुल्म रोग देता है",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "rahu.house_from_lagna",
+                "value": [
+                  6,
+                  8
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "rahu.aspected_by_mars",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "IN",
+                "fact": "saturn.house_from_lagna",
+                "value": [
+                  6,
+                  8
+                ]
+              },
+              {
+                "op": "EQ",
+                "fact": "saturn.conjunct_moon",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-11-R03-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu in 6th/8th aspected by Mars indicates skin eruptions or boils; Saturn conjunct Moon in 6th/8th indicates abdominal/glandular masses (gulma).",
+          "hi": "छठे या आठवें भाव में मंगल से दृष्ट राहु त्वचा के दाने/फुंसी तथा चंद्रमा से युत शनि गुल्म रोग की संभावना दर्शाते हैं।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'पिलकां' for 'पिटकां' (boils/eruptions)."
+      ]
+    },
+    {
+      "rule_id": "PH-14-11-R04",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:358",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Waning Moon in watery sign in 6th/8th conjunct malefic indicates fluid-related disorder or wasting",
+      "title_hi": "क्षीण चंद्रमा जलराशि में छठे/आठवें भाव में पापयुत हो तो जलरोग अथवा क्षय की आशंका",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "moon.paksha_strength",
+            "value": "WANING"
+          },
+          {
+            "op": "IN",
+            "fact": "moon.sign",
+            "value": [
+              "CANCER",
+              "SCORPIO",
+              "PISCES"
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "moon.house_from_lagna",
+            "value": [
+              6,
+              8
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "moon.malefic_conjunct",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-11-R04-O01",
+          "polarity": "CAUTION",
+          "en": "Indicates vulnerability to fluid/water-related disorders or wasting/depletion.",
+          "hi": "जलजनित रोग अथवा शारीरिक क्षय होने की संभावना रहती है।",
+          "domains": [
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-12-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:359",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Primary cause/mode of end-of-life is judged from strongest 8th-house influence, 8th lord, or 22nd drekkana lord",
+      "title_hi": "मृत्यु के कारण का विचार अष्टमस्थ/अष्टम-दृष्ट बली ग्रह, अष्टमेश, उसके राशि-दोष या 22वें द्रेष्काणेश से करें",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_8.death_cause_factors_present",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-12-O01",
+          "polarity": "NEUTRAL",
+          "en": "End-of-life cause/ailment is judged from the strongest planet occupying or aspecting the 8th house, the 8th sign itself, the sign occupied by the 8th lord, the 8th lord, or the 22nd drekkana lord (Khara).",
+          "hi": "मृत्यु के कारण/रोग का विचार अष्टम भाव में स्थित या उसे देखने वाले बली ग्रह, अष्टम राशि, अष्टमेश, अष्टमेश-स्थित राशि अथवा खर (22वें) द्रेष्काणेश से किया जाता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Methodological framing rule for verses 14.13–14.19."
+      ]
+    },
+    {
+      "rule_id": "PH-14-13-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:360",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Occupied/aspected 8th house follows the planet's disease nature; empty/unaspected follows the 8th sign's nature",
+      "title_hi": "अष्टम भाव ग्रहयुत/दृष्ट हो तो ग्रह के रोग से, अन्यथा अष्टम राशि के स्वभावज दोष से अंतिम कष्ट का विचार",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "house_8.occupied_or_aspected",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "house_8.occupied_or_aspected",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-13-O01",
+          "polarity": "NEUTRAL",
+          "en": "If the 8th house is occupied or aspected by a planet, judge the end-of-life ailment from that planet's significations; if empty and unaspected, judge from the natural dosha/temperament of the 8th house sign.",
+          "hi": "यदि अष्टम भाव में कोई ग्रह स्थित या दृष्ट हो तो उसी ग्रह के रोग से, और यदि वह ग्रह-रहित हो तो अष्टम राशि के स्वभावजनित दोष से विचार करें।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-14-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:361",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Classical planetary significations for terminal/critical ailments (Sun through Saturn)",
+      "title_hi": "अष्टम-संबंधी सूर्य आदि सात ग्रहों के अनुसार संभावित गंभीर/अंतिम रोगों के शास्त्रीय संकेत",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_8.dominant_planet",
+        "value": [
+          "SUN",
+          "MOON",
+          "MARS",
+          "MERCURY",
+          "JUPITER",
+          "VENUS",
+          "SATURN"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-14-O01",
+          "polarity": "CAUTION",
+          "en": "Sun: fire, hot fever, pitta, weapon. Moon: cholera/diarrhea, water-related illness, wasting. Mars: blood disorder, fire, black-magic fear, weapon. Mercury: anemia/pallor, confusion/dizziness. Jupiter: kapha, comparatively effortless end. Venus: ailments from sexual excess/relationship distress. Saturn: vata or combined-dosha (sannipata) disorder.",
+          "hi": "सूर्य: अग्नि, उष्ण ज्वर, पित्त, शस्त्र; चंद्र: विषूचिका, जलरोग, क्षय; मंगल: रक्त, अग्नि, अभिचार, शस्त्र; बुध: पांडु, भ्रम; गुरु: कफ, अनायास अंत; शुक्र: स्त्री-संसर्गजनित रोग; शनि: वात अथवा सन्निपात रोग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical Jyotish typology of final ailments; not a modern medical prognosis."
+      ]
+    },
+    {
+      "rule_id": "PH-14-15-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:362",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Rahu and Ketu as dominant 8th-house influences signify toxic/skin or sudden/enmity-linked danger",
+      "title_hi": "राहु कुष्ठ/कृत्रिम विष/मसूरिका तथा केतु दुर्मरण, शत्रु-विरोध या कीट/विषजनित संकट का संकेत देते हैं",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_8.dominant_planet",
+        "value": [
+          "RAHU",
+          "KETU"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-15-O01",
+          "polarity": "CAUTION",
+          "en": "Rahu as dominant 8th indicator signifies leprosy/skin disorder, ingested/artificial poison, or eruptive disease (masurika). Ketu signifies harsh/untimely danger, hostility from enemies, or venom/insects.",
+          "hi": "राहु कुष्ठ, कृत्रिम भक्षण/विष अथवा मसूरिका आदि से तथा केतु दुर्मरण, शत्रु-विरोध अथवा कीट-आदि के दंश/विष से संकट का संकेत देता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-16-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:363",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Judge 8th-house dosha from 8th sign from Lagna or the sign of 8th lord in Navamsa",
+      "title_hi": "लग्न से अष्टम राशि अथवा नवांश में अष्टमेश-स्थित राशि के स्वभाव-दोष से विचार करें",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "house_8.rashi_and_d9_lord_sign_evaluated",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-16-O01",
+          "polarity": "NEUTRAL",
+          "en": "Evaluate the constitutional dosha of critical/end-of-life vulnerability from either the 8th sign from Lagna or the sign occupied by the 8th lord in the Navamsa (D9) chart.",
+          "hi": "अष्टम भाव से जुड़े दोष का विचार लग्न से अष्टम राशि अथवा नवांश में अष्टमेश जिस राशि में हो, उसके स्वभाव-दोष से किया जाता है।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "PH-14-17-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:364",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th-house sign-based ailment indications for Aries, Taurus, Gemini, and Cancer",
+      "title_hi": "मेष, वृष, मिथुन व कर्क के अष्टम होने पर संभावित दोष/रोग संकेत",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_8.sign",
+        "value": [
+          "ARIES",
+          "TAURUS",
+          "GEMINI",
+          "CANCER"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-17-O01",
+          "polarity": "CAUTION",
+          "en": "Aries: pitta, fever, heat, digestive fire. Taurus: tridosha, fire/accident, weapons. Gemini: wind/cough, heat, colic/pain. Cancer: mental distress, vata, loss of appetite.",
+          "hi": "मेष: पित्त, ज्वर, उष्णता, जठराग्नि; वृष: त्रिदोष, अग्नि/शस्त्र; मिथुन: कास/श्वास, उष्णता, शूल; कर्क: उन्माद/मानसिक कष्ट, वात, अरुचि।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'वृषे त्रिदोषैर्दनाच्च शस्त्रात्' (दहनाच्च) and 'कालश्चसनोष्णशूलैः' (कासश्वसनोष्णशूलैः)."
+      ]
+    },
+    {
+      "rule_id": "PH-14-18-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:365",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th-house sign-based ailment indications for Leo, Virgo, Libra, and Scorpio",
+      "title_hi": "सिंह, कन्या, तुला व वृश्चिक के अष्टम होने पर संभावित दोष/रोग संकेत",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_8.sign",
+        "value": [
+          "LEO",
+          "VIRGO",
+          "LIBRA",
+          "SCORPIO"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-18-O01",
+          "polarity": "CAUTION",
+          "en": "Leo: wild-animal hazard, fever, boils/eruptions, enemies. Virgo: relationship/reproductive distress, falls. Libra: mental strain, fever, combined-dosha (sannipata). Scorpio: spleen, jaundice/anemia (pandu), digestive disorder (grahani).",
+          "hi": "सिंह: मृग/हिंसक जीव, ज्वर, स्फोट, शत्रु; कन्या: स्त्री/गुह्यरोग, पतन; तुला: चिंता/मानसिक कष्ट, ज्वर, सन्निपात; वृश्चिक: प्लीहा, पांडु, ग्रहणी रोग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Wikisource OCR has minor typos ('स्त्रियां स्त्रियागुह्यजा', 'प्लीहालिपाण्डुग्रहणीरुजालिनि')."
+      ]
+    },
+    {
+      "rule_id": "PH-14-19-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:366",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th-house sign-based ailment indications for Sagittarius, Capricorn, Aquarius, and Pisces",
+      "title_hi": "धनु, मकर, कुंभ व मीन के अष्टम होने पर संभावित दोष/रोग संकेत",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "house_8.sign",
+        "value": [
+          "SAGITTARIUS",
+          "CAPRICORN",
+          "AQUARIUS",
+          "PISCES"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-19-O01",
+          "polarity": "CAUTION",
+          "en": "Sagittarius: hazards from trees, water, wood, or weapons. Capricorn: colic/pain, mental confusion/delirium. Aquarius: cough, fever, wasting/tuberculosis (yakshma). Pisces: water hazards or water-related illness.",
+          "hi": "धनु: वृक्ष, जल, काष्ठ या आयुध से संकट; मकर: शूल, मानसिक भ्रम; कुंभ: कास, ज्वर, क्षय/यक्ष्मा; मीन: जल-विपत्ति अथवा जलरोग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'शूलाचिधीभ्रमाद्यैः' (शूलादिधीभ्रमाद्यैः) and 'हयाङ्ग' (धनु/Sagittarius)."
+      ]
+    },
+    {
+      "rule_id": "PH-14-20-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:367",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Afflicted 8th house in malefic sign or mutually aspecting malefics in Kendras indicate acute external hazard",
+      "title_hi": "पापराशिस्थ पापयुत अष्टम अथवा केंद्रस्थ परस्परदृष्ट दो पाप ग्रह बाह्य संकट (शस्त्र/अग्नि/विष/राजकोप) दर्शाते हैं",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "house_8.malefic_sign",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "house_8.malefic_occupied",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "kendras.two_malefics_mutually_aspecting",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-20-O01",
+          "polarity": "CAUTION",
+          "en": "Malefic in a malefic 8th sign warns of weapons, fire, wild beasts, or snakes. Two malefics in Kendras mutually aspecting each other warn of authority's anger, weapons, poison, or fire.",
+          "hi": "पापराशिगत अष्टम में पाप ग्रह होने पर शस्त्र, अग्नि, व्याघ्र या सर्प-भय तथा केंद्र में दो पाप ग्रहों की परस्पर दृष्टि होने पर राजकोप, शस्त्र, विष या अग्नि-संकट की संभावना होती है।",
+          "domains": [
+            "longevity",
+            "safety"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "OCR reads 'व्याध्र' for 'व्याघ्र' (tiger/wild beast) and 'व्द्यशुभौ' for 'द्व्यशुभौ' (two malefics)."
+      ]
+    },
+    {
+      "rule_id": "PH-14-21-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:368",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "8th lord in benefic sign/navamsa or benefic association signifies peaceful passing; reverse signifies distress",
+      "title_hi": "अष्टमेश सौम्य नवांश/राशि में या शुभसंबंध में हो तो अक्लेशयुक्त (शांतिपूर्ण) अंत; विपरीत होने पर कष्टप्रद",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "eighth_lord.in_benefic_navamsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "eighth_lord.in_benefic_sign",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "eighth_lord.benefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-21-O01",
+          "polarity": "SUPPORT",
+          "en": "Indicates a relatively peaceful, un-distressed passing (aklesha-jata marana). The opposite configuration (malefic sign, navamsa, and association) indicates a difficult or distressed end.",
+          "hi": "शांतिपूर्ण एवं कष्टरहित अंत (अक्लेशजातं मरणं) का संकेत देता है; विपरीत (क्रूर राशि/नवांश/योग) स्थिति में कष्टप्रद अंत कहा गया है।",
+          "domains": [
+            "longevity",
+            "spiritual_classical"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Text uses 'क्षयभे क्षयेशे' for 8th house and 8th lord."
+      ]
+    },
+    {
+      "rule_id": "PH-14-22-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:369",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "12th lord in exaltation/friend sign, benefic varga, and benefic association indicates upward spiritual trajectory",
+      "title_hi": "द्वादशेश उच्च/मित्र राशि, शुभ वर्ग एवं शुभयोग में हो तो शास्त्रीय मत से ऊर्ध्वगति (विपरीत में अधोगति)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "twelfth_lord.dignity",
+            "value": [
+              "EXALTED",
+              "OWN",
+              "FRIEND"
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "twelfth_lord.in_benefic_varga",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "twelfth_lord.benefic_associated",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-22-O01",
+          "polarity": "SUPPORT",
+          "en": "Classically indicates an elevated spiritual/afterlife trajectory (urdhvagati), whereas the reverse signifies a lower trajectory; some authorities also weigh shirshodaya (head-rising) signs.",
+          "hi": "शास्त्रीय मान्यतानुसार ऊर्ध्वगति (उन्नत आध्यात्मिक गति) का संकेत; विपरीत स्थिति में अधोगति और कुछ आचार्यों के अनुसार शीर्षोदय राशि-भेद से भी विचार किया जाता है।",
+          "domains": [
+            "spiritual_classical"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Doctrinal/metaphysical classical statement rather than an empirically testable prediction."
+      ]
+    },
+    {
+      "rule_id": "PH-14-24-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:371",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "9th lord indicates past-life background and 5th lord indicates future-birth indications in classical Jyotish",
+      "title_hi": "नवमेश से पूर्वजन्म-वृत्त एवं पंचमेश से भविष्य-जन्म, जाति व दिशा/देश का शास्त्रीय विचार",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "classical_rebirth.lords_9_5_evaluated",
+        "value": true
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-24-O01",
+          "polarity": "NEUTRAL",
+          "en": "In classical Jyotish doctrine, the 9th lord describes past-life background, while the 5th lord indicates future-birth class, direction (from its occupied sign), and region.",
+          "hi": "शास्त्रीय मत में नवमेश से पूर्वजन्म का वृत्त तथा पंचमेश से भविष्य-जन्म की जाति, उसके स्थित राशि से दिशा और देश का विचार किया जाता है।",
+          "domains": [
+            "spiritual_classical"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Doctrinal/metaphysical classical framework governing verses 14.25–14.29."
+      ]
+    },
+    {
+      "rule_id": "PH-14-25-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:372",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Dignity of 9th/5th lord classically classifies birth region (elevated land, foreign land, or Bharata)",
+      "title_hi": "पूर्व/भविष्य जन्म के कारक स्वामी की उच्च/नीच/स्व-मित्र स्थिति के अनुसार देवभूमि, द्वीपांतर या भारतवर्ष का कथन",
+      "condition_tree": {
+        "op": "IN",
+        "fact": "twelfth_or_fifth_or_ninth_lord.dignity",
+        "value": [
+          "EXALTED",
+          "DEBILITATED",
+          "ENEMY",
+          "OWN",
+          "FRIEND",
+          "NEUTRAL"
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-25-O01",
+          "polarity": "NEUTRAL",
+          "en": "Classically: exaltation denotes celestial/sacred land (devabhumi), debilitation/enemy sign denotes a foreign/distant island region (dvipantara), and own/friend/neutral sign denotes Bharata (homeland).",
+          "hi": "शास्त्रीय कथन के अनुसार उच्च होने पर देवभूमि, नीच या शत्रु राशि में द्वीपांतर (अन्य प्रदेश) तथा स्व, मित्र या सम राशि में भारतवर्ष में जन्म कहा गया है।",
+          "domains": [
+            "spiritual_classical"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Doctrinal/metaphysical classical statement; 'तदीशे' refers to the relevant 9th/5th lord from verse 14.24."
+      ]
+    },
+    {
+      "rule_id": "PH-14-27-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:374",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "Fixed sign/navamsa, malefic association, prishthodaya & downward sign classically signify plant-realm birth",
+      "title_hi": "संबंधित स्वामी स्थिर राशि/नवांश, पापयुत, पृष्ठोदय व अधोमुख राशि में हो तो वृक्ष-लता आदि स्थावर जन्म का कथन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "relevant_lord.in_fixed_sign_and_navamsa",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "relevant_lord.malefic_associated",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "relevant_lord.in_prishthodaya_adhomukha_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-27-O01",
+          "polarity": "NEUTRAL",
+          "en": "Doctrinally describes stationary/plant-realm birth (trees, creepers); otherwise, when associated with animate/human indicators (jiva), an embodied moving being.",
+          "hi": "शास्त्रीय रूप से वृक्ष-लतादि स्थावर जन्म का संकेत; अन्यथा जीव-संबंध होने पर गतिशील शरीरधारी जन्म कहा गया है।",
+          "domains": [
+            "spiritual_classical"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Doctrinal/metaphysical classical statement; not an empirical rule."
+      ]
+    },
+    {
+      "rule_id": "PH-14-28-R01",
+      "verse_uid": "PHALADEEPIKA:phaladeepika_wikisource_27ch.jsonl:375",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "MEDIUM",
+      "title_en": "9th/5th lord in exaltation/friend/own sign of Lagna lord signifies human birth; neutral/other denote animals/birds",
+      "title_hi": "तदीश्वर लग्नेश की उच्च/मित्र/स्व राशि में हो तो मनुष्य, सम में पशु व अन्य में पक्षी जन्म का शास्त्रीय कथन",
+      "condition_tree": {
+        "op": "EQ",
+        "fact": "relevant_lord.relationship_to_lagna_lord_sign",
+        "value": "EXALTED_FRIEND_OR_OWN"
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "PH-14-28-O01",
+          "polarity": "NEUTRAL",
+          "en": "Doctrinally: placement in the Lagna lord's exaltation, friend, or own sign indicates human birth; neutral sign indicates quadrupeds/animals; other positions indicate birds, cross-checked with drekkana forms.",
+          "hi": "शास्त्रीय मत में लग्नेश की उच्च/मित्र/स्व राशि में मनुष्य, सम राशि में पशु और अन्य में पक्षी जन्म कहा गया है; द्रेष्काण-स्वरूप से भी इसका विचार होता है।",
+          "domains": [
+            "spiritual_classical"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Doctrinal/metaphysical classical statement; OCR reads 'समे मृगाः स्युवीहगाः' for 'समे मृगाः स्युर्विहगाः'."
+      ]
+    }
+  ]
+}

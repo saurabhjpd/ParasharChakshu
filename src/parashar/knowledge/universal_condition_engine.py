@@ -22,7 +22,7 @@ EvalStatus = Literal[
 
 LOGIC_OPERATORS: frozenset[str] = frozenset({"ALL", "ANY", "NOT"})
 COMPARISON_OPERATORS: frozenset[str] = frozenset(
-    {"EQ", "NEQ", "IN", "NOT_IN", "GT", "GTE", "LT", "LTE", "BETWEEN", "EXISTS"}
+    {"EQ", "NEQ", "IN", "NOT_IN", "GT", "GTE", "GE", "LT", "LTE", "GT_FACT", "LT_FACT", "BETWEEN", "EXISTS"}
 )
 JYOTISH_OPERATORS: frozenset[str] = frozenset(
     {
@@ -158,12 +158,16 @@ def _eval_comparison(op: str, actual: Any, expected: Any) -> EvalStatus:
             return "MATCH" if actual not in expected else "NO_MATCH"
         if op == "GT":
             return "MATCH" if actual > expected else "NO_MATCH"
-        if op == "GTE":
+        if op in ("GTE", "GE"):
             return "MATCH" if actual >= expected else "NO_MATCH"
         if op == "LT":
             return "MATCH" if actual < expected else "NO_MATCH"
         if op == "LTE":
             return "MATCH" if actual <= expected else "NO_MATCH"
+        if op == "GT_FACT":
+            return "MATCH" if actual > expected else "NO_MATCH"
+        if op == "LT_FACT":
+            return "MATCH" if actual < expected else "NO_MATCH"
         if op == "BETWEEN":
             lo, hi = expected
             return "MATCH" if lo <= actual <= hi else "NO_MATCH"
@@ -224,6 +228,11 @@ def eval_condition_tree(node: dict[str, Any], facts: dict[str, Any]) -> EvalResu
         if cat is None:
             return EvalResult(status="INVALID", operator=op, fact=str(fact_key), expected=expected)
         return EvalResult(status="MATCH" if actual in cat else "NO_MATCH", operator=op, fact=str(fact_key), actual=actual, expected=expected)
+    if op in ("GT_FACT", "LT_FACT") and isinstance(expected, str):
+        other = facts.get(expected)
+        if actual is None or other is None:
+            return EvalResult(status="UNKNOWN", operator=op, fact=str(fact_key), expected=expected)
+        return EvalResult(status=_eval_comparison(op, actual, other), operator=op, fact=str(fact_key), actual=actual, expected=other)
     if op in COMPARISON_OPERATORS:
         return EvalResult(status=_eval_comparison(op, actual, expected), operator=op, fact=str(fact_key), actual=actual, expected=expected)
     if actual is None:

@@ -1,0 +1,4308 @@
+{
+  "schema_version": 1,
+  "batch_id": "V45-SC-CH12-B01",
+  "book_code": "SARVARTHA_CHINTAMANI",
+  "chapter": "Adhyaya 12",
+  "source_table": "sources.verses",
+  "release_target": "v45_candidate_01",
+  "scoring_eligibility": false,
+  "expert_review_status": "PENDING",
+  "rules": [
+    {
+      "rule_id": "SC-12-01-MO-MA-SIGN-33",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:2",
+      "verse_start": "2",
+      "verse_end": "2",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Mars sign in Lagna aspected by malefics with benefics outside kendras limits lifespan to 33 years",
+      "title_hi": "मेष या वृश्चिक लग्न में चन्द्र पापग्रहों से दृष्ट और शुभग्रह केन्द्र से बाहर हों तो 33 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "MO.sign",
+            "value": [
+              1,
+              8
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefics_outside_kendra",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-01-MO-MA-SIGN-33-O01",
+          "polarity": "CAUTION",
+          "en": "Medium-short longevity boundary: classical text indicates death around age 33.",
+          "hi": "मध्यम-अल्प आयु का संकेत: शास्त्रीय कथन के अनुसार लगभग 33 वर्ष की आयु में मृत्यु योग।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Mars sign = Aries (1) or Scorpio (8)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-02-L8-MO-KENDRA-33",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:3",
+      "verse_start": "3",
+      "verse_end": "3",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic 8th lord conjunct Moon in kendra or trikona aspected by malefics indicates 33 years",
+      "title_hi": "पापग्रह अष्टमेश चन्द्र के साथ केन्द्र या त्रिकोण में पापग्रहों से दृष्ट हो तो 33 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "L8.is_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "L8.conjunct_MO",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "L8.house",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "L8.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-02-L8-MO-KENDRA-33-O01",
+          "polarity": "CAUTION",
+          "en": "Classical medium-short longevity yoga indicating death around age 33.",
+          "hi": "शास्त्रीय मध्यम-अल्प आयु योग: लगभग 33 वर्ष की आयु में मृत्यु की संभावना।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-03-SA-MO-L1-MA-AQ-33",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "4",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn conjunct Moon in Lagna and Mars in Aquarius indicates 33 years",
+      "title_hi": "लग्न में शनि चन्द्र के साथ और मंगल कुम्भ राशि में हो तो 33 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.sign",
+            "value": 11
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-03-SA-MO-L1-MA-AQ-33-O01",
+          "polarity": "CAUTION",
+          "en": "Classical text indicates death around age 33 (sura-sankhya = 33).",
+          "hi": "शास्त्रीय कथन के अनुसार लगभग 33 वर्ष (सुरसंख्या = 33) की आयु।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Minor printed spelling variant in source: सुरसंख्यवर्षैः (printed सुरसंख्यवर्षेः)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-04-PAPA-KARTARI-L1-GE-37",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:4",
+      "verse_start": "4",
+      "verse_end": "5",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna hemmed between malefics, Lagna lord in Gemini, Jupiter in Lagna indicates 37 years",
+      "title_hi": "लग्न पापकत्तरी में, लग्नेश मिथुन में और गुरु लग्नस्थ हों तो 37 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "L1.papa_kartari_lagna",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.sign",
+            "value": 3
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-04-PAPA-KARTARI-L1-GE-37-O01",
+          "polarity": "CAUTION",
+          "en": "Classical text assigns lifespan of 37 years (muni-vahni = 37).",
+          "hi": "शास्त्रानुसार 37 वर्ष (मुनिवह्नि = 37) की आयु का संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'purasthe' (पुरस्थे) for Jupiter is interpreted as Lagna/1st house; alternate reading could mean 10th or in front of Lagna lord."
+      ]
+    },
+    {
+      "rule_id": "SC-12-05-L8-MA-FIXED-42",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:5",
+      "verse_start": "5",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord conjunct Mars in Lagna in a fixed sign, or Mars in 8th/12th, indicates 42 or 48 years",
+      "title_hi": "अष्टमेश मंगल सहित स्थिर लग्न में या मंगल अष्टम/व्यय भाव में हो तो 42 या 48 वर्ष आयु",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "L8.conjunct_MA",
+                "value": true
+              },
+              {
+                "op": "HOUSE",
+                "fact": "L8.house",
+                "value": 1
+              },
+              {
+                "op": "IN",
+                "fact": "chart.lagna_sign",
+                "value": [
+                  2,
+                  5,
+                  8,
+                  11
+                ]
+              }
+            ]
+          },
+          {
+            "op": "IN",
+            "fact": "MA.house",
+            "value": [
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-05-L8-MA-FIXED-42-O01",
+          "polarity": "CAUTION",
+          "en": "Classical medium longevity yoga indicating death around age 42 (or 48 under alternate bhuta-sankhya reading).",
+          "hi": "मध्यम आयु योग: लगभग 42 वर्ष (वैकल्पिक भूतसंख्या अनुसार 48 वर्ष) में मृत्यु संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'dvipathodhi' (द्विपाथोधि): dvi=2, pathodhi=4 -> 42; if read dvipa=8, pathodhi=4 -> 48."
+      ]
+    },
+    {
+      "rule_id": "SC-12-06-JU-KENDRA-SA-H10-CHARA-44",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:6",
+      "verse_start": "6",
+      "verse_end": "6",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in kendra, Saturn in 10th, and movable Lagna indicates 44 years",
+      "title_hi": "केन्द्र में गुरु, दशम में शनि और चर लग्न हो तो 44 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 10
+          },
+          {
+            "op": "IN",
+            "fact": "chart.lagna_sign",
+            "value": [
+              1,
+              4,
+              7,
+              10
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-06-JU-KENDRA-SA-H10-CHARA-44-O01",
+          "polarity": "MIXED",
+          "en": "Medium longevity span indicated at 44 years (veda-yuga = 44).",
+          "hi": "मध्यम आयु का संकेत: लगभग 44 वर्ष (वेदयुग = 44)।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-07-JU-VE-KENDRA-L1-APOKLIMA-36",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:7",
+      "verse_start": "7",
+      "verse_end": "7",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter and Venus in kendras, Lagna lord conjunct malefic in apoklima at twilight birth indicates 36 years",
+      "title_hi": "गुरु-शुक्र केन्द्र में, लग्नेश पापयुक्त आपोक्लिम में और संध्या जन्म हो तो 36 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "VE.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "L1.house",
+            "value": [
+              3,
+              6,
+              9,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.is_twilight",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-07-JU-VE-KENDRA-L1-APOKLIMA-36-O01",
+          "polarity": "CAUTION",
+          "en": "Classical lifespan indicated as 36 years.",
+          "hi": "शास्त्रीय आयु प्रमाण 36 वर्ष कहा गया है।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-08-SA-EXALT-H10-JU-H7-44",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:8",
+      "verse_start": "8",
+      "verse_end": "8",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Exalted Saturn in 10th and Jupiter in 7th confers wealth, learning, and 44-year lifespan",
+      "title_hi": "उच्च शनि दशम में और गुरु सप्तम में हों तो धन, बहुशास्त्रज्ञान व 44 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "SA.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-08-SA-EXALT-H10-JU-H7-44-O01",
+          "polarity": "MIXED",
+          "en": "Wealthy and learned in many scriptures, with lifespan stated as 44 years (veda-abdhi = 44).",
+          "hi": "जातक धनाढ्य व बहुशास्त्रज्ञ होता है तथा शास्त्रीय आयु 44 वर्ष (वेदाब्धि = 44) कही गई है।",
+          "domains": [
+            "longevity",
+            "wealth",
+            "education"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Text states 'svocche vilagne ravinandane ca' and also 'karmani suryaputre', creating a double reference to Saturn."
+      ]
+    },
+    {
+      "rule_id": "SC-12-09-L1-H8-MALEFIC-40",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:9",
+      "verse_start": "9",
+      "verse_end": "9",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord in 8th conjunct malefic with benefics outside kendras indicates 40 years",
+      "title_hi": "लग्नेश पापयुक्त अष्टम में और शुभग्रह केन्द्र से बाहर हों तो 40 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "L1.house",
+            "value": 8
+          },
+          {
+            "op": "EQ",
+            "fact": "L1.conjunct_malefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefics_outside_kendra",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-09-L1-H8-MALEFIC-40-O01",
+          "polarity": "CAUTION",
+          "en": "Classical text indicates death at 40 years.",
+          "hi": "शास्त्रीय कथन के अनुसार 40 वर्ष की आयु में मृत्यु संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-10-JANMADHIPA-H8-L8-H6-45",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:10",
+      "verse_start": "10",
+      "verse_end": "10",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon-sign lord in 8th with malefic, or 8th lord with malefic in 6th without benefic aspect, indicates 45 years",
+      "title_hi": "जन्माधिप पापयुक्त अष्टम में या अष्टमेश पापयुक्त षष्ठ में शुभदृष्टिहीन हो तो 45 वर्ष आयु",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "MO_sign_lord.house",
+                "value": 8
+              },
+              {
+                "op": "EQ",
+                "fact": "MO_sign_lord.conjunct_malefic",
+                "value": true
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "op": "HOUSE",
+                "fact": "L8.house",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "L8.conjunct_malefic",
+                "value": true
+              },
+              {
+                "op": "EQ",
+                "fact": "L8.aspected_by_benefic",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-10-JANMADHIPA-H8-L8-H6-45-O01",
+          "polarity": "CAUTION",
+          "en": "Classical medium longevity yoga indicating death at 45 years (pancha-abdhi = 45).",
+          "hi": "मध्यम आयु योग: लगभग 45 वर्ष (पञ्चाब्धि = 45) में मृत्यु का संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-11-FULL-MO-AR-L1-48",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:11",
+      "verse_start": "11",
+      "verse_end": "11",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Full Moon in Aries in Lagna aspected by benefics and free of malefic aspect grants rulership and 48 years",
+      "title_hi": "मेष लग्न में पूर्ण चन्द्र शुभदृष्ट व पापदृष्टिहीन हो तो राजसमान पद व 48 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.sign",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.aspected_by_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-11-FULL-MO-AR-L1-48-O01",
+          "polarity": "MIXED",
+          "en": "Attains sovereign/high status, with lifespan indicated as 48 years (naga-abdhi = 48).",
+          "hi": "उच्च राजसमान पद की प्राप्ति तथा शास्त्रीय आयु 48 वर्ष (नागाब्धि = 48) कही गई है।",
+          "domains": [
+            "longevity",
+            "status",
+            "health"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Minor printed misprint in source: सैम्येक्षिते for सौम्येक्षिते (aspected by benefics)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-12-SA-L1-MO-H8-H12-52",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:12",
+      "verse_start": "12",
+      "verse_end": "12",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in Lagna with another planet and Moon in 8th or 12th gives Vedanta knowledge, good conduct, and 52 years",
+      "title_hi": "शनि अन्य ग्रह सहित लग्न में और चन्द्र 8 या 12 भाव में हो तो वेदांतज्ञान, सुशीलता व 52 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.conjunct_any_planet",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-12-SA-L1-MO-H8-H12-52-O01",
+          "polarity": "MIXED",
+          "en": "Inclined to Vedanta, wisdom, and virtuous conduct; lifespan stated as 52 years (nayaneshu = 52).",
+          "hi": "वेदांत ज्ञान व सुशील आचरण; शास्त्रीय आयु 52 वर्ष (नयनेषु = 52) कही गई है।",
+          "domains": [
+            "longevity",
+            "spirituality",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-13-JU-SG-L1-MA-RA-H8-57",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in Sagittarius Lagna with Mars and Rahu in 8th indicates 57 years",
+      "title_hi": "धनु लग्न में गुरु और अष्टम में मंगल-राहु हों तो 57 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.sign",
+            "value": 9
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 8
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-13-JU-SG-L1-MA-RA-H8-57-O01",
+          "polarity": "CAUTION",
+          "en": "Classical lifespan indicated as 57 years (muni-bana = 57).",
+          "hi": "शास्त्रीय कथन के अनुसार 57 वर्ष (मुनिबाण = 57) की आयु।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-14-L8-H7-MO-MAL-58",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:13",
+      "verse_start": "13",
+      "verse_end": "13",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "8th lord in 7th and Moon conjunct malefics indicates 58 years",
+      "title_hi": "अष्टमेश सप्तम में और चन्द्र पापयुक्त हो तो 58 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "L8.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.conjunct_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-14-L8-H7-MO-MAL-58-O01",
+          "polarity": "CAUTION",
+          "en": "Classical lifespan indicated as 58 years (ashta-bana = 58).",
+          "hi": "शास्त्रीय कथन के अनुसार 58 वर्ष (अष्टबाण = 58) की आयु।",
+          "domains": [
+            "longevity",
+            "health",
+            "safety"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Source scan has an ink smudge before 'भृतिगेष्टबाणे' (likely 'मृतिगेऽष्टबाणे' = dies at 58)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-15-JU-L8-AQ-L1-60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:14",
+      "verse_start": "14",
+      "verse_end": "14",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter conjunct 8th lord in Aquarius Lagna with malefic in kendra confers learning, merit, and 60 years",
+      "title_hi": "कुम्भ लग्न में गुरु अष्टमेश सहित और पापग्रह केन्द्र में हो तो शास्त्रार्थवेत्ता, पुण्यवान व 60 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.sign",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.conjunct_L8",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefic_in_kendra",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-15-JU-L8-AQ-L1-60-O01",
+          "polarity": "MIXED",
+          "en": "Learned in scriptures and meritorious, with lifespan of 60 years.",
+          "hi": "शास्त्रार्थ का ज्ञाता और पुण्यवान; आयु लगभग 60 वर्ष कही गई है।",
+          "domains": [
+            "longevity",
+            "education",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-16-L1-H8-H12-MAL-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:15",
+      "verse_start": "15",
+      "verse_end": "15",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefic in kendra with Lagna lord in 8th or 12th reduces longevity and indicates poor conduct",
+      "title_hi": "केन्द्र में पापग्रह और लग्नेश 8 या 12 भाव में हो तो अल्पायु/संकट व कुशील प्रवृत्ति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.malefic_in_kendra",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "L1.house",
+            "value": [
+              8,
+              12
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-16-L1-H8-H12-MAL-KENDRA-O01",
+          "polarity": "CAUTION",
+          "en": "Warns of adverse conduct and shortened/vulnerable lifespan.",
+          "hi": "कुशील आचरण तथा आयु-क्षय या स्वास्थ्य संकट की चेतावनी।",
+          "domains": [
+            "longevity",
+            "character",
+            "health"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "The printed phrase 'हि वह्नौ' (vahni = 3) likely omits a tens digit or indicates an early-decade threshold."
+      ]
+    },
+    {
+      "rule_id": "SC-12-17-SA-H1-MO-H4-MA-H7-SU-H10-60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:16",
+      "verse_start": "16",
+      "verse_end": "16",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Saturn in 1st, Moon in 4th, Mars in 7th, Sun in 10th with unafflicted benefics gives rulership and 60 years",
+      "title_hi": "शनि लग्न में, चन्द्र चतुर्थ में, मंगल सप्तम में, सूर्य दशम में और शुभग्रह पीड़ित न हों तो राजा समान व 60 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 10
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-17-SA-H1-MO-H4-MA-H7-SU-H10-60-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers sovereign stature and a lifespan of 60 years.",
+          "hi": "उच्च शासन-समान पद तथा 60 वर्ष की आयु का योग।",
+          "domains": [
+            "longevity",
+            "status",
+            "health"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Additional condition: Venus, Jupiter, and Mercury unafflicted/well-associated."
+      ]
+    },
+    {
+      "rule_id": "SC-12-18-VE-L1-JU-H5-60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:17",
+      "verse_start": "17",
+      "verse_end": "17",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in Lagna aspected by Mercury, Jupiter, and Moon with Jupiter in 5th gives wealth, rulership, and 60 years",
+      "title_hi": "लग्नस्थ शुक्र बुध-गुरु-चन्द्र से दृष्ट और गुरु पंचम में हो तो धनाढ्य, भूस्वामी व 60 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.aspected_by_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.aspected_by_JU",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.aspected_by_MO",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-18-VE-L1-JU-H5-60-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealthy and lordly stature, with a lifespan of 60 years.",
+          "hi": "धनाढ्य और उच्च पद-प्राप्ति; शास्त्रीय आयु 60 वर्ष।",
+          "domains": [
+            "longevity",
+            "wealth",
+            "status"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-19-VE-L1-ME-SA-KENDRA-60",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:18",
+      "verse_start": "18",
+      "verse_end": "18",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in Lagna, Mercury and Saturn in kendras, exalted planets in 3rd or 11th grants rulership and 60 years",
+      "title_hi": "शुक्र लग्न में, बुध-शनि केन्द्र में और परमोच्च ग्रह 3/11 भाव में हों तो राजा व 60 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.exalted_planets_in_3_or_11",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-19-VE-L1-ME-SA-KENDRA-60-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers royal status and a lifespan of 60 years.",
+          "hi": "राजसमान पद-प्राप्ति तथा 60 वर्ष की आयु का योग।",
+          "domains": [
+            "longevity",
+            "status"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-20-L1-JANMA-H8-L8-KENDRA-66",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:19",
+      "verse_start": "19",
+      "verse_end": "19",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna lord and Moon-sign lord in 8th with 8th lord in kendra produces a famous, wealthy ruler with 66 years",
+      "title_hi": "लग्नेश और जन्माधिप अष्टम में तथा अष्टमेश केन्द्र में हो तो यशस्वी-धनाढ्य राजा व 66 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "L1.house",
+            "value": 8
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO_sign_lord.house",
+            "value": 8
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "L8.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-20-L1-JANMA-H8-L8-KENDRA-66-O01",
+          "polarity": "MIXED",
+          "en": "Produces renown, wealth, and high leadership; lifespan stated as 66 years.",
+          "hi": "कीर्ति, धन और उच्च नेतृत्व की प्राप्ति; आयु 66 वर्ष कही गई है।",
+          "domains": [
+            "longevity",
+            "status",
+            "wealth"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse also cites an alternate Nandaka view giving 30 years or double (60/66)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-21-SU-MO-H10-SA-H1-JU-H4-68",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:20",
+      "verse_start": "20",
+      "verse_end": "20",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Moon in 10th, Saturn in Lagna, Jupiter in 4th confers rulership and 68 years",
+      "title_hi": "दशम में सूर्य-चन्द्र, लग्न में शनि और चतुर्थ में गुरु हो तो राजपद व 68 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-21-SU-MO-H10-SA-H1-JU-H4-68-O01",
+          "polarity": "SUPPORT",
+          "en": "Rulership/high authority with lifespan of 68 years.",
+          "hi": "उच्च शासन-पद और 68 वर्ष की आयु का योग।",
+          "domains": [
+            "longevity",
+            "status"
+          ],
+          "events": [
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-22-JU-ME-SU-H1-SA-PI-MO-H12-66",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:21",
+      "verse_start": "21",
+      "verse_end": "21",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter, Mercury, and Sun in Lagna, Saturn in Pisces, Moon in 12th gives wealth, comfort, and 66 years",
+      "title_hi": "लग्न में गुरु-बुध-सूर्य, मीन में शनि और द्वादश में चन्द्र हो तो धन, सुख व 66 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.sign",
+            "value": 12
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 12
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-22-JU-ME-SU-H1-SA-PI-MO-H12-66-O01",
+          "polarity": "SUPPORT",
+          "en": "Wealthy and comfortable life with lifespan of 66 years.",
+          "hi": "धनवान और सुखी जीवन; शास्त्रीय आयु 66 वर्ष।",
+          "domains": [
+            "longevity",
+            "wealth",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-23-MO-CN-H1-SA-DEB-SU-H7-65",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:22",
+      "verse_start": "22",
+      "verse_end": "22",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in own sign Cancer in Lagna, Saturn debilitated, Sun in 7th gives foremost wisdom and 65 years",
+      "title_hi": "कर्क लग्न में स्वगृही चन्द्र, नीच शनि और सप्तम में सूर्य हो तो श्रेष्ठ ज्ञानी व 65 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.sign",
+            "value": 4
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "SA.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-23-MO-CN-H1-SA-DEB-SU-H7-65-O01",
+          "polarity": "SUPPORT",
+          "en": "Foremost among the wise, with lifespan of 65 years.",
+          "hi": "ज्ञानियों में प्रमुख स्थान तथा 65 वर्ष की आयु।",
+          "domains": [
+            "longevity",
+            "education",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-24-SA-DEB-KENDRA-TRIKONA-70",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:23",
+      "verse_start": "23",
+      "verse_end": "23",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Debilitated Saturn in kendra/trikona, benefic/Mercury in kendra, Sun with benefic grants scholarship and 70 years",
+      "title_hi": "नीच शनि केन्द्र/त्रिकोण में, बुध/शुभ केन्द्र में और सूर्य शुभयुक्त हो तो पंडित, धर्मात्मा व 70 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "DIGNITY",
+            "fact": "SA.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "IN",
+            "fact": "SA.house",
+            "value": [
+              1,
+              4,
+              5,
+              7,
+              9,
+              10
+            ]
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.conjunct_benefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-24-SA-DEB-KENDRA-TRIKONA-70-O01",
+          "polarity": "SUPPORT",
+          "en": "Learned, righteous, wise, and intelligent; lives 70 years.",
+          "hi": "पंडित, धर्मशील, ज्ञानी और प्राज्ञ; आयु 70 वर्ष कही गई है।",
+          "domains": [
+            "longevity",
+            "education",
+            "character"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-25-STRONG-BEN-KENDRA-L1-ASP-H8-70",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:24",
+      "verse_start": "24",
+      "verse_end": "24",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong benefic in kendra, 8th devoid of benefics, aspected by Lagna lord and malefics grants 70 years",
+      "title_hi": "प्रबल शुभग्रह केन्द्र में, अष्टम शुभविहीन होकर लग्नेश व पापग्रहों से दृष्ट हो तो 70 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.strong_benefic_in_kendra",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "H8.has_benefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "H8.aspected_by_L1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "H8.aspected_by_malefic",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-25-STRONG-BEN-KENDRA-L1-ASP-H8-70-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers full medium longevity of 70 years.",
+          "hi": "पूर्ण मध्यम आयु (70 वर्ष) का योग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-26-MA-H5-SA-DEB-SU-H7-70",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:25",
+      "verse_start": "25",
+      "verse_end": "25",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in 5th, debilitated Saturn, Sun in 7th indicates lifespan of 70 years",
+      "title_hi": "पंचम में मंगल, नीच शनि और सप्तम में सूर्य हो तो 70 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 5
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "SA.dignity",
+            "value": "DEBILITATED"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-26-MA-H5-SA-DEB-SU-H7-70-O01",
+          "polarity": "MIXED",
+          "en": "Reaches the 70-year longevity threshold.",
+          "hi": "70 वर्ष की आयु-सीमा पर मृत्यु संकेत।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-27-HEMISPHERE-LONG-LIFE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:27",
+      "verse_start": "27",
+      "verse_end": "27",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets occupying the six houses from Lagna (1-6) or the opposite half (7-12) grants long life",
+      "title_hi": "समस्त ग्रह लग्न से छह भावों (1-6) या विपरीत अर्धभाग (7-12) में स्थित हों तो दीर्घायु",
+      "condition_tree": {
+        "any": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_in_houses_1_to_6",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_in_houses_7_to_12",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-27-HEMISPHERE-LONG-LIFE-O01",
+          "polarity": "SUPPORT",
+          "en": "General long-life (dirghayu) configuration.",
+          "hi": "दीर्घायु (लंबी आयु) प्रदान करने वाला सामान्य योग।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse contrasts benefic/malefic ordering across the two halves."
+      ]
+    },
+    {
+      "rule_id": "SC-12-28-BEN-1TO6-MAL-7TO12-80",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:28",
+      "verse_start": "28",
+      "verse_end": "28",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Strong benefics in houses 1-6 and malefics in houses 7-12 confers virtue, prosperity, and 80 years",
+      "title_hi": "प्रबल शुभग्रह लग्नादि 1-6 भावों में और पापग्रह 7-12 भावों में हों तो गुणवान, श्रीमान व 80 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.strong_benefics_in_1_to_6",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_7_to_12",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-28-BEN-1TO6-MAL-7TO12-80-O01",
+          "polarity": "SUPPORT",
+          "en": "Radiant, virtuous, well-behaved, prosperous, and lives 80 years.",
+          "hi": "तेजस्वी, गुणवान, सुशील और श्रीमान; 80 वर्ष की आयु।",
+          "domains": [
+            "longevity",
+            "wealth",
+            "character"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-29-ME-KENDRA-MO-TRIKONA-SA-BEN",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:29",
+      "verse_start": "29",
+      "verse_end": "29",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in Lagna/kendra, Moon in trikona, benefic Saturn brings hardship then comfort around 73 years",
+      "title_hi": "बुध लग्न/केन्द्र में, चन्द्र त्रिकोण में और शनि शुभ हो तो जीवन में कष्ट उपरांत सुख व दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "TRIKONA"
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.is_benefic_or_dignified",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-29-ME-KENDRA-MO-TRIKONA-SA-BEN-O01",
+          "polarity": "MIXED",
+          "en": "Experiences strain before attaining comfort across a long lifespan (text cites deva-muni years).",
+          "hi": "कष्ट के उपरांत सुख की प्राप्ति और दीर्घायु संकेत।",
+          "domains": [
+            "longevity",
+            "health",
+            "resilience"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "'deva-munibhih' (देवमुनिभिः): deva=33, muni=7 — ambiguous between 73 years and alternate bhuta-sankhya reading."
+      ]
+    },
+    {
+      "rule_id": "SC-12-30-ALL-ODD-FULL-MO-LONG",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:30",
+      "verse_start": "30",
+      "verse_end": "30",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets including full Moon in odd signs with odd Lagna grants supreme fortune and long life",
+      "title_hi": "पूर्ण चन्द्र सहित समस्त ग्रह विषम राशियों में और विषम लग्न हो तो परम भाग्य व दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_odd_signs",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "chart.lagna_sign",
+            "value": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-30-ALL-ODD-FULL-MO-LONG-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme fortune and long life (dirghayu).",
+          "hi": "परम भाग्य और दीर्घायु की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "status",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-31-ALL-EVEN-FULL-MO-FEMALE",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:31",
+      "verse_start": "31",
+      "verse_end": "31",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets including full Moon in even signs with even Lagna grants fortune (and longevity) in female chart",
+      "title_hi": "स्त्री कुंडली में पूर्ण चन्द्र सहित समस्त ग्रह सम राशियों में व सम लग्न हो तो सौभाग्य व दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_even_signs",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "chart.lagna_sign",
+            "value": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "native.is_female",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-31-ALL-EVEN-FULL-MO-FEMALE-O01",
+          "polarity": "SUPPORT",
+          "en": "Great fortune (and longevity by chapter context) for a female native.",
+          "hi": "स्त्री जातक के लिए सौभाग्य और अध्याय प्रसंगानुसार दीर्घायु।",
+          "domains": [
+            "longevity",
+            "status",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-32-JU-MO-KENDRA-OTHERS-H10PLUS-80",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:34",
+      "verse_start": "34",
+      "verse_end": "34",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter and Moon in kendra aspected by benefics, remaining planets beyond 10th house indicates 80 years",
+      "title_hi": "गुरु-चन्द्र शुभदृष्ट केन्द्र में और शेष ग्रह दशम से परे हों तो 80 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MO.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.conjunct_MO",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.aspected_by_benefic",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.other_planets_beyond_h10",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-32-JU-MO-KENDRA-OTHERS-H10PLUS-80-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life reaching 80 years.",
+          "hi": "80 वर्ष की दीर्घायु का योग।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-33-BEN-KENDRA-MAL-NO-H8-MO-H6-86",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:35",
+      "verse_start": "35",
+      "verse_end": "35",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics in kendras, malefics outside 8th, Moon in 6th from Lagna indicates 86 years",
+      "title_hi": "शुभग्रह केन्द्र में, पापग्रह अष्टम से वर्जित और चन्द्र षष्ठ भाव में हो तो 86 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.benefics_in_kendra",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "H8.has_malefic",
+            "value": false
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-33-BEN-KENDRA-MAL-NO-H8-MO-H6-86-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life reaching 86 years (shad-ashiti).",
+          "hi": "86 वर्ष (षडशीति) की दीर्घायु।",
+          "domains": [
+            "longevity",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-34-MAL-3-6-11-MO-6-8-JU-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:36",
+      "verse_start": "36",
+      "verse_end": "36",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 3, 6, 11, Moon in 6th or 8th, and Jupiter in kendra grants vast leadership and long life",
+      "title_hi": "पापग्रह 3, 6, 11 में, चन्द्र 6/8 में और गुरु केन्द्र में हो तो विशाल नेतृत्व व चिरंजीविता",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_3_6_11",
+            "value": true
+          },
+          {
+            "op": "IN",
+            "fact": "MO.house",
+            "value": [
+              6,
+              8
+            ]
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-34-MAL-3-6-11-MO-6-8-JU-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "High leadership/administrative authority (traditionally lord of 3,000 villages) and long life.",
+          "hi": "उच्च नेतृत्व/प्रशासनिक अधिकार (परंपरागत 3000 ग्रामों का स्वामी) और दीर्घायु।",
+          "domains": [
+            "longevity",
+            "status",
+            "wealth"
+          ],
+          "events": [
+            "vitality_boost",
+            "status_rise"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-35-3-5-4-PLANETS-KEY-HOUSES",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:37",
+      "verse_start": "37",
+      "verse_end": "37",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "3, 4, or 5 planets in trikonas, 8th, 11th, or kendras grants self-control, good spouse, high status, and long life",
+      "title_hi": "त्रिकोण, अष्टम, एकादश या केन्द्र में 3, 4 या 5 ग्रह हों तो जितेन्द्रिय, सुखी दांपत्य, उच्च पद व दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "chart.count_in_1_4_5_7_8_9_10_11",
+            "value": [
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-35-3-5-4-PLANETS-KEY-HOUSES-O01",
+          "polarity": "SUPPORT",
+          "en": "Self-controlled, fortunate in marriage, high/royal stature, and long life.",
+          "hi": "जितेन्द्रिय, श्रेष्ठ दांपत्य, उच्च पद और दीर्घायु।",
+          "domains": [
+            "longevity",
+            "status",
+            "character"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'payedhi' (पयेधि = payodhi/ocean) represents 4."
+      ]
+    },
+    {
+      "rule_id": "SC-12-36-JU-KENDRA-FROM-L1-NO-MAL-KT-100",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:38",
+      "verse_start": "38",
+      "verse_end": "38",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in kendra from Lagna lord and malefics absent from kendras and trikonas grants 100 years",
+      "title_hi": "लग्नेश से केन्द्र में गुरु और पापग्रह केन्द्र-त्रिकोण से बाहर हों तो सुख व 100 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.in_kendra_from_L1",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_outside_kendra_trikona",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-36-JU-KENDRA-FROM-L1-NO-MAL-KT-100-O01",
+          "polarity": "SUPPORT",
+          "en": "Enjoys comfort and attains a full 100-year lifespan.",
+          "hi": "सुख-समृद्धि और 100 वर्ष की पूर्णायु।",
+          "domains": [
+            "longevity",
+            "resilience",
+            "health"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-37-JU-KENDRA-FROM-L1-70PLUS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:39",
+      "verse_start": "39",
+      "verse_end": "39",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in a kendra from Lagna lord indicates lifespan beyond 70 years",
+      "title_hi": "लग्नेश से केन्द्र में गुरु हो तो 70 वर्ष से अधिक आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "JU.in_kendra_from_L1",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-37-JU-KENDRA-FROM-L1-70PLUS-O01",
+          "polarity": "SUPPORT",
+          "en": "Minimum longevity threshold beyond 70 years.",
+          "hi": "70 वर्ष से अधिक की आयु का आधारभूत संकेत।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-38-JU-KENDRA-SU-L1-MA-OR-H8-100",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:40",
+      "verse_start": "40",
+      "verse_end": "40",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in kendra, Sun in Lagna conjunct Mars or in 8th grants prosperity, virtue, and 100 years",
+      "title_hi": "केन्द्र में गुरु और लग्न में मंगल-सूर्य युति या अष्टम में सूर्य/मंगल हो तो श्री, गुण व 100 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "HOUSE",
+                    "fact": "SU.house",
+                    "value": 1
+                  },
+                  {
+                    "op": "HOUSE",
+                    "fact": "MA.house",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "op": "HOUSE",
+                "fact": "SU.house",
+                "value": 8
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-38-JU-KENDRA-SU-L1-MA-OR-H8-100-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains prosperity and virtues, living 100 years.",
+          "hi": "श्री, गुण-संपन्नता और 100 वर्ष की आयु।",
+          "domains": [
+            "longevity",
+            "wealth",
+            "character"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-39-PI-LAGNA-4-KENDRA-108",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "41",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Pisces Lagna with 4 planets in kendras grants 108 years",
+      "title_hi": "मीन लग्न में 4 ग्रह केन्द्रस्थ हों तो 108 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 12
+          },
+          {
+            "op": "GTE",
+            "fact": "chart.planets_in_kendra_count",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-39-PI-LAGNA-4-KENDRA-108-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life reaching 108 years (naga-shata).",
+          "hi": "108 वर्ष (नागशत) की दीर्घायु।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-40-MO-CN-PI-L1-4-KENDRA-108",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:41",
+      "verse_start": "41",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Lagna in Cancer or Pisces with 4 planets in kendras grants 108 years",
+      "title_hi": "कर्क या मीन लग्न में चन्द्र और 4 ग्रह केन्द्रस्थ हों तो 108 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "MO.sign",
+            "value": [
+              4,
+              12
+            ]
+          },
+          {
+            "op": "GTE",
+            "fact": "chart.planets_in_kendra_count",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-40-MO-CN-PI-L1-4-KENDRA-108-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life reaching 108 years (naga-shata).",
+          "hi": "108 वर्ष (नागशत) की दीर्घायु।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Verse 42a adds 'grahair-vihine' (otherwise unoccupied Lagna/sign) repeating the 108-year result."
+      ]
+    },
+    {
+      "rule_id": "SC-12-41-LEO-LAGNA-4-TRIKONA-108",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:42",
+      "verse_start": "42",
+      "verse_end": "42",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Leo Lagna with 4 planets in trikonas grants 108 years",
+      "title_hi": "सिंह लग्न में 4 ग्रह त्रिकोणस्थ हों तो 108 वर्ष आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 5
+          },
+          {
+            "op": "GTE",
+            "fact": "chart.planets_in_trikona_count",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-41-LEO-LAGNA-4-TRIKONA-108-O01",
+          "polarity": "SUPPORT",
+          "en": "Long life reaching 108 years.",
+          "hi": "108 वर्ष की दीर्घायु।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-42-3-EXALT-TA-CN-JU-PARAMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:43",
+      "verse_start": "43",
+      "verse_end": "43",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Three exalted planets, Taurus or Cancer Lagna with Jupiter, remaining planets in kendras grants supreme longevity",
+      "title_hi": "तीन उच्च ग्रह, वृष या कर्क लग्न गुरु सहित और शेष ग्रह केन्द्र में हों तो परमायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "GTE",
+            "fact": "chart.exalted_planet_count",
+            "value": 3
+          },
+          {
+            "op": "IN",
+            "fact": "chart.lagna_sign",
+            "value": [
+              2,
+              4
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.remaining_planets_in_kendra",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-42-3-EXALT-TA-CN-JU-PARAMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers supreme lifespan (paramayu).",
+          "hi": "परमायु (सर्वोच्च दीर्घायु) की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Also cites Mars in Capricorn and Jupiter in Cancer configuration."
+      ]
+    },
+    {
+      "rule_id": "SC-12-43-VE-H4-JU-H1-SA-MO-H10",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:44",
+      "verse_start": "44",
+      "verse_end": "44",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in 4th, Jupiter in Lagna, Saturn and Moon in 10th free of malefics grants long life, learning, and fame",
+      "title_hi": "चतुर्थ में शुक्र, लग्न में गुरु और दशम में पापरहित शनि-चन्द्र हों तो दीर्घायु, विद्या व यश",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "H10.has_other_malefic",
+            "value": false
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-43-VE-H4-JU-H1-SA-MO-H10-O01",
+          "polarity": "SUPPORT",
+          "en": "Confers long life, learning, and fame.",
+          "hi": "दीर्घायु, विद्या और यश की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "education",
+            "status"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-44-CP-LATE-LAGNA-MA-EARLY-PARAMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:45",
+      "verse_start": "45",
+      "verse_end": "45",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Lagna in latter half of Capricorn, Mars in former half, Moon in Lagna, Jupiter in kendra grants supreme longevity",
+      "title_hi": "मकर के उत्तरार्ध में लग्न, पूर्वार्ध में मंगल, लग्न में चन्द्र और केन्द्र में गुरु हों तो परमायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 10
+          },
+          {
+            "op": "GTE",
+            "fact": "chart.lagna_degree",
+            "value": 15
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.sign",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.in_first_half_sign",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-44-CP-LATE-LAGNA-MA-EARLY-PARAMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme longevity (param vayah).",
+          "hi": "परम आयु (सर्वोच्च दीर्घायु)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-45-GE-SG-HALF-SA-VE-MO-PARAMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:46",
+      "verse_start": "46",
+      "verse_end": "47",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in early Gemini (or Jupiter in early Sagittarius) with Lagna in latter half, Saturn in kendra, Venus-Moon in 5th grants supreme longevity",
+      "title_hi": "मिथुन पूर्वार्ध में मंगल (या धनु पूर्वार्ध में गुरु) उत्तरार्ध लग्न में, शनि केन्द्र व पंचम में शुक्र-चन्द्र हों तो परमायु",
+      "condition_tree": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "chart.lagna_sign",
+                    "value": 3
+                  },
+                  {
+                    "op": "GTE",
+                    "fact": "chart.lagna_degree",
+                    "value": 15
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MA.sign",
+                    "value": 3
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "MA.in_first_half_sign",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "op": "EQ",
+                    "fact": "chart.lagna_sign",
+                    "value": 9
+                  },
+                  {
+                    "op": "GTE",
+                    "fact": "chart.lagna_degree",
+                    "value": 15
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "JU.sign",
+                    "value": 9
+                  },
+                  {
+                    "op": "EQ",
+                    "fact": "JU.in_first_half_sign",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "SA.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 5
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-45-GE-SG-HALF-SA-VE-MO-PARAMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme longevity (param vayah).",
+          "hi": "परम आयु (सर्वोच्च दीर्घायु)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-46-VI-ME-OR-3-EXALT-100PLUS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:47",
+      "verse_start": "47",
+      "verse_end": "48",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in first half of Virgo with Lagna in latter half, or 3 planets exalted, grants lifespan beyond 100 years",
+      "title_hi": "कन्या पूर्वार्ध में बुध व उत्तरार्ध लग्न, या 3 ग्रह उच्चस्थ हों तो 100 वर्ष से अधिक आयु",
+      "condition_tree": {
+        "any": [
+          {
+            "all": [
+              {
+                "op": "EQ",
+                "fact": "chart.lagna_sign",
+                "value": 6
+              },
+              {
+                "op": "GTE",
+                "fact": "chart.lagna_degree",
+                "value": 15
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.sign",
+                "value": 6
+              },
+              {
+                "op": "EQ",
+                "fact": "ME.in_first_half_sign",
+                "value": true
+              }
+            ]
+          },
+          {
+            "op": "GTE",
+            "fact": "chart.exalted_planet_count",
+            "value": 3
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-46-VI-ME-OR-3-EXALT-100PLUS-O01",
+          "polarity": "SUPPORT",
+          "en": "Lifespan exceeding 100 years.",
+          "hi": "100 वर्ष से अधिक की आयु।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-47-MAL-3-6-11-SA-L1-JU-VE-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:48",
+      "verse_start": "48",
+      "verse_end": "49",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Malefics in 3/6/11, benefic in late Lagna, Saturn in Lagna, Jupiter or Venus in kendra grants supreme longevity",
+      "title_hi": "पापग्रह 3/6/11 में, लग्न के अंतिम भाग में शुभग्रह, लग्न में शनि और गुरु/शुक्र केन्द्र में हों तो परमायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_3_6_11",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefic_in_last_part_of_lagna",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "JU.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "VE.house",
+                "value": "KENDRA"
+              }
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-47-MAL-3-6-11-SA-L1-JU-VE-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme longevity (param vayah).",
+          "hi": "परम आयु (सर्वोच्च दीर्घायु)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-48-GE-MA-EARLY-JU-LATE-100PLUS",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:50",
+      "verse_start": "50",
+      "verse_end": "50",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mars in early Gemini and Lagna in latter half with Jupiter grants virtue and lifespan beyond 100 years",
+      "title_hi": "मिथुन पूर्वार्ध में मंगल और उत्तरार्ध लग्न में गुरु हों तो पुण्यवान व 100 वर्ष से अधिक आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 3
+          },
+          {
+            "op": "GTE",
+            "fact": "chart.lagna_degree",
+            "value": 15
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.sign",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.in_first_half_sign",
+            "value": true
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-48-GE-MA-EARLY-JU-LATE-100PLUS-O01",
+          "polarity": "SUPPORT",
+          "en": "Virtuous and lives beyond 100 years.",
+          "hi": "पुण्यवान और 100 वर्ष से अधिक की आयु।",
+          "domains": [
+            "longevity",
+            "character"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Minor printed ligature in source: 'केन्द्रेच्छविद्बभर्था'."
+      ]
+    },
+    {
+      "rule_id": "SC-12-49-PI-PARAMA-AMSHA-ALL-EXALT",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:51",
+      "verse_start": "51",
+      "verse_end": "51",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Pisces extreme navamsha rising, Mercury in Taurus, all planets exalted grants supreme longevity",
+      "title_hi": "मीन परमांश लग्न, वृष में बुध और समस्त ग्रह उच्चस्थ हों तो परमायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "ME.sign",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_exalted",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-49-PI-PARAMA-AMSHA-ALL-EXALT-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical supreme longevity (paramayu).",
+          "hi": "शास्त्रीय परमायु (सर्वोच्च दीर्घायु)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Exact 'pancha-varga-lipte' condition for Mercury in Taurus represents high varga dignity."
+      ]
+    },
+    {
+      "rule_id": "SC-12-50-CN-JU-MO-ME-VE-KENDRA-AMITA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:52",
+      "verse_start": "52",
+      "verse_end": "52",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Cancer Lagna with Jupiter and Moon, Mercury and Venus in kendras, rest in 3/6/11 grants immeasurable longevity",
+      "title_hi": "कर्क लग्न में गुरु-चन्द्र, बुध-शुक्र केन्द्र में और शेष ग्रह 3/6/11 में हों तो अमित आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "VE.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.remaining_planets_in_3_6_11",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-50-CN-JU-MO-ME-VE-KENDRA-AMITA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical immeasurable longevity (amitam ayuh).",
+          "hi": "शास्त्रीय अमित आयु का योग।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'bhava-ripu-sahaja' = 11, 6, 3."
+      ]
+    },
+    {
+      "rule_id": "SC-12-51-AQ-JU-PI-VE-H12-BRAHMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:53",
+      "verse_start": "53",
+      "verse_end": "53",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Aquarius Lagna, Jupiter in Pisces, Venus in 12th, Sun in Lagna grants supreme spiritual attainment and extended longevity",
+      "title_hi": "कुम्भ लग्न, मीन में गुरु, व्यय में शुक्र और लग्न में सूर्य हो तो ब्रह्मपद व रसायन से दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 11
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.sign",
+            "value": 12
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 12
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-51-AQ-JU-PI-VE-H12-BRAHMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme spiritual state and longevity extended via rasayana (classical hyperbole).",
+          "hi": "परम आध्यात्मिक पद व रसायानादि से अत्यंत दीर्घायु (शास्त्रीय अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical extreme-longevity / rasayana yoga, not a literal modern lifespan estimate."
+      ]
+    },
+    {
+      "rule_id": "SC-12-52-LE-JU-H1-VE-CN-ME-H2-1000",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:54",
+      "verse_start": "54",
+      "verse_end": "54",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Leo Lagna with Jupiter, Venus in Cancer, Mercury in 2nd, malefics in 3/6/10/11 indicates extraordinary longevity (1,000 years)",
+      "title_hi": "सिंह लग्न में गुरु, कर्क में शुक्र, धन में बुध और पापग्रह 3/6/10/11 में हों तो सहस्रवर्ष (अत्यंत दीर्घ) आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.sign",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_3_6_10_11",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-52-LE-JU-H1-VE-CN-ME-H2-1000-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity (1,000 years).",
+          "hi": "शास्त्रीय अतिशयोक्तिपूर्ण अत्यंत दीर्घायु (1000 वर्ष)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic figure (1,000 years) representing extraordinary longevity."
+      ]
+    },
+    {
+      "rule_id": "SC-12-53-SU-MA-H4-SA-H1-RA-H12-2000",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:55",
+      "verse_start": "55",
+      "verse_end": "55",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun and Mars in 4th, Saturn in Lagna, Rahu in 12th, remaining planets in 8th indicates extraordinary longevity (2,000 years)",
+      "title_hi": "चतुर्थ में सूर्य-मंगल, लग्न में शनि, व्यय में राहु और शेष ग्रह अष्टम में हों तो अत्यंत दीर्घायु (2000 वर्ष)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "RA.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.remaining_planets_in_h8",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-53-SU-MA-H4-SA-H1-RA-H12-2000-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity (2,000 years).",
+          "hi": "शास्त्रीय अतिशयोक्तिपूर्ण अत्यंत दीर्घायु (2000 वर्ष)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic figure (2,000 years) representing extraordinary longevity."
+      ]
+    },
+    {
+      "rule_id": "SC-12-54-AR-SU-H4-SA-H10-MA-H7-MO-H12",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:56",
+      "verse_start": "56",
+      "verse_end": "56",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Aries Lagna, Sun in 4th, Saturn in 10th, Mars in 7th, strong Moon in 12th grants extraordinary longevity via rasayana",
+      "title_hi": "मेष लग्न, चतुर्थ सूर्य, दशम शनि, सप्तम मंगल व द्वादश पूर्ण चन्द्र हो तो रसायन से अत्यंत दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 4
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 10
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 12
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.is_full",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-54-AR-SU-H4-SA-H10-MA-H7-MO-H12-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity via rasayana (2,000 years).",
+          "hi": "रसायनादि से शास्त्रीय अत्यंत दीर्घायु (2000 वर्ष, अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic figure (2,000 years) representing extraordinary longevity."
+      ]
+    },
+    {
+      "rule_id": "SC-12-55-TA-MO-ME-JU-VE-H1-DEVENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:57",
+      "verse_start": "57",
+      "verse_end": "57",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Taurus Lagna with Moon conjunct Mercury, Jupiter, and Venus grants supreme status and extreme longevity",
+      "title_hi": "वृष लग्न में चन्द्र, बुध, गुरु व शुक्र की युति हो तो देवेन्द्र समान पद व दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 2
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MO.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-55-TA-MO-ME-JU-VE-H1-DEVENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme, exalted status (devendra-pada) and extreme longevity.",
+          "hi": "देवेन्द्र समान सर्वोच्च पद व अत्यंत दीर्घायु।",
+          "domains": [
+            "longevity",
+            "status",
+            "spirituality"
+          ],
+          "events": [
+            "status_rise",
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic status/longevity symbolism."
+      ]
+    },
+    {
+      "rule_id": "SC-12-56-JU-OWN-H1-GE-EMPTY-VE-KENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:58",
+      "verse_start": "58",
+      "verse_end": "58",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in own sign Lagna, Gemini empty, Venus in kendra grants very long life and supreme stature",
+      "title_hi": "लग्न में स्वगृही गुरु, मिथुन रिक्त व केन्द्र में शुक्र हो तो बहुवर्षजीवी व देवेन्द्रपद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "JU.sign",
+            "value": [
+              9,
+              12
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "sign_3.is_empty",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "VE.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-56-JU-OWN-H1-GE-EMPTY-VE-KENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Very long life via rasayana and exalted status (devendra-pada).",
+          "hi": "रसायनादि से बहुवर्षजीविता व उच्च पद।",
+          "domains": [
+            "longevity",
+            "status",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic status/longevity symbolism."
+      ]
+    },
+    {
+      "rule_id": "SC-12-57-ALL-ONE-SIGN-BIMODAL",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:59",
+      "verse_start": "59",
+      "verse_end": "59",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets in a single sign causes immediate infant death unless transformed to extreme longevity by mantra-siddhi",
+      "title_hi": "समस्त ग्रह एक ही राशि में हों तो सद्योमृत्यु या मंत्रसिद्धि से युगान्त पर्यंत जीवन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_in_one_sign",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-57-ALL-ONE-SIGN-BIMODAL-O01",
+          "polarity": "MIXED",
+          "en": "Bimodal classical yoga: severe early-life risk unless countered by mantra-siddhi for extraordinary longevity.",
+          "hi": "द्वैत शास्त्रीय योग: शिशु-अवस्था में गंभीर संकट, किंतु मंत्रसिद्धि होने पर अत्यंत दीर्घायु।",
+          "domains": [
+            "longevity",
+            "safety",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_risk"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical bimodal/hyperbolic yoga (infant death vs. yuganta longevity via mantra-siddhi)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-58-TRIKONA-H8-NO-MAL-AMARA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:60",
+      "verse_start": "60",
+      "verse_end": "60",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Trikonas and 8th house free of malefics with kendras devoid of benefics produces immortal-like longevity",
+      "title_hi": "त्रिकोण व अष्टम पापरहित और केन्द्र शुभविहीन हो तो अमरसन्निभ दीर्घायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.trikonas_free_of_malefics",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "H8.has_malefic",
+            "value": false
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.kendras_free_of_benefics",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-58-TRIKONA-H8-NO-MAL-AMARA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical immortal-like (amara-sannibha) longevity yoga.",
+          "hi": "अमर के समान अत्यंत दीर्घायु का शास्त्रीय योग।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic phrasing (amara-sannibha)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-59-TA-VE-H1-JU-KENDRA-DEVENDRA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:61",
+      "verse_start": "61",
+      "verse_end": "61",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Taurus Lagna with Venus, Jupiter in kendra, malefics in 3/6/10/11 confers supreme status and longevity via mantra/rasayana",
+      "title_hi": "वृष लग्न में शुक्र, केन्द्र में गुरु व 3/6/10/11 में पापग्रह हों तो मंत्र-रसायन से देवेन्द्रपद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 2
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_3_6_10_11",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-59-TA-VE-H1-JU-KENDRA-DEVENDRA-O01",
+          "polarity": "SUPPORT",
+          "en": "Extraordinary longevity via rasayana/mantra-siddhi and exalted status.",
+          "hi": "रसायन व मंत्रसिद्धि से अत्यंत दीर्घायु और उच्च पद।",
+          "domains": [
+            "longevity",
+            "status",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic status/longevity symbolism."
+      ]
+    },
+    {
+      "rule_id": "SC-12-60-CN-SA-LB-JU-CP-MO-TA-BRAHMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:62",
+      "verse_start": "62",
+      "verse_end": "62",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Cancer Lagna, Saturn in Libra, Jupiter in Capricorn, Moon in Taurus grants happiness and Brahma-pada via mantra-siddhi",
+      "title_hi": "कर्क लग्न, तुला शनि, मकर गुरु व वृष चन्द्र हो तो सुख व मंत्रसिद्धि से ब्रह्मपद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.sign",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.sign",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.sign",
+            "value": 2
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-60-CN-SA-LB-JU-CP-MO-TA-BRAHMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Happiness and supreme spiritual attainment (Brahma-pada) through sadhana.",
+          "hi": "सुख तथा साधना-मंत्रसिद्धि से ब्रह्मपद की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical spiritual/hyperbolic attainment phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-61-CN-VARGOTTAMA-JU-MA-H7-VE-AMITA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:63",
+      "verse_start": "63",
+      "verse_end": "63",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Cancer Vargottama Lagna, Jupiter in kendra, Mars in 7th, Venus in Simhasanamsha grants immeasurable longevity",
+      "title_hi": "कर्क वर्गोत्तम लग्न, गुरु केन्द्र, सप्तम मंगल व सिंहासनांश में शुक्र हो तो अमितायु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_vargottama",
+            "value": true
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.dashavarga_status",
+            "value": "SIMHASANA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-61-CN-VARGOTTAMA-JU-MA-H7-VE-AMITA-O01",
+          "polarity": "SUPPORT",
+          "en": "Immeasurable longevity via rasayana (classical hyperbole).",
+          "hi": "रसायनादि से अमितायु (शास्त्रीय अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic longevity phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-62-VI-ME-H7-JU-GOPURA-SA-MRIDU",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:64",
+      "verse_start": "64",
+      "verse_end": "64",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Virgo Lagna, Mercury in 7th, Jupiter in Gopuramsha, Saturn in Mridu amsha grants countless lifespan",
+      "title_hi": "कन्या लग्न, सप्तम बुध, गोपुरांश गुरु व मृद्वंश शनि हो तो असंख्य़ आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 6
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.dashavarga_status",
+            "value": "GOPURA"
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.shastiamsa_nature",
+            "value": "MRIDU"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-62-VI-ME-H7-JU-GOPURA-SA-MRIDU-O01",
+          "polarity": "SUPPORT",
+          "en": "Countless/extraordinary lifespan (asankhya ayuh).",
+          "hi": "असंख्य/अत्यंत दीर्घ आयु का शास्त्रीय योग।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic longevity phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-63-VE-DEVALOKA-MA-JU-SIMHASANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:65",
+      "verse_start": "65",
+      "verse_end": "65",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in Devalokamsha, Mars in kendra, Jupiter in Simhasanamsha in kendra grants countless lifespan",
+      "title_hi": "देवलोकांश में शुक्र, केन्द्र में मंगल व सिंहासनांश गुरु केन्द्र में हो तो असंख्य आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "VE.dashavarga_status",
+            "value": "DEVALOKA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "MA.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.dashavarga_status",
+            "value": "SIMHASANA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-63-VE-DEVALOKA-MA-JU-SIMHASANA-O01",
+          "polarity": "SUPPORT",
+          "en": "Countless/extraordinary lifespan (asankhya).",
+          "hi": "असंख्य/अत्यंत दीर्घ आयु का शास्त्रीय योग।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic longevity phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-64-ME-UTTAMA-VE-PARAVATA-JU-SWARGA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:66",
+      "verse_start": "66",
+      "verse_end": "66",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Mercury in Uttamamsha in kendra, Venus in Paravatamsha, Jupiter in Swargalokamsha in kendra grants extraordinary longevity",
+      "title_hi": "उत्तमांश बुध केन्द्र, पारावतांश शुक्र व स्वर्गलोकांश गुरु केन्द्र में हो तो औषधादि से असंख्य आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "ME.dashavarga_status",
+            "value": "UTTAMA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.dashavarga_status",
+            "value": "PARAVATA"
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.dashavarga_status",
+            "value": "SWARGALOKA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-64-ME-UTTAMA-VE-PARAVATA-JU-SWARGA-O01",
+          "polarity": "SUPPORT",
+          "en": "Extraordinary longevity via medicines/herbs (classical hyperbole).",
+          "hi": "औषधादि से अत्यंत दीर्घायु (शास्त्रीय अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic longevity phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-65-VE-GOPURA-JU-PARAVATA-CN-YUGANTA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:67",
+      "verse_start": "67",
+      "verse_end": "67",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in Gopuramsha in kendra, Jupiter in Paravatamsha in trikona, Cancer Lagna grants yuganta longevity",
+      "title_hi": "गोपुरांश शुक्र केन्द्र, पारावतांश गुरु त्रिकोण व कर्क लग्न हो तो युगान्त पर्यंत आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "VE.dashavarga_status",
+            "value": "GOPURA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "VE.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.dashavarga_status",
+            "value": "PARAVATA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "TRIKONA"
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-65-VE-GOPURA-JU-PARAVATA-CN-YUGANTA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical extreme longevity (yuganta).",
+          "hi": "युगान्त पर्यंत अत्यंत दीर्घायु (शास्त्रीय अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic longevity phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-66-CN-SG-D9-JU-3KENDRA-BRAHMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:68",
+      "verse_start": "68",
+      "verse_end": "68",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Cancer Lagna in Sagittarius navamsha with Jupiter there and 3-4 planets in kendras grants Brahma-pada",
+      "title_hi": "कर्क लग्न धनु नवांश में गुरु सहित हो और 3-4 ग्रह केन्द्र में हों तो ब्रह्मपद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_d9_sign",
+            "value": 9
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 1
+          },
+          {
+            "op": "IN",
+            "fact": "chart.planets_in_kendra_count",
+            "value": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-66-CN-SG-D9-JU-3KENDRA-BRAHMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains Brahma-pada (supreme spiritual status).",
+          "hi": "ब्रह्मपद (परम आध्यात्मिक अवस्था) की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical spiritual/hyperbolic attainment phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-67-VE-3-11-GOPURA-TA-VARGOTTAMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:69",
+      "verse_start": "69",
+      "verse_end": "69",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Venus in 3rd or 11th in Gopuramsha+ with Taurus Vargottama Lagna grants supreme Brahma state",
+      "title_hi": "तृतीय/एकादश में गोपुरादि अंशयुक्त शुक्र व वृष वर्गोत्तम लग्न हो तो ब्रह्म का परम पद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "VE.house",
+            "value": [
+              3,
+              11
+            ]
+          },
+          {
+            "op": "GTE",
+            "fact": "VE.dashavarga_rank",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_vargottama",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-67-VE-3-11-GOPURA-TA-VARGOTTAMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Supreme spiritual state (Brahmanah paramam padam).",
+          "hi": "ब्रह्म का परम पद।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical spiritual/hyperbolic attainment phrasing; Gopura rank approximated as >= 4."
+      ]
+    },
+    {
+      "rule_id": "SC-12-68-SG-AR-D9-VE-H1-JU-H7-MO-VI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:70",
+      "verse_start": "70",
+      "verse_end": "70",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sagittarius Lagna in Aries navamsha, Venus in Lagna, Jupiter in 7th, Moon in Virgo grants supreme state",
+      "title_hi": "धनु लग्न मेष नवांश में, लग्न में शुक्र, सप्तम गुरु व कन्या में चन्द्र हो तो परम पद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 9
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_d9_sign",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "VE.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 7
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.sign",
+            "value": 6
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-68-SG-AR-D9-VE-H1-JU-H7-MO-VI-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains supreme spiritual state (paramam padam).",
+          "hi": "परम आध्यात्मिक पद की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical spiritual/hyperbolic attainment phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-69-AQ-JU-ME-H5-GOPURA-BRAHMA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:71",
+      "verse_start": "71",
+      "verse_end": "71",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Aquarius Lagna with Jupiter and Mercury in 5th in Gopuramsha+ grants Brahma-pada",
+      "title_hi": "कुम्भ लग्न में पंचम भाव में गोपुरादि अंशयुक्त गुरु-बुध हों तो ब्रह्मपद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 11
+          },
+          {
+            "op": "HOUSE",
+            "fact": "JU.house",
+            "value": 5
+          },
+          {
+            "op": "HOUSE",
+            "fact": "ME.house",
+            "value": 5
+          },
+          {
+            "op": "GTE",
+            "fact": "JU.dashavarga_rank",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-69-AQ-JU-ME-H5-GOPURA-BRAHMA-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains Brahma-pada (supreme spiritual status).",
+          "hi": "ब्रह्मपद की प्राप्ति।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical spiritual/hyperbolic attainment phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-70-JU-KENDRA-SA-H11-SU-H2-MA-H9",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:72",
+      "verse_start": "72",
+      "verse_end": "72",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter in kendra, Saturn in 11th, Sun in 2nd, Mandi in 7th, Mars in 9th grants extreme longevity via mantras",
+      "title_hi": "केन्द्र में गुरु, लाभ में शनि, धन में सूर्य, सप्तम मांदि व भाग्य में मंगल हों तो मंत्र से युगान्त आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "KENDRA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 11
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 2
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MD.house",
+            "value": 7
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 9
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-70-JU-KENDRA-SA-H11-SU-H2-MA-H9-O01",
+          "polarity": "SUPPORT",
+          "en": "Extraordinary longevity via mantras (yuganta, classical hyperbole).",
+          "hi": "मंत्रादि से युगान्त पर्यंत अत्यंत दीर्घायु (शास्त्रीय अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "'mandiyute' interpreted as Mandi/Gulika in 7th; classical hyperbolic longevity phrasing."
+      ]
+    },
+    {
+      "rule_id": "SC-12-71-TA-MA-H1-JU-ME-TRIKONA-MO-GOPURA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:73",
+      "verse_start": "73",
+      "verse_end": "73",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Taurus Lagna with Mars, Jupiter and Mercury in trikonas, Moon in Gopuramsha grants extraordinary longevity (2,000 years)",
+      "title_hi": "वृष लग्न में मंगल, त्रिकोण में गुरु-बुध व गोपुरांश में चन्द्र हो तो अत्यंत दीर्घायु (2000 वर्ष)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 2
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 1
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "JU.house",
+            "value": "TRIKONA"
+          },
+          {
+            "op": "HOUSE_CATEGORY",
+            "fact": "ME.house",
+            "value": "TRIKONA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.dashavarga_status",
+            "value": "GOPURA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-71-TA-MA-H1-JU-ME-TRIKONA-MO-GOPURA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity (2,000 years).",
+          "hi": "शास्त्रीय अतिशयोक्तिपूर्ण अत्यंत दीर्घायु (2000 वर्ष)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic figure (2,000 years)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-72-SHUKLA-DAY-JU-MA-H7-SA-H4",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:74",
+      "verse_start": "74",
+      "verse_end": "74",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Shukla Paksha day birth, Jupiter in kendra or Cancer Lagna, Mars in 7th, Saturn in 4th grants extreme longevity (10,000 years)",
+      "title_hi": "शुक्ल पक्ष दिनजन्म, गुरु केन्द्र या कर्क लग्न, सप्तम मंगल व चतुर्थ शनि हो तो अत्यंत दीर्घायु (अयुत वर्ष)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.paksha",
+            "value": "SHUKLA"
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.is_day",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE_CATEGORY",
+                "fact": "JU.house",
+                "value": "KENDRA"
+              },
+              {
+                "op": "EQ",
+                "fact": "chart.lagna_sign",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "op": "HOUSE",
+            "fact": "MA.house",
+            "value": 7
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SA.house",
+            "value": 4
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-72-SHUKLA-DAY-JU-MA-H7-SA-H4-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity (10,000 years / ayuta).",
+          "hi": "शास्त्रीय अतिशयोक्तिपूर्ण अत्यंत दीर्घायु (10000 वर्ष / अयुत)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic figure (ayuta = 10,000 years)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-73-JU-SA-MA-VE-MUTUAL-KT-10000",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:75",
+      "verse_start": "75",
+      "verse_end": "75",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Jupiter, Saturn, Mars, and Venus mutually in kendras or trikonas grants extreme longevity (10,000 years)",
+      "title_hi": "गुरु, शनि, मंगल व शुक्र परस्पर केन्द्र या त्रिकोण में हों तो अत्यंत दीर्घायु (अयुत वर्ष)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.JU_SA_MA_VE_mutual_kendra_or_trikona",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-73-JU-SA-MA-VE-MUTUAL-KT-10000-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity (10,000 years / ayuta).",
+          "hi": "शास्त्रीय अतिशयोक्तिपूर्ण अत्यंत दीर्घायु (10000 वर्ष / अयुत)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic figure (ayuta = 10,000 years)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-74-LE-BEN-4KENDRA-MAL-3-6-11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:76",
+      "verse_start": "76",
+      "verse_end": "76",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Leo Lagna with benefics in all 4 kendras and malefics in 3/6/11 grants extreme longevity (60,000 years)",
+      "title_hi": "सिंह लग्न, चारों केन्द्र में शुभग्रह व 3/6/11 में पापग्रह हों तो अत्यंत दीर्घायु (षडयुत वर्ष)",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 5
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.benefics_in_all_4_kendras",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_3_6_11",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-74-LE-BEN-4KENDRA-MAL-3-6-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity (60,000 years / shad-ayuta).",
+          "hi": "शास्त्रीय अतिशयोक्तिपूर्ण अत्यंत दीर्घायु (60000 वर्ष / षडयुत)।",
+          "domains": [
+            "longevity",
+            "resilience"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic figure (shad-ayuta = 60,000 years)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-75-ALL-EXALT-FROM-CN-MUNI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:77",
+      "verse_start": "77",
+      "verse_end": "77",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "All planets placed from Cancer onward in deep exaltation makes the native equal to a sage",
+      "title_hi": "कर्कादि राशियों में परमोच्चस्थ समस्त ग्रह हों तो जातक मुनितुल्य होता है",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.all_planets_deeply_exalted",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-75-ALL-EXALT-FROM-CN-MUNI-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains sage-like stature and wisdom (muni-tulya).",
+          "hi": "मुनितुल्य श्रेष्ठ पद व आध्यात्मिक ज्ञान की प्राप्ति।",
+          "domains": [
+            "spirituality",
+            "longevity",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic/spiritual idealization."
+      ]
+    },
+    {
+      "rule_id": "SC-12-76-BENEFICS-VAISHESHIKA-AMARA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:78",
+      "verse_start": "78",
+      "verse_end": "78",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Benefics occupying Vaisheshikamsha with planets ordered Saturn-to-Mars from Lagna makes the native immortal-like",
+      "title_hi": "लग्नादि में शन्यादि भौमपर्यंत ग्रह और शुभग्रह वैशेषिकांश में हों तो अमरसन्निभ स्थिति",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.benefics_in_vaisheshikamsha",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-76-BENEFICS-VAISHESHIKA-AMARA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical immortal-like stature and longevity (amara-sannibha).",
+          "hi": "अमरसन्निभ आध्यात्मिक स्थिति व अत्यंत दीर्घायु।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic/spiritual idealization."
+      ]
+    },
+    {
+      "rule_id": "SC-12-77-CP-LAGNA-DAY-AKALPA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:79",
+      "verse_start": "79",
+      "verse_end": "79",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Capricorn Lagna, daytime birth, planets arrayed from Mars to Sun yields kalpa-long classical longevity",
+      "title_hi": "मकर लग्न में दिनजन्म व कुजादि रव्यंत ग्रह विशेष क्रम में हों तो आकल्प जीवन",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 10
+          },
+          {
+            "op": "EQ",
+            "fact": "birth.is_day",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.planets_ordered_MA_to_SU",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-77-CP-LAGNA-DAY-AKALPA-O01",
+          "polarity": "SUPPORT",
+          "en": "Classical hyperbolic extreme longevity (a-kalpa).",
+          "hi": "आकल्प अत्यंत दीर्घायु (शास्त्रीय अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Classical hyperbolic longevity phrasing (a-kalpa)."
+      ]
+    },
+    {
+      "rule_id": "SC-12-78-AR-END-JU-VE-MA-SIMHASANA",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:80",
+      "verse_start": "80",
+      "verse_end": "80",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "End of Aries Lagna with Jupiter or Venus, Moon in Taurus/Sagittarius mid-navamsha, Mars in Simhasanamsha grants extreme longevity via mantras",
+      "title_hi": "मेष के अंत्य लग्न में गुरु/शुक्र, गो/धनु मध्यमांश में चन्द्र व सिंहासनांश मंगल हों तो मंत्र से असंख्य आयु",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 1
+          },
+          {
+            "any": [
+              {
+                "op": "HOUSE",
+                "fact": "JU.house",
+                "value": 1
+              },
+              {
+                "op": "HOUSE",
+                "fact": "VE.house",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.dashavarga_status",
+            "value": "SIMHASANA"
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-78-AR-END-JU-VE-MA-SIMHASANA-O01",
+          "polarity": "SUPPORT",
+          "en": "Extraordinary longevity via mantras (classical hyperbole).",
+          "hi": "मंत्रादि से असंख्य/अत्यंत दीर्घ आयु (शास्त्रीय अतिशयोक्ति)।",
+          "domains": [
+            "longevity",
+            "spirituality"
+          ],
+          "events": [
+            "vitality_boost"
+          ]
+        }
+      ],
+      "ambiguities": [
+        "Moon condition 'godhanu-madhyamamsha' denotes Taurus/Sagittarius mid-navamsha."
+      ]
+    },
+    {
+      "rule_id": "SC-12-79-SU-ME-FIXED-MO-TA-VE-GE-JU-CN-SA-LB",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:81",
+      "verse_start": "81",
+      "verse_end": "81",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Sun-Mercury in fixed sign, Moon in Taurus, Venus in Gemini, Jupiter in Cancer, Saturn in Libra makes the native equal to a sage",
+      "title_hi": "स्थिर राशि में सूर्य-बुध, वृष चन्द्र, मिथुन शुक्र, कर्क गुरु व तुला शनि हों तो मुनिसाम्य",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "IN",
+            "fact": "SU.sign",
+            "value": [
+              2,
+              5,
+              8,
+              11
+            ]
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.conjunct_ME",
+            "value": true
+          },
+          {
+            "op": "EQ",
+            "fact": "MO.sign",
+            "value": 2
+          },
+          {
+            "op": "EQ",
+            "fact": "VE.sign",
+            "value": 3
+          },
+          {
+            "op": "EQ",
+            "fact": "JU.sign",
+            "value": 4
+          },
+          {
+            "op": "EQ",
+            "fact": "SA.sign",
+            "value": 7
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-79-SU-ME-FIXED-MO-TA-VE-GE-JU-CN-SA-LB-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains sage-like stature and wisdom (muni-samya).",
+          "hi": "मुनि के समान आध्यात्मिक श्रेष्ठता की प्राप्ति।",
+          "domains": [
+            "spirituality",
+            "longevity",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-80-MO-DEVALOKA-MA-PARAVATA-SU-L1-MUNI",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:82",
+      "verse_start": "82",
+      "verse_end": "82",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Moon in Devalokamsha, Mars in Paravatamsha, Sun in Simhasanamsha in Lagna makes the native like a sage",
+      "title_hi": "देवलोकांश चन्द्र, पारावतांश मंगल व सिंहासनांश सूर्य लग्न में हों तो मुनिसम पद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "MO.dashavarga_status",
+            "value": "DEVALOKA"
+          },
+          {
+            "op": "EQ",
+            "fact": "MA.dashavarga_status",
+            "value": "PARAVATA"
+          },
+          {
+            "op": "EQ",
+            "fact": "SU.dashavarga_status",
+            "value": "SIMHASANA"
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 1
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-80-MO-DEVALOKA-MA-PARAVATA-SU-L1-MUNI-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains sage-like stature and wisdom (muni-sama).",
+          "hi": "मुनिसम आध्यात्मिक श्रेष्ठता की प्राप्ति।",
+          "domains": [
+            "spirituality",
+            "longevity",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    },
+    {
+      "rule_id": "SC-12-81-AR-SU-H10-JU-EXALT-MAL-3-6-11",
+      "verse_uid": "SARVARTHA_CHINTAMANI:sarvartha_chintamani_ch12_scan_verified.jsonl:83",
+      "verse_start": "83",
+      "verse_end": "83",
+      "interpretation_class": "SOURCE_EXPLICIT",
+      "confidence": "HIGH",
+      "title_en": "Aries Lagna, Sun in 10th, Jupiter exalted, malefics in 3/6/11 makes the native like a sage",
+      "title_hi": "मेष लग्न, दशम सूर्य, उच्च गुरु व 3/6/11 में पापग्रह हों तो मुनिसम पद",
+      "condition_tree": {
+        "all": [
+          {
+            "op": "EQ",
+            "fact": "chart.lagna_sign",
+            "value": 1
+          },
+          {
+            "op": "HOUSE",
+            "fact": "SU.house",
+            "value": 10
+          },
+          {
+            "op": "DIGNITY",
+            "fact": "JU.dignity",
+            "value": "EXALTED"
+          },
+          {
+            "op": "EQ",
+            "fact": "chart.malefics_in_3_6_11",
+            "value": true
+          }
+        ]
+      },
+      "exceptions": [],
+      "outcomes": [
+        {
+          "outcome_id": "SC-12-81-AR-SU-H10-JU-EXALT-MAL-3-6-11-O01",
+          "polarity": "SUPPORT",
+          "en": "Attains sage-like stature and wisdom (muni-sama).",
+          "hi": "मुनिसम आध्यात्मिक श्रेष्ठता और दीर्घायु की प्राप्ति।",
+          "domains": [
+            "spirituality",
+            "longevity",
+            "status"
+          ],
+          "events": []
+        }
+      ],
+      "ambiguities": []
+    }
+  ]
+}
