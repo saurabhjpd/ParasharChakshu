@@ -263,8 +263,9 @@ def add_transits(
 ) -> None:
     from parashar.astrocore.strength import ashtakavarga
 
-    bav = ashtakavarga(f["lagna.sign"], signs)["bav"]
-    sav = ashtakavarga(f["lagna.sign"], signs)["sav"]
+    av = ashtakavarga(f["lagna.sign"], signs)
+    bav = av["bav"]
+    sav = av["sav"]
     # Signed inclusive offsets from the Phaladeepika transit conditions.
     offsets = {"SU": 12, "MA": 3, "JU": 6, "SA": 8, "VE": -5, "ME": -7, "RA": -9, "MO": -22}
     if "L1.planet" in f:

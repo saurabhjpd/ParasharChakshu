@@ -213,29 +213,43 @@ def research_snapshot(
     add_transits(facts, signs, lon["MO"], current)
     facts["lagna.longitude"] = float(k.lagna["longitude"])
     enrich_v55_v58_facts(facts, signs, lon)
+    from parashar.astrocore.forecast import jd_to_utc
+    from parashar.contracts.dignity import NATURAL_ENEMIES, NATURAL_FRIENDS
+    from parashar.knowledge.planetary_nature_v44 import SIGN_LORDS
+    from parashar.knowledge.v45_chart_facts import _dignity_for_sign
+
+    if md in current and md in REQUIRED_SHADBALA_RUPAS:
+        transit_sign = transits[md]
+        dignity = _dignity_for_sign(md, transit_sign)
+        if dignity == "NEUTRAL":
+            ruler = SIGN_LORDS[transit_sign]
+            if ruler in NATURAL_FRIENDS.get(md, ()):
+                dignity = "FRIEND"
+            elif ruler in NATURAL_ENEMIES.get(md, ()):
+                dignity = "ENEMY"
+        facts["transit.dasha_lord_dignity"] = dignity
+    location = k.manifest["input"]
+    lat, lng = float(location["latitude"]), float(location["longitude"])
+    next_rise = None
+    if ss and k.birth_utc >= datetime.fromisoformat(ss):
+        jd = float(julian_day_ut(k.birth_utc))
+        next_rise = min(
+            (
+                jd_to_utc(j)
+                for j, kind in eph.sun_rise_set(jd, jd + 1.5, lat, lng)
+                if kind == "rise"
+            ),
+            default=None,
+        )
     slots = upagraha_slot_instants(
-        sr, ss, k.birth_utc, vara_weekday_mon0(k.panchang, k.birth_utc.weekday())
+        sr, ss, k.birth_utc, vara_weekday_mon0(k.panchang, k.birth_utc.weekday()), next_rise
     )
-    if slots and hasattr(k, "birth") and callable(getattr(eph, "ascendant", None)):
-        for up_name, up_dt in slots.items():
-            up_jd = float(julian_day_ut(up_dt))
-            up_asc = eph.ascendant(up_jd, k.birth.latitude, k.birth.longitude, cfg)
-            up_sign = int((up_asc % 360.0) // 30.0) + 1
-            facts[f"upagraha.{up_name}.longitude"] = round(up_asc % 360.0, 4)
-            facts[f"upagraha.{up_name}.sign"] = up_sign
-            facts[f"upagraha.{up_name}.house_from_lagna"] = whole_sign_house(up_sign, lagna)
-    elif slots:
-        # Advance from birth sunrise instant using real sidereal rotation (~360.9856°/86400s)
-        sr_dt = datetime.fromisoformat(sr)
-        asc0 = float(k.lagna["longitude"])
-        for up_name, up_dt in slots.items():
-            delta_hrs = (up_dt - sr_dt).total_seconds() / 3600.0
-            birth_delta_hrs = (k.birth_utc - sr_dt).total_seconds() / 3600.0
-            up_asc = (asc0 + (delta_hrs - birth_delta_hrs) * 15.041068) % 360.0
-            up_sign = int(up_asc // 30.0) + 1
-            facts[f"upagraha.{up_name}.longitude"] = round(up_asc, 4)
-            facts[f"upagraha.{up_name}.sign"] = up_sign
-            facts[f"upagraha.{up_name}.house_from_lagna"] = whole_sign_house(up_sign, lagna)
+    for up_name, up_dt in (slots or {}).items():
+        up_asc = eph.ascendant(float(julian_day_ut(up_dt)), lat, lng, cfg) % 360
+        up_sign = int(up_asc // 30) + 1
+        facts[f"upagraha.{up_name}.longitude"] = up_asc
+        facts[f"upagraha.{up_name}.sign"] = up_sign
+        facts[f"upagraha.{up_name}.house_from_lagna"] = whole_sign_house(up_sign, lagna)
     facts["dasha.sequence_number"] = k.dasha.maha.index(maha) + 1
     facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
         int((t - maha.start) * 3 // maha.length)

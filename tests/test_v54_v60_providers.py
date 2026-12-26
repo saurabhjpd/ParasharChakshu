@@ -28,8 +28,16 @@ def test_dashavarga_vaisheshikamsha_exalted_and_nodes() -> None:
     assert dv["count"] >= 1
     assert dv["shadvarga_count"] >= 1
     assert dv["name"] in {
-        "NONE", "PARIJATA", "UTTAMA", "GOPURA", "SIMHASANA",
-        "PARAVATA", "DEVALOKA", "BRAHMALOKA", "AIRAVATA", "VAISHESHIKA",
+        "NONE",
+        "PARIJATA",
+        "UTTAMA",
+        "GOPURA",
+        "SIMHASANA",
+        "PARAVATA",
+        "DEVALOKA",
+        "BRAHMALOKA",
+        "AIRAVATA",
+        "VAISHESHIKA",
     }
     # Nodes return NONE honestly without fabricated counts
     assert dashavarga_vaisheshikamsha("RA", 10.0)["count"] == 0
@@ -40,21 +48,21 @@ def test_deeptadi_avastha_precedence_and_all_states() -> None:
     assert deeptadi_avastha("SU", 1, combust=True) == "KOPI"
     assert deeptadi_avastha("MA", 10, defeated_in_war=True) == "KHALA"
     assert deeptadi_avastha("JU", 4, conjunct_malefic=True) == "VIKALA"
-    assert deeptadi_avastha("SU", 1) == "DIPTA"      # Exalted
-    assert deeptadi_avastha("SU", 5) == "SVASTHA"    # Own sign
-    assert deeptadi_avastha("SU", 4) == "MUDITA"     # Friend Moon
-    assert deeptadi_avastha("SU", 7) == "DUHKHITA"   # Enemy Saturn (precedes debil)
-    assert deeptadi_avastha("JU", 12) == "SVASTHA"   # Own sign
-    assert deeptadi_avastha("ME", 1) == "SHANTA"     # Neutral Mars
-    assert deeptadi_avastha("RA", 1) is None         # Unsupported for nodes
+    assert deeptadi_avastha("SU", 1) == "DIPTA"  # Exalted
+    assert deeptadi_avastha("SU", 5) == "SVASTHA"  # Own sign
+    assert deeptadi_avastha("SU", 4) == "MUDITA"  # Friend Moon
+    assert deeptadi_avastha("SU", 7) == "DUHKHITA"  # Enemy Saturn (precedes debil)
+    assert deeptadi_avastha("JU", 12) == "SVASTHA"  # Own sign
+    assert deeptadi_avastha("ME", 1) == "SHANTA"  # Neutral Mars
+    assert deeptadi_avastha("RA", 1) is None  # Unsupported for nodes
 
 
 def test_dasha_direction_arohini_avarohini() -> None:
     # Jupiter: exalt=4 (Cancer), debil=10 (Capricorn)
     assert dasha_direction("JU", 4) == "EXALTED_PEAK"
     assert dasha_direction("JU", 10) == "DEBILITATED_NADIR"
-    assert dasha_direction("JU", 1) == "AROHINI"     # CP -> AQ -> PI -> AR -> ... -> CN
-    assert dasha_direction("JU", 7) == "AVAROHINI"   # CN -> LE -> VI -> LI -> ... -> CP
+    assert dasha_direction("JU", 1) == "AROHINI"  # CP -> AQ -> PI -> AR -> ... -> CN
+    assert dasha_direction("JU", 7) == "AVAROHINI"  # CN -> LE -> VI -> LI -> ... -> CP
 
 
 def test_upagraha_slot_instants_day_and_night_non_12h() -> None:
@@ -68,8 +76,41 @@ def test_upagraha_slot_instants_day_and_night_non_12h() -> None:
     assert day_slots["gulika"] >= datetime.fromisoformat(sr)
     assert day_slots["mandi"] <= datetime.fromisoformat(ss)
     # Night birth must also succeed cleanly
-    night_slots = upagraha_slot_instants(sr, ss, datetime(1985, 7, 4, 18, 0, tzinfo=UTC), 3)
+    night_slots = upagraha_slot_instants(
+        sr, ss, datetime(1985, 7, 4, 18, 0, tzinfo=UTC), 3, datetime(1985, 7, 5, 0, 4, tzinfo=UTC)
+    )
     assert night_slots is not None
     assert night_slots["mandi"] > night_slots["gulika"]
     # Missing sunrise returns None (never fabricates 12h!)
     assert upagraha_slot_instants(None, ss, datetime(1985, 7, 4, 3, 40, tzinfo=UTC), 3) is None
+
+
+def test_night_requires_measured_following_sunrise():
+    sr = "1985-07-04T00:00:00+00:00"
+    ss = "1985-07-04T13:20:00+00:00"
+    birth = datetime(1985, 7, 4, 18, tzinfo=UTC)
+    assert upagraha_slot_instants(sr, ss, birth, 3) is None
+    slots = upagraha_slot_instants(sr, ss, birth, 3, datetime(1985, 7, 5, 0, 0, tzinfo=UTC))
+    assert slots and slots["gulika"] == datetime(1985, 7, 4, 20, 0, tzinfo=UTC)
+
+
+def test_no_occupancy_strength_or_md_leakage():
+    from parashar.decision_intelligence.v54_v58_providers import enrich_v55_v58_facts
+    from parashar.knowledge.v45_chart_facts import extract_chart_facts
+
+    signs = {"SU": 1, "MO": 2, "MA": 8, "ME": 3, "JU": 4, "VE": 7, "SA": 10, "RA": 6, "KE": 12}
+    facts = extract_chart_facts(1, signs, md_lord="JU", ad_lord="VE")
+    facts["planet.contexts"] = [{"planet.code": "JU"}, {"planet.code": "SU"}]
+    enrich_v55_v58_facts(facts, signs, {p: (s - 1) * 30 + 2.0 for p, s in signs.items()})
+    for key in (
+        "career.strongest_reference_point",
+        "planet.dashavarga_count",
+        "transit.dasha_lord_dignity",
+        "MO.is_full",
+        "JU.avastha",
+        "RA.dashavarga_count",
+    ):
+        assert key not in facts
+    for ctx in facts["planet.contexts"]:
+        assert ctx["planet.dashavarga_count"] == facts[ctx["planet.code"] + ".dashavarga_count"]
+    assert isinstance(facts["moon.aspected_by_planet"], bool)
