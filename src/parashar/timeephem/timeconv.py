@@ -63,11 +63,14 @@ def _check_range(local: datetime) -> None:
         raise OutOfRange("date outside 1900-01-01..2100-12-31")
 
 
-def resolve_tzdb(local: datetime, zone: str, fold: Fold | None = None) -> ResolvedTime:
+def resolve_tzdb(
+    local: datetime, zone: str, fold: Fold | None = None, *, historical_research: bool = False
+) -> ResolvedTime:
     """Resolve a naive local datetime in an IANA zone using pinned tzdata."""
     if local.tzinfo is not None:
         raise TimeInputError("local time must be naive")
-    _check_range(local)
+    if not (historical_research and datetime(1850, 1, 1) <= local < MIN_DATE):
+        _check_range(local)
     tz = ZoneInfo(zone)
     off0 = local.replace(tzinfo=tz, fold=0).utcoffset()
     off1 = local.replace(tzinfo=tz, fold=1).utcoffset()

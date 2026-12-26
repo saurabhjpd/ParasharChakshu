@@ -1,0 +1,73 @@
+{
+  "status": "NOT_MEASURED",
+  "subjects": 1000,
+  "observations": 1269,
+  "nominal": {
+    "windows": 1263,
+    "differences": {
+      "scores": 0,
+      "matrix": 0,
+      "events": 0
+    },
+    "v61_evaluations": {
+      "MATCH": 438288,
+      "NOT_APPLICABLE": 69465,
+      "NO_MATCH": 2906692,
+      "UNKNOWN": 238151
+    }
+  },
+  "prior_year": {
+    "windows": 275,
+    "differences": {
+      "scores": 0,
+      "matrix": 0,
+      "events": 0
+    },
+    "v61_evaluations": {
+      "MATCH": 95327,
+      "NOT_APPLICABLE": 15125,
+      "NO_MATCH": 632382,
+      "UNKNOWN": 52466
+    }
+  },
+  "alternate_UT": {
+    "windows": 36,
+    "differences": {
+      "scores": 0,
+      "matrix": 0,
+      "events": 0
+    },
+    "v61_evaluations": {
+      "MATCH": 12670,
+      "NOT_APPLICABLE": 1980,
+      "NO_MATCH": 82583,
+      "UNKNOWN": 6879
+    }
+  },
+  "alternate_UT_score_vector_changes": 26,
+  "alternate_UT_event_vector_changes": 14,
+  "relationship_score_vs_prior": {
+    "json": {
+      "higher": 131,
+      "lower": 137,
+      "equal": 7
+    },
+    "postgres": {
+      "higher": 131,
+      "lower": 137,
+      "equal": 7
+    },
+    "date_present_subset": {
+      "higher": 130,
+      "lower": 137,
+      "equal": 7
+    }
+  },
+  "marriage_opportunity_states": {
+    "INSUFFICIENT_EVIDENCE": 236,
+    "SUPPORTED_ACTIVE_PERIOD_LOW_CAPACITY": 10,
+    "SUPPORTED_ACTIVE_PERIOD": 29
+  },
+  "v61_scoring": false,
+  "records_persisted": 3148
+}

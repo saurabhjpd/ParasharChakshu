@@ -85,14 +85,14 @@ class Kundali:
     chalit_madhyas: list[float]
 
 
-def _resolve(inp: BirthInput) -> ResolvedTime:
+def _resolve(inp: BirthInput, *, historical_research: bool = False) -> ResolvedTime:
     if inp.manual_offset_seconds is not None:
         return resolve_manual(inp.local, inp.manual_offset_seconds)
     if inp.use_lmt:
         return resolve_lmt(inp.local, inp.longitude)
     if inp.zone is None:
         raise ValueError("zone, manual_offset_seconds or use_lmt is required")
-    return resolve_tzdb(inp.local, inp.zone, inp.fold)
+    return resolve_tzdb(inp.local, inp.zone, inp.fold, historical_research=historical_research)
 
 
 def canonical_json(obj: Any) -> str:
@@ -114,11 +114,13 @@ def compute_kundali(
     config: EphemerisConfig | None = None,
     versions: dict[str, str] | None = None,
     include_panchang: bool = True,
+    *,
+    historical_research: bool = False,
 ) -> Kundali:
     cfg = config or EphemerisConfig()
     if inp.year_length not in YEAR_LENGTHS:
         raise ValueError(f"year_length must be one of {sorted(YEAR_LENGTHS)}")
-    resolved = _resolve(inp)
+    resolved = _resolve(inp, historical_research=historical_research)
     jd_exact = julian_day_ut(resolved.utc)
     jd_ut = float(jd_exact)
 
