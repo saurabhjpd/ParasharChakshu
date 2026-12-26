@@ -60,6 +60,10 @@ def test_research_is_additive():
         assert diag["period"][:4] == ["JU", "ME", "MA", "VE"]
         assert not diag["affects_score"] and not diag["scoring_eligibility"]
         assert not diag["missing_outcomes"]
+        legacy = diag["legacy_research"]
+        assert len(legacy["states"]) == 30 and "UNKNOWN" not in legacy["states"].values()
+        assert not legacy["affects_score"]
+        assert len(diag["unresolved"]) == diag["status_counts"]["UNKNOWN"] < 1185
         assert sum(diag["status_counts"].values()) == 2892
         assert not diag["status_counts"].get("INVALID")
         assert all(row["outcomes"] and not row["scoring_eligibility"] for row in diag["matched"])

@@ -86,6 +86,7 @@ DYNAMIC_REFS: frozenset[str] = frozenset(
 )
 HOUSE_CATEGORIES: dict[str, frozenset[int]] = {
     "KENDRA": frozenset({1, 4, 7, 10}),
+    "NON_KENDRA": frozenset({2, 3, 5, 6, 8, 9, 11, 12}),
     "TRIKONA": frozenset({1, 5, 9}),
     "KENDRA_OR_TRIKONA": frozenset({1, 4, 5, 7, 9, 10}),
     "DUSTHANA": frozenset({6, 8, 12}),

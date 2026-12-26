@@ -322,6 +322,21 @@ def _normalise(node: dict[str, Any]) -> dict[str, Any]:
         return {"not": _normalise(node["not"])}
     key = str(node.get("fact", ""))
     value = node.get("value")
+    if key == "transit.sign_third" and value == "ENTIRE_SIGN" and node.get("op") == "EQ":
+        return {"fact": key, "op": "IN", "value": ["FIRST_THIRD", "MIDDLE_THIRD", "LAST_THIRD"]}
+    if (
+        key == "chart.pair"
+        and node.get("op") == "CONJUNCT"
+        and isinstance(value, list)
+        and len(value) == 2
+    ):
+        names_by_code = {n: p for p, n in FULL_PLANET_NAME.items()}
+        if all(n in names_by_code for n in value):
+            return {
+                "fact": names_by_code[value[0]] + ".conjunct_" + names_by_code[value[1]],
+                "op": "EQ",
+                "value": True,
+            }
     if (
         key.endswith(".dignity")
         and node.get("op") == "EQ"
@@ -393,6 +408,19 @@ def _evaluate(
             {**facts, **available.get(name, {"transit.planet": name})}
             for name in sorted(selected or available.keys())
         ]
+    if (
+        "transit.bhinnashtakavarga_bindus" in keys
+        and "transit.planet" not in keys
+        and facts.get("transit.contexts")
+    ):
+        contexts = [
+            {**facts, **c}
+            for c in facts["transit.contexts"].values()
+            if "transit.bhinnashtakavarga_bindus" in c
+        ] or [facts]
+    planets = facts.get("planet.contexts")
+    if planets and keys.intersection(planets[0]):
+        contexts = [{**ctx, **planet} for ctx in contexts for planet in planets]
     missing: set[str] = set()
     results = []
     for ctx in contexts:
@@ -437,12 +465,14 @@ def evaluate_release_from_postgres(release_code: str, facts: dict[str, Any]) -> 
     matched = []
     counts: Counter[str] = Counter()
     missing_keys: Counter[str] = Counter()
+    unresolved = {}
     without_outcomes = []
     complete = 0
     for rid, uid, book, tree, en, hi, review, _, outcomes, exceptions in rows:
         status, missing = _evaluate(tree, exceptions or [], facts)
         complete += int(not missing)
         if status == "UNKNOWN":
+            unresolved[rid] = sorted(missing)
             missing_keys.update(sorted(missing))
         if not outcomes:
             without_outcomes.append(rid)
@@ -472,5 +502,6 @@ def evaluate_release_from_postgres(release_code: str, facts: dict[str, Any]) -> 
         "matched": matched,
         "complete_inputs": complete,
         "missing_outcomes": without_outcomes,
+        "unresolved": unresolved,
         "unknown_keys": dict(missing_keys.most_common()),
     }

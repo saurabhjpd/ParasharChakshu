@@ -148,7 +148,7 @@ def research_snapshot(
 ) -> dict[str, Any]:
     instant = instant.astimezone(UTC)
     t = offset(instant, k.birth_utc)
-    pd = running_at(k.dasha, t)[2]
+    maha, _, pd = running_at(k.dasha, t)[:3]
     sd = next(x for x in sookshma_periods(pd) if x.start <= t < x.end)
     pr = next(x for x in prana_periods(sd) if x.start <= t < x.end)
     md, ad, pl, sl, prl = pr.lords
@@ -195,12 +195,36 @@ def research_snapshot(
     )["aprakasha"]
     for name, v in points.items():
         facts[f"upagraha.{name}.house_from_lagna"] = whole_sign_house(int(v // 30) + 1, lagna)
-    transits = {
-        p.body: int(p.longitude // 30) + 1
-        for p in eph.positions(float(julian_day_ut(instant)), cfg)
-    }
+    current = {p.body: p.longitude for p in eph.positions(float(julian_day_ut(instant)), cfg)}
+    transits = {p: int(v // 30) + 1 for p, v in current.items()}
     facts["transit.contexts"] = transit_contexts(transits, signs["MO"])
+    from parashar.decision_intelligence.extended_research import add_transits, extend
+    from parashar.knowledge.legacy_research import evaluate_legacy
+
+    extend(facts, signs, lon)
+    add_transits(facts, signs, lon["MO"], current)
+    facts["dasha.sequence_number"] = k.dasha.maha.index(maha) + 1
+    facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
+        int((t - maha.start) * 3 // maha.length)
+    ]
     result = evaluate_release_from_postgres(RELEASE, facts)
+    result["legacy_research"] = evaluate_legacy(
+        {
+            "lagna": lagna,
+            "period": {"md": md, "ad": ad, "pd": pl},
+            "planets": [
+                {
+                    "id": p,
+                    "sign": signs[p],
+                    "d9_sign": facts[p + ".d9_sign"],
+                    "lordships": [i for i in range(1, 13) if facts[f"L{i}.planet"] == p],
+                    "shadbala_rupas": pred.get("shadbala", {}).get(p, {}).get("rupas"),
+                    "required_shadbala_rupas": REQUIRED_SHADBALA_RUPAS.get(p),
+                }
+                for p in signs
+            ],
+        }
+    )
     result.update(
         as_of_utc=instant.isoformat(),
         period=list(pr.lords),
