@@ -220,6 +220,7 @@ def research_snapshot(
         enrich_wave_c_facts,
         enrich_wave_d_facts,
         enrich_wave_e_facts,
+        enrich_wave_f_facts,
         upagraha_slot_instants,
     )
     from parashar.knowledge.legacy_research import evaluate_legacy
@@ -308,6 +309,16 @@ def research_snapshot(
     facts["dasha.sequence_number"] = k.dasha.maha.index(maha) + 1
     enrich_wave_d_facts(facts, signs, lon, strong, rupas_map, current, md=md, ad=ad)
     enrich_wave_e_facts(facts, signs, lon, strong, rupas_map, current, md=md, ad=ad)
+    enrich_wave_f_facts(
+        facts,
+        signs,
+        lon,
+        strong,
+        rupas_map,
+        md=md,
+        ad=ad,
+        local_time_str=str(location.get("local") or ""),
+    )
     facts["dasha.md_phase"] = ("BEGINNING", "MIDDLE", "END")[
         int((t - maha.start) * 3 // maha.length)
     ]
