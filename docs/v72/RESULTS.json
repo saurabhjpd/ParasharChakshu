@@ -1,0 +1,468 @@
+{
+  "status": "EXPLORATORY_ONLY",
+  "population_accuracy": null,
+  "human_approved": 0,
+  "v63_v70_v71_reproduced": true,
+  "subjects": 1000,
+  "years": 2486,
+  "periods": 137908,
+  "unmeasured": [
+    "EMPLOYMENT",
+    "JOB_CHANGE",
+    "PUBLIC_OFFICE_APPOINTMENT"
+  ],
+  "FIRST_MARRIAGE": {
+    "annual": {
+      "subjects": 272,
+      "constant_rank": 0.5,
+      "age_density_rank": 0.38235294117647056,
+      "v63": {
+        "rank": 0.49816176470588236,
+        "delta_vs_age": {
+          "pairs": 272,
+          "delta": 0.11580882352941177,
+          "ci95": [
+            0.03860294117647059,
+            0.19117647058823528
+          ],
+          "resamples": 5000
+        }
+      },
+      "v70": {
+        "rank": 0.4834558823529412,
+        "delta_vs_age": {
+          "pairs": 272,
+          "delta": 0.10110294117647059,
+          "ci95": [
+            0.029411764705882353,
+            0.17647058823529413
+          ],
+          "resamples": 5000
+        }
+      },
+      "v71": {
+        "rank": 0.4742647058823529,
+        "delta_vs_age": {
+          "pairs": 272,
+          "delta": 0.09191176470588236,
+          "ci95": [
+            0.009191176470588236,
+            0.17279411764705882
+          ],
+          "resamples": 5000
+        }
+      }
+    },
+    "database_dates": {
+      "subjects": 107,
+      "coverage": {
+        "v70_active": {
+          "observed": 0.028037383177570093,
+          "uniform_day": 0.04623748001968685,
+          "seasonal": 0.04637750691106293,
+          "delta_vs_seasonal": {
+            "pairs": 107,
+            "delta": -0.018340123733492843,
+            "ci95": [
+              -0.047997887413802634,
+              0.016253123972436244
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_active": {
+          "observed": 0.21467363327450203,
+          "uniform_day": 0.27768683067838346,
+          "seasonal": 0.2822160886321726,
+          "delta_vs_seasonal": {
+            "pairs": 107,
+            "delta": -0.06754245535767062,
+            "ci95": [
+              -0.140795168557402,
+              0.0097232702506912
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_peak_30d": {
+          "observed": 0.06542056074766354,
+          "uniform_day": 0.08213721005289118,
+          "seasonal": 0.08114480221721934,
+          "delta_vs_seasonal": {
+            "pairs": 107,
+            "delta": -0.015724241469555797,
+            "ci95": [
+              -0.05890722767179011,
+              0.03313989862585062
+            ],
+            "resamples": 5000
+          }
+        }
+      }
+    },
+    "source_review": {
+      "NO_EXACT_DATE": 3,
+      "DATE_CONFLICT": 1,
+      "INFERRED_CONTROL": 7,
+      "PREVIOUSLY_EXCLUDED": 2
+    },
+    "corroborated_dates": {
+      "subjects": 7,
+      "coverage": {
+        "v70_active": {
+          "observed": 0.04851122236125684,
+          "uniform_day": 0.06485589938030006,
+          "seasonal": 0.06803001772655118,
+          "delta_vs_seasonal": {
+            "pairs": 7,
+            "delta": -0.01951879536529435,
+            "ci95": [
+              -0.04725308758091724,
+              0.0
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_active": {
+          "observed": 0.47708265093268537,
+          "uniform_day": 0.3017049433145883,
+          "seasonal": 0.3195448602002323,
+          "delta_vs_seasonal": {
+            "pairs": 7,
+            "delta": 0.1575377907324531,
+            "ci95": [
+              -0.11039410024910203,
+              0.4344037825503536
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_peak_30d": {
+          "observed": 0.0,
+          "uniform_day": 0.0821917808219178,
+          "seasonal": 0.09996306626740799,
+          "delta_vs_seasonal": {
+            "pairs": 7,
+            "delta": -0.09996306626740799,
+            "ci95": [
+              -0.1205360971774483,
+              -0.077699711602865
+            ],
+            "resamples": 5000
+          }
+        }
+      }
+    },
+    "corroborated_pairs": {
+      "subjects": 7,
+      "constant_rank": 0.5,
+      "age_density_rank": 0.8571428571428571,
+      "v63": {
+        "rank": 0.5,
+        "delta_vs_age": {
+          "pairs": 7,
+          "delta": -0.35714285714285715,
+          "ci95": [
+            -0.7857142857142857,
+            0.07142857142857142
+          ],
+          "resamples": 5000
+        },
+        "tp": 5,
+        "fp": 6,
+        "fn": 2,
+        "tn": 1,
+        "agreement": 0.42857142857142855
+      },
+      "always_no_signal_accuracy": 0.5,
+      "v70": {
+        "rank": 0.35714285714285715,
+        "delta_vs_age": {
+          "pairs": 7,
+          "delta": -0.5,
+          "ci95": [
+            -0.8571428571428571,
+            -0.07142857142857142
+          ],
+          "resamples": 5000
+        },
+        "tp": 2,
+        "fp": 3,
+        "fn": 5,
+        "tn": 4,
+        "agreement": 0.42857142857142855
+      },
+      "v71": {
+        "rank": 0.35714285714285715,
+        "delta_vs_age": {
+          "pairs": 7,
+          "delta": -0.5,
+          "ci95": [
+            -0.8571428571428571,
+            -0.14285714285714285
+          ],
+          "resamples": 5000
+        },
+        "tp": 6,
+        "fp": 7,
+        "fn": 1,
+        "tn": 0,
+        "agreement": 0.42857142857142855
+      }
+    }
+  },
+  "historical_pilot": {
+    "subjects": 11,
+    "constant_rank": 0.5,
+    "age_density_rank": 0.7272727272727273,
+    "v63": {
+      "rank": 0.5,
+      "delta_vs_age": {
+        "pairs": 11,
+        "delta": -0.22727272727272727,
+        "ci95": [
+          -0.5909090909090909,
+          0.13636363636363635
+        ],
+        "resamples": 5000
+      },
+      "tp": 9,
+      "fp": 10,
+      "fn": 2,
+      "tn": 1,
+      "agreement": 0.45454545454545453
+    },
+    "always_no_signal_accuracy": 0.5,
+    "v70": {
+      "rank": 0.36363636363636365,
+      "delta_vs_age": {
+        "pairs": 11,
+        "delta": -0.36363636363636365,
+        "ci95": [
+          -0.7272727272727273,
+          0.0
+        ],
+        "resamples": 5000
+      },
+      "tp": 3,
+      "fp": 4,
+      "fn": 8,
+      "tn": 7,
+      "agreement": 0.45454545454545453
+    },
+    "v71": {
+      "rank": 0.5,
+      "delta_vs_age": {
+        "pairs": 11,
+        "delta": -0.22727272727272727,
+        "ci95": [
+          -0.6363636363636364,
+          0.22727272727272727
+        ],
+        "resamples": 5000
+      },
+      "tp": 9,
+      "fp": 10,
+      "fn": 2,
+      "tn": 1,
+      "agreement": 0.45454545454545453
+    }
+  },
+  "FIRST_LIVE_CHILD": {
+    "annual": {
+      "subjects": 496,
+      "constant_rank": 0.5,
+      "age_density_rank": 0.36088709677419356,
+      "v63": {
+        "rank": 0.4959677419354839,
+        "delta_vs_age": {
+          "pairs": 496,
+          "delta": 0.1350806451612903,
+          "ci95": [
+            0.07661290322580645,
+            0.19153225806451613
+          ],
+          "resamples": 5000
+        }
+      },
+      "v70": {
+        "rank": 0.4969758064516129,
+        "delta_vs_age": {
+          "pairs": 496,
+          "delta": 0.13608870967741934,
+          "ci95": [
+            0.08669354838709678,
+            0.1844758064516129
+          ],
+          "resamples": 5000
+        }
+      },
+      "v71": {
+        "rank": 0.5060483870967742,
+        "delta_vs_age": {
+          "pairs": 496,
+          "delta": 0.14516129032258066,
+          "ci95": [
+            0.08669354838709678,
+            0.20262096774193547
+          ],
+          "resamples": 5000
+        }
+      }
+    },
+    "database_dates": {
+      "subjects": 433,
+      "coverage": {
+        "v70_active": {
+          "observed": 0.05062060123000566,
+          "uniform_day": 0.04814877250477554,
+          "seasonal": 0.04740210983360763,
+          "delta_vs_seasonal": {
+            "pairs": 433,
+            "delta": 0.003218491396398027,
+            "ci95": [
+              -0.013994993820498952,
+              0.02169191455667384
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_active": {
+          "observed": 0.19982044176532882,
+          "uniform_day": 0.18367960029955496,
+          "seasonal": 0.18302181247050367,
+          "delta_vs_seasonal": {
+            "pairs": 433,
+            "delta": 0.016798629294825146,
+            "ci95": [
+              -0.01518791679782576,
+              0.049731344682718025
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_peak_30d": {
+          "observed": 0.09699769053117784,
+          "uniform_day": 0.08213319114725491,
+          "seasonal": 0.08166905471647327,
+          "delta_vs_seasonal": {
+            "pairs": 433,
+            "delta": 0.01532863581470455,
+            "ci95": [
+              -0.01088107415141641,
+              0.04353087743109052
+            ],
+            "resamples": 5000
+          }
+        }
+      }
+    },
+    "source_review": {
+      "INFERRED_CONTROL": 4
+    },
+    "corroborated_dates": {
+      "subjects": 4,
+      "coverage": {
+        "v70_active": {
+          "observed": 0.0,
+          "uniform_day": 0.054486367960425997,
+          "seasonal": 0.050015249372919464,
+          "delta_vs_seasonal": {
+            "pairs": 4,
+            "delta": -0.050015249372919464,
+            "ci95": [
+              -0.1500457481187584,
+              0.0
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_active": {
+          "observed": 0.0,
+          "uniform_day": 0.1795828124207493,
+          "seasonal": 0.16507302378462113,
+          "delta_vs_seasonal": {
+            "pairs": 4,
+            "delta": -0.16507302378462113,
+            "ci95": [
+              -0.3791383645318075,
+              0.0
+            ],
+            "resamples": 5000
+          }
+        },
+        "v71_peak_30d": {
+          "observed": 0.0,
+          "uniform_day": 0.08213563889512687,
+          "seasonal": 0.07378913471112236,
+          "delta_vs_seasonal": {
+            "pairs": 4,
+            "delta": -0.07378913471112236,
+            "ci95": [
+              -0.0824640030438797,
+              -0.06706337156800189
+            ],
+            "resamples": 5000
+          }
+        }
+      }
+    },
+    "corroborated_pairs": {
+      "subjects": 4,
+      "constant_rank": 0.5,
+      "age_density_rank": 1.0,
+      "v63": {
+        "rank": 0.625,
+        "delta_vs_age": {
+          "pairs": 4,
+          "delta": -0.375,
+          "ci95": [
+            -0.5,
+            -0.125
+          ],
+          "resamples": 5000
+        },
+        "tp": 4,
+        "fp": 4,
+        "fn": 0,
+        "tn": 0,
+        "agreement": 0.5
+      },
+      "always_no_signal_accuracy": 0.5,
+      "v70": {
+        "rank": 0.5,
+        "delta_vs_age": {
+          "pairs": 4,
+          "delta": -0.5,
+          "ci95": [
+            -0.875,
+            -0.125
+          ],
+          "resamples": 5000
+        },
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "tn": 3,
+        "agreement": 0.5
+      },
+      "v71": {
+        "rank": 0.75,
+        "delta_vs_age": {
+          "pairs": 4,
+          "delta": -0.25,
+          "ci95": [
+            -0.75,
+            0.0
+          ],
+          "resamples": 5000
+        },
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 3,
+        "agreement": 0.625
+      }
+    }
+  }
+}
