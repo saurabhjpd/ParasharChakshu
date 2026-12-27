@@ -1669,6 +1669,7 @@ def create_app(
     def predict(
         req: BirthRequest,
         as_of_utc: datetime | None = Query(default=None),  # noqa: B008
+        timing_year: int | None = Query(default=None, ge=1850, le=2149),
         include_evidence_audit: bool = Query(default=False),
         research_window_days: int = Query(default=0, ge=0, le=730),
         birth_time_interval_minutes: int = Query(default=0, ge=0, le=120),
@@ -1847,6 +1848,25 @@ def create_app(
             if enable_candidate_research:
                 pred["candidate_research"] = research_snapshot(
                     k, pred, prediction_instant, engine(), cfg, req.gender
+                )
+            if timing_year is not None:
+                from parashar.decision_intelligence.v68_judgement import annual_timing
+
+                if not req.zone:
+                    raise HTTPException(422, "Annual timing requires an IANA birth zone")
+                try:
+                    ZoneInfo(req.zone)
+                except (ZoneInfoNotFoundError, ValueError) as exc:
+                    raise HTTPException(422, "Invalid timing zone") from exc
+                research = pred.get("candidate_research")
+                matched = {r["rule_id"] for r in research["matched"]} if research else None
+                stability = None
+                if birth_time_interval_minutes:
+                    stability = calculate_stability(
+                        _to_birth_input(req), engine(), cfg, birth_time_interval_minutes
+                    )
+                pred["event_timing_v70"] = annual_timing(
+                    k, engine(), cfg, timing_year, req.zone, matched, stability=stability
                 )
             return pred
         except EphemerisRangeError as e:

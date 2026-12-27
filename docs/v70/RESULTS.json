@@ -1,0 +1,127 @@
+{
+  "status": "EXPLORATORY_ONLY",
+  "missed_weddings_with_static_veto": 6,
+  "missed_wedding_blockers_overlapping": {
+    "NO_NATAL_SUPPORT": 2,
+    "natal:MIXED": 2,
+    "NO_PARENT_PERIOD": 1,
+    "NO_CONCURRENT_SUPPORT": 1,
+    "varga:OPPOSED": 3,
+    "transit:NO_SUPPORT": 1
+  },
+  "population_accuracy": null,
+  "subjects": 1000,
+  "subject_years": 2486,
+  "periods": 137908,
+  "year_states": {
+    "FIRST_MARRIAGE": {
+      "NO_SIGNAL": 1415,
+      "SUPPORTED": 1071
+    },
+    "FIRST_LIVE_CHILD": {
+      "NO_SIGNAL": 1936,
+      "SUPPORTED": 550
+    },
+    "EMPLOYMENT": {
+      "NO_SIGNAL": 1719,
+      "SUPPORTED": 767
+    },
+    "JOB_CHANGE": {
+      "SUPPORTED": 467,
+      "NO_SIGNAL": 2019
+    }
+  },
+  "pilot": {
+    "subjects": 11,
+    "windows": 22,
+    "models": {
+      "json": {
+        "tp": 5,
+        "tn": 5,
+        "fp": 6,
+        "fn": 6,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "postgres": {
+        "tp": 5,
+        "tn": 5,
+        "fp": 6,
+        "fn": 6,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "v61": {
+        "tp": 9,
+        "tn": 1,
+        "fp": 10,
+        "fn": 2,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "both": {
+        "tp": 4,
+        "tn": 5,
+        "fp": 6,
+        "fn": 7,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.4090909090909091
+      }
+    },
+    "v70": {
+      "tp": 3,
+      "tn": 7,
+      "fp": 4,
+      "fn": 8,
+      "abstain": 0,
+      "coverage": 1.0,
+      "sample_agreement": 0.45454545454545453
+    }
+  },
+  "ranking": {
+    "v63": {
+      "FIRST_MARRIAGE": {
+        "pairs": 272,
+        "higher": 87,
+        "lower": 88,
+        "tied": 97,
+        "abstained": 0,
+        "paired_concordance": 0.49816176470588236
+      },
+      "FIRST_LIVE_CHILD": {
+        "pairs": 496,
+        "higher": 166,
+        "lower": 170,
+        "tied": 160,
+        "abstained": 0,
+        "paired_concordance": 0.4959677419354839
+      }
+    },
+    "v70": {
+      "FIRST_MARRIAGE": {
+        "pairs": 272,
+        "higher": 66,
+        "lower": 75,
+        "tied": 131,
+        "abstained": 0,
+        "paired_concordance": 0.4834558823529412
+      },
+      "FIRST_LIVE_CHILD": {
+        "pairs": 496,
+        "higher": 78,
+        "lower": 81,
+        "tied": 337,
+        "abstained": 0,
+        "paired_concordance": 0.4969758064516129
+      }
+    }
+  },
+  "unlabelled": [
+    "EMPLOYMENT",
+    "JOB_CHANGE"
+  ]
+}
