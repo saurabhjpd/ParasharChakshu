@@ -1,0 +1,199 @@
+{
+  "status": "EXPLORATORY_ONLY",
+  "population_accuracy": null,
+  "subjects": 1000,
+  "subject_years": 2486,
+  "periods": 137908,
+  "unlabelled": [
+    "EMPLOYMENT",
+    "JOB_CHANGE"
+  ],
+  "v70_baseline_verified": true,
+  "year_states_v71": {
+    "FIRST_MARRIAGE": {
+      "SUPPORTED": 2284,
+      "NO_SIGNAL": 202
+    },
+    "FIRST_LIVE_CHILD": {
+      "SUPPORTED": 1453,
+      "NO_SIGNAL": 1033
+    },
+    "EMPLOYMENT": {
+      "SUPPORTED": 2220,
+      "NO_SIGNAL": 266
+    },
+    "JOB_CHANGE": {
+      "SUPPORTED": 1629,
+      "NO_SIGNAL": 857
+    }
+  },
+  "pilot": {
+    "subjects": 11,
+    "windows": 22,
+    "models": {
+      "json": {
+        "tp": 5,
+        "tn": 5,
+        "fp": 6,
+        "fn": 6,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "postgres": {
+        "tp": 5,
+        "tn": 5,
+        "fp": 6,
+        "fn": 6,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "v61": {
+        "tp": 9,
+        "tn": 1,
+        "fp": 10,
+        "fn": 2,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.45454545454545453
+      },
+      "both": {
+        "tp": 4,
+        "tn": 5,
+        "fp": 6,
+        "fn": 7,
+        "abstain": 0,
+        "coverage": 1.0,
+        "sample_agreement": 0.4090909090909091
+      }
+    },
+    "v70": {
+      "tp": 3,
+      "tn": 7,
+      "fp": 4,
+      "fn": 8,
+      "abstain": 0,
+      "coverage": 1.0,
+      "sample_agreement": 0.45454545454545453
+    },
+    "v71": {
+      "tp": 9,
+      "tn": 1,
+      "fp": 10,
+      "fn": 2,
+      "abstain": 0,
+      "coverage": 1.0,
+      "sample_agreement": 0.45454545454545453,
+      "paired_states_prior_then_wedding": {
+        "SUPPORTED_then_SUPPORTED": 9,
+        "NO_SIGNAL_then_NO_SIGNAL": 1,
+        "SUPPORTED_then_NO_SIGNAL": 1
+      }
+    },
+    "transitions_v70_to_v71": {
+      "tn_to_fp": 6,
+      "fn_to_tp": 6,
+      "tn_to_tn": 1,
+      "fn_to_fn": 2,
+      "fp_to_fp": 4,
+      "tp_to_tp": 3
+    }
+  },
+  "ranking": {
+    "v63": {
+      "FIRST_MARRIAGE": {
+        "pairs": 272,
+        "higher": 87,
+        "lower": 88,
+        "tied": 97,
+        "abstained": 0,
+        "paired_concordance": 0.49816176470588236
+      },
+      "FIRST_LIVE_CHILD": {
+        "pairs": 496,
+        "higher": 166,
+        "lower": 170,
+        "tied": 160,
+        "abstained": 0,
+        "paired_concordance": 0.4959677419354839
+      }
+    },
+    "v70": {
+      "FIRST_MARRIAGE": {
+        "pairs": 272,
+        "higher": 66,
+        "lower": 75,
+        "tied": 131,
+        "abstained": 0,
+        "paired_concordance": 0.4834558823529412
+      },
+      "FIRST_LIVE_CHILD": {
+        "pairs": 496,
+        "higher": 78,
+        "lower": 81,
+        "tied": 337,
+        "abstained": 0,
+        "paired_concordance": 0.4969758064516129
+      }
+    },
+    "v71": {
+      "FIRST_MARRIAGE": {
+        "pairs": 272,
+        "higher": 121,
+        "lower": 135,
+        "tied": 16,
+        "abstained": 0,
+        "paired_concordance": 0.4742647058823529
+      },
+      "FIRST_LIVE_CHILD": {
+        "pairs": 496,
+        "higher": 224,
+        "lower": 218,
+        "tied": 54,
+        "abstained": 0,
+        "paired_concordance": 0.5060483870967742
+      }
+    }
+  },
+  "concordance_delta_vs_v70": {
+    "FIRST_MARRIAGE": {
+      "pairs": 272,
+      "delta": -0.009191176470588236,
+      "ci95": [
+        -0.0625,
+        0.042279411764705885
+      ],
+      "resamples": 5000
+    },
+    "FIRST_LIVE_CHILD": {
+      "pairs": 496,
+      "delta": 0.009072580645161291,
+      "ci95": [
+        -0.02620967741935484,
+        0.04435483870967742
+      ],
+      "resamples": 5000
+    }
+  },
+  "concordance_delta_vs_v63": {
+    "FIRST_MARRIAGE": {
+      "pairs": 272,
+      "delta": -0.02389705882352941,
+      "ci95": [
+        -0.0974264705882353,
+        0.04595588235294118
+      ],
+      "resamples": 5000
+    },
+    "FIRST_LIVE_CHILD": {
+      "pairs": 496,
+      "delta": 0.010080645161290322,
+      "ci95": [
+        -0.04334677419354839,
+        0.06149193548387097
+      ],
+      "resamples": 5000
+    }
+  }
+}

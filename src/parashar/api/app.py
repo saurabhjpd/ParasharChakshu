@@ -1851,6 +1851,7 @@ def create_app(
                 )
             if timing_year is not None:
                 from parashar.decision_intelligence.v68_judgement import annual_timing
+                from parashar.decision_intelligence.v71_annual import weighted_report
 
                 if not req.zone:
                     raise HTTPException(422, "Annual timing requires an IANA birth zone")
@@ -1868,6 +1869,7 @@ def create_app(
                 pred["event_timing_v70"] = annual_timing(
                     k, engine(), cfg, timing_year, req.zone, matched, stability=stability
                 )
+                pred["event_timing_v71"] = weighted_report(pred["event_timing_v70"])
             return pred
         except EphemerisRangeError as e:
             raise HTTPException(422, {"code": e.code, "message": str(e)}) from e
