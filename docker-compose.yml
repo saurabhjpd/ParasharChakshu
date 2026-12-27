@@ -11,6 +11,7 @@ services:
       - ./data:/app/data
     environment:
       - PARASHAR_EPHEMERIS_KERNEL=/app/data/de440s.bsp
+      - OPENBLAS_NUM_THREADS=1
       - PARASHAR_DB_PATH=/app/data/parashar_library.db
       - PARASHAR_RESEARCH_DB_PATH=/app/data/parashar_research_lab.db
       - PARASHAR_REQUIRE_SIGNED_AUTH=${PARASHAR_REQUIRE_SIGNED_AUTH:-true}

@@ -15,10 +15,20 @@ from pathlib import Path
 from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import BackgroundTasks, FastAPI, Header, HTTPException, Query, Request
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    FastAPI,
+    Header,
+    HTTPException,
+    Query,
+    Request,
+)
 from fastapi.responses import HTMLResponse, JSONResponse, Response
 from pydantic import BaseModel, Field, field_validator
 
+from parashar.api.accounts import Accounts
 from parashar.api.library import LibraryStore
 from parashar.api.pdf import render_kundali_pdf
 from parashar.api.render import (
@@ -411,6 +421,8 @@ def create_app(
 
     app = FastAPI(title="Parashar Chakshu", version="0.2.0")
     store = LibraryStore(db_path=db_path)
+    accounts = Accounts(app, store.db_path)
+    profiles = APIRouter()
     plat = PlatformService(db_path=db_path)
     conv_mgr = ConversationManager()
     holder: dict[str, EphemerisPort] = {}
@@ -433,6 +445,12 @@ def create_app(
     ) -> Response:
         # S-3: enforce actor authentication on private library & research routes
         path = request.url.path
+        if (
+            path.startswith("/v1/account/")
+            and request.method != "GET"
+            and request.headers.get("X-PC-Client") != "web"
+        ):
+            return JSONResponse(status_code=403, content={"detail": "Browser header required"})
         if path.startswith(("/v1/library/kundalis", "/v1/library/reports", "/v1/research/")):
             try:
                 resolve_actor(
@@ -472,6 +490,8 @@ def create_app(
         req_id = request.headers.get("X-Request-Id") or uuid.uuid4().hex[:12]
         t0 = time.monotonic()
         resp = await call_next(request)
+        if path.startswith("/v1/account/"):
+            resp.headers["Cache-Control"] = "no-store"
         ms = round((time.monotonic() - t0) * 1000.0, 2)
         resp.headers["X-Request-Id"] = req_id
         # S-6: baseline HTTP security headers
@@ -744,7 +764,9 @@ def create_app(
             )
             asc_lon = float(k.lagna["longitude"])
             psigns_all = {p["id"]: int(p["sign"]) for p in k.planets}
-            stab_pdf = calculate_stability(_to_birth_input(req), engine(), cfg, birth_time_interval_minutes)
+            stab_pdf = calculate_stability(
+                _to_birth_input(req), engine(), cfg, birth_time_interval_minutes
+            )
             pred["varga_stability"] = stab_pdf
             conf_pdf = {f"confidence.{ck}": float(stab_pdf[ck]) for ck in STABILITY_KEYS}
             pdf_domains = pred.get("domains") or []
@@ -1202,6 +1224,7 @@ def create_app(
         k1 = run(req)
         k2 = run(req2)
         from parashar.knowledge.corpus import load_sources_registry
+
         sources_reg = {row["source_id"]: row for row in load_sources_registry()}
         citations = retrieve_classical_citations(b1.get("evidence_trace", []), sources_reg)
         return {
@@ -2116,17 +2139,24 @@ def create_app(
         ]
 
     # --- Kundali & Report Management System (Library, Versioning & Presets) ---
-    @app.get("/v1/library/kundalis")
+    def selected_store(request: Request) -> LibraryStore:
+        selected: LibraryStore = getattr(request.state, "private_store", store)
+        return selected
+
+    @profiles.get("/library/kundalis")
     def lib_list_kundalis(
+        request: Request,
         q: str = Query(default=""),
         tag: str = Query(default=""),
         include_archived: bool = Query(default=False),
     ) -> list[dict[str, Any]]:
-        return store.list_kundalis(q=q, tag=tag, include_archived=include_archived)
+        return selected_store(request).list_kundalis(
+            q=q, tag=tag, include_archived=include_archived
+        )
 
-    @app.post("/v1/library/kundalis")
-    def lib_save_kundali(req: SaveKundaliRequest) -> dict[str, Any]:
-        return store.save_kundali(
+    @profiles.post("/library/kundalis")
+    def lib_save_kundali(request: Request, req: SaveKundaliRequest) -> dict[str, Any]:
+        return selected_store(request).save_kundali(
             name=req.name,
             birth=req.birth.model_dump(mode="json"),
             calc_config=req.calc_config,
@@ -2136,38 +2166,38 @@ def create_app(
             notes=req.notes,
         )
 
-    @app.get("/v1/library/kundalis/{kid}")
-    def lib_get_kundali(kid: str) -> dict[str, Any]:
-        item = store.get_kundali(kid)
+    @profiles.get("/library/kundalis/{kid}")
+    def lib_get_kundali(request: Request, kid: str) -> dict[str, Any]:
+        item = selected_store(request).get_kundali(kid)
         if not item:
             raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
         return item
 
-    @app.patch("/v1/library/kundalis/{kid}")
-    def lib_update_kundali(kid: str, req: UpdateKundaliRequest) -> dict[str, Any]:
+    @profiles.patch("/library/kundalis/{kid}")
+    def lib_update_kundali(request: Request, kid: str, req: UpdateKundaliRequest) -> dict[str, Any]:
         patch = req.model_dump(exclude_none=True, mode="json")
-        item = store.update_kundali(kid, patch)
+        item = selected_store(request).update_kundali(kid, patch)
         if not item:
             raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
         return item
 
-    @app.post("/v1/library/kundalis/{kid}/duplicate")
-    def lib_duplicate_kundali(kid: str) -> dict[str, Any]:
-        item = store.duplicate_kundali(kid)
+    @profiles.post("/library/kundalis/{kid}/duplicate")
+    def lib_duplicate_kundali(request: Request, kid: str) -> dict[str, Any]:
+        item = selected_store(request).duplicate_kundali(kid)
         if not item:
             raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
         return item
 
-    @app.delete("/v1/library/kundalis/{kid}")
-    def lib_delete_kundali(kid: str) -> dict[str, Any]:
-        if not store.delete_kundali(kid):
+    @profiles.delete("/library/kundalis/{kid}")
+    def lib_delete_kundali(request: Request, kid: str) -> dict[str, Any]:
+        if not selected_store(request).delete_kundali(kid):
             raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": kid})
         return {"deleted": True, "id": kid}
 
-    @app.post("/v1/library/kundalis/compare")
-    def lib_compare_kundalis(req: CompareKundaliRequest) -> dict[str, Any]:
-        ka = store.get_kundali(req.kundali_id_a)
-        kb = store.get_kundali(req.kundali_id_b)
+    @profiles.post("/library/kundalis/compare")
+    def lib_compare_kundalis(request: Request, req: CompareKundaliRequest) -> dict[str, Any]:
+        ka = selected_store(request).get_kundali(req.kundali_id_a)
+        kb = selected_store(request).get_kundali(req.kundali_id_b)
         if not ka or not kb:
             raise HTTPException(
                 404, {"code": "KUNDALI_NOT_FOUND", "message": "One or both IDs missing"}
@@ -2180,16 +2210,17 @@ def create_app(
             "synastry": build_synastry_brief(run(ba), run(bb)),
         }
 
-    @app.get("/v1/library/reports")
+    @profiles.get("/library/reports")
     def lib_list_reports(
+        request: Request,
         kundali_id: str = Query(default=""),
         status: str = Query(default=""),
     ) -> list[dict[str, Any]]:
-        return store.list_reports(kundali_id=kundali_id, status=status)
+        return selected_store(request).list_reports(kundali_id=kundali_id, status=status)
 
-    @app.post("/v1/library/reports")
-    def lib_create_report(req: CreateReportRequest) -> dict[str, Any]:
-        k_prof = store.get_kundali(req.kundali_id)
+    @profiles.post("/library/reports")
+    def lib_create_report(request: Request, req: CreateReportRequest) -> dict[str, Any]:
+        k_prof = selected_store(request).get_kundali(req.kundali_id)
         if not k_prof:
             raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": req.kundali_id})
         breq = BirthRequest.model_validate(k_prof["birth"])
@@ -2200,7 +2231,7 @@ def create_app(
             "ayanamsa": breq.ayanamsa,
             "bhava_system": breq.bhava_system,
         }
-        return store.create_report(
+        return selected_store(request).create_report(
             kundali_id=req.kundali_id,
             title=req.title,
             report_type=req.report_type,
@@ -2214,16 +2245,16 @@ def create_app(
             status=req.status,
         )
 
-    @app.get("/v1/library/reports/{rid}")
-    def lib_get_report(rid: str) -> dict[str, Any]:
-        rep = store.get_report(rid)
+    @profiles.get("/library/reports/{rid}")
+    def lib_get_report(request: Request, rid: str) -> dict[str, Any]:
+        rep = selected_store(request).get_report(rid)
         if not rep:
             raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
         return rep
 
-    @app.post("/v1/library/reports/{rid}/edit-editorial")
-    def lib_edit_editorial(rid: str, req: EditEditorialRequest) -> dict[str, Any]:
-        rep = store.add_report_version(
+    @profiles.post("/library/reports/{rid}/edit-editorial")
+    def lib_edit_editorial(request: Request, rid: str, req: EditEditorialRequest) -> dict[str, Any]:
+        rep = selected_store(request).add_report_version(
             rid,
             mode="EDITORIAL",
             title=req.title,
@@ -2234,12 +2265,12 @@ def create_app(
             raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
         return rep
 
-    @app.post("/v1/library/reports/{rid}/regenerate")
-    def lib_regenerate_report(rid: str) -> dict[str, Any]:
-        rep = store.get_report(rid)
+    @profiles.post("/library/reports/{rid}/regenerate")
+    def lib_regenerate_report(request: Request, rid: str) -> dict[str, Any]:
+        rep = selected_store(request).get_report(rid)
         if not rep:
             raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
-        k_prof = store.get_kundali(rep["kundali_id"])
+        k_prof = selected_store(request).get_kundali(rep["kundali_id"])
         if not k_prof:
             raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": rep["kundali_id"]})
         breq = BirthRequest.model_validate(k_prof["birth"])
@@ -2250,7 +2281,7 @@ def create_app(
             "ayanamsa": breq.ayanamsa,
             "bhava_system": breq.bhava_system,
         }
-        updated = store.add_report_version(
+        updated = selected_store(request).add_report_version(
             rid,
             mode="RECALCULATED",
             status="Finalized",
@@ -2259,19 +2290,19 @@ def create_app(
         assert updated is not None
         return updated
 
-    @app.post("/v1/library/reports/{rid}/duplicate")
-    def lib_duplicate_report(rid: str) -> dict[str, Any]:
-        rep = store.duplicate_report(rid)
+    @profiles.post("/library/reports/{rid}/duplicate")
+    def lib_duplicate_report(request: Request, rid: str) -> dict[str, Any]:
+        rep = selected_store(request).duplicate_report(rid)
         if not rep:
             raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
         return rep
 
-    @app.get("/v1/library/reports/{rid}/pdf")
-    def lib_report_pdf(rid: str) -> Response:
-        rep = store.get_report(rid)
+    @profiles.get("/library/reports/{rid}/pdf")
+    def lib_report_pdf(request: Request, rid: str) -> Response:
+        rep = selected_store(request).get_report(rid)
         if not rep or not rep.get("versions"):
             raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
-        k_prof = store.get_kundali(rep["kundali_id"])
+        k_prof = selected_store(request).get_kundali(rep["kundali_id"])
         if not k_prof:
             raise HTTPException(404, {"code": "KUNDALI_NOT_FOUND", "message": rep["kundali_id"]})
         latest = rep["versions"][-1]
@@ -2306,9 +2337,9 @@ def create_app(
             },
         )
 
-    @app.get("/v1/reports/verify/{rid}")
-    def verify_report(rid: str) -> dict[str, Any]:
-        rep = store.get_report(rid)
+    @profiles.get("/reports/verify/{rid}")
+    def verify_report(request: Request, rid: str) -> dict[str, Any]:
+        rep = selected_store(request).get_report(rid)
         if not rep or not rep.get("versions"):
             raise HTTPException(404, {"code": "REPORT_NOT_FOUND", "message": rid})
         latest = rep["versions"][-1]
@@ -2326,6 +2357,11 @@ def create_app(
             "reviewed_by": rep["reviewed_by"],
             "organization": rep["organization"],
         }
+
+    app.include_router(profiles, prefix="/v1")
+    app.include_router(
+        profiles, prefix="/v1/account", dependencies=[Depends(accounts.select_library)]
+    )
 
     @app.get("/v1/library/presets")
     def lib_list_presets() -> list[dict[str, Any]]:

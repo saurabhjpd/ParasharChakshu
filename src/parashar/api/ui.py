@@ -855,13 +855,19 @@ UI_HTML = """<!doctype html>
       <select id="quick-saved-select" onchange="loadQuickSaved(this.value)">
         <option value="" data-hi="-- वर्तमान / नई प्रविष्टि --">-- Current / New Entry --</option>
       </select>
+      <div class="muted" id="library-mode" role="status"></div>
       <details id="library-access">
-        <summary data-hi="लाइब्रेरी प्रवेश">Library access</summary>
-        <label for="library-token" data-hi="हस्ताक्षरित टोकन (इस टैब के लिए)">Signed token (this tab only)</label>
-        <input type="password" id="library-token" autocomplete="off" spellcheck="false" />
-        <button type="button" id="library-connect" onclick="connectLibrary()" data-hi="जोड़ें">Connect</button>
-        <button type="button" onclick="disconnectLibrary()" data-hi="संपर्क हटाएँ">Disconnect</button>
+        <summary data-hi="वैकल्पिक खाता · प्रवेश या पंजीकरण">Optional account · Sign in or register</summary>
+        <label for="account-user" data-hi="उपयोगकर्ता नाम (3–48 अंग्रेज़ी अक्षर, अंक या . _ -)">Username (3–48 letters, digits or . _ -)</label>
+        <input id="account-user" maxlength="48" autocomplete="username" autocapitalize="none" />
+        <label for="account-password" data-hi="पासवर्ड (कम से कम 12 अक्षर)">Password (at least 12 characters)</label>
+        <input id="account-password" type="password" maxlength="256" autocomplete="current-password" />
+        <div class="row">
+          <button type="button" id="account-login" onclick="changeAccount('login')" data-hi="प्रवेश करें">Sign in</button>
+          <button type="button" id="account-register" class="secondary" onclick="changeAccount('register')" data-hi="खाता बनाएँ">Create account</button>
+        </div>
       </details>
+      <button type="button" id="account-logout" style="display:none" class="secondary" onclick="changeAccount('logout')" data-hi="साइन आउट करें">Sign out</button>
       <div role="status" id="library-message"></div>
     </div>
 
@@ -1985,6 +1991,7 @@ function toggleLang() {
     const cfg = DATA.manifest.config;
     updateCalcPill("ok", `${I18N[LANG].ready} · ${cfg.ayanamsa} · ${cfg.bhava_system} · DE440s`);
   }
+  showLibraryMode();
   refreshQuickSaved();
   if (ACTIVE_MOD === "reports") loadLibrary();
   renderAll();
@@ -3578,39 +3585,126 @@ function libraryMessage(message) {
     if (el) el.textContent = message;
   }
 }
-function libraryFetch(path, options = {}) {
-  if (!path.startsWith("/v1/library/")) throw new Error("Invalid library route");
-  const token = sessionStorage.getItem("parashar_library_token");
-  const headers = new Headers(options.headers);
-  if (token) headers.set("Authorization", "Bearer " + token);
-  return fetch(path, {...options, headers, redirect: "error"});
+let libraryUser = null, changingAccount = false;
+const devicePrefix = "pc.kundali.v1.";
+const accountChannel = typeof BroadcastChannel === "function" ? new BroadcastChannel("pc.account") : null;
+if (accountChannel) accountChannel.onmessage = () => location.reload();
+function showLibraryMode() {
+  document.getElementById("library-access").style.display = libraryUser ? "none" : "";
+  document.getElementById("account-logout").style.display = libraryUser ? "" : "none";
+  document.getElementById("library-mode").textContent = libraryUser
+    ? T("Saving to account · ", "खाते में सहेजें · ") + libraryUser.username
+    : T("Guest · Saved only in this browser. Clearing site data removes these charts.",
+        "अतिथि · कुंडली केवल इस ब्राउज़र में रहेगी। साइट डेटा मिटाने पर कुंडलियाँ हट जाएँगी।");
 }
-function libraryDenied() {
-  document.getElementById("library-access").open = true;
-  libraryMessage(T("Connect with a valid signed token under Library access.", "लाइब्रेरी प्रवेश में वैध हस्ताक्षरित टोकन डालें।"));
+async function readSession() {
+  try {
+    const res = await fetch("/v1/account/session", {cache:"no-store"});
+    if (!res.ok) throw new Error();
+    const user = await res.json();
+    libraryUser = user.id ? user : null;
+    return true;
+  } catch {
+    libraryMessage(T("Session unavailable. Reload before saving.", "खाता जाँच नहीं हुई। सहेजने से पहले पृष्ठ फिर खोलें।"));
+    return false;
+  } finally { showLibraryMode(); }
 }
-async function connectLibrary() {
-  const field = document.getElementById("library-token");
-  const token = field.value.trim().replace(/^Bearer +/i, "");
-  field.value = "";
-  if (!token) return libraryDenied();
-  sessionStorage.setItem("parashar_library_token", token);
-  if (await refreshQuickSaved()) {
-    document.getElementById("library-access").open = false;
-    libraryMessage(T("Library connected.", "लाइब्रेरी जुड़ गई।"));
-    if (document.getElementById("lib-search-q")) await loadLibrary();
-  } else {
-    sessionStorage.removeItem("parashar_library_token");
-    libraryDenied();
+const sessionReady = readSession();
+function libraryBusy(busy) {
+  for (const id of ["account-login","account-register","account-logout","btn-save-quick","library-save-current"]) {
+    const button = document.getElementById(id);
+    if (button) button.disabled = busy;
   }
 }
-function disconnectLibrary() {
-  sessionStorage.removeItem("parashar_library_token");
-  location.reload();
+async function changeAccount(action) {
+  if (changingAccount || savingKundali) return;
+  changingAccount = true;
+  libraryBusy(true);
+  const password = document.getElementById("account-password");
+  const username = document.getElementById("account-user").value.trim();
+  try {
+    await sessionReady;
+    const res = await fetch("/v1/account/" + action, {
+      method:"POST", headers:{"Content-Type":"application/json","X-PC-Client":"web"},
+      body:action === "logout" ? undefined : JSON.stringify({username, password:password.value})
+    });
+    if (!res.ok) {
+      const messages = {
+        401:T("Check your username and password.", "उपयोगकर्ता नाम और पासवर्ड जाँचें।"),
+        409:T("Username unavailable.", "यह नाम उपलब्ध नहीं है।"),
+        422:T("Check the username and password requirements.", "नाम और पासवर्ड के नियम जाँचें।"),
+        429:T("Too many attempts. Try later.", "कुछ समय बाद फिर प्रयास करें।")
+      };
+      return libraryMessage(messages[res.status] || T("Account request failed.", "खाता अनुरोध असफल।"));
+    }
+    accountChannel?.postMessage("changed");
+    if (action === "logout") return location.reload();
+    libraryUser = await res.json();
+    showLibraryMode();
+    document.getElementById("library-access").open=false;
+    libraryMessage(T("Signed in. Save to add the current chart to your account.", "प्रवेश सफल। वर्तमान कुंडली खाते में जोड़ने के लिए सहेजें।"));
+    QUICK_KUNDALIS = []; LIB_KUNDALIS = [];
+    await refreshQuickSaved();
+    if (document.getElementById("lib-search-q")) await loadLibrary();
+  } catch { libraryMessage(T("Could not reach the server.", "सर्वर से संपर्क नहीं हुआ।")); }
+  finally { password.value=""; changingAccount=false; libraryBusy(false); }
+}
+function libraryDenied() {
+  libraryMessage(T("Session changed. Reload and sign in again.", "सत्र बदल गया। पृष्ठ फिर खोलकर प्रवेश करें।"));
+}
+function guestProfiles() {
+  const profiles = [];
+  for (const key of Object.keys(localStorage)) {
+    if (!key.startsWith(devicePrefix)) continue;
+    const row = JSON.parse(localStorage.getItem(key));
+    if (row && /^G-[a-f0-9]{32}$/.test(row.id) && key === devicePrefix + row.id && row.birth) profiles.push(row);
+  }
+  return profiles.sort((a,b)=>b.savedAt-a.savedAt);
+}
+function deviceLibrary(path, options) {
+  const url = new URL(path, location.origin);
+  if (url.pathname === "/v1/library/reports") return Response.json([], {status:options.method ? 401 : 200});
+  if (url.pathname === "/v1/library/kundalis/compare") {
+    const {kundali_id_a, kundali_id_b} = JSON.parse(options.body);
+    const profiles = guestProfiles();
+    const a = profiles.find(x=>x.id===kundali_id_a), b = profiles.find(x=>x.id===kundali_id_b);
+    if (!a || !b) return Response.json({}, {status:404});
+    return fetch("/v1/kundali/synastry-brief", {method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chart_a:a.birth,chart_b:b.birth})}).then(async res =>
+      Response.json({profile_a:a,profile_b:b,synastry:await res.json()},{status:res.status}));
+  }
+  if (options.method === "DELETE") {
+    const id = url.pathname.split("/").pop();
+    if (!/^G-[a-f0-9]{32}$/.test(id)) return Response.json({}, {status:404});
+    localStorage.removeItem(devicePrefix + id);
+    return Response.json({ok:true});
+  }
+  if (url.pathname !== "/v1/library/kundalis") throw new Error("Unknown device operation");
+  if (options.method === "POST") {
+    const data = JSON.parse(options.body);
+    const id = "G-" + Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,"0")).join("");
+    const row = {...data,id,dob:data.birth.local.slice(0,10),savedAt:Date.now()};
+    localStorage.setItem(devicePrefix + id, JSON.stringify(row));
+    return Response.json(row);
+  }
+  const query = (url.searchParams.get("q") || "").toLowerCase(), tag = url.searchParams.get("tag");
+  return Response.json(guestProfiles().filter(k => (!tag || k.tags.includes(tag)) &&
+    [k.name,k.mobile,k.dob].join(" ").toLowerCase().includes(query)));
+}
+async function libraryFetch(path,options={}) {
+  if (!path.startsWith("/v1/library/")) throw new Error("Invalid route");
+  if (!await sessionReady && !libraryUser) throw new Error("Session unavailable");
+  if (!libraryUser) return deviceLibrary(path, options);
+  const headers = new Headers(options.headers);
+  headers.set("X-PC-Client","web");
+  headers.set("X-Library-Owner",libraryUser.id);
+  const res = await fetch("/v1/account" + path.slice(3), {...options,headers,redirect:"error",cache:"no-store"});
+  if (res.status === 401 || res.status === 403) libraryDenied();
+  return res;
 }
 let savingKundali = false;
 async function saveKundaliForm(fromLibrary) {
-  if (savingKundali) return;
+  if (savingKundali || changingAccount) return;
   const error = validateForm();
   if (error) return libraryMessage(error.msg);
   const b = payload();
@@ -3620,6 +3714,7 @@ async function saveKundaliForm(fromLibrary) {
     calc_config: {ayanamsa:b.ayanamsa, bhava_system:b.bhava_system},
     tags:[read("lib-save-tag") || "Personal"]};
   savingKundali = true;
+  libraryBusy(true);
   let saved = false;
   try {
     const res = await libraryFetch("/v1/library/kundalis", {
@@ -3631,11 +3726,11 @@ async function saveKundaliForm(fromLibrary) {
     const record = await res.json();
     if (!await refreshQuickSaved(record.id)) throw new Error("Refresh failed");
     if (fromLibrary) await loadLibrary();
-    libraryMessage(T("Kundali saved.", "कुंडली सहेजी गई।"));
+    libraryMessage(libraryUser ? T("Saved to your account.", "खाते में सहेजा गया।") : T("Saved in this browser.", "इस ब्राउज़र में सहेजा गया।"));
   } catch {
     libraryMessage(saved ? T("Saved. Reload to update the list.", "सहेजा गया। सूची के लिए पृष्ठ फिर खोलें।")
-      : T("Save unconfirmed. Check the library before retrying.", "सहेजने की पुष्टि नहीं हुई। पहले सूची जाँचें।"));
-  } finally { savingKundali = false; }
+      : !libraryUser ? T("Unable to save. Check browser storage and connection.", "सहेज नहीं सके। ब्राउज़र स्टोरेज और कनेक्शन जाँचें।") : T("Save unconfirmed. Check the library before retrying.", "सहेजने की पुष्टि नहीं हुई। पहले सूची जाँचें।"));
+  } finally { savingKundali = false; libraryBusy(false); }
 }
 function saveQuickKundali() { return saveKundaliForm(false); }
 
@@ -3713,7 +3808,7 @@ function initLibraryShell() {
         <input id="lib-save-name" aria-label="${T("Profile name", "प्रोफ़ाइल नाम")}" type="text" placeholder="Profile Name" style="flex:1; min-width:160px;" />
         <input id="lib-save-mobile" aria-label="${T("Mobile number (optional)", "मोबाइल नंबर (वैकल्पिक)")}" type="text" placeholder="Mobile (optional)" style="width:140px;" />
         <select id="lib-save-tag" aria-label="${T("Tag", "टैग")}" style="width:auto;"><option value="Personal">Personal</option><option value="Family">Family</option><option value="Client">Client</option><option value="Research">Research</option></select>
-        <button type="button" style="width:auto; margin:0;" onclick="saveCurrentKundali()">Save Current</button><span role="status" id="lib-message"></span>
+        <button type="button" style="width:auto; margin:0;" id="library-save-current" onclick="saveCurrentKundali()">Save Current</button><span role="status" id="lib-message"></span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
         <input id="lib-search-q" aria-label="${T("Search saved Kundalis", "सहेजी कुंडलियाँ खोजें")}" type="text" placeholder="Search name, mobile, DOB..." oninput="loadLibrary()" style="flex:1;" />
@@ -3798,7 +3893,7 @@ async function loadLibrary() {
       <div class="card" style="margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
         <div><b>${esc(r.title)}</b> <span class="badge">v${esc(r.current_version)}</span></div>
         <div style="display:flex; gap:6px;">
-          <a class="btn-sec" style="padding:5px 9px; text-decoration:none; border-radius:8px;" href="/v1/library/reports/${esc(r.id)}/pdf" target="_blank">Download PDF</a>
+          <a class="btn-sec" style="padding:5px 9px; text-decoration:none; border-radius:8px;" href="/v1/account/library/reports/${esc(r.id)}/pdf" target="_blank">Download PDF</a>
           <button type="button" class="secondary" style="width:auto;" onclick="verifyReport('${esc(r.id)}')">Verify</button>
         </div>
       </div>`).join("") : `<p class="muted">No generated reports yet.</p>`;
@@ -3835,7 +3930,8 @@ async function loadKundaliIntoForm(kid) {
 }
 async function delKundali(kid) {
   if (!confirm("Delete this Kundali profile?")) return;
-  await libraryFetch(`/v1/library/kundalis/${kid}`, { method: "DELETE" });
+  const res = await libraryFetch(`/v1/library/kundalis/${kid}`, { method: "DELETE" });
+  if (!res.ok) return libraryMessage(T("Delete failed.", "हटाने में त्रुटि।"));
   await loadLibrary();
   await refreshQuickSaved();
 }
@@ -3847,13 +3943,14 @@ async function compareKundalis() {
   document.getElementById("cmp-result").innerHTML = `<p><b>${esc(d.profile_a?.name)} vs ${esc(d.profile_b?.name)}</b>: ${esc(d.synastry?.summary?.[LANG] || d.synastry?.summary?.en || "")}</p>`;
 }
 async function generateReportFor(kid) {
+  if (!libraryUser) { await loadKundaliIntoForm(kid); openPdfModal(); return; }
   const cfg = getSelectedConfig();
   await libraryFetch("/v1/library/reports", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kundali_id: kid, title: document.getElementById("cfg-title")?.value || "Comprehensive Vedic Birth Horoscope", report_type: cfg.report_type, language: LANG, created_by: { name: document.getElementById("cfg-prep")?.value || "Astrologer" }, reviewed_by: { name: document.getElementById("cfg-rev")?.value || null }, organization: { name: document.getElementById("cfg-org")?.value || "ParasharChakshu Practice" }, config: cfg }) });
   showLibSub("reports");
   await loadLibrary();
 }
 async function verifyReport(rid) {
-  const res = await fetch(`/v1/reports/verify/${rid}`);
+  const res = await fetch(`/v1/account/reports/verify/${rid}`);
   const d = await res.json();
   document.getElementById("lib-report-detail").innerHTML = `<div class="card"><b>Verified:</b> ${esc(d.report_id)} v${esc(d.version)} · Hash: <code>${esc(d.data_hash)}</code></div>`;
 }
